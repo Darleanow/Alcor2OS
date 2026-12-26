@@ -1,0 +1,20 @@
+<map id="elf_image_release" name="elf_image_release">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,79,148,104"/>
+<area shape="rect" id="Node000002" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free previously allocated memory." alt="" coords="426,55,482,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,84,412,67,412,73,148,90"/>
+<area shape="rect" id="Node000016" href="$vfs_8c.html#a4eaf7047f45f0f4c829b87360a781ba5" title=" " alt="" coords="196,104,345,129"/>
+<area shape="poly" id="edge5_Node000001_Node000016" title=" " alt="" coords="149,98,183,103,182,108,148,103"/>
+<area shape="rect" id="Node000003" href="$heap_8c.html#a22e8b9bfac2a832aee6c31062daba8e7" title="Merge block with adjacent free blocks." alt="" coords="587,5,666,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="482,57,573,30,575,35,483,62"/>
+<area shape="rect" id="Node000004" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title="Write a null&#45;terminated string to the console." alt="" coords="572,55,681,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="482,65,558,65,558,70,482,70"/>
+<area shape="rect" id="Node000005" href="$console_8c.html#ac156aa97dae8b45e5aea8f6534d38946" title="Write a single character to the console." alt="" coords="739,55,867,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="681,65,725,65,725,70,681,70"/>
+<area shape="poly" id="edge6_Node000016_Node000002" title=" " alt="" coords="318,101,412,76,413,81,319,107"/>
+<area shape="rect" id="Node000017" href="$vfs_8c.html#a717a1fb6f59873ee3957f52bbb945bc7" title="Decrement the OFT refcount for slot idx." alt="" coords="393,104,515,129"/>
+<area shape="poly" id="edge7_Node000016_Node000017" title=" " alt="" coords="345,114,380,114,380,119,345,119"/>
+<area shape="rect" id="Node000018" href="$pipe_8c.html#a7d66e396964519ed6952f9c60577644f" title="Release the read end of a pipe." alt="" coords="564,104,689,129"/>
+<area shape="poly" id="edge8_Node000017_Node000018" title=" " alt="" coords="515,114,551,114,551,119,515,119"/>
+<area shape="rect" id="Node000020" href="$pipe_8c.html#ac2e75fc6920fc0eca44b783714aa1544" title="Release the write end of a pipe." alt="" coords="563,153,691,179"/>
+<area shape="poly" id="edge9_Node000017_Node000020" title=" " alt="" coords="500,127,569,147,567,152,498,132"/>
+</map>

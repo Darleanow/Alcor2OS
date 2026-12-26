@@ -1,0 +1,12 @@
+<map id="proc_push_u64" name="proc_push_u64">
+<area shape="rect" id="Node000001" title=" " alt="" coords="608,31,727,56"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html#a3007d5ce304317b82c7b53e3633dcd2e" title=" " alt="" coords="433,5,560,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="594,35,560,30,561,25,595,30"/>
+<area shape="rect" id="Node000003" href="$proc_8c.html#ae492ca9b3388c1829a98e7108c497153" title="Create a new process from an ELF binary." alt="" coords="244,31,385,56"/>
+<area shape="poly" id="edge5_Node000001_Node000003" title=" " alt="" coords="594,46,386,46,386,41,594,41"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="420,31,386,36,385,31,420,26"/>
+<area shape="rect" id="Node000004" href="$proc_8c.html#afec7a3067e9c51948cc32acb1f590b54" title="Common path: allocate slot, load ELF from memory buffer or open fd." alt="" coords="31,5,170,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="230,36,170,29,171,24,230,31"/>
+<area shape="rect" id="Node000009" href="$proc_8c.html#a9e54e9500784e83d9e222135c963b730" title="POSIX&#45;style exec: replace p&#39;s user image with the ELF read from elf_fd. Tears down the current user m..." alt="" coords="5,55,196,80"/>
+<area shape="poly" id="edge4_Node000003_Node000009" title=" " alt="" coords="230,55,197,59,196,54,230,50"/>
+</map>

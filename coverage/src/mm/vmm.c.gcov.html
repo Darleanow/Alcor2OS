@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-07-12 19:25:50</td>
+            <td class="headerValue">2026-12-26 15:35:44</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -345,9 +345,9 @@
 <span id="L267"><span class="lineNum">     267</span>                 :             :  * @param pml4_phys Physical address of the PML4 to switch to.</span>
 <span id="L268"><span class="lineNum">     268</span>                 :             :  */</span>
 <span id="L269"><span class="lineNum">     269</span>                 :             : void vmm_switch(u64 pml4_phys)</span>
-<span id="L270"><span class="lineNum">     270</span>                 :<span class="tlaGNC">         183 : {</span></span>
-<span id="L271"><span class="lineNum">     271</span>                 :<span class="tlaGNC">         183 :   cpu_write_cr3(pml4_phys);</span></span>
-<span id="L272"><span class="lineNum">     272</span>                 :<span class="tlaGNC">         183 : }</span></span>
+<span id="L270"><span class="lineNum">     270</span>                 :<span class="tlaGNC">         187 : {</span></span>
+<span id="L271"><span class="lineNum">     271</span>                 :<span class="tlaGNC">         187 :   cpu_write_cr3(pml4_phys);</span></span>
+<span id="L272"><span class="lineNum">     272</span>                 :<span class="tlaGNC">         187 : }</span></span>
 <span id="L273"><span class="lineNum">     273</span>                 :             : </span>
 <span id="L274"><span class="lineNum">     274</span>                 :             : /**</span>
 <span id="L275"><span class="lineNum">     275</span>                 :             :  * @brief Get the higher-half direct map offset.</span>
@@ -358,9 +358,9 @@
 <span id="L280"><span class="lineNum">     280</span>                 :             :  * @return HHDM offset.</span>
 <span id="L281"><span class="lineNum">     281</span>                 :             :  */</span>
 <span id="L282"><span class="lineNum">     282</span>                 :             : u64 vmm_get_hhdm(void)</span>
-<span id="L283"><span class="lineNum">     283</span>                 :<span class="tlaGNC">         242 : {</span></span>
-<span id="L284"><span class="lineNum">     284</span>                 :<span class="tlaGNC">         242 :   return hhdm;</span></span>
-<span id="L285"><span class="lineNum">     285</span>                 :<span class="tlaGNC">         242 : }</span></span>
+<span id="L283"><span class="lineNum">     283</span>                 :<span class="tlaGNC">         277 : {</span></span>
+<span id="L284"><span class="lineNum">     284</span>                 :<span class="tlaGNC">         277 :   return hhdm;</span></span>
+<span id="L285"><span class="lineNum">     285</span>                 :<span class="tlaGNC">         277 : }</span></span>
 <span id="L286"><span class="lineNum">     286</span>                 :             : </span>
 <span id="L287"><span class="lineNum">     287</span>                 :             : /**</span>
 <span id="L288"><span class="lineNum">     288</span>                 :             :  * @brief Create a new address space (PML4) for a process.</span>
@@ -430,10 +430,10 @@
 <span id="L352"><span class="lineNum">     352</span>                 :             :  * @return Physical address of current PML4 (with flags masked out).</span>
 <span id="L353"><span class="lineNum">     353</span>                 :             :  */</span>
 <span id="L354"><span class="lineNum">     354</span>                 :             : u64 vmm_get_current_pml4(void)</span>
-<span id="L355"><span class="lineNum">     355</span>                 :<span class="tlaGNC">          75 : {</span></span>
-<span id="L356"><span class="lineNum">     356</span>                 :<span class="tlaGNC">          75 :   u64 cr3 = cpu_read_cr3();</span></span>
-<span id="L357"><span class="lineNum">     357</span>                 :<span class="tlaGNC">          75 :   return cr3 &amp; PAGE_FRAME_MASK;</span></span>
-<span id="L358"><span class="lineNum">     358</span>                 :<span class="tlaGNC">          75 : }</span></span>
+<span id="L355"><span class="lineNum">     355</span>                 :<span class="tlaGNC">          77 : {</span></span>
+<span id="L356"><span class="lineNum">     356</span>                 :<span class="tlaGNC">          77 :   u64 cr3 = cpu_read_cr3();</span></span>
+<span id="L357"><span class="lineNum">     357</span>                 :<span class="tlaGNC">          77 :   return cr3 &amp; PAGE_FRAME_MASK;</span></span>
+<span id="L358"><span class="lineNum">     358</span>                 :<span class="tlaGNC">          77 : }</span></span>
 <span id="L359"><span class="lineNum">     359</span>                 :             : </span>
 <span id="L360"><span class="lineNum">     360</span>                 :             : /**</span>
 <span id="L361"><span class="lineNum">     361</span>                 :             :  * @brief Clone an address space for fork().</span>

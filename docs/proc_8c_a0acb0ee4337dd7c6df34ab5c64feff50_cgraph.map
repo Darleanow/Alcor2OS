@@ -1,0 +1,68 @@
+<map id="proc_handle_page_fault" name="proc_handle_page_fault">
+<area shape="rect" id="Node000001" title="Resolve a fault in a demand&#45;paged ELF segment or user stack." alt="" coords="5,200,183,225"/>
+<area shape="rect" id="Node000002" href="$file__cache_8c.html#afaf5c6513c4ce1a63787c6517799e3be" title="Return the physical page containing file_offset." alt="" coords="233,548,388,573"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,224,297,535,292,538,101,227"/>
+<area shape="rect" id="Node000013" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory from src to dst." alt="" coords="730,275,817,300"/>
+<area shape="poly" id="edge23_Node000001_Node000013" title=" " alt="" coords="183,220,717,279,716,284,182,225"/>
+<area shape="rect" id="Node000014" href="$vmm_8h.html#acfde1af0ea5a7f8a4a36bf179efeeab8" title="Convert physical address to virtual (HHDM)." alt="" coords="939,124,1042,149"/>
+<area shape="poly" id="edge24_Node000001_Node000014" title=" " alt="" coords="102,198,150,138,187,104,229,77,321,39,403,15,478,4,549,4,622,14,699,31,881,81,922,96,958,115,956,119,920,101,879,86,697,36,621,19,549,10,478,10,404,21,323,44,232,82,190,108,154,141,106,202"/>
+<area shape="rect" id="Node000019" href="$vfs_8c.html#af264a718538af978321f31583ed1f29d" title=" " alt="" coords="698,724,849,749"/>
+<area shape="poly" id="edge39_Node000001_Node000019" title=" " alt="" coords="99,225,110,286,133,380,150,433,172,486,200,538,233,584,279,634,323,665,373,687,439,709,502,724,566,733,684,738,684,744,566,739,501,730,438,714,371,692,321,670,276,638,229,588,195,540,168,489,145,435,127,382,104,287,94,226"/>
+<area shape="rect" id="Node000010" href="$pmm_8c.html#a1748abf05ac6d0d75cca5c6152b9005e" title="Free a single physical page." alt="" coords="484,175,573,200"/>
+<area shape="poly" id="edge25_Node000001_Node000010" title=" " alt="" coords="183,205,470,188,470,193,183,210"/>
+<area shape="rect" id="Node000045" href="$proc_8c.html#a744e5b5cb2c34818312aa0e4f775548f" title=" " alt="" coords="684,173,863,199"/>
+<area shape="poly" id="edge26_Node000001_Node000045" title=" " alt="" coords="183,214,383,218,501,216,618,209,696,198,696,204,619,214,501,221,383,223,183,219"/>
+<area shape="rect" id="Node000046" href="$proc_8c.html#a2565c145687577563de2bb842d6972b8" title=" " alt="" coords="231,124,391,149"/>
+<area shape="poly" id="edge30_Node000001_Node000046" title=" " alt="" coords="130,198,260,152,262,157,132,203"/>
+<area shape="rect" id="Node000047" href="$vmm_8c.html#a8558a335feee5b72f59e28085c1716d7" title="Map a page in a specific address space." alt="" coords="473,73,584,99"/>
+<area shape="poly" id="edge40_Node000001_Node000047" title=" " alt="" coords="106,198,156,153,191,128,230,109,289,92,350,82,408,79,459,79,459,84,408,84,350,88,290,97,232,114,194,133,159,157,109,202"/>
+<area shape="rect" id="Node000003" href="$file__cache_8c.html#a191d0c5f34a774c13fefe8ef42d6414d" title=" " alt="" coords="714,675,833,700"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="388,558,442,562,501,571,562,586,620,610,636,623,645,636,654,649,668,661,702,675,700,680,665,666,650,653,641,639,632,626,617,615,561,591,500,576,441,567,388,563"/>
+<area shape="rect" id="Node000005" href="$file__cache_8c.html#aefaa418f22c275acdfd8fbc69a461b0e" title=" " alt="" coords="463,523,594,548"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="388,549,449,542,450,547,389,554"/>
+<area shape="rect" id="Node000018" href="$file__cache_8c.html#aa999eabf8a550247aad96de6f4dc2adf" title=" " alt="" coords="439,624,619,649"/>
+<area shape="poly" id="edge12_Node000002_Node000018" title=" " alt="" coords="349,571,479,617,477,622,347,576"/>
+<area shape="rect" id="Node000021" href="$file__cache_8c.html#aa3eb9758ab4b3e5d978f9e47b593495f" title=" " alt="" coords="449,673,608,699"/>
+<area shape="poly" id="edge14_Node000002_Node000021" title=" " alt="" coords="326,572,374,615,405,639,440,660,455,666,453,671,437,664,403,643,370,619,323,576"/>
+<area shape="rect" id="Node000022" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free previously allocated memory." alt="" coords="501,377,557,403"/>
+<area shape="poly" id="edge15_Node000002_Node000022" title=" " alt="" coords="327,546,499,409,502,413,330,550"/>
+<area shape="rect" id="Node000035" href="$heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" title="Allocate memory from kernel heap." alt="" coords="491,799,566,824"/>
+<area shape="poly" id="edge18_Node000002_Node000035" title=" " alt="" coords="325,572,441,710,509,787,505,790,437,713,321,575"/>
+<area shape="rect" id="Node000043" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero&#45;fill a memory region." alt="" coords="961,173,1020,199"/>
+<area shape="poly" id="edge22_Node000002_Node000043" title=" " alt="" coords="315,547,331,511,357,463,393,410,437,363,494,321,544,297,666,260,947,193,949,198,667,265,546,302,496,325,440,367,397,413,362,465,336,514,320,549"/>
+<area shape="rect" id="Node000004" href="$file__cache_8c.html#af86d66e8b2f0fe42c44a73727eb150a5" title=" " alt="" coords="928,624,1053,649"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="830,672,879,661,924,650,925,655,881,666,832,677"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="587,546,620,565,638,591,645,616,651,639,657,650,668,661,702,678,699,683,665,666,653,654,646,641,639,617,634,593,617,569,584,550"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="588,546,919,618,918,624,587,551"/>
+<area shape="rect" id="Node000006" href="$file__cache_8c.html#ad4d093277051167e0c9768885fcb0297" title=" " alt="" coords="667,625,880,651"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="575,546,620,565,644,585,668,604,704,619,702,624,665,608,641,589,617,570,573,551"/>
+<area shape="rect" id="Node000007" href="$file__cache_8c.html#a61568b49d3121219b46a367349821aa7" title=" " alt="" coords="697,423,850,448"/>
+<area shape="poly" id="edge8_Node000005_Node000007" title=" " alt="" coords="551,520,603,493,666,465,710,450,712,455,668,470,605,498,554,525"/>
+<area shape="poly" id="edge9_Node000005_Node000013" title=" " alt="" coords="539,521,575,474,616,413,629,383,635,358,644,333,665,309,689,296,715,288,717,293,691,301,668,313,649,336,640,359,634,385,621,415,579,477,543,524"/>
+<area shape="poly" id="edge10_Node000005_Node000014" title=" " alt="" coords="594,521,770,486,844,469,878,457,903,422,912,386,911,350,904,313,897,276,895,238,903,199,926,159,928,156,932,160,930,162,908,201,901,238,903,275,910,312,916,349,917,387,908,424,882,462,846,474,771,491,595,526"/>
+<area shape="rect" id="Node000016" href="$pmm_8c.html#aaf1cb4d4ed39fc7c0f16f239076e2817" title="Allocate a single 4KB physical page." alt="" coords="943,223,1038,248"/>
+<area shape="poly" id="edge11_Node000005_Node000016" title=" " alt="" coords="593,545,658,552,733,551,772,546,810,537,846,522,878,503,905,478,928,448,945,415,959,381,977,314,985,262,990,262,982,316,964,383,950,418,932,451,909,481,882,507,848,527,811,542,773,551,734,557,658,558,593,551"/>
+<area shape="poly" id="edge13_Node000018_Node000019" title=" " alt="" coords="592,647,620,660,636,673,645,686,653,699,668,710,686,719,684,724,665,715,650,702,640,689,632,676,617,664,590,652"/>
+<area shape="rect" id="Node000023" href="$heap_8c.html#a22e8b9bfac2a832aee6c31062daba8e7" title="Merge block with adjacent free blocks." alt="" coords="734,324,813,349"/>
+<area shape="poly" id="edge16_Node000022_Node000023" title=" " alt="" coords="556,382,720,345,721,351,557,387"/>
+<area shape="rect" id="Node000024" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title="Write a null&#45;terminated string to the console." alt="" coords="719,373,828,399"/>
+<area shape="poly" id="edge17_Node000022_Node000024" title=" " alt="" coords="557,387,705,385,705,390,557,392"/>
+<area shape="rect" id="Node000036" href="$heap_8c.html#a80a00553c707307fbe9a99e6bd049c93" title="Find first free block that fits requested size." alt="" coords="713,872,834,897"/>
+<area shape="poly" id="edge19_Node000035_Node000036" title=" " alt="" coords="563,822,667,858,700,867,699,872,666,863,561,827"/>
+<area shape="rect" id="Node000037" href="$heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c" title="Expand heap by allocating and mapping new physical pages." alt="" coords="719,773,828,799"/>
+<area shape="poly" id="edge20_Node000035_Node000037" title=" " alt="" coords="566,805,705,790,705,796,567,810"/>
+<area shape="rect" id="Node000044" href="$heap_8c.html#a15c68711db9e68012ef973207327d37e" title="Split block if remaining space is sufficient." alt="" coords="727,823,819,848"/>
+<area shape="poly" id="edge21_Node000035_Node000044" title=" " alt="" coords="566,812,714,827,713,832,566,818"/>
+<area shape="poly" id="edge28_Node000045_Node000014" title=" " alt="" coords="829,171,925,149,927,154,831,176"/>
+<area shape="poly" id="edge29_Node000045_Node000016" title=" " alt="" coords="831,196,931,219,929,224,829,201"/>
+<area shape="poly" id="edge27_Node000045_Node000043" title=" " alt="" coords="863,183,948,183,948,189,863,189"/>
+<area shape="poly" id="edge31_Node000046_Node000010" title=" " alt="" coords="367,147,471,171,470,177,366,152"/>
+<area shape="poly" id="edge32_Node000046_Node000045" title=" " alt="" coords="391,139,619,159,685,169,684,174,618,165,391,144"/>
+<area shape="poly" id="edge33_Node000046_Node000047" title=" " alt="" coords="366,121,460,99,461,104,367,127"/>
+<area shape="poly" id="edge38_Node000047_Node000014" title=" " alt="" coords="584,85,719,92,880,109,929,118,928,123,880,114,719,97,584,90"/>
+<area shape="rect" id="Node000042" href="$vmm_8c.html#a9edcd8664adaa1d5febbd974756ca760" title="Get or create next page table level." alt="" coords="714,124,833,149"/>
+<area shape="poly" id="edge34_Node000047_Node000042" title=" " alt="" coords="585,95,701,119,700,124,584,100"/>
+<area shape="poly" id="edge36_Node000042_Node000014" title=" " alt="" coords="833,134,926,134,926,139,833,139"/>
+<area shape="poly" id="edge37_Node000042_Node000016" title=" " alt="" coords="834,141,858,148,881,158,897,170,907,183,916,195,930,208,941,215,938,219,926,212,912,199,902,186,893,174,879,163,856,153,832,146"/>
+<area shape="poly" id="edge35_Node000042_Node000043" title=" " alt="" coords="832,147,881,158,948,174,947,179,879,163,830,152"/>
+</map>

@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['spz_5fpanel_5ft_0',['spz_panel_t',['../spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325',1,'spazer.h']]],
-  ['syscall_5ffn_5ft_1',['syscall_fn_t',['../include_2alcor2_2sys_2internal_8h.html#a2244d218354999b246e1d3c45a1c74d3',1,'internal.h']]],
-  ['syscall_5fframe_5ft_2',['syscall_frame_t',['../cpu_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe',1,'syscall_frame_t:&#160;cpu.h'],['../proc_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe',1,'syscall_frame_t:&#160;proc.h']]]
+  ['ram_5fnode_5ft_0',['ram_node_t',['../ramfs_8c.html#ab249e0e5e3c6e45dfded1d2611e795f9',1,'ramfs.c']]],
+  ['ramfs_5fchardev_5fops_5ft_1',['ramfs_chardev_ops_t',['../ramfs_8h.html#ab4549e1e6060441db1b1e4aa40349e6b',1,'ramfs.h']]],
+  ['redir_5ft_2',['redir_t',['../ast_8h.html#ae83b7c9c9c8deb3f41df69dcca2543e1',1,'ast.h']]]
 ];

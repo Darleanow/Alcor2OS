@@ -46,9 +46,9 @@
   </g>
 </defs>
 <script type="application/ecmascript">
-var viewWidth = 575;
+var viewWidth = 560;
 var viewHeight = 64;
-var sectionId = 'dynsection-10';
+var sectionId = 'dynsection-13';
 </script>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
 <svg id="graph" class="graph">
@@ -58,8 +58,8 @@ var sectionId = 'dynsection-10';
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title=" ">
-<polygon fill="#999999" stroke="#666666" points="567,-37 428,-37 428,-18 567,-18 567,-37"/>
-<text text-anchor="middle" x="497.5" y="-25" font-family="Helvetica,sans-Serif" font-size="10.00">elf_map_segment_pages</text>
+<polygon fill="#999999" stroke="#666666" points="552,-37 413,-37 413,-18 552,-18 552,-37"/>
+<text text-anchor="middle" x="482.5" y="-25" font-family="Helvetica,sans-Serif" font-size="10.00">elf_map_segment_pages</text>
 </a>
 </g>
 </g>
@@ -67,8 +67,8 @@ var sectionId = 'dynsection-10';
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:href="elf_8c.html#a32d95081601786965b46c48021ed9d6f" target="_top" xlink:title="Load an ELF64 executable into memory.">
-<polygon fill="white" stroke="#666666" points="384.5,-56 328.5,-56 328.5,-37 384.5,-37 384.5,-56"/>
-<text text-anchor="middle" x="356.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">elf_load</text>
+<polygon fill="white" stroke="#666666" points="377,-37 321,-37 321,-18 377,-18 377,-37"/>
+<text text-anchor="middle" x="349" y="-25" font-family="Helvetica,sans-Serif" font-size="10.00">elf_load</text>
 </a>
 </g>
 </g>
@@ -76,26 +76,8 @@ var sectionId = 'dynsection-10';
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M417.78,-38.26C405.91,-39.88 394.4,-41.46 384.67,-42.79"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="418.38,-41.71 427.81,-36.89 417.43,-34.78 418.38,-41.71"/>
-</a>
-</g>
-</g>
-<!-- Node11 -->
-<g id="Node000011" class="node">
-<title>Node11</title>
-<g id="a_Node000011"><a xlink:href="elf_8c.html#aa766915043a1a1e12b0bec3dda410d5d" target="_top" xlink:title="Load an ELF64 executable streaming directly from a file descriptor.">
-<polygon fill="white" stroke="#666666" points="392,-19 321,-19 321,0 392,0 392,-19"/>
-<text text-anchor="middle" x="356.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">elf_load_fd</text>
-</a>
-</g>
-</g>
-<!-- Node1&#45;&gt;Node11 -->
-<g id="edge5_Node000001_Node000011" class="edge">
-<title>Node1&#45;&gt;Node11</title>
-<g id="a_edge5_Node000001_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M417.74,-17.3C408.86,-16.15 400.19,-15.03 392.32,-14.01"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="417.45,-20.79 427.81,-18.61 418.35,-13.85 417.45,-20.79"/>
+<path fill="none" stroke="#63b8ff" d="M402.44,-27.5C393.48,-27.5 384.87,-27.5 377.3,-27.5"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="402.67,-31 412.67,-27.5 402.67,-24 402.67,-31"/>
 </a>
 </g>
 </g>
@@ -112,8 +94,8 @@ var sectionId = 'dynsection-10';
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M318.32,-40.73C307.9,-39.12 296.37,-37.33 285.25,-35.6"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="317.89,-44.21 328.31,-42.28 318.97,-37.29 317.89,-44.21"/>
+<path fill="none" stroke="#63b8ff" d="M310.56,-27.5C302.5,-27.5 293.84,-27.5 285.33,-27.5"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="310.75,-31 320.75,-27.5 310.75,-24 310.75,-31"/>
 </a>
 </g>
 </g>
@@ -150,15 +132,6 @@ var sectionId = 'dynsection-10';
 <g id="a_edge4_Node000003_Node000009"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M168.63,-20.42C160.27,-19.47 151.65,-18.49 143.17,-17.53"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="168.33,-23.91 178.66,-21.56 169.12,-16.95 168.33,-23.91"/>
-</a>
-</g>
-</g>
-<!-- Node11&#45;&gt;Node3 -->
-<g id="edge6_Node000011_Node000003" class="edge">
-<title>Node11&#45;&gt;Node3</title>
-<g id="a_edge6_Node000011_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M310.57,-16.1C302.34,-17.31 293.68,-18.58 285.25,-19.82"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="311.34,-19.53 320.72,-14.61 310.32,-12.6 311.34,-19.53"/>
 </a>
 </g>
 </g>

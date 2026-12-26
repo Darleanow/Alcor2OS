@@ -143,19 +143,19 @@
 </a>
 </g>
 </g>
-<!-- Node64 -->
-<g id="Node000064" class="node">
-<title>Node64</title>
-<g id="a_Node000064"><a xlink:href="vmm_8c.html#ad88914a67f0dc1a691e35e81f47751fb" target="_top" xlink:title="Initialize the virtual memory manager.">
+<!-- Node63 -->
+<g id="Node000063" class="node">
+<title>Node63</title>
+<g id="a_Node000063"><a xlink:href="vmm_8c.html#ad88914a67f0dc1a691e35e81f47751fb" target="_top" xlink:title="Initialize the virtual memory manager.">
 <polygon fill="white" stroke="#666666" points="372.5,-19 309.5,-19 309.5,0 372.5,0 372.5,-19"/>
 <text text-anchor="middle" x="341" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">vmm_init</text>
 </a>
 </g>
 </g>
-<!-- Node5&#45;&gt;Node64 -->
-<g id="edge11_Node000005_Node000064" class="edge">
-<title>Node5&#45;&gt;Node64</title>
-<g id="a_edge11_Node000005_Node000064"><a xlink:title=" ">
+<!-- Node5&#45;&gt;Node63 -->
+<g id="edge11_Node000005_Node000063" class="edge">
+<title>Node5&#45;&gt;Node63</title>
+<g id="a_edge11_Node000005_Node000063"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M478.46,-69.04C456.37,-57.07 423.63,-40.07 394,-27.5 386.96,-24.52 379.25,-21.64 371.96,-19.09"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="476.79,-72.11 487.24,-73.83 480.14,-65.96 476.79,-72.11"/>
 </a>
@@ -206,19 +206,19 @@
 </a>
 </g>
 </g>
-<!-- Node65 -->
-<g id="Node000065" class="node">
-<title>Node65</title>
-<g id="a_Node000065"><a xlink:href="src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" target="_top" xlink:title="Initialize early boot subsystems.">
+<!-- Node64 -->
+<g id="Node000064" class="node">
+<title>Node64</title>
+<g id="a_Node000064"><a xlink:href="src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" target="_top" xlink:title="Initialize early boot subsystems.">
 <polygon fill="#fff0f0" stroke="red" points="211.5,-19 149.5,-19 149.5,0 211.5,0 211.5,-19"/>
 <text text-anchor="middle" x="180.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">init_early</text>
 </a>
 </g>
 </g>
-<!-- Node64&#45;&gt;Node65 -->
-<g id="edge12_Node000064_Node000065" class="edge">
-<title>Node64&#45;&gt;Node65</title>
-<g id="a_edge12_Node000064_Node000065"><a xlink:title=" ">
+<!-- Node63&#45;&gt;Node64 -->
+<g id="edge12_Node000063_Node000064" class="edge">
+<title>Node63&#45;&gt;Node64</title>
+<g id="a_edge12_Node000063_Node000064"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M299.39,-9.5C272.04,-9.5 236.56,-9.5 211.7,-9.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="299.44,-13 309.44,-9.5 299.44,-6 299.44,-13"/>
 </a>

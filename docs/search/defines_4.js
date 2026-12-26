@@ -29,7 +29,7 @@ var searchData=
   ['eisdir_26',['EISDIR',['../errno_8h.html#ae22c3a1e0a38f3896de238cc30d0e19b',1,'errno.h']]],
   ['elf_5fbase_5fsentinel_27',['ELF_BASE_SENTINEL',['../memory__layout_8h.html#abf84dffd0d58a5bcdf2dc430db432a1d',1,'memory_layout.h']]],
   ['elf_5fmagic_28',['ELF_MAGIC',['../elf_8h.html#abb1c2e5626667aacc7b3efd269a6c0eb',1,'elf.h']]],
-  ['elf_5fread_5fchunk_29',['ELF_READ_CHUNK',['../elf_8c.html#ad2730e32d5e40a1712320c6d396a035c',1,'elf.c']]],
+  ['elf_5fmax_5fload_5fsegments_29',['ELF_MAX_LOAD_SEGMENTS',['../elf_8h.html#a16d6597a508048cb1dd4472142c572e0',1,'elf.h']]],
   ['elfclass32_30',['ELFCLASS32',['../elf_8h.html#a5f84b1bf6e07374d6289eab3d8c57f1c',1,'elf.h']]],
   ['elfclass64_31',['ELFCLASS64',['../elf_8h.html#a9ee66b59be5c78ea1f1eea8a36f2c291',1,'elf.h']]],
   ['elfdata2lsb_32',['ELFDATA2LSB',['../elf_8h.html#af66303c799da18c8aec282ea8592e7e7',1,'elf.h']]],

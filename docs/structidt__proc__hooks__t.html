@@ -87,6 +87,8 @@ Public Attributes</h2></td></tr>
 <tr class="separator:a97fcbd401410f37614688b5e49bc98ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a05cb1bcc2eb898d9cbf46f7c0f71f5d4" id="r_a05cb1bcc2eb898d9cbf46f7c0f71f5d4"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structidt__proc__hooks__t.html#a05cb1bcc2eb898d9cbf46f7c0f71f5d4">exit</a> )(<a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> code)</td></tr>
 <tr class="separator:a05cb1bcc2eb898d9cbf46f7c0f71f5d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7ae21d4b02fccdda14bdc124fd6b9b89" id="r_a7ae21d4b02fccdda14bdc124fd6b9b89"><td class="memItemLeft" align="right" valign="top">bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structidt__proc__hooks__t.html#a7ae21d4b02fccdda14bdc124fd6b9b89">page_fault</a> )(<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> address, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> error_code)</td></tr>
+<tr class="separator:a7ae21d4b02fccdda14bdc124fd6b9b89"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Hooks into the process layer for use by the exception handler. </p>
@@ -103,7 +105,6 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Returns current process name or NULL. </p>
 
 </div>
 </div>
@@ -118,7 +119,20 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Kill current process (noreturn). </p>
+
+</div>
+</div>
+<a id="a7ae21d4b02fccdda14bdc124fd6b9b89" name="a7ae21d4b02fccdda14bdc124fd6b9b89"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ae21d4b02fccdda14bdc124fd6b9b89">&#9670;&#160;</a></span>page_fault</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool(* idt_proc_hooks_t::page_fault) (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> address, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> error_code)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>

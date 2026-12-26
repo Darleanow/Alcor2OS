@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-07-12 19:25:50</td>
+            <td class="headerValue">2026-12-26 15:35:44</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -95,12 +95,12 @@
 <span id="L17"><span class="lineNum">      17</span>                 :             :  * @return Pointer to dst.</span>
 <span id="L18"><span class="lineNum">      18</span>                 :             :  */</span>
 <span id="L19"><span class="lineNum">      19</span>                 :             : void *kmemcpy(void *dst, const void *src, u64 n)</span>
-<span id="L20"><span class="lineNum">      20</span>                 :<span class="tlaGNC tlaBgGNC">         538 : {</span></span>
-<span id="L21"><span class="lineNum">      21</span>                 :<span class="tlaGNC">         538 :   void       *ret = dst;</span></span>
-<span id="L22"><span class="lineNum">      22</span>                 :<span class="tlaGNC">         538 :   const void *s   = src;</span></span>
-<span id="L23"><span class="lineNum">      23</span>                 :<span class="tlaGNC">         538 :   __asm__ volatile(&quot;rep movsb&quot; : &quot;+D&quot;(dst), &quot;+S&quot;(s), &quot;+c&quot;(n)::&quot;memory&quot;);</span></span>
-<span id="L24"><span class="lineNum">      24</span>                 :<span class="tlaGNC">         538 :   return ret;</span></span>
-<span id="L25"><span class="lineNum">      25</span>                 :<span class="tlaGNC">         538 : }</span></span>
+<span id="L20"><span class="lineNum">      20</span>                 :<span class="tlaGNC tlaBgGNC">         573 : {</span></span>
+<span id="L21"><span class="lineNum">      21</span>                 :<span class="tlaGNC">         573 :   void       *ret = dst;</span></span>
+<span id="L22"><span class="lineNum">      22</span>                 :<span class="tlaGNC">         573 :   const void *s   = src;</span></span>
+<span id="L23"><span class="lineNum">      23</span>                 :<span class="tlaGNC">         573 :   __asm__ volatile(&quot;rep movsb&quot; : &quot;+D&quot;(dst), &quot;+S&quot;(s), &quot;+c&quot;(n)::&quot;memory&quot;);</span></span>
+<span id="L24"><span class="lineNum">      24</span>                 :<span class="tlaGNC">         573 :   return ret;</span></span>
+<span id="L25"><span class="lineNum">      25</span>                 :<span class="tlaGNC">         573 : }</span></span>
 <span id="L26"><span class="lineNum">      26</span>                 :             : </span>
 <span id="L27"><span class="lineNum">      27</span>                 :             : /**</span>
 <span id="L28"><span class="lineNum">      28</span>                 :             :  * @brief Fill memory with a byte value.</span>
@@ -129,9 +129,9 @@
 <span id="L51"><span class="lineNum">      51</span>                 :             :  * @param n   Number of bytes to zero.</span>
 <span id="L52"><span class="lineNum">      52</span>                 :             :  */</span>
 <span id="L53"><span class="lineNum">      53</span>                 :             : void kzero(void *dst, u64 n)</span>
-<span id="L54"><span class="lineNum">      54</span>                 :<span class="tlaGNC">         799 : {</span></span>
-<span id="L55"><span class="lineNum">      55</span>                 :<span class="tlaGNC">         799 :   __asm__ volatile(&quot;rep stosb&quot; : &quot;+D&quot;(dst), &quot;+c&quot;(n) : &quot;a&quot;((u8)0) : &quot;memory&quot;);</span></span>
-<span id="L56"><span class="lineNum">      56</span>                 :<span class="tlaGNC">         799 : }</span></span>
+<span id="L54"><span class="lineNum">      54</span>                 :<span class="tlaGNC">         869 : {</span></span>
+<span id="L55"><span class="lineNum">      55</span>                 :<span class="tlaGNC">         869 :   __asm__ volatile(&quot;rep stosb&quot; : &quot;+D&quot;(dst), &quot;+c&quot;(n) : &quot;a&quot;((u8)0) : &quot;memory&quot;);</span></span>
+<span id="L56"><span class="lineNum">      56</span>                 :<span class="tlaGNC">         869 : }</span></span>
 <span id="L57"><span class="lineNum">      57</span>                 :             : </span>
 <span id="L58"><span class="lineNum">      58</span>                 :             : /**</span>
 <span id="L59"><span class="lineNum">      59</span>                 :             :  * @brief Get the length of a null-terminated string.</span>
@@ -140,12 +140,12 @@
 <span id="L62"><span class="lineNum">      62</span>                 :             :  * @return Length in bytes (excluding null terminator).</span>
 <span id="L63"><span class="lineNum">      63</span>                 :             :  */</span>
 <span id="L64"><span class="lineNum">      64</span>                 :             : u64 kstrlen(const char *s)</span>
-<span id="L65"><span class="lineNum">      65</span>                 :<span class="tlaGNC">          57 : {</span></span>
-<span id="L66"><span class="lineNum">      66</span>                 :<span class="tlaGNC">          57 :   u64 len = 0;</span></span>
-<span id="L67"><span class="lineNum">      67</span>         [<span class="tlaGBC" title="Branch 0 was taken 193 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 57 times"> + </span>]:<span class="tlaGNC">         250 :   while(s[len])</span></span>
-<span id="L68"><span class="lineNum">      68</span>                 :<span class="tlaGNC">         193 :     len++;</span></span>
-<span id="L69"><span class="lineNum">      69</span>                 :<span class="tlaGNC">          57 :   return len;</span></span>
-<span id="L70"><span class="lineNum">      70</span>                 :<span class="tlaGNC">          57 : }</span></span>
+<span id="L65"><span class="lineNum">      65</span>                 :<span class="tlaGNC">         145 : {</span></span>
+<span id="L66"><span class="lineNum">      66</span>                 :<span class="tlaGNC">         145 :   u64 len = 0;</span></span>
+<span id="L67"><span class="lineNum">      67</span>         [<span class="tlaGBC" title="Branch 0 was taken 534 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 145 times"> + </span>]:<span class="tlaGNC">         679 :   while(s[len])</span></span>
+<span id="L68"><span class="lineNum">      68</span>                 :<span class="tlaGNC">         534 :     len++;</span></span>
+<span id="L69"><span class="lineNum">      69</span>                 :<span class="tlaGNC">         145 :   return len;</span></span>
+<span id="L70"><span class="lineNum">      70</span>                 :<span class="tlaGNC">         145 : }</span></span>
 <span id="L71"><span class="lineNum">      71</span>                 :             : </span>
 <span id="L72"><span class="lineNum">      72</span>                 :             : /**</span>
 <span id="L73"><span class="lineNum">      73</span>                 :             :  * @brief Copy a string with a size limit.</span>
@@ -191,9 +191,9 @@
 <span id="L112"><span class="lineNum">     112</span>                 :             :  * @return true if equal, false otherwise.</span>
 <span id="L113"><span class="lineNum">     113</span>                 :             :  */</span>
 <span id="L114"><span class="lineNum">     114</span>                 :             : bool kstreq(const char *a, const char *b)</span>
-<span id="L115"><span class="lineNum">     115</span>                 :<span class="tlaGNC">         261 : {</span></span>
-<span id="L116"><span class="lineNum">     116</span>                 :<span class="tlaGNC">         261 :   return kstrcmp(a, b) == 0;</span></span>
-<span id="L117"><span class="lineNum">     117</span>                 :<span class="tlaGNC">         261 : }</span></span>
+<span id="L115"><span class="lineNum">     115</span>                 :<span class="tlaGNC">         263 : {</span></span>
+<span id="L116"><span class="lineNum">     116</span>                 :<span class="tlaGNC">         263 :   return kstrcmp(a, b) == 0;</span></span>
+<span id="L117"><span class="lineNum">     117</span>                 :<span class="tlaGNC">         263 : }</span></span>
 <span id="L118"><span class="lineNum">     118</span>                 :             : </span>
 <span id="L119"><span class="lineNum">     119</span>                 :             : /**</span>
 <span id="L120"><span class="lineNum">     120</span>                 :             :  * @brief Find the last occurrence of a character in a string.</span>

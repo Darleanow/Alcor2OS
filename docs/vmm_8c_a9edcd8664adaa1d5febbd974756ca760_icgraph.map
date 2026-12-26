@@ -1,71 +1,71 @@
 <map id="get_next_level" name="get_next_level">
-<area shape="rect" id="Node000001" title="Get or create next page table level." alt="" coords="1004,319,1123,344"/>
-<area shape="rect" id="Node000002" href="$vmm_8c.html#a79058902336b9774ccdf1efa90360b18" title="Translate virtual address to physical address in current address space." alt="" coords="833,181,956,207"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1038,310,1000,274,954,235,916,209,919,205,958,231,1003,270,1042,307"/>
-<area shape="rect" id="Node000024" href="$vmm_8c.html#ae21b8be99797e7a1be0d7a5b328ef934" title="Map a virtual page to a physical page in the current address space." alt="" coords="849,319,941,344"/>
-<area shape="poly" id="edge21_Node000001_Node000024" title=" " alt="" coords="991,334,941,334,941,329,991,329"/>
-<area shape="rect" id="Node000146" href="$vmm_8c.html#a8558a335feee5b72f59e28085c1716d7" title="Map a page in a specific address space." alt="" coords="643,577,753,603"/>
-<area shape="poly" id="edge30_Node000001_Node000146" title=" " alt="" coords="1035,354,719,579,716,575,1032,350"/>
-<area shape="rect" id="Node000149" href="$vmm_8c.html#a6244b5d7fe137846a4daf0e46f73cac0" title="Allocate and map a range of consecutive virtual pages." alt="" coords="611,405,785,431"/>
-<area shape="poly" id="edge35_Node000001_Node000149" title=" " alt="" coords="996,350,753,408,752,403,995,345"/>
-<area shape="rect" id="Node000151" href="$vmm_8c.html#aeaa0c698c155c448ca914e36088c2e23" title="Unmap a virtual page from the current address space." alt="" coords="841,244,949,269"/>
-<area shape="poly" id="edge40_Node000001_Node000151" title=" " alt="" coords="1020,315,923,272,925,267,1022,311"/>
-<area shape="rect" id="Node000003" href="$sys__mm_8c.html#a7da07ec899f677a888d630e40f1635c2" title=" " alt="" coords="635,156,761,181"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="819,187,761,179,762,174,820,182"/>
-<area shape="rect" id="Node000005" href="$elf_8c.html#ad6a2ec668bb3290e664ab1a581e8eaac" title=" " alt="" coords="383,355,541,380"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="857,215,786,246,736,260,696,267,658,276,612,298,598,309,589,321,580,334,564,346,538,357,536,352,561,341,576,330,585,318,594,305,609,293,656,271,695,262,735,255,784,241,855,210"/>
-<area shape="rect" id="Node000016" href="$sys__mm_8c.html#a0d76fce616e6b2bfc5a09e0fa5df3ecd" title=" " alt="" coords="380,104,544,129"/>
-<area shape="poly" id="edge9_Node000002_Node000016" title=" " alt="" coords="858,177,823,161,785,147,723,134,659,126,544,119,544,113,660,120,723,129,786,142,825,156,861,172"/>
-<area shape="rect" id="Node000017" href="$sys__misc_8c.html#a728f404e37f7caa2842ea7bea366b61e" title=" " alt="" coords="643,55,753,80"/>
-<area shape="poly" id="edge11_Node000002_Node000017" title=" " alt="" coords="871,173,832,137,784,102,742,82,744,78,787,97,835,133,874,169"/>
-<area shape="rect" id="Node000019" href="$sys__misc_8c.html#a4040fd018bf7e62a552bcdb77ba8a5b9" title=" " alt="" coords="637,5,759,31"/>
-<area shape="poly" id="edge13_Node000002_Node000019" title=" " alt="" coords="880,170,843,106,816,73,784,44,758,31,761,27,787,40,820,69,847,103,884,167"/>
-<area shape="rect" id="Node000020" href="$sys__mm_8c.html#a4f2de5317a7c9ae2d00c06fb97664e30" title=" " alt="" coords="643,307,753,332"/>
-<area shape="poly" id="edge15_Node000002_Node000020" title=" " alt="" coords="860,216,835,235,821,249,812,263,803,276,787,290,748,309,745,304,784,285,799,272,808,260,817,246,832,231,857,212"/>
-<area shape="rect" id="Node000021" href="$sys__mm_8c.html#a4a9a3125254665467fbc3e506c768b9a" title=" " alt="" coords="611,205,785,231"/>
-<area shape="poly" id="edge16_Node000002_Node000021" title=" " alt="" coords="820,206,786,210,785,205,819,200"/>
-<area shape="rect" id="Node000004" href="$sys__mm_8c.html#acad864e33862a96e5affd8f9f1003117" title=" " alt="" coords="207,180,301,205"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="621,175,301,193,301,188,621,170"/>
-<area shape="rect" id="Node000006" href="$elf_8c.html#a32d95081601786965b46c48021ed9d6f" title="Load an ELF64 executable into memory." alt="" coords="217,380,291,405"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="370,381,292,391,291,386,369,376"/>
-<area shape="rect" id="Node000015" href="$elf_8c.html#aa766915043a1a1e12b0bec3dda410d5d" title="Load an ELF64 executable streaming directly from a file descriptor." alt="" coords="207,429,301,455"/>
-<area shape="poly" id="edge7_Node000005_Node000015" title=" " alt="" coords="389,386,362,395,338,407,315,420,289,432,286,427,312,416,336,402,360,390,387,381"/>
-<area shape="rect" id="Node000007" href="$proc_8c.html#ae492ca9b3388c1829a98e7108c497153" title="Create a new process from an ELF binary." alt="" coords="5,429,147,455"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="204,409,124,432,122,427,203,404"/>
-<area shape="poly" id="edge8_Node000015_Node000007" title=" " alt="" coords="193,445,147,445,147,439,193,439"/>
-<area shape="poly" id="edge10_Node000016_Node000004" title=" " alt="" coords="406,136,362,151,285,182,283,177,360,146,405,131"/>
-<area shape="rect" id="Node000018" href="$sys__misc_8c.html#a12083668cc3022ede84483a1b6193c79" title=" " alt="" coords="419,29,505,55"/>
-<area shape="poly" id="edge12_Node000017_Node000018" title=" " alt="" coords="629,63,505,49,505,44,630,57"/>
-<area shape="poly" id="edge14_Node000019_Node000018" title=" " alt="" coords="623,28,505,40,505,35,623,23"/>
-<area shape="poly" id="edge19_Node000021_Node000004" title=" " alt="" coords="597,215,301,198,301,193,597,210"/>
-<area shape="rect" id="Node000022" href="$sys__mm_8c.html#abdac42378ec121cb3f3b48c5af03ded3" title=" " alt="" coords="371,305,553,331"/>
-<area shape="poly" id="edge17_Node000021_Node000022" title=" " alt="" coords="641,238,612,252,598,263,589,274,579,285,564,296,536,308,534,303,561,292,576,282,585,271,594,259,609,248,639,233"/>
-<area shape="rect" id="Node000023" href="$sys__mm_8c.html#a02c0e569b4291ae0b76ce7e51f2afd9f" title=" " alt="" coords="407,256,517,281"/>
-<area shape="poly" id="edge20_Node000021_Node000023" title=" " alt="" coords="625,236,518,260,516,254,624,231"/>
-<area shape="poly" id="edge18_Node000022_Node000004" title=" " alt="" coords="375,303,360,296,329,276,302,251,263,207,267,204,306,247,333,271,363,292,377,298"/>
-<area shape="poly" id="edge22_Node000024_Node000003" title=" " alt="" coords="861,312,831,284,816,259,809,237,801,216,784,196,760,183,763,178,787,192,806,213,814,235,821,257,835,280,865,308"/>
-<area shape="poly" id="edge29_Node000024_Node000020" title=" " alt="" coords="835,330,753,325,754,320,835,325"/>
-<area shape="rect" id="Node000025" href="$heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c" title="Expand heap by allocating and mapping new physical pages." alt="" coords="643,455,753,480"/>
-<area shape="poly" id="edge23_Node000024_Node000025" title=" " alt="" coords="879,357,840,402,815,426,787,446,754,460,752,455,784,441,811,421,836,398,875,353"/>
-<area shape="rect" id="Node000145" href="$sys__mm_8c.html#acc8203bee043d8868e52505da29de6c0" title=" " alt="" coords="662,356,734,381"/>
-<area shape="poly" id="edge28_Node000024_Node000145" title=" " alt="" coords="836,345,735,365,734,359,835,340"/>
-<area shape="rect" id="Node000026" href="$heap_8c.html#a7e7a6625a49b6a560a47ae7575575264" title="Initialize the kernel heap allocator." alt="" coords="421,453,503,479"/>
-<area shape="poly" id="edge24_Node000025_Node000026" title=" " alt="" coords="630,470,504,469,504,464,630,464"/>
-<area shape="rect" id="Node000028" href="$heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" title="Allocate memory from kernel heap." alt="" coords="425,503,499,528"/>
-<area shape="poly" id="edge25_Node000025_Node000028" title=" " alt="" coords="630,484,500,510,499,505,629,478"/>
-<area shape="poly" id="edge26_Node000028_Node000015" title=" " alt="" coords="411,508,360,494,278,457,280,452,362,489,412,503"/>
-<area shape="rect" id="Node000123" href="$proc_8c.html#a2b513f19f4d4b38efc0a7da4d3d7cfe5" title="Fork / clone (no threads): duplicate the calling task." alt="" coords="195,528,313,553"/>
-<area shape="poly" id="edge27_Node000028_Node000123" title=" " alt="" coords="411,524,314,536,313,531,411,519"/>
-<area shape="poly" id="edge31_Node000146_Node000007" title=" " alt="" coords="629,606,538,618,426,621,367,617,307,608,249,592,193,568,156,543,125,512,83,456,87,453,129,508,160,539,196,564,250,587,308,602,367,612,426,616,538,612,628,601"/>
-<area shape="rect" id="Node000147" href="$sys__fb_8c.html#a41553db98c294d92155a064cf8b6d4b9" title=" " alt="" coords="386,653,538,679"/>
-<area shape="poly" id="edge32_Node000146_Node000147" title=" " alt="" coords="646,610,563,637,504,656,502,651,562,631,644,604"/>
-<area shape="rect" id="Node000148" href="$vmm_8c.html#aca93d0285bf352c3551ae24b92a73744" title="Clone an address space for fork()." alt="" coords="361,552,563,577"/>
-<area shape="poly" id="edge33_Node000146_Node000148" title=" " alt="" coords="628,585,563,578,563,573,629,580"/>
-<area shape="poly" id="edge34_Node000148_Node000123" title=" " alt="" coords="347,554,314,550,314,545,348,549"/>
-<area shape="poly" id="edge39_Node000149_Node000022" title=" " alt="" coords="621,403,609,396,594,383,585,370,576,357,561,346,533,333,535,328,564,341,580,354,589,367,598,380,612,392,624,398"/>
-<area shape="rect" id="Node000150" href="$elf_8c.html#ac1396569a9a8edc3e72a606e32adfe98" title=" " alt="" coords="369,404,555,429"/>
-<area shape="poly" id="edge36_Node000149_Node000150" title=" " alt="" coords="597,420,555,420,555,415,597,415"/>
-<area shape="poly" id="edge37_Node000150_Node000006" title=" " alt="" coords="355,407,291,400,292,394,356,402"/>
-<area shape="poly" id="edge38_Node000150_Node000015" title=" " alt="" coords="355,432,302,439,301,434,355,427"/>
-<area shape="poly" id="edge41_Node000151_Node000021" title=" " alt="" coords="827,246,762,233,763,228,828,241"/>
+<area shape="rect" id="Node000001" title="Get or create next page table level." alt="" coords="936,280,1055,305"/>
+<area shape="rect" id="Node000002" href="$vmm_8c.html#a79058902336b9774ccdf1efa90360b18" title="Translate virtual address to physical address in current address space." alt="" coords="739,280,862,305"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="922,295,862,295,862,290,922,290"/>
+<area shape="rect" id="Node000023" href="$vmm_8c.html#ae21b8be99797e7a1be0d7a5b328ef934" title="Map a virtual page to a physical page in the current address space." alt="" coords="755,431,847,456"/>
+<area shape="poly" id="edge19_Node000001_Node000023" title=" " alt="" coords="968,316,820,433,817,428,965,312"/>
+<area shape="rect" id="Node000150" href="$vmm_8c.html#a8558a335feee5b72f59e28085c1716d7" title="Map a page in a specific address space." alt="" coords="517,601,628,627"/>
+<area shape="poly" id="edge27_Node000001_Node000150" title=" " alt="" coords="987,319,951,393,923,434,890,471,824,519,752,557,682,585,623,604,622,599,680,580,749,552,821,514,886,467,919,431,946,390,982,317"/>
+<area shape="rect" id="Node000154" href="$vmm_8c.html#a6244b5d7fe137846a4daf0e46f73cac0" title="Allocate and map a range of consecutive virtual pages." alt="" coords="713,132,888,157"/>
+<area shape="poly" id="edge35_Node000001_Node000154" title=" " alt="" coords="965,273,817,160,820,156,968,269"/>
+<area shape="rect" id="Node000156" href="$vmm_8c.html#aeaa0c698c155c448ca914e36088c2e23" title="Unmap a virtual page from the current address space." alt="" coords="747,57,855,83"/>
+<area shape="poly" id="edge39_Node000001_Node000156" title=" " alt="" coords="981,269,945,198,918,158,886,121,859,101,831,85,834,80,862,96,890,117,922,154,949,195,986,266"/>
+<area shape="rect" id="Node000003" href="$sys__mm_8c.html#a7da07ec899f677a888d630e40f1635c2" title=" " alt="" coords="509,431,636,456"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="783,318,734,370,702,398,667,422,637,434,635,429,664,417,699,394,730,367,779,314"/>
+<area shape="rect" id="Node000005" href="$elf_8c.html#ad6a2ec668bb3290e664ab1a581e8eaac" title=" " alt="" coords="494,181,651,207"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="767,275,720,247,664,220,630,209,632,204,666,216,722,242,770,270"/>
+<area shape="rect" id="Node000015" href="$sys__mm_8c.html#a0d76fce616e6b2bfc5a09e0fa5df3ecd" title=" " alt="" coords="249,288,413,313"/>
+<area shape="poly" id="edge7_Node000002_Node000015" title=" " alt="" coords="732,311,666,321,573,325,480,321,413,315,414,309,480,315,573,320,665,315,731,305"/>
+<area shape="rect" id="Node000016" href="$sys__misc_8c.html#a728f404e37f7caa2842ea7bea366b61e" title=" " alt="" coords="518,231,627,256"/>
+<area shape="poly" id="edge9_Node000002_Node000016" title=" " alt="" coords="728,280,627,258,628,252,729,274"/>
+<area shape="rect" id="Node000018" href="$sys__misc_8c.html#a4040fd018bf7e62a552bcdb77ba8a5b9" title=" " alt="" coords="511,280,634,305"/>
+<area shape="poly" id="edge11_Node000002_Node000018" title=" " alt="" coords="725,295,634,295,634,290,725,290"/>
+<area shape="rect" id="Node000019" href="$sys__mm_8c.html#a4f2de5317a7c9ae2d00c06fb97664e30" title=" " alt="" coords="517,381,628,407"/>
+<area shape="poly" id="edge13_Node000002_Node000019" title=" " alt="" coords="766,314,666,364,615,384,614,379,664,360,764,310"/>
+<area shape="rect" id="Node000020" href="$sys__mm_8c.html#a4a9a3125254665467fbc3e506c768b9a" title=" " alt="" coords="485,31,660,56"/>
+<area shape="poly" id="edge14_Node000002_Node000020" title=" " alt="" coords="781,270,731,201,663,121,625,86,590,58,593,54,628,82,667,117,735,198,785,267"/>
+<area shape="rect" id="Node000004" href="$sys__mm_8c.html#acad864e33862a96e5affd8f9f1003117" title=" " alt="" coords="47,185,141,211"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="496,430,435,415,367,393,296,364,229,328,190,300,154,267,104,213,108,209,158,264,193,296,232,324,298,359,369,388,437,409,497,425"/>
+<area shape="rect" id="Node000006" href="$elf_8c.html#a32d95081601786965b46c48021ed9d6f" title="Load an ELF64 executable into memory." alt="" coords="294,181,369,207"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="480,197,369,197,369,191,480,191"/>
+<area shape="rect" id="Node000007" href="$proc_8c.html#ae492ca9b3388c1829a98e7108c497153" title="Create a new process from an ELF binary." alt="" coords="23,405,165,431"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="281,203,256,210,232,223,207,243,185,267,147,320,119,370,103,406,98,404,115,367,142,317,181,264,204,240,229,218,254,206,280,198"/>
+<area shape="poly" id="edge8_Node000015_Node000004" title=" " alt="" coords="266,287,230,274,166,243,114,213,117,209,168,238,232,269,267,282"/>
+<area shape="rect" id="Node000017" href="$sys__misc_8c.html#a12083668cc3022ede84483a1b6193c79" title=" " alt="" coords="289,233,374,259"/>
+<area shape="poly" id="edge10_Node000016_Node000017" title=" " alt="" coords="504,247,374,248,374,243,504,241"/>
+<area shape="poly" id="edge12_Node000018_Node000017" title=" " alt="" coords="497,281,374,257,375,251,498,276"/>
+<area shape="poly" id="edge17_Node000020_Node000004" title=" " alt="" coords="472,48,416,53,354,62,292,76,232,96,194,117,160,141,109,187,106,183,156,137,191,112,230,92,290,71,353,56,415,47,471,42"/>
+<area shape="rect" id="Node000021" href="$sys__mm_8c.html#abdac42378ec121cb3f3b48c5af03ded3" title=" " alt="" coords="241,107,422,132"/>
+<area shape="poly" id="edge15_Node000020_Node000021" title=" " alt="" coords="519,63,374,109,372,104,518,58"/>
+<area shape="rect" id="Node000022" href="$sys__mm_8c.html#a02c0e569b4291ae0b76ce7e51f2afd9f" title=" " alt="" coords="277,5,386,31"/>
+<area shape="poly" id="edge18_Node000020_Node000022" title=" " alt="" coords="472,35,386,26,386,21,472,30"/>
+<area shape="poly" id="edge16_Node000021_Node000004" title=" " alt="" coords="280,139,134,188,132,183,278,134"/>
+<area shape="poly" id="edge20_Node000023_Node000003" title=" " alt="" coords="741,446,636,446,636,441,741,441"/>
+<area shape="poly" id="edge26_Node000023_Node000019" title=" " alt="" coords="740,433,628,408,629,403,741,428"/>
+<area shape="rect" id="Node000024" href="$heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c" title="Expand heap by allocating and mapping new physical pages." alt="" coords="518,480,627,505"/>
+<area shape="poly" id="edge21_Node000023_Node000024" title=" " alt="" coords="741,459,628,484,627,478,740,454"/>
+<area shape="rect" id="Node000149" href="$sys__mm_8c.html#acc8203bee043d8868e52505da29de6c0" title=" " alt="" coords="537,529,609,555"/>
+<area shape="poly" id="edge25_Node000023_Node000149" title=" " alt="" coords="770,466,722,494,666,520,610,538,608,532,664,516,720,489,767,461"/>
+<area shape="rect" id="Node000025" href="$heap_8c.html#a7e7a6625a49b6a560a47ae7575575264" title="Initialize the kernel heap allocator." alt="" coords="290,425,373,451"/>
+<area shape="poly" id="edge22_Node000024_Node000025" title=" " alt="" coords="504,480,372,450,373,445,505,475"/>
+<area shape="rect" id="Node000027" href="$heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" title="Allocate memory from kernel heap." alt="" coords="294,475,369,500"/>
+<area shape="poly" id="edge23_Node000024_Node000027" title=" " alt="" coords="504,494,369,491,369,485,504,488"/>
+<area shape="rect" id="Node000126" href="$proc_8c.html#a2b513f19f4d4b38efc0a7da4d3d7cfe5" title="Fork / clone (no threads): duplicate the calling task." alt="" coords="35,551,153,576"/>
+<area shape="poly" id="edge24_Node000027_Node000126" title=" " alt="" coords="282,501,231,515,128,553,126,548,230,510,280,496"/>
+<area shape="poly" id="edge31_Node000150_Node000007" title=" " alt="" coords="503,619,442,617,372,609,299,592,229,564,186,534,149,497,120,461,101,433,105,430,124,458,153,494,189,530,232,560,300,587,373,603,443,611,504,614"/>
+<area shape="rect" id="Node000078" href="$proc_8c.html#a0acb0ee4337dd7c6df34ab5c64feff50" title="Resolve a fault in a demand&#45;paged ELF segment or user stack." alt="" coords="5,701,183,727"/>
+<area shape="poly" id="edge28_Node000150_Node000078" title=" " alt="" coords="529,634,433,666,302,692,183,708,182,703,301,687,431,661,527,629"/>
+<area shape="rect" id="Node000151" href="$proc_8c.html#a2565c145687577563de2bb842d6972b8" title=" " alt="" coords="251,727,411,752"/>
+<area shape="poly" id="edge29_Node000150_Node000151" title=" " alt="" coords="546,637,495,674,433,710,382,729,380,724,431,705,492,669,543,633"/>
+<area shape="rect" id="Node000152" href="$sys__fb_8c.html#a41553db98c294d92155a064cf8b6d4b9" title=" " alt="" coords="255,524,407,549"/>
+<area shape="poly" id="edge32_Node000150_Node000152" title=" " alt="" coords="519,600,431,571,371,552,373,547,433,566,520,595"/>
+<area shape="rect" id="Node000153" href="$vmm_8c.html#aca93d0285bf352c3551ae24b92a73744" title="Clone an address space for fork()." alt="" coords="231,625,432,651"/>
+<area shape="poly" id="edge33_Node000150_Node000153" title=" " alt="" coords="504,623,432,631,432,625,503,618"/>
+<area shape="poly" id="edge30_Node000151_Node000078" title=" " alt="" coords="237,732,183,726,183,721,238,727"/>
+<area shape="poly" id="edge34_Node000153_Node000126" title=" " alt="" coords="276,624,134,579,136,573,278,619"/>
+<area shape="poly" id="edge38_Node000154_Node000021" title=" " alt="" coords="731,132,665,122,538,116,422,117,422,112,538,111,666,117,732,127"/>
+<area shape="rect" id="Node000155" href="$elf_8c.html#ac1396569a9a8edc3e72a606e32adfe98" title=" " alt="" coords="480,132,665,157"/>
+<area shape="poly" id="edge36_Node000154_Node000155" title=" " alt="" coords="699,147,665,147,665,142,699,142"/>
+<area shape="poly" id="edge37_Node000155_Node000006" title=" " alt="" coords="497,163,369,189,368,184,496,158"/>
+<area shape="poly" id="edge40_Node000156_Node000020" title=" " alt="" coords="732,65,660,56,660,51,733,59"/>
 </map>

@@ -30,5 +30,5 @@ var searchData=
   ['key_5fup_27',['key_up',['../dg__alcor_8c.html#a1c650232521010da69bb82f93ebcd495',1,'dg_alcor.c']]],
   ['key_5fuse_28',['key_use',['../dg__alcor_8c.html#a94e5c87bbde58789a6efeb459bc96d01',1,'dg_alcor.c']]],
   ['kind_29',['kind',['../structtok__t.html#a84a9c379c62de086ca8f4352a92441a5',1,'tok_t::kind'],['../structredir.html#aa797fb6cbbad82ee0ace87ab255964b7',1,'redir::kind'],['../structast__node.html#afb64ca4d6db262227e9cd149d05b3f00',1,'ast_node::kind'],['../structvfs__oft__entry__t.html#a1b6aab745262011858365fdaac4f0d73',1,'vfs_oft_entry_t::kind']]],
-  ['kranges_30',['kRanges',['../user_2apps_2shell_2platform_2atlas_8c.html#a7bf5aeef84ea547c8e7bbbe305c5d567',1,'atlas.c']]]
+  ['kranges_30',['kRanges',['../user_2apps_2shell_2platform_2atlas_8c.html#a2a1f503f3f5e040217ac6ee939fb6796',1,'atlas.c']]]
 ];

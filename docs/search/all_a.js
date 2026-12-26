@@ -114,7 +114,7 @@ var searchData=
   ['kmalloc_111',['kmalloc',['../heap_8h.html#ad228097e37d00d3d57eae3f5f44bc9eb',1,'kmalloc(u64 size):&#160;heap.c'],['../heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb',1,'kmalloc(u64 size):&#160;heap.c']]],
   ['kmemcpy_112',['kmemcpy',['../kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4',1,'kmemcpy(void *dst, const void *src, u64 n):&#160;kstdlib.c'],['../kstdlib_8h.html#a54804dde5f7917f0dffa2b2d15229fa4',1,'kmemcpy(void *dst, const void *src, u64 n):&#160;kstdlib.c']]],
   ['kmemset_113',['kmemset',['../kstdlib_8c.html#a53f4ad004ca51ec3d2aa9dbe906a23c0',1,'kmemset(void *dst, int val, u64 n):&#160;kstdlib.c'],['../kstdlib_8h.html#a53f4ad004ca51ec3d2aa9dbe906a23c0',1,'kmemset(void *dst, int val, u64 n):&#160;kstdlib.c']]],
-  ['kranges_114',['kRanges',['../user_2apps_2shell_2platform_2atlas_8c.html#a7bf5aeef84ea547c8e7bbbe305c5d567',1,'atlas.c']]],
+  ['kranges_114',['kRanges',['../user_2apps_2shell_2platform_2atlas_8c.html#a2a1f503f3f5e040217ac6ee939fb6796',1,'atlas.c']]],
   ['krealloc_115',['krealloc',['../heap_8c.html#a0b322937da07dbce348b90ac2952b1d4',1,'krealloc(void *ptr, u64 new_size):&#160;heap.c'],['../heap_8h.html#a0b322937da07dbce348b90ac2952b1d4',1,'krealloc(void *ptr, u64 new_size):&#160;heap.c']]],
   ['kstdlib_2ec_116',['kstdlib.c',['../kstdlib_8c.html',1,'']]],
   ['kstdlib_2eh_117',['kstdlib.h',['../kstdlib_8h.html',1,'']]],

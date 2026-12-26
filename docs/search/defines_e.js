@@ -110,6 +110,5 @@ var searchData=
   ['pt_5fnull_107',['PT_NULL',['../elf_8h.html#a854729c1dc4623abeaeb765a1b745012',1,'elf.h']]],
   ['pt_5fphdr_108',['PT_PHDR',['../elf_8h.html#a58ff00be749ca4000074f9b9066a1056',1,'elf.h']]],
   ['pt_5fshlib_109',['PT_SHLIB',['../elf_8h.html#abff9f38fd394e09e60f5640550a23e46',1,'elf.h']]],
-  ['pt_5ftls_110',['PT_TLS',['../elf_8h.html#a9754ced0bafacecea425b892fb796a57',1,'elf.h']]],
-  ['push_5faux_111',['PUSH_AUX',['../proc_8c.html#a0c1145da1d71175054224af007ab183d',1,'proc.c']]]
+  ['pt_5ftls_110',['PT_TLS',['../elf_8h.html#a9754ced0bafacecea425b892fb796a57',1,'elf.h']]]
 ];

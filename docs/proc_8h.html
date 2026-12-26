@@ -142,6 +142,8 @@ Macros</h2></td></tr>
 Typedefs</h2></td></tr>
 <tr class="memitem:ab88d5d2d07b3f7e4419bb63165bb65fe" id="r_ab88d5d2d07b3f7e4419bb63165bb65fe"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structsyscall__frame.html">syscall_frame</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a></td></tr>
 <tr class="separator:ab88d5d2d07b3f7e4419bb63165bb65fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff7d513701a4cbe7d48bb7ecf2cb3d06" id="r_aff7d513701a4cbe7d48bb7ecf2cb3d06"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structelf__image.html">elf_image</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a></td></tr>
+<tr class="separator:aff7d513701a4cbe7d48bb7ecf2cb3d06"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a410389226d852146a969a8bca7b175ff" id="r_a410389226d852146a969a8bca7b175ff"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structproc.html">proc</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a></td></tr>
 <tr class="memdesc:a410389226d852146a969a8bca7b175ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process Control Block.  <br /></td></tr>
 <tr class="separator:a410389226d852146a969a8bca7b175ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -183,6 +185,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a5860343a3cab699fd674ef9dc96a859f" id="r_a5860343a3cab699fd674ef9dc96a859f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a5860343a3cab699fd674ef9dc96a859f">proc_exit</a> (<a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> code) <a class="el" href="struct____attribute____.html">__attribute__</a>((noreturn))</td></tr>
 <tr class="memdesc:a5860343a3cab699fd674ef9dc96a859f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exit the current process with the given exit code.  <br /></td></tr>
 <tr class="separator:a5860343a3cab699fd674ef9dc96a859f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0acb0ee4337dd7c6df34ab5c64feff50" id="r_a0acb0ee4337dd7c6df34ab5c64feff50"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a0acb0ee4337dd7c6df34ab5c64feff50">proc_handle_page_fault</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> address, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> error_code)</td></tr>
+<tr class="memdesc:a0acb0ee4337dd7c6df34ab5c64feff50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve a fault in a demand-paged ELF segment or user stack.  <br /></td></tr>
+<tr class="separator:a0acb0ee4337dd7c6df34ab5c64feff50"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6a505a763018bb704b23f24074faf131" id="r_a6a505a763018bb704b23f24074faf131"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a6a505a763018bb704b23f24074faf131">proc_wait</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pid)</td></tr>
 <tr class="memdesc:a6a505a763018bb704b23f24074faf131"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wait for a child process to exit.  <br /></td></tr>
 <tr class="separator:a6a505a763018bb704b23f24074faf131"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -374,6 +379,20 @@ Functions</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Typedef Documentation</h2>
+<a id="aff7d513701a4cbe7d48bb7ecf2cb3d06" name="aff7d513701a4cbe7d48bb7ecf2cb3d06"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aff7d513701a4cbe7d48bb7ecf2cb3d06">&#9670;&#160;</a></span>elf_image_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">typedef struct <a class="el" href="structelf__image.html">elf_image</a> <a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a410389226d852146a969a8bca7b175ff" name="a410389226d852146a969a8bca7b175ff"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a410389226d852146a969a8bca7b175ff">&#9670;&#160;</a></span>proc_t</h2>
 
@@ -827,6 +846,46 @@ Here is the caller graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a83048efe1b9806dbf8041cf77680cae6_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a0acb0ee4337dd7c6df34ab5c64feff50" name="a0acb0ee4337dd7c6df34ab5c64feff50"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0acb0ee4337dd7c6df34ab5c64feff50">&#9670;&#160;</a></span>proc_handle_page_fault()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">bool proc_handle_page_fault </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>address</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>error_code</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Resolve a fault in a demand-paged ELF segment or user stack. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a0acb0ee4337dd7c6df34ab5c64feff50_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a0acb0ee4337dd7c6df34ab5c64feff50_icgraph.svg" width="384" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

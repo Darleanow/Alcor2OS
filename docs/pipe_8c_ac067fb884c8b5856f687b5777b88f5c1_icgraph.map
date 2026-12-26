@@ -1,19 +1,15 @@
 <map id="pipe_read_obj" name="pipe_read_obj">
-<area shape="rect" id="Node000001" title="Read up to count bytes from the pipe&#39;s read end." alt="" coords="533,80,647,105"/>
-<area shape="rect" id="Node000002" href="$vfs_8c.html#aa43ccf694fc49a889902be97e38e32db" title="Read up to count bytes from fd into buf." alt="" coords="407,80,485,105"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="520,95,486,95,486,90,520,90"/>
-<area shape="rect" id="Node000003" href="$elf_8c.html#aa766915043a1a1e12b0bec3dda410d5d" title="Load an ELF64 executable streaming directly from a file descriptor." alt="" coords="229,5,324,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="413,75,358,44,323,32,325,27,360,40,416,70"/>
-<area shape="rect" id="Node000012" href="$sys__mm_8c.html#a0d76fce616e6b2bfc5a09e0fa5df3ecd" title=" " alt="" coords="195,55,359,80"/>
-<area shape="poly" id="edge4_Node000002_Node000012" title=" " alt="" coords="393,87,358,82,359,77,394,82"/>
-<area shape="rect" id="Node000014" href="$sys__fs_8c.html#ac897a1cc4c3feace952df07d7cc30a63" title="Read count bytes from fd at absolute offset without moving the seek position." alt="" coords="225,104,329,129"/>
-<area shape="poly" id="edge6_Node000002_Node000014" title=" " alt="" coords="393,103,329,112,328,107,392,97"/>
-<area shape="rect" id="Node000015" href="$sys__io_8c.html#a1f6826ad0dba19ec47987621a296de79" title="Read up to count bytes from fd into buf." alt="" coords="237,153,317,179"/>
-<area shape="poly" id="edge7_Node000002_Node000015" title=" " alt="" coords="414,115,360,143,318,158,316,153,358,138,411,110"/>
-<area shape="rect" id="Node000004" href="$proc_8c.html#ae492ca9b3388c1829a98e7108c497153" title="Create a new process from an ELF binary." alt="" coords="5,5,147,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="215,21,147,21,147,15,215,15"/>
-<area shape="rect" id="Node000013" href="$sys__mm_8c.html#acad864e33862a96e5affd8f9f1003117" title=" " alt="" coords="29,55,123,80"/>
-<area shape="poly" id="edge5_Node000012_Node000013" title=" " alt="" coords="180,70,123,70,123,65,180,65"/>
-<area shape="rect" id="Node000016" href="$sys__io_8c.html#a49f67f2278c6d9a40498ca66aa099919" title=" " alt="" coords="32,153,120,179"/>
-<area shape="poly" id="edge8_Node000015_Node000016" title=" " alt="" coords="223,169,120,169,120,163,223,163"/>
+<area shape="rect" id="Node000001" title="Read up to count bytes from the pipe&#39;s read end." alt="" coords="485,55,599,80"/>
+<area shape="rect" id="Node000002" href="$vfs_8c.html#aa43ccf694fc49a889902be97e38e32db" title="Read up to count bytes from fd into buf." alt="" coords="359,55,437,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="472,70,438,70,438,65,472,65"/>
+<area shape="rect" id="Node000003" href="$sys__mm_8c.html#a0d76fce616e6b2bfc5a09e0fa5df3ecd" title=" " alt="" coords="147,5,311,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="345,55,273,33,274,28,346,50"/>
+<area shape="rect" id="Node000005" href="$sys__fs_8c.html#ac897a1cc4c3feace952df07d7cc30a63" title="Read count bytes from fd at absolute offset without moving the seek position." alt="" coords="177,55,281,80"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="345,70,281,70,281,65,345,65"/>
+<area shape="rect" id="Node000006" href="$sys__io_8c.html#a1f6826ad0dba19ec47987621a296de79" title="Read up to count bytes from fd into buf." alt="" coords="189,104,269,129"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="346,85,270,108,268,103,345,80"/>
+<area shape="rect" id="Node000004" href="$sys__mm_8c.html#acad864e33862a96e5affd8f9f1003117" title=" " alt="" coords="5,5,99,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="133,21,99,21,99,15,133,15"/>
+<area shape="rect" id="Node000007" href="$sys__io_8c.html#a49f67f2278c6d9a40498ca66aa099919" title=" " alt="" coords="8,104,96,129"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="175,119,97,119,97,114,175,114"/>
 </map>

@@ -1,10 +1,16 @@
 <map id="proc" name="proc">
-<area shape="rect" id="Node000001" title="Process Control Block." alt="" coords="162,93,213,119"/>
-<area shape="poly" id="edge4_Node000001_Node000001" title=" " alt="" coords="227,96,235,99,239,106,230,115,213,116,213,111,228,110,234,106,232,103,225,101"/>
-<area shape="rect" id="Node000002" href="$structk__sigaction__t.html" title="Kernel&#45;side sigaction (Linux x86_64 ABI compatible)." alt="" coords="5,5,113,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,40,106,67,134,83,163,94,161,99,132,88,103,71,74,44"/>
-<area shape="rect" id="Node000003" href="$structk__termios__t.html" title="Kernel mirror of musl&#39;s struct termios." alt="" coords="138,5,237,31"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="190,45,190,93,185,93,185,45"/>
-<area shape="rect" id="Node000004" href="$structsyscall__frame.html" title="Saved registers on syscall entry (x86_64 System V layout)." alt="" coords="261,5,375,31"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="293,41,249,72,209,96,206,91,246,67,290,37"/>
+<area shape="rect" id="Node000001" title="Process Control Block." alt="" coords="286,181,337,207"/>
+<area shape="poly" id="edge7_Node000001_Node000001" title=" " alt="" coords="351,184,359,187,363,194,354,203,337,204,337,199,352,198,358,194,356,191,349,189"/>
+<area shape="rect" id="Node000002" href="$structelf__image.html" title=" " alt="" coords="83,93,169,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="148,126,186,155,238,175,286,186,285,191,237,180,183,160,144,130"/>
+<area shape="rect" id="Node000003" href="$structvfs__file__ref.html" title=" " alt="" coords="5,5,100,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="73,39,118,91,114,95,69,43"/>
+<area shape="rect" id="Node000004" href="$structelf__load__segment__t.html" title=" " alt="" coords="124,5,275,31"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="183,43,138,95,134,91,179,39"/>
+<area shape="rect" id="Node000005" href="$structk__sigaction__t.html" title="Kernel&#45;side sigaction (Linux x86_64 ABI compatible)." alt="" coords="193,93,301,119"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="258,131,271,156,296,179,292,183,267,159,253,133"/>
+<area shape="rect" id="Node000006" href="$structk__termios__t.html" title="Kernel mirror of musl&#39;s struct termios." alt="" coords="326,93,425,119"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="365,133,348,159,326,183,322,179,344,156,361,130"/>
+<area shape="rect" id="Node000007" href="$structsyscall__frame.html" title="Saved registers on syscall entry (x86_64 System V layout)." alt="" coords="449,93,563,119"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="477,128,416,160,338,188,336,183,414,155,475,123"/>
 </map>

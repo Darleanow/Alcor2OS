@@ -101,6 +101,8 @@ Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvfs__mount__t.html">vfs_mount_t</a></td></tr>
 <tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Internal mount point descriptor.  <a href="structvfs__mount__t.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvfs__file__ref.html">vfs_file_ref</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
@@ -167,6 +169,21 @@ Functions</h2></td></tr>
 <tr class="memitem:a35821b0927b2703fc2b521bc5eab8a1a" id="r_a35821b0927b2703fc2b521bc5eab8a1a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vfs_8c.html#a35821b0927b2703fc2b521bc5eab8a1a">vfs_fstat</a> (<a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> fd, <a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *st)</td></tr>
 <tr class="memdesc:a35821b0927b2703fc2b521bc5eab8a1a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stat an open file descriptor, returning synthetic metadata for pipes.  <br /></td></tr>
 <tr class="separator:a35821b0927b2703fc2b521bc5eab8a1a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a535fa5cdb651c9fb2a3e424002be78fe" id="r_a535fa5cdb651c9fb2a3e424002be78fe"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structvfs__oft__entry__t.html">vfs_oft_entry_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vfs_8c.html#a535fa5cdb651c9fb2a3e424002be78fe">vfs_file_ref_entry</a> (const <a class="el" href="vfs_8h.html#a67140395a336d69db44770e99b6b9d22">vfs_file_ref_t</a> *ref)</td></tr>
+<tr class="separator:a535fa5cdb651c9fb2a3e424002be78fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9d273b9614b62f2b28bd11e2b3907157" id="r_a9d273b9614b62f2b28bd11e2b3907157"><td class="memItemLeft" align="right" valign="top"><a class="el" href="vfs_8h.html#a67140395a336d69db44770e99b6b9d22">vfs_file_ref_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vfs_8c.html#a9d273b9614b62f2b28bd11e2b3907157">vfs_file_ref_create</a> (<a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> fd)</td></tr>
+<tr class="memdesc:a9d273b9614b62f2b28bd11e2b3907157"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retain a regular file independently of its process descriptor.  <br /></td></tr>
+<tr class="separator:a9d273b9614b62f2b28bd11e2b3907157"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4eaf7047f45f0f4c829b87360a781ba5" id="r_a4eaf7047f45f0f4c829b87360a781ba5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vfs_8c.html#a4eaf7047f45f0f4c829b87360a781ba5">vfs_file_ref_release</a> (<a class="el" href="vfs_8h.html#a67140395a336d69db44770e99b6b9d22">vfs_file_ref_t</a> *ref)</td></tr>
+<tr class="separator:a4eaf7047f45f0f4c829b87360a781ba5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af264a718538af978321f31583ed1f29d" id="r_af264a718538af978321f31583ed1f29d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vfs_8c.html#af264a718538af978321f31583ed1f29d">vfs_file_ref_read_at</a> (<a class="el" href="vfs_8h.html#a67140395a336d69db44770e99b6b9d22">vfs_file_ref_t</a> *ref, void *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> count, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> offset)</td></tr>
+<tr class="separator:af264a718538af978321f31583ed1f29d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac707b9bad3a77156e5d6e11c0cf319a7" id="r_ac707b9bad3a77156e5d6e11c0cf319a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vfs_8c.html#ac707b9bad3a77156e5d6e11c0cf319a7">vfs_file_ref_stat</a> (<a class="el" href="vfs_8h.html#a67140395a336d69db44770e99b6b9d22">vfs_file_ref_t</a> *ref, <a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *st)</td></tr>
+<tr class="separator:ac707b9bad3a77156e5d6e11c0cf319a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a729d881044fefaec6cda85498cca8bb6" id="r_a729d881044fefaec6cda85498cca8bb6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vfs_8c.html#a729d881044fefaec6cda85498cca8bb6">vfs_file_ref_mount_id</a> (const <a class="el" href="vfs_8h.html#a67140395a336d69db44770e99b6b9d22">vfs_file_ref_t</a> *ref)</td></tr>
+<tr class="separator:a729d881044fefaec6cda85498cca8bb6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51ccaf427e539dc7eb8209f8dceb8a45" id="r_a51ccaf427e539dc7eb8209f8dceb8a45"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vfs_8c.html#a51ccaf427e539dc7eb8209f8dceb8a45">vfs_set_file_cache_invalidator</a> (<a class="el" href="vfs_8h.html#af50163bd372f3e2e29c75457f2f1597c">vfs_file_cache_invalidate_fn</a> invalidate)</td></tr>
+<tr class="separator:a51ccaf427e539dc7eb8209f8dceb8a45"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a01c1203977d3bd65619c0c17a45fa5d1" id="r_a01c1203977d3bd65619c0c17a45fa5d1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vfs_8c.html#a01c1203977d3bd65619c0c17a45fa5d1">vfs_mkdir</a> (const char *path)</td></tr>
 <tr class="memdesc:a01c1203977d3bd65619c0c17a45fa5d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a directory at <code>path</code> via the responsible driver.  <br /></td></tr>
 <tr class="separator:a01c1203977d3bd65619c0c17a45fa5d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -246,6 +263,10 @@ Variables</h2></td></tr>
 <tr class="separator:a15a4966522276a4d4155236843d433da"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:adf304effb996f8ff83f8c454d199b64f" id="r_adf304effb996f8ff83f8c454d199b64f"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structvfs__oft__entry__t.html">vfs_oft_entry_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vfs_8c.html#adf304effb996f8ff83f8c454d199b64f">oft</a> [<a class="el" href="vfs_8c.html#ac239aa5554a3d3c50934ed97978f92ad">VFS_MAX_OFT</a>]</td></tr>
 <tr class="separator:adf304effb996f8ff83f8c454d199b64f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab9698f1a1d6b6f583d907947c895a8f9" id="r_ab9698f1a1d6b6f583d907947c895a8f9"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vfs_8c.html#ab9698f1a1d6b6f583d907947c895a8f9">next_mount_id</a> = 1</td></tr>
+<tr class="separator:ab9698f1a1d6b6f583d907947c895a8f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a62f1c95d99b5262820d515ba9b721b59" id="r_a62f1c95d99b5262820d515ba9b721b59"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="vfs_8h.html#af50163bd372f3e2e29c75457f2f1597c">vfs_file_cache_invalidate_fn</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vfs_8c.html#a62f1c95d99b5262820d515ba9b721b59">file_cache_invalidator</a></td></tr>
+<tr class="separator:a62f1c95d99b5262820d515ba9b721b59"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a03dcf837c59f5f04150c6e68b40ec975" id="r_a03dcf837c59f5f04150c6e68b40ec975"><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="structfs__type__t.html">fs_type_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vfs_8c.html#a03dcf837c59f5f04150c6e68b40ec975">fs_registry</a> [8]</td></tr>
 <tr class="separator:a03dcf837c59f5f04150c6e68b40ec975"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a80cbce3dff13b19f92c13b7207f81f2c" id="r_a80cbce3dff13b19f92c13b7207f81f2c"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vfs_8c.html#a80cbce3dff13b19f92c13b7207f81f2c">fs_registry_count</a> = 0</td></tr>
@@ -566,6 +587,213 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="vfs_8c_a6bcb1fe4944bfb99bfdb8bf7f325b703_icgraph.svg" width="586" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a9d273b9614b62f2b28bd11e2b3907157" name="a9d273b9614b62f2b28bd11e2b3907157"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9d273b9614b62f2b28bd11e2b3907157">&#9670;&#160;</a></span>vfs_file_ref_create()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="vfs_8h.html#a67140395a336d69db44770e99b6b9d22">vfs_file_ref_t</a> * vfs_file_ref_create </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td>
+          <td class="paramname"><em>fd</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Retain a regular file independently of its process descriptor. </p>
+<p>The reference remains readable after the original fd is closed and is suitable for deferred executable-page reads. Release the returned reference exactly once with <a class="el" href="vfs_8c.html#a4eaf7047f45f0f4c829b87360a781ba5">vfs_file_ref_release</a>.</p>
+<dl class="section return"><dt>Returns</dt><dd>An owned reference, or <code>NULL</code> if the fd is invalid or allocation fails. </dd></dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vfs_8c_a9d273b9614b62f2b28bd11e2b3907157_cgraph.svg" width="100%" height="438"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vfs_8c_a9d273b9614b62f2b28bd11e2b3907157_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a535fa5cdb651c9fb2a3e424002be78fe" name="a535fa5cdb651c9fb2a3e424002be78fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a535fa5cdb651c9fb2a3e424002be78fe">&#9670;&#160;</a></span>vfs_file_ref_entry()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static <a class="el" href="structvfs__oft__entry__t.html">vfs_oft_entry_t</a> * vfs_file_ref_entry </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="vfs_8h.html#a67140395a336d69db44770e99b6b9d22">vfs_file_ref_t</a> *&#160;</td>
+          <td class="paramname"><em>ref</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vfs_8c_a535fa5cdb651c9fb2a3e424002be78fe_icgraph.svg" width="100%" height="420"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a729d881044fefaec6cda85498cca8bb6" name="a729d881044fefaec6cda85498cca8bb6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a729d881044fefaec6cda85498cca8bb6">&#9670;&#160;</a></span>vfs_file_ref_mount_id()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> vfs_file_ref_mount_id </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="vfs_8h.html#a67140395a336d69db44770e99b6b9d22">vfs_file_ref_t</a> *&#160;</td>
+          <td class="paramname"><em>ref</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="vfs_8c_a729d881044fefaec6cda85498cca8bb6_cgraph.svg" width="356" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vfs_8c_a729d881044fefaec6cda85498cca8bb6_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="af264a718538af978321f31583ed1f29d" name="af264a718538af978321f31583ed1f29d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af264a718538af978321f31583ed1f29d">&#9670;&#160;</a></span>vfs_file_ref_read_at()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> vfs_file_ref_read_at </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="vfs_8h.html#a67140395a336d69db44770e99b6b9d22">vfs_file_ref_t</a> *&#160;</td>
+          <td class="paramname"><em>ref</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">void *&#160;</td>
+          <td class="paramname"><em>buf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>count</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>offset</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="vfs_8c_af264a718538af978321f31583ed1f29d_cgraph.svg" width="344" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vfs_8c_af264a718538af978321f31583ed1f29d_icgraph.svg" width="100%" height="401"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a4eaf7047f45f0f4c829b87360a781ba5" name="a4eaf7047f45f0f4c829b87360a781ba5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4eaf7047f45f0f4c829b87360a781ba5">&#9670;&#160;</a></span>vfs_file_ref_release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vfs_file_ref_release </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="vfs_8h.html#a67140395a336d69db44770e99b6b9d22">vfs_file_ref_t</a> *&#160;</td>
+          <td class="paramname"><em>ref</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vfs_8c_a4eaf7047f45f0f4c829b87360a781ba5_cgraph.svg" width="100%" height="438"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vfs_8c_a4eaf7047f45f0f4c829b87360a781ba5_icgraph.svg" width="100%" height="477"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ac707b9bad3a77156e5d6e11c0cf319a7" name="ac707b9bad3a77156e5d6e11c0cf319a7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac707b9bad3a77156e5d6e11c0cf319a7">&#9670;&#160;</a></span>vfs_file_ref_stat()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> vfs_file_ref_stat </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="vfs_8h.html#a67140395a336d69db44770e99b6b9d22">vfs_file_ref_t</a> *&#160;</td>
+          <td class="paramname"><em>ref</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *&#160;</td>
+          <td class="paramname"><em>st</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="vfs_8c_ac707b9bad3a77156e5d6e11c0cf319a7_cgraph.svg" width="320" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vfs_8c_ac707b9bad3a77156e5d6e11c0cf319a7_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1198,7 +1426,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="vfs_8c_aa6ae139c297636a7f4ab9c9980b856e1_icgraph.svg" width="631" height="258"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vfs_8c_aa6ae139c297636a7f4ab9c9980b856e1_icgraph.svg" width="100%" height="549"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1476,7 +1704,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vfs_8c_aa43ccf694fc49a889902be97e38e32db_icgraph.svg" width="100%" height="456"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="vfs_8c_aa43ccf694fc49a889902be97e38e32db_icgraph.svg" width="443" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1673,7 +1901,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vfs_8c_aa33cf8868e6f6f052627be5ea9e75a15_icgraph.svg" width="100%" height="493"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="vfs_8c_aa33cf8868e6f6f052627be5ea9e75a15_icgraph.svg" width="444" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1752,6 +1980,29 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="vfs_8c_ada46d60f30b8d948b3d2c6892ce9b9cf_icgraph.svg" width="650" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a51ccaf427e539dc7eb8209f8dceb8a45" name="a51ccaf427e539dc7eb8209f8dceb8a45"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51ccaf427e539dc7eb8209f8dceb8a45">&#9670;&#160;</a></span>vfs_set_file_cache_invalidator()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void vfs_set_file_cache_invalidator </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="vfs_8h.html#af50163bd372f3e2e29c75457f2f1597c">vfs_file_cache_invalidate_fn</a>&#160;</td>
+          <td class="paramname"><em>invalidate</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="vfs_8c_a51ccaf427e539dc7eb8209f8dceb8a45_icgraph.svg" width="355" height="51"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1917,6 +2168,28 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <h2 class="groupheader">Variable Documentation</h2>
+<a id="a62f1c95d99b5262820d515ba9b721b59" name="a62f1c95d99b5262820d515ba9b721b59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62f1c95d99b5262820d515ba9b721b59">&#9670;&#160;</a></span>file_cache_invalidator</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="vfs_8h.html#af50163bd372f3e2e29c75457f2f1597c">vfs_file_cache_invalidate_fn</a> file_cache_invalidator</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a03dcf837c59f5f04150c6e68b40ec975" name="a03dcf837c59f5f04150c6e68b40ec975"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a03dcf837c59f5f04150c6e68b40ec975">&#9670;&#160;</a></span>fs_registry</h2>
 
@@ -1972,6 +2245,28 @@ Here is the caller graph for this function:</div>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="structvfs__mount__t.html">vfs_mount_t</a> mounts[<a class="el" href="vfs_8c.html#ab24097d7de8f991cb21c138576c07d04">VFS_MAX_MOUNTS</a>]</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab9698f1a1d6b6f583d907947c895a8f9" name="ab9698f1a1d6b6f583d907947c895a8f9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9698f1a1d6b6f583d907947c895a8f9">&#9670;&#160;</a></span>next_mount_id</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> next_mount_id = 1</td>
         </tr>
       </table>
   </td>
