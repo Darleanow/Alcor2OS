@@ -82,7 +82,11 @@ static i64 dummy_readdir(fs_handle_t fh, u64 offset, char *name, vfs_stat_t *st)
   return g_readdir_ret;
 }
 
-static void dummy_close(fs_handle_t fh) { (void)fh; }
+static int g_close_calls;
+static void dummy_close(fs_handle_t fh) {
+  (void)fh;
+  g_close_calls++;
+}
 
 static int g_read_calls = -1; /* -1 = unlimited; >=0 = calls remaining */
 static i64 dummy_read(fs_handle_t fh, void *buf, u64 count, u64 offset) {
@@ -122,7 +126,18 @@ static i64 dummy_fstat(fs_handle_t fh, vfs_stat_t *st) {
   kzero(st, sizeof(*st));
   st->type = g_stat_type;
   st->size = g_stat_size ? g_stat_size : 1024;
+  st->dev = 3;
+  st->ino = 42;
   return 0;
+}
+
+static u32 g_invalidate_calls;
+static u64 g_invalidated_mount;
+static u64 g_invalidated_ino;
+static void test_cache_invalidator(u64 mount_id, u64 ino) {
+  g_invalidate_calls++;
+  g_invalidated_mount = mount_id;
+  g_invalidated_ino = ino;
 }
 
 static i64 dummy_mkdir(void *fs_data, const char *path) {
@@ -225,6 +240,10 @@ static int setup_vfs(void **state) {
   g_open_fail_after = -1;
   g_open_call_count = 0;
   g_fstat_fail  = false;
+  g_close_calls       = 0;
+  g_invalidate_calls  = 0;
+  g_invalidated_mount = 0;
+  g_invalidated_ino   = 0;
   memset(g_last_rel_path, 0, sizeof(g_last_rel_path));
   memset(g_readlink_buf, 0, sizeof(g_readlink_buf));
   return 0;
@@ -381,6 +400,46 @@ static void vfs_open_cloexec_flag(void **state) {
   vfs_mount("dev", "/", "dummy");
   i64 fd = vfs_open("/foo", O_CLOEXEC);
   assert_int_equal(g_proc.fd_cloexec[fd], 1);
+}
+
+static void vfs_file_ref_survives_fd_close(void **state) {
+  (void)state;
+  g_stat_type = VFS_FILE;
+  i64 fd = vfs_open("/executable", O_RDONLY);
+  assert_true(fd >= 3);
+  i32 oft_idx = g_proc.fds[fd];
+  vfs_file_ref_t *ref = vfs_file_ref_create(fd);
+  assert_non_null(ref);
+  assert_int_equal(vfs_seek(fd, 17, SEEK_SET), 17);
+
+  char data[8];
+  assert_int_equal(vfs_file_ref_read_at(ref, data, sizeof(data), 5), 8);
+  assert_int_equal(oft[oft_idx].offset, 17);
+  assert_int_equal(vfs_close(fd), 0);
+  assert_true(oft[oft_idx].in_use);
+  assert_int_equal(g_close_calls, 0);
+  assert_int_equal(vfs_file_ref_read_at(ref, data, sizeof(data), 9), 8);
+
+  vfs_file_ref_release(ref);
+  assert_false(oft[oft_idx].in_use);
+  assert_int_equal(g_close_calls, 1);
+}
+
+static void vfs_file_writes_and_truncates_invalidate_cache(void **state) {
+  (void)state;
+  g_stat_type = VFS_FILE;
+  vfs_set_file_cache_invalidator(test_cache_invalidator);
+  i64 fd = vfs_open("/executable", O_WRONLY | O_TRUNC);
+  assert_true(fd >= 3);
+  assert_int_equal(g_invalidate_calls, 1);
+  assert_true(g_invalidated_mount != 0);
+  assert_int_equal(g_invalidated_ino, 42);
+
+  char byte = 'x';
+  assert_int_equal(vfs_write(fd, &byte, 1), 1);
+  assert_int_equal(g_invalidate_calls, 2);
+  assert_int_equal(vfs_ftruncate(fd, 0), 0);
+  assert_int_equal(g_invalidate_calls, 3);
 }
 
 static void vfs_read_advances_offset(void **state) {
@@ -1411,6 +1470,10 @@ int main(void) {
       cmocka_unit_test_setup(vfs_open_allocates_fd, setup_vfs),
       cmocka_unit_test_setup(vfs_open_allocates_oft, setup_vfs),
       cmocka_unit_test_setup(vfs_open_cloexec_flag, setup_vfs),
+      cmocka_unit_test_setup(vfs_file_ref_survives_fd_close, setup_vfs),
+      cmocka_unit_test_setup(
+          vfs_file_writes_and_truncates_invalidate_cache, setup_vfs
+      ),
       cmocka_unit_test_setup(vfs_proc_close_cloexec_fds_closes_only_cloexec, setup_vfs),
       cmocka_unit_test_setup(vfs_proc_inherit_fds_copies_and_retains, setup_vfs),
       cmocka_unit_test_setup(vfs_proc_init_fds_sets_all_to_minus_one, setup_vfs),
