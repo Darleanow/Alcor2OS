@@ -11,6 +11,30 @@
 
 #include <alcor2/types.h>
 
+typedef struct vfs_file_ref vfs_file_ref_t;
+
+#define ELF_MAX_LOAD_SEGMENTS 64
+
+typedef struct
+{
+  u64 vaddr;
+  u64 memsz;
+  u64 filesz;
+  u64 file_offset;
+  u32 flags;
+} elf_load_segment_t;
+
+typedef struct elf_image
+{
+  vfs_file_ref_t    *file;
+  u64                mount_id;
+  u64                ino;
+  u64                file_size;
+  u32                refcount;
+  u16                segment_count;
+  elf_load_segment_t segments[ELF_MAX_LOAD_SEGMENTS];
+} elf_image_t;
+
 /** @brief ELF magic number (\x7FELF in little-endian). */
 #define ELF_MAGIC 0x464C457F
 
@@ -152,16 +176,19 @@ int elf_load(const void *data, u64 size, elf_info_t *info);
 /**
  * @brief Load an ELF64 executable streaming directly from a file descriptor.
  *
- * Reads the ELF header and program headers with small stack/heap allocations,
- * then reads each PT_LOAD segment directly into HHDM-mapped physical pages.
- * No intermediate 87MB kernel buffer is needed — O(1) kernel memory overhead.
+ * Reads and validates the ELF header and program headers, then retains the
+ * executable file and its PT_LOAD metadata for demand paging.
  *
- * @param fd   Open file descriptor positioned anywhere (position is saved and
- *             restored on return).
- * @param info Output: loaded ELF information.
+ * @param fd        Open file descriptor.
+ * @param info      Output: entry point and loaded memory range.
+ * @param image_out Receives the retained lazy-image metadata.
  * @return 0 on success, -1 on error.
  */
-int elf_load_fd(i64 fd, elf_info_t *info);
+int elf_load_fd(i64 fd, elf_info_t *info, elf_image_t **image_out);
+
+/** @brief Retain or release executable backing metadata. */
+void elf_image_retain(elf_image_t *image);
+void elf_image_release(elf_image_t *image);
 
 /**
  * @brief Validate an ELF64 header.

@@ -43,14 +43,22 @@ typedef struct
   void           *fs_data; /**< Volume-private data from @c mount callback. */
   const fs_ops_t *ops;     /**< Driver operations for this volume. */
   const fs_type_t *type;   /**< Registered type descriptor. */
+  u64              mount_id;
   bool             active; /**< @c true when this slot holds a live mount. */
 } vfs_mount_t;
 
-static vfs_mount_t      mounts[VFS_MAX_MOUNTS];
-static vfs_oft_entry_t  oft[VFS_MAX_OFT];
+struct vfs_file_ref
+{
+  i32 oft_idx;
+};
 
-static const fs_type_t *fs_registry[8];
-static u32              fs_registry_count = 0;
+static vfs_mount_t                  mounts[VFS_MAX_MOUNTS];
+static vfs_oft_entry_t              oft[VFS_MAX_OFT];
+static u64                          next_mount_id = 1;
+static vfs_file_cache_invalidate_fn file_cache_invalidator;
+
+static const fs_type_t             *fs_registry[8];
+static u32                          fs_registry_count = 0;
 
 /** @brief Return @c true if @p path begins with @p prefix as a path component.
  */
@@ -272,6 +280,8 @@ void vfs_init(void)
 {
   kzero(mounts, sizeof(mounts));
   kzero(oft, sizeof(oft));
+  next_mount_id          = 1;
+  file_cache_invalidator = NULL;
 }
 
 /** @brief Register a filesystem driver in the type registry. */
@@ -320,10 +330,13 @@ i64 vfs_mount(const char *source, const char *target, const char *fstype)
   if(!fs_data)
     return -EINVAL;
 
-  mounts[slot].active  = true;
-  mounts[slot].type    = type;
-  mounts[slot].ops     = type->ops;
-  mounts[slot].fs_data = fs_data;
+  mounts[slot].active   = true;
+  mounts[slot].type     = type;
+  mounts[slot].ops      = type->ops;
+  mounts[slot].fs_data  = fs_data;
+  mounts[slot].mount_id = next_mount_id++;
+  if(next_mount_id == 0)
+    next_mount_id = 1;
   kstrncpy(mounts[slot].target, target, VFS_PATH_MAX);
   vfs_normalize(mounts[slot].target);
 
@@ -356,11 +369,20 @@ i64 vfs_open(const char *path, u32 flags)
     return oft_idx;
   }
 
-  oft[oft_idx].handle = fh;
-  oft[oft_idx].ops    = mount->ops;
-  oft[oft_idx].flags  = flags;
-  oft[oft_idx].kind   = VFS_KIND_FILE;
-  oft[oft_idx].offset = 0;
+  oft[oft_idx].handle   = fh;
+  oft[oft_idx].ops      = mount->ops;
+  oft[oft_idx].flags    = flags;
+  oft[oft_idx].kind     = VFS_KIND_FILE;
+  oft[oft_idx].offset   = 0;
+  oft[oft_idx].mount_id = mount->mount_id;
+
+  vfs_stat_t st;
+  if(mount->ops->fstat && mount->ops->fstat(fh, &st) == 0) {
+    oft[oft_idx].st_dev = st.dev;
+    oft[oft_idx].ino    = st.ino;
+    if((flags & O_TRUNC) && file_cache_invalidator)
+      file_cache_invalidator(mount->mount_id, st.ino);
+  }
 
   i64 fd = vfs_install_fd(oft_idx);
   if(fd < 0) {
@@ -424,8 +446,11 @@ i64 vfs_write(i64 fd, const void *buf, u64 count)
   }
 
   i64 bytes = e->ops->write(e->handle, buf, count, e->offset);
-  if(bytes > 0)
+  if(bytes > 0) {
     e->offset += (u64)bytes;
+    if(file_cache_invalidator)
+      file_cache_invalidator(e->mount_id, e->ino);
+  }
   return bytes;
 }
 
@@ -475,6 +500,69 @@ i64 vfs_fstat(i64 fd, vfs_stat_t *st)
     return 0;
   }
   return oft[idx].ops->fstat(oft[idx].handle, st);
+}
+
+static vfs_oft_entry_t *vfs_file_ref_entry(const vfs_file_ref_t *ref)
+{
+  if(!ref || ref->oft_idx < 0 || ref->oft_idx >= VFS_MAX_OFT ||
+     !oft[ref->oft_idx].in_use || oft[ref->oft_idx].kind != VFS_KIND_FILE)
+    return NULL;
+  return &oft[ref->oft_idx];
+}
+
+vfs_file_ref_t *vfs_file_ref_create(i64 fd)
+{
+  i32 idx = fd_to_oft(fd);
+  if(idx < 0 || oft[idx].kind != VFS_KIND_FILE)
+    return NULL;
+
+  vfs_file_ref_t *ref = (vfs_file_ref_t *)kmalloc(sizeof(*ref));
+  if(!ref)
+    return NULL;
+  ref->oft_idx = idx;
+  vfs_oft_retain(idx);
+  return ref;
+}
+
+void vfs_file_ref_release(vfs_file_ref_t *ref)
+{
+  if(!ref)
+    return;
+  vfs_oft_release(ref->oft_idx);
+  kfree(ref);
+}
+
+i64 vfs_file_ref_read_at(vfs_file_ref_t *ref, void *buf, u64 count, u64 offset)
+{
+  vfs_oft_entry_t *entry = vfs_file_ref_entry(ref);
+  if(!entry)
+    return -EBADF;
+  if(!entry->ops->read)
+    return -ENOSYS;
+  return entry->ops->read(entry->handle, buf, count, offset);
+}
+
+i64 vfs_file_ref_stat(vfs_file_ref_t *ref, vfs_stat_t *st)
+{
+  if(!st)
+    return -EINVAL;
+  vfs_oft_entry_t *entry = vfs_file_ref_entry(ref);
+  if(!entry)
+    return -EBADF;
+  if(!entry->ops->fstat)
+    return -ENOSYS;
+  return entry->ops->fstat(entry->handle, st);
+}
+
+u64 vfs_file_ref_mount_id(const vfs_file_ref_t *ref)
+{
+  vfs_oft_entry_t *entry = vfs_file_ref_entry(ref);
+  return entry ? entry->mount_id : 0;
+}
+
+void vfs_set_file_cache_invalidator(vfs_file_cache_invalidate_fn invalidate)
+{
+  file_cache_invalidator = invalidate;
 }
 
 /** @brief Create a directory at @p path via the responsible driver. */
@@ -673,6 +761,11 @@ i64 vfs_rename(const char *oldpath, const char *newpath)
     src_m->ops->close(src_fh);
     return -EIO;
   }
+  vfs_stat_t dst_st;
+  bool       have_dst_stat =
+      dst_m->ops->fstat && dst_m->ops->fstat(dst_fh, &dst_st) == 0;
+  if(have_dst_stat && file_cache_invalidator)
+    file_cache_invalidator(dst_m->mount_id, dst_st.ino);
 
   u8 *rename_buf = kmalloc(RENAME_CHUNK);
   if(!rename_buf) {
@@ -692,6 +785,8 @@ i64 vfs_rename(const char *oldpath, const char *newpath)
 
   src_m->ops->close(src_fh);
   dst_m->ops->close(dst_fh);
+  if(have_dst_stat && file_cache_invalidator)
+    file_cache_invalidator(dst_m->mount_id, dst_st.ino);
   src_m->ops->unlink(src_m->fs_data, src_rel);
   return 0;
 }
@@ -716,7 +811,10 @@ i64 vfs_ftruncate(i64 fd, u64 length)
     return -EBADF;
   if(oft[idx].pipe)
     return -EINVAL;
-  return oft[idx].ops->truncate(oft[idx].handle, length);
+  i64 rc = oft[idx].ops->truncate(oft[idx].handle, length);
+  if(rc == 0 && file_cache_invalidator)
+    file_cache_invalidator(oft[idx].mount_id, oft[idx].ino);
+  return rc;
 }
 
 /** @brief Dispatch ioctl through the filesystem driver behind @p fd. */

@@ -191,103 +191,124 @@ int elf_load(const void *data, u64 size, elf_info_t *info)
 }
 
 /**
- * @brief Load an ELF64 executable streaming directly from a file descriptor.
+ * @brief Prepare an ELF image for demand-paged loading from a file descriptor.
  *
- * Reads the ELF and program headers into small stack/heap buffers, then
- * streams each PT_LOAD segment directly into HHDM-mapped physical pages.
- * Kernel memory overhead is O(1) regardless of binary size — no full-file
- * buffer is allocated.
+ * Reads and validates the ELF and program headers, then retains the backing
+ * file and records PT_LOAD metadata. Segment pages are populated on faults.
  *
- * @param fd   Open VFS file descriptor.
- * @param info Output structure for entry point and memory range.
+ * @param fd        Open VFS file descriptor.
+ * @param info      Output structure for entry point and memory range.
+ * @param image_out Receives the retained lazy-image metadata.
  * @return 0 on success, -1 on failure.
  */
-int elf_load_fd(i64 fd, elf_info_t *info)
+int elf_load_fd(i64 fd, elf_info_t *info, elf_image_t **image_out)
 {
-  /* Read and validate ELF header. */
+  if(!info || !image_out)
+    return -1;
+  *image_out = NULL;
+
+  vfs_file_ref_t *file = vfs_file_ref_create(fd);
+  if(!file)
+    return -1;
+
+  vfs_stat_t st;
+  if(vfs_file_ref_stat(file, &st) < 0 || st.type != VFS_FILE) {
+    vfs_file_ref_release(file);
+    return -1;
+  }
+
   Elf64_Ehdr ehdr;
-  vfs_seek(fd, 0, SEEK_SET);
-  if(vfs_read(fd, &ehdr, sizeof(Elf64_Ehdr)) != (i64)sizeof(Elf64_Ehdr)) {
+  if(vfs_file_ref_read_at(file, &ehdr, sizeof(ehdr), 0) != (i64)sizeof(ehdr)) {
     console_print("[ELF] Cannot read ELF header\n");
+    vfs_file_ref_release(file);
     return -1;
   }
   if(!elf_validate(&ehdr))
-    return -1;
-  if(ehdr.e_phnum == 0 || ehdr.e_phoff == 0) {
+    goto fail_file;
+  if(ehdr.e_phnum == 0 || ehdr.e_phoff == 0 ||
+     ehdr.e_phentsize != sizeof(Elf64_Phdr)) {
     console_print("[ELF] No program headers\n");
-    return -1;
+    goto fail_file;
   }
 
-  /* Read program headers (typically a few KB at most). */
-  u64         phdrs_size = (u64)ehdr.e_phnum * sizeof(Elf64_Phdr);
-  Elf64_Phdr *phdrs      = (Elf64_Phdr *)kmalloc(phdrs_size);
-  if(!phdrs)
-    return -1;
+  u64 phdrs_size = (u64)ehdr.e_phnum * sizeof(Elf64_Phdr);
+  if(ehdr.e_phoff > st.size || phdrs_size > st.size - ehdr.e_phoff)
+    goto fail_file;
 
-  vfs_seek(fd, (i64)ehdr.e_phoff, SEEK_SET);
-  if(vfs_read(fd, phdrs, phdrs_size) != (i64)phdrs_size) {
+  Elf64_Phdr  *phdrs = (Elf64_Phdr *)kmalloc(phdrs_size);
+  elf_image_t *image = (elf_image_t *)kmalloc(sizeof(*image));
+  if(!phdrs || !image) {
+    if(phdrs)
+      kfree(phdrs);
+    if(image)
+      kfree(image);
+    goto fail_file;
+  }
+  kzero(image, sizeof(*image));
+
+  if(vfs_file_ref_read_at(file, phdrs, phdrs_size, ehdr.e_phoff) !=
+     (i64)phdrs_size) {
     console_print("[ELF] Cannot read program headers\n");
-    kfree(phdrs);
-    return -1;
+    goto fail_image;
   }
 
+  image->file      = file;
+  image->mount_id  = vfs_file_ref_mount_id(file);
+  image->ino       = st.ino;
+  image->file_size = st.size;
+  image->refcount  = 1;
   elf_info_init(&ehdr, info);
 
-  /* Load each PT_LOAD segment. */
   for(u16 i = 0; i < ehdr.e_phnum; i++) {
     const Elf64_Phdr *phdr = &phdrs[i];
     if(phdr->p_type != PT_LOAD || phdr->p_memsz == 0)
       continue;
 
-    u64 vaddr  = phdr->p_vaddr;
-    u64 memsz  = phdr->p_memsz;
-    u64 filesz = phdr->p_filesz;
+    if(image->segment_count >= ELF_MAX_LOAD_SEGMENTS ||
+       phdr->p_filesz > phdr->p_memsz || phdr->p_vaddr == 0 ||
+       phdr->p_vaddr >= USER_STACK_BASE ||
+       phdr->p_memsz > USER_STACK_BASE - phdr->p_vaddr ||
+       phdr->p_offset > st.size || phdr->p_filesz > st.size - phdr->p_offset)
+      goto fail_image;
 
     elf_info_track_segment(&ehdr, phdr, info);
 
-    if(elf_map_segment_pages(vaddr, memsz) < 0) {
-      kfree(phdrs);
-      return -1;
-    }
-
-    /* Stream segment data in 64 KB chunks.
-     * Reading 64 KB at a time (16 ext2 blocks per call) reduces the number
-     * of VFS/ext2/ATA round-trips from ~21 700 to ~850 for an 87 MB binary,
-     * yielding a 25× reduction in per-call overhead. */
-    if(filesz > 0) {
-#define ELF_READ_CHUNK (64UL * 1024)
-      u8 *read_buf = (u8 *)kmalloc(ELF_READ_CHUNK);
-      if(!read_buf) {
-        kfree(phdrs);
-        return -1;
-      }
-
-      vfs_seek(fd, (i64)phdr->p_offset, SEEK_SET);
-
-      u64 remaining = filesz;
-      u64 dst_vaddr = vaddr;
-
-      while(remaining > 0) {
-        u64 chunk = remaining < ELF_READ_CHUNK ? remaining : ELF_READ_CHUNK;
-        i64 n     = vfs_read(fd, read_buf, chunk);
-        if(n <= 0)
-          break;
-
-        elf_copy_to_mapped(dst_vaddr, read_buf, (u64)n);
-        dst_vaddr += (u64)n;
-        remaining -= (u64)n;
-      }
-
-      kfree(read_buf);
-#undef ELF_READ_CHUNK
-    }
+    elf_load_segment_t *segment = &image->segments[image->segment_count++];
+    segment->vaddr              = phdr->p_vaddr;
+    segment->memsz              = phdr->p_memsz;
+    segment->filesz             = phdr->p_filesz;
+    segment->file_offset        = phdr->p_offset;
+    segment->flags              = phdr->p_flags;
   }
 
   kfree(phdrs);
 
-  if(info->base == ELF_BASE_SENTINEL) {
+  if(info->base == ELF_BASE_SENTINEL || image->segment_count == 0) {
     console_print("[ELF] No loadable segments (fd)\n");
+    elf_image_release(image);
     return -1;
   }
+  *image_out = image;
   return 0;
+
+fail_image:
+  kfree(phdrs);
+  kfree(image);
+fail_file:
+  vfs_file_ref_release(file);
+  return -1;
+}
+
+void elf_image_retain(elf_image_t *image)
+{
+  if(image)
+    image->refcount++;
+}
+
+void elf_image_release(elf_image_t *image)
+{
+  if(!image || --image->refcount > 0)
+    return;
+  vfs_file_ref_release(image->file);
+  kfree(image);
 }
