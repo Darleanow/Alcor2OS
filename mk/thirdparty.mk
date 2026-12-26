@@ -58,7 +58,17 @@ thirdparty/limine/limine:
 thirdparty/musl/$(MUSL_PREFIX)/lib/libc.a:
 	@echo "musl $(MUSL_VER) — download & build"
 	@mkdir -p thirdparty
-	@curl -sL $(MUSL_URL) | tar xz -C thirdparty
+	@set -e; \
+	archive=$$(mktemp thirdparty/musl.XXXXXX); \
+	trap 'rm -f "$$archive"' EXIT; \
+	for url in "$(MUSL_URL)" "$(MUSL_MIRROR)"; do \
+	  if curl -fsSL --connect-timeout 8 --max-time 60 -o "$$archive" "$$url" && \
+	     echo "$(MUSL_SHA256)  $$archive" | shasum -a 256 -c -; then \
+	    tar -xzf "$$archive" -C thirdparty; \
+	    exit 0; \
+	  fi; \
+	done; \
+	exit 1
 	@mv thirdparty/musl-$(MUSL_VER) thirdparty/musl
 	@cd thirdparty/musl && ./configure --prefix=$$(pwd)/$(MUSL_PREFIX) \
 		--disable-shared $(MUSL_CONFIGURE_EXTRA) \
