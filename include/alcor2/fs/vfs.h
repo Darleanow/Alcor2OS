@@ -58,6 +58,9 @@
  */
 typedef void *fs_handle_t;
 
+/** @brief Kernel reference to an open regular file, independent of an fd. */
+typedef struct vfs_file_ref vfs_file_ref_t;
+
 /** @brief Magic @c st_dev value reported for all ramfs inodes. */
 #define VFS_RAMFS_ST_DEV 0x726D667300000001ULL
 
@@ -287,6 +290,8 @@ typedef struct
                                ::VFS_KIND_PIPE_WR. */
   i32  refcount;          /**< Number of fd slots sharing this description. */
   u64  st_dev;            /**< Cached device ID (used by @c fstat). */
+  u64  mount_id;          /**< Stable VFS mount identity for page-cache keys. */
+  u64  ino;               /**< Cached inode number for cache invalidation. */
   bool in_use;            /**< @c true when this slot is allocated. */
 } vfs_oft_entry_t;
 
@@ -340,6 +345,26 @@ i64 vfs_mount(const char *source, const char *target, const char *fstype);
  * @return New file descriptor (≥ 3) on success, or negative @c -errno.
  */
 i64 vfs_open(const char *path, u32 flags);
+
+/**
+ * @brief Retain a regular file independently of its process descriptor.
+ *
+ * The reference remains readable after the original fd is closed and is
+ * suitable for deferred executable-page reads. Release the returned reference
+ * exactly once with @ref vfs_file_ref_release.
+ *
+ * @return An owned reference, or @c NULL if the fd is invalid or allocation
+ *         fails.
+ */
+vfs_file_ref_t *vfs_file_ref_create(i64 fd);
+void            vfs_file_ref_release(vfs_file_ref_t *ref);
+i64 vfs_file_ref_read_at(vfs_file_ref_t *ref, void *buf, u64 count, u64 offset);
+i64 vfs_file_ref_stat(vfs_file_ref_t *ref, vfs_stat_t *st);
+u64 vfs_file_ref_mount_id(const vfs_file_ref_t *ref);
+
+/** @brief File-cache invalidation callback, invoked after content changes. */
+typedef void (*vfs_file_cache_invalidate_fn)(u64 mount_id, u64 ino);
+void vfs_set_file_cache_invalidator(vfs_file_cache_invalidate_fn invalidate);
 
 /**
  * @brief Release a file descriptor.

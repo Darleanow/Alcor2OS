@@ -1,7 +1,10 @@
 #include "test_common.h"
+#include <alcor2/errno.h>
+#include <alcor2/fs/file_cache.h>
 #include <alcor2/fs/vfs.h>
 #include <alcor2/ktermios.h>
 #include <alcor2/mm/vmm.h>
+#include <alcor2/mm/pmm.h>
 #include <alcor2/proc/elf.h>
 #include <alcor2/proc/proc.h>
 #include <alcor2/types.h>
@@ -20,20 +23,52 @@ void *kzalloc(u64 size)
 }
 
 static bool g_vmm_create_fail = false;
+static u64 g_mapped_virt;
+static u8 *g_mapped_page;
+static i64 g_file_cache_result = -EIO;
+static u64 g_cached_page_phys;
 u64  vmm_create_address_space(void) { return g_vmm_create_fail ? 0 : 0x1000; }
 void vmm_destroy_user_mappings(u64 cr3) { (void)cr3; }
 void vmm_clear_user_mappings(u64 cr3) { (void)cr3; }
 void vmm_switch(u64 cr3) { (void)cr3; }
 u64  vmm_get_current_pml4(void) { return 0x1000; }
+u64  vmm_get_hhdm(void) { return 0; }
 bool vmm_map_in(u64 cr3, u64 virt, u64 phys, u64 flags)
 {
   (void)cr3;
-  (void)virt;
-  (void)phys;
   (void)flags;
+  g_mapped_virt = virt;
+  g_mapped_page = (u8 *)phys;
   return true;
 }
+void *pmm_alloc(void) { return malloc(PAGE_SIZE); }
+void pmm_free(void *page) { free(page); }
+i64 file_cache_get_page(
+    vfs_file_ref_t *file, u64 mount_id, u64 ino, u64 file_offset,
+    u64 file_size, u64 *phys
+)
+{
+  (void)file;
+  (void)mount_id;
+  (void)ino;
+  (void)file_offset;
+  (void)file_size;
+  if(g_file_cache_result == 0)
+    *phys = g_cached_page_phys;
+  return g_file_cache_result;
+}
+i64 vfs_file_ref_read_at(
+    vfs_file_ref_t *file, void *buf, u64 count, u64 offset
+)
+{
+  (void)file;
+  (void)buf;
+  (void)count;
+  (void)offset;
+  return -EIO;
+}
 static bool g_vmm_clone_fail = false;
+static u64 g_last_pmm_page_count;
 u64 vmm_clone_address_space(u64 cr3)
 {
   (void)cr3;
@@ -41,7 +76,11 @@ u64 vmm_clone_address_space(u64 cr3)
 }
 
 static bool g_pmm_fail = false;
-void *pmm_alloc_pages(u64 count) { return g_pmm_fail ? NULL : malloc(count * 4096); }
+void *pmm_alloc_pages(u64 count)
+{
+  g_last_pmm_page_count = count;
+  return g_pmm_fail ? NULL : malloc(count * PAGE_SIZE);
+}
 
 static int  g_elf_load_ret  = 0;
 static u64  g_elf_load_phdr = 0;
@@ -54,13 +93,16 @@ int elf_load(const void *data, u64 size, elf_info_t *info)
   return g_elf_load_ret;
 }
 static int g_elf_load_fd_ret = 0;
-int elf_load_fd(i64 fd, elf_info_t *info)
+int elf_load_fd(i64 fd, elf_info_t *info, elf_image_t **image_out)
 {
   (void)fd;
   info->entry = 0x400000;
   info->phdr  = g_elf_load_phdr;
+  *image_out = NULL;
   return g_elf_load_fd_ret;
 }
+void elf_image_retain(elf_image_t *image) { (void)image; }
+void elf_image_release(elf_image_t *image) { (void)image; }
 
 void vfs_proc_init_fds(i32 *fds) { (void)fds; }
 void vfs_proc_release_fds(i32 *fds) { (void)fds; }
@@ -150,6 +192,11 @@ static int setup(void **state)
   g_vmm_clone_fail    = false;
   g_vmm_create_fail   = false;
   g_pmm_fail          = false;
+  g_last_pmm_page_count = 0;
+  g_mapped_virt       = 0;
+  g_mapped_page       = NULL;
+  g_file_cache_result = -EIO;
+  g_cached_page_phys  = 0;
   g_elf_load_ret      = 0;
   g_elf_load_fd_ret   = 0;
   g_elf_load_phdr     = 0;
@@ -290,6 +337,69 @@ static void test_proc_current_returns_current_proc(void **state)
   assert_ptr_equal(proc_current(), &proc_table[0]);
   current_proc = NULL;
   assert_null(proc_current());
+}
+
+static void test_proc_page_fault_loads_segment_page(void **state)
+{
+  (void)state;
+  static u8 cached_page[PAGE_SIZE];
+  memset(cached_page, 0, sizeof(cached_page));
+  cached_page[5] = 'a';
+  cached_page[6] = 'b';
+  cached_page[7] = 'c';
+
+  elf_image_t image = {0};
+  image.file = (vfs_file_ref_t *)1;
+  image.file_size = PAGE_SIZE;
+  image.segment_count = 1;
+  image.segments[0] = (elf_load_segment_t) {
+      .vaddr = 0x400003,
+      .memsz = PAGE_SIZE,
+      .filesz = 3,
+      .file_offset = 5,
+  };
+
+  proc_t process = {0};
+  process.cr3 = 0x1000;
+  process.elf_image = &image;
+  current_proc = &process;
+  g_file_cache_result = 0;
+  g_cached_page_phys = (u64)cached_page;
+
+  assert_true(proc_handle_page_fault(0x400010, 4));
+  assert_int_equal(g_mapped_virt, 0x400000);
+  assert_non_null(g_mapped_page);
+  assert_int_equal(g_mapped_page[2], 0);
+  assert_int_equal(g_mapped_page[3], 'a');
+  assert_int_equal(g_mapped_page[4], 'b');
+  assert_int_equal(g_mapped_page[5], 'c');
+  assert_int_equal(g_mapped_page[6], 0);
+  assert_int_equal(g_mapped_page[PAGE_SIZE - 1], 0);
+  assert_false(proc_handle_page_fault(0x400010, 1));
+  assert_false(proc_handle_page_fault(0x500000, 4));
+
+  free(g_mapped_page);
+  g_mapped_page = NULL;
+  current_proc = NULL;
+}
+
+static void test_proc_page_fault_allocates_stack_page(void **state)
+{
+  (void)state;
+  proc_t process = {0};
+  process.cr3 = 0x1000;
+  current_proc = &process;
+
+  assert_true(proc_handle_page_fault(USER_STACK_TOP - 1, 2));
+  assert_int_equal(g_mapped_virt, USER_STACK_TOP - PAGE_SIZE);
+  assert_non_null(g_mapped_page);
+  assert_int_equal(g_mapped_page[0], 0);
+  assert_int_equal(g_mapped_page[PAGE_SIZE - 1], 0);
+  assert_false(proc_handle_page_fault(USER_STACK_BASE - 1, 2));
+
+  free(g_mapped_page);
+  g_mapped_page = NULL;
+  current_proc = NULL;
 }
 
 static void test_proc_alloc_sets_cwd_to_root(void **state)
@@ -1040,6 +1150,7 @@ static void test_proc_setup_image_with_argv(void **state)
   char *envp[] = {(char *)"HOME=/", NULL};
   u64 ret = proc_create_mem("prog", NULL, 0, argv, envp);
   assert_true(ret > 0); /* returns pid */
+  assert_int_equal(g_last_pmm_page_count, 2);
 }
 
 /* proc_fork_impl: no current_proc → -ESRCH */
@@ -1163,6 +1274,8 @@ int main(void)
       cmocka_unit_test_setup_teardown(test_zombie_leaks, setup, teardown),
       cmocka_unit_test_setup_teardown(test_proc_init_clears_table, setup, teardown),
       cmocka_unit_test_setup_teardown(test_proc_current_returns_current_proc, setup, teardown),
+      cmocka_unit_test_setup_teardown(test_proc_page_fault_loads_segment_page, setup, teardown),
+      cmocka_unit_test_setup_teardown(test_proc_page_fault_allocates_stack_page, setup, teardown),
       cmocka_unit_test_setup_teardown(test_proc_alloc_sets_cwd_to_root, setup, teardown),
       cmocka_unit_test_setup_teardown(test_proc_alloc_reuses_freed_slot, setup, teardown),
       cmocka_unit_test_setup_teardown(test_schedule_wraps_around_table, setup, teardown),

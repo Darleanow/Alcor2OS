@@ -13,6 +13,7 @@
 #include <alcor2/drivers/console.h>
 #include <alcor2/drivers/mouse.h>
 #include <alcor2/errno.h>
+#include <alcor2/fs/file_cache.h>
 #include <alcor2/fs/vfs.h>
 #include <alcor2/kbd.h>
 #include <alcor2/kstdlib.h>
@@ -31,6 +32,26 @@
  * deadlocks).
  */
 #define ALCOR_CLONE_VFORK 0x00004000u
+
+enum
+{
+  PF_ERROR_PRESENT  = 1 << 0,
+  PF_ERROR_RESERVED = 1 << 3,
+
+  AUXV_AT_NULL   = 0,
+  AUXV_AT_PHDR   = 3,
+  AUXV_AT_PHENT  = 4,
+  AUXV_AT_PHNUM  = 5,
+  AUXV_AT_PAGESZ = 6,
+  AUXV_AT_ENTRY  = 9,
+  AUXV_AT_UID    = 11,
+  AUXV_AT_EUID   = 12,
+  AUXV_AT_GID    = 13,
+  AUXV_AT_EGID   = 14,
+
+  AUXV_BASE_ENTRIES = 7,
+  AUXV_PHDR_ENTRIES = 3,
+};
 
 static proc_t  proc_table[PROC_MAX];
 static proc_t *current_proc = NULL;
@@ -64,6 +85,118 @@ void proc_init(void)
 proc_t *proc_current(void)
 {
   return current_proc;
+}
+
+static void proc_release_image(proc_t *p)
+{
+  elf_image_release(p->elf_image);
+  p->elf_image = NULL;
+}
+
+static void *proc_alloc_zeroed_page(void)
+{
+  void *phys = pmm_alloc();
+  if(phys)
+    kzero(phys_to_virt((u64)phys), PAGE_SIZE);
+  return phys;
+}
+
+static bool proc_map_zero_page(proc_t *p, u64 page)
+{
+  void *phys = proc_alloc_zeroed_page();
+  if(!phys)
+    return false;
+  if(!vmm_map_in(p->cr3, page, (u64)phys, VMM_WRITE | VMM_USER)) {
+    pmm_free(phys);
+    return false;
+  }
+  return true;
+}
+
+bool proc_handle_page_fault(u64 address, u64 error_code)
+{
+  if(!current_proc || (error_code & (PF_ERROR_PRESENT | PF_ERROR_RESERVED)))
+    return false;
+
+  proc_t *p        = current_proc;
+  u64     page     = address & ~(PAGE_SIZE - 1ULL);
+  u64     page_end = page + PAGE_SIZE;
+  if(address >= USER_STACK_BASE && address < USER_STACK_TOP)
+    return proc_map_zero_page(p, page);
+
+  elf_image_t *image = p->elf_image;
+  if(!image)
+    return false;
+  bool in_image = false;
+
+  for(u16 i = 0; i < image->segment_count; i++) {
+    const elf_load_segment_t *segment = &image->segments[i];
+    u64 segment_start                 = segment->vaddr & ~(PAGE_SIZE - 1ULL);
+    u64 segment_end =
+        (segment->vaddr + segment->memsz + PAGE_SIZE - 1) & ~(PAGE_SIZE - 1ULL);
+    if(page < segment_start || page >= segment_end)
+      continue;
+    in_image = true;
+    break;
+  }
+  if(!in_image)
+    return false;
+
+  void *phys = proc_alloc_zeroed_page();
+  if(!phys)
+    return false;
+  u8 *page_data = (u8 *)phys_to_virt((u64)phys);
+
+  for(u16 i = 0; i < image->segment_count; i++) {
+    const elf_load_segment_t *segment  = &image->segments[i];
+    u64                       file_end = segment->vaddr + segment->filesz;
+    u64 copy_start = page > segment->vaddr ? page : segment->vaddr;
+    u64 copy_end   = page_end < file_end ? page_end : file_end;
+    if(copy_start >= copy_end)
+      continue;
+
+    u64 source_offset = segment->file_offset + (copy_start - segment->vaddr);
+    u64 dest_offset   = copy_start - page;
+    u64 remaining     = copy_end - copy_start;
+    while(remaining) {
+      u64 cached_offset = source_offset & ~(PAGE_SIZE - 1ULL);
+      u64 in_page       = source_offset & (PAGE_SIZE - 1ULL);
+      u64 chunk         = PAGE_SIZE - in_page;
+      if(chunk > remaining)
+        chunk = remaining;
+      u64 cached_phys;
+      i64 cache_result = file_cache_get_page(
+          image->file, image->mount_id, image->ino, cached_offset,
+          image->file_size, &cached_phys
+      );
+      if(cache_result < 0) {
+        if(cache_result != -ENOMEM && cache_result != -EAGAIN)
+          goto page_load_failed;
+        i64 bytes = vfs_file_ref_read_at(
+            image->file, page_data + dest_offset, chunk, source_offset
+        );
+        if(bytes != (i64)chunk)
+          goto page_load_failed;
+      } else {
+        kmemcpy(
+            page_data + dest_offset,
+            (const u8 *)phys_to_virt(cached_phys) + in_page, chunk
+        );
+      }
+      source_offset += chunk;
+      dest_offset += chunk;
+      remaining -= chunk;
+    }
+  }
+
+  if(!vmm_map_in(p->cr3, page, (u64)phys, VMM_WRITE | VMM_USER)) {
+    goto page_load_failed;
+  }
+  return true;
+
+page_load_failed:
+  pmm_free(phys);
+  return false;
 }
 
 /**
@@ -177,6 +310,80 @@ static u64 push_string(u64 sp, const char *str)
   return sp;
 }
 
+static u64 proc_push_u64(u64 sp, u64 value)
+{
+  sp -= sizeof(u64);
+  *(u64 *)sp = value;
+  return sp;
+}
+
+static u64 proc_push_auxv(u64 sp, u64 type, u64 value)
+{
+  return proc_push_u64(proc_push_u64(sp, value), type);
+}
+
+static bool proc_initial_stack_pages(
+    const char *name, char *const argv[], char *const envp[], bool has_phdr,
+    int *argc_out, int *envc_out, u64 *pages_out
+)
+{
+  int argc = 0;
+  if(argv) {
+    while(argc < PROC_MAX_ARGV && argv[argc])
+      argc++;
+  }
+  if(argc == 0)
+    argc = 1;
+
+  int envc = 0;
+  if(envp) {
+    while(envc < PROC_MAX_ARGV && envp[envc])
+      envc++;
+  }
+
+  u64 string_bytes = 0;
+  if(argv && argv[0]) {
+    for(int i = 0; i < argc; i++) {
+      u64 len = kstrlen(argv[i]) + 1;
+      if(len > PROC_USER_STACK - string_bytes)
+        return false;
+      string_bytes += len;
+    }
+  } else {
+    u64 len = kstrlen(name) + 1;
+    if(len > PROC_USER_STACK)
+      return false;
+    string_bytes = len;
+  }
+  for(int i = 0; i < envc; i++) {
+    u64 len = kstrlen(envp[i]) + 1;
+    if(len > PROC_USER_STACK - string_bytes)
+      return false;
+    string_bytes += len;
+  }
+
+  u64 string_count  = (argv && argv[0] ? argc : 1) + envc;
+  u64 auxv_entries  = AUXV_BASE_ENTRIES + (has_phdr ? AUXV_PHDR_ENTRIES : 0);
+  u64 padding_bytes = string_count * (sizeof(u64) - 1) + 15;
+  u64 pointer_count = (u64)argc + envc + 3;
+  u64 auxv_bytes    = auxv_entries * 2 * sizeof(u64);
+  u64 overhead      = padding_bytes + pointer_count * sizeof(u64) + auxv_bytes;
+  if(overhead > PROC_USER_STACK || string_bytes > PROC_USER_STACK - overhead)
+    return false;
+
+  u64 pages = (string_bytes + overhead + PAGE_SIZE - 1) / PAGE_SIZE;
+  /* Leave one page for early stack growth. */
+  if(pages < 2)
+    pages = 2;
+  else if(pages < PROC_USER_STACK / PAGE_SIZE)
+    pages++;
+
+  *argc_out  = argc;
+  *envc_out  = envc;
+  *pages_out = pages;
+  return true;
+}
+
 /**
  * @brief Create a new process from an ELF binary.
  *
@@ -204,105 +411,47 @@ static int proc_setup_image(
     char *const argv[], char *const envp[]
 )
 {
-  u64   stack_pages     = (PROC_USER_STACK / 4096) + 1;
-  void *user_stack_phys = pmm_alloc_pages(stack_pages);
-  if(!user_stack_phys)
-    return -ENOMEM;
-
-  u64 user_stack_base = USER_STACK_BASE;
-  u64 stack_top       = USER_STACK_TOP;
-
-  for(u64 off = 0; off < stack_pages * 4096; off += 4096) {
-    vmm_map_in(
-        p->cr3, user_stack_base + off, (u64)user_stack_phys + off,
-        VMM_PRESENT | VMM_WRITE | VMM_USER
-    );
-  }
-  p->user_stack     = (void *)user_stack_base;
+  u64 stack_top     = USER_STACK_TOP;
+  p->user_stack     = (void *)USER_STACK_BASE;
   p->user_stack_top = (void *)stack_top;
 
   u64 old_cr3 = vmm_get_current_pml4();
   vmm_switch(p->cr3);
 
-  elf_info_t elf_info;
-  int        elf_result = (elf_fd >= 0) ? elf_load_fd(elf_fd, &elf_info)
-                                        : elf_load(elf_data, elf_size, &elf_info);
+  elf_info_t   elf_info;
+  elf_image_t *elf_image = NULL;
+  int elf_result = (elf_fd >= 0) ? elf_load_fd(elf_fd, &elf_info, &elf_image)
+                                 : elf_load(elf_data, elf_size, &elf_info);
   if(elf_result != 0) {
     vmm_switch(old_cr3);
     return -ENOEXEC;
   }
+  p->elf_image    = elf_image;
+  i64 setup_error = -E2BIG;
 
-  /**
-   * Setup argc/argv on user stack according to System V x86-64 ABI.
-   *
-   * Stack layout from high to low addresses:
-   * - argv strings (null-terminated)
-   * - padding for alignment
-   * - NULL (end of argv array)
-   * - argv[argc-1]
-   * - ...
-   * - argv[0]
-   * - argc
-   */
+  int argc;
+  int envc;
+  u64 stack_pages;
+  if(!proc_initial_stack_pages(
+         name, argv, envp, elf_info.phdr != 0, &argc, &envc, &stack_pages
+     ))
+    goto setup_failed;
 
-  /*
-   * Build initial user stack per the System V AMD64 ABI.
-   *
-   * Layout in memory (low address → high address, stack grows downward):
-   *
-   *   sp → [argc]
-   *         [argv[0]] ... [argv[argc-1]] [NULL]   ← argv array
-   *         [NULL]                                ← envp array (empty)
-   *         [AT_type0][AT_val0] ...               ← auxv pairs
-   *         [AT_NULL=0][0]                        ← auxv terminator
-   *         <string data>                         ← argument strings
-   *         stack_top (highest address)
-   *
-   * We push from stack_top downward, so the LAST push ends up at the
-   * LOWEST address (= sp).  Order of pushes:
-   *   1. argv strings, then env strings  (highest)
-   *   2. auxv terminator AT_NULL (val then type — struct layout: type@low,
-   * val@high)
-   *   3. other auxv entries (AT_PHDR last pushed = lowest among auxv)
-   *   4. envp NULL + envp pointers (if any)
-   *   5. argv NULL terminator
-   *   6. argv pointers  (argv[0] last pushed = just above argc)
-   *   7. argc           (lowest address = final sp)
-   */
-
-#define AT_NULL_V 0
-#define AT_PHDR   3
-#define AT_PHENT  4
-#define AT_PHNUM  5
-#define AT_PAGESZ 6
-#define AT_ENTRY  9
-#define AT_UID    11
-#define AT_EUID   12
-#define AT_GID    13
-#define AT_EGID   14
-
-  /* Each PUSH_AUX stores: val at higher address, type at lower address,
-   * so reading as Elf64_auxv_t {u64 type; u64 val} gives the right layout. */
-#define PUSH_AUX(type, val)                                                    \
-  do {                                                                         \
-    sp -= 8;                                                                   \
-    *(u64 *)sp = (u64)(val);                                                   \
-    sp -= 8;                                                                   \
-    *(u64 *)sp = (u64)(type);                                                  \
-  } while(0)
+  void *user_stack_phys = pmm_alloc_pages(stack_pages);
+  if(!user_stack_phys) {
+    setup_error = -ENOMEM;
+    goto setup_failed;
+  }
+  u64 stack_map_base = stack_top - stack_pages * PAGE_SIZE;
+  for(u64 off = 0; off < stack_pages * PAGE_SIZE; off += PAGE_SIZE) {
+    vmm_map_in(
+        p->cr3, stack_map_base + off, (u64)user_stack_phys + off,
+        VMM_PRESENT | VMM_WRITE | VMM_USER
+    );
+  }
 
   u64 sp = stack_top;
 
-  /* Count arguments */
-  int argc = 0;
-  if(argv) {
-    while(argc < PROC_MAX_ARGV && argv[argc])
-      argc++;
-  }
-  if(argc == 0)
-    argc = 1; /* will synthesise argv[0] = name below */
-
-  /* 1. Push argv strings (highest addresses) */
   u64 arg_ptrs[PROC_MAX_ARGV];
   if(argv && argv[0]) {
     for(int i = argc - 1; i >= 0; i--) {
@@ -314,69 +463,42 @@ static int proc_setup_image(
     arg_ptrs[0] = sp;
   }
 
-  /* 1b. env strings (name=value), below argv strings on the stack */
-  int envc = 0;
   u64 env_ptrs[PROC_MAX_ARGV];
   if(envp) {
-    while(envc < PROC_MAX_ARGV && envp[envc]) {
-      sp             = push_string(sp, envp[envc]);
-      env_ptrs[envc] = sp;
-      envc++;
+    for(int i = 0; i < envc; i++) {
+      sp          = push_string(sp, envp[i]);
+      env_ptrs[i] = sp;
     }
   }
 
-  /* Align to 16 bytes before the pointer/auxv area */
   sp &= ALIGN_16_MASK;
 
-  /* 2. auxv terminator AT_NULL (pushed first = highest auxv address) */
-  PUSH_AUX(AT_NULL_V, 0);
-
-  /* 3. auxv entries (last pushed = lowest auxv address, first read by musl) */
-  PUSH_AUX(AT_EGID, 0);
-  PUSH_AUX(AT_GID, 0);
-  PUSH_AUX(AT_EUID, 0);
-  PUSH_AUX(AT_UID, 0);
-  PUSH_AUX(AT_ENTRY, elf_info.entry);
-  PUSH_AUX(AT_PAGESZ, 4096);
+  /* Push auxv entries in reverse order because the stack grows downward. */
+  sp = proc_push_auxv(sp, AUXV_AT_NULL, 0);
+  sp = proc_push_auxv(sp, AUXV_AT_EGID, 0);
+  sp = proc_push_auxv(sp, AUXV_AT_GID, 0);
+  sp = proc_push_auxv(sp, AUXV_AT_EUID, 0);
+  sp = proc_push_auxv(sp, AUXV_AT_UID, 0);
+  sp = proc_push_auxv(sp, AUXV_AT_ENTRY, elf_info.entry);
+  sp = proc_push_auxv(sp, AUXV_AT_PAGESZ, PAGE_SIZE);
   if(elf_info.phdr) {
-    PUSH_AUX(AT_PHNUM, elf_info.phnum);
-    PUSH_AUX(AT_PHENT, elf_info.phent);
-    PUSH_AUX(AT_PHDR, elf_info.phdr);
+    sp = proc_push_auxv(sp, AUXV_AT_PHNUM, elf_info.phnum);
+    sp = proc_push_auxv(sp, AUXV_AT_PHENT, elf_info.phent);
+    sp = proc_push_auxv(sp, AUXV_AT_PHDR, elf_info.phdr);
   }
 
-  /* 4. envp pointers + NULL terminator (musl: envp = argv + argc + 1) */
-  sp -= 8;
-  *(u64 *)sp = 0;
+  sp = proc_push_u64(sp, 0);
   for(int i = envc - 1; i >= 0; i--) {
-    sp -= 8;
-    *(u64 *)sp = env_ptrs[i];
+    sp = proc_push_u64(sp, env_ptrs[i]);
   }
 
-  /* 5. argv NULL terminator */
-  sp -= 8;
-  *(u64 *)sp = 0;
+  sp = proc_push_u64(sp, 0);
 
-  /* 6. argv pointers (argv[0] pushed last = just above argc) */
   for(int i = argc - 1; i >= 0; i--) {
-    sp -= 8;
-    *(u64 *)sp = arg_ptrs[i];
+    sp = proc_push_u64(sp, arg_ptrs[i]);
   }
 
-  /* 7. argc (last push = lowest address = final sp) */
-  sp -= 8;
-  *(u64 *)sp = (u64)argc;
-
-#undef PUSH_AUX
-#undef AT_NULL_V
-#undef AT_PHDR
-#undef AT_PHENT
-#undef AT_PHNUM
-#undef AT_PAGESZ
-#undef AT_ENTRY
-#undef AT_UID
-#undef AT_EUID
-#undef AT_GID
-#undef AT_EGID
+  sp = proc_push_u64(sp, (u64)argc);
 
   vmm_switch(old_cr3);
 
@@ -390,6 +512,11 @@ static int proc_setup_image(
   p->user_rflags = 0x202; /* IF enabled */
 
   return 0;
+
+setup_failed:
+  proc_release_image(p);
+  vmm_switch(old_cr3);
+  return setup_error;
 }
 
 /**
@@ -490,6 +617,7 @@ i64         proc_exec_replace_image(
 {
   /* We are running on @p p (this is its syscall handler), so p->cr3 IS the
    * current cr3. Wipe the user-space portion before loading the new image. */
+  proc_release_image(p);
   vmm_clear_user_mappings(p->cr3);
 
   int rc = proc_setup_image(p, name, NULL, 0, elf_fd, argv, envp);
@@ -576,6 +704,7 @@ void proc_exit(i64 code)
   pit_reset_fast();
 
   vfs_proc_release_fds(p->fds);
+  proc_release_image(p);
   p->state = PROC_STATE_ZOMBIE;
 
   /* Reparent children to init (PID 1) */
@@ -622,7 +751,8 @@ i64 proc_wait(u64 pid)
 
   /* If child is already zombie, get exit code and free */
   if(child->state == PROC_STATE_ZOMBIE) {
-    i64 code     = child->exit_code;
+    i64 code = child->exit_code;
+    proc_release_image(child);
     child->state = PROC_STATE_FREE;
     vmm_destroy_user_mappings(child->cr3);
     kfree(child->kernel_stack);
@@ -638,7 +768,8 @@ i64 proc_wait(u64 pid)
   /* Woken up, child should be zombie now */
   child = proc_get(pid);
   if(child && child->state == PROC_STATE_ZOMBIE) {
-    i64 code     = child->exit_code;
+    i64 code = child->exit_code;
+    proc_release_image(child);
     child->state = PROC_STATE_FREE;
     vmm_destroy_user_mappings(child->cr3);
     kfree(child->kernel_stack);
@@ -930,6 +1061,8 @@ static i64 proc_fork_impl(
   }
   child->kernel_stack_top =
       (void *)((u64)child->kernel_stack + PROC_KERNEL_STACK);
+  child->elf_image = parent->elf_image;
+  elf_image_retain(child->elf_image);
 
   /* Copy user stack info (same virtual addresses, but different physical pages
    * in cloned space) */
@@ -1153,6 +1286,7 @@ i64 proc_waitpid(i64 pid, i32 *status, i32 options)
   }
 
   /* Free child */
+  proc_release_image(child);
   child->state = PROC_STATE_FREE;
   kfree(child->kernel_stack);
   vmm_destroy_user_mappings(child->cr3);

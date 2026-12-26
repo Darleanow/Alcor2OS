@@ -20,6 +20,7 @@
 #include <alcor2/drivers/mouse.h>
 #include <alcor2/fs/blockdev.h>
 #include <alcor2/fs/ext2.h>
+#include <alcor2/fs/file_cache.h>
 #include <alcor2/fs/initfs.h>
 #include <alcor2/fs/vfs.h>
 #include <alcor2/kstdlib.h>
@@ -339,7 +340,13 @@ static void init_idt_proc_hooks(void)
   idt_set_proc_hooks((idt_proc_hooks_t) {
       .current_name = idt_hook_proc_name,
       .exit         = idt_hook_proc_exit,
+      .page_fault   = proc_handle_page_fault,
   });
+}
+
+static void init_file_cache_hook(void)
+{
+  vfs_set_file_cache_invalidator(file_cache_invalidate);
 }
 
 /**
@@ -353,21 +360,22 @@ static void init_enable_irqs(void)
 
 /** @brief Table-driven bring-up sequence. */
 static const boot_phase_t boot_sequence[] = {
-    {"GDT Structure",        gdt_init           },
-    {"IDT Structure",        idt_init           },
-    {"SSE/FPU Support",      cpu_enable_sse     },
-    {"PAT (WC memory type)", cpu_init_pat       },
-    {"Syscall Interface",    syscall_init       },
-    {"PIC/PIT Timers",       pic_init           },
-    {"Hardware Interrupts",  init_interrupts    },
-    {"VFS Orchestrator",     vfs_init           },
-    {"Storage & VFS",        init_storage       },
-    {"/init Overlay",        init_bin_overlay   },
-    {"PS/2 Mouse",           init_input         },
-    {"Process Table",        proc_init          },
-    {NULL,                   init_idt_proc_hooks},
-    {"Global Interrupts",    init_enable_irqs   },
-    {NULL,                   NULL               }
+    {"GDT Structure",        gdt_init            },
+    {"IDT Structure",        idt_init            },
+    {"SSE/FPU Support",      cpu_enable_sse      },
+    {"PAT (WC memory type)", cpu_init_pat        },
+    {"Syscall Interface",    syscall_init        },
+    {"PIC/PIT Timers",       pic_init            },
+    {"Hardware Interrupts",  init_interrupts     },
+    {"VFS Orchestrator",     vfs_init            },
+    {NULL,                   init_file_cache_hook},
+    {"Storage & VFS",        init_storage        },
+    {"/init Overlay",        init_bin_overlay    },
+    {"PS/2 Mouse",           init_input          },
+    {"Process Table",        proc_init           },
+    {NULL,                   init_idt_proc_hooks },
+    {"Global Interrupts",    init_enable_irqs    },
+    {NULL,                   NULL                }
 };
 
 /**

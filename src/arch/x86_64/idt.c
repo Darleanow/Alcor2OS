@@ -82,6 +82,12 @@ void idt_set_gate(u8 vector, void *handler, u8 flags)
 void exception_handler(interrupt_frame_t *frame)
 {
   int user_fault = (frame->cs & X86_SEGMENT_RPL_MASK) == X86_SEGMENT_RPL_MASK;
+  if(frame->vector == X86_VEC_PAGE_FAULT && g_proc_hooks.page_fault) {
+    u64 cr2;
+    __asm__ volatile("mov %%cr2, %0" : "=r"(cr2));
+    if(g_proc_hooks.page_fault(cr2, frame->error_code))
+      return;
+  }
 
   if(!user_fault)
     console_print("\n\n*** KERNEL PANIC ***\n\n");

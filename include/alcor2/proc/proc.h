@@ -17,6 +17,7 @@
 /* Forward declaration — callers that dereference syscall_frame_t fields must
  * include <alcor2/arch/cpu.h> directly. */
 typedef struct syscall_frame syscall_frame_t;
+typedef struct elf_image     elf_image_t;
 
 /** @brief Maximum number of processes. */
 #define PROC_MAX 64
@@ -90,6 +91,8 @@ typedef struct proc
   u64 program_break;
   u64 heap_break;
   u64 mmap_base;
+  /** Backing metadata for demand-paged executable segments. */
+  elf_image_t *elf_image;
 
   /** @name Signal state */
   u64           sig_pending;       /**< Bitmask of pending signals */
@@ -167,6 +170,9 @@ void proc_check_resched(void);
  * @param code Exit code.
  */
 void proc_exit(i64 code) __attribute__((noreturn));
+
+/** @brief Resolve a fault in a demand-paged ELF segment or user stack. */
+bool proc_handle_page_fault(u64 address, u64 error_code);
 
 /**
  * @brief Wait for a child process to exit.

@@ -3,8 +3,10 @@
 LIMINE_URL := https://github.com/limine-bootloader/limine.git
 LIMINE_REV := v9.x-binary
 
-MUSL_URL := https://git.musl-libc.org/cgit/musl/snapshot/musl-1.2.5.tar.gz
 MUSL_VER := 1.2.5
+MUSL_URL := https://musl.libc.org/releases/musl-$(MUSL_VER).tar.gz
+MUSL_MIRROR := https://sources.buildroot.net/musl/musl-$(MUSL_VER).tar.gz
+MUSL_SHA256 := a9a118bbe84d8764da0ea0d28b3ab3fae8477fc7e4085d90102b8596fc7c75e4
 
 MUSL_CROSS_URL := https://github.com/richfelker/musl-cross-make/archive/refs/heads/master.tar.gz
 

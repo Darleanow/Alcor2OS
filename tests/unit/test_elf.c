@@ -1,4 +1,6 @@
 #include "test_common.h"
+#include <alcor2/errno.h>
+#include <alcor2/fs/vfs.h>
 #include <alcor2/proc/elf.h>
 #include <alcor2/types.h>
 #include <string.h>
@@ -20,23 +22,61 @@ u64 vmm_get_hhdm(void) {
     return mock_type(u64);
 }
 
-i64 vfs_read(i64 fd, void *buf, u64 count) {
-    (void)fd; (void)count;
-    void *src = mock_ptr_type(void*);
-    i64 ret = mock_type(i64);
-    if(src && ret > 0) {
-        kmemcpy(buf, src, ret);
-    }
-    return ret;
+static const u8 *g_fd_data;
+static u64 g_fd_size;
+static bool g_fd_read_fail;
+static u64 g_fd_fail_offset = ~0ULL;
+
+vfs_file_ref_t *vfs_file_ref_create(i64 fd)
+{
+    (void)fd;
+    return (vfs_file_ref_t *)1;
 }
 
-i64 vfs_seek(i64 fd, i64 offset, i32 whence) {
-    (void)fd; (void)offset; (void)whence;
+void vfs_file_ref_release(vfs_file_ref_t *ref) { (void)ref; }
+
+i64 vfs_file_ref_stat(vfs_file_ref_t *ref, vfs_stat_t *st)
+{
+    (void)ref;
+    st->type = VFS_FILE;
+    st->size = g_fd_size;
+    st->ino = 7;
     return 0;
+}
+
+u64 vfs_file_ref_mount_id(const vfs_file_ref_t *ref)
+{
+    (void)ref;
+    return 1;
+}
+
+i64 vfs_file_ref_read_at(
+    vfs_file_ref_t *ref, void *buf, u64 count, u64 offset
+)
+{
+    (void)ref;
+    if(g_fd_read_fail)
+        return -EIO;
+    if(offset == g_fd_fail_offset)
+        return 0;
+    if(offset >= g_fd_size)
+        return 0;
+    u64 available = g_fd_size - offset;
+    if(count > available)
+        count = available;
+    kmemcpy(buf, g_fd_data + offset, count);
+    return (i64)count;
 }
 
 void *kmalloc(u64 size) {
     return test_malloc(size);
+}
+
+void kzero(void *dst, u64 n)
+{
+    u8 *bytes = dst;
+    for(u64 i = 0; i < n; i++)
+        bytes[i] = 0;
 }
 
 void kfree(void *ptr) {
@@ -206,27 +246,20 @@ static void test_elf_load_fd_success(void **state) {
     dummy_bin[phdr->p_offset] = 0x90;
     
     elf_info_t info = {0};
-    
-    will_return(vfs_read, dummy_bin);
-    will_return(vfs_read, sizeof(Elf64_Ehdr));
-    
-    will_return(vfs_read, dummy_bin + sizeof(Elf64_Ehdr));
-    will_return(vfs_read, sizeof(Elf64_Phdr));
-    
-    will_return(vmm_map_range_alloc, true);
-    
-    will_return(vfs_read, dummy_bin + phdr->p_offset);
-    will_return(vfs_read, 0x10);
-    
-    static u8 mock_phys_mem[0x2000];
-    will_return(vmm_get_phys, (u64)mock_phys_mem);
-    will_return(vmm_get_hhdm, 0);
-    
-    int ret = elf_load_fd(123, &info);
+    elf_image_t *image = NULL;
+    g_fd_data = dummy_bin;
+    g_fd_size = sizeof(dummy_bin);
+    g_fd_read_fail = false;
+    g_fd_fail_offset = ~0ULL;
+
+    int ret = elf_load_fd(123, &info, &image);
     assert_int_equal(ret, 0);
     assert_int_equal(info.entry, 0x400000);
     assert_int_equal(info.base, 0x400000);
-    assert_int_equal(mock_phys_mem[0], 0x90);
+    assert_non_null(image);
+    assert_int_equal(image->segment_count, 1);
+    assert_int_equal(image->segments[0].file_offset, phdr->p_offset);
+    elf_image_release(image);
 }
 
 static void test_elf_load_small_file(void **state) {
@@ -282,10 +315,14 @@ static void test_elf_load_no_loadable(void **state) {
 static void test_elf_load_fd_read_fail(void **state) {
     (void)state;
     elf_info_t info = {0};
-    will_return(vfs_read, NULL);
-    will_return(vfs_read, 0);
-    int ret = elf_load_fd(123, &info);
+    elf_image_t *image = NULL;
+    g_fd_data = NULL;
+    g_fd_size = sizeof(Elf64_Ehdr);
+    g_fd_read_fail = true;
+    g_fd_fail_offset = ~0ULL;
+    int ret = elf_load_fd(123, &info, &image);
     assert_int_equal(ret, -1);
+    assert_null(image);
 }
 
 static void test_elf_load_fd_no_loadable(void **state) {
@@ -302,20 +339,20 @@ static void test_elf_load_fd_no_loadable(void **state) {
     ehdr->e_machine = EM_X86_64;
     ehdr->e_phoff = sizeof(Elf64_Ehdr);
     ehdr->e_phnum = 1;
+    ehdr->e_phentsize = sizeof(Elf64_Phdr);
     
     Elf64_Phdr *phdr = (Elf64_Phdr *)(dummy_bin + sizeof(Elf64_Ehdr));
     phdr->p_type = PT_NOTE; 
     
     elf_info_t info = {0};
-    
-    will_return(vfs_read, dummy_bin);
-    will_return(vfs_read, sizeof(Elf64_Ehdr));
-    
-    will_return(vfs_read, dummy_bin + sizeof(Elf64_Ehdr));
-    will_return(vfs_read, sizeof(Elf64_Phdr));
-    
-    int ret = elf_load_fd(123, &info);
+    elf_image_t *image = NULL;
+    g_fd_data = dummy_bin;
+    g_fd_size = sizeof(dummy_bin);
+    g_fd_read_fail = false;
+    g_fd_fail_offset = ~0ULL;
+    int ret = elf_load_fd(123, &info, &image);
     assert_int_equal(ret, -1);
+    assert_null(image);
 }
 
 /* Helper: build a minimal valid ELF header with one PT_LOAD segment */
@@ -460,7 +497,7 @@ static void test_elf_info_phdr_tracked(void **state) {
 /* elf_load_fd: e_phnum == 0 → returns -1 */
 static void test_elf_load_fd_no_phnum(void **state) {
   (void)state;
-  u8 buf[sizeof(Elf64_Ehdr)] = {0};
+  u8 buf[1024] = {0};
   Elf64_Ehdr *ehdr = (Elf64_Ehdr *)buf;
   ehdr->e_ident[EI_MAG0]  = 0x7F;
   ehdr->e_ident[EI_MAG1]  = 'E';
@@ -474,16 +511,19 @@ static void test_elf_load_fd_no_phnum(void **state) {
   ehdr->e_phnum           = 0; /* no program headers */
 
   elf_info_t info = {0};
-  will_return(vfs_read, buf);
-  will_return(vfs_read, (i64)sizeof(Elf64_Ehdr));
-  int ret = elf_load_fd(123, &info);
+  elf_image_t *image = NULL;
+  g_fd_data = buf;
+  g_fd_size = sizeof(buf);
+  g_fd_read_fail = false;
+  g_fd_fail_offset = ~0ULL;
+  int ret = elf_load_fd(123, &info, &image);
   assert_int_equal(ret, -1);
 }
 
 /* elf_load_fd: read phdrs fails → returns -1 */
 static void test_elf_load_fd_read_phdrs_fail(void **state) {
   (void)state;
-  u8 buf[sizeof(Elf64_Ehdr)] = {0};
+  u8 buf[1024] = {0};
   Elf64_Ehdr *ehdr = (Elf64_Ehdr *)buf;
   ehdr->e_ident[EI_MAG0]  = 0x7F;
   ehdr->e_ident[EI_MAG1]  = 'E';
@@ -498,18 +538,50 @@ static void test_elf_load_fd_read_phdrs_fail(void **state) {
   ehdr->e_phentsize       = sizeof(Elf64_Phdr);
 
   elf_info_t info = {0};
-  /* First read: ehdr — succeeds */
-  will_return(vfs_read, buf);
-  will_return(vfs_read, (i64)sizeof(Elf64_Ehdr));
-  /* Second read: phdrs — fails (returns 0) */
-  will_return(vfs_read, NULL);
-  will_return(vfs_read, 0);
-  int ret = elf_load_fd(123, &info);
+  elf_image_t *image = NULL;
+  g_fd_data = buf;
+  g_fd_size = sizeof(buf);
+  g_fd_read_fail = false;
+  g_fd_fail_offset = ehdr->e_phoff;
+  int ret = elf_load_fd(123, &info, &image);
   assert_int_equal(ret, -1);
 }
 
-/* elf_load_fd: vmm_map_range_alloc fails → returns -1 */
-static void test_elf_load_fd_map_fail(void **state) {
+/* elf_load_fd rejects malformed PT_LOAD metadata. */
+static void test_elf_load_fd_rejects_invalid_segment(void **state) {
+  (void)state;
+  u8 buf[1024] = {0};
+  Elf64_Ehdr *ehdr = (Elf64_Ehdr *)buf;
+  ehdr->e_ident[EI_MAG0]  = 0x7F;
+  ehdr->e_ident[EI_MAG1]  = 'E';
+  ehdr->e_ident[EI_MAG2]  = 'L';
+  ehdr->e_ident[EI_MAG3]  = 'F';
+  ehdr->e_ident[EI_CLASS] = ELFCLASS64;
+  ehdr->e_ident[EI_DATA]  = ELFDATA2LSB;
+  ehdr->e_type            = ET_EXEC;
+  ehdr->e_machine         = EM_X86_64;
+  ehdr->e_phoff           = sizeof(Elf64_Ehdr);
+  ehdr->e_phnum           = 1;
+  ehdr->e_phentsize       = sizeof(Elf64_Phdr);
+  Elf64_Phdr *phdr = (Elf64_Phdr *)(buf + sizeof(Elf64_Ehdr));
+  phdr->p_type   = PT_LOAD;
+  phdr->p_memsz  = 0x1000;
+  phdr->p_filesz = 0x1001;
+  phdr->p_vaddr  = 0x400000;
+
+  elf_info_t info = {0};
+  elf_image_t *image = NULL;
+  g_fd_data = buf;
+  g_fd_size = sizeof(buf);
+  g_fd_read_fail = false;
+  g_fd_fail_offset = ~0ULL;
+  int ret = elf_load_fd(123, &info, &image);
+  assert_int_equal(ret, -1);
+  assert_null(image);
+}
+
+/* The file-backed loader leaves segment pages unmapped until a page fault. */
+static void test_elf_load_fd_records_lazy_segment(void **state) {
   (void)state;
   u8 buf[1024] = {0};
   Elf64_Ehdr *ehdr = (Elf64_Ehdr *)buf;
@@ -531,48 +603,17 @@ static void test_elf_load_fd_map_fail(void **state) {
   phdr->p_vaddr  = 0x400000;
 
   elf_info_t info = {0};
-  will_return(vfs_read, buf);
-  will_return(vfs_read, (i64)sizeof(Elf64_Ehdr));
-  will_return(vfs_read, buf + sizeof(Elf64_Ehdr));
-  will_return(vfs_read, (i64)sizeof(Elf64_Phdr));
-  will_return(vmm_map_range_alloc, false); /* map fails */
-  int ret = elf_load_fd(123, &info);
-  assert_int_equal(ret, -1);
-}
-
-/* elf_load_fd: vfs_read chunk returns 0 → break from loop */
-static void test_elf_load_fd_chunk_read_zero(void **state) {
-  (void)state;
-  u8 buf[1024] = {0};
-  Elf64_Ehdr *ehdr = (Elf64_Ehdr *)buf;
-  ehdr->e_ident[EI_MAG0]  = 0x7F;
-  ehdr->e_ident[EI_MAG1]  = 'E';
-  ehdr->e_ident[EI_MAG2]  = 'L';
-  ehdr->e_ident[EI_MAG3]  = 'F';
-  ehdr->e_ident[EI_CLASS] = ELFCLASS64;
-  ehdr->e_ident[EI_DATA]  = ELFDATA2LSB;
-  ehdr->e_type            = ET_EXEC;
-  ehdr->e_machine         = EM_X86_64;
-  ehdr->e_phoff           = sizeof(Elf64_Ehdr);
-  ehdr->e_phnum           = 1;
-  ehdr->e_phentsize       = sizeof(Elf64_Phdr);
-  Elf64_Phdr *phdr = (Elf64_Phdr *)(buf + sizeof(Elf64_Ehdr));
-  phdr->p_type   = PT_LOAD;
-  phdr->p_memsz  = 0x1000;
-  phdr->p_filesz = 4; /* non-zero so read_buf is allocated */
-  phdr->p_vaddr  = 0x400000;
-
-  elf_info_t info = {0};
-  will_return(vfs_read, buf);
-  will_return(vfs_read, (i64)sizeof(Elf64_Ehdr));
-  will_return(vfs_read, buf + sizeof(Elf64_Ehdr));
-  will_return(vfs_read, (i64)sizeof(Elf64_Phdr));
-  will_return(vmm_map_range_alloc, true);
-  /* chunk read returns 0 → breaks loop */
-  will_return(vfs_read, NULL);
-  will_return(vfs_read, 0);
-  int ret = elf_load_fd(123, &info);
-  assert_int_equal(ret, 0); /* completes normally after break */
+  elf_image_t *image = NULL;
+  g_fd_data = buf;
+  g_fd_size = sizeof(buf);
+  g_fd_read_fail = false;
+  g_fd_fail_offset = ~0ULL;
+  int ret = elf_load_fd(123, &info, &image);
+  assert_int_equal(ret, 0);
+  assert_non_null(image);
+  assert_int_equal(image->segment_count, 1);
+  assert_int_equal(image->segments[0].filesz, 4);
+  elf_image_release(image);
 }
 
 int main(void) {
@@ -597,8 +638,8 @@ int main(void) {
         cmocka_unit_test(test_elf_info_phdr_tracked),
         cmocka_unit_test(test_elf_load_fd_no_phnum),
         cmocka_unit_test(test_elf_load_fd_read_phdrs_fail),
-        cmocka_unit_test(test_elf_load_fd_map_fail),
-        cmocka_unit_test(test_elf_load_fd_chunk_read_zero),
+        cmocka_unit_test(test_elf_load_fd_rejects_invalid_segment),
+        cmocka_unit_test(test_elf_load_fd_records_lazy_segment),
     };
     return cmocka_run_group_tests(tests, NULL, NULL);
 }
