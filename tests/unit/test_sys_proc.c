@@ -1,5 +1,6 @@
 #include "test_common.h"
 
+#include <alcor2/arch/cpu.h>
 #include <alcor2/errno.h>
 #include <alcor2/fs/vfs.h>
 #include <alcor2/proc/proc.h>
@@ -43,11 +44,14 @@ NORETURN void proc_exit(i64 code) {
   __builtin_unreachable();
 }
 
+NORETURN void proc_exit_group(i64 code) { proc_exit(code); }
+
 static i64 g_fork_ret = 10;
 i64 proc_fork(const void *frame) { (void)frame; return g_fork_ret; }
 
 static i64 g_clone_ret = 11;
-i64 proc_clone(const syscall_frame_t *frame, u64 child_stack, u32 flags) {
+i64 proc_clone(const syscall_frame_t *frame, u64 child_stack, u32 flags, u64 ptid, u64 ctid, u64 tls) {
+  (void)ptid; (void)ctid; (void)tls;
   (void)frame; (void)child_stack; (void)flags;
   return g_clone_ret;
 }
@@ -139,6 +143,17 @@ static void gettid_same_as_getpid(void **state)
   assert_int_equal(sys_gettid(0, 0, 0, 0, 0, 0), 42);
 }
 
+static void thread_ids(void **state)
+{
+  (void)state;
+  proc_t leader = {.pid = 9, .parent_pid = 3};
+  g_proc.leader = &leader;
+  assert_int_equal(sys_getpid(0, 0, 0, 0, 0, 0), 9);
+  assert_int_equal(sys_gettid(0, 0, 0, 0, 0, 0), 42);
+  assert_int_equal(sys_getppid(0, 0, 0, 0, 0, 0), 3);
+  g_proc.leader = NULL;
+}
+
 /* sys_getppid */
 static void getppid_returns_parent(void **state)
 {
@@ -192,10 +207,11 @@ static void fork_returns_child_pid(void **state)
 }
 
 /* sys_clone */
-static void clone_thread_returns_enosys(void **state)
+static void clone_thread_checks_required_flags(void **state)
 {
   (void)state;
-  assert_int_equal((i64)sys_clone(0x00010000u, 0, 0, 0, 0, 0), -ENOSYS);
+  assert_int_equal((i64)sys_clone(0x00010000u, 0, 0, 0, 0, 0), -EINVAL);
+  assert_int_equal(sys_clone(ALCOR_CLONE_THREAD_REQUIRED, 0x8000, 0, 0, 0, 0), 11);
 }
 
 static void clone_no_frame_returns_einval(void **state)
@@ -209,7 +225,7 @@ static void clone_bad_flags_returns_einval(void **state)
 {
   (void)state;
   /* Flags outside ALCOR_CLONE_VM|VFORK|CSIGNAL */
-  assert_int_equal((i64)sys_clone(0xDEAD0000u, 0, 0, 0, 0, 0), -ENOSYS);
+  assert_int_equal((i64)sys_clone(0xDEAD0000u, 0, 0, 0, 0, 0), -EINVAL);
 }
 
 static void clone_bad_stack_returns_efault(void **state)
@@ -434,10 +450,7 @@ static void clone_extra_flags_einval(void **state)
 static void execve_envp_bad_ptr_efault(void **state) {
   (void)state;
   char path[] = "/bin/prog";
-  char *argv_arr[] = {NULL};
-  g_user_range_ok = false; /* first call (argv) passes since argv=0, but envp check fails */
-  /* Actually: argv=0 is fine, envp check triggers range fail */
-  /* Set argv=0 so argv check skips, envp=(non-null) fails range */
+  g_user_range_ok = false;
   u64 envp_ptr = 0x1000; /* non-null, will fail vmm_is_user_range */
   u64 ret = sys_execve((u64)path, 0, envp_ptr, 0, 0, 0);
   assert_int_equal((i64)ret, -EFAULT);
@@ -515,6 +528,7 @@ int main(void)
 {
   const struct CMUnitTest tests[] = {
       cmocka_unit_test_setup(getpid_returns_pid, setup),
+      cmocka_unit_test_setup(thread_ids, setup),
       cmocka_unit_test_setup(getpid_no_proc_returns_one, setup),
       cmocka_unit_test_setup(gettid_same_as_getpid, setup),
       cmocka_unit_test_setup(getppid_returns_parent, setup),
@@ -524,7 +538,7 @@ int main(void)
       cmocka_unit_test_setup(set_tid_address_no_proc_returns_one, setup),
       cmocka_unit_test_setup(fork_no_frame_returns_einval, setup),
       cmocka_unit_test_setup(fork_returns_child_pid, setup),
-      cmocka_unit_test_setup(clone_thread_returns_enosys, setup),
+      cmocka_unit_test_setup(clone_thread_checks_required_flags, setup),
       cmocka_unit_test_setup(clone_no_frame_returns_einval, setup),
       cmocka_unit_test_setup(clone_bad_flags_returns_einval, setup),
       cmocka_unit_test_setup(clone_bad_stack_returns_efault, setup),

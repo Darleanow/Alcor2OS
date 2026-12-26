@@ -79,13 +79,19 @@ kern_err_t sys_rt_sigaction(
   if(oldact) {
     if(!vmm_is_user_range((void *)oldact, sizeof(k_sigaction_t)))
       return -EFAULT;
-    kmemcpy((void *)oldact, &p->sig_actions[signum], sizeof(k_sigaction_t));
+    kmemcpy(
+        (void *)oldact, &proc_leader(p)->sig_actions[signum],
+        sizeof(k_sigaction_t)
+    );
   }
 
   if(act) {
     if(!vmm_is_user_range((void *)act, sizeof(k_sigaction_t)))
       return -EFAULT;
-    kmemcpy(&p->sig_actions[signum], (const void *)act, sizeof(k_sigaction_t));
+    kmemcpy(
+        &proc_leader(p)->sig_actions[signum], (const void *)act,
+        sizeof(k_sigaction_t)
+    );
   }
 
   return 0;
@@ -241,17 +247,19 @@ kern_err_t sys_kill(u64 pid, u64 sig, u64 a3, u64 a4, u64 a5, u64 a6)
   return 0;
 }
 
-/* tkill(tid, sig) — single-threaded kernel: tid maps to pid. */
+/* Thread IDs index the same task table as process IDs. */
 kern_err_t sys_tkill(u64 tid, u64 sig, u64 a3, u64 a4, u64 a5, u64 a6)
 {
   return sys_kill(tid, sig, a3, a4, a5, a6);
 }
 
-/* tgkill(tgid, tid, sig) — same: route to sys_kill on the tgid. */
+/* Require membership in the specified thread group. */
 kern_err_t sys_tgkill(u64 tgid, u64 tid, u64 sig, u64 a4, u64 a5, u64 a6)
 {
-  (void)tid;
-  return sys_kill(tgid, sig, 0, a4, a5, a6);
+  proc_t *target = proc_get(tid);
+  if(!target || proc_leader(target)->pid != tgid)
+    return -ESRCH;
+  return sys_kill(tid, sig, 0, a4, a5, a6);
 }
 
 /* sigaltstack(const stack_t *ss, stack_t *old_ss) — alternate signal stack.
@@ -338,7 +346,7 @@ void proc_check_signals(void *frame)
   /* Clear it from pending */
   p->sig_pending &= ~(1ULL << signum);
 
-  k_sigaction_t *act = &p->sig_actions[signum];
+  k_sigaction_t *act = &proc_leader(p)->sig_actions[signum];
 
   /* SIG_IGN: silently discard */
   if(act->sa_handler == SIG_IGN)
@@ -347,13 +355,13 @@ void proc_check_signals(void *frame)
   /* SIG_DFL: default action */
   if(act->sa_handler == SIG_DFL) {
     if(!sig_default_ignore(signum))
-      proc_exit(-(i64)signum);
+      proc_exit_group(-(i64)signum);
     return;
   }
 
   /* SIGKILL / SIGSTOP cannot be caught */
   if(signum == SIGKILL || signum == SIGSTOP)
-    proc_exit(-(i64)signum);
+    proc_exit_group(-(i64)signum);
 
   /* Deliver to user handler: build signal frame on user stack. */
   syscall_frame_t *syscall_frame = (syscall_frame_t *)frame;

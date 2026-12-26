@@ -44,6 +44,21 @@ typedef struct elf_image     elf_image_t;
 /** @brief User stack size per process. */
 #define PROC_USER_STACK (8ULL * 1024 * 1024)
 
+/** Linux clone flags used by musl. */
+#define ALCOR_CLONE_VM             0x00000100u
+#define ALCOR_CLONE_FS             0x00000200u
+#define ALCOR_CLONE_FILES          0x00000400u
+#define ALCOR_CLONE_SIGHAND        0x00000800u
+#define ALCOR_CLONE_VFORK          0x00004000u
+#define ALCOR_CLONE_THREAD         0x00010000u
+#define ALCOR_CLONE_SYSVSEM        0x00040000u
+#define ALCOR_CLONE_SETTLS         0x00080000u
+#define ALCOR_CLONE_PARENT_SETTID  0x00100000u
+#define ALCOR_CLONE_CHILD_CLEARTID 0x00200000u
+#define ALCOR_CLONE_DETACHED       0x00400000u
+#define ALCOR_CLONE_CHILD_SETTID   0x01000000u
+#define ALCOR_CSIGNAL              0x000000ffu
+
 /** @brief waitpid option: return immediately if no child has exited. */
 #define WNOHANG 1
 
@@ -56,6 +71,7 @@ typedef enum
   PROC_STATE_READY,
   PROC_STATE_RUNNING,
   PROC_STATE_BLOCKED,
+  PROC_STATE_EXITED_THREAD,
   PROC_STATE_ZOMBIE
 } proc_state_t;
 
@@ -75,6 +91,8 @@ typedef struct proc
   proc_state_t state;
   i64          exit_code;
   u64          cr3;
+  /** NULL for the leader, which owns the address space, files and signals. */
+  struct proc *leader;
   void        *kernel_stack;
   void        *kernel_stack_top;
   void        *user_stack;
@@ -84,9 +102,13 @@ typedef struct proc
   u64          user_rsp;
   u64          user_rflags;
   u64          fs_base;
+  u64          clear_child_tid;
+  u32          thread_count;
   /** If non-zero, parent is blocked in vfork-style clone until this child execs
    * or exits. */
   u64 vfork_waiting_for;
+  /** Empty private page table reserved while borrowing the parent's CR3. */
+  u64 vfork_private_cr3;
   u64 waiting_for_pid;
   u64 program_break;
   u64 heap_break;
@@ -122,7 +144,15 @@ typedef struct proc
 
   /** @brief Wait-queue link for ATA channel acquisition (NULL = not queued). */
   struct proc *ata_next;
+
+  /** FXSAVE legacy area, XSAVE header and AVX upper halves. */
+  u8 fpu_state[512 + 64 + 256] __attribute__((aligned(64)));
 } proc_t;
+
+static inline proc_t *proc_leader(proc_t *p)
+{
+  return p && p->leader ? p->leader : p;
+}
 
 /**
  * @brief Initialize process subsystem.
@@ -170,6 +200,7 @@ void proc_check_resched(void);
  * @param code Exit code.
  */
 void proc_exit(i64 code) __attribute__((noreturn));
+void proc_exit_group(i64 code) __attribute__((noreturn));
 
 /** @brief Resolve a fault in a demand-paged ELF segment or user stack. */
 bool proc_handle_page_fault(u64 address, u64 error_code);
@@ -203,7 +234,10 @@ i64 proc_fork(const void *syscall_frame);
  * child resumes with user RSP @p child_stack when non-zero (musl `posix_spawn`,
  * `faccessat` helper); when zero, same as fork (parent RSP).
  */
-i64 proc_clone(const syscall_frame_t *frame, u64 child_stack, u32 clone_flags);
+i64 proc_clone(
+    const syscall_frame_t *frame, u64 child_stack, u32 clone_flags,
+    u64 parent_tid, u64 child_tid, u64 tls
+);
 
 /**
  * @brief Wake a vfork-blocked parent after exec succeeds and cloexec fds are
@@ -233,7 +267,7 @@ i64 proc_exec_replace_image(
 );
 
 /** After XCR0 setup: snapshot a clean FPU/SSE state (see cpu_enable_sse). */
-void proc_capture_default_fpu(void);
+void proc_capture_default_fpu(bool avx);
 
 /**
  * @brief Switch to a process (called by scheduler or exec).

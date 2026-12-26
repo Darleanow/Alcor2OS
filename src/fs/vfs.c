@@ -176,7 +176,7 @@ static void vfs_make_absolute(const char *path, char *out)
   if(path[0] == '/') {
     kstrncpy(out, path, VFS_PATH_MAX);
   } else {
-    proc_t     *p   = proc_current();
+    proc_t     *p   = proc_leader(proc_current());
     const char *cwd = (p && p->cwd[0]) ? p->cwd : "/";
     kstrncpy(out, cwd, VFS_PATH_MAX);
     u64 len = kstrlen(out);
@@ -211,7 +211,7 @@ static i32 oft_alloc(void)
  */
 static i32 fd_to_oft(i64 fd)
 {
-  proc_t *p = proc_current();
+  proc_t *p = proc_leader(proc_current());
   if(!p || fd < 0 || fd >= VFS_MAX_FD)
     return -1;
   i32 idx = p->fds[fd];
@@ -265,7 +265,7 @@ void vfs_oft_release(i32 idx)
  */
 i64 vfs_install_fd(i32 oft_idx)
 {
-  proc_t *p = proc_current();
+  proc_t *p = proc_leader(proc_current());
   for(i64 i = 3; i < VFS_MAX_FD; i++) {
     if(p->fds[i] < 0) {
       p->fds[i] = oft_idx;
@@ -390,7 +390,7 @@ i64 vfs_open(const char *path, u32 flags)
     return fd;
   }
 
-  proc_t *p = proc_current();
+  proc_t *p = proc_leader(proc_current());
   if(p)
     p->fd_cloexec[fd] = (flags & O_CLOEXEC) ? 1 : 0;
 
@@ -462,7 +462,7 @@ i64 vfs_write(i64 fd, const void *buf, u64 count)
  */
 i64 vfs_close(i64 fd)
 {
-  proc_t *p = proc_current();
+  proc_t *p = proc_leader(proc_current());
   if(!p || fd < 0 || fd >= VFS_MAX_FD)
     return -EBADF;
   i32 oft_idx = p->fds[fd];
@@ -703,7 +703,7 @@ i64 vfs_chdir(const char *path)
   vfs_stat_t st;
   if(vfs_stat(abs, &st) < 0 || st.type != VFS_DIRECTORY)
     return -ENOTDIR;
-  proc_t *p = proc_current();
+  proc_t *p = proc_leader(proc_current());
   if(p)
     kstrncpy(p->cwd, abs, VFS_PATH_MAX);
   return 0;
@@ -717,7 +717,7 @@ i64 vfs_chdir(const char *path)
  */
 const char *vfs_getcwd(void)
 {
-  proc_t *p = proc_current();
+  proc_t *p = proc_leader(proc_current());
   return p ? p->cwd : "/";
 }
 
@@ -875,7 +875,7 @@ i64 vfs_dup2(i64 oldfd, i64 newfd)
   i32 idx = fd_to_oft(oldfd);
   if(idx < 0)
     return -EBADF;
-  proc_t *p = proc_current();
+  proc_t *p = proc_leader(proc_current());
   if(newfd < 0 || newfd >= VFS_MAX_FD)
     return -EBADF;
   if(p->fds[newfd] >= 0)
@@ -1010,7 +1010,7 @@ void vfs_proc_release_fds(i32 *fds)
  */
 void vfs_proc_close_cloexec_fds(void)
 {
-  proc_t *p = proc_current();
+  proc_t *p = proc_leader(proc_current());
   for(int i = 0; i < VFS_MAX_FD; i++) {
     if(p->fd_cloexec[i] && p->fds[i] >= 0) {
       vfs_oft_release(p->fds[i]);

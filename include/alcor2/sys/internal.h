@@ -95,6 +95,8 @@ SYSCALL_DECL(sys_sched_yield);
 SYSCALL_DECL(sys_sched_getaffinity);
 SYSCALL_DECL(sys_getrlimit);
 SYSCALL_DECL(sys_prlimit64);
+void sys_futex_wake_address(u64 uaddr, u32 count);
+void sys_futex_cancel_waiter(u64 tid);
 
 /* Signals and arch (Linux ABI) */
 SYSCALL_DECL(sys_rt_sigaction);

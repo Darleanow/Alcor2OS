@@ -22,6 +22,12 @@ void *kzalloc(u64 size)
   return p;
 }
 
+static u64 woken_address;
+void sys_futex_wake_address(u64 addr, u32 count) { (void)count; woken_address = addr; }
+void sys_futex_cancel_waiter(u64 tid) { (void)tid; }
+bool vmm_user_word_writable(u64 addr) { return addr && !(addr & 3); }
+bool vmm_is_user_ptr(const void *ptr) { return (u64)ptr < 0x800000000000ULL; }
+
 static bool g_vmm_create_fail = false;
 static u64 g_mapped_virt;
 static u8 *g_mapped_page;
@@ -184,6 +190,7 @@ static int setup(void **state)
       (void *)USER_STACK_BASE, 8ULL * 1024 * 1024,
       PROT_READ | PROT_WRITE, MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0
   );
+  proc_capture_default_fpu(false);
   proc_init();
   current_proc        = NULL;
   next_pid            = 1;
@@ -362,7 +369,8 @@ static void test_proc_page_fault_loads_segment_page(void **state)
   proc_t process = {0};
   process.cr3 = 0x1000;
   process.elf_image = &image;
-  current_proc = &process;
+  proc_t thread = {.leader = &process, .cr3 = process.cr3};
+  current_proc = &thread;
   g_file_cache_result = 0;
   g_cached_page_phys = (u64)cached_page;
 
@@ -984,7 +992,66 @@ static void test_proc_exit_parent_waiting_for_other_not_woken(void **state)
   assert_int_equal(parent->state, PROC_STATE_BLOCKED);
 }
 
-/* proc_clone: delegates to proc_fork_impl */
+static void test_leader_exits_first(void **state)
+{
+  (void)state;
+  char *argv[] = {NULL};
+  proc_create_mem("init", NULL, 0, argv, argv);
+  current_proc = &proc_table[0];
+  syscall_frame_t frame = {0};
+  proc_t *leader = proc_get(proc_fork(&frame));
+  current_proc = leader;
+  leader->state = PROC_STATE_RUNNING;
+  proc_t *worker = proc_get(proc_clone(&frame, 0x8000, ALCOR_CLONE_THREAD,
+                                       0, 0, 0));
+  assert_non_null(worker);
+  if(setjmp(halt_jmp) == 0)
+    proc_exit(0);
+  assert_int_equal(leader->state, PROC_STATE_EXITED_THREAD);
+  assert_ptr_equal(current_proc, worker);
+  assert_int_equal(leader->thread_count, 1);
+  if(setjmp(halt_jmp) == 0)
+    proc_exit(7);
+  assert_int_equal(leader->state, PROC_STATE_ZOMBIE);
+  assert_int_equal(leader->exit_code, 7);
+  assert_int_equal(worker->state, PROC_STATE_FREE);
+  assert_ptr_equal(current_proc, &proc_table[0]);
+  proc_schedule();
+}
+
+static void test_thread_join(void **state)
+{
+  (void)state;
+  char *argv[] = {NULL};
+  proc_create_mem("parent", NULL, 0, argv, argv);
+  proc_t *leader = current_proc = &proc_table[0];
+  leader->state = PROC_STATE_RUNNING;
+  syscall_frame_t frame = {0};
+  u32 tid = 0, lock = 1;
+  g_vmm_clone_fail = true;
+  i64 id = proc_clone(&frame, 0x8000, ALCOR_CLONE_THREAD | ALCOR_CLONE_SETTLS |
+      ALCOR_CLONE_PARENT_SETTID | ALCOR_CLONE_CHILD_CLEARTID,
+      (u64)&tid, (u64)&lock, 0x9000);
+  assert_true(id > 0);
+  proc_t *worker = proc_get(id);
+  assert_int_equal(tid, id);
+  assert_int_equal(worker->cr3, leader->cr3);
+  assert_int_equal(worker->fs_base, 0x9000);
+  assert_ptr_equal(proc_leader(worker), leader);
+  assert_int_equal(leader->thread_count, 2);
+  assert_int_equal(proc_waitpid(-1, NULL, WNOHANG), -ECHILD);
+  leader->state = PROC_STATE_READY;
+  current_proc = worker;
+  worker->state = PROC_STATE_RUNNING;
+  if(setjmp(halt_jmp) == 0)
+    proc_exit(0);
+  assert_int_equal(lock, 0);
+  assert_int_equal(woken_address, (u64)&lock);
+  assert_int_equal(leader->thread_count, 1);
+  assert_null(proc_get(id));
+  proc_schedule();
+}
+
 static void test_proc_clone_delegates(void **state)
 {
   (void)state;
@@ -993,7 +1060,7 @@ static void test_proc_clone_delegates(void **state)
   current_proc        = &proc_table[0];
   current_proc->state = PROC_STATE_RUNNING;
   syscall_frame_t frame = {0};
-  i64 child_pid = proc_clone(&frame, 0, 0);
+  i64 child_pid = proc_clone(&frame, 0, 0, 0, 0, 0);
   assert_true(child_pid > 0);
 }
 
@@ -1153,7 +1220,7 @@ static void test_proc_setup_image_with_argv(void **state)
   assert_int_equal(g_last_pmm_page_count, 2);
 }
 
-/* proc_fork_impl: no current_proc → -ESRCH */
+/* proc_clone: no current_proc → -ESRCH */
 static void test_proc_fork_no_current_esrch(void **state)
 {
   (void)state;
@@ -1163,7 +1230,7 @@ static void test_proc_fork_no_current_esrch(void **state)
   assert_int_equal(ret, -ESRCH);
 }
 
-/* proc_fork_impl: vmm_clone_address_space fails → -ENOMEM */
+/* proc_clone: vmm_clone_address_space fails → -ENOMEM */
 static void test_proc_fork_clone_fail_enomem(void **state)
 {
   (void)state;
@@ -1318,6 +1385,8 @@ int main(void)
       cmocka_unit_test_setup_teardown(test_waitpid_any_child_zombie_found_in_loop, setup, teardown),
       cmocka_unit_test_setup_teardown(test_waitpid_specific_child_found_zombie_after_schedule, setup, teardown),
       cmocka_unit_test_setup_teardown(test_proc_exit_parent_waiting_for_other_not_woken, setup, teardown),
+      cmocka_unit_test_setup_teardown(test_leader_exits_first, setup, teardown),
+      cmocka_unit_test_setup_teardown(test_thread_join, setup, teardown),
       cmocka_unit_test_setup_teardown(test_proc_clone_delegates, setup, teardown),
       cmocka_unit_test_setup_teardown(test_waitpid_any_child_enters_blocking_loop, setup, teardown),
       cmocka_unit_test_setup_teardown(test_waitpid_specific_blocking_loop, setup, teardown),

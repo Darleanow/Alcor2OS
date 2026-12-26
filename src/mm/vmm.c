@@ -533,3 +533,24 @@ bool vmm_is_user_range(const void *ptr, u64 size)
 
   return end <= USER_SPACE_END;
 }
+
+/* TID stores must fit in one writable user page, even at thread exit
+ * when the original mapping may already have been removed. */
+bool vmm_user_word_writable(u64 addr)
+{
+  if(!addr || (addr & 3) || !vmm_is_user_range((void *)addr, sizeof(u32)))
+    return false;
+  const u64  required = VMM_PRESENT | VMM_WRITE | VMM_USER;
+  const u64 *table    = phys_to_virt(cpu_read_cr3() & PAGE_FRAME_MASK);
+  for(int shift = 39; shift >= 12; shift -= 9) {
+    u64 entry = table[(addr >> shift) & PAGE_TABLE_INDEX_MASK];
+    if((entry & required) != required)
+      return false;
+    if(shift == 12)
+      return true;
+    if(entry & (1ULL << 7)) /* No user huge pages. */
+      return false;
+    table = phys_to_virt(entry & PAGE_FRAME_MASK);
+  }
+  return false;
+}
