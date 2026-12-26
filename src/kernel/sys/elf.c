@@ -212,16 +212,13 @@ int elf_load_fd(i64 fd, elf_info_t *info, elf_image_t **image_out)
     return -1;
 
   vfs_stat_t st;
-  if(vfs_file_ref_stat(file, &st) < 0 || st.type != VFS_FILE) {
-    vfs_file_ref_release(file);
-    return -1;
-  }
+  if(vfs_file_ref_stat(file, &st) < 0 || st.type != VFS_FILE)
+    goto fail_file;
 
   Elf64_Ehdr ehdr;
   if(vfs_file_ref_read_at(file, &ehdr, sizeof(ehdr), 0) != (i64)sizeof(ehdr)) {
     console_print("[ELF] Cannot read ELF header\n");
-    vfs_file_ref_release(file);
-    return -1;
+    goto fail_file;
   }
   if(!elf_validate(&ehdr))
     goto fail_file;
@@ -235,15 +232,12 @@ int elf_load_fd(i64 fd, elf_info_t *info, elf_image_t **image_out)
   if(ehdr.e_phoff > st.size || phdrs_size > st.size - ehdr.e_phoff)
     goto fail_file;
 
-  Elf64_Phdr  *phdrs = (Elf64_Phdr *)kmalloc(phdrs_size);
-  elf_image_t *image = (elf_image_t *)kmalloc(sizeof(*image));
-  if(!phdrs || !image) {
-    if(phdrs)
-      kfree(phdrs);
-    if(image)
-      kfree(image);
+  Elf64_Phdr *phdrs = kmalloc(phdrs_size);
+  if(!phdrs)
     goto fail_file;
-  }
+  elf_image_t *image = kmalloc(sizeof(*image));
+  if(!image)
+    goto fail_headers;
   kzero(image, sizeof(*image));
 
   if(vfs_file_ref_read_at(file, phdrs, phdrs_size, ehdr.e_phoff) !=
@@ -281,19 +275,18 @@ int elf_load_fd(i64 fd, elf_info_t *info, elf_image_t **image_out)
     segment->flags              = phdr->p_flags;
   }
 
-  kfree(phdrs);
-
-  if(info->base == ELF_BASE_SENTINEL || image->segment_count == 0) {
+  if(!image->segment_count) {
     console_print("[ELF] No loadable segments (fd)\n");
-    elf_image_release(image);
-    return -1;
+    goto fail_image;
   }
+  kfree(phdrs);
   *image_out = image;
   return 0;
 
 fail_image:
-  kfree(phdrs);
   kfree(image);
+fail_headers:
+  kfree(phdrs);
 fail_file:
   vfs_file_ref_release(file);
   return -1;
