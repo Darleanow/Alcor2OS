@@ -1,5 +1,15 @@
 <map id="futex_wake_pa" name="futex_wake_pa">
-<area shape="rect" id="Node000001" title=" " alt="" coords="139,5,259,31"/>
-<area shape="rect" id="Node000002" href="$sys__misc_8c.html#a12083668cc3022ede84483a1b6193c79" title=" " alt="" coords="5,5,91,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,21,91,21,91,15,125,15"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="543,31,663,56"/>
+<area shape="rect" id="Node000002" href="$sys__misc_8c.html#a12083668cc3022ede84483a1b6193c79" title=" " alt="" coords="360,5,445,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="529,37,446,26,446,21,530,31"/>
+<area shape="rect" id="Node000003" href="$sys__misc_8c.html#a629a6367dafd29dc4ec3106aaf4c323c" title=" " alt="" coords="311,55,495,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="530,55,495,59,495,54,529,49"/>
+<area shape="rect" id="Node000004" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="180,55,263,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="297,70,263,70,263,65,297,65"/>
+<area shape="rect" id="Node000005" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title="Exit the current process with the given exit code." alt="" coords="5,5,132,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="168,53,108,33,110,28,169,48"/>
+<area shape="rect" id="Node000010" href="$sys__proc_8c.html#a827b355acd43667b34b4d1db5377be4d" title="Replace the calling process image with a new ELF at pathname." alt="" coords="20,55,117,80"/>
+<area shape="poly" id="edge5_Node000004_Node000010" title=" " alt="" coords="166,70,118,70,118,65,166,65"/>
+<area shape="rect" id="Node000011" href="$sys__proc_8c.html#af0b72e7bd7c7689eb96c83b2ecad335f" title="Terminate the calling process with status." alt="" coords="31,104,107,129"/>
+<area shape="poly" id="edge6_Node000004_Node000011" title=" " alt="" coords="169,87,108,107,106,102,168,82"/>
 </map>

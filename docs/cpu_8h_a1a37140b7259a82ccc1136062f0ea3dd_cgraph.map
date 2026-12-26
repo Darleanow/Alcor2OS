@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Enable SSE/AVX instructions." alt="" coords="5,105,131,131"/>
 <area shape="rect" id="Node000002" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title="Write a null&#45;terminated string to the console." alt="" coords="217,80,327,105"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,108,203,98,204,104,131,113"/>
-<area shape="rect" id="Node000014" href="$proc_8c.html#a1bf1bc3792c1cefd3aa9eaef50059dec" title=" " alt="" coords="179,129,365,155"/>
+<area shape="rect" id="Node000014" href="$proc_8c.html#a519d80de2936bf56c8e7190072ed98a7" title=" " alt="" coords="179,129,365,155"/>
 <area shape="poly" id="edge8_Node000001_Node000014" title=" " alt="" coords="131,123,165,127,165,132,131,128"/>
 <area shape="rect" id="Node000003" href="$console_8c.html#ac156aa97dae8b45e5aea8f6534d38946" title="Write a single character to the console." alt="" coords="413,80,541,105"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="327,90,399,90,399,95,327,95"/>
@@ -13,6 +13,8 @@
 <area shape="rect" id="Node000007" href="$console_8c.html#ae9c3b5db44210cdbd47ac966f140000d" title="Paint one pixel at (x, y) honoring the framebuffer&#39;s bpp." alt="" coords="757,80,859,105"/>
 <area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="542,90,743,90,743,95,542,95"/>
 <area shape="rect" id="Node000011" href="$console_8c.html#ac2a70eb4d61b269e4257b88e53f9d6f7" title="Shift the framebuffer up by one cell row and clear the bottom row." alt="" coords="621,156,678,181"/>
-<area shape="poly" id="edge7_Node000003_Node000011" title=" " alt="" coords="508,103,609,148,606,153,506,108"/>
+<area shape="poly" id="edge7_Node000003_Node000011" title=" " alt="" coords="512,103,542,116,611,147,609,152,540,120,510,108"/>
 <area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="699,72,744,80,743,85,698,78"/>
+<area shape="rect" id="Node000015" href="$proc_8c.html#a5c36746cbaf305d8d87e1b126e57b411" title=" " alt="" coords="437,129,518,155"/>
+<area shape="poly" id="edge9_Node000014_Node000015" title=" " alt="" coords="366,139,423,139,423,145,366,145"/>
 </map>

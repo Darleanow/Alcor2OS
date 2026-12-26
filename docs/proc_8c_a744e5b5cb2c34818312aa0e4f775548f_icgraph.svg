@@ -46,9 +46,9 @@
   </g>
 </defs>
 <script type="application/ecmascript">
-var viewWidth = 614;
+var viewWidth = 597;
 var viewHeight = 46;
-var sectionId = 'dynsection-5';
+var sectionId = 'dynsection-9';
 </script>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
 <svg id="graph" class="graph">
@@ -58,17 +58,17 @@ var sectionId = 'dynsection-5';
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title=" ">
-<polygon fill="#999999" stroke="#666666" points="606,-38 472,-38 472,-19 606,-19 606,-38"/>
-<text text-anchor="middle" x="539" y="-26" font-family="Helvetica,sans-Serif" font-size="10.00">proc_alloc_zeroed_page</text>
+<polygon fill="#999999" stroke="#666666" points="589,-19 455,-19 455,0 589,0 589,-19"/>
+<text text-anchor="middle" x="522" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">proc_alloc_zeroed_page</text>
 </a>
 </g>
 </g>
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="proc_8c.html#a0acb0ee4337dd7c6df34ab5c64feff50" target="_top" xlink:title="Resolve a fault in a demand&#45;paged ELF segment or user stack.">
-<polygon fill="white" stroke="#666666" points="280,-38 147,-38 147,-19 280,-19 280,-38"/>
-<text text-anchor="middle" x="213.5" y="-26" font-family="Helvetica,sans-Serif" font-size="10.00">proc_handle_page_fault</text>
+<g id="a_Node000002"><a xlink:href="proc_8c.html#a010971c2c432ef17b1956bf310367d92" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="419,-38 316,-38 316,-19 419,-19 419,-38"/>
+<text text-anchor="middle" x="367.5" y="-26" font-family="Helvetica,sans-Serif" font-size="10.00">load_image_page</text>
 </a>
 </g>
 </g>
@@ -76,35 +76,26 @@ var sectionId = 'dynsection-5';
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M461.67,-28.5C406.47,-28.5 332.66,-28.5 280.1,-28.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="461.75,-32 471.75,-28.5 461.75,-25 461.75,-32"/>
-</a>
-</g>
-</g>
-<!-- Node4 -->
-<g id="Node000004" class="node">
-<title>Node4</title>
-<g id="a_Node000004"><a xlink:href="proc_8c.html#a2565c145687577563de2bb842d6972b8" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="436,-19 316,-19 316,0 436,0 436,-19"/>
-<text text-anchor="middle" x="376" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">proc_map_zero_page</text>
-</a>
-</g>
-</g>
-<!-- Node1&#45;&gt;Node4 -->
-<g id="edge3_Node000001_Node000004" class="edge">
-<title>Node1&#45;&gt;Node4</title>
-<g id="a_edge3_Node000001_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M461.57,-19.48C453,-18.47 444.36,-17.45 436.05,-16.47"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="461.24,-22.97 471.59,-20.66 462.06,-16.01 461.24,-22.97"/>
+<path fill="none" stroke="#63b8ff" d="M444.89,-18.98C436.26,-20.06 427.62,-21.13 419.43,-22.15"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="445.51,-22.43 455,-17.72 444.64,-15.49 445.51,-22.43"/>
 </a>
 </g>
 </g>
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="src_2kernel_2main_8c.html#af2a6510459a9078c19de386e065e36dd" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="111,-38 0,-38 0,-19 111,-19 111,-38"/>
-<text text-anchor="middle" x="55.5" y="-26" font-family="Helvetica,sans-Serif" font-size="10.00">init_idt_proc_hooks</text>
+<g id="a_Node000003"><a xlink:href="proc_8c.html#a0acb0ee4337dd7c6df34ab5c64feff50" target="_top" xlink:title="Resolve a fault in a demand&#45;paged ELF segment or user stack.">
+<polygon fill="white" stroke="#666666" points="280,-19 147,-19 147,0 280,0 280,-19"/>
+<text text-anchor="middle" x="213.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">proc_handle_page_fault</text>
+</a>
+</g>
+</g>
+<!-- Node1&#45;&gt;Node3 -->
+<g id="edge4_Node000001_Node000003" class="edge">
+<title>Node1&#45;&gt;Node3</title>
+<g id="a_edge4_Node000001_Node000003"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M444.65,-9.5C394.1,-9.5 328.48,-9.5 280.25,-9.5"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="444.87,-13 454.87,-9.5 444.87,-6 444.87,-13"/>
 </a>
 </g>
 </g>
@@ -112,17 +103,26 @@ var sectionId = 'dynsection-5';
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M136.75,-28.5C128.16,-28.5 119.53,-28.5 111.29,-28.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="136.79,-32 146.79,-28.5 136.79,-25 136.79,-32"/>
+<path fill="none" stroke="#63b8ff" d="M305.74,-20.9C297.28,-19.85 288.57,-18.76 280.04,-17.69"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="305.53,-24.41 315.89,-22.17 306.4,-17.46 305.53,-24.41"/>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node2 -->
-<g id="edge4_Node000004_Node000002" class="edge">
-<title>Node4&#45;&gt;Node2</title>
-<g id="a_edge4_Node000004_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M305.49,-17.73C297.04,-18.73 288.44,-19.75 280.05,-20.74"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="306.17,-21.17 315.69,-16.52 305.35,-14.22 306.17,-21.17"/>
+<!-- Node4 -->
+<g id="Node000004" class="node">
+<title>Node4</title>
+<g id="a_Node000004"><a xlink:href="src_2kernel_2main_8c.html#af2a6510459a9078c19de386e065e36dd" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="111,-19 0,-19 0,0 111,0 111,-19"/>
+<text text-anchor="middle" x="55.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">init_idt_proc_hooks</text>
+</a>
+</g>
+</g>
+<!-- Node3&#45;&gt;Node4 -->
+<g id="edge3_Node000003_Node000004" class="edge">
+<title>Node3&#45;&gt;Node4</title>
+<g id="a_edge3_Node000003_Node000004"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M136.75,-9.5C128.16,-9.5 119.53,-9.5 111.29,-9.5"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="136.79,-13 146.79,-9.5 136.79,-6 136.79,-13"/>
 </a>
 </g>
 </g>

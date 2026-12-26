@@ -71,19 +71,19 @@
 </a>
 </g>
 </g>
-<!-- Node75 -->
-<g id="Node000075" class="node">
-<title>Node75</title>
-<g id="a_Node000075"><a xlink:href="pit_8c.html#aeb02a58361ba396db774530bfe97be0e" target="_top" xlink:title="Program PIT channel 0 for frequency Hz (clamped to a sane range).">
+<!-- Node76 -->
+<g id="Node000076" class="node">
+<title>Node76</title>
+<g id="a_Node000076"><a xlink:href="pit_8c.html#aeb02a58361ba396db774530bfe97be0e" target="_top" xlink:title="Program PIT channel 0 for frequency Hz (clamped to a sane range).">
 <polygon fill="white" stroke="#666666" points="168.5,-93 92.5,-93 92.5,-74 168.5,-74 168.5,-93"/>
 <text text-anchor="middle" x="130.5" y="-81" font-family="Helvetica,sans-Serif" font-size="10.00">pit_program</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node75 -->
-<g id="edge10_Node000001_Node000075" class="edge">
-<title>Node1&#45;&gt;Node75</title>
-<g id="a_edge10_Node000001_Node000075"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node76 -->
+<g id="edge10_Node000001_Node000076" class="edge">
+<title>Node1&#45;&gt;Node76</title>
+<g id="a_edge10_Node000001_Node000076"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M50.01,-97.33C59.61,-95.66 71.02,-93.67 82.15,-91.73"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="82.99,-95.14 92.24,-89.98 81.79,-88.24 82.99,-95.14"/>
 </a>
@@ -143,19 +143,19 @@
 </a>
 </g>
 </g>
-<!-- Node74 -->
-<g id="Node000074" class="node">
-<title>Node74</title>
-<g id="a_Node000074"><a xlink:href="proc_8c.html#a916f6799bcbfee16430e01cb28f57514" target="_top" xlink:title="Timer hook: request a reschedule at the next syscall boundary.">
+<!-- Node75 -->
+<g id="Node000075" class="node">
+<title>Node75</title>
+<g id="a_Node000075"><a xlink:href="proc_8c.html#a916f6799bcbfee16430e01cb28f57514" target="_top" xlink:title="Timer hook: request a reschedule at the next syscall boundary.">
 <polygon fill="white" stroke="#666666" points="287.5,-19 226.5,-19 226.5,0 287.5,0 287.5,-19"/>
 <text text-anchor="middle" x="257" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">proc_tick</text>
 </a>
 </g>
 </g>
-<!-- Node6&#45;&gt;Node74 -->
-<g id="edge9_Node000006_Node000074" class="edge">
-<title>Node6&#45;&gt;Node74</title>
-<g id="a_edge9_Node000006_Node000074"><a xlink:title=" ">
+<!-- Node6&#45;&gt;Node75 -->
+<g id="edge9_Node000006_Node000075" class="edge">
+<title>Node6&#45;&gt;Node75</title>
+<g id="a_edge9_Node000006_Node000075"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M163.56,-36.97C179.7,-32.17 199.42,-26.32 216.49,-21.24"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="217.6,-24.56 226.18,-18.36 215.6,-17.85 217.6,-24.56"/>
 </a>
@@ -179,28 +179,28 @@
 </a>
 </g>
 </g>
-<!-- Node66 -->
-<g id="Node000066" class="node">
-<title>Node66</title>
-<g id="a_Node000066"><a xlink:href="fb__console_2mouse_8c.html#a261a735182368be5acb1566346962626" target="_top" xlink:title="Paint or move the software mouse cursor. Early&#45;outs when the pointer has not moved since the last cal...">
+<!-- Node67 -->
+<g id="Node000067" class="node">
+<title>Node67</title>
+<g id="a_Node000067"><a xlink:href="fb__console_2mouse_8c.html#a261a735182368be5acb1566346962626" target="_top" xlink:title="Paint or move the software mouse cursor. Early&#45;outs when the pointer has not moved since the last cal...">
 <polygon fill="#fff0f0" stroke="red" points="461,-37 339,-37 339,-18 461,-18 461,-37"/>
 <text text-anchor="middle" x="400" y="-25" font-family="Helvetica,sans-Serif" font-size="10.00">mouse_cursor_render</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node66 -->
-<g id="edge8_Node000007_Node000066" class="edge">
-<title>Node7&#45;&gt;Node66</title>
-<g id="a_edge8_Node000007_Node000066"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node67 -->
+<g id="edge8_Node000007_Node000067" class="edge">
+<title>Node7&#45;&gt;Node67</title>
+<g id="a_edge8_Node000007_Node000067"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M303,-40.44C311.32,-39.32 320.18,-38.12 329.03,-36.93"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="329.54,-40.39 338.99,-35.59 328.61,-33.45 329.54,-40.39"/>
 </a>
 </g>
 </g>
-<!-- Node75&#45;&gt;Node5 -->
-<g id="edge11_Node000075_Node000005" class="edge">
-<title>Node75&#45;&gt;Node5</title>
-<g id="a_edge11_Node000075_Node000005"><a xlink:title=" ">
+<!-- Node76&#45;&gt;Node5 -->
+<g id="edge11_Node000076_Node000005" class="edge">
+<title>Node76&#45;&gt;Node5</title>
+<g id="a_edge11_Node000076_Node000005"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M168.52,-83.5C187.51,-83.5 210.28,-83.5 227.83,-83.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="228,-87 238,-83.5 228,-80 228,-87"/>
 </a>

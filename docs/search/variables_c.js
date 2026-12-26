@@ -20,7 +20,7 @@ var searchData=
   ['modules_17',['modules',['../structlimine__module__response.html#a7a3a29c2dc3dd7331d512d3a67954719',1,'limine_module_response']]],
   ['mono_5fns_18',['mono_ns',['../pit_8c.html#a69dbd039645576a210303bb3cdf8a672',1,'pit.c']]],
   ['mount_19',['mount',['../structfs__type__t.html#a1a03616249c452285696e256a675c26b',1,'fs_type_t']]],
-  ['mount_5fid_20',['mount_id',['../structfile__cache__entry__t.html#ab9284d693cc957b18bc4124865588270',1,'file_cache_entry_t::mount_id'],['../structfile__state__t.html#ab9c6f640eff04ffeda4b47d7d7c36c89',1,'file_state_t::mount_id'],['../structvfs__mount__t.html#abfdfb3d128fe4589d17ac10efb21a7b8',1,'vfs_mount_t::mount_id'],['../structvfs__oft__entry__t.html#aac40fd6d8bc3515e9f319e9dd056cbaf',1,'vfs_oft_entry_t::mount_id'],['../structelf__image.html#aa31dccea8bad41a78d3b90a09d51c50e',1,'elf_image::mount_id']]],
+  ['mount_5fid_20',['mount_id',['../structcache__entry.html#a0b760eb531e3d2cca4979a75e8502c26',1,'cache_entry::mount_id'],['../structvfs__mount__t.html#abfdfb3d128fe4589d17ac10efb21a7b8',1,'vfs_mount_t::mount_id'],['../structvfs__oft__entry__t.html#aac40fd6d8bc3515e9f319e9dd056cbaf',1,'vfs_oft_entry_t::mount_id'],['../structelf__image.html#aa31dccea8bad41a78d3b90a09d51c50e',1,'elf_image::mount_id']]],
   ['mounted_21',['mounted',['../structext2__volume__t.html#a18f677032a0b5e62785041ef7b345ba1',1,'ext2_volume_t']]],
   ['mounts_22',['mounts',['../vfs_8c.html#a15a4966522276a4d4155236843d433da',1,'vfs.c']]],
   ['mouse_5fchardev_5fops_23',['mouse_chardev_ops',['../mouse_8c.html#a680d144f36ebaed84a97d010d3e95398',1,'mouse.c']]],

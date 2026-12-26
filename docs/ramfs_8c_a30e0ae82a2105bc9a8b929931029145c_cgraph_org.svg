@@ -107,19 +107,19 @@
 </a>
 </g>
 </g>
-<!-- Node23 -->
-<g id="Node000023" class="node">
-<title>Node23</title>
-<g id="a_Node000023"><a xlink:href="ramfs_8c.html#a4e3acc197dd9bee00d37e6e305106e11" target="_top" xlink:title="Walk path from the ramfs root and return the matching node.">
+<!-- Node24 -->
+<g id="Node000024" class="node">
+<title>Node24</title>
+<g id="a_Node000024"><a xlink:href="ramfs_8c.html#a4e3acc197dd9bee00d37e6e305106e11" target="_top" xlink:title="Walk path from the ramfs root and return the matching node.">
 <polygon fill="white" stroke="#666666" points="201,-19 118,-19 118,0 201,0 201,-19"/>
 <text text-anchor="middle" x="159.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">ram__resolve</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node23 -->
-<g id="edge10_Node000001_Node000023" class="edge">
-<title>Node1&#45;&gt;Node23</title>
-<g id="a_edge10_Node000001_Node000023"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node24 -->
+<g id="edge10_Node000001_Node000024" class="edge">
+<title>Node1&#45;&gt;Node24</title>
+<g id="a_edge10_Node000001_Node000024"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M42.63,-91.92C53.92,-76.3 78.34,-45.3 106,-27.5 108.43,-25.94 111.01,-24.49 113.68,-23.16"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="115.22,-26.3 122.95,-19.06 112.39,-19.9 115.22,-26.3"/>
 </a>
@@ -174,7 +174,7 @@
 <g id="Node000018" class="node">
 <title>Node18</title>
 <g id="a_Node000018"><a xlink:href="kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" target="_top" xlink:title="Zero&#45;fill a memory region.">
-<polygon fill="white" stroke="#666666" points="394,-56 350,-56 350,-37 394,-37 394,-56"/>
+<polygon fill="#fff0f0" stroke="red" points="394,-56 350,-56 350,-37 394,-37 394,-56"/>
 <text text-anchor="middle" x="372" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">kzero</text>
 </a>
 </g>
@@ -188,37 +188,37 @@
 </a>
 </g>
 </g>
-<!-- Node24 -->
-<g id="Node000024" class="node">
-<title>Node24</title>
-<g id="a_Node000024"><a xlink:href="kstdlib_8c.html#a13f97656a8217c7abb73091bfb616684" target="_top" xlink:title="Check if two strings are equal.">
+<!-- Node25 -->
+<g id="Node000025" class="node">
+<title>Node25</title>
+<g id="a_Node000025"><a xlink:href="kstdlib_8c.html#a13f97656a8217c7abb73091bfb616684" target="_top" xlink:title="Check if two strings are equal.">
 <polygon fill="white" stroke="#666666" points="302,-19 255,-19 255,0 302,0 302,-19"/>
 <text text-anchor="middle" x="278.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">kstreq</text>
 </a>
 </g>
 </g>
-<!-- Node23&#45;&gt;Node24 -->
-<g id="edge11_Node000023_Node000024" class="edge">
-<title>Node23&#45;&gt;Node24</title>
-<g id="a_edge11_Node000023_Node000024"><a xlink:title=" ">
+<!-- Node24&#45;&gt;Node25 -->
+<g id="edge11_Node000024_Node000025" class="edge">
+<title>Node24&#45;&gt;Node25</title>
+<g id="a_edge11_Node000024_Node000025"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M201.09,-9.5C215.26,-9.5 230.97,-9.5 244.45,-9.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="244.71,-13 254.71,-9.5 244.71,-6 244.71,-13"/>
 </a>
 </g>
 </g>
-<!-- Node25 -->
-<g id="Node000025" class="node">
-<title>Node25</title>
-<g id="a_Node000025"><a xlink:href="kstdlib_8c.html#ac76d947802db6f4391f575d987f48b06" target="_top" xlink:title="Compare two strings lexicographically.">
+<!-- Node26 -->
+<g id="Node000026" class="node">
+<title>Node26</title>
+<g id="a_Node000026"><a xlink:href="kstdlib_8c.html#ac76d947802db6f4391f575d987f48b06" target="_top" xlink:title="Compare two strings lexicographically.">
 <polygon fill="white" stroke="#666666" points="400,-19 344,-19 344,0 400,0 400,-19"/>
 <text text-anchor="middle" x="372" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">kstrcmp</text>
 </a>
 </g>
 </g>
-<!-- Node24&#45;&gt;Node25 -->
-<g id="edge12_Node000024_Node000025" class="edge">
-<title>Node24&#45;&gt;Node25</title>
-<g id="a_edge12_Node000024_Node000025"><a xlink:title=" ">
+<!-- Node25&#45;&gt;Node26 -->
+<g id="edge12_Node000025_Node000026" class="edge">
+<title>Node25&#45;&gt;Node26</title>
+<g id="a_edge12_Node000025_Node000026"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M302.12,-9.5C311.66,-9.5 323.03,-9.5 333.75,-9.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="333.75,-13 343.75,-9.5 333.75,-6 333.75,-13"/>
 </a>

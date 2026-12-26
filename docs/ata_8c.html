@@ -169,7 +169,7 @@ Functions</h2></td></tr>
 <tr class="memdesc:a9cbc0b43bfa6357113351d33bb77583e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Program task-file registers for LBA48 (HOB first).  <br /></td></tr>
 <tr class="separator:a9cbc0b43bfa6357113351d33bb77583e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4047066faa8d5af5cda5f5be40eb03bf" id="r_a4047066faa8d5af5cda5f5be40eb03bf"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ata_8c.html#a4047066faa8d5af5cda5f5be40eb03bf">setup_prdt</a> (<a class="el" href="ata_8h.html#a1af8ee4f12d2c0aeb5628299b7496c2b">ata_channel_t</a> *ch, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> phys, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> bytes)</td></tr>
-<tr class="memdesc:a4047066faa8d5af5cda5f5be40eb03bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load PRDT with a single bounce-buffer entry.  <br /></td></tr>
+<tr class="memdesc:a4047066faa8d5af5cda5f5be40eb03bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Describe the bounce buffer without crossing a 64 KiB PRD boundary.  <br /></td></tr>
 <tr class="separator:a4047066faa8d5af5cda5f5be40eb03bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af5df8b58e0e16175a37f55bacaeacd00" id="r_af5df8b58e0e16175a37f55bacaeacd00"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ata_8c.html#af5df8b58e0e16175a37f55bacaeacd00">dma_transfer</a> (<a class="el" href="ata_8h.html#a496bb4c7c9c7a93de619b99cead37f4c">ata_drive_t</a> *d, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> lba, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> count, void *buf, bool write)</td></tr>
 <tr class="memdesc:af5df8b58e0e16175a37f55bacaeacd00"><td class="mdescLeft">&#160;</td><td class="mdescRight">DMA read/write through bounce buffer with retries.  <br /></td></tr>
@@ -886,7 +886,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="ata_8c_a68e6896893fbe98c8eccac60438be274_cgraph.svg" width="100%" height="543"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="ata_8c_a68e6896893fbe98c8eccac60438be274_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -1072,7 +1072,7 @@ Here is the caller graph for this function:</div>
   <table class="params">
     <tr><td class="paramname">d</td><td>Target drive. </td></tr>
     <tr><td class="paramname">lba</td><td>Starting sector. </td></tr>
-    <tr><td class="paramname">count</td><td>Sector count (must fit in one page). </td></tr>
+    <tr><td class="paramname">count</td><td>Sector count (must fit in the bounce buffer). </td></tr>
     <tr><td class="paramname">buf</td><td>Caller's buffer. </td></tr>
     <tr><td class="paramname">write</td><td>true = write, false = read. </td></tr>
   </table>
@@ -1776,7 +1776,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Load PRDT with a single bounce-buffer entry. </p>
+<p>Describe the bounce buffer without crossing a 64 KiB PRD boundary. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">ch</td><td>Channel whose PRDT to program. </td></tr>

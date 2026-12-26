@@ -1,33 +1,37 @@
 <map id="vmm_get_phys" name="vmm_get_phys">
-<area shape="rect" id="Node000001" title="Translate virtual address to physical address in current address space." alt="" coords="647,156,769,181"/>
-<area shape="rect" id="Node000002" href="$sys__mm_8c.html#a7da07ec899f677a888d630e40f1635c2" title=" " alt="" coords="222,305,349,331"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="696,195,658,247,631,274,600,295,536,318,469,329,405,332,349,329,349,324,405,326,469,324,535,313,597,290,628,270,654,244,691,191"/>
-<area shape="rect" id="Node000004" href="$elf_8c.html#ad6a2ec668bb3290e664ab1a581e8eaac" title=" " alt="" coords="433,5,590,31"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="688,146,650,99,625,74,597,52,558,33,560,28,600,48,628,70,654,95,692,143"/>
-<area shape="rect" id="Node000014" href="$sys__mm_8c.html#a0d76fce616e6b2bfc5a09e0fa5df3ecd" title=" " alt="" coords="203,56,367,81"/>
-<area shape="poly" id="edge6_Node000001_Node000014" title=" " alt="" coords="681,149,644,120,598,96,539,80,479,71,368,67,368,61,480,66,541,75,600,92,647,116,685,145"/>
-<area shape="rect" id="Node000015" href="$sys__misc_8c.html#a728f404e37f7caa2842ea7bea366b61e" title=" " alt="" coords="457,156,566,181"/>
-<area shape="poly" id="edge8_Node000001_Node000015" title=" " alt="" coords="633,171,566,171,566,166,633,166"/>
-<area shape="rect" id="Node000017" href="$sys__misc_8c.html#a4040fd018bf7e62a552bcdb77ba8a5b9" title=" " alt="" coords="450,107,573,132"/>
-<area shape="poly" id="edge10_Node000001_Node000017" title=" " alt="" coords="643,155,562,135,563,129,644,150"/>
-<area shape="rect" id="Node000018" href="$sys__mm_8c.html#a4f2de5317a7c9ae2d00c06fb97664e30" title=" " alt="" coords="456,255,567,280"/>
-<area shape="poly" id="edge12_Node000001_Node000018" title=" " alt="" coords="683,192,645,220,600,246,568,258,566,253,598,241,642,215,679,188"/>
-<area shape="rect" id="Node000019" href="$sys__mm_8c.html#a4a9a3125254665467fbc3e506c768b9a" title=" " alt="" coords="424,205,599,231"/>
-<area shape="poly" id="edge13_Node000001_Node000019" title=" " alt="" coords="644,187,563,208,562,203,643,182"/>
-<area shape="rect" id="Node000003" href="$sys__mm_8c.html#acad864e33862a96e5affd8f9f1003117" title=" " alt="" coords="29,205,123,231"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="212,304,194,296,136,264,92,233,95,229,139,260,196,292,214,299"/>
-<area shape="rect" id="Node000005" href="$elf_8c.html#a32d95081601786965b46c48021ed9d6f" title="Load an ELF64 executable into memory." alt="" coords="248,5,323,31"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="419,21,323,21,323,15,419,15"/>
-<area shape="rect" id="Node000006" href="$proc_8c.html#ae492ca9b3388c1829a98e7108c497153" title="Create a new process from an ELF binary." alt="" coords="5,5,147,31"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="234,21,147,21,147,15,234,15"/>
-<area shape="poly" id="edge7_Node000014_Node000003" title=" " alt="" coords="208,89,196,95,161,121,130,152,88,207,84,204,126,149,157,117,193,90,205,84"/>
-<area shape="rect" id="Node000016" href="$sys__misc_8c.html#a12083668cc3022ede84483a1b6193c79" title=" " alt="" coords="243,105,328,131"/>
-<area shape="poly" id="edge9_Node000015_Node000016" title=" " alt="" coords="443,156,328,130,329,125,444,151"/>
-<area shape="poly" id="edge11_Node000017_Node000016" title=" " alt="" coords="436,122,328,121,328,116,436,116"/>
-<area shape="poly" id="edge16_Node000019_Node000003" title=" " alt="" coords="434,206,376,198,285,193,195,198,123,210,122,205,194,193,285,187,376,193,435,200"/>
-<area shape="rect" id="Node000020" href="$sys__mm_8c.html#abdac42378ec121cb3f3b48c5af03ded3" title=" " alt="" coords="195,256,376,281"/>
-<area shape="poly" id="edge14_Node000019_Node000020" title=" " alt="" coords="441,236,343,259,342,253,440,231"/>
-<area shape="rect" id="Node000021" href="$sys__mm_8c.html#a02c0e569b4291ae0b76ce7e51f2afd9f" title=" " alt="" coords="231,207,340,232"/>
-<area shape="poly" id="edge17_Node000019_Node000021" title=" " alt="" coords="410,221,341,222,341,216,410,216"/>
-<area shape="poly" id="edge15_Node000020_Node000003" title=" " alt="" coords="218,255,122,232,123,227,219,250"/>
+<area shape="rect" id="Node000001" title="Translate virtual address to physical address in current address space." alt="" coords="649,207,772,232"/>
+<area shape="rect" id="Node000002" href="$sys__mm_8c.html#a7da07ec899f677a888d630e40f1635c2" title=" " alt="" coords="223,5,350,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="696,195,681,166,660,132,633,99,600,72,570,56,538,44,472,27,407,19,350,18,351,12,407,14,473,22,540,39,572,52,603,68,636,95,664,129,686,163,701,193"/>
+<area shape="rect" id="Node000004" href="$elf_8c.html#ad6a2ec668bb3290e664ab1a581e8eaac" title=" " alt="" coords="435,207,593,232"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="635,222,593,222,593,217,635,217"/>
+<area shape="rect" id="Node000014" href="$sys__mm_8c.html#a0d76fce616e6b2bfc5a09e0fa5df3ecd" title=" " alt="" coords="432,83,596,108"/>
+<area shape="poly" id="edge6_Node000001_Node000014" title=" " alt="" coords="679,201,600,147,537,110,540,106,603,142,682,196"/>
+<area shape="rect" id="Node000015" href="$sys__misc_8c.html#a728f404e37f7caa2842ea7bea366b61e" title=" " alt="" coords="459,305,569,331"/>
+<area shape="poly" id="edge8_Node000001_Node000015" title=" " alt="" coords="685,243,647,270,602,295,569,308,567,303,600,290,644,265,682,238"/>
+<area shape="rect" id="Node000025" href="$sys__misc_8c.html#a4040fd018bf7e62a552bcdb77ba8a5b9" title=" " alt="" coords="453,256,575,281"/>
+<area shape="poly" id="edge12_Node000001_Node000025" title=" " alt="" coords="647,238,566,259,565,253,646,233"/>
+<area shape="rect" id="Node000026" href="$sys__mm_8c.html#a4f2de5317a7c9ae2d00c06fb97664e30" title=" " alt="" coords="459,355,569,380"/>
+<area shape="poly" id="edge14_Node000001_Node000026" title=" " alt="" coords="697,245,658,296,632,323,603,346,571,360,569,355,600,341,629,319,654,293,692,242"/>
+<area shape="rect" id="Node000027" href="$sys__mm_8c.html#a4a9a3125254665467fbc3e506c768b9a" title=" " alt="" coords="427,157,601,183"/>
+<area shape="poly" id="edge15_Node000001_Node000027" title=" " alt="" coords="646,206,565,185,566,180,647,201"/>
+<area shape="rect" id="Node000003" href="$sys__mm_8c.html#acad864e33862a96e5affd8f9f1003117" title=" " alt="" coords="29,81,123,107"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="237,38,196,53,112,84,110,79,194,47,235,33"/>
+<area shape="rect" id="Node000005" href="$elf_8c.html#a32d95081601786965b46c48021ed9d6f" title="Load an ELF64 executable into memory." alt="" coords="249,256,324,281"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="442,238,325,263,324,258,441,232"/>
+<area shape="rect" id="Node000006" href="$proc_8c.html#ae492ca9b3388c1829a98e7108c497153" title="Create a new process from an ELF binary." alt="" coords="5,256,147,281"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="235,271,147,271,147,266,235,266"/>
+<area shape="poly" id="edge7_Node000014_Node000003" title=" " alt="" coords="418,98,123,97,123,91,418,92"/>
+<area shape="rect" id="Node000016" href="$sys__misc_8c.html#a12083668cc3022ede84483a1b6193c79" title=" " alt="" coords="244,305,329,331"/>
+<area shape="poly" id="edge9_Node000015_Node000016" title=" " alt="" coords="445,321,329,321,329,315,445,315"/>
+<area shape="rect" id="Node000017" href="$sys__misc_8c.html#a629a6367dafd29dc4ec3106aaf4c323c" title=" " alt="" coords="195,355,379,380"/>
+<area shape="poly" id="edge10_Node000015_Node000017" title=" " alt="" coords="446,335,346,357,345,352,445,330"/>
+<area shape="rect" id="Node000018" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="35,355,117,380"/>
+<area shape="poly" id="edge11_Node000017_Node000018" title=" " alt="" coords="180,370,117,370,117,365,180,365"/>
+<area shape="poly" id="edge13_Node000025_Node000016" title=" " alt="" coords="442,287,330,312,329,306,441,282"/>
+<area shape="poly" id="edge18_Node000027_Node000003" title=" " alt="" coords="433,157,378,147,122,104,123,99,379,142,434,152"/>
+<area shape="rect" id="Node000028" href="$sys__mm_8c.html#abdac42378ec121cb3f3b48c5af03ded3" title=" " alt="" coords="196,157,377,183"/>
+<area shape="poly" id="edge16_Node000027_Node000028" title=" " alt="" coords="413,173,377,173,377,167,413,167"/>
+<area shape="rect" id="Node000029" href="$sys__mm_8c.html#a02c0e569b4291ae0b76ce7e51f2afd9f" title=" " alt="" coords="232,207,341,232"/>
+<area shape="poly" id="edge19_Node000027_Node000029" title=" " alt="" coords="442,188,342,210,341,205,441,183"/>
+<area shape="poly" id="edge17_Node000028_Node000003" title=" " alt="" coords="235,155,194,141,110,109,112,104,196,135,237,150"/>
 </map>

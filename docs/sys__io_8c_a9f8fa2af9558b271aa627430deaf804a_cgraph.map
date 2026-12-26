@@ -6,37 +6,39 @@
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="80,139,140,119,142,124,81,144"/>
 <area shape="rect" id="Node000006" href="$sys__io_8c.html#ac794b295d9c6798cc6c121a2a479e0f6" title="Fill e&#45;&gt;revents for one poll entry; return non&#45;zero if ready." alt="" coords="141,141,247,167"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="80,151,127,151,127,157,80,157"/>
-<area shape="rect" id="Node000017" href="$sys__io_8c.html#acb10234426dd92c5d297320fd5f3aebb" title="Yield the CPU for one ~10 ms timer tick, then yield to any other READY user proc." alt="" coords="143,229,245,255"/>
-<area shape="poly" id="edge12_Node000001_Node000017" title=" " alt="" coords="67,165,161,220,158,225,65,169"/>
-<area shape="rect" id="Node000028" href="$sys__io_8c.html#aa22ffdd5fbef3893cc52ebbe6e176d6b" title="Return true if ptr..ptr+size is a valid user read/write range." alt="" coords="146,329,242,355"/>
-<area shape="poly" id="edge20_Node000001_Node000028" title=" " alt="" coords="55,165,130,264,174,317,170,321,126,268,51,169"/>
+<area shape="rect" id="Node000018" href="$sys__io_8c.html#acb10234426dd92c5d297320fd5f3aebb" title="Yield the CPU for one ~10 ms timer tick, then yield to any other READY user proc." alt="" coords="143,241,245,267"/>
+<area shape="poly" id="edge12_Node000001_Node000018" title=" " alt="" coords="65,165,164,231,161,236,62,169"/>
+<area shape="rect" id="Node000044" href="$sys__io_8c.html#aa22ffdd5fbef3893cc52ebbe6e176d6b" title="Return true if ptr..ptr+size is a valid user read/write range." alt="" coords="146,341,242,367"/>
+<area shape="poly" id="edge21_Node000001_Node000044" title=" " alt="" coords="54,165,130,276,174,329,170,332,126,280,50,169"/>
 <area shape="rect" id="Node000003" href="$sys__io_8c.html#a232cb32967d6e6c86fd7bd7de2d05c82" title="Convert a millisecond timeout to whole HLT ticks at the current PIT rate, rounding up to at least one..." alt="" coords="309,5,460,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="260,24,295,22,296,27,260,29"/>
 <area shape="rect" id="Node000004" href="$pit_8c.html#a34bc6ce1911abcca62f65e45e8afaf0a" title="Current tick rate in Hz." alt="" coords="526,5,665,31"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="461,15,512,15,512,21,461,21"/>
 <area shape="rect" id="Node000007" href="$sys__io_8c.html#adbb9fa040205d84b9fade11468ff3922" title="Return true if fd is open (including unmapped stdio fds)." alt="" coords="319,153,450,179"/>
 <area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="248,155,306,158,306,164,248,160"/>
-<area shape="rect" id="Node000011" href="$sys__io_8c.html#a8db5c97966f8c11296f9880f4ca2e004" title="Return positive if fd has data available, 0 if not, negative on error." alt="" coords="324,55,445,80"/>
-<area shape="poly" id="edge8_Node000006_Node000011" title=" " alt="" coords="232,139,259,126,282,108,307,89,321,83,323,87,309,94,285,112,261,131,234,144"/>
-<area shape="rect" id="Node000014" href="$sys__io_8c.html#aed4832c1dab09925c297ad6e51b40f92" title="Return positive if fd can accept a write, 0 if not, negative on error." alt="" coords="322,104,447,129"/>
-<area shape="poly" id="edge10_Node000006_Node000014" title=" " alt="" coords="247,141,308,129,309,134,248,146"/>
+<area shape="rect" id="Node000012" href="$sys__io_8c.html#a8db5c97966f8c11296f9880f4ca2e004" title="Return positive if fd has data available, 0 if not, negative on error." alt="" coords="324,55,445,80"/>
+<area shape="poly" id="edge8_Node000006_Node000012" title=" " alt="" coords="232,139,259,126,282,108,307,89,321,83,323,87,309,94,285,112,261,131,234,144"/>
+<area shape="rect" id="Node000015" href="$sys__io_8c.html#aed4832c1dab09925c297ad6e51b40f92" title="Return positive if fd can accept a write, 0 if not, negative on error." alt="" coords="322,104,447,129"/>
+<area shape="poly" id="edge10_Node000006_Node000015" title=" " alt="" coords="247,141,308,129,309,134,248,146"/>
 <area shape="rect" id="Node000008" href="$vfs_8c.html#a6bcb1fe4944bfb99bfdb8bf7f325b703" title="Return true if fd is currently open in the calling process." alt="" coords="536,153,655,179"/>
 <area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="450,163,522,163,522,169,450,169"/>
-<area shape="rect" id="Node000012" href="$vfs_8c.html#ad9f22619a86ca604e464d7a1def4ce1f" title="Poll fd&#39;s read end for non&#45;blocking readiness." alt="" coords="511,55,679,80"/>
-<area shape="poly" id="edge9_Node000011_Node000012" title=" " alt="" coords="446,65,498,65,498,70,446,70"/>
-<area shape="rect" id="Node000015" href="$vfs_8c.html#ada46d60f30b8d948b3d2c6892ce9b9cf" title="Poll fd&#39;s write end for non&#45;blocking readiness." alt="" coords="509,104,681,129"/>
-<area shape="poly" id="edge11_Node000014_Node000015" title=" " alt="" coords="448,114,496,114,496,119,448,119"/>
-<area shape="rect" id="Node000018" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI instruction)." alt="" coords="511,355,680,380"/>
-<area shape="poly" id="edge13_Node000017_Node000018" title=" " alt="" coords="222,252,309,289,421,323,523,349,522,354,420,328,307,294,220,257"/>
-<area shape="rect" id="Node000019" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI instruction)." alt="" coords="729,255,896,280"/>
-<area shape="poly" id="edge14_Node000017_Node000019" title=" " alt="" coords="245,238,437,236,559,239,682,246,720,250,720,256,681,251,559,244,437,241,246,243"/>
-<area shape="rect" id="Node000020" href="$proc_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next ready process to run." alt="" coords="327,255,442,280"/>
-<area shape="poly" id="edge15_Node000017_Node000020" title=" " alt="" coords="246,246,314,255,313,261,245,251"/>
-<area shape="poly" id="edge16_Node000020_Node000018" title=" " alt="" coords="424,278,463,297,477,309,487,320,496,331,511,341,523,347,521,352,508,346,493,335,483,324,474,313,460,302,422,282"/>
-<area shape="poly" id="edge17_Node000020_Node000019" title=" " alt="" coords="442,265,716,265,716,270,442,270"/>
-<area shape="rect" id="Node000021" href="$proc_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a different process." alt="" coords="546,305,645,331"/>
-<area shape="poly" id="edge18_Node000020_Node000021" title=" " alt="" coords="439,278,533,300,532,306,438,283"/>
-<area shape="poly" id="edge19_Node000021_Node000019" title=" " alt="" coords="644,304,744,280,745,286,645,309"/>
-<area shape="rect" id="Node000029" href="$vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" title="Check if a memory range is entirely in user space." alt="" coords="308,356,461,381"/>
-<area shape="poly" id="edge21_Node000028_Node000029" title=" " alt="" coords="243,346,295,353,294,359,242,351"/>
+<area shape="rect" id="Node000013" href="$vfs_8c.html#ad9f22619a86ca604e464d7a1def4ce1f" title="Poll fd&#39;s read end for non&#45;blocking readiness." alt="" coords="511,55,679,80"/>
+<area shape="poly" id="edge9_Node000012_Node000013" title=" " alt="" coords="446,65,498,65,498,70,446,70"/>
+<area shape="rect" id="Node000016" href="$vfs_8c.html#ada46d60f30b8d948b3d2c6892ce9b9cf" title="Poll fd&#39;s write end for non&#45;blocking readiness." alt="" coords="509,104,681,129"/>
+<area shape="poly" id="edge11_Node000015_Node000016" title=" " alt="" coords="448,114,496,114,496,119,448,119"/>
+<area shape="rect" id="Node000019" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI instruction)." alt="" coords="511,404,680,429"/>
+<area shape="poly" id="edge13_Node000018_Node000019" title=" " alt="" coords="217,264,259,289,309,314,351,331,385,341,462,366,510,389,535,397,533,402,508,394,460,371,384,346,349,336,307,319,256,294,214,269"/>
+<area shape="rect" id="Node000020" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI instruction)." alt="" coords="729,255,896,280"/>
+<area shape="poly" id="edge14_Node000018_Node000020" title=" " alt="" coords="245,252,681,259,716,260,716,266,681,265,245,257"/>
+<area shape="rect" id="Node000021" href="$proc_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next ready process to run." alt="" coords="327,280,442,305"/>
+<area shape="poly" id="edge15_Node000018_Node000021" title=" " alt="" coords="246,262,315,276,314,281,245,267"/>
+<area shape="poly" id="edge16_Node000021_Node000019" title=" " alt="" coords="428,303,463,323,479,340,487,357,495,374,511,389,522,396,520,401,508,393,491,377,482,360,474,343,460,327,426,308"/>
+<area shape="poly" id="edge17_Node000021_Node000020" title=" " alt="" coords="442,287,715,270,716,276,442,292"/>
+<area shape="rect" id="Node000022" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free previously allocated memory." alt="" coords="567,305,623,331"/>
+<area shape="poly" id="edge18_Node000021_Node000022" title=" " alt="" coords="443,297,554,310,553,316,442,302"/>
+<area shape="rect" id="Node000035" href="$proc_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a different process." alt="" coords="546,355,645,380"/>
+<area shape="poly" id="edge19_Node000021_Node000035" title=" " alt="" coords="417,303,510,339,537,348,535,353,508,345,415,308"/>
+<area shape="poly" id="edge20_Node000035_Node000020" title=" " alt="" coords="644,353,680,340,734,313,780,285,782,290,736,317,682,344,646,358"/>
+<area shape="rect" id="Node000045" href="$vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" title="Check if a memory range is entirely in user space." alt="" coords="308,381,461,407"/>
+<area shape="poly" id="edge22_Node000044_Node000045" title=" " alt="" coords="243,361,311,376,310,381,242,367"/>
 </map>

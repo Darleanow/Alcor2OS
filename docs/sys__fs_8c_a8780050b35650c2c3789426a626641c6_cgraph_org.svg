@@ -89,30 +89,12 @@
 </a>
 </g>
 </g>
-<!-- Node7 -->
-<g id="Node000007" class="node">
-<title>Node7</title>
-<g id="a_Node000007"><a xlink:href="kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" target="_top" xlink:title="Get the length of a null&#45;terminated string.">
-<polygon fill="white" stroke="#666666" points="315.5,-56 265.5,-56 265.5,-37 315.5,-37 315.5,-56"/>
-<text text-anchor="middle" x="290.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">kstrlen</text>
-</a>
-</g>
-</g>
-<!-- Node4&#45;&gt;Node7 -->
-<g id="edge6_Node000004_Node000007" class="edge">
-<title>Node4&#45;&gt;Node7</title>
-<g id="a_edge6_Node000004_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M197.1,-59.15C215.58,-56.62 237.44,-53.63 255.26,-51.19"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="255.79,-54.65 265.23,-49.82 254.84,-47.71 255.79,-54.65"/>
-</a>
-</g>
-</g>
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" target="_top" xlink:title="Copy a string with a size limit.">
-<polygon fill="white" stroke="#666666" points="320,-19 261,-19 261,0 320,0 320,-19"/>
-<text text-anchor="middle" x="290.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">kstrncpy</text>
+<g id="a_Node000008"><a xlink:href="kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" target="_top" xlink:title="Get the length of a null&#45;terminated string.">
+<polygon fill="white" stroke="#666666" points="315.5,-56 265.5,-56 265.5,-37 315.5,-37 315.5,-56"/>
+<text text-anchor="middle" x="290.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">kstrlen</text>
 </a>
 </g>
 </g>
@@ -120,6 +102,24 @@
 <g id="edge7_Node000004_Node000008" class="edge">
 <title>Node4&#45;&gt;Node8</title>
 <g id="a_edge7_Node000004_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M197.1,-59.15C215.58,-56.62 237.44,-53.63 255.26,-51.19"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="255.79,-54.65 265.23,-49.82 254.84,-47.71 255.79,-54.65"/>
+</a>
+</g>
+</g>
+<!-- Node9 -->
+<g id="Node000009" class="node">
+<title>Node9</title>
+<g id="a_Node000009"><a xlink:href="kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" target="_top" xlink:title="Copy a string with a size limit.">
+<polygon fill="white" stroke="#666666" points="320,-19 261,-19 261,0 320,0 320,-19"/>
+<text text-anchor="middle" x="290.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">kstrncpy</text>
+</a>
+</g>
+</g>
+<!-- Node4&#45;&gt;Node9 -->
+<g id="edge8_Node000004_Node000009" class="edge">
+<title>Node4&#45;&gt;Node9</title>
+<g id="a_edge8_Node000004_Node000009"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M176.21,-54.98C191.22,-47.32 213.2,-36.55 233,-28.5 238.85,-26.12 245.12,-23.8 251.28,-21.64"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="252.46,-24.93 260.8,-18.39 250.2,-18.31 252.46,-24.93"/>
 </a>
@@ -129,8 +129,8 @@
 <g id="Node000006" class="node">
 <title>Node6</title>
 <g id="a_Node000006"><a xlink:href="proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" target="_top" xlink:title="Get the currently running process.">
-<polygon fill="white" stroke="#666666" points="461,-93 384,-93 384,-74 461,-74 461,-93"/>
-<text text-anchor="middle" x="422.5" y="-81" font-family="Helvetica,sans-Serif" font-size="10.00">proc_current</text>
+<polygon fill="white" stroke="#666666" points="461,-111 384,-111 384,-92 461,-92 461,-111"/>
+<text text-anchor="middle" x="422.5" y="-99" font-family="Helvetica,sans-Serif" font-size="10.00">proc_current</text>
 </a>
 </g>
 </g>
@@ -138,8 +138,26 @@
 <g id="edge5_Node000005_Node000006" class="edge">
 <title>Node5&#45;&gt;Node6</title>
 <g id="a_edge5_Node000005_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M320.03,-83.5C335.72,-83.5 355.61,-83.5 373.61,-83.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="373.66,-87 383.66,-83.5 373.66,-80 373.66,-87"/>
+<path fill="none" stroke="#63b8ff" d="M320.03,-87.45C335.72,-89.62 355.61,-92.38 373.61,-94.87"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="373.27,-98.36 383.66,-96.26 374.23,-91.42 373.27,-98.36"/>
+</a>
+</g>
+</g>
+<!-- Node7 -->
+<g id="Node000007" class="node">
+<title>Node7</title>
+<g id="a_Node000007"><a xlink:href="proc_8h.html#ab7bc9c30773a592b17f64407e705532c" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="459.5,-74 385.5,-74 385.5,-55 459.5,-55 459.5,-74"/>
+<text text-anchor="middle" x="422.5" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">proc_leader</text>
+</a>
+</g>
+</g>
+<!-- Node5&#45;&gt;Node7 -->
+<g id="edge6_Node000005_Node000007" class="edge">
+<title>Node5&#45;&gt;Node7</title>
+<g id="a_edge6_Node000005_Node000007"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M320.03,-79.33C336.17,-76.97 356.76,-73.96 375.16,-71.27"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="375.73,-74.73 385.11,-69.82 374.71,-67.8 375.73,-74.73"/>
 </a>
 </g>
 </g>

@@ -102,9 +102,9 @@ var sectionId = 'dynsection-22';
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="proc_8c.html#a0acb0ee4337dd7c6df34ab5c64feff50" target="_top" xlink:title="Resolve a fault in a demand&#45;paged ELF segment or user stack.">
-<polygon fill="#fff0f0" stroke="red" points="138,-19 5,-19 5,0 138,0 138,-19"/>
-<text text-anchor="middle" x="71.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">proc_handle_page_fault</text>
+<g id="a_Node000013"><a xlink:href="proc_8c.html#adae344c0dbc1ead79bf86383ef4b6b3c" target="_top" xlink:title=" ">
+<polygon fill="#fff0f0" stroke="red" points="125,-19 18,-19 18,0 125,0 125,-19"/>
+<text text-anchor="middle" x="71.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">read_image_range</text>
 </a>
 </g>
 </g>
@@ -112,7 +112,7 @@ var sectionId = 'dynsection-22';
 <g id="edge8_Node000001_Node000013" class="edge">
 <title>Node1&#45;&gt;Node13</title>
 <g id="a_edge8_Node000001_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M510.36,-16.79C496.19,-13.79 480.55,-10.99 466,-9.5 351.15,2.3 216.45,-1.48 138.16,-5.41"/>
+<path fill="none" stroke="#63b8ff" d="M510.36,-16.79C496.19,-13.79 480.55,-10.99 466,-9.5 344.52,2.98 200.84,-1.97 125.19,-6.09"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="509.86,-20.26 520.37,-18.99 511.36,-13.43 509.86,-20.26"/>
 </a>
 </g>
@@ -193,7 +193,7 @@ var sectionId = 'dynsection-22';
 <g id="edge7_Node000012_Node000013" class="edge">
 <title>Node12&#45;&gt;Node13</title>
 <g id="a_edge7_Node000012_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M168.79,-20.69C158.63,-19.51 148.17,-18.29 138.05,-17.12"/>
+<path fill="none" stroke="#63b8ff" d="M168.88,-20.7C154.34,-19.01 139.16,-17.25 125.27,-15.63"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="168.48,-24.18 178.82,-21.85 169.29,-17.22 168.48,-24.18"/>
 </a>
 </g>

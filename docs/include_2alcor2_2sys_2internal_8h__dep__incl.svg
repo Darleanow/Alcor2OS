@@ -46,7 +46,7 @@
   </g>
 </defs>
 <script type="application/ecmascript">
-var viewWidth = 939;
+var viewWidth = 1062;
 var viewHeight = 104;
 var sectionId = 'dynsection-1';
 </script>
@@ -58,19 +58,19 @@ var sectionId = 'dynsection-1';
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title="Kernel&#45;only syscall layer declarations, not a public API.">
-<polygon fill="#999999" stroke="#666666" points="523.5,-96 419.5,-96 419.5,-66 523.5,-66 523.5,-96"/>
-<text text-anchor="start" x="427.5" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">include/alcor2/sys</text>
-<text text-anchor="middle" x="471.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/internal.h</text>
+<polygon fill="#999999" stroke="#666666" points="574,-96 470,-96 470,-66 574,-66 574,-96"/>
+<text text-anchor="start" x="478" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">include/alcor2/sys</text>
+<text text-anchor="middle" x="522" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/internal.h</text>
 </a>
 </g>
 </g>
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="sys__dispatch_8c.html" target="_top" xlink:title="Numbered syscall lookup and dispatch.">
-<polygon fill="white" stroke="#666666" points="103,-30 0,-30 0,0 103,0 103,-30"/>
-<text text-anchor="start" x="8" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys</text>
-<text text-anchor="middle" x="51.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_dispatch.c</text>
+<g id="a_Node000002"><a xlink:href="proc_8c.html" target="_top" xlink:title="Process lifecycle, scheduling, fork/exec/exit, and context switching.">
+<polygon fill="white" stroke="#666666" points="104,-30 0,-30 0,0 104,0 104,-30"/>
+<text text-anchor="start" x="8" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/process</text>
+<text text-anchor="middle" x="52" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/proc.c</text>
 </a>
 </g>
 </g>
@@ -78,17 +78,18 @@ var sectionId = 'dynsection-1';
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M409.02,-72.97C337.19,-64.51 215.88,-49.02 112.5,-30 109.4,-29.43 106.22,-28.81 103.02,-28.16"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="408.91,-76.49 419.25,-74.17 409.73,-69.53 408.91,-76.49"/>
+<path fill="none" stroke="#63b8ff" d="M459.81,-74.43C379.38,-66.76 235.13,-51.42 113,-30 110.11,-29.49 107.15,-28.94 104.17,-28.35"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="459.49,-77.91 469.77,-75.37 460.14,-70.94 459.49,-77.91"/>
 </a>
 </g>
 </g>
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="sys__fb_8c.html" target="_top" xlink:title="Syscalls: framebuffer info + mmap (userspace drawing / font stacks).">
-<polygon fill="white" stroke="#666666" points="247.5,-24.5 121.5,-24.5 121.5,-5.5 247.5,-5.5 247.5,-24.5"/>
-<text text-anchor="middle" x="184.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys_fb.c</text>
+<g id="a_Node000003"><a xlink:href="sys__dispatch_8c.html" target="_top" xlink:title="Numbered syscall lookup and dispatch.">
+<polygon fill="white" stroke="#666666" points="225.5,-30 122.5,-30 122.5,0 225.5,0 225.5,-30"/>
+<text text-anchor="start" x="130.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys</text>
+<text text-anchor="middle" x="174" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_dispatch.c</text>
 </a>
 </g>
 </g>
@@ -96,17 +97,17 @@ var sectionId = 'dynsection-1';
 <g id="edge2_Node000001_Node000003" class="edge">
 <title>Node1&#45;&gt;Node3</title>
 <g id="a_edge2_Node000001_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M409.25,-66.12C352.46,-53.45 270.34,-35.14 222.69,-24.52"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="408.67,-69.58 419.19,-68.34 410.2,-62.74 408.67,-69.58"/>
+<path fill="none" stroke="#63b8ff" d="M459.85,-70.15C401.6,-60.69 312.17,-45.57 235,-30 231.91,-29.38 228.74,-28.72 225.54,-28.03"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="459.57,-73.65 470,-71.79 460.69,-66.74 459.57,-73.65"/>
 </a>
 </g>
 </g>
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="sys__fs_8c.html" target="_top" xlink:title="Filesystem syscalls: open, close, stat, seek, rename, chdir, …">
-<polygon fill="white" stroke="#666666" points="391,-24.5 266,-24.5 266,-5.5 391,-5.5 391,-24.5"/>
-<text text-anchor="middle" x="328.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys_fs.c</text>
+<g id="a_Node000004"><a xlink:href="sys__fb_8c.html" target="_top" xlink:title="Syscalls: framebuffer info + mmap (userspace drawing / font stacks).">
+<polygon fill="white" stroke="#666666" points="370,-24.5 244,-24.5 244,-5.5 370,-5.5 370,-24.5"/>
+<text text-anchor="middle" x="307" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys_fb.c</text>
 </a>
 </g>
 </g>
@@ -114,17 +115,17 @@ var sectionId = 'dynsection-1';
 <g id="edge3_Node000001_Node000004" class="edge">
 <title>Node1&#45;&gt;Node4</title>
 <g id="a_edge3_Node000001_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M430.79,-61.78C403.45,-49.54 368.68,-33.98 347.53,-24.52"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="429.56,-65.06 440.12,-65.95 432.42,-58.68 429.56,-65.06"/>
+<path fill="none" stroke="#63b8ff" d="M465.06,-63.05C423.36,-50.64 368.52,-34.31 335.61,-24.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="464.23,-66.46 474.82,-65.95 466.23,-59.75 464.23,-66.46"/>
 </a>
 </g>
 </g>
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="sys__io_8c.html" target="_top" xlink:title="I/O syscalls: read, readv, write, writev, lseek, ioctl, nanosleep, select, poll.">
-<polygon fill="white" stroke="#666666" points="534,-24.5 409,-24.5 409,-5.5 534,-5.5 534,-24.5"/>
-<text text-anchor="middle" x="471.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys_io.c</text>
+<g id="a_Node000005"><a xlink:href="sys__fs_8c.html" target="_top" xlink:title="Filesystem syscalls: open, close, stat, seek, rename, chdir, …">
+<polygon fill="white" stroke="#666666" points="513.5,-24.5 388.5,-24.5 388.5,-5.5 513.5,-5.5 513.5,-24.5"/>
+<text text-anchor="middle" x="451" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys_fs.c</text>
 </a>
 </g>
 </g>
@@ -132,18 +133,17 @@ var sectionId = 'dynsection-1';
 <g id="edge4_Node000001_Node000005" class="edge">
 <title>Node1&#45;&gt;Node5</title>
 <g id="a_edge4_Node000001_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M471.5,-55.6C471.5,-44.8 471.5,-32.78 471.5,-24.84"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="468,-55.8 471.5,-65.8 475,-55.8 468,-55.8"/>
+<path fill="none" stroke="#63b8ff" d="M498.63,-58.93C485.78,-47.35 470.53,-33.61 460.81,-24.84"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="496.47,-61.7 506.24,-65.8 501.16,-56.5 496.47,-61.7"/>
 </a>
 </g>
 </g>
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="sys__misc_8c.html" target="_top" xlink:title="Misc syscalls: uname, time, minimal futex, sched_yield.">
-<polygon fill="white" stroke="#666666" points="655,-30 552,-30 552,0 655,0 655,-30"/>
-<text text-anchor="start" x="560" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys</text>
-<text text-anchor="middle" x="603.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_misc.c</text>
+<g id="a_Node000006"><a xlink:href="sys__io_8c.html" target="_top" xlink:title="I/O syscalls: read, readv, write, writev, lseek, ioctl, nanosleep, select, poll.">
+<polygon fill="white" stroke="#666666" points="656.5,-24.5 531.5,-24.5 531.5,-5.5 656.5,-5.5 656.5,-24.5"/>
+<text text-anchor="middle" x="594" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys_io.c</text>
 </a>
 </g>
 </g>
@@ -151,17 +151,18 @@ var sectionId = 'dynsection-1';
 <g id="edge5_Node000001_Node000006" class="edge">
 <title>Node1&#45;&gt;Node6</title>
 <g id="a_edge5_Node000001_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M509.63,-61.51C530.34,-51.47 555.53,-39.26 574.6,-30.01"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="507.94,-58.44 500.47,-65.95 510.99,-64.74 507.94,-58.44"/>
+<path fill="none" stroke="#63b8ff" d="M545.7,-58.93C558.73,-47.35 574.19,-33.61 584.05,-24.84"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="543.13,-56.54 537.98,-65.8 547.78,-61.77 543.13,-56.54"/>
 </a>
 </g>
 </g>
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="sys__mm_8c.html" target="_top" xlink:title="Memory syscalls: mmap, mprotect, munmap, brk.">
-<polygon fill="white" stroke="#666666" points="809.5,-24.5 673.5,-24.5 673.5,-5.5 809.5,-5.5 809.5,-24.5"/>
-<text text-anchor="middle" x="741.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys_mm.c</text>
+<g id="a_Node000007"><a xlink:href="sys__misc_8c.html" target="_top" xlink:title="Misc syscalls: uname, time, minimal futex, sched_yield.">
+<polygon fill="white" stroke="#666666" points="777.5,-30 674.5,-30 674.5,0 777.5,0 777.5,-30"/>
+<text text-anchor="start" x="682.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys</text>
+<text text-anchor="middle" x="726" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_misc.c</text>
 </a>
 </g>
 </g>
@@ -169,18 +170,17 @@ var sectionId = 'dynsection-1';
 <g id="edge6_Node000001_Node000007" class="edge">
 <title>Node1&#45;&gt;Node7</title>
 <g id="a_edge6_Node000001_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M533.57,-65.29C586.82,-52.66 661.7,-34.92 705.56,-24.52"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="532.48,-61.95 523.56,-67.66 534.1,-68.76 532.48,-61.95"/>
+<path fill="none" stroke="#63b8ff" d="M576.65,-62.86C609.4,-52.58 650.53,-39.68 681.34,-30.01"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="575.26,-59.62 566.77,-65.95 577.36,-66.3 575.26,-59.62"/>
 </a>
 </g>
 </g>
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="sys__proc_8c.html" target="_top" xlink:title="Process syscalls: PID queries, fork, exec, wait, clone, identity.">
-<polygon fill="white" stroke="#666666" points="931,-30 828,-30 828,0 931,0 931,-30"/>
-<text text-anchor="start" x="836" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys</text>
-<text text-anchor="middle" x="879.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_proc.c</text>
+<g id="a_Node000008"><a xlink:href="sys__mm_8c.html" target="_top" xlink:title="Memory syscalls: mmap, mprotect, munmap, brk.">
+<polygon fill="white" stroke="#666666" points="932,-24.5 796,-24.5 796,-5.5 932,-5.5 932,-24.5"/>
+<text text-anchor="middle" x="864" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys_mm.c</text>
 </a>
 </g>
 </g>
@@ -188,8 +188,27 @@ var sectionId = 'dynsection-1';
 <g id="edge7_Node000001_Node000008" class="edge">
 <title>Node1&#45;&gt;Node8</title>
 <g id="a_edge7_Node000001_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M533.68,-72.61C603.31,-63.97 719.41,-48.48 818.5,-30 821.6,-29.42 824.78,-28.8 827.98,-28.14"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="533.24,-69.14 523.75,-73.84 534.1,-76.09 533.24,-69.14"/>
+<path fill="none" stroke="#63b8ff" d="M584.41,-68.32C652.06,-55.66 758.37,-35.77 818.53,-24.51"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="583.5,-64.93 574.31,-70.21 584.79,-71.81 583.5,-64.93"/>
+</a>
+</g>
+</g>
+<!-- Node9 -->
+<g id="Node000009" class="node">
+<title>Node9</title>
+<g id="a_Node000009"><a xlink:href="sys__proc_8c.html" target="_top" xlink:title="Process syscalls: PID queries, fork, exec, wait, clone, identity.">
+<polygon fill="white" stroke="#666666" points="1053.5,-30 950.5,-30 950.5,0 1053.5,0 1053.5,-30"/>
+<text text-anchor="start" x="958.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys</text>
+<text text-anchor="middle" x="1002" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_proc.c</text>
+</a>
+</g>
+</g>
+<!-- Node1&#45;&gt;Node9 -->
+<g id="edge8_Node000001_Node000009" class="edge">
+<title>Node1&#45;&gt;Node9</title>
+<g id="a_edge8_Node000001_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M584.35,-74.66C666.47,-67.14 815.2,-51.88 941,-30 944.1,-29.46 947.29,-28.86 950.49,-28.23"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="583.83,-71.19 574.19,-75.58 584.47,-78.16 583.83,-71.19"/>
 </a>
 </g>
 </g>

@@ -46,7 +46,7 @@
   </g>
 </defs>
 <script type="application/ecmascript">
-var viewWidth = 543;
+var viewWidth = 539;
 var viewHeight = 261;
 var sectionId = 'dynsection-4';
 </script>
@@ -58,8 +58,8 @@ var sectionId = 'dynsection-4';
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title="Asynchronously deliver a signal to a process.">
-<polygon fill="#999999" stroke="#666666" points="535,-99 463,-99 463,-80 535,-80 535,-99"/>
-<text text-anchor="middle" x="499" y="-87" font-family="Helvetica,sans-Serif" font-size="10.00">proc_signal</text>
+<polygon fill="#999999" stroke="#666666" points="531,-99 459,-99 459,-80 531,-80 531,-99"/>
+<text text-anchor="middle" x="495" y="-87" font-family="Helvetica,sans-Serif" font-size="10.00">proc_signal</text>
 </a>
 </g>
 </g>
@@ -67,8 +67,8 @@ var sectionId = 'dynsection-4';
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:href="proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" target="_top" xlink:title="Exit the current process with the given exit code.">
-<polygon fill="white" stroke="#666666" points="395.5,-179 333.5,-179 333.5,-160 395.5,-160 395.5,-179"/>
-<text text-anchor="middle" x="364.5" y="-167" font-family="Helvetica,sans-Serif" font-size="10.00">proc_exit</text>
+<polygon fill="white" stroke="#666666" points="391.5,-160 329.5,-160 329.5,-141 391.5,-141 391.5,-160"/>
+<text text-anchor="middle" x="360.5" y="-148" font-family="Helvetica,sans-Serif" font-size="10.00">proc_exit</text>
 </a>
 </g>
 </g>
@@ -76,53 +76,53 @@ var sectionId = 'dynsection-4';
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M473.21,-104.47C446.37,-120.67 404.35,-146.04 381.54,-159.82"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="475.27,-107.31 482.02,-99.15 471.65,-101.32 475.27,-107.31"/>
+<path fill="none" stroke="#63b8ff" d="M463.97,-103.32C439.12,-114.76 404.46,-130.72 382.5,-140.83"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="465.68,-106.39 473.3,-99.03 462.75,-100.03 465.68,-106.39"/>
 </a>
 </g>
 </g>
-<!-- Node9 -->
-<g id="Node000009" class="node">
-<title>Node9</title>
-<g id="a_Node000009"><a xlink:href="proc_8c.html#aa22e3da99e1e9e37ab34f672214545cb" target="_top" xlink:title="Wake every process so TUIs re&#45;query TIOCGWINSZ after a reflow. Defined in proc/signal....">
-<polygon fill="white" stroke="#666666" points="427,-99 302,-99 302,-80 427,-80 427,-99"/>
-<text text-anchor="middle" x="364.5" y="-87" font-family="Helvetica,sans-Serif" font-size="10.00">proc_signal_broadcast</text>
+<!-- Node10 -->
+<g id="Node000010" class="node">
+<title>Node10</title>
+<g id="a_Node000010"><a xlink:href="proc_8c.html#aa22e3da99e1e9e37ab34f672214545cb" target="_top" xlink:title="Wake every process so TUIs re&#45;query TIOCGWINSZ after a reflow. Defined in proc/signal....">
+<polygon fill="white" stroke="#666666" points="423,-99 298,-99 298,-80 423,-80 423,-99"/>
+<text text-anchor="middle" x="360.5" y="-87" font-family="Helvetica,sans-Serif" font-size="10.00">proc_signal_broadcast</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node9 -->
-<g id="edge8_Node000001_Node000009" class="edge">
-<title>Node1&#45;&gt;Node9</title>
-<g id="a_edge8_Node000001_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M452.73,-89.5C444.51,-89.5 435.81,-89.5 427.22,-89.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="452.84,-93 462.84,-89.5 452.84,-86 452.84,-93"/>
+<!-- Node1&#45;&gt;Node10 -->
+<g id="edge8_Node000001_Node000010" class="edge">
+<title>Node1&#45;&gt;Node10</title>
+<g id="a_edge8_Node000001_Node000010"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M448.73,-89.5C440.51,-89.5 431.81,-89.5 423.22,-89.5"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="448.84,-93 458.84,-89.5 448.84,-86 448.84,-93"/>
 </a>
 </g>
 </g>
-<!-- Node15 -->
-<g id="Node000015" class="node">
-<title>Node15</title>
-<g id="a_Node000015"><a xlink:href="signal_8c.html#ab603823f7de6c07aa5558dbcfe5558aa" target="_top" xlink:title="Send a signal to a process.">
-<polygon fill="white" stroke="#666666" points="391,-56 338,-56 338,-37 391,-37 391,-56"/>
-<text text-anchor="middle" x="364.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">sys_kill</text>
+<!-- Node16 -->
+<g id="Node000016" class="node">
+<title>Node16</title>
+<g id="a_Node000016"><a xlink:href="signal_8c.html#ab603823f7de6c07aa5558dbcfe5558aa" target="_top" xlink:title="Send a signal to a process.">
+<polygon fill="white" stroke="#666666" points="387,-56 334,-56 334,-37 387,-37 387,-56"/>
+<text text-anchor="middle" x="360.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">sys_kill</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node15 -->
-<g id="edge11_Node000001_Node000015" class="edge">
-<title>Node1&#45;&gt;Node15</title>
-<g id="a_edge11_Node000001_Node000015"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M458.94,-76.82C437.09,-69.73 410.47,-61.09 391.24,-54.85"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="458,-80.2 468.59,-79.96 460.16,-73.54 458,-80.2"/>
+<!-- Node1&#45;&gt;Node16 -->
+<g id="edge11_Node000001_Node000016" class="edge">
+<title>Node1&#45;&gt;Node16</title>
+<g id="a_edge11_Node000001_Node000016"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M454.94,-76.82C433.09,-69.73 406.47,-61.09 387.24,-54.85"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="454,-80.2 464.59,-79.96 456.16,-73.54 454,-80.2"/>
 </a>
 </g>
 </g>
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="src_2kernel_2main_8c.html#a8aed1703f7c57aac4497559a076d2162" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="265,-253 156,-253 156,-234 265,-234 265,-253"/>
-<text text-anchor="middle" x="210.5" y="-241" font-family="Helvetica,sans-Serif" font-size="10.00">idt_hook_proc_exit</text>
+<g id="a_Node000003"><a xlink:href="proc_8c.html#abad26e75c672bcf7df47047de5f1df14" target="_top" xlink:title="Exit the current process with the given exit code.">
+<polygon fill="white" stroke="#666666" points="256,-216 161,-216 161,-197 256,-197 256,-216"/>
+<text text-anchor="middle" x="208.5" y="-204" font-family="Helvetica,sans-Serif" font-size="10.00">proc_exit_group</text>
 </a>
 </g>
 </g>
@@ -130,71 +130,53 @@ var sectionId = 'dynsection-4';
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M340.36,-184.58C321.03,-196.73 292.46,-213.68 266,-225.5 258.99,-228.63 251.27,-231.51 243.9,-234"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="342.24,-187.53 348.8,-179.21 338.48,-181.62 342.24,-187.53"/>
+<path fill="none" stroke="#63b8ff" d="M326.25,-163.85C307.46,-171.3 283.5,-180.63 262,-188.5 254.22,-191.35 245.74,-194.32 237.91,-197"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="327.57,-167.1 335.56,-160.15 324.98,-160.59 327.57,-167.1"/>
 </a>
 </g>
 </g>
-<!-- Node5 -->
-<g id="Node000005" class="node">
-<title>Node5</title>
-<g id="a_Node000005"><a xlink:href="signal_8c.html#a34cacd8b8ee76d1c5a9b89e80bb30087" target="_top" xlink:title="Check for deliverable signals and set up a signal frame if needed.">
-<polygon fill="white" stroke="#666666" points="266,-216 155,-216 155,-197 266,-197 266,-216"/>
-<text text-anchor="middle" x="210.5" y="-204" font-family="Helvetica,sans-Serif" font-size="10.00">proc_check_signals</text>
+<!-- Node8 -->
+<g id="Node000008" class="node">
+<title>Node8</title>
+<g id="a_Node000008"><a xlink:href="sys__proc_8c.html#a827b355acd43667b34b4d1db5377be4d" target="_top" xlink:title="Replace the calling process image with a new ELF at pathname.">
+<polygon fill="white" stroke="#666666" points="245,-179 172,-179 172,-160 245,-160 245,-179"/>
+<text text-anchor="middle" x="208.5" y="-167" font-family="Helvetica,sans-Serif" font-size="10.00">sys_execve</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node5 -->
-<g id="edge4_Node000002_Node000005" class="edge">
-<title>Node2&#45;&gt;Node5</title>
-<g id="a_edge4_Node000002_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M323.56,-179.22C301.06,-184.7 273.07,-191.51 250.7,-196.96"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="324.58,-182.58 333.47,-176.81 322.93,-175.77 324.58,-182.58"/>
+<!-- Node2&#45;&gt;Node8 -->
+<g id="edge6_Node000002_Node000008" class="edge">
+<title>Node2&#45;&gt;Node8</title>
+<g id="a_edge6_Node000002_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M318.98,-155.63C295.91,-158.55 267.28,-162.18 245.08,-164.99"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="319.66,-159.07 329.15,-154.34 318.78,-152.13 319.66,-159.07"/>
 </a>
 </g>
 </g>
-<!-- Node6 -->
-<g id="Node000006" class="node">
-<title>Node6</title>
-<g id="a_Node000006"><a xlink:href="sys__proc_8c.html#a827b355acd43667b34b4d1db5377be4d" target="_top" xlink:title="Replace the calling process image with a new ELF at pathname.">
-<polygon fill="white" stroke="#666666" points="247,-179 174,-179 174,-160 247,-160 247,-179"/>
-<text text-anchor="middle" x="210.5" y="-167" font-family="Helvetica,sans-Serif" font-size="10.00">sys_execve</text>
+<!-- Node9 -->
+<g id="Node000009" class="node">
+<title>Node9</title>
+<g id="a_Node000009"><a xlink:href="sys__proc_8c.html#af0b72e7bd7c7689eb96c83b2ecad335f" target="_top" xlink:title="Terminate the calling process with status.">
+<polygon fill="white" stroke="#666666" points="237,-142 180,-142 180,-123 237,-123 237,-142"/>
+<text text-anchor="middle" x="208.5" y="-130" font-family="Helvetica,sans-Serif" font-size="10.00">sys_exit</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node6 -->
-<g id="edge5_Node000002_Node000006" class="edge">
-<title>Node2&#45;&gt;Node6</title>
-<g id="a_edge5_Node000002_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M323.39,-169.5C299.68,-169.5 269.94,-169.5 247.08,-169.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="323.47,-173 333.47,-169.5 323.47,-166 323.47,-173"/>
-</a>
-</g>
-</g>
-<!-- Node7 -->
-<g id="Node000007" class="node">
-<title>Node7</title>
-<g id="a_Node000007"><a xlink:href="sys__proc_8c.html#af0b72e7bd7c7689eb96c83b2ecad335f" target="_top" xlink:title="Terminate the calling process with status.">
-<polygon fill="white" stroke="#666666" points="239,-142 182,-142 182,-123 239,-123 239,-142"/>
-<text text-anchor="middle" x="210.5" y="-130" font-family="Helvetica,sans-Serif" font-size="10.00">sys_exit</text>
-</a>
-</g>
-</g>
-<!-- Node2&#45;&gt;Node7 -->
-<g id="edge6_Node000002_Node000007" class="edge">
-<title>Node2&#45;&gt;Node7</title>
-<g id="a_edge6_Node000002_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M323.69,-159.81C297.11,-153.34 262.8,-144.99 239.17,-139.23"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="322.93,-163.23 333.47,-162.19 324.58,-156.42 322.93,-163.23"/>
+<!-- Node2&#45;&gt;Node9 -->
+<g id="edge7_Node000002_Node000009" class="edge">
+<title>Node2&#45;&gt;Node9</title>
+<g id="a_edge7_Node000002_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M318.9,-145.63C293.03,-142.52 260.2,-138.58 237.28,-135.83"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="318.8,-149.14 329.15,-146.86 319.63,-142.19 318.8,-149.14"/>
 </a>
 </g>
 </g>
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="src_2kernel_2main_8c.html#af2a6510459a9078c19de386e065e36dd" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="115,-253 4,-253 4,-234 115,-234 115,-253"/>
-<text text-anchor="middle" x="59.5" y="-241" font-family="Helvetica,sans-Serif" font-size="10.00">init_idt_proc_hooks</text>
+<g id="a_Node000004"><a xlink:href="src_2kernel_2main_8c.html#a8aed1703f7c57aac4497559a076d2162" target="_top" xlink:title=" ">
+<polygon fill="#fff0f0" stroke="red" points="114,-253 5,-253 5,-234 114,-234 114,-253"/>
+<text text-anchor="middle" x="59.5" y="-241" font-family="Helvetica,sans-Serif" font-size="10.00">idt_hook_proc_exit</text>
 </a>
 </g>
 </g>
@@ -202,99 +184,117 @@ var sectionId = 'dynsection-4';
 <g id="edge3_Node000003_Node000004" class="edge">
 <title>Node3&#45;&gt;Node4</title>
 <g id="a_edge3_Node000003_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M145.68,-243.5C135.54,-243.5 125.13,-243.5 115.22,-243.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="145.71,-247 155.71,-243.5 145.71,-240 145.71,-247"/>
+<path fill="none" stroke="#63b8ff" d="M159.85,-218.49C139.97,-223.5 117.2,-229.23 98.48,-233.94"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="160.8,-221.86 169.64,-216.03 159.09,-215.08 160.8,-221.86"/>
 </a>
 </g>
 </g>
-<!-- Node8 -->
-<g id="Node000008" class="node">
-<title>Node8</title>
-<g id="a_Node000008"><a xlink:href="sys__proc_8c.html#afee2a1f1efdfdcf0b0d4490e832c19d8" target="_top" xlink:title="Terminate all threads in the group &#45; equivalent to sys_exit here.">
-<polygon fill="white" stroke="#666666" points="104.5,-142 14.5,-142 14.5,-123 104.5,-123 104.5,-142"/>
-<text text-anchor="middle" x="59.5" y="-130" font-family="Helvetica,sans-Serif" font-size="10.00">sys_exit_group</text>
+<!-- Node6 -->
+<g id="Node000006" class="node">
+<title>Node6</title>
+<g id="a_Node000006"><a xlink:href="signal_8c.html#a34cacd8b8ee76d1c5a9b89e80bb30087" target="_top" xlink:title="Check for deliverable signals and set up a signal frame if needed.">
+<polygon fill="white" stroke="#666666" points="115,-216 4,-216 4,-197 115,-197 115,-216"/>
+<text text-anchor="middle" x="59.5" y="-204" font-family="Helvetica,sans-Serif" font-size="10.00">proc_check_signals</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node8 -->
-<g id="edge7_Node000007_Node000008" class="edge">
-<title>Node7&#45;&gt;Node8</title>
-<g id="a_edge7_Node000007_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M171.65,-132.5C151.27,-132.5 126,-132.5 104.71,-132.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="171.82,-136 181.82,-132.5 171.82,-129 171.82,-136"/>
+<!-- Node3&#45;&gt;Node6 -->
+<g id="edge4_Node000003_Node000006" class="edge">
+<title>Node3&#45;&gt;Node6</title>
+<g id="a_edge4_Node000003_Node000006"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M150.88,-206.5C139.16,-206.5 126.83,-206.5 115.19,-206.5"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="150.99,-210 160.99,-206.5 150.99,-203 150.99,-210"/>
 </a>
 </g>
 </g>
-<!-- Node10 -->
-<g id="Node000010" class="node">
-<title>Node10</title>
-<g id="a_Node000010"><a xlink:href="atlas__install_8c.html#aa151a6fa3f2f88fb24a73fabf68f89a1" target="_top" xlink:title="Repaint the whole grid and wake every TUI when the geometry changed.">
-<polygon fill="white" stroke="#666666" points="264,-104.5 157,-104.5 157,-74.5 264,-74.5 264,-104.5"/>
-<text text-anchor="start" x="165" y="-92.5" font-family="Helvetica,sans-Serif" font-size="10.00">repaint_and_notify</text>
-<text text-anchor="middle" x="210.5" y="-81.5" font-family="Helvetica,sans-Serif" font-size="10.00">_winsize</text>
+<!-- Node7 -->
+<g id="Node000007" class="node">
+<title>Node7</title>
+<g id="a_Node000007"><a xlink:href="sys__proc_8c.html#afee2a1f1efdfdcf0b0d4490e832c19d8" target="_top" xlink:title="Terminate all threads in the current process group.">
+<polygon fill="white" stroke="#666666" points="104.5,-179 14.5,-179 14.5,-160 104.5,-160 104.5,-179"/>
+<text text-anchor="middle" x="59.5" y="-167" font-family="Helvetica,sans-Serif" font-size="10.00">sys_exit_group</text>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node10 -->
-<g id="edge9_Node000009_Node000010" class="edge">
-<title>Node9&#45;&gt;Node10</title>
-<g id="a_edge9_Node000009_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M291.63,-89.5C282.33,-89.5 272.94,-89.5 264.02,-89.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="291.68,-93 301.68,-89.5 291.68,-86 291.68,-93"/>
+<!-- Node3&#45;&gt;Node7 -->
+<g id="edge5_Node000003_Node000007" class="edge">
+<title>Node3&#45;&gt;Node7</title>
+<g id="a_edge5_Node000003_Node000007"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M159.85,-194.51C139.97,-189.5 117.2,-183.77 98.48,-179.06"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="159.09,-197.92 169.64,-196.97 160.8,-191.14 159.09,-197.92"/>
 </a>
 </g>
 </g>
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="atlas__install_8c.html#aa893c0530d1ff8368c0154a908c544c3" target="_top" xlink:title="Register a userspace glyph atlas and reflow the cell grid to its cell size.">
+<g id="a_Node000011"><a xlink:href="atlas__install_8c.html#aa151a6fa3f2f88fb24a73fabf68f89a1" target="_top" xlink:title="Repaint the whole grid and wake every TUI when the geometry changed.">
+<polygon fill="white" stroke="#666666" points="262,-104.5 155,-104.5 155,-74.5 262,-74.5 262,-104.5"/>
+<text text-anchor="start" x="163" y="-92.5" font-family="Helvetica,sans-Serif" font-size="10.00">repaint_and_notify</text>
+<text text-anchor="middle" x="208.5" y="-81.5" font-family="Helvetica,sans-Serif" font-size="10.00">_winsize</text>
+</a>
+</g>
+</g>
+<!-- Node10&#45;&gt;Node11 -->
+<g id="edge9_Node000010_Node000011" class="edge">
+<title>Node10&#45;&gt;Node11</title>
+<g id="a_edge9_Node000010_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M287.6,-89.5C279.02,-89.5 270.39,-89.5 262.15,-89.5"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="287.62,-93 297.62,-89.5 287.62,-86 287.62,-93"/>
+</a>
+</g>
+</g>
+<!-- Node12 -->
+<g id="Node000012" class="node">
+<title>Node12</title>
+<g id="a_Node000012"><a xlink:href="atlas__install_8c.html#aa893c0530d1ff8368c0154a908c544c3" target="_top" xlink:title="Register a userspace glyph atlas and reflow the cell grid to its cell size.">
 <polygon fill="#fff0f0" stroke="red" points="119,-99 0,-99 0,-80 119,-80 119,-99"/>
 <text text-anchor="middle" x="59.5" y="-87" font-family="Helvetica,sans-Serif" font-size="10.00">fb_console_set_atlas</text>
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node11 -->
-<g id="edge10_Node000010_Node000011" class="edge">
-<title>Node10&#45;&gt;Node11</title>
-<g id="a_edge10_Node000010_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M146.77,-89.5C137.62,-89.5 128.22,-89.5 119.16,-89.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="146.97,-93 156.97,-89.5 146.97,-86 146.97,-93"/>
-</a>
-</g>
-</g>
-<!-- Node16 -->
-<g id="Node000016" class="node">
-<title>Node16</title>
-<g id="a_Node000016"><a xlink:href="signal_8c.html#a56fe11d2c32798c7aa960d92d62999a7" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="242,-56 179,-56 179,-37 242,-37 242,-56"/>
-<text text-anchor="middle" x="210.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">sys_tgkill</text>
-</a>
-</g>
-</g>
-<!-- Node15&#45;&gt;Node16 -->
-<g id="edge12_Node000015_Node000016" class="edge">
-<title>Node15&#45;&gt;Node16</title>
-<g id="a_edge12_Node000015_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M327.52,-46.5C301.53,-46.5 266.8,-46.5 242.13,-46.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="327.72,-50 337.72,-46.5 327.72,-43 327.72,-50"/>
+<!-- Node11&#45;&gt;Node12 -->
+<g id="edge10_Node000011_Node000012" class="edge">
+<title>Node11&#45;&gt;Node12</title>
+<g id="a_edge10_Node000011_Node000012"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M144.61,-89.5C136.12,-89.5 127.44,-89.5 119.02,-89.5"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="144.84,-93 154.84,-89.5 144.84,-86 144.84,-93"/>
 </a>
 </g>
 </g>
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:href="signal_8c.html#a76b1fde36f3f9d96f102483de8a8050d" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="239,-19 182,-19 182,0 239,0 239,-19"/>
-<text text-anchor="middle" x="210.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sys_tkill</text>
+<g id="a_Node000017"><a xlink:href="signal_8c.html#a56fe11d2c32798c7aa960d92d62999a7" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="240,-56 177,-56 177,-37 240,-37 240,-56"/>
+<text text-anchor="middle" x="208.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">sys_tgkill</text>
 </a>
 </g>
 </g>
-<!-- Node15&#45;&gt;Node17 -->
-<g id="edge13_Node000015_Node000017" class="edge">
-<title>Node15&#45;&gt;Node17</title>
-<g id="a_edge13_Node000015_Node000017"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M327.86,-37.82C300.79,-31.24 264.11,-22.31 239.21,-16.25"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="327.17,-41.26 337.72,-40.22 328.83,-34.46 327.17,-41.26"/>
+<!-- Node16&#45;&gt;Node17 -->
+<g id="edge12_Node000016_Node000017" class="edge">
+<title>Node16&#45;&gt;Node17</title>
+<g id="a_edge12_Node000016_Node000017"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M323.71,-46.5C298.23,-46.5 264.35,-46.5 240.12,-46.5"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="323.71,-50 333.71,-46.5 323.71,-43 323.71,-50"/>
+</a>
+</g>
+</g>
+<!-- Node18 -->
+<g id="Node000018" class="node">
+<title>Node18</title>
+<g id="a_Node000018"><a xlink:href="signal_8c.html#a76b1fde36f3f9d96f102483de8a8050d" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="237,-19 180,-19 180,0 237,0 237,-19"/>
+<text text-anchor="middle" x="208.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sys_tkill</text>
+</a>
+</g>
+</g>
+<!-- Node16&#45;&gt;Node18 -->
+<g id="edge13_Node000016_Node000018" class="edge">
+<title>Node16&#45;&gt;Node18</title>
+<g id="a_edge13_Node000016_Node000018"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M323.69,-37.67C297.18,-31.13 261.59,-22.35 237.24,-16.34"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="323.17,-41.14 333.71,-40.14 324.84,-34.35 323.17,-41.14"/>
 </a>
 </g>
 </g>

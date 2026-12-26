@@ -6,23 +6,33 @@
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="122,81,163,75,163,80,123,86"/>
 <area shape="rect" id="Node000004" href="$proc_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next ready process to run." alt="" coords="171,104,285,129"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="123,99,158,104,157,109,122,104"/>
-<area shape="rect" id="Node000014" href="$proc_8c.html#ac88ca3415dfbf7f7ceac9528d43b4951" title="Wake p if it is blocked (set state to READY). Safe from IRQ." alt="" coords="183,153,273,179"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="95,103,172,138,187,145,185,150,170,143,92,108"/>
-<area shape="rect" id="Node000005" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI instruction)." alt="" coords="333,53,503,79"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="276,101,356,80,357,85,277,106"/>
-<area shape="rect" id="Node000006" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI instruction)." alt="" coords="551,80,717,105"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="285,111,537,96,537,101,286,116"/>
-<area shape="rect" id="Node000007" href="$proc_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a different process." alt="" coords="369,179,467,204"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="263,127,373,171,372,176,261,132"/>
-<area shape="poly" id="edge8_Node000007_Node000006" title=" " alt="" coords="437,176,487,146,550,114,568,107,570,112,552,119,490,150,440,181"/>
-<area shape="rect" id="Node000008" href="$proc_8c.html#a2b49e9b247efbece339a2f95a191ef64" title="Low&#45;level context switch function." alt="" coords="574,129,694,155"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="467,178,564,155,565,160,468,183"/>
-<area shape="rect" id="Node000009" href="$cpu_8c.html#a18a6945bd70a07d34d7133848b6fb519" title="Get the current FS base MSR value." alt="" coords="569,179,699,204"/>
-<area shape="poly" id="edge9_Node000007_Node000009" title=" " alt="" coords="468,189,555,189,555,194,468,194"/>
-<area shape="rect" id="Node000010" href="$cpu_8c.html#a1c5d89ceee7d8c90e90526e6fec26e6f" title="Set the FS base MSR for thread&#45;local storage." alt="" coords="569,228,699,253"/>
-<area shape="poly" id="edge10_Node000007_Node000010" title=" " alt="" coords="468,200,565,222,564,228,467,205"/>
-<area shape="rect" id="Node000011" href="$gdt_8c.html#af95c2c00bd26bfbb9016f228e3daaa26" title="Update the TSS ring&#45;0 stack pointer." alt="" coords="583,277,685,303"/>
-<area shape="poly" id="edge11_Node000007_Node000011" title=" " alt="" coords="441,202,490,231,552,262,574,271,572,276,550,267,488,236,438,206"/>
-<area shape="rect" id="Node000012" href="$vmm_8c.html#ab55265f7043436d4b146780d748143dd" title="Switch to a different page table." alt="" coords="581,327,687,352"/>
-<area shape="poly" id="edge12_Node000007_Node000012" title=" " alt="" coords="431,203,480,256,514,287,552,313,570,321,567,326,549,318,511,291,476,260,427,206"/>
+<area shape="rect" id="Node000030" href="$proc_8c.html#ac88ca3415dfbf7f7ceac9528d43b4951" title="Wake p if it is blocked (set state to READY). Safe from IRQ." alt="" coords="183,153,273,179"/>
+<area shape="poly" id="edge18_Node000001_Node000030" title=" " alt="" coords="93,103,172,140,185,145,183,150,170,144,91,108"/>
+<area shape="rect" id="Node000005" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI instruction)." alt="" coords="333,29,503,55"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="257,101,284,89,332,64,352,56,354,61,334,68,287,94,260,106"/>
+<area shape="rect" id="Node000006" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI instruction)." alt="" coords="551,128,717,153"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="286,117,537,132,537,138,285,123"/>
+<area shape="rect" id="Node000007" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free previously allocated memory." alt="" coords="390,79,446,104"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="285,106,376,94,377,99,286,112"/>
+<area shape="rect" id="Node000021" href="$proc_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a different process." alt="" coords="369,276,467,301"/>
+<area shape="poly" id="edge9_Node000004_Node000021" title=" " alt="" coords="265,127,287,140,322,170,354,203,402,263,398,266,350,206,319,174,284,144,262,132"/>
+<area shape="rect" id="Node000008" href="$heap_8c.html#a22e8b9bfac2a832aee6c31062daba8e7" title="Merge block with adjacent free blocks." alt="" coords="595,79,673,104"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="446,89,581,89,581,94,446,94"/>
+<area shape="rect" id="Node000009" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title="Write a null&#45;terminated string to the console." alt="" coords="579,29,689,55"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="446,82,565,55,567,60,447,88"/>
+<area shape="poly" id="edge11_Node000021_Node000006" title=" " alt="" coords="428,274,476,221,511,190,549,164,565,156,567,161,552,168,514,195,480,225,431,278"/>
+<area shape="rect" id="Node000022" href="$proc_8c.html#a2b49e9b247efbece339a2f95a191ef64" title="Low&#45;level context switch function." alt="" coords="574,325,694,351"/>
+<area shape="poly" id="edge10_Node000021_Node000022" title=" " alt="" coords="468,297,565,320,564,325,467,302"/>
+<area shape="rect" id="Node000023" href="$cpu_8c.html#a18a6945bd70a07d34d7133848b6fb519" title="Get the current FS base MSR value." alt="" coords="569,375,699,400"/>
+<area shape="poly" id="edge12_Node000021_Node000023" title=" " alt="" coords="440,299,490,330,552,361,570,368,568,373,550,366,487,334,437,304"/>
+<area shape="rect" id="Node000024" href="$cpu_8c.html#a1c5d89ceee7d8c90e90526e6fec26e6f" title="Set the FS base MSR for thread&#45;local storage." alt="" coords="569,424,699,449"/>
+<area shape="poly" id="edge13_Node000021_Node000024" title=" " alt="" coords="431,300,480,353,514,384,552,410,565,417,562,421,549,415,511,388,476,357,427,303"/>
+<area shape="rect" id="Node000025" href="$proc_8c.html#a127e9c56565a94811cdd26384944c72b" title=" " alt="" coords="586,473,682,499"/>
+<area shape="poly" id="edge14_Node000021_Node000025" title=" " alt="" coords="428,301,445,333,472,376,509,421,552,460,574,471,571,476,549,464,505,425,468,379,441,336,423,303"/>
+<area shape="rect" id="Node000026" href="$proc_8c.html#a5c36746cbaf305d8d87e1b126e57b411" title=" " alt="" coords="593,177,675,203"/>
+<area shape="poly" id="edge15_Node000021_Node000026" title=" " alt="" coords="438,274,488,244,550,213,579,202,581,207,552,218,490,249,441,278"/>
+<area shape="rect" id="Node000027" href="$gdt_8c.html#af95c2c00bd26bfbb9016f228e3daaa26" title="Update the TSS ring&#45;0 stack pointer." alt="" coords="583,227,685,252"/>
+<area shape="poly" id="edge16_Node000021_Node000027" title=" " alt="" coords="467,275,569,251,570,257,468,280"/>
+<area shape="rect" id="Node000028" href="$vmm_8c.html#ab55265f7043436d4b146780d748143dd" title="Switch to a different page table." alt="" coords="581,276,687,301"/>
+<area shape="poly" id="edge17_Node000021_Node000028" title=" " alt="" coords="468,286,568,286,568,291,468,291"/>
 </map>

@@ -22,7 +22,7 @@ var searchData=
   ['phdr_19',['phdr',['../structelf__info__t.html#af7b58ce16807d9984b42d52e8c8f522d',1,'elf_info_t']]],
   ['phent_20',['phent',['../structelf__info__t.html#a6819a47478e7ba367d333c5006d440df',1,'elf_info_t']]],
   ['phnum_21',['phnum',['../structelf__info__t.html#a4f550f6c004e4cea28d8de001fdcc78d',1,'elf_info_t']]],
-  ['phys_22',['phys',['../structfile__cache__entry__t.html#a129754eecd5f280821db9d68964bf0da',1,'file_cache_entry_t']]],
+  ['phys_22',['phys',['../structcache__entry.html#a5b3286fc4452f799723e52cbfab700a3',1,'cache_entry']]],
   ['phys_5faddr_23',['phys_addr',['../structPACKED.html#a1f7fea2d94987398d5a3f9e2631f5792',1,'PACKED']]],
   ['phys_5fbase_24',['phys_base',['../fb__user_8c.html#a2d54651ed9e5578abc2cc571487eac22',1,'fb_user.c']]],
   ['pid_25',['pid',['../structproc.html#aa5c392af054022bc27b1fd0bb1c78e78',1,'proc']]],

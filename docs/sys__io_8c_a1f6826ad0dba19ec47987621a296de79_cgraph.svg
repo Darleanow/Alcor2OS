@@ -99,19 +99,19 @@
 </a>
 </g>
 </g>
-<!-- Node7 -->
-<g id="Node000007" class="node">
-<title>Node7</title>
-<g id="a_Node000007"><a xlink:href="pipe_8c.html#ac067fb884c8b5856f687b5777b88f5c1" target="_top" xlink:title="Read up to count bytes from the pipe&#39;s read end.">
+<!-- Node8 -->
+<g id="Node000008" class="node">
+<title>Node8</title>
+<g id="a_Node000008"><a xlink:href="pipe_8c.html#ac067fb884c8b5856f687b5777b88f5c1" target="_top" xlink:title="Read up to count bytes from the pipe&#39;s read end.">
 <polygon fill="white" stroke="#666666" points="304,-93 219,-93 219,-74 304,-74 304,-93"/>
 <text text-anchor="middle" x="261.5" y="-81" font-family="Helvetica,sans-Serif" font-size="10.00">pipe_read_obj</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node7 -->
-<g id="edge6_Node000004_Node000007" class="edge">
-<title>Node4&#45;&gt;Node7</title>
-<g id="a_edge6_Node000004_Node000007"><a xlink:title=" ">
+<!-- Node4&#45;&gt;Node8 -->
+<g id="edge7_Node000004_Node000008" class="edge">
+<title>Node4&#45;&gt;Node8</title>
+<g id="a_edge7_Node000004_Node000008"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M161.61,-112.2C178.17,-107.39 199.32,-101.25 217.81,-95.89"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="218.85,-99.23 227.48,-93.08 216.9,-92.51 218.85,-99.23"/>
 </a>
@@ -135,64 +135,82 @@
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node6 -->
-<g id="edge8_Node000007_Node000006" class="edge">
-<title>Node7&#45;&gt;Node6</title>
-<g id="a_edge8_Node000007_Node000006"><a xlink:title=" ">
+<!-- Node7 -->
+<g id="Node000007" class="node">
+<title>Node7</title>
+<g id="a_Node000007"><a xlink:href="proc_8h.html#ab7bc9c30773a592b17f64407e705532c" target="_top" xlink:title=" ">
+<polygon fill="white" stroke="#666666" points="435,-167 361,-167 361,-148 435,-148 435,-167"/>
+<text text-anchor="middle" x="398" y="-155" font-family="Helvetica,sans-Serif" font-size="10.00">proc_leader</text>
+</a>
+</g>
+</g>
+<!-- Node5&#45;&gt;Node7 -->
+<g id="edge6_Node000005_Node000007" class="edge">
+<title>Node5&#45;&gt;Node7</title>
+<g id="a_edge6_Node000005_Node000007"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M291.02,-128.35C308.92,-133.27 332.36,-139.72 352.64,-145.3"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="351.74,-148.68 362.31,-147.96 353.59,-141.93 351.74,-148.68"/>
+</a>
+</g>
+</g>
+<!-- Node8&#45;&gt;Node6 -->
+<g id="edge9_Node000008_Node000006" class="edge">
+<title>Node8&#45;&gt;Node6</title>
+<g id="a_edge9_Node000008_Node000006"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M297.14,-93.03C313.95,-97.65 334.35,-103.27 352.32,-108.21"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="351.44,-111.6 362.01,-110.88 353.3,-104.85 351.44,-111.6"/>
-</a>
-</g>
-</g>
-<!-- Node8 -->
-<g id="Node000008" class="node">
-<title>Node8</title>
-<g id="a_Node000008"><a xlink:href="proc_8c.html#a7252d4cb0ebec561f76091963a6dbe6a" target="_top" xlink:title="Block p (set state to BLOCKED). Call before proc_schedule().">
-<polygon fill="white" stroke="#666666" points="432.5,-93 363.5,-93 363.5,-74 432.5,-74 432.5,-93"/>
-<text text-anchor="middle" x="398" y="-81" font-family="Helvetica,sans-Serif" font-size="10.00">proc_block</text>
-</a>
-</g>
-</g>
-<!-- Node7&#45;&gt;Node8 -->
-<g id="edge7_Node000007_Node000008" class="edge">
-<title>Node7&#45;&gt;Node8</title>
-<g id="a_edge7_Node000007_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M304.32,-83.5C319.88,-83.5 337.57,-83.5 353.3,-83.5"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="353.31,-87 363.31,-83.5 353.31,-80 353.31,-87"/>
 </a>
 </g>
 </g>
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="proc_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" target="_top" xlink:title="Schedule the next ready process to run.">
+<g id="a_Node000009"><a xlink:href="proc_8c.html#a7252d4cb0ebec561f76091963a6dbe6a" target="_top" xlink:title="Block p (set state to BLOCKED). Call before proc_schedule().">
+<polygon fill="white" stroke="#666666" points="432.5,-93 363.5,-93 363.5,-74 432.5,-74 432.5,-93"/>
+<text text-anchor="middle" x="398" y="-81" font-family="Helvetica,sans-Serif" font-size="10.00">proc_block</text>
+</a>
+</g>
+</g>
+<!-- Node8&#45;&gt;Node9 -->
+<g id="edge8_Node000008_Node000009" class="edge">
+<title>Node8&#45;&gt;Node9</title>
+<g id="a_edge8_Node000008_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M304.32,-83.5C319.88,-83.5 337.57,-83.5 353.3,-83.5"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="353.31,-87 363.31,-83.5 353.31,-80 353.31,-87"/>
+</a>
+</g>
+</g>
+<!-- Node10 -->
+<g id="Node000010" class="node">
+<title>Node10</title>
+<g id="a_Node000010"><a xlink:href="proc_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" target="_top" xlink:title="Schedule the next ready process to run.">
 <polygon fill="#fff0f0" stroke="red" points="441,-56 355,-56 355,-37 441,-37 441,-56"/>
 <text text-anchor="middle" x="398" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">proc_schedule</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node9 -->
-<g id="edge9_Node000007_Node000009" class="edge">
-<title>Node7&#45;&gt;Node9</title>
-<g id="a_edge9_Node000007_Node000009"><a xlink:title=" ">
+<!-- Node8&#45;&gt;Node10 -->
+<g id="edge10_Node000008_Node000010" class="edge">
+<title>Node8&#45;&gt;Node10</title>
+<g id="a_edge10_Node000008_Node000010"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M297.14,-73.97C313.95,-69.35 334.35,-63.73 352.32,-58.79"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="353.3,-62.15 362.01,-56.12 351.44,-55.4 353.3,-62.15"/>
 </a>
 </g>
 </g>
-<!-- Node19 -->
-<g id="Node000019" class="node">
-<title>Node19</title>
-<g id="a_Node000019"><a xlink:href="proc_8c.html#ac88ca3415dfbf7f7ceac9528d43b4951" target="_top" xlink:title="Wake p if it is blocked (set state to READY). Safe from IRQ.">
+<!-- Node36 -->
+<g id="Node000036" class="node">
+<title>Node36</title>
+<g id="a_Node000036"><a xlink:href="proc_8c.html#ac88ca3415dfbf7f7ceac9528d43b4951" target="_top" xlink:title="Wake p if it is blocked (set state to READY). Safe from IRQ.">
 <polygon fill="white" stroke="#666666" points="432,-19 364,-19 364,0 432,0 432,-19"/>
 <text text-anchor="middle" x="398" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">proc_wake</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node19 -->
-<g id="edge10_Node000007_Node000019" class="edge">
-<title>Node7&#45;&gt;Node19</title>
-<g id="a_edge10_Node000007_Node000019"><a xlink:title=" ">
+<!-- Node8&#45;&gt;Node36 -->
+<g id="edge11_Node000008_Node000036" class="edge">
+<title>Node8&#45;&gt;Node36</title>
+<g id="a_edge11_Node000008_Node000036"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M277.59,-73.82C295.66,-62.39 327,-43.1 355,-28.5 358.32,-26.77 361.82,-25.04 365.34,-23.36"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="366.94,-26.48 374.54,-19.1 364,-20.13 366.94,-26.48"/>
 </a>

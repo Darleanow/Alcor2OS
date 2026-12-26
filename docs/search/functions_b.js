@@ -9,5 +9,6 @@ var searchData=
   ['list_5fcandidates_6',['list_candidates',['../edit_8c.html#ad639ab0386e6acda4129570616eff51e',1,'edit.c']]],
   ['load_5ffont_5ffile_7',['load_font_file',['../user_2apps_2shell_2platform_2atlas_8c.html#ac54dafacaa58f7504f63e715d970d133',1,'atlas.c']]],
   ['load_5fgroup_5fdescriptors_8',['load_group_descriptors',['../super_8c.html#a7e5871019086e0c87445b360aa3fb23b',1,'super.c']]],
-  ['lookup_9',['lookup',['../initfs_8c.html#aa643724cb164df58c6432d3e72345ab2',1,'initfs.c']]]
+  ['load_5fimage_5fpage_9',['load_image_page',['../proc_8c.html#a010971c2c432ef17b1956bf310367d92',1,'proc.c']]],
+  ['lookup_10',['lookup',['../initfs_8c.html#aa643724cb164df58c6432d3e72345ab2',1,'initfs.c']]]
 ];

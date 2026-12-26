@@ -1,7 +1,9 @@
 <map id="vfs_seek" name="vfs_seek">
-<area shape="rect" id="Node000001" title="Reposition the file offset of fd." alt="" coords="5,5,85,31"/>
-<area shape="rect" id="Node000002" href="$vfs_8c.html#afedf0b113f1d413c09f139d8012346f1" title="Translate a process fd number to its OFT index." alt="" coords="133,5,212,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,15,119,15,119,21,85,21"/>
+<area shape="rect" id="Node000001" title="Reposition the file offset of fd." alt="" coords="5,31,85,56"/>
+<area shape="rect" id="Node000002" href="$vfs_8c.html#afedf0b113f1d413c09f139d8012346f1" title="Translate a process fd number to its OFT index." alt="" coords="133,31,212,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,41,119,41,119,46,85,46"/>
 <area shape="rect" id="Node000003" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="260,5,363,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="212,15,246,15,246,21,212,21"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="212,34,246,27,247,32,213,39"/>
+<area shape="rect" id="Node000004" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="262,55,361,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="213,47,249,54,248,59,212,53"/>
 </map>

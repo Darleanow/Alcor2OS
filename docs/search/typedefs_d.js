@@ -1,6 +1,8 @@
 var searchData=
 [
-  ['vega_5fhost_5fops_5ft_0',['vega_host_ops_t',['../host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5',1,'host.h']]],
-  ['vfs_5ffile_5fcache_5finvalidate_5ffn_1',['vfs_file_cache_invalidate_fn',['../vfs_8h.html#af50163bd372f3e2e29c75457f2f1597c',1,'vfs.h']]],
-  ['vfs_5ffile_5fref_5ft_2',['vfs_file_ref_t',['../vfs_8h.html#a67140395a336d69db44770e99b6b9d22',1,'vfs_file_ref_t:&#160;vfs.h'],['../elf_8h.html#a67140395a336d69db44770e99b6b9d22',1,'vfs_file_ref_t:&#160;elf.h']]]
+  ['u16_0',['u16',['../types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa',1,'types.h']]],
+  ['u32_1',['u32',['../types_8h.html#afaa62991928fb9fb18ff0db62a040aba',1,'types.h']]],
+  ['u64_2',['u64',['../types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234',1,'types.h']]],
+  ['u8_3',['u8',['../types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca',1,'types.h']]],
+  ['usize_4',['usize',['../types_8h.html#a5148c9c1252e19e12def2814f71690e3',1,'types.h']]]
 ];

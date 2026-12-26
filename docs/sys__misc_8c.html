@@ -171,6 +171,10 @@ Functions</h2></td></tr>
 <tr class="separator:a4040fd018bf7e62a552bcdb77ba8a5b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5c861eace4b8c156047d774a9e28809b" id="r_a5c861eace4b8c156047d774a9e28809b"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sys__misc_8c.html#a5c861eace4b8c156047d774a9e28809b">futex_wake_pa</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="sys__misc_8c.html#ac64a3ea3de55b5656a868e332d5cc880">key_pa</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> max_wake)</td></tr>
 <tr class="separator:a5c861eace4b8c156047d774a9e28809b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a629a6367dafd29dc4ec3106aaf4c323c" id="r_a629a6367dafd29dc4ec3106aaf4c323c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sys__misc_8c.html#a629a6367dafd29dc4ec3106aaf4c323c">sys_futex_wake_address</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> uaddr, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> count)</td></tr>
+<tr class="separator:a629a6367dafd29dc4ec3106aaf4c323c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6c09e4dee5cd1e026069f56ef52da16e" id="r_a6c09e4dee5cd1e026069f56ef52da16e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sys__misc_8c.html#a6c09e4dee5cd1e026069f56ef52da16e">sys_futex_cancel_waiter</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> tid)</td></tr>
+<tr class="separator:a6c09e4dee5cd1e026069f56ef52da16e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a086c3dd1bd0460a55026af21041eef62" id="r_a086c3dd1bd0460a55026af21041eef62"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sys__misc_8c.html#a086c3dd1bd0460a55026af21041eef62">futex_requeue_pa</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> from_pa, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> to_pa, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> max_mv)</td></tr>
 <tr class="separator:a086c3dd1bd0460a55026af21041eef62"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a12083668cc3022ede84483a1b6193c79" id="r_a12083668cc3022ede84483a1b6193c79"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sys__misc_8c.html#a12083668cc3022ede84483a1b6193c79">sys_futex</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> uaddr, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> op, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> val, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> timeout, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> uaddr2, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> val3)</td></tr>
@@ -627,7 +631,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="sys__misc_8c_a728f404e37f7caa2842ea7bea366b61e_icgraph.svg" width="254" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="sys__misc_8c_a728f404e37f7caa2842ea7bea366b61e_icgraph.svg" width="658" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -761,7 +765,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="sys__misc_8c_a5c861eace4b8c156047d774a9e28809b_icgraph.svg" width="264" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sys__misc_8c_a5c861eace4b8c156047d774a9e28809b_icgraph.svg" width="100%" height="401"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -910,6 +914,67 @@ Here is the call graph for this function:</div>
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sys__misc_8c_a12083668cc3022ede84483a1b6193c79_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a6c09e4dee5cd1e026069f56ef52da16e" name="a6c09e4dee5cd1e026069f56ef52da16e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6c09e4dee5cd1e026069f56ef52da16e">&#9670;&#160;</a></span>sys_futex_cancel_waiter()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sys_futex_cancel_waiter </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>tid</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sys__misc_8c_a6c09e4dee5cd1e026069f56ef52da16e_icgraph.svg" width="100%" height="438"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a629a6367dafd29dc4ec3106aaf4c323c" name="a629a6367dafd29dc4ec3106aaf4c323c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a629a6367dafd29dc4ec3106aaf4c323c">&#9670;&#160;</a></span>sys_futex_wake_address()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void sys_futex_wake_address </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>uaddr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
+          <td class="paramname"><em>count</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sys__misc_8c_a629a6367dafd29dc4ec3106aaf4c323c_cgraph.svg" width="100%" height="401"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="sys__misc_8c_a629a6367dafd29dc4ec3106aaf4c323c_icgraph.svg" width="100%" height="438"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

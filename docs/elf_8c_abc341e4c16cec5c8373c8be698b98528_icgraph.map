@@ -1,32 +1,21 @@
 <map id="elf_image_release" name="elf_image_release">
-<area shape="rect" id="Node000001" title=" " alt="" coords="780,107,923,132"/>
-<area shape="rect" id="Node000002" href="$elf_8c.html#acd33dedb3a389175dc7d4e4acc38dfd0" title="Prepare an ELF image for demand&#45;paged loading from a file descriptor." alt="" coords="608,68,703,93"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="772,106,702,92,703,87,773,101"/>
-<area shape="rect" id="Node000011" href="$proc_8c.html#abd239fd2b4dd0aeb806cffde1032f588" title=" " alt="" coords="579,131,732,156"/>
-<area shape="poly" id="edge6_Node000001_Node000011" title=" " alt="" coords="766,132,733,137,732,131,766,127"/>
-<area shape="rect" id="Node000003" href="$proc_8c.html#ae492ca9b3388c1829a98e7108c497153" title="Create a new process from an ELF binary." alt="" coords="389,55,531,80"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="594,79,531,75,531,69,595,74"/>
-<area shape="rect" id="Node000004" href="$proc_8c.html#afec7a3067e9c51948cc32acb1f590b54" title="Common path: allocate slot, load ELF from memory buffer or open fd." alt="" coords="177,5,315,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="390,54,301,33,303,28,392,49"/>
-<area shape="rect" id="Node000009" href="$proc_8c.html#a9e54e9500784e83d9e222135c963b730" title="POSIX&#45;style exec: replace p&#39;s user image with the ELF read from elf_fd. Tears down the current user m..." alt="" coords="151,55,341,80"/>
-<area shape="poly" id="edge4_Node000003_Node000009" title=" " alt="" coords="376,70,342,70,342,65,376,65"/>
-<area shape="rect" id="Node000010" href="$sys__proc_8c.html#a827b355acd43667b34b4d1db5377be4d" title="Replace the calling process image with a new ELF at pathname." alt="" coords="5,80,103,105"/>
-<area shape="poly" id="edge5_Node000009_Node000010" title=" " alt="" coords="137,84,103,89,103,84,137,79"/>
-<area shape="poly" id="edge13_Node000011_Node000003" title=" " alt="" coords="608,128,493,83,495,78,610,123"/>
-<area shape="poly" id="edge7_Node000011_Node000009" title=" " alt="" coords="572,131,315,83,316,77,573,126"/>
-<area shape="rect" id="Node000012" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="419,156,501,181"/>
-<area shape="poly" id="edge8_Node000011_Node000012" title=" " alt="" coords="565,158,502,166,501,161,564,152"/>
-<area shape="rect" id="Node000018" href="$proc_8c.html#a6a505a763018bb704b23f24074faf131" title="Wait for a specific child process to exit." alt="" coords="417,205,503,231"/>
-<area shape="poly" id="edge14_Node000011_Node000018" title=" " alt="" coords="613,164,532,196,500,208,498,203,530,192,611,159"/>
-<area shape="rect" id="Node000019" href="$proc_8c.html#a6915d539f11de3b93e8316c67f23301b" title="Wait for child process(es) to change state." alt="" coords="407,279,513,304"/>
-<area shape="poly" id="edge15_Node000011_Node000019" title=" " alt="" coords="631,167,532,245,483,280,480,276,529,241,627,163"/>
-<area shape="poly" id="edge11_Node000012_Node000010" title=" " alt="" coords="405,159,341,146,103,103,103,98,342,141,406,154"/>
-<area shape="rect" id="Node000013" href="$src_2kernel_2main_8c.html#a8aed1703f7c57aac4497559a076d2162" title=" " alt="" coords="173,156,319,181"/>
-<area shape="poly" id="edge9_Node000012_Node000013" title=" " alt="" coords="405,171,319,171,319,166,405,166"/>
-<area shape="rect" id="Node000015" href="$signal_8c.html#a34cacd8b8ee76d1c5a9b89e80bb30087" title="Check for deliverable signals and set up a signal frame if needed." alt="" coords="172,205,320,231"/>
-<area shape="poly" id="edge10_Node000012_Node000015" title=" " alt="" coords="406,184,302,208,301,203,405,179"/>
-<area shape="rect" id="Node000016" href="$sys__proc_8c.html#af0b72e7bd7c7689eb96c83b2ecad335f" title="Terminate the calling process with status." alt="" coords="208,255,284,280"/>
-<area shape="poly" id="edge12_Node000012_Node000016" title=" " alt="" coords="407,187,391,196,377,208,368,221,358,233,343,246,314,258,285,265,284,260,312,253,340,241,354,230,363,218,373,205,388,192,404,183"/>
-<area shape="rect" id="Node000020" href="$sys__proc_8c.html#a804304a7ce50ad8730e039286e05d7e2" title="Wait for a child process to change state (wait4)." alt="" coords="203,304,289,329"/>
-<area shape="poly" id="edge16_Node000019_Node000020" title=" " alt="" coords="394,302,290,314,289,309,393,297"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="780,131,923,156"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html#abd239fd2b4dd0aeb806cffde1032f588" title=" " alt="" coords="579,131,732,156"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="766,146,733,146,733,141,766,141"/>
+<area shape="rect" id="Node000003" href="$proc_8c.html#a9e54e9500784e83d9e222135c963b730" title="POSIX&#45;style exec: replace p&#39;s user image with the ELF read from elf_fd. Tears down the current user m..." alt="" coords="151,156,341,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="565,152,342,165,341,160,565,146"/>
+<area shape="rect" id="Node000005" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="419,68,501,93"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="601,129,500,96,502,91,603,124"/>
+<area shape="rect" id="Node000012" href="$proc_8c.html#ae492ca9b3388c1829a98e7108c497153" title="Create a new process from an ELF binary." alt="" coords="389,181,531,207"/>
+<area shape="poly" id="edge8_Node000002_Node000012" title=" " alt="" coords="593,162,510,184,509,179,592,157"/>
+<area shape="rect" id="Node000004" href="$sys__proc_8c.html#a827b355acd43667b34b4d1db5377be4d" title="Replace the calling process image with a new ELF at pathname." alt="" coords="5,107,103,132"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="181,155,150,147,102,135,104,129,151,142,182,150"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="405,82,288,84,219,89,151,97,96,109,95,104,150,91,219,83,288,79,405,77"/>
+<area shape="rect" id="Node000006" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title="Exit the current process with the given exit code." alt="" coords="183,107,309,132"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="406,93,310,111,309,105,405,88"/>
+<area shape="rect" id="Node000011" href="$sys__proc_8c.html#af0b72e7bd7c7689eb96c83b2ecad335f" title="Terminate the calling process with status." alt="" coords="208,5,284,31"/>
+<area shape="poly" id="edge7_Node000005_Node000011" title=" " alt="" coords="405,67,283,32,285,26,406,62"/>
+<area shape="poly" id="edge10_Node000012_Node000003" title=" " alt="" coords="375,187,341,183,342,177,376,181"/>
+<area shape="rect" id="Node000013" href="$proc_8c.html#afec7a3067e9c51948cc32acb1f590b54" title="Common path: allocate slot, load ELF from memory buffer or open fd." alt="" coords="177,205,315,231"/>
+<area shape="poly" id="edge9_Node000012_Node000013" title=" " alt="" coords="376,206,316,213,315,208,375,201"/>
 </map>

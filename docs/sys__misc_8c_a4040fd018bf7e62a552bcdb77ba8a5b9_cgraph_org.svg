@@ -165,7 +165,7 @@
 <g id="Node000009" class="node">
 <title>Node9</title>
 <g id="a_Node000009"><a xlink:href="kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" target="_top" xlink:title="Zero&#45;fill a memory region.">
-<polygon fill="white" stroke="#666666" points="467.5,-56 423.5,-56 423.5,-37 467.5,-37 467.5,-56"/>
+<polygon fill="#fff0f0" stroke="red" points="467.5,-56 423.5,-56 423.5,-37 467.5,-37 467.5,-56"/>
 <text text-anchor="middle" x="445.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">kzero</text>
 </a>
 </g>
@@ -179,19 +179,19 @@
 </a>
 </g>
 </g>
-<!-- Node10 -->
-<g id="Node000010" class="node">
-<title>Node10</title>
-<g id="a_Node000010"><a xlink:href="pmm_8c.html#aaf1cb4d4ed39fc7c0f16f239076e2817" target="_top" xlink:title="Allocate a single 4KB physical page.">
+<!-- Node11 -->
+<g id="Node000011" class="node">
+<title>Node11</title>
+<g id="a_Node000011"><a xlink:href="pmm_8c.html#aaf1cb4d4ed39fc7c0f16f239076e2817" target="_top" xlink:title="Allocate a single 4KB physical page.">
 <polygon fill="#fff0f0" stroke="red" points="481,-19 410,-19 410,0 481,0 481,-19"/>
 <text text-anchor="middle" x="445.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">pmm_alloc</text>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node10 -->
-<g id="edge10_Node000008_Node000010" class="edge">
-<title>Node8&#45;&gt;Node10</title>
-<g id="a_edge10_Node000008_Node000010"><a xlink:title=" ">
+<!-- Node8&#45;&gt;Node11 -->
+<g id="edge10_Node000008_Node000011" class="edge">
+<title>Node8&#45;&gt;Node11</title>
+<g id="a_edge10_Node000008_Node000011"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M358.15,-21.46C371.55,-19.6 386.32,-17.56 399.79,-15.69"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="400.37,-19.14 409.79,-14.31 399.41,-12.21 400.37,-19.14"/>
 </a>

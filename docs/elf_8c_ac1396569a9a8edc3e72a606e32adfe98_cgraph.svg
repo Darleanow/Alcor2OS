@@ -256,7 +256,7 @@ var sectionId = 'dynsection-12';
 <g id="Node000018" class="node">
 <title>Node18</title>
 <g id="a_Node000018"><a xlink:href="kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" target="_top" xlink:title="Zero&#45;fill a memory region.">
-<polygon fill="white" stroke="#666666" points="541,-151.19 497,-151.19 497,-132.19 541,-132.19 541,-151.19"/>
+<polygon fill="#fff0f0" stroke="red" points="541,-151.19 497,-151.19 497,-132.19 541,-132.19 541,-151.19"/>
 <text text-anchor="middle" x="519" y="-139.19" font-family="Helvetica,sans-Serif" font-size="10.00">kzero</text>
 </a>
 </g>
@@ -270,37 +270,37 @@ var sectionId = 'dynsection-12';
 </a>
 </g>
 </g>
-<!-- Node19 -->
-<g id="Node000019" class="node">
-<title>Node19</title>
-<g id="a_Node000019"><a xlink:href="vmm_8h.html#acfde1af0ea5a7f8a4a36bf179efeeab8" target="_top" xlink:title="Convert physical address to virtual (HHDM).">
+<!-- Node20 -->
+<g id="Node000020" class="node">
+<title>Node20</title>
+<g id="a_Node000020"><a xlink:href="vmm_8h.html#acfde1af0ea5a7f8a4a36bf179efeeab8" target="_top" xlink:title="Convert physical address to virtual (HHDM).">
 <polygon fill="#fff0f0" stroke="red" points="557.5,-113.19 480.5,-113.19 480.5,-94.19 557.5,-94.19 557.5,-113.19"/>
 <text text-anchor="middle" x="519" y="-101.19" font-family="Helvetica,sans-Serif" font-size="10.00">phys_to_virt</text>
 </a>
 </g>
 </g>
-<!-- Node14&#45;&gt;Node19 -->
-<g id="edge16_Node000014_Node000019" class="edge">
-<title>Node14&#45;&gt;Node19</title>
-<g id="a_edge16_Node000014_Node000019"><a xlink:title=" ">
+<!-- Node14&#45;&gt;Node20 -->
+<g id="edge16_Node000014_Node000020" class="edge">
+<title>Node14&#45;&gt;Node20</title>
+<g id="a_edge16_Node000014_Node000020"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M306.33,-103.69C356.53,-103.69 424.92,-103.69 470.22,-103.69"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="470.36,-107.19 480.36,-103.69 470.36,-100.19 470.36,-107.19"/>
 </a>
 </g>
 </g>
-<!-- Node21 -->
-<g id="Node000021" class="node">
-<title>Node21</title>
-<g id="a_Node000021"><a xlink:href="pmm_8c.html#aaf1cb4d4ed39fc7c0f16f239076e2817" target="_top" xlink:title="Allocate a single 4KB physical page.">
+<!-- Node22 -->
+<g id="Node000022" class="node">
+<title>Node22</title>
+<g id="a_Node000022"><a xlink:href="pmm_8c.html#aaf1cb4d4ed39fc7c0f16f239076e2817" target="_top" xlink:title="Allocate a single 4KB physical page.">
 <polygon fill="#fff0f0" stroke="red" points="554.5,-38.19 483.5,-38.19 483.5,-19.19 554.5,-19.19 554.5,-38.19"/>
 <text text-anchor="middle" x="519" y="-26.19" font-family="Helvetica,sans-Serif" font-size="10.00">pmm_alloc</text>
 </a>
 </g>
 </g>
-<!-- Node14&#45;&gt;Node21 -->
-<g id="edge17_Node000014_Node000021" class="edge">
-<title>Node14&#45;&gt;Node21</title>
-<g id="a_edge17_Node000014_Node000021"><a xlink:title=" ">
+<!-- Node14&#45;&gt;Node22 -->
+<g id="edge17_Node000014_Node000022" class="edge">
+<title>Node14&#45;&gt;Node22</title>
+<g id="a_edge17_Node000014_Node000022"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M247.86,-94.07C261.94,-73.79 298,-27.06 342,-9.69 388.9,8.83 447.98,-4.19 484.36,-15.93"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="483.4,-19.3 493.99,-19.18 485.63,-12.67 483.4,-19.3"/>
 </a>
@@ -315,19 +315,19 @@ var sectionId = 'dynsection-12';
 </a>
 </g>
 </g>
-<!-- Node17&#45;&gt;Node19 -->
-<g id="edge13_Node000017_Node000019" class="edge">
-<title>Node17&#45;&gt;Node19</title>
-<g id="a_edge13_Node000017_Node000019"><a xlink:title=" ">
+<!-- Node17&#45;&gt;Node20 -->
+<g id="edge13_Node000017_Node000020" class="edge">
+<title>Node17&#45;&gt;Node20</title>
+<g id="a_edge13_Node000017_Node000020"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M423.05,-132.1C439.14,-127.28 458.84,-121.39 476.12,-116.22"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="477.39,-119.49 485.96,-113.27 475.38,-112.79 477.39,-119.49"/>
 </a>
 </g>
 </g>
-<!-- Node17&#45;&gt;Node21 -->
-<g id="edge14_Node000017_Node000021" class="edge">
-<title>Node17&#45;&gt;Node21</title>
-<g id="a_edge14_Node000017_Node000021"><a xlink:title=" ">
+<!-- Node17&#45;&gt;Node22 -->
+<g id="edge14_Node000017_Node000022" class="edge">
+<title>Node17&#45;&gt;Node22</title>
+<g id="a_edge14_Node000017_Node000022"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M401.83,-132.05C423.57,-112.7 472.76,-68.94 499.63,-45.03"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="502.06,-47.56 507.2,-38.3 497.4,-42.33 502.06,-47.56"/>
 </a>

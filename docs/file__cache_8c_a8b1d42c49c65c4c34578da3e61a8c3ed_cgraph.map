@@ -1,15 +1,16 @@
 <map id="file_cache_invalidate" name="file_cache_invalidate">
-<area shape="rect" id="Node000001" title="Invalidate cached pages belonging to one file." alt="" coords="5,31,164,56"/>
-<area shape="rect" id="Node000002" href="$file__cache_8c.html#a12fc8fe52345a89d3b55f010c241c35b" title=" " alt="" coords="212,31,373,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,41,199,41,199,46,164,46"/>
-<area shape="rect" id="Node000003" href="$file__cache_8c.html#a14c2976feed5d4f1110e86d9710cf89d" title=" " alt="" coords="421,5,593,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="373,31,407,27,408,32,374,36"/>
-<area shape="rect" id="Node000005" href="$pmm_8c.html#a1748abf05ac6d0d75cca5c6152b9005e" title="Free a single physical page." alt="" coords="463,55,552,80"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="374,50,449,58,448,63,373,55"/>
-<area shape="rect" id="Node000004" href="$file__cache_8c.html#af86d66e8b2f0fe42c44a73727eb150a5" title=" " alt="" coords="641,5,767,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="594,15,627,15,627,21,594,21"/>
-<area shape="rect" id="Node000006" href="$pmm_8c.html#a78d3f361acde9530698abc462b604bd1" title="Mark page as free in bitmap." alt="" coords="651,55,757,80"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="552,65,637,65,637,70,552,70"/>
-<area shape="rect" id="Node000007" href="$pmm_8c.html#a4f500963d3ac59e31b3e3cae70359e3a" title="Test if page is allocated." alt="" coords="654,104,754,129"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="553,76,641,98,640,103,552,81"/>
+<area shape="rect" id="Node000001" title="Invalidate cached pages belonging to one file." alt="" coords="5,55,164,80"/>
+<area shape="rect" id="Node000002" href="$file__cache_8c.html#aadf30cb407a83b9abd3dfd7be8a1eb9a" title=" " alt="" coords="516,54,596,79"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,52,183,31,271,12,319,5,369,3,420,5,469,14,500,27,528,43,525,48,498,32,467,20,419,11,369,8,320,11,271,17,184,37,120,57"/>
+<area shape="rect" id="Node000003" href="$pmm_8c.html#a1748abf05ac6d0d75cca5c6152b9005e" title="Free a single physical page." alt="" coords="218,55,307,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,65,204,65,204,70,164,70"/>
+<area shape="rect" id="Node000006" href="$file__cache_8c.html#ae687b648fd47d98391c6c628e8fc95f1" title=" " alt="" coords="212,104,313,130"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="132,78,203,98,202,103,130,83"/>
+<area shape="rect" id="Node000004" href="$pmm_8c.html#a78d3f361acde9530698abc462b604bd1" title="Mark page as free in bitmap." alt="" coords="361,30,468,55"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="307,58,347,51,348,56,308,63"/>
+<area shape="rect" id="Node000005" href="$pmm_8c.html#a4f500963d3ac59e31b3e3cae70359e3a" title="Test if page is allocated." alt="" coords="365,79,465,104"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="308,72,351,79,350,84,307,77"/>
+<area shape="rect" id="Node000007" href="$file__cache_8c.html#a0f47483ae69b3ff22ff7a021bb627d74" title=" " alt="" coords="369,128,460,154"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="314,122,356,129,355,134,313,128"/>
+<area shape="poly" id="edge7_Node000007_Node000002" title=" " alt="" coords="444,126,467,115,521,84,524,88,469,119,446,131"/>
 </map>

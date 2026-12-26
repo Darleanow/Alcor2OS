@@ -1,70 +1,80 @@
 <map id="kbd_pop_byte" name="kbd_pop_byte">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,161,119,186"/>
-<area shape="rect" id="Node000002" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI instruction)." alt="" coords="413,110,583,136"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,158,166,146,287,131,399,124,400,129,288,137,167,151,109,164"/>
-<area shape="rect" id="Node000003" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI instruction)." alt="" coords="649,62,816,88"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="67,160,80,134,102,101,130,69,165,45,234,20,307,7,380,3,453,7,522,16,585,28,684,56,683,61,584,34,521,21,452,12,380,8,307,12,236,25,168,49,134,73,106,104,85,136,71,162"/>
-<area shape="rect" id="Node000004" href="$keyboard_8c.html#a66a8de728f8653f553e66cabe28e03cf" title="Check if the raw scancode ring buffer has data." alt="" coords="167,210,347,236"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="113,184,193,204,192,209,112,189"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,160,119,185"/>
+<area shape="rect" id="Node000002" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI instruction)." alt="" coords="413,133,583,159"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,166,400,149,400,154,119,172"/>
+<area shape="rect" id="Node000003" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI instruction)." alt="" coords="649,60,816,85"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="67,159,80,133,102,101,130,69,165,45,234,20,306,7,380,3,452,6,521,15,584,27,683,53,681,58,583,32,520,20,451,11,380,8,307,12,235,25,168,50,134,73,106,104,85,136,71,161"/>
+<area shape="rect" id="Node000004" href="$keyboard_8c.html#a66a8de728f8653f553e66cabe28e03cf" title="Check if the raw scancode ring buffer has data." alt="" coords="167,109,347,135"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="111,157,193,135,195,141,112,162"/>
 <area shape="rect" id="Node000005" href="$keyboard_8c.html#a7b13518cd53570d56fc125c0b1ac76ad" title="Pop one raw scancode from the ring buffer." alt="" coords="185,60,329,85"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="78,159,117,131,165,102,200,87,202,92,168,107,120,135,81,163"/>
-<area shape="rect" id="Node000006" href="$kbd__layout_8c.html#a8d5d5b0adb2ce783da6d8075494ceac0" title=" " alt="" coords="198,260,315,285"/>
-<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="80,185,118,215,168,245,188,253,186,258,165,249,115,219,77,189"/>
-<area shape="rect" id="Node000007" href="$proc_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next ready process to run." alt="" coords="199,161,314,186"/>
-<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="119,171,186,171,186,176,119,176"/>
-<area shape="rect" id="Node000015" href="$kbd__layout_8c.html#a980cb551e7569e9ee094ee4c6b8ccca7" title=" " alt="" coords="191,508,322,533"/>
-<area shape="poly" id="edge18_Node000001_Node000015" title=" " alt="" coords="73,185,244,494,239,497,68,188"/>
-<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="319,83,424,105,423,110,318,88"/>
-<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="329,70,636,72,636,77,329,75"/>
-<area shape="poly" id="edge9_Node000007_Node000002" title=" " alt="" coords="314,159,423,136,424,141,315,164"/>
-<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="315,178,376,181,449,179,526,168,564,158,600,145,615,135,624,123,633,111,648,98,663,90,666,95,651,103,637,114,628,126,618,139,603,149,566,163,527,174,449,185,376,187,314,183"/>
-<area shape="rect" id="Node000008" href="$proc_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a different process." alt="" coords="449,212,547,237"/>
-<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="315,183,436,209,435,214,314,188"/>
-<area shape="poly" id="edge13_Node000008_Node000003" title=" " alt="" coords="547,215,575,205,600,190,616,168,623,146,629,122,647,98,656,92,660,96,651,102,634,124,628,147,621,171,603,194,577,210,549,220"/>
-<area shape="rect" id="Node000009" href="$proc_8c.html#a2b49e9b247efbece339a2f95a191ef64" title="Low&#45;level context switch function." alt="" coords="673,113,793,138"/>
-<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="547,211,600,190,614,180,623,169,633,158,648,147,662,141,664,146,651,152,637,162,627,173,618,184,603,195,549,216"/>
-<area shape="rect" id="Node000010" href="$cpu_8c.html#a18a6945bd70a07d34d7133848b6fb519" title="Get the current FS base MSR value." alt="" coords="667,162,798,188"/>
-<area shape="poly" id="edge14_Node000008_Node000010" title=" " alt="" coords="547,212,657,188,658,193,548,217"/>
-<area shape="rect" id="Node000011" href="$cpu_8c.html#a1c5d89ceee7d8c90e90526e6fec26e6f" title="Set the FS base MSR for thread&#45;local storage." alt="" coords="668,212,797,237"/>
-<area shape="poly" id="edge15_Node000008_Node000011" title=" " alt="" coords="547,222,654,222,654,227,547,227"/>
-<area shape="rect" id="Node000012" href="$gdt_8c.html#af95c2c00bd26bfbb9016f228e3daaa26" title="Update the TSS ring&#45;0 stack pointer." alt="" coords="681,261,784,286"/>
-<area shape="poly" id="edge16_Node000008_Node000012" title=" " alt="" coords="548,232,668,258,667,263,547,237"/>
-<area shape="rect" id="Node000013" href="$vmm_8c.html#ab55265f7043436d4b146780d748143dd" title="Switch to a different page table." alt="" coords="680,310,785,336"/>
-<area shape="poly" id="edge17_Node000008_Node000013" title=" " alt="" coords="548,227,576,234,603,246,618,258,628,271,637,284,651,295,668,304,666,309,648,300,633,287,623,274,614,262,600,251,574,240,547,233"/>
-<area shape="rect" id="Node000016" href="$kbd__layout_8c.html#a4d967a46a4825890d9fed20d49337bf9" title=" " alt="" coords="443,557,553,582"/>
-<area shape="poly" id="edge19_Node000015_Node000016" title=" " alt="" coords="320,530,430,553,429,558,319,536"/>
-<area shape="rect" id="Node000017" href="$kbd__layout_8c.html#a021bcda8746ce32783a0c2cfa9774a50" title=" " alt="" coords="673,656,793,681"/>
-<area shape="poly" id="edge28_Node000015_Node000017" title=" " alt="" coords="262,533,273,584,296,656,313,695,336,731,363,764,396,790,449,815,472,820,495,821,543,811,600,790,636,770,667,744,713,690,717,694,671,748,639,775,602,795,545,816,496,826,472,825,447,820,393,795,359,768,331,734,309,697,291,658,267,585,257,534"/>
-<area shape="rect" id="Node000018" href="$api_8c.html#acb3341aad43b4d1cf1c2121189cf2cc2" title="Report DECCKM state to the keyboard layer." alt="" coords="395,754,601,780"/>
-<area shape="poly" id="edge21_Node000015_Node000018" title=" " alt="" coords="264,532,280,574,306,630,345,690,369,718,396,741,405,746,402,751,393,745,365,721,341,694,302,633,275,576,259,534"/>
-<area shape="rect" id="Node000019" href="$scrollback_8c.html#a81d1fb9846695e15207aab71a96d8ff9" title="Scroll the view lines rows toward the live tail." alt="" coords="395,508,601,533"/>
-<area shape="poly" id="edge22_Node000015_Node000019" title=" " alt="" coords="323,518,381,518,381,523,323,523"/>
-<area shape="rect" id="Node000046" href="$scrollback_8c.html#a8a8b369ad40c10e99dc55ebc36ced5b9" title="Scroll the view lines rows back into history." alt="" coords="404,409,592,434"/>
-<area shape="poly" id="edge25_Node000015_Node000046" title=" " alt="" coords="277,505,329,475,394,445,421,436,422,441,396,449,331,480,279,510"/>
-<area shape="rect" id="Node000047" href="$kbd__layout_8c.html#a413dc2531e15506de68f25d6cb1693d5" title=" " alt="" coords="445,310,551,336"/>
-<area shape="poly" id="edge27_Node000015_Node000047" title=" " alt="" coords="262,506,280,473,309,429,347,383,393,345,430,329,432,334,396,349,351,387,313,432,284,476,267,509"/>
-<area shape="rect" id="Node000048" href="$kbd__layout_8c.html#afb4eeac601bdc564089037a49f624dbd" title=" " alt="" coords="459,606,537,632"/>
-<area shape="poly" id="edge29_Node000015_Node000048" title=" " alt="" coords="279,531,331,562,396,593,446,607,445,612,394,598,328,566,276,536"/>
-<area shape="rect" id="Node000049" href="$kbd__layout_8c.html#ae8a7493c17484612ceb39c2bf4bc2830" title=" " alt="" coords="441,656,555,681"/>
-<area shape="poly" id="edge31_Node000015_Node000049" title=" " alt="" coords="270,531,320,585,356,616,396,642,428,655,426,660,393,647,353,620,317,589,266,535"/>
-<area shape="rect" id="Node000050" href="$kbd__layout_8c.html#a59b6591d34ccf01d64cda05b6b4fb91e" title=" " alt="" coords="457,705,539,730"/>
-<area shape="poly" id="edge33_Node000015_Node000050" title=" " alt="" coords="267,532,284,565,313,608,351,653,396,691,419,702,444,709,442,715,417,707,393,696,347,657,309,611,280,567,262,535"/>
-<area shape="rect" id="Node000051" href="$kbd__layout_8c.html#ab10c1db0dadab7b18be6f2f04c7a19df" title=" " alt="" coords="464,360,532,385"/>
-<area shape="poly" id="edge35_Node000015_Node000051" title=" " alt="" coords="267,506,317,452,353,421,393,395,421,384,450,376,451,381,423,389,396,400,356,426,321,456,270,509"/>
-<area shape="rect" id="Node000054" href="$kbd__layout_8c.html#aaf069fd4dd3d3d6f4ec3e93f870f1c79" title=" " alt="" coords="463,261,533,286"/>
-<area shape="poly" id="edge37_Node000015_Node000054" title=" " alt="" coords="259,506,275,465,302,408,341,347,365,319,393,295,420,282,448,275,449,280,422,287,396,300,369,323,345,350,306,410,280,467,264,508"/>
-<area shape="rect" id="Node000055" href="$kbd__layout_8c.html#a3a2bd71121089eac43b72bcf44d8d139" title=" " alt="" coords="443,458,553,484"/>
-<area shape="poly" id="edge39_Node000015_Node000055" title=" " alt="" coords="319,505,428,482,430,488,320,510"/>
-<area shape="poly" id="edge20_Node000016_Node000017" title=" " alt="" coords="554,578,602,593,656,618,702,646,699,650,654,623,600,598,552,583"/>
-<area shape="rect" id="Node000020" href="$scrollback_8c.html#af989847d8b5c175f9a490656bfa1010a" title="Snap back to the live view (offset = 0) and force a full repaint." alt="" coords="673,508,793,533"/>
-<area shape="poly" id="edge23_Node000019_Node000020" title=" " alt="" coords="601,518,659,518,659,523,601,523"/>
-<area shape="rect" id="Node000021" href="$scrollback_8c.html#a61ff43d3d5b3019856f6a9344c9f0c60" title="Repaint the visible grid blending scrollback history with live cells." alt="" coords="662,433,803,458"/>
-<area shape="poly" id="edge24_Node000019_Node000021" title=" " alt="" coords="559,505,601,494,688,461,690,466,602,499,560,510"/>
-<area shape="poly" id="edge26_Node000046_Node000021" title=" " alt="" coords="592,429,648,434,648,440,592,434"/>
-<area shape="poly" id="edge30_Node000048_Node000017" title=" " alt="" coords="538,625,660,650,659,656,537,630"/>
-<area shape="poly" id="edge32_Node000049_Node000017" title=" " alt="" coords="555,666,659,666,659,671,555,671"/>
-<area shape="poly" id="edge34_Node000050_Node000017" title=" " alt="" coords="539,706,658,681,659,686,540,712"/>
-<area shape="rect" id="Node000052" href="$kbd__layout_8c.html#adae7d5761e3e62f8fe27ddfa1d9f0496" title=" " alt="" coords="679,360,786,385"/>
-<area shape="poly" id="edge36_Node000051_Node000052" title=" " alt="" coords="532,370,665,370,665,375,532,375"/>
-<area shape="poly" id="edge38_Node000054_Node000052" title=" " alt="" coords="534,274,568,281,603,295,618,308,628,320,637,333,651,345,668,353,666,358,648,349,633,337,623,324,614,311,600,300,567,287,533,279"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="76,157,115,126,165,94,182,87,184,92,168,99,118,130,79,161"/>
+<area shape="rect" id="Node000006" href="$kbd__layout_8c.html#a8d5d5b0adb2ce783da6d8075494ceac0" title=" " alt="" coords="198,211,315,236"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="112,183,195,204,193,210,111,188"/>
+<area shape="rect" id="Node000007" href="$proc_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next ready process to run." alt="" coords="199,260,314,285"/>
+<area shape="poly" id="edge8_Node000001_Node000007" title=" " alt="" coords="79,183,118,214,168,245,187,253,185,258,165,250,115,218,76,187"/>
+<area shape="rect" id="Node000031" href="$kbd__layout_8c.html#a980cb551e7569e9ee094ee4c6b8ccca7" title=" " alt="" coords="191,679,322,704"/>
+<area shape="poly" id="edge23_Node000001_Node000031" title=" " alt="" coords="71,184,248,664,243,666,66,186"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="308,83,347,94,448,126,446,131,346,99,306,88"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="329,70,636,70,636,75,329,75"/>
+<area shape="poly" id="edge9_Node000007_Node000002" title=" " alt="" coords="313,260,345,245,361,229,368,212,376,194,393,176,419,161,422,166,396,180,381,196,373,214,365,232,348,249,315,265"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="308,257,346,245,369,232,394,219,425,210,453,204,502,201,548,194,573,184,600,168,616,151,623,132,631,113,648,94,656,89,659,94,651,99,635,116,628,134,620,154,603,172,575,189,550,199,503,206,454,210,426,215,396,224,372,237,348,250,310,262"/>
+<area shape="rect" id="Node000008" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free previously allocated memory." alt="" coords="470,235,526,260"/>
+<area shape="poly" id="edge11_Node000007_Node000008" title=" " alt="" coords="314,264,456,249,457,254,315,269"/>
+<area shape="rect" id="Node000022" href="$proc_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a different process." alt="" coords="449,307,547,332"/>
+<area shape="poly" id="edge14_Node000007_Node000022" title=" " alt="" coords="315,281,436,305,435,310,314,286"/>
+<area shape="rect" id="Node000009" href="$heap_8c.html#a22e8b9bfac2a832aee6c31062daba8e7" title="Merge block with adjacent free blocks." alt="" coords="693,109,772,135"/>
+<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="526,241,563,232,600,213,615,197,623,179,631,161,648,144,679,129,681,133,651,148,635,164,628,182,620,200,603,217,565,237,527,246"/>
+<area shape="rect" id="Node000010" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title="Write a null&#45;terminated string to the console." alt="" coords="678,159,787,184"/>
+<area shape="poly" id="edge13_Node000008_Node000010" title=" " alt="" coords="526,237,600,213,648,193,671,185,672,190,650,198,602,218,527,242"/>
+<area shape="poly" id="edge16_Node000022_Node000003" title=" " alt="" coords="546,304,575,290,599,269,614,247,620,226,621,182,623,139,631,117,647,95,651,91,655,95,651,98,636,119,628,140,626,182,625,226,618,249,603,273,578,294,548,309"/>
+<area shape="rect" id="Node000023" href="$proc_8c.html#a2b49e9b247efbece339a2f95a191ef64" title="Low&#45;level context switch function." alt="" coords="673,208,793,233"/>
+<area shape="poly" id="edge15_Node000022_Node000023" title=" " alt="" coords="527,304,600,269,624,255,648,242,667,235,669,240,650,247,626,260,603,274,529,309"/>
+<area shape="rect" id="Node000024" href="$cpu_8c.html#a18a6945bd70a07d34d7133848b6fb519" title="Get the current FS base MSR value." alt="" coords="667,257,798,283"/>
+<area shape="poly" id="edge17_Node000022_Node000024" title=" " alt="" coords="547,306,657,283,658,288,548,312"/>
+<area shape="rect" id="Node000025" href="$cpu_8c.html#a1c5d89ceee7d8c90e90526e6fec26e6f" title="Set the FS base MSR for thread&#45;local storage." alt="" coords="668,307,797,332"/>
+<area shape="poly" id="edge18_Node000022_Node000025" title=" " alt="" coords="547,317,654,317,654,322,547,322"/>
+<area shape="rect" id="Node000026" href="$proc_8c.html#a127e9c56565a94811cdd26384944c72b" title=" " alt="" coords="685,356,781,381"/>
+<area shape="poly" id="edge19_Node000022_Node000026" title=" " alt="" coords="548,327,672,353,671,358,547,332"/>
+<area shape="rect" id="Node000027" href="$proc_8c.html#a5c36746cbaf305d8d87e1b126e57b411" title=" " alt="" coords="692,405,773,431"/>
+<area shape="poly" id="edge20_Node000022_Node000027" title=" " alt="" coords="524,330,581,359,650,390,680,400,678,405,648,395,578,364,522,334"/>
+<area shape="rect" id="Node000028" href="$gdt_8c.html#af95c2c00bd26bfbb9016f228e3daaa26" title="Update the TSS ring&#45;0 stack pointer." alt="" coords="681,455,784,480"/>
+<area shape="poly" id="edge21_Node000022_Node000028" title=" " alt="" coords="513,330,570,382,608,413,651,439,669,448,667,453,648,444,605,417,566,387,510,334"/>
+<area shape="rect" id="Node000029" href="$vmm_8c.html#ab55265f7043436d4b146780d748143dd" title="Switch to a different page table." alt="" coords="680,504,785,529"/>
+<area shape="poly" id="edge22_Node000022_Node000029" title=" " alt="" coords="517,330,558,367,603,415,617,436,625,455,634,472,651,489,669,499,666,504,648,493,630,475,621,457,613,439,599,418,554,370,513,334"/>
+<area shape="rect" id="Node000032" href="$kbd__layout_8c.html#a4d967a46a4825890d9fed20d49337bf9" title=" " alt="" coords="443,528,553,553"/>
+<area shape="poly" id="edge24_Node000031_Node000032" title=" " alt="" coords="268,676,319,625,354,596,393,570,429,555,431,560,396,575,358,600,322,629,271,680"/>
+<area shape="rect" id="Node000033" href="$kbd__layout_8c.html#a021bcda8746ce32783a0c2cfa9774a50" title=" " alt="" coords="673,553,793,579"/>
+<area shape="poly" id="edge33_Node000031_Node000033" title=" " alt="" coords="275,676,327,644,394,614,463,595,533,581,658,567,659,572,534,586,464,600,396,619,329,649,278,681"/>
+<area shape="rect" id="Node000034" href="$api_8c.html#acb3341aad43b4d1cf1c2121189cf2cc2" title="Report DECCKM state to the keyboard layer." alt="" coords="395,827,601,852"/>
+<area shape="poly" id="edge26_Node000031_Node000034" title=" " alt="" coords="270,702,320,756,356,787,396,813,411,820,408,824,393,818,353,791,317,760,266,706"/>
+<area shape="rect" id="Node000035" href="$scrollback_8c.html#a81d1fb9846695e15207aab71a96d8ff9" title="Scroll the view lines rows toward the live tail." alt="" coords="395,876,601,901"/>
+<area shape="poly" id="edge27_Node000031_Node000035" title=" " alt="" coords="267,703,284,736,313,779,351,824,396,862,407,868,404,873,393,867,347,828,309,782,280,738,262,705"/>
+<area shape="rect" id="Node000058" href="$scrollback_8c.html#a8a8b369ad40c10e99dc55ebc36ced5b9" title="Scroll the view lines rows back into history." alt="" coords="404,925,592,951"/>
+<area shape="poly" id="edge30_Node000031_Node000058" title=" " alt="" coords="264,703,280,744,306,801,345,861,369,888,396,912,405,917,402,922,393,916,365,892,341,864,302,804,275,746,259,705"/>
+<area shape="rect" id="Node000059" href="$kbd__layout_8c.html#a413dc2531e15506de68f25d6cb1693d5" title=" " alt="" coords="445,975,551,1000"/>
+<area shape="poly" id="edge32_Node000031_Node000059" title=" " alt="" coords="263,703,275,752,300,822,318,860,339,897,366,932,396,961,413,971,432,978,431,983,411,976,393,965,362,935,335,900,313,863,295,824,270,754,258,704"/>
+<area shape="rect" id="Node000060" href="$kbd__layout_8c.html#afb4eeac601bdc564089037a49f624dbd" title=" " alt="" coords="459,629,537,655"/>
+<area shape="poly" id="edge34_Node000031_Node000060" title=" " alt="" coords="319,676,445,650,446,655,320,681"/>
+<area shape="rect" id="Node000061" href="$kbd__layout_8c.html#ae8a7493c17484612ceb39c2bf4bc2830" title=" " alt="" coords="441,429,555,455"/>
+<area shape="poly" id="edge36_Node000031_Node000061" title=" " alt="" coords="259,677,274,635,301,577,341,516,365,488,393,464,426,448,428,453,396,468,369,492,345,519,306,580,279,637,264,679"/>
+<area shape="rect" id="Node000062" href="$kbd__layout_8c.html#a59b6591d34ccf01d64cda05b6b4fb91e" title=" " alt="" coords="457,479,539,504"/>
+<area shape="poly" id="edge38_Node000031_Node000062" title=" " alt="" coords="262,677,280,643,308,599,347,552,393,513,417,501,442,494,444,499,419,506,396,517,350,556,313,602,284,646,267,679"/>
+<area shape="rect" id="Node000063" href="$kbd__layout_8c.html#ab10c1db0dadab7b18be6f2f04c7a19df" title=" " alt="" coords="464,728,532,753"/>
+<area shape="poly" id="edge40_Node000031_Node000063" title=" " alt="" coords="320,701,451,728,450,734,319,706"/>
+<area shape="rect" id="Node000065" href="$kbd__layout_8c.html#aaf069fd4dd3d3d6f4ec3e93f870f1c79" title=" " alt="" coords="463,777,533,803"/>
+<area shape="poly" id="edge42_Node000031_Node000065" title=" " alt="" coords="279,702,331,732,396,762,450,778,448,783,394,767,329,736,277,706"/>
+<area shape="rect" id="Node000066" href="$kbd__layout_8c.html#a3a2bd71121089eac43b72bcf44d8d139" title=" " alt="" coords="443,679,553,704"/>
+<area shape="poly" id="edge44_Node000031_Node000066" title=" " alt="" coords="323,689,429,689,429,694,323,694"/>
+<area shape="poly" id="edge25_Node000032_Node000033" title=" " alt="" coords="553,544,660,555,659,561,553,549"/>
+<area shape="rect" id="Node000036" href="$scrollback_8c.html#af989847d8b5c175f9a490656bfa1010a" title="Snap back to the live view (offset = 0) and force a full repaint." alt="" coords="673,876,793,901"/>
+<area shape="poly" id="edge28_Node000035_Node000036" title=" " alt="" coords="601,886,659,886,659,891,601,891"/>
+<area shape="rect" id="Node000037" href="$scrollback_8c.html#a61ff43d3d5b3019856f6a9344c9f0c60" title="Repaint the visible grid blending scrollback history with live cells." alt="" coords="662,925,803,951"/>
+<area shape="poly" id="edge29_Node000035_Node000037" title=" " alt="" coords="560,899,659,920,658,925,559,904"/>
+<area shape="poly" id="edge31_Node000058_Node000037" title=" " alt="" coords="592,935,648,935,648,941,592,941"/>
+<area shape="poly" id="edge35_Node000060_Node000033" title=" " alt="" coords="537,627,601,607,681,580,682,585,602,612,538,633"/>
+<area shape="poly" id="edge37_Node000061_Node000033" title=" " alt="" coords="556,445,580,452,603,464,620,482,628,502,635,521,651,538,661,545,659,550,648,543,631,523,623,504,616,485,600,468,578,457,555,450"/>
+<area shape="poly" id="edge39_Node000062_Node000033" title=" " alt="" coords="540,496,602,513,627,525,650,538,673,546,671,551,648,543,624,530,600,518,539,501"/>
+<area shape="rect" id="Node000064" href="$kbd__layout_8c.html#adae7d5761e3e62f8fe27ddfa1d9f0496" title=" " alt="" coords="679,753,786,779"/>
+<area shape="poly" id="edge41_Node000063_Node000064" title=" " alt="" coords="532,741,666,756,665,761,532,747"/>
+<area shape="poly" id="edge43_Node000065_Node000064" title=" " alt="" coords="533,784,665,770,666,775,534,789"/>
 </map>

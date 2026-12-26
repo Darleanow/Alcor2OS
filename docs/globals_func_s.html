@@ -72,6 +72,7 @@ $(function() {
 <div class="textblock">Here is a list of all functions with links to the files they belong to:</div>
 
 <h3><a id="index_s" name="index_s"></a>- s -</h3><ul>
+<li>save_fpu()&#160;:&#160;<a class="el" href="proc_8c.html#a5c36746cbaf305d8d87e1b126e57b411">proc.c</a></li>
 <li>scan_cmd_dir()&#160;:&#160;<a class="el" href="complete_8c.html#a098b0148d9bc1cb0deca349abb5b98a2">complete.c</a></li>
 <li>scan_one()&#160;:&#160;<a class="el" href="lexer_8c.html#a4f6b122799074ebf08f4ea10ade65b39">lexer.c</a></li>
 <li>scan_path_dir()&#160;:&#160;<a class="el" href="complete_8c.html#aa61f9f2bc47d14007ed6b24c853a44bd">complete.c</a></li>
@@ -98,6 +99,8 @@ $(function() {
 <li>sel_write_ready()&#160;:&#160;<a class="el" href="sys__io_8c.html#aed4832c1dab09925c297ad6e51b40f92">sys_io.c</a></li>
 <li>select_drive()&#160;:&#160;<a class="el" href="ata_8c.html#a76551fd547f6d7ea4a7da3efc4bce305">ata.c</a></li>
 <li>select_scan()&#160;:&#160;<a class="el" href="sys__io_8c.html#a0ff2675183e9e2f5c6dee00ebba9441d">sys_io.c</a></li>
+<li>setup_child_mm()&#160;:&#160;<a class="el" href="proc_8c.html#ae0b5ff2cf0f82c1541d94579692c0e84">proc.c</a></li>
+<li>setup_child_stack()&#160;:&#160;<a class="el" href="proc_8c.html#a10d3b1f3ced42163866b594a0c3350ae">proc.c</a></li>
 <li>setup_lba28()&#160;:&#160;<a class="el" href="ata_8c.html#ad40ebb2a3659dfbd39dca2fc63914a08">ata.c</a></li>
 <li>setup_lba48()&#160;:&#160;<a class="el" href="ata_8c.html#a9cbc0b43bfa6357113351d33bb77583e">ata.c</a></li>
 <li>setup_prdt()&#160;:&#160;<a class="el" href="ata_8c.html#a4047066faa8d5af5cda5f5be40eb03bf">ata.c</a></li>
@@ -121,8 +124,8 @@ $(function() {
 <li>sh_ioctl()&#160;:&#160;<a class="el" href="shell_8h.html#aa8c03e12dc7234d100ceb0931521f93c">shell.h</a>, <a class="el" href="sys_8c.html#aa8c03e12dc7234d100ceb0931521f93c">sys.c</a></li>
 <li>sh_is_builtin()&#160;:&#160;<a class="el" href="shell_8h.html#a5b73f750ec71785dbb59ed54f6532e8c">shell.h</a>, <a class="el" href="builtins_8c.html#a5b73f750ec71785dbb59ed54f6532e8c">builtins.c</a></li>
 <li>sh_mkdir()&#160;:&#160;<a class="el" href="shell_8h.html#a4a526ae8727a0438aa58b6e9672007e2">shell.h</a>, <a class="el" href="sys_8c.html#a4a526ae8727a0438aa58b6e9672007e2">sys.c</a></li>
-<li>sh_open()&#160;:&#160;<a class="el" href="shell_8h.html#adb0da6f961ac666d2ef19a3de14cacbb">shell.h</a>, <a class="el" href="sys_8c.html#adb0da6f961ac666d2ef19a3de14cacbb">sys.c</a></li>
-<li>sh_opendir()&#160;:&#160;<a class="el" href="sys_8c.html#a3ab91d3e8065dd89a981bff3515bede6">sys.c</a>, <a class="el" href="shell_8h.html#a3ab91d3e8065dd89a981bff3515bede6">shell.h</a></li>
+<li>sh_open()&#160;:&#160;<a class="el" href="sys_8c.html#adb0da6f961ac666d2ef19a3de14cacbb">sys.c</a>, <a class="el" href="shell_8h.html#adb0da6f961ac666d2ef19a3de14cacbb">shell.h</a></li>
+<li>sh_opendir()&#160;:&#160;<a class="el" href="shell_8h.html#a3ab91d3e8065dd89a981bff3515bede6">shell.h</a>, <a class="el" href="sys_8c.html#a3ab91d3e8065dd89a981bff3515bede6">sys.c</a></li>
 <li>sh_putchar()&#160;:&#160;<a class="el" href="shell_8h.html#abbcf40b333390b085e60b958797ff888">shell.h</a>, <a class="el" href="io_8c.html#abbcf40b333390b085e60b958797ff888">io.c</a></li>
 <li>sh_putnum()&#160;:&#160;<a class="el" href="shell_8h.html#aa03e00d3f562c21548de4a3584755b09">shell.h</a>, <a class="el" href="io_8c.html#aa03e00d3f562c21548de4a3584755b09">io.c</a></li>
 <li>sh_puts()&#160;:&#160;<a class="el" href="shell_8h.html#ac3e98303df49d2058bbde227fbe73286">shell.h</a>, <a class="el" href="io_8c.html#ac3e98303df49d2058bbde227fbe73286">io.c</a></li>
@@ -135,7 +138,7 @@ $(function() {
 <li>sh_stat()&#160;:&#160;<a class="el" href="shell_8h.html#ac0373a863e835f8b64b3374651e6c402">shell.h</a>, <a class="el" href="sys_8c.html#ac0373a863e835f8b64b3374651e6c402">sys.c</a></li>
 <li>sh_stdout_bytes()&#160;:&#160;<a class="el" href="shell_8h.html#af7a7e2ef848c9db0e584a8cf87d618b9">shell.h</a>, <a class="el" href="io_8c.html#af7a7e2ef848c9db0e584a8cf87d618b9">io.c</a></li>
 <li>sh_unlink()&#160;:&#160;<a class="el" href="shell_8h.html#a09721b309b193d6d8f49998fbc3819d4">shell.h</a>, <a class="el" href="sys_8c.html#a09721b309b193d6d8f49998fbc3819d4">sys.c</a></li>
-<li>sh_write()&#160;:&#160;<a class="el" href="shell_8h.html#a3407f6541775740dc13d0acd6257630c">shell.h</a>, <a class="el" href="sys_8c.html#a3407f6541775740dc13d0acd6257630c">sys.c</a></li>
+<li>sh_write()&#160;:&#160;<a class="el" href="sys_8c.html#a3407f6541775740dc13d0acd6257630c">sys.c</a>, <a class="el" href="shell_8h.html#a3407f6541775740dc13d0acd6257630c">shell.h</a></li>
 <li>sh_write_prompt_header()&#160;:&#160;<a class="el" href="shell_8h.html#ace54b4717588b11e401baf89fe2fc1fa">shell.h</a>, <a class="el" href="prompt_8c.html#ace54b4717588b11e401baf89fe2fc1fa">prompt.c</a></li>
 <li>sig_default_ignore()&#160;:&#160;<a class="el" href="signal_8c.html#a80bd148d76d33aa31ecd31741f13b776">signal.c</a></li>
 <li>sig_handler()&#160;:&#160;<a class="el" href="dg__alcor_8c.html#a1ee1c53cf345098b4cbfd9d7517cd203">dg_alcor.c</a></li>
@@ -143,8 +146,8 @@ $(function() {
 <li>slurp()&#160;:&#160;<a class="el" href="user_2apps_2vega_2main_8c.html#ab770146bd9a4ad2a22ed5d4f90d2bb25">main.c</a></li>
 <li>slurp_fd()&#160;:&#160;<a class="el" href="vconf_8c.html#a7d887e982f58c0697237972bf97fcbb4">vconf.c</a></li>
 <li>split_block()&#160;:&#160;<a class="el" href="heap_8c.html#a15c68711db9e68012ef973207327d37e">heap.c</a></li>
-<li>spz_clear_region()&#160;:&#160;<a class="el" href="spazer_8h.html#a5ad4eca0ee1876c9c2107d18cc686bf8">spazer.h</a>, <a class="el" href="spazer_8c.html#a5ad4eca0ee1876c9c2107d18cc686bf8">spazer.c</a></li>
-<li>spz_init()&#160;:&#160;<a class="el" href="spazer_8h.html#a1bd73a655b155bd8a565e7202634de84">spazer.h</a>, <a class="el" href="spazer_8c.html#a1bd73a655b155bd8a565e7202634de84">spazer.c</a></li>
+<li>spz_clear_region()&#160;:&#160;<a class="el" href="spazer_8c.html#a5ad4eca0ee1876c9c2107d18cc686bf8">spazer.c</a>, <a class="el" href="spazer_8h.html#a5ad4eca0ee1876c9c2107d18cc686bf8">spazer.h</a></li>
+<li>spz_init()&#160;:&#160;<a class="el" href="spazer_8c.html#a1bd73a655b155bd8a565e7202634de84">spazer.c</a>, <a class="el" href="spazer_8h.html#a1bd73a655b155bd8a565e7202634de84">spazer.h</a></li>
 <li>spz_label()&#160;:&#160;<a class="el" href="spazer_8h.html#a3e1e17f9df3d47f92408cd737377e985">spazer.h</a>, <a class="el" href="spazer_8c.html#a3e1e17f9df3d47f92408cd737377e985">spazer.c</a></li>
 <li>spz_menu()&#160;:&#160;<a class="el" href="spazer_8h.html#a494217fd4b328802c926e25e7802bd9d">spazer.h</a>, <a class="el" href="spazer_8c.html#a494217fd4b328802c926e25e7802bd9d">spazer.c</a></li>
 <li>spz_panel_del()&#160;:&#160;<a class="el" href="spazer_8h.html#a8d74493be99c8c9595d8bb86276f0fd5">spazer.h</a>, <a class="el" href="spazer_8c.html#a8d74493be99c8c9595d8bb86276f0fd5">spazer.c</a></li>
@@ -179,6 +182,8 @@ $(function() {
 <li>sys_fstat()&#160;:&#160;<a class="el" href="sys__fs_8c.html#a55c19a120c8db8174f736c5925e4e682">sys_fs.c</a></li>
 <li>sys_ftruncate()&#160;:&#160;<a class="el" href="sys__fs_8c.html#a21ca8e448559278ca1affa80b962f7a0">sys_fs.c</a></li>
 <li>sys_futex()&#160;:&#160;<a class="el" href="sys__misc_8c.html#a12083668cc3022ede84483a1b6193c79">sys_misc.c</a></li>
+<li>sys_futex_cancel_waiter()&#160;:&#160;<a class="el" href="sys__misc_8c.html#a6c09e4dee5cd1e026069f56ef52da16e">sys_misc.c</a>, <a class="el" href="include_2alcor2_2sys_2internal_8h.html#a6c09e4dee5cd1e026069f56ef52da16e">internal.h</a></li>
+<li>sys_futex_wake_address()&#160;:&#160;<a class="el" href="sys__misc_8c.html#a629a6367dafd29dc4ec3106aaf4c323c">sys_misc.c</a>, <a class="el" href="include_2alcor2_2sys_2internal_8h.html#a629a6367dafd29dc4ec3106aaf4c323c">internal.h</a></li>
 <li>sys_getcwd()&#160;:&#160;<a class="el" href="sys__fs_8c.html#ac3355ebc949d101587bb3088939d1354">sys_fs.c</a></li>
 <li>sys_getdents()&#160;:&#160;<a class="el" href="sys__fs_8c.html#a8780050b35650c2c3789426a626641c6">sys_fs.c</a></li>
 <li>sys_getdents64()&#160;:&#160;<a class="el" href="sys__fs_8c.html#af32ea2e80ab9ed4d67b1a6902045abab">sys_fs.c</a></li>

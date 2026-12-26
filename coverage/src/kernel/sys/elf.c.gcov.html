@@ -31,13 +31,13 @@
             <td class="headerValue">Alcor2OS Coverage</td>
             <td></td>
             <td class="headerItem">Lines:</td>
-            <td class="headerCovTableEntryMed">89.9&nbsp;%</td>
-            <td class="headerCovTableEntry">198</td>
+            <td class="headerCovTableEntryHi">92.7&nbsp;%</td>
+            <td class="headerCovTableEntry">192</td>
             <td class="headerCovTableEntry">178</td>
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-26 15:35:44</td>
+            <td class="headerValue">2026-12-26 18:47:06</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryMed">88.9&nbsp;%</td>
@@ -56,9 +56,9 @@
 </td>
             <td></td>
             <td class="headerItem">Branches:</td>
-            <td class="headerCovTableEntryLo">68.4&nbsp;%</td>
-            <td class="headerCovTableEntry">114</td>
-            <td class="headerCovTableEntry">78</td>
+            <td class="headerCovTableEntryLo">71.3&nbsp;%</td>
+            <td class="headerCovTableEntry">108</td>
+            <td class="headerCovTableEntry">77</td>
           </tr>
                   <tr><td><img src="../../../glass.png" width=3 height=3 alt=""></td></tr>
                 </table>
@@ -290,106 +290,99 @@
 <span id="L212"><span class="lineNum">     212</span>                 :<span class="tlaUNC tlaBgUNC">           0 :     return -1;</span></span>
 <span id="L213"><span class="lineNum">     213</span>                 :             : </span>
 <span id="L214"><span class="lineNum">     214</span>                 :<span class="tlaGNC tlaBgGNC">           7 :   vfs_stat_t st;</span></span>
-<span id="L215"><span class="lineNum">     215</span> [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">           7 :   if(vfs_file_ref_stat(file, &amp;st) &lt; 0 || st.type != VFS_FILE) {</span></span>
-<span id="L216"><span class="lineNum">     216</span>                 :<span class="tlaUNC tlaBgUNC">           0 :     vfs_file_ref_release(file);</span></span>
-<span id="L217"><span class="lineNum">     217</span>                 :<span class="tlaUNC">           0 :     return -1;</span></span>
-<span id="L218"><span class="lineNum">     218</span>                 :<span class="tlaUNC">           0 :   }</span></span>
-<span id="L219"><span class="lineNum">     219</span>                 :             : </span>
-<span id="L220"><span class="lineNum">     220</span>                 :<span class="tlaGNC tlaBgGNC">           7 :   Elf64_Ehdr ehdr;</span></span>
-<span id="L221"><span class="lineNum">     221</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 6 times"> + </span>]:<span class="tlaGNC">           7 :   if(vfs_file_ref_read_at(file, &amp;ehdr, sizeof(ehdr), 0) != (i64)sizeof(ehdr)) {</span></span>
-<span id="L222"><span class="lineNum">     222</span>                 :<span class="tlaGNC">           1 :     console_print(&quot;[ELF] Cannot read ELF header\n&quot;);</span></span>
-<span id="L223"><span class="lineNum">     223</span>                 :<span class="tlaGNC">           1 :     vfs_file_ref_release(file);</span></span>
-<span id="L224"><span class="lineNum">     224</span>                 :<span class="tlaGNC">           1 :     return -1;</span></span>
-<span id="L225"><span class="lineNum">     225</span>                 :<span class="tlaGNC">           1 :   }</span></span>
-<span id="L226"><span class="lineNum">     226</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 6 times"> + </span>]:<span class="tlaGNC">           6 :   if(!elf_validate(&amp;ehdr))</span></span>
-<span id="L227"><span class="lineNum">     227</span>                 :<span class="tlaUNC tlaBgUNC">           0 :     goto fail_file;</span></span>
-<span id="L228"><span class="lineNum">     228</span> [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC tlaBgGNC">           6 :   if(ehdr.e_phnum == 0 || ehdr.e_phoff == 0 ||</span></span>
-<span id="L229"><span class="lineNum">     229</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC">           6 :      ehdr.e_phentsize != sizeof(Elf64_Phdr)) {</span></span>
-<span id="L230"><span class="lineNum">     230</span>                 :<span class="tlaGNC">           1 :     console_print(&quot;[ELF] No program headers\n&quot;);</span></span>
-<span id="L231"><span class="lineNum">     231</span>                 :<span class="tlaGNC">           1 :     goto fail_file;</span></span>
-<span id="L232"><span class="lineNum">     232</span>                 :<span class="tlaGNC">           1 :   }</span></span>
-<span id="L233"><span class="lineNum">     233</span>                 :             : </span>
-<span id="L234"><span class="lineNum">     234</span>                 :<span class="tlaGNC">           5 :   u64 phdrs_size = (u64)ehdr.e_phnum * sizeof(Elf64_Phdr);</span></span>
-<span id="L235"><span class="lineNum">     235</span> [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC">           5 :   if(ehdr.e_phoff &gt; st.size || phdrs_size &gt; st.size - ehdr.e_phoff)</span></span>
-<span id="L236"><span class="lineNum">     236</span>                 :<span class="tlaUNC tlaBgUNC">           0 :     goto fail_file;</span></span>
-<span id="L237"><span class="lineNum">     237</span>                 :             : </span>
-<span id="L238"><span class="lineNum">     238</span>                 :<span class="tlaGNC tlaBgGNC">           5 :   Elf64_Phdr  *phdrs = (Elf64_Phdr *)kmalloc(phdrs_size);</span></span>
-<span id="L239"><span class="lineNum">     239</span>                 :<span class="tlaGNC">           5 :   elf_image_t *image = (elf_image_t *)kmalloc(sizeof(*image));</span></span>
-<span id="L240"><span class="lineNum">     240</span> [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC">           5 :   if(!phdrs || !image) {</span></span>
-<span id="L241"><span class="lineNum">     241</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC tlaBgUNC">           0 :     if(phdrs)</span></span>
-<span id="L242"><span class="lineNum">     242</span>                 :<span class="tlaUNC">           0 :       kfree(phdrs);</span></span>
-<span id="L243"><span class="lineNum">     243</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :     if(image)</span></span>
-<span id="L244"><span class="lineNum">     244</span>                 :<span class="tlaUNC">           0 :       kfree(image);</span></span>
-<span id="L245"><span class="lineNum">     245</span>                 :<span class="tlaUNC">           0 :     goto fail_file;</span></span>
-<span id="L246"><span class="lineNum">     246</span>                 :<span class="tlaUNC">           0 :   }</span></span>
-<span id="L247"><span class="lineNum">     247</span>                 :<span class="tlaGNC tlaBgGNC">           5 :   kzero(image, sizeof(*image));</span></span>
+<span id="L215"><span class="lineNum">     215</span> [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>]:<span class="tlaGNC">           7 :   if(vfs_file_ref_stat(file, &amp;st) &lt; 0 || st.type != VFS_FILE)</span></span>
+<span id="L216"><span class="lineNum">     216</span>                 :<span class="tlaUNC tlaBgUNC">           0 :     goto fail_file;</span></span>
+<span id="L217"><span class="lineNum">     217</span>                 :             : </span>
+<span id="L218"><span class="lineNum">     218</span>                 :<span class="tlaGNC tlaBgGNC">           7 :   Elf64_Ehdr ehdr;</span></span>
+<span id="L219"><span class="lineNum">     219</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 6 times"> + </span>]:<span class="tlaGNC">           7 :   if(vfs_file_ref_read_at(file, &amp;ehdr, sizeof(ehdr), 0) != (i64)sizeof(ehdr)) {</span></span>
+<span id="L220"><span class="lineNum">     220</span>                 :<span class="tlaGNC">           1 :     console_print(&quot;[ELF] Cannot read ELF header\n&quot;);</span></span>
+<span id="L221"><span class="lineNum">     221</span>                 :<span class="tlaGNC">           1 :     goto fail_file;</span></span>
+<span id="L222"><span class="lineNum">     222</span>                 :<span class="tlaGNC">           1 :   }</span></span>
+<span id="L223"><span class="lineNum">     223</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 6 times"> + </span>]:<span class="tlaGNC">           6 :   if(!elf_validate(&amp;ehdr))</span></span>
+<span id="L224"><span class="lineNum">     224</span>                 :<span class="tlaUNC tlaBgUNC">           0 :     goto fail_file;</span></span>
+<span id="L225"><span class="lineNum">     225</span> [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC tlaBgGNC">           6 :   if(ehdr.e_phnum == 0 || ehdr.e_phoff == 0 ||</span></span>
+<span id="L226"><span class="lineNum">     226</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC">           6 :      ehdr.e_phentsize != sizeof(Elf64_Phdr)) {</span></span>
+<span id="L227"><span class="lineNum">     227</span>                 :<span class="tlaGNC">           1 :     console_print(&quot;[ELF] No program headers\n&quot;);</span></span>
+<span id="L228"><span class="lineNum">     228</span>                 :<span class="tlaGNC">           1 :     goto fail_file;</span></span>
+<span id="L229"><span class="lineNum">     229</span>                 :<span class="tlaGNC">           1 :   }</span></span>
+<span id="L230"><span class="lineNum">     230</span>                 :             : </span>
+<span id="L231"><span class="lineNum">     231</span>                 :<span class="tlaGNC">           5 :   u64 phdrs_size = (u64)ehdr.e_phnum * sizeof(Elf64_Phdr);</span></span>
+<span id="L232"><span class="lineNum">     232</span> [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC">           5 :   if(ehdr.e_phoff &gt; st.size || phdrs_size &gt; st.size - ehdr.e_phoff)</span></span>
+<span id="L233"><span class="lineNum">     233</span>                 :<span class="tlaUNC tlaBgUNC">           0 :     goto fail_file;</span></span>
+<span id="L234"><span class="lineNum">     234</span>                 :             : </span>
+<span id="L235"><span class="lineNum">     235</span>                 :<span class="tlaGNC tlaBgGNC">           5 :   Elf64_Phdr *phdrs = kmalloc(phdrs_size);</span></span>
+<span id="L236"><span class="lineNum">     236</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC">           5 :   if(!phdrs)</span></span>
+<span id="L237"><span class="lineNum">     237</span>                 :<span class="tlaUNC tlaBgUNC">           0 :     goto fail_file;</span></span>
+<span id="L238"><span class="lineNum">     238</span>                 :<span class="tlaGNC tlaBgGNC">           5 :   elf_image_t *image = kmalloc(sizeof(*image));</span></span>
+<span id="L239"><span class="lineNum">     239</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 5 times"> + </span>]:<span class="tlaGNC">           5 :   if(!image)</span></span>
+<span id="L240"><span class="lineNum">     240</span>                 :<span class="tlaUNC tlaBgUNC">           0 :     goto fail_headers;</span></span>
+<span id="L241"><span class="lineNum">     241</span>                 :<span class="tlaGNC tlaBgGNC">           5 :   kzero(image, sizeof(*image));</span></span>
+<span id="L242"><span class="lineNum">     242</span>                 :             : </span>
+<span id="L243"><span class="lineNum">     243</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">           5 :   if(vfs_file_ref_read_at(file, phdrs, phdrs_size, ehdr.e_phoff) !=</span></span>
+<span id="L244"><span class="lineNum">     244</span>                 :<span class="tlaGNC">           5 :      (i64)phdrs_size) {</span></span>
+<span id="L245"><span class="lineNum">     245</span>                 :<span class="tlaGNC">           1 :     console_print(&quot;[ELF] Cannot read program headers\n&quot;);</span></span>
+<span id="L246"><span class="lineNum">     246</span>                 :<span class="tlaGNC">           1 :     goto fail_image;</span></span>
+<span id="L247"><span class="lineNum">     247</span>                 :<span class="tlaGNC">           1 :   }</span></span>
 <span id="L248"><span class="lineNum">     248</span>                 :             : </span>
-<span id="L249"><span class="lineNum">     249</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">           5 :   if(vfs_file_ref_read_at(file, phdrs, phdrs_size, ehdr.e_phoff) !=</span></span>
-<span id="L250"><span class="lineNum">     250</span>                 :<span class="tlaGNC">           5 :      (i64)phdrs_size) {</span></span>
-<span id="L251"><span class="lineNum">     251</span>                 :<span class="tlaGNC">           1 :     console_print(&quot;[ELF] Cannot read program headers\n&quot;);</span></span>
-<span id="L252"><span class="lineNum">     252</span>                 :<span class="tlaGNC">           1 :     goto fail_image;</span></span>
-<span id="L253"><span class="lineNum">     253</span>                 :<span class="tlaGNC">           1 :   }</span></span>
-<span id="L254"><span class="lineNum">     254</span>                 :             : </span>
-<span id="L255"><span class="lineNum">     255</span>                 :<span class="tlaGNC">           4 :   image-&gt;file      = file;</span></span>
-<span id="L256"><span class="lineNum">     256</span>                 :<span class="tlaGNC">           4 :   image-&gt;mount_id  = vfs_file_ref_mount_id(file);</span></span>
-<span id="L257"><span class="lineNum">     257</span>                 :<span class="tlaGNC">           4 :   image-&gt;ino       = st.ino;</span></span>
-<span id="L258"><span class="lineNum">     258</span>                 :<span class="tlaGNC">           4 :   image-&gt;file_size = st.size;</span></span>
-<span id="L259"><span class="lineNum">     259</span>                 :<span class="tlaGNC">           4 :   image-&gt;refcount  = 1;</span></span>
-<span id="L260"><span class="lineNum">     260</span>                 :<span class="tlaGNC">           4 :   elf_info_init(&amp;ehdr, info);</span></span>
-<span id="L261"><span class="lineNum">     261</span>                 :             : </span>
-<span id="L262"><span class="lineNum">     262</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           7 :   for(u16 i = 0; i &lt; ehdr.e_phnum; i++) {</span></span>
-<span id="L263"><span class="lineNum">     263</span>                 :<span class="tlaGNC">           4 :     const Elf64_Phdr *phdr = &amp;phdrs[i];</span></span>
-<span id="L264"><span class="lineNum">     264</span> [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           4 :     if(phdr-&gt;p_type != PT_LOAD || phdr-&gt;p_memsz == 0)</span></span>
-<span id="L265"><span class="lineNum">     265</span>                 :<span class="tlaGNC">           1 :       continue;</span></span>
-<span id="L266"><span class="lineNum">     266</span>                 :             : </span>
-<span id="L267"><span class="lineNum">     267</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           3 :     if(image-&gt;segment_count &gt;= ELF_MAX_LOAD_SEGMENTS ||</span></span>
-<span id="L268"><span class="lineNum">     268</span> [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           3 :        phdr-&gt;p_filesz &gt; phdr-&gt;p_memsz || phdr-&gt;p_vaddr == 0 ||</span></span>
-<span id="L269"><span class="lineNum">     269</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           3 :        phdr-&gt;p_vaddr &gt;= USER_STACK_BASE ||</span></span>
-<span id="L270"><span class="lineNum">     270</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           3 :        phdr-&gt;p_memsz &gt; USER_STACK_BASE - phdr-&gt;p_vaddr ||</span></span>
-<span id="L271"><span class="lineNum">     271</span> [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           3 :        phdr-&gt;p_offset &gt; st.size || phdr-&gt;p_filesz &gt; st.size - phdr-&gt;p_offset)</span></span>
-<span id="L272"><span class="lineNum">     272</span>                 :<span class="tlaGNC">           1 :       goto fail_image;</span></span>
-<span id="L273"><span class="lineNum">     273</span>                 :             : </span>
-<span id="L274"><span class="lineNum">     274</span>                 :<span class="tlaGNC">           2 :     elf_info_track_segment(&amp;ehdr, phdr, info);</span></span>
-<span id="L275"><span class="lineNum">     275</span>                 :             : </span>
-<span id="L276"><span class="lineNum">     276</span>                 :<span class="tlaGNC">           2 :     elf_load_segment_t *segment = &amp;image-&gt;segments[image-&gt;segment_count++];</span></span>
-<span id="L277"><span class="lineNum">     277</span>                 :<span class="tlaGNC">           2 :     segment-&gt;vaddr              = phdr-&gt;p_vaddr;</span></span>
-<span id="L278"><span class="lineNum">     278</span>                 :<span class="tlaGNC">           2 :     segment-&gt;memsz              = phdr-&gt;p_memsz;</span></span>
-<span id="L279"><span class="lineNum">     279</span>                 :<span class="tlaGNC">           2 :     segment-&gt;filesz             = phdr-&gt;p_filesz;</span></span>
-<span id="L280"><span class="lineNum">     280</span>                 :<span class="tlaGNC">           2 :     segment-&gt;file_offset        = phdr-&gt;p_offset;</span></span>
-<span id="L281"><span class="lineNum">     281</span>                 :<span class="tlaGNC">           2 :     segment-&gt;flags              = phdr-&gt;p_flags;</span></span>
-<span id="L282"><span class="lineNum">     282</span>                 :<span class="tlaGNC">           2 :   }</span></span>
-<span id="L283"><span class="lineNum">     283</span>                 :             : </span>
-<span id="L284"><span class="lineNum">     284</span>                 :<span class="tlaGNC">           3 :   kfree(phdrs);</span></span>
+<span id="L249"><span class="lineNum">     249</span>                 :<span class="tlaGNC">           4 :   image-&gt;file      = file;</span></span>
+<span id="L250"><span class="lineNum">     250</span>                 :<span class="tlaGNC">           4 :   image-&gt;mount_id  = vfs_file_ref_mount_id(file);</span></span>
+<span id="L251"><span class="lineNum">     251</span>                 :<span class="tlaGNC">           4 :   image-&gt;ino       = st.ino;</span></span>
+<span id="L252"><span class="lineNum">     252</span>                 :<span class="tlaGNC">           4 :   image-&gt;file_size = st.size;</span></span>
+<span id="L253"><span class="lineNum">     253</span>                 :<span class="tlaGNC">           4 :   image-&gt;refcount  = 1;</span></span>
+<span id="L254"><span class="lineNum">     254</span>                 :<span class="tlaGNC">           4 :   elf_info_init(&amp;ehdr, info);</span></span>
+<span id="L255"><span class="lineNum">     255</span>                 :             : </span>
+<span id="L256"><span class="lineNum">     256</span>         [<span class="tlaGBC" title="Branch 0 was taken 4 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           7 :   for(u16 i = 0; i &lt; ehdr.e_phnum; i++) {</span></span>
+<span id="L257"><span class="lineNum">     257</span>                 :<span class="tlaGNC">           4 :     const Elf64_Phdr *phdr = &amp;phdrs[i];</span></span>
+<span id="L258"><span class="lineNum">     258</span> [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           4 :     if(phdr-&gt;p_type != PT_LOAD || phdr-&gt;p_memsz == 0)</span></span>
+<span id="L259"><span class="lineNum">     259</span>                 :<span class="tlaGNC">           1 :       continue;</span></span>
+<span id="L260"><span class="lineNum">     260</span>                 :             : </span>
+<span id="L261"><span class="lineNum">     261</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           3 :     if(image-&gt;segment_count &gt;= ELF_MAX_LOAD_SEGMENTS ||</span></span>
+<span id="L262"><span class="lineNum">     262</span> [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           3 :        phdr-&gt;p_filesz &gt; phdr-&gt;p_memsz || phdr-&gt;p_vaddr == 0 ||</span></span>
+<span id="L263"><span class="lineNum">     263</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           3 :        phdr-&gt;p_vaddr &gt;= USER_STACK_BASE ||</span></span>
+<span id="L264"><span class="lineNum">     264</span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           3 :        phdr-&gt;p_memsz &gt; USER_STACK_BASE - phdr-&gt;p_vaddr ||</span></span>
+<span id="L265"><span class="lineNum">     265</span> [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           3 :        phdr-&gt;p_offset &gt; st.size || phdr-&gt;p_filesz &gt; st.size - phdr-&gt;p_offset)</span></span>
+<span id="L266"><span class="lineNum">     266</span>                 :<span class="tlaGNC">           1 :       goto fail_image;</span></span>
+<span id="L267"><span class="lineNum">     267</span>                 :             : </span>
+<span id="L268"><span class="lineNum">     268</span>                 :<span class="tlaGNC">           2 :     elf_info_track_segment(&amp;ehdr, phdr, info);</span></span>
+<span id="L269"><span class="lineNum">     269</span>                 :             : </span>
+<span id="L270"><span class="lineNum">     270</span>                 :<span class="tlaGNC">           2 :     elf_load_segment_t *segment = &amp;image-&gt;segments[image-&gt;segment_count++];</span></span>
+<span id="L271"><span class="lineNum">     271</span>                 :<span class="tlaGNC">           2 :     segment-&gt;vaddr              = phdr-&gt;p_vaddr;</span></span>
+<span id="L272"><span class="lineNum">     272</span>                 :<span class="tlaGNC">           2 :     segment-&gt;memsz              = phdr-&gt;p_memsz;</span></span>
+<span id="L273"><span class="lineNum">     273</span>                 :<span class="tlaGNC">           2 :     segment-&gt;filesz             = phdr-&gt;p_filesz;</span></span>
+<span id="L274"><span class="lineNum">     274</span>                 :<span class="tlaGNC">           2 :     segment-&gt;file_offset        = phdr-&gt;p_offset;</span></span>
+<span id="L275"><span class="lineNum">     275</span>                 :<span class="tlaGNC">           2 :     segment-&gt;flags              = phdr-&gt;p_flags;</span></span>
+<span id="L276"><span class="lineNum">     276</span>                 :<span class="tlaGNC">           2 :   }</span></span>
+<span id="L277"><span class="lineNum">     277</span>                 :             : </span>
+<span id="L278"><span class="lineNum">     278</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           3 :   if(!image-&gt;segment_count) {</span></span>
+<span id="L279"><span class="lineNum">     279</span>                 :<span class="tlaGNC">           1 :     console_print(&quot;[ELF] No loadable segments (fd)\n&quot;);</span></span>
+<span id="L280"><span class="lineNum">     280</span>                 :<span class="tlaGNC">           1 :     goto fail_image;</span></span>
+<span id="L281"><span class="lineNum">     281</span>                 :<span class="tlaGNC">           1 :   }</span></span>
+<span id="L282"><span class="lineNum">     282</span>                 :<span class="tlaGNC">           2 :   kfree(phdrs);</span></span>
+<span id="L283"><span class="lineNum">     283</span>                 :<span class="tlaGNC">           2 :   *image_out = image;</span></span>
+<span id="L284"><span class="lineNum">     284</span>                 :<span class="tlaGNC">           2 :   return 0;</span></span>
 <span id="L285"><span class="lineNum">     285</span>                 :             : </span>
-<span id="L286"><span class="lineNum">     286</span> [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           3 :   if(info-&gt;base == ELF_BASE_SENTINEL || image-&gt;segment_count == 0) {</span></span>
-<span id="L287"><span class="lineNum">     287</span>                 :<span class="tlaGNC">           1 :     console_print(&quot;[ELF] No loadable segments (fd)\n&quot;);</span></span>
-<span id="L288"><span class="lineNum">     288</span>                 :<span class="tlaGNC">           1 :     elf_image_release(image);</span></span>
-<span id="L289"><span class="lineNum">     289</span>                 :<span class="tlaGNC">           1 :     return -1;</span></span>
-<span id="L290"><span class="lineNum">     290</span>                 :<span class="tlaGNC">           1 :   }</span></span>
-<span id="L291"><span class="lineNum">     291</span>                 :<span class="tlaGNC">           2 :   *image_out = image;</span></span>
-<span id="L292"><span class="lineNum">     292</span>                 :<span class="tlaGNC">           2 :   return 0;</span></span>
-<span id="L293"><span class="lineNum">     293</span>                 :             : </span>
-<span id="L294"><span class="lineNum">     294</span>                 :<span class="tlaGNC">           2 : fail_image:</span></span>
-<span id="L295"><span class="lineNum">     295</span>                 :<span class="tlaGNC">           2 :   kfree(phdrs);</span></span>
-<span id="L296"><span class="lineNum">     296</span>                 :<span class="tlaGNC">           2 :   kfree(image);</span></span>
-<span id="L297"><span class="lineNum">     297</span>                 :<span class="tlaGNC">           3 : fail_file:</span></span>
-<span id="L298"><span class="lineNum">     298</span>                 :<span class="tlaGNC">           3 :   vfs_file_ref_release(file);</span></span>
-<span id="L299"><span class="lineNum">     299</span>                 :<span class="tlaGNC">           3 :   return -1;</span></span>
-<span id="L300"><span class="lineNum">     300</span>                 :<span class="tlaGNC">           2 : }</span></span>
-<span id="L301"><span class="lineNum">     301</span>                 :             : </span>
-<span id="L302"><span class="lineNum">     302</span>                 :             : void elf_image_retain(elf_image_t *image)</span>
-<span id="L303"><span class="lineNum">     303</span>                 :<span class="tlaUNC tlaBgUNC">           0 : {</span></span>
-<span id="L304"><span class="lineNum">     304</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :   if(image)</span></span>
-<span id="L305"><span class="lineNum">     305</span>                 :<span class="tlaUNC">           0 :     image-&gt;refcount++;</span></span>
-<span id="L306"><span class="lineNum">     306</span>                 :<span class="tlaUNC">           0 : }</span></span>
-<span id="L307"><span class="lineNum">     307</span>                 :             : </span>
-<span id="L308"><span class="lineNum">     308</span>                 :             : void elf_image_release(elf_image_t *image)</span>
-<span id="L309"><span class="lineNum">     309</span>                 :<span class="tlaGNC tlaBgGNC">           3 : {</span></span>
-<span id="L310"><span class="lineNum">     310</span> [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           3 :   if(!image || --image-&gt;refcount &gt; 0)</span></span>
-<span id="L311"><span class="lineNum">     311</span>                 :<span class="tlaUNC tlaBgUNC">           0 :     return;</span></span>
-<span id="L312"><span class="lineNum">     312</span>                 :<span class="tlaGNC tlaBgGNC">           3 :   vfs_file_ref_release(image-&gt;file);</span></span>
-<span id="L313"><span class="lineNum">     313</span>                 :<span class="tlaGNC">           3 :   kfree(image);</span></span>
-<span id="L314"><span class="lineNum">     314</span>                 :<span class="tlaGNC">           3 : }</span></span>
+<span id="L286"><span class="lineNum">     286</span>                 :<span class="tlaGNC">           3 : fail_image:</span></span>
+<span id="L287"><span class="lineNum">     287</span>                 :<span class="tlaGNC">           3 :   kfree(image);</span></span>
+<span id="L288"><span class="lineNum">     288</span>                 :<span class="tlaGNC">           3 : fail_headers:</span></span>
+<span id="L289"><span class="lineNum">     289</span>                 :<span class="tlaGNC">           3 :   kfree(phdrs);</span></span>
+<span id="L290"><span class="lineNum">     290</span>                 :<span class="tlaGNC">           5 : fail_file:</span></span>
+<span id="L291"><span class="lineNum">     291</span>                 :<span class="tlaGNC">           5 :   vfs_file_ref_release(file);</span></span>
+<span id="L292"><span class="lineNum">     292</span>                 :<span class="tlaGNC">           5 :   return -1;</span></span>
+<span id="L293"><span class="lineNum">     293</span>                 :<span class="tlaGNC">           3 : }</span></span>
+<span id="L294"><span class="lineNum">     294</span>                 :             : </span>
+<span id="L295"><span class="lineNum">     295</span>                 :             : void elf_image_retain(elf_image_t *image)</span>
+<span id="L296"><span class="lineNum">     296</span>                 :<span class="tlaUNC tlaBgUNC">           0 : {</span></span>
+<span id="L297"><span class="lineNum">     297</span>         [<span class="tlaUNC" title="Branch 0 was not executed"> # </span><span class="tlaUNC" title="Branch 1 was not executed"> # </span>]:<span class="tlaUNC">           0 :   if(image)</span></span>
+<span id="L298"><span class="lineNum">     298</span>                 :<span class="tlaUNC">           0 :     image-&gt;refcount++;</span></span>
+<span id="L299"><span class="lineNum">     299</span>                 :<span class="tlaUNC">           0 : }</span></span>
+<span id="L300"><span class="lineNum">     300</span>                 :             : </span>
+<span id="L301"><span class="lineNum">     301</span>                 :             : void elf_image_release(elf_image_t *image)</span>
+<span id="L302"><span class="lineNum">     302</span>                 :<span class="tlaGNC tlaBgGNC">           2 : {</span></span>
+<span id="L303"><span class="lineNum">     303</span> [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>][<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           2 :   if(!image || --image-&gt;refcount &gt; 0)</span></span>
+<span id="L304"><span class="lineNum">     304</span>                 :<span class="tlaUNC tlaBgUNC">           0 :     return;</span></span>
+<span id="L305"><span class="lineNum">     305</span>                 :<span class="tlaGNC tlaBgGNC">           2 :   vfs_file_ref_release(image-&gt;file);</span></span>
+<span id="L306"><span class="lineNum">     306</span>                 :<span class="tlaGNC">           2 :   kfree(image);</span></span>
+<span id="L307"><span class="lineNum">     307</span>                 :<span class="tlaGNC">           2 : }</span></span>
         </pre>
               </td>
             </tr>

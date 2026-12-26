@@ -11,7 +11,7 @@ var searchData=
   ['name_5fmax_8',['NAME_MAX',['../expand_8c.html#ac64541bdd81c961304b9babef1402640',1,'expand.c']]],
   ['name_5fmax_5flen_9',['NAME_MAX_LEN',['../ls_8c.html#aae9bd1e97274ee1275362cdcb2dd33f6',1,'ls.c']]],
   ['need_5fresched_10',['need_resched',['../proc_8c.html#a21951405dbee99b75f7c13485bb91b7b',1,'proc.c']]],
-  ['next_11',['next',['../structinit__file.html#a0c26f33d7b031700a28ef03a6d3aac4f',1,'init_file::next'],['../structheap__block.html#a500ce257bfb73f466fdca724b5f81bff',1,'heap_block::next'],['../structredir.html#abc9693a3ea79446228c25554bf0f0f6a',1,'redir::next'],['../structram__node.html#a523cfa2597b1fdfc66c6253fb8231e7d',1,'ram_node::next']]],
+  ['next_11',['next',['../structcache__entry.html#afd4bec9067a7e0c76158d32a9d287684',1,'cache_entry::next'],['../structheap__block.html#a500ce257bfb73f466fdca724b5f81bff',1,'heap_block::next'],['../structredir.html#abc9693a3ea79446228c25554bf0f0f6a',1,'redir::next'],['../structram__node.html#a523cfa2597b1fdfc66c6253fb8231e7d',1,'ram_node::next'],['../structinit__file.html#a0c26f33d7b031700a28ef03a6d3aac4f',1,'init_file::next']]],
   ['next_5fchar_5fboundary_12',['next_char_boundary',['../edit_8c.html#a8cc47725f64996d06197dfe3d5690be7',1,'edit.c']]],
   ['next_5fmount_5fid_13',['next_mount_id',['../vfs_8c.html#ab9698f1a1d6b6f583d907947c895a8f9',1,'vfs.c']]],
   ['next_5fpid_14',['next_pid',['../proc_8c.html#aa345703dfe4b32edc85f14abac3749f1',1,'proc.c']]],

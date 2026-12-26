@@ -264,9 +264,9 @@ var sectionId = 'dynsection-5';
 <!-- Node33 -->
 <g id="Node000033" class="node">
 <title>Node33</title>
-<g id="a_Node000033"><a xlink:href="proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" target="_top" xlink:title="Exit the current process with the given exit code.">
-<polygon fill="#fff0f0" stroke="red" points="88.5,-278 26.5,-278 26.5,-259 88.5,-259 88.5,-278"/>
-<text text-anchor="middle" x="57.5" y="-266" font-family="Helvetica,sans-Serif" font-size="10.00">proc_exit</text>
+<g id="a_Node000033"><a xlink:href="proc_8c.html#a7c40b6ae57090e6129b798be475c9a28" target="_top" xlink:title="Clone the task like fork, but the child resumes with user RSP child_stack when non&#45;zero (musl posix_s...">
+<polygon fill="#fff0f0" stroke="red" points="92,-278 23,-278 23,-259 92,-259 92,-278"/>
+<text text-anchor="middle" x="57.5" y="-266" font-family="Helvetica,sans-Serif" font-size="10.00">proc_clone</text>
 </a>
 </g>
 </g>
@@ -274,25 +274,25 @@ var sectionId = 'dynsection-5';
 <g id="edge12_Node000006_Node000033" class="edge">
 <title>Node6&#45;&gt;Node33</title>
 <g id="a_edge12_Node000006_Node000033"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M140.63,-268.5C123,-268.5 103.92,-268.5 88.6,-268.5"/>
+<path fill="none" stroke="#63b8ff" d="M140.8,-268.5C124.41,-268.5 106.75,-268.5 92.01,-268.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="140.81,-272 150.81,-268.5 140.81,-265 140.81,-272"/>
 </a>
 </g>
 </g>
-<!-- Node40 -->
-<g id="Node000040" class="node">
-<title>Node40</title>
-<g id="a_Node000040"><a xlink:href="proc_8c.html#a2b513f19f4d4b38efc0a7da4d3d7cfe5" target="_top" xlink:title="Fork / clone (no threads): duplicate the calling task.">
-<polygon fill="#fff0f0" stroke="red" points="102,-241 13,-241 13,-222 102,-222 102,-241"/>
-<text text-anchor="middle" x="57.5" y="-229" font-family="Helvetica,sans-Serif" font-size="10.00">proc_fork_impl</text>
+<!-- Node37 -->
+<g id="Node000037" class="node">
+<title>Node37</title>
+<g id="a_Node000037"><a xlink:href="proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" target="_top" xlink:title="Exit the current process with the given exit code.">
+<polygon fill="#fff0f0" stroke="red" points="88.5,-241 26.5,-241 26.5,-222 88.5,-222 88.5,-241"/>
+<text text-anchor="middle" x="57.5" y="-229" font-family="Helvetica,sans-Serif" font-size="10.00">proc_exit</text>
 </a>
 </g>
 </g>
-<!-- Node6&#45;&gt;Node40 -->
-<g id="edge13_Node000006_Node000040" class="edge">
-<title>Node6&#45;&gt;Node40</title>
-<g id="a_edge13_Node000006_Node000040"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M148.69,-256.31C130.76,-251.38 110.35,-245.76 93.49,-241.12"/>
+<!-- Node6&#45;&gt;Node37 -->
+<g id="edge13_Node000006_Node000037" class="edge">
+<title>Node6&#45;&gt;Node37</title>
+<g id="a_edge13_Node000006_Node000037"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M148.72,-256.32C129.12,-250.93 106.56,-244.72 88.9,-239.86"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="147.79,-259.69 158.36,-258.97 149.65,-252.94 147.79,-259.69"/>
 </a>
 </g>
@@ -300,7 +300,7 @@ var sectionId = 'dynsection-5';
 <!-- Node45 -->
 <g id="Node000045" class="node">
 <title>Node45</title>
-<g id="a_Node000045"><a xlink:href="proc_8c.html#a6a505a763018bb704b23f24074faf131" target="_top" xlink:title="Wait for a specific child process to exit.">
+<g id="a_Node000045"><a xlink:href="proc_8c.html#a6a505a763018bb704b23f24074faf131" target="_top" xlink:title="Wait for a child process to exit.">
 <polygon fill="white" stroke="#666666" points="89.5,-204 25.5,-204 25.5,-185 89.5,-185 89.5,-204"/>
 <text text-anchor="middle" x="57.5" y="-192" font-family="Helvetica,sans-Serif" font-size="10.00">proc_wait</text>
 </a>

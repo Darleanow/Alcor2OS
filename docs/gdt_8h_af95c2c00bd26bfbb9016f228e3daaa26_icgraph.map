@@ -22,11 +22,11 @@
 <area shape="poly" id="edge10_Node000006_Node000026" title=" " alt="" coords="236,344,200,317,157,291,130,280,132,275,160,286,203,312,239,340"/>
 <area shape="rect" id="Node000031" href="$proc_8c.html#ae82260def3c053c895a522d59223af06" title="If a timer tick requested preemption, run the process scheduler." alt="" coords="5,301,159,327"/>
 <area shape="poly" id="edge11_Node000006_Node000031" title=" " alt="" coords="203,350,129,329,131,324,204,345"/>
-<area shape="rect" id="Node000033" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="41,351,123,376"/>
-<area shape="poly" id="edge12_Node000006_Node000033" title=" " alt="" coords="193,366,123,366,123,361,193,361"/>
-<area shape="rect" id="Node000040" href="$proc_8c.html#a2b513f19f4d4b38efc0a7da4d3d7cfe5" title="Fork / clone (no threads): duplicate the calling task." alt="" coords="23,400,141,425"/>
-<area shape="poly" id="edge13_Node000006_Node000040" title=" " alt="" coords="204,382,131,402,129,397,203,377"/>
-<area shape="rect" id="Node000045" href="$proc_8c.html#a6a505a763018bb704b23f24074faf131" title="Wait for a specific child process to exit." alt="" coords="39,449,125,475"/>
+<area shape="rect" id="Node000033" href="$proc_8c.html#a7c40b6ae57090e6129b798be475c9a28" title="Clone the task like fork, but the child resumes with user RSP child_stack when non&#45;zero (musl posix_s..." alt="" coords="36,351,128,376"/>
+<area shape="poly" id="edge12_Node000006_Node000033" title=" " alt="" coords="193,366,128,366,128,361,193,361"/>
+<area shape="rect" id="Node000037" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="41,400,123,425"/>
+<area shape="poly" id="edge13_Node000006_Node000037" title=" " alt="" coords="204,382,125,404,123,399,203,377"/>
+<area shape="rect" id="Node000045" href="$proc_8c.html#a6a505a763018bb704b23f24074faf131" title="Wait for a child process to exit." alt="" coords="39,449,125,475"/>
 <area shape="poly" id="edge14_Node000006_Node000045" title=" " alt="" coords="239,387,202,413,160,439,126,453,124,448,157,434,199,409,235,383"/>
 <area shape="rect" id="Node000046" href="$proc_8c.html#a6915d539f11de3b93e8316c67f23301b" title="Wait for child process(es) to change state." alt="" coords="29,499,135,524"/>
 <area shape="poly" id="edge15_Node000006_Node000046" title=" " alt="" coords="250,389,213,439,188,465,160,488,135,501,133,496,157,484,185,461,209,435,246,386"/>

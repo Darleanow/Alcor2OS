@@ -1,17 +1,21 @@
 <map id="sys_dup2" name="sys_dup2">
-<area shape="rect" id="Node000001" title="Duplicate oldfd into the specific slot newfd." alt="" coords="5,81,88,107"/>
-<area shape="rect" id="Node000002" href="$vfs_8c.html#a7112bdeddce07fa71080853029871d3b" title="Duplicate oldfd into the specific slot newfd." alt="" coords="136,81,217,107"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,91,122,91,122,97,88,97"/>
-<area shape="rect" id="Node000003" href="$vfs_8c.html#afedf0b113f1d413c09f139d8012346f1" title="Translate a process fd number to its OFT index." alt="" coords="281,5,360,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="201,79,283,35,285,39,203,83"/>
-<area shape="rect" id="Node000004" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="433,56,536,81"/>
-<area shape="poly" id="edge4_Node000002_Node000004" title=" " alt="" coords="218,88,419,71,420,77,218,93"/>
-<area shape="rect" id="Node000005" href="$vfs_8c.html#a44d4878d7034e836fb13eff8587f0160" title="Release a file descriptor and decrement the OFT refcount." alt="" coords="279,107,362,132"/>
-<area shape="poly" id="edge5_Node000002_Node000005" title=" " alt="" coords="218,98,266,107,266,112,217,104"/>
-<area shape="rect" id="Node000010" href="$vfs_8c.html#aa6ae139c297636a7f4ab9c9980b856e1" title="Increment the OFT refcount for slot idx." alt="" coords="265,156,376,181"/>
-<area shape="poly" id="edge8_Node000002_Node000010" title=" " alt="" coords="200,104,267,142,278,148,275,153,264,147,197,109"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="361,27,430,49,429,54,359,33"/>
-<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="361,104,429,83,431,88,363,109"/>
-<area shape="rect" id="Node000006" href="$vfs_8c.html#a717a1fb6f59873ee3957f52bbb945bc7" title="Decrement the OFT refcount for slot idx." alt="" coords="424,107,545,132"/>
-<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="362,117,410,117,410,122,362,122"/>
+<area shape="rect" id="Node000001" title="Duplicate oldfd into the specific slot newfd." alt="" coords="5,104,88,129"/>
+<area shape="rect" id="Node000002" href="$vfs_8c.html#a7112bdeddce07fa71080853029871d3b" title="Duplicate oldfd into the specific slot newfd." alt="" coords="136,104,217,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,114,122,114,122,119,88,119"/>
+<area shape="rect" id="Node000003" href="$vfs_8c.html#afedf0b113f1d413c09f139d8012346f1" title="Translate a process fd number to its OFT index." alt="" coords="281,104,360,129"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="217,114,268,114,268,119,217,119"/>
+<area shape="rect" id="Node000004" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="433,55,536,80"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="186,102,218,69,240,52,264,39,310,30,356,30,401,37,439,48,437,53,399,43,356,36,310,35,266,45,243,57,222,73,190,105"/>
+<area shape="rect" id="Node000005" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="435,104,534,129"/>
+<area shape="poly" id="edge6_Node000002_Node000005" title=" " alt="" coords="214,127,266,139,321,144,376,139,426,130,427,135,376,145,321,149,265,145,213,132"/>
+<area shape="rect" id="Node000006" href="$vfs_8c.html#a44d4878d7034e836fb13eff8587f0160" title="Release a file descriptor and decrement the OFT refcount." alt="" coords="279,55,362,80"/>
+<area shape="poly" id="edge7_Node000002_Node000006" title=" " alt="" coords="214,101,269,82,271,87,215,106"/>
+<area shape="rect" id="Node000011" href="$vfs_8c.html#aa6ae139c297636a7f4ab9c9980b856e1" title="Increment the OFT refcount for slot idx." alt="" coords="265,205,376,231"/>
+<area shape="poly" id="edge11_Node000002_Node000011" title=" " alt="" coords="195,127,267,184,286,196,283,200,264,188,191,132"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="359,102,428,82,429,87,361,108"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="360,114,421,114,421,119,360,119"/>
+<area shape="poly" id="edge8_Node000006_Node000004" title=" " alt="" coords="362,65,419,65,419,70,362,70"/>
+<area shape="poly" id="edge9_Node000006_Node000005" title=" " alt="" coords="363,77,430,97,428,103,362,82"/>
+<area shape="rect" id="Node000007" href="$vfs_8c.html#a717a1fb6f59873ee3957f52bbb945bc7" title="Decrement the OFT refcount for slot idx." alt="" coords="424,5,545,31"/>
+<area shape="poly" id="edge10_Node000006_Node000007" title=" " alt="" coords="362,52,428,32,430,37,363,58"/>
 </map>

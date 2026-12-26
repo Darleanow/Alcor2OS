@@ -99,37 +99,37 @@ var sectionId = 'dynsection-28';
 </a>
 </g>
 </g>
-<!-- Node51 -->
-<g id="Node000051" class="node">
-<title>Node51</title>
-<g id="a_Node000051"><a xlink:href="flush_8c.html#a984113b561a25595c581b446ee4cbc8a" target="_top" xlink:title="Walk the scratch across one cell&#45;row&#39;s scanlines and clear the dirty bits when done.">
+<!-- Node52 -->
+<g id="Node000052" class="node">
+<title>Node52</title>
+<g id="a_Node000052"><a xlink:href="flush_8c.html#a984113b561a25595c581b446ee4cbc8a" target="_top" xlink:title="Walk the scratch across one cell&#45;row&#39;s scanlines and clear the dirty bits when done.">
 <polygon fill="white" stroke="#666666" points="204.5,-88 111.5,-88 111.5,-69 204.5,-69 204.5,-88"/>
 <text text-anchor="middle" x="158" y="-76" font-family="Helvetica,sans-Serif" font-size="10.00">flush_paint_row</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node51 -->
-<g id="edge12_Node000001_Node000051" class="edge">
-<title>Node1&#45;&gt;Node51</title>
-<g id="a_edge12_Node000001_Node000051"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node52 -->
+<g id="edge12_Node000001_Node000052" class="edge">
+<title>Node1&#45;&gt;Node52</title>
+<g id="a_edge12_Node000001_Node000052"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M72.03,-98.33C82.73,-95.83 94.72,-93.03 106.25,-90.34"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="107.27,-93.7 116.21,-88.02 105.68,-86.88 107.27,-93.7"/>
 </a>
 </g>
 </g>
-<!-- Node53 -->
-<g id="Node000053" class="node">
-<title>Node53</title>
-<g id="a_Node000053"><a xlink:href="flush_8c.html#a78b9c1602b135454913114b75737f27f" target="_top" xlink:title="Populate a single flush_cell_cache entry from its source cell.">
+<!-- Node54 -->
+<g id="Node000054" class="node">
+<title>Node54</title>
+<g id="a_Node000054"><a xlink:href="flush_8c.html#a78b9c1602b135454913114b75737f27f" target="_top" xlink:title="Populate a single flush_cell_cache entry from its source cell.">
 <polygon fill="white" stroke="#666666" points="202.5,-42 113.5,-42 113.5,-23 202.5,-23 202.5,-42"/>
 <text text-anchor="middle" x="158" y="-30" font-family="Helvetica,sans-Serif" font-size="10.00">flush_prep_cell</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node53 -->
-<g id="edge16_Node000001_Node000053" class="edge">
-<title>Node1&#45;&gt;Node53</title>
-<g id="a_edge16_Node000001_Node000053"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node54 -->
+<g id="edge16_Node000001_Node000054" class="edge">
+<title>Node1&#45;&gt;Node54</title>
+<g id="a_edge16_Node000001_Node000054"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M51.27,-96.92C65.5,-87.45 88.05,-72.65 108,-60.5 115.3,-56.06 123.31,-51.39 130.7,-47.17"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="132.65,-50.09 139.63,-42.12 129.2,-44 132.65,-50.09"/>
 </a>
@@ -279,37 +279,37 @@ var sectionId = 'dynsection-28';
 </a>
 </g>
 </g>
-<!-- Node50 -->
-<g id="Node000050" class="node">
-<title>Node50</title>
-<g id="a_Node000050"><a xlink:href="heap_8c.html#a15c68711db9e68012ef973207327d37e" target="_top" xlink:title="Split block if remaining space is sufficient.">
+<!-- Node51 -->
+<g id="Node000051" class="node">
+<title>Node51</title>
+<g id="a_Node000051"><a xlink:href="heap_8c.html#a15c68711db9e68012ef973207327d37e" target="_top" xlink:title="Split block if remaining space is sufficient.">
 <polygon fill="white" stroke="#666666" points="480,-93 411,-93 411,-74 480,-74 480,-93"/>
 <text text-anchor="middle" x="445.5" y="-81" font-family="Helvetica,sans-Serif" font-size="10.00">split_block</text>
 </a>
 </g>
 </g>
-<!-- Node36&#45;&gt;Node50 -->
-<g id="edge11_Node000036_Node000050" class="edge">
-<title>Node36&#45;&gt;Node50</title>
-<g id="a_edge11_Node000036_Node000050"><a xlink:title=" ">
+<!-- Node36&#45;&gt;Node51 -->
+<g id="edge11_Node000036_Node000051" class="edge">
+<title>Node36&#45;&gt;Node51</title>
+<g id="a_edge11_Node000036_Node000051"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M330.28,-113.37C350.29,-108.13 377.87,-100.92 400.92,-94.9"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="402.02,-98.23 410.81,-92.31 400.25,-91.45 402.02,-98.23"/>
 </a>
 </g>
 </g>
-<!-- Node52 -->
-<g id="Node000052" class="node">
-<title>Node52</title>
-<g id="a_Node000052"><a xlink:href="flush_8c.html#a5947c6def1d20a4175990821e4f4a74c" target="_top" xlink:title="Paint one scanline of one dirty cell using its prepared scratch.">
+<!-- Node53 -->
+<g id="Node000053" class="node">
+<title>Node53</title>
+<g id="a_Node000053"><a xlink:href="flush_8c.html#a5947c6def1d20a4175990821e4f4a74c" target="_top" xlink:title="Paint one scanline of one dirty cell using its prepared scratch.">
 <polygon fill="white" stroke="#666666" points="360,-61 244,-61 244,-42 360,-42 360,-61"/>
 <text text-anchor="middle" x="302" y="-49" font-family="Helvetica,sans-Serif" font-size="10.00">flush_paint_scanline</text>
 </a>
 </g>
 </g>
-<!-- Node51&#45;&gt;Node52 -->
-<g id="edge13_Node000051_Node000052" class="edge">
-<title>Node51&#45;&gt;Node52</title>
-<g id="a_edge13_Node000051_Node000052"><a xlink:title=" ">
+<!-- Node52&#45;&gt;Node53 -->
+<g id="edge13_Node000052_Node000053" class="edge">
+<title>Node52&#45;&gt;Node53</title>
+<g id="a_edge13_Node000052_Node000053"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M204.71,-69.81C216.24,-67.62 228.79,-65.23 240.91,-62.93"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="241.78,-66.32 250.95,-61.02 240.47,-59.45 241.78,-66.32"/>
 </a>
@@ -324,10 +324,10 @@ var sectionId = 'dynsection-28';
 </a>
 </g>
 </g>
-<!-- Node52&#45;&gt;Node12 -->
-<g id="edge14_Node000052_Node000012" class="edge">
-<title>Node52&#45;&gt;Node12</title>
-<g id="a_edge14_Node000052_Node000012"><a xlink:title=" ">
+<!-- Node53&#45;&gt;Node12 -->
+<g id="edge14_Node000053_Node000012" class="edge">
+<title>Node53&#45;&gt;Node12</title>
+<g id="a_edge14_Node000053_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M360.15,-49.48C368.54,-49.18 377.21,-48.88 385.64,-48.58"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="385.9,-52.07 395.77,-48.22 385.66,-45.08 385.9,-52.07"/>
 </a>
@@ -342,10 +342,10 @@ var sectionId = 'dynsection-28';
 </a>
 </g>
 </g>
-<!-- Node52&#45;&gt;Node15 -->
-<g id="edge15_Node000052_Node000015" class="edge">
-<title>Node52&#45;&gt;Node15</title>
-<g id="a_edge15_Node000052_Node000015"><a xlink:title=" ">
+<!-- Node53&#45;&gt;Node15 -->
+<g id="edge15_Node000053_Node000015" class="edge">
+<title>Node53&#45;&gt;Node15</title>
+<g id="a_edge15_Node000053_Node000015"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M335.11,-41.97C359.12,-34.84 391.69,-25.18 415.03,-18.25"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="416.14,-21.57 424.73,-15.37 414.15,-14.86 416.14,-21.57"/>
 </a>
@@ -360,10 +360,10 @@ var sectionId = 'dynsection-28';
 </a>
 </g>
 </g>
-<!-- Node53&#45;&gt;Node9 -->
-<g id="edge17_Node000053_Node000009" class="edge">
-<title>Node53&#45;&gt;Node9</title>
-<g id="a_edge17_Node000053_Node000009"><a xlink:title=" ">
+<!-- Node54&#45;&gt;Node9 -->
+<g id="edge17_Node000054_Node000009" class="edge">
+<title>Node54&#45;&gt;Node9</title>
+<g id="a_edge17_Node000054_Node000009"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M202.76,-26.95C214.92,-25.41 228.32,-23.71 241.22,-22.08"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="241.95,-25.51 251.43,-20.78 241.07,-18.57 241.95,-25.51"/>
 </a>

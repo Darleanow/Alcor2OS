@@ -1,0 +1,16 @@
+<map id="sys_futex_wake_address" name="sys_futex_wake_address">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,80,189,105"/>
+<area shape="rect" id="Node000002" href="$sys__misc_8c.html#a728f404e37f7caa2842ea7bea366b61e" title=" " alt="" coords="243,55,352,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="189,78,229,73,229,79,190,84"/>
+<area shape="rect" id="Node000013" href="$sys__misc_8c.html#a5c861eace4b8c156047d774a9e28809b" title=" " alt="" coords="237,104,357,129"/>
+<area shape="poly" id="edge7_Node000001_Node000013" title=" " alt="" coords="190,101,224,105,223,110,190,106"/>
+<area shape="rect" id="Node000003" href="$vmm_8c.html#a79058902336b9774ccdf1efa90360b18" title="Translate virtual address to physical address in current address space." alt="" coords="405,55,528,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="352,65,391,65,391,70,352,70"/>
+<area shape="rect" id="Node000004" href="$cpu_8c.html#ad54396d8de90b403e89f908d3ea11421" title="Get the current CR3 (PML4) value." alt="" coords="581,5,689,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="510,52,577,32,578,37,512,57"/>
+<area shape="rect" id="Node000005" href="$vmm_8c.html#a9edcd8664adaa1d5febbd974756ca760" title="Get or create next page table level." alt="" coords="576,55,695,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="528,65,562,65,562,70,528,70"/>
+<area shape="rect" id="Node000008" href="$vmm_8h.html#acfde1af0ea5a7f8a4a36bf179efeeab8" title="Convert physical address to virtual (HHDM)." alt="" coords="743,80,845,105"/>
+<area shape="poly" id="edge6_Node000003_Node000008" title=" " alt="" coords="515,77,576,89,656,94,729,93,729,98,655,99,576,94,514,83"/>
+<area shape="poly" id="edge5_Node000005_Node000008" title=" " alt="" coords="695,74,729,80,728,85,694,79"/>
+</map>

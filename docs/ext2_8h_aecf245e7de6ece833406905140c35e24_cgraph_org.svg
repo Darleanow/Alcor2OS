@@ -152,55 +152,55 @@
 </a>
 </g>
 </g>
-<!-- Node44 -->
-<g id="Node000044" class="node">
-<title>Node44</title>
-<g id="a_Node000044"><a xlink:href="path_8c.html#aafde89a77c03337dd6c31bf0fb23a814" target="_top" xlink:title="Advance *p past one path component into component.">
+<!-- Node45 -->
+<g id="Node000045" class="node">
+<title>Node45</title>
+<g id="a_Node000045"><a xlink:href="path_8c.html#aafde89a77c03337dd6c31bf0fb23a814" target="_top" xlink:title="Advance *p past one path component into component.">
 <polygon fill="white" stroke="#666666" points="521,-170 390,-170 390,-151 521,-151 521,-170"/>
 <text text-anchor="middle" x="455.5" y="-158" font-family="Helvetica,sans-Serif" font-size="10.00">parse_path_component</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node44 -->
-<g id="edge12_Node000007_Node000044" class="edge">
-<title>Node7&#45;&gt;Node44</title>
-<g id="a_edge12_Node000007_Node000044"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node45 -->
+<g id="edge12_Node000007_Node000045" class="edge">
+<title>Node7&#45;&gt;Node45</title>
+<g id="a_edge12_Node000007_Node000045"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M338.67,-133.03C358.7,-137.78 383.12,-143.57 404.37,-148.61"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="403.65,-152.04 414.19,-150.94 405.27,-145.23 403.65,-152.04"/>
-</a>
-</g>
-</g>
-<!-- Node45 -->
-<g id="Node000045" class="node">
-<title>Node45</title>
-<g id="a_Node000045"><a xlink:href="inode_8c.html#aba1cf116b95090ec043930c6efaa8dce" target="_top" xlink:title="Load on&#45;disk inode ino into the caller&#45;provided inode.">
-<polygon fill="#fff0f0" stroke="red" points="628,-38 557,-38 557,-19 628,-19 628,-38"/>
-<text text-anchor="middle" x="592.5" y="-26" font-family="Helvetica,sans-Serif" font-size="10.00">read_inode</text>
-</a>
-</g>
-</g>
-<!-- Node7&#45;&gt;Node45 -->
-<g id="edge13_Node000007_Node000045" class="edge">
-<title>Node7&#45;&gt;Node45</title>
-<g id="a_edge13_Node000007_Node000045"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M327.94,-113.96C381.03,-96.74 492.81,-60.5 552.3,-41.21"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="553.65,-44.45 562.08,-38.04 551.49,-37.79 553.65,-44.45"/>
 </a>
 </g>
 </g>
 <!-- Node46 -->
 <g id="Node000046" class="node">
 <title>Node46</title>
-<g id="a_Node000046"><a xlink:href="path_8c.html#a668589c43a9199cc39eff8bb62e9143b" target="_top" xlink:title="Look up component inside current_inode and advance the cursor to the resolved inode.">
+<g id="a_Node000046"><a xlink:href="inode_8c.html#aba1cf116b95090ec043930c6efaa8dce" target="_top" xlink:title="Load on&#45;disk inode ino into the caller&#45;provided inode.">
+<polygon fill="#fff0f0" stroke="red" points="628,-38 557,-38 557,-19 628,-19 628,-38"/>
+<text text-anchor="middle" x="592.5" y="-26" font-family="Helvetica,sans-Serif" font-size="10.00">read_inode</text>
+</a>
+</g>
+</g>
+<!-- Node7&#45;&gt;Node46 -->
+<g id="edge13_Node000007_Node000046" class="edge">
+<title>Node7&#45;&gt;Node46</title>
+<g id="a_edge13_Node000007_Node000046"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M327.94,-113.96C381.03,-96.74 492.81,-60.5 552.3,-41.21"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="553.65,-44.45 562.08,-38.04 551.49,-37.79 553.65,-44.45"/>
+</a>
+</g>
+</g>
+<!-- Node47 -->
+<g id="Node000047" class="node">
+<title>Node47</title>
+<g id="a_Node000047"><a xlink:href="path_8c.html#a668589c43a9199cc39eff8bb62e9143b" target="_top" xlink:title="Look up component inside current_inode and advance the cursor to the resolved inode.">
 <polygon fill="#fff0f0" stroke="red" points="517,-19 394,-19 394,0 517,0 517,-19"/>
 <text text-anchor="middle" x="455.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">walk_one_component</text>
 </a>
 </g>
 </g>
-<!-- Node7&#45;&gt;Node46 -->
-<g id="edge14_Node000007_Node000046" class="edge">
-<title>Node7&#45;&gt;Node46</title>
-<g id="a_edge14_Node000007_Node000046"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node47 -->
+<g id="edge14_Node000007_Node000047" class="edge">
+<title>Node7&#45;&gt;Node47</title>
+<g id="a_edge14_Node000007_Node000047"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M306.03,-113.74C320.48,-95.61 353.91,-56.47 390,-33.5 396.45,-29.4 403.69,-25.85 410.94,-22.83"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="412.69,-25.91 420.75,-19.04 410.16,-19.38 412.69,-25.91"/>
 </a>
@@ -233,10 +233,10 @@
 </a>
 </g>
 </g>
-<!-- Node46&#45;&gt;Node45 -->
-<g id="edge15_Node000046_Node000045" class="edge">
-<title>Node46&#45;&gt;Node45</title>
-<g id="a_edge15_Node000046_Node000045"><a xlink:title=" ">
+<!-- Node47&#45;&gt;Node46 -->
+<g id="edge15_Node000047_Node000046" class="edge">
+<title>Node47&#45;&gt;Node46</title>
+<g id="a_edge15_Node000047_Node000046"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M517.29,-18.06C527.26,-19.46 537.43,-20.89 546.91,-22.22"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="546.5,-25.7 556.89,-23.63 547.47,-18.77 546.5,-25.7"/>
 </a>

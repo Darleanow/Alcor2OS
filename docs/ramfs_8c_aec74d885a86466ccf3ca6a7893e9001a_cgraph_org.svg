@@ -75,7 +75,7 @@
 <g id="Node000014" class="node">
 <title>Node14</title>
 <g id="a_Node000014"><a xlink:href="kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" target="_top" xlink:title="Zero&#45;fill a memory region.">
-<polygon fill="white" stroke="#666666" points="288,-19 244,-19 244,0 288,0 288,-19"/>
+<polygon fill="#fff0f0" stroke="red" points="288,-19 244,-19 244,0 288,0 288,-19"/>
 <text text-anchor="middle" x="266" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">kzero</text>
 </a>
 </g>
@@ -125,19 +125,19 @@
 </a>
 </g>
 </g>
-<!-- Node18 -->
-<g id="Node000018" class="node">
-<title>Node18</title>
-<g id="a_Node000018"><a xlink:href="heap_8c.html#a15c68711db9e68012ef973207327d37e" target="_top" xlink:title="Split block if remaining space is sufficient.">
+<!-- Node19 -->
+<g id="Node000019" class="node">
+<title>Node19</title>
+<g id="a_Node000019"><a xlink:href="heap_8c.html#a15c68711db9e68012ef973207327d37e" target="_top" xlink:title="Split block if remaining space is sufficient.">
 <polygon fill="white" stroke="#666666" points="410,-19 341,-19 341,0 410,0 410,-19"/>
 <text text-anchor="middle" x="375.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">split_block</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node18 -->
-<g id="edge6_Node000004_Node000018" class="edge">
-<title>Node4&#45;&gt;Node18</title>
-<g id="a_edge6_Node000004_Node000018"><a xlink:title=" ">
+<!-- Node4&#45;&gt;Node19 -->
+<g id="edge6_Node000004_Node000019" class="edge">
+<title>Node4&#45;&gt;Node19</title>
+<g id="a_edge6_Node000004_Node000019"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M294.13,-37.16C307.17,-32.68 323,-27.23 337.16,-22.35"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="338.32,-25.66 346.63,-19.09 336.04,-19.04 338.32,-25.66"/>
 </a>

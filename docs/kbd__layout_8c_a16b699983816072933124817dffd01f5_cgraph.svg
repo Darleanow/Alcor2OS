@@ -117,19 +117,19 @@ var sectionId = 'dynsection-38';
 </a>
 </g>
 </g>
-<!-- Node68 -->
-<g id="Node000068" class="node">
-<title>Node68</title>
-<g id="a_Node000068"><a xlink:href="api_8c.html#af6749d9339bf3beb3f2a7d2dfbcf686d" target="_top" xlink:title="Feed len bytes through the ANSI/UTF&#45;8 parser without flushing.">
+<!-- Node69 -->
+<g id="Node000069" class="node">
+<title>Node69</title>
+<g id="a_Node000069"><a xlink:href="api_8c.html#af6749d9339bf3beb3f2a7d2dfbcf686d" target="_top" xlink:title="Feed len bytes through the ANSI/UTF&#45;8 parser without flushing.">
 <polygon fill="white" stroke="#666666" points="388.5,-38 266.5,-38 266.5,-19 388.5,-19 388.5,-38"/>
 <text text-anchor="middle" x="327.5" y="-26" font-family="Helvetica,sans-Serif" font-size="10.00">fb_console_write_raw</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node68 -->
-<g id="edge9_Node000002_Node000068" class="edge">
-<title>Node2&#45;&gt;Node68</title>
-<g id="a_edge9_Node000002_Node000068"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node69 -->
+<g id="edge9_Node000002_Node000069" class="edge">
+<title>Node2&#45;&gt;Node69</title>
+<g id="a_edge9_Node000002_Node000069"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M203.45,-73.92C227.74,-64.96 264.21,-51.49 291.14,-41.55"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="292.42,-44.81 300.59,-38.06 290,-38.24 292.42,-44.81"/>
 </a>
@@ -208,37 +208,37 @@ var sectionId = 'dynsection-38';
 </a>
 </g>
 </g>
-<!-- Node61 -->
-<g id="Node000061" class="node">
-<title>Node61</title>
-<g id="a_Node000061"><a xlink:href="scrollback_8c.html#a5eb39721ae7c9e68a54d078fc0fa6033" target="_top" xlink:title="Drain the pending&#45;scroll counter: copies pixels up in one MMIO blit and marks the freshly exposed row...">
+<!-- Node62 -->
+<g id="Node000062" class="node">
+<title>Node62</title>
+<g id="a_Node000062"><a xlink:href="scrollback_8c.html#a5eb39721ae7c9e68a54d078fc0fa6033" target="_top" xlink:title="Drain the pending&#45;scroll counter: copies pixels up in one MMIO blit and marks the freshly exposed row...">
 <polygon fill="#fff0f0" stroke="red" points="545,-56 429,-56 429,-37 545,-37 545,-56"/>
 <text text-anchor="middle" x="487" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">flush_pending_scroll</text>
 </a>
 </g>
 </g>
-<!-- Node6&#45;&gt;Node61 -->
-<g id="edge8_Node000006_Node000061" class="edge">
-<title>Node6&#45;&gt;Node61</title>
-<g id="a_edge8_Node000006_Node000061"><a xlink:title=" ">
+<!-- Node6&#45;&gt;Node62 -->
+<g id="edge8_Node000006_Node000062" class="edge">
+<title>Node6&#45;&gt;Node62</title>
+<g id="a_edge8_Node000006_Node000062"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M369.06,-73.97C389.28,-69.22 413.94,-63.43 435.38,-58.39"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="436.37,-61.75 445.3,-56.06 434.77,-54.94 436.37,-61.75"/>
 </a>
 </g>
 </g>
-<!-- Node69 -->
-<g id="Node000069" class="node">
-<title>Node69</title>
-<g id="a_Node000069"><a xlink:href="ansi_8c.html#aed57f05021fc0a714155c4f892ef5cee" target="_top" xlink:title="Top&#45;level byte sink: drive the ESC/CSI state machine, fall through to UTF&#45;8 on plain bytes.">
+<!-- Node70 -->
+<g id="Node000070" class="node">
+<title>Node70</title>
+<g id="a_Node000070"><a xlink:href="ansi_8c.html#aed57f05021fc0a714155c4f892ef5cee" target="_top" xlink:title="Top&#45;level byte sink: drive the ESC/CSI state machine, fall through to UTF&#45;8 on plain bytes.">
 <polygon fill="#fff0f0" stroke="red" points="519.5,-19 454.5,-19 454.5,0 519.5,0 519.5,-19"/>
 <text text-anchor="middle" x="487" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">feed_byte</text>
 </a>
 </g>
 </g>
-<!-- Node68&#45;&gt;Node69 -->
-<g id="edge10_Node000068_Node000069" class="edge">
-<title>Node68&#45;&gt;Node69</title>
-<g id="a_edge10_Node000068_Node000069"><a xlink:title=" ">
+<!-- Node69&#45;&gt;Node70 -->
+<g id="edge10_Node000069_Node000070" class="edge">
+<title>Node69&#45;&gt;Node70</title>
+<g id="a_edge10_Node000069_Node000070"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M388.94,-21.21C407.33,-18.99 427.14,-16.6 444.03,-14.56"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="444.62,-18.02 454.13,-13.34 443.78,-11.07 444.62,-18.02"/>
 </a>

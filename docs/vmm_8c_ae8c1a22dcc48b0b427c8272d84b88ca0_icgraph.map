@@ -1,44 +1,51 @@
 <map id="vmm_is_user_ptr" name="vmm_is_user_ptr">
-<area shape="rect" id="Node000001" title="Check if a pointer is in user space." alt="" coords="509,266,644,291"/>
-<area shape="rect" id="Node000002" href="$sys__proc_8c.html#abb73ea77ef1d8ed5f068ab9d52210cb6" title="Duplicate the calling process (clone)." alt="" coords="366,216,453,242"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="519,264,452,244,454,239,521,259"/>
-<area shape="rect" id="Node000003" href="$sys__fs_8c.html#a2b62b386a750a6392a02d67953da3095" title="Return true if ptr is a valid, non&#45;NULL user&#45;space pointer." alt="" coords="357,266,461,291"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="496,281,461,281,461,276,496,276"/>
-<area shape="rect" id="Node000018" href="$sys__proc_8c.html#a2b62b386a750a6392a02d67953da3095" title="Return true if ptr is a valid, non&#45;NULL user&#45;space pointer." alt="" coords="357,539,461,564"/>
-<area shape="poly" id="edge19_Node000001_Node000018" title=" " alt="" coords="563,304,421,540,416,537,558,301"/>
-<area shape="rect" id="Node000004" href="$sys__fs_8c.html#ac00f75dace7b43d7bc9d163cc7c4324e" title="Check that path exists and is accessible; always grants access." alt="" coords="195,92,289,118"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="361,260,355,255,343,238,336,222,332,191,327,160,320,146,308,131,288,118,291,114,311,127,324,143,332,159,337,190,342,220,348,236,359,251,364,256"/>
-<area shape="rect" id="Node000005" href="$sys__fs_8c.html#a843f0a3368fbde4eda4f696b3ee1dba4" title="faccessat &#45; only AT_FDCWD and absolute paths are supported." alt="" coords="9,43,123,68"/>
-<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="359,259,355,255,338,224,332,194,333,164,337,135,340,108,339,81,329,56,308,32,283,18,255,10,225,8,195,11,138,27,93,45,91,40,136,21,194,6,225,3,256,5,285,13,311,28,334,53,344,80,345,108,342,136,338,164,337,193,343,222,360,251,363,256"/>
-<area shape="rect" id="Node000006" href="$sys__fs_8c.html#a1ea573c06e1dcfab3525cc896f1209e5" title="Change the calling process&#39;s working directory to path." alt="" coords="201,191,283,216"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="369,262,356,255,308,230,280,219,282,214,310,225,359,251,371,257"/>
-<area shape="rect" id="Node000007" href="$sys__fs_8c.html#ab0692f7c0eb184a9c883778b8ee656cc" title="Create a directory at pathname." alt="" coords="197,240,287,266"/>
-<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="343,271,287,262,287,257,344,266"/>
-<area shape="rect" id="Node000008" href="$sys__fs_8c.html#a909349d198ccea749d6af7dff2d464e4" title="newfstatat &#45; supports AT_FDCWD and absolute paths only." alt="" coords="5,242,127,267"/>
-<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="344,284,263,285,174,280,117,270,118,264,175,274,263,279,344,279"/>
-<area shape="rect" id="Node000009" href="$sys__fs_8c.html#adcd3dedc92d59bac3e8a22803f6d7b8e" title="Open or create a file and return a file descriptor." alt="" coords="201,342,283,367"/>
-<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="369,299,272,344,270,339,367,294"/>
-<area shape="rect" id="Node000012" href="$sys__fs_8c.html#ac1729b5f524e554c1ba82a19a6aeae05" title="Read the target of a symbolic link at path into buf." alt="" coords="190,391,294,416"/>
-<area shape="poly" id="edge12_Node000003_Node000012" title=" " alt="" coords="392,303,357,342,311,381,286,393,283,389,308,376,353,338,388,300"/>
-<area shape="rect" id="Node000013" href="$sys__fs_8c.html#a72c1d42f6a448e08ff4ec4ddf6b1a4e3" title="Rename oldpath to newpath, copying across mount points if necessary." alt="" coords="191,440,293,466"/>
-<area shape="poly" id="edge13_Node000003_Node000013" title=" " alt="" coords="400,305,366,367,341,400,311,430,289,443,287,438,308,426,337,397,361,364,395,302"/>
-<area shape="rect" id="Node000014" href="$sys__fs_8c.html#afd8c8e519c3b13da94fe0224b3cf8a32" title="Remove the empty directory at pathname." alt="" coords="199,490,285,515"/>
-<area shape="poly" id="edge14_Node000003_Node000014" title=" " alt="" coords="404,305,392,343,373,390,347,437,311,479,287,494,284,489,308,475,342,434,369,387,387,342,399,304"/>
-<area shape="rect" id="Node000015" href="$sys__fs_8c.html#afbc7a2f99ef9ba83389499b8a65e4e3b" title="Stat the node at path into a POSIX stat buffer." alt="" coords="204,142,280,167"/>
-<area shape="poly" id="edge15_Node000003_Node000015" title=" " alt="" coords="362,260,355,255,339,235,331,216,323,198,308,180,279,165,281,161,311,176,328,195,336,214,344,232,359,251,365,256"/>
-<area shape="rect" id="Node000017" href="$sys__fs_8c.html#adad566d662cfea8d303bb495215855e3" title="Delete the file at pathname." alt="" coords="197,43,287,68"/>
-<area shape="poly" id="edge18_Node000003_Node000017" title=" " alt="" coords="360,259,355,255,340,231,333,209,332,165,330,123,323,103,307,82,286,67,289,63,311,78,327,100,335,122,337,165,339,208,345,229,359,251,363,256"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="182,91,112,71,113,66,184,86"/>
-<area shape="rect" id="Node000010" href="$sys__fs_8c.html#a67491e3dcf3e348a1a1ea5caf62d69ed" title="Create or truncate a file at pathname (open with O_WRONLY|O_CREAT|O_TRUNC)." alt="" coords="24,367,108,392"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="187,365,109,376,108,371,187,360"/>
-<area shape="rect" id="Node000011" href="$sys__fs_8c.html#aeff2bd471d7083f3d78c590694c15fe6" title="openat &#45; only AT_FDCWD is supported; delegates to sys_open." alt="" coords="18,318,114,343"/>
-<area shape="poly" id="edge11_Node000009_Node000011" title=" " alt="" coords="187,350,114,339,114,334,188,344"/>
-<area shape="poly" id="edge17_Node000015_Node000008" title=" " alt="" coords="193,173,176,181,124,213,84,244,81,239,121,209,173,176,190,168"/>
-<area shape="rect" id="Node000016" href="$sys__fs_8c.html#a6762c1aef55f2a7cb052e3cb2e758f03" title="lstat &#45; no symlink resolution in VFS yet; identical to stat." alt="" coords="26,142,106,167"/>
-<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="191,157,106,157,106,152,191,152"/>
-<area shape="rect" id="Node000019" href="$sys__proc_8c.html#acf40044c5e098f736e0e2f32a76717ed" title="Copy a null&#45;terminated user&#45;space string vector into kernel storage." alt="" coords="175,539,309,564"/>
-<area shape="poly" id="edge20_Node000018_Node000019" title=" " alt="" coords="344,554,309,554,309,549,344,549"/>
-<area shape="rect" id="Node000020" href="$sys__proc_8c.html#a827b355acd43667b34b4d1db5377be4d" title="Replace the calling process image with a new ELF at pathname." alt="" coords="17,564,115,590"/>
-<area shape="poly" id="edge22_Node000018_Node000020" title=" " alt="" coords="356,570,310,580,205,586,115,583,115,578,205,580,309,574,355,565"/>
-<area shape="poly" id="edge21_Node000019_Node000020" title=" " alt="" coords="162,566,115,573,114,567,161,561"/>
+<area shape="rect" id="Node000001" title="Check if a pointer is in user space." alt="" coords="529,580,664,605"/>
+<area shape="rect" id="Node000002" href="$sys__proc_8c.html#abb73ea77ef1d8ed5f068ab9d52210cb6" title="Duplicate the calling process (clone)." alt="" coords="23,555,109,580"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="515,592,109,572,110,567,516,586"/>
+<area shape="rect" id="Node000003" href="$sys__fs_8c.html#a2b62b386a750a6392a02d67953da3095" title="Return true if ptr is a valid, non&#45;NULL user&#45;space pointer." alt="" coords="367,280,471,305"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="579,569,426,307,430,304,583,567"/>
+<area shape="rect" id="Node000018" href="$sys__proc_8c.html#a2b62b386a750a6392a02d67953da3095" title="Return true if ptr is a valid, non&#45;NULL user&#45;space pointer." alt="" coords="367,656,471,681"/>
+<area shape="poly" id="edge19_Node000001_Node000018" title=" " alt="" coords="556,613,482,646,453,658,451,653,480,641,553,609"/>
+<area shape="rect" id="Node000021" href="$proc_8c.html#a51be5d455a88417d0f6b53890a4b1f19" title=" " alt="" coords="357,605,481,631"/>
+<area shape="poly" id="edge23_Node000001_Node000021" title=" " alt="" coords="516,607,482,612,481,607,516,602"/>
+<area shape="rect" id="Node000004" href="$sys__fs_8c.html#ac00f75dace7b43d7bc9d163cc7c4324e" title="Check that path exists and is accessible; always grants access." alt="" coords="195,255,289,280"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="353,286,290,277,290,271,354,281"/>
+<area shape="rect" id="Node000005" href="$sys__fs_8c.html#a843f0a3368fbde4eda4f696b3ee1dba4" title="faccessat &#45; only AT_FDCWD and absolute paths are supported." alt="" coords="9,280,123,305"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="353,295,123,295,123,290,353,290"/>
+<area shape="rect" id="Node000006" href="$sys__fs_8c.html#a1ea573c06e1dcfab3525cc896f1209e5" title="Change the calling process&#39;s working directory to path." alt="" coords="201,356,283,381"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="377,313,274,358,272,353,375,308"/>
+<area shape="rect" id="Node000007" href="$sys__fs_8c.html#ab0692f7c0eb184a9c883778b8ee656cc" title="Create a directory at pathname." alt="" coords="197,405,287,431"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="400,318,361,357,311,395,285,408,282,403,308,390,357,353,396,314"/>
+<area shape="rect" id="Node000008" href="$sys__fs_8c.html#a909349d198ccea749d6af7dff2d464e4" title="newfstatat &#45; supports AT_FDCWD and absolute paths only." alt="" coords="5,105,127,131"/>
+<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="396,271,358,232,308,195,273,180,223,163,117,133,119,128,225,158,275,175,311,190,361,228,400,267"/>
+<area shape="rect" id="Node000009" href="$sys__fs_8c.html#adcd3dedc92d59bac3e8a22803f6d7b8e" title="Open or create a file and return a file descriptor." alt="" coords="201,455,283,480"/>
+<area shape="poly" id="edge9_Node000003_Node000009" title=" " alt="" coords="408,319,370,381,343,414,311,444,285,458,282,454,308,440,339,411,366,378,404,316"/>
+<area shape="rect" id="Node000012" href="$sys__fs_8c.html#ac1729b5f524e554c1ba82a19a6aeae05" title="Read the target of a symbolic link at path into buf." alt="" coords="190,504,294,529"/>
+<area shape="poly" id="edge12_Node000003_Node000012" title=" " alt="" coords="413,320,399,358,378,404,348,452,311,493,291,506,288,502,308,489,344,448,373,402,394,356,408,318"/>
+<area shape="rect" id="Node000013" href="$sys__fs_8c.html#a72c1d42f6a448e08ff4ec4ddf6b1a4e3" title="Rename oldpath to newpath, copying across mount points if necessary." alt="" coords="191,55,293,80"/>
+<area shape="poly" id="edge13_Node000003_Node000013" title=" " alt="" coords="408,267,395,229,374,182,345,135,308,93,290,82,293,78,311,89,349,132,378,180,400,227,413,266"/>
+<area shape="rect" id="Node000014" href="$sys__fs_8c.html#afd8c8e519c3b13da94fe0224b3cf8a32" title="Remove the empty directory at pathname." alt="" coords="199,104,285,129"/>
+<area shape="poly" id="edge14_Node000003_Node000014" title=" " alt="" coords="402,270,364,211,337,179,308,151,276,132,279,127,311,147,341,176,368,208,407,267"/>
+<area shape="rect" id="Node000015" href="$sys__fs_8c.html#afbc7a2f99ef9ba83389499b8a65e4e3b" title="Stat the node at path into a POSIX stat buffer." alt="" coords="204,5,280,31"/>
+<area shape="poly" id="edge15_Node000003_Node000015" title=" " alt="" coords="411,267,400,219,380,160,350,98,330,69,308,44,279,28,281,23,311,40,335,66,355,95,385,158,405,218,416,265"/>
+<area shape="rect" id="Node000017" href="$sys__fs_8c.html#adad566d662cfea8d303bb495215855e3" title="Delete the file at pathname." alt="" coords="197,205,287,231"/>
+<area shape="poly" id="edge18_Node000003_Node000017" title=" " alt="" coords="379,277,308,244,279,233,281,228,310,240,381,272"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="181,279,124,287,123,282,181,273"/>
+<area shape="rect" id="Node000010" href="$sys__fs_8c.html#a67491e3dcf3e348a1a1ea5caf62d69ed" title="Create or truncate a file at pathname (open with O_WRONLY|O_CREAT|O_TRUNC)." alt="" coords="24,480,108,505"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="187,478,109,489,108,484,187,473"/>
+<area shape="rect" id="Node000011" href="$sys__fs_8c.html#aeff2bd471d7083f3d78c590694c15fe6" title="openat &#45; only AT_FDCWD is supported; delegates to sys_open." alt="" coords="18,431,114,456"/>
+<area shape="poly" id="edge11_Node000009_Node000011" title=" " alt="" coords="187,463,114,452,114,447,188,457"/>
+<area shape="poly" id="edge17_Node000015_Node000008" title=" " alt="" coords="193,37,176,44,124,77,84,107,81,103,121,72,173,40,190,32"/>
+<area shape="rect" id="Node000016" href="$sys__fs_8c.html#a6762c1aef55f2a7cb052e3cb2e758f03" title="lstat &#45; no symlink resolution in VFS yet; identical to stat." alt="" coords="26,5,106,31"/>
+<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="191,21,106,21,106,15,191,15"/>
+<area shape="rect" id="Node000019" href="$sys__proc_8c.html#acf40044c5e098f736e0e2f32a76717ed" title="Copy a null&#45;terminated user&#45;space string vector into kernel storage." alt="" coords="175,707,309,732"/>
+<area shape="poly" id="edge20_Node000018_Node000019" title=" " alt="" coords="362,688,288,709,287,704,360,683"/>
+<area shape="rect" id="Node000020" href="$sys__proc_8c.html#a827b355acd43667b34b4d1db5377be4d" title="Replace the calling process image with a new ELF at pathname." alt="" coords="17,681,115,707"/>
+<area shape="poly" id="edge22_Node000018_Node000020" title=" " alt="" coords="354,676,115,693,115,688,353,671"/>
+<area shape="poly" id="edge21_Node000019_Node000020" title=" " alt="" coords="161,710,114,704,115,698,162,705"/>
+<area shape="rect" id="Node000022" href="$proc_8c.html#a7c40b6ae57090e6129b798be475c9a28" title="Clone the task like fork, but the child resumes with user RSP child_stack when non&#45;zero (musl posix_s..." alt="" coords="196,605,288,631"/>
+<area shape="poly" id="edge24_Node000021_Node000022" title=" " alt="" coords="343,621,288,621,288,615,343,615"/>
+<area shape="poly" id="edge26_Node000022_Node000002" title=" " alt="" coords="183,604,109,582,111,577,185,599"/>
+<area shape="rect" id="Node000023" href="$proc_8c.html#a343bbb181246db8a2491f82d14f9d26e" title="Fork the current process." alt="" coords="25,605,107,631"/>
+<area shape="poly" id="edge25_Node000022_Node000023" title=" " alt="" coords="182,621,107,621,107,615,182,615"/>
 </map>

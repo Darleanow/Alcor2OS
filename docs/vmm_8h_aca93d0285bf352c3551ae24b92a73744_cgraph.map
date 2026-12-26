@@ -10,8 +10,8 @@
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="126,208,256,301,275,313,272,318,253,306,123,212"/>
 <area shape="rect" id="Node000010" href="$vmm_8c.html#ab321838b3005bc8babeab2f24daeb3d2" title="Create a new address space (PML4) for a process." alt="" coords="413,207,576,247"/>
 <area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="207,202,400,217,400,223,207,207"/>
-<area shape="rect" id="Node000012" href="$vmm_8c.html#a8558a335feee5b72f59e28085c1716d7" title="Map a page in a specific address space." alt="" coords="255,157,365,183"/>
-<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="203,181,241,176,242,182,204,187"/>
+<area shape="rect" id="Node000013" href="$vmm_8c.html#a8558a335feee5b72f59e28085c1716d7" title="Map a page in a specific address space." alt="" coords="255,157,365,183"/>
+<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="203,181,241,176,242,182,204,187"/>
 <area shape="rect" id="Node000004" href="$vmm_8c.html#ab76ee5d33dce15d1c5c60ba558dffd77" title="Get the higher&#45;half direct map offset." alt="" coords="775,132,903,157"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="727,142,760,142,760,147,727,147"/>
 <area shape="rect" id="Node000006" href="$pmm_8c.html#aaed7a89cb2264555f10bf9e03b06676e" title="Mark page as allocated in bitmap." alt="" coords="791,267,886,292"/>
@@ -21,14 +21,16 @@
 <area shape="poly" id="edge9_Node000008_Node000007" title=" " alt="" coords="353,345,414,358,512,366,610,366,774,358,775,363,611,372,512,371,413,363,352,351"/>
 <area shape="rect" id="Node000009" href="$pmm_8c.html#a78d3f361acde9530698abc462b604bd1" title="Mark page as free in bitmap." alt="" coords="441,323,548,348"/>
 <area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="355,333,428,333,428,338,355,338"/>
-<area shape="poly" id="edge12_Node000010_Node000003" title=" " alt="" coords="547,205,575,193,638,161,640,166,577,198,549,210"/>
-<area shape="poly" id="edge13_Node000010_Node000005" title=" " alt="" coords="566,245,618,260,617,265,564,250"/>
+<area shape="poly" id="edge13_Node000010_Node000003" title=" " alt="" coords="547,205,575,193,638,161,640,166,577,198,549,210"/>
+<area shape="poly" id="edge14_Node000010_Node000005" title=" " alt="" coords="566,245,618,260,617,265,564,250"/>
 <area shape="rect" id="Node000011" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero&#45;fill a memory region." alt="" coords="646,211,705,236"/>
 <area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="576,223,632,222,632,227,576,228"/>
-<area shape="poly" id="edge19_Node000012_Node000003" title=" " alt="" coords="352,155,413,142,517,136,610,138,610,143,517,141,414,147,353,160"/>
-<area shape="rect" id="Node000013" href="$vmm_8c.html#a9edcd8664adaa1d5febbd974756ca760" title="Get or create next page table level." alt="" coords="435,157,554,183"/>
-<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="365,167,422,167,422,173,365,173"/>
-<area shape="poly" id="edge17_Node000013_Node000003" title=" " alt="" coords="554,159,610,151,611,156,555,164"/>
-<area shape="poly" id="edge18_Node000013_Node000005" title=" " alt="" coords="551,180,577,193,593,206,603,219,612,232,626,247,640,257,637,261,622,251,608,236,599,222,589,210,575,198,549,185"/>
-<area shape="poly" id="edge16_Node000013_Node000011" title=" " alt="" coords="539,180,633,208,632,213,538,185"/>
+<area shape="rect" id="Node000012" href="$kstdlib_8c.html#a53f4ad004ca51ec3d2aa9dbe906a23c0" title="Fill memory with a byte value." alt="" coords="797,211,881,236"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="705,221,783,221,783,226,705,226"/>
+<area shape="poly" id="edge20_Node000013_Node000003" title=" " alt="" coords="352,155,413,142,517,136,610,138,610,143,517,141,414,147,353,160"/>
+<area shape="rect" id="Node000014" href="$vmm_8c.html#a9edcd8664adaa1d5febbd974756ca760" title="Get or create next page table level." alt="" coords="435,157,554,183"/>
+<area shape="poly" id="edge16_Node000013_Node000014" title=" " alt="" coords="365,167,422,167,422,173,365,173"/>
+<area shape="poly" id="edge18_Node000014_Node000003" title=" " alt="" coords="554,159,610,151,611,156,555,164"/>
+<area shape="poly" id="edge19_Node000014_Node000005" title=" " alt="" coords="551,180,577,193,593,206,603,219,612,232,626,247,640,257,637,261,622,251,608,236,599,222,589,210,575,198,549,185"/>
+<area shape="poly" id="edge17_Node000014_Node000011" title=" " alt="" coords="539,180,633,208,632,213,538,185"/>
 </map>

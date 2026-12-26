@@ -1,6 +1,6 @@
 var searchData=
 [
-  ['offset_0',['offset',['../structvfs__oft__entry__t.html#a52803584c65d288cee41c5317a75d2d2',1,'vfs_oft_entry_t::offset'],['../structlimine__hhdm__response.html#abb59f15d262790e5cb65508f1c2d08a5',1,'limine_hhdm_response::offset']]],
+  ['offset_0',['offset',['../structcache__entry.html#a3c1a49fc450e35873c52ff5559bea219',1,'cache_entry::offset'],['../structvfs__oft__entry__t.html#a52803584c65d288cee41c5317a75d2d2',1,'vfs_oft_entry_t::offset'],['../structlimine__hhdm__response.html#abb59f15d262790e5cb65508f1c2d08a5',1,'limine_hhdm_response::offset']]],
   ['offset_5fhigh_1',['offset_high',['../structPACKED.html#ab80df2f3a96727184c72c871ab14ac92',1,'PACKED']]],
   ['offset_5flow_2',['offset_low',['../structPACKED.html#ad598afd90eaba0c36782a18a9254c6a6',1,'PACKED']]],
   ['offset_5fmid_3',['offset_mid',['../structPACKED.html#a9d92a7bd9576b1bd9ed83f9d65d83ca9',1,'PACKED']]],

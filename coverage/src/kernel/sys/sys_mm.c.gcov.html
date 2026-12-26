@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-26 15:35:44</td>
+            <td class="headerValue">2026-12-26 18:47:06</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">100.0&nbsp;%</td>
@@ -188,7 +188,7 @@
 <span id="L110"><span class="lineNum">     110</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 16 times"> + </span>]:<span class="tlaGNC">          17 :   if(length == 0)</span></span>
 <span id="L111"><span class="lineNum">     111</span>                 :<span class="tlaGNC">           1 :     return -EINVAL;</span></span>
 <span id="L112"><span class="lineNum">     112</span>                 :             : </span>
-<span id="L113"><span class="lineNum">     113</span>                 :<span class="tlaGNC">          16 :   proc_t *p = proc_current();</span></span>
+<span id="L113"><span class="lineNum">     113</span>                 :<span class="tlaGNC">          16 :   proc_t *p = proc_leader(proc_current());</span></span>
 <span id="L114"><span class="lineNum">     114</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 15 times"> + </span>]:<span class="tlaGNC">          16 :   if(!p)</span></span>
 <span id="L115"><span class="lineNum">     115</span>                 :<span class="tlaGNC">           1 :     return -ENOMEM;</span></span>
 <span id="L116"><span class="lineNum">     116</span>                 :             : </span>
@@ -283,7 +283,7 @@
 <span id="L205"><span class="lineNum">     205</span>                 :<span class="tlaGNC">           5 :   (void)a5;</span></span>
 <span id="L206"><span class="lineNum">     206</span>                 :<span class="tlaGNC">           5 :   (void)a6;</span></span>
 <span id="L207"><span class="lineNum">     207</span>                 :             : </span>
-<span id="L208"><span class="lineNum">     208</span>                 :<span class="tlaGNC">           5 :   proc_t *p = proc_current();</span></span>
+<span id="L208"><span class="lineNum">     208</span>                 :<span class="tlaGNC">           5 :   proc_t *p = proc_leader(proc_current());</span></span>
 <span id="L209"><span class="lineNum">     209</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">           5 :   if(!p)</span></span>
 <span id="L210"><span class="lineNum">     210</span>                 :<span class="tlaGNC">           1 :     return 0;</span></span>
 <span id="L211"><span class="lineNum">     211</span>                 :             : </span>

@@ -1,5 +1,5 @@
 <map id="setup_prdt" name="setup_prdt">
-<area shape="rect" id="Node000001" title="Load PRDT with a single bounce&#45;buffer entry." alt="" coords="484,31,575,56"/>
+<area shape="rect" id="Node000001" title="Describe the bounce buffer without crossing a 64 KiB PRD boundary." alt="" coords="484,31,575,56"/>
 <area shape="rect" id="Node000002" href="$ata_8c.html#af5df8b58e0e16175a37f55bacaeacd00" title="DMA read/write through bounce buffer with retries." alt="" coords="327,31,436,56"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="470,46,437,46,437,41,470,41"/>
 <area shape="rect" id="Node000003" href="$ata_8c.html#a0a0cb85808989e1454bfaf46cd4dcfec" title=" " alt="" coords="168,5,279,31"/>

@@ -158,7 +158,7 @@ Functions</h2></td></tr>
 
 <p>Copy memory from src to dst. </p>
 <p>Copy memory region.</p>
-<p>Uses REP MOVSB which on modern x86-64 CPUs (ERMSB) runs at full memory bandwidth via microcode — equivalent to a tuned libc memcpy.</p>
+<p>Copy whole words first to reduce emulated REP iterations under QEMU.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dst</td><td>Destination buffer. </td></tr>
@@ -205,7 +205,7 @@ Functions</h2></td></tr>
 
 <p>Fill memory with a byte value. </p>
 <p>Set memory to value.</p>
-<p>Uses REP STOSB which on modern x86-64 CPUs runs at full memory bandwidth.</p>
+<p>Replicate the low byte across each word, then handle the tail.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dst</td><td>Destination buffer. </td></tr>
@@ -218,7 +218,7 @@ Functions</h2></td></tr>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="kstdlib_8c_a53f4ad004ca51ec3d2aa9dbe906a23c0_icgraph.svg" width="100%" height="475"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="kstdlib_8c_a53f4ad004ca51ec3d2aa9dbe906a23c0_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -569,7 +569,6 @@ Here is the caller graph for this function:</div>
 
 <p>Zero-fill a memory region. </p>
 <p>Zero memory region.</p>
-<p>Same <code>rep</code> stosb sequence as <code>kmemset(..., 0, n)</code> without an extra function call.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dst</td><td>Destination buffer. </td></tr>
@@ -577,6 +576,11 @@ Here is the caller graph for this function:</div>
   </table>
   </dd>
 </dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="kstdlib_8c_af89a730289a9a2436276d147a8fa5ff1_cgraph.svg" width="202" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">

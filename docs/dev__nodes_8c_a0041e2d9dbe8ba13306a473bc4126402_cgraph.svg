@@ -135,37 +135,37 @@ var sectionId = 'dynsection-9';
 </a>
 </g>
 </g>
-<!-- Node69 -->
-<g id="Node000069" class="node">
-<title>Node69</title>
-<g id="a_Node000069"><a xlink:href="vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" target="_top" xlink:title="Check if a memory range is entirely in user space.">
+<!-- Node70 -->
+<g id="Node000070" class="node">
+<title>Node70</title>
+<g id="a_Node000070"><a xlink:href="vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" target="_top" xlink:title="Check if a memory range is entirely in user space.">
 <polygon fill="white" stroke="#666666" points="700,-78 585,-78 585,-59 700,-59 700,-78"/>
 <text text-anchor="middle" x="642.5" y="-66" font-family="Helvetica,sans-Serif" font-size="10.00">vmm_is_user_range</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node69 -->
-<g id="edge24_Node000002_Node000069" class="edge">
-<title>Node2&#45;&gt;Node69</title>
-<g id="a_edge24_Node000002_Node000069"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node70 -->
+<g id="edge24_Node000002_Node000070" class="edge">
+<title>Node2&#45;&gt;Node70</title>
+<g id="a_edge24_Node000002_Node000070"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M207.31,-113C224.81,-109.74 244.76,-106.22 263,-103.5 371.47,-87.31 498.61,-77.39 574.47,-72.42"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="575.08,-75.89 584.83,-71.76 574.63,-68.91 575.08,-75.89"/>
 </a>
 </g>
 </g>
-<!-- Node70 -->
-<g id="Node000070" class="node">
-<title>Node70</title>
-<g id="a_Node000070"><a xlink:href="api_8c.html#a460f3f181a121f95a380c7768036f825" target="_top" xlink:title="Hand the framebuffer to a userspace mmap&#45;er (typically Doom).">
+<!-- Node71 -->
+<g id="Node000071" class="node">
+<title>Node71</title>
+<g id="a_Node000071"><a xlink:href="api_8c.html#a460f3f181a121f95a380c7768036f825" target="_top" xlink:title="Hand the framebuffer to a userspace mmap&#45;er (typically Doom).">
 <polygon fill="white" stroke="#666666" points="371.5,-271 273.5,-271 273.5,-252 371.5,-252 371.5,-271"/>
 <text text-anchor="middle" x="322.5" y="-259" font-family="Helvetica,sans-Serif" font-size="10.00">fb_console_yield</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node70 -->
-<g id="edge21_Node000002_Node000070" class="edge">
-<title>Node2&#45;&gt;Node70</title>
-<g id="a_edge21_Node000002_Node000070"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node71 -->
+<g id="edge21_Node000002_Node000071" class="edge">
+<title>Node2&#45;&gt;Node71</title>
+<g id="a_edge21_Node000002_Node000071"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M169.09,-132.12C187.4,-149.45 227.49,-186.88 263,-216.5 274.96,-226.47 288.74,-237.12 299.93,-245.55"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="298.15,-248.59 308.26,-251.78 302.35,-242.99 298.15,-248.59"/>
 </a>
@@ -306,56 +306,56 @@ var sectionId = 'dynsection-9';
 </a>
 </g>
 </g>
-<!-- Node57 -->
-<g id="Node000057" class="node">
-<title>Node57</title>
-<g id="a_Node000057"><a xlink:href="atlas__install_8c.html#a71d659ad29efcff918c1d53668fe4bfc" target="_top" xlink:title="Reflow the cell grid when the new atlas&#39;s cell size differs from the live one.">
+<!-- Node58 -->
+<g id="Node000058" class="node">
+<title>Node58</title>
+<g id="a_Node000058"><a xlink:href="atlas__install_8c.html#a71d659ad29efcff918c1d53668fe4bfc" target="_top" xlink:title="Reflow the cell grid when the new atlas&#39;s cell size differs from the live one.">
 <polygon fill="#fff0f0" stroke="red" points="537.5,-151 418.5,-151 418.5,-132 537.5,-132 537.5,-151"/>
 <text text-anchor="middle" x="478" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">reflow_grid_for_atlas</text>
 </a>
 </g>
 </g>
-<!-- Node30&#45;&gt;Node57 -->
-<g id="edge13_Node000030_Node000057" class="edge">
-<title>Node30&#45;&gt;Node57</title>
-<g id="a_edge13_Node000030_Node000057"><a xlink:title=" ">
+<!-- Node30&#45;&gt;Node58 -->
+<g id="edge13_Node000030_Node000058" class="edge">
+<title>Node30&#45;&gt;Node58</title>
+<g id="a_edge13_Node000030_Node000058"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M382.41,-129.79C390.85,-130.84 399.61,-131.92 408.22,-132.99"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="407.9,-136.47 418.25,-134.23 408.76,-129.53 407.9,-136.47"/>
 </a>
 </g>
 </g>
-<!-- Node63 -->
-<g id="Node000063" class="node">
-<title>Node63</title>
-<g id="a_Node000063"><a xlink:href="atlas__install_8c.html#aa151a6fa3f2f88fb24a73fabf68f89a1" target="_top" xlink:title="Repaint the whole grid and wake every TUI when the geometry changed.">
+<!-- Node64 -->
+<g id="Node000064" class="node">
+<title>Node64</title>
+<g id="a_Node000064"><a xlink:href="atlas__install_8c.html#aa151a6fa3f2f88fb24a73fabf68f89a1" target="_top" xlink:title="Repaint the whole grid and wake every TUI when the geometry changed.">
 <polygon fill="#fff0f0" stroke="red" points="531.5,-199.5 424.5,-199.5 424.5,-169.5 531.5,-169.5 531.5,-199.5"/>
 <text text-anchor="start" x="432.5" y="-187.5" font-family="Helvetica,sans-Serif" font-size="10.00">repaint_and_notify</text>
 <text text-anchor="middle" x="478" y="-176.5" font-family="Helvetica,sans-Serif" font-size="10.00">_winsize</text>
 </a>
 </g>
 </g>
-<!-- Node30&#45;&gt;Node63 -->
-<g id="edge14_Node000030_Node000063" class="edge">
-<title>Node30&#45;&gt;Node63</title>
-<g id="a_edge14_Node000030_Node000063"><a xlink:title=" ">
+<!-- Node30&#45;&gt;Node64 -->
+<g id="edge14_Node000030_Node000064" class="edge">
+<title>Node30&#45;&gt;Node64</title>
+<g id="a_edge14_Node000030_Node000064"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M347.15,-132.05C369.19,-140.95 402.69,-154.49 430.15,-165.58"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="428.99,-168.88 439.58,-169.38 431.61,-162.39 428.99,-168.88"/>
 </a>
 </g>
 </g>
-<!-- Node67 -->
-<g id="Node000067" class="node">
-<title>Node67</title>
-<g id="a_Node000067"><a xlink:href="atlas__install_8c.html#aad80a470b407d9bcef3f961c50f593f2" target="_top" xlink:title="Validate meta and the user buffers it points at.">
+<!-- Node68 -->
+<g id="Node000068" class="node">
+<title>Node68</title>
+<g id="a_Node000068"><a xlink:href="atlas__install_8c.html#aad80a470b407d9bcef3f961c50f593f2" target="_top" xlink:title="Validate meta and the user buffers it points at.">
 <polygon fill="#fff0f0" stroke="red" points="536,-114 420,-114 420,-95 536,-95 536,-114"/>
 <text text-anchor="middle" x="478" y="-102" font-family="Helvetica,sans-Serif" font-size="10.00">validate_atlas_meta</text>
 </a>
 </g>
 </g>
-<!-- Node30&#45;&gt;Node67 -->
-<g id="edge19_Node000030_Node000067" class="edge">
-<title>Node30&#45;&gt;Node67</title>
-<g id="a_edge19_Node000030_Node000067"><a xlink:title=" ">
+<!-- Node30&#45;&gt;Node68 -->
+<g id="edge19_Node000030_Node000068" class="edge">
+<title>Node30&#45;&gt;Node68</title>
+<g id="a_edge19_Node000030_Node000068"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M382.41,-115.59C391.32,-114.55 400.56,-113.46 409.63,-112.4"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="410.24,-115.85 419.77,-111.21 409.43,-108.9 410.24,-115.85"/>
 </a>
@@ -370,55 +370,55 @@ var sectionId = 'dynsection-9';
 </a>
 </g>
 </g>
-<!-- Node63&#45;&gt;Node4 -->
-<g id="edge15_Node000063_Node000004" class="edge">
-<title>Node63&#45;&gt;Node4</title>
-<g id="a_edge15_Node000063_Node000004"><a xlink:title=" ">
+<!-- Node64&#45;&gt;Node4 -->
+<g id="edge15_Node000064_Node000004" class="edge">
+<title>Node64&#45;&gt;Node4</title>
+<g id="a_edge15_Node000064_Node000004"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M519.2,-169.46C525.66,-166.48 532.14,-163.14 538,-159.5 555.94,-148.36 554.21,-135.85 574,-128.5 631.08,-107.31 654.13,-106.75 711,-128.5 730.87,-136.1 748.41,-153.25 759.81,-166.58"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="757.35,-169.1 766.38,-174.65 762.78,-164.69 757.35,-169.1"/>
 </a>
 </g>
 </g>
-<!-- Node63&#45;&gt;Node26 -->
-<g id="edge16_Node000063_Node000026" class="edge">
-<title>Node63&#45;&gt;Node26</title>
-<g id="a_edge16_Node000063_Node000026"><a xlink:title=" ">
+<!-- Node64&#45;&gt;Node26 -->
+<g id="edge16_Node000064_Node000026" class="edge">
+<title>Node64&#45;&gt;Node26</title>
+<g id="a_edge16_Node000064_Node000026"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M531.76,-172.49C550.29,-168.27 571.09,-163.53 589.55,-159.33"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="590.57,-162.69 599.54,-157.05 589.01,-155.86 590.57,-162.69"/>
 </a>
 </g>
 </g>
-<!-- Node63&#45;&gt;Node27 -->
-<g id="edge17_Node000063_Node000027" class="edge">
-<title>Node63&#45;&gt;Node27</title>
-<g id="a_edge17_Node000063_Node000027"><a xlink:title=" ">
+<!-- Node64&#45;&gt;Node27 -->
+<g id="edge17_Node000064_Node000027" class="edge">
+<title>Node64&#45;&gt;Node27</title>
+<g id="a_edge17_Node000064_Node000027"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M531.76,-184.5C552.75,-184.5 576.65,-184.5 596.77,-184.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="596.92,-188 606.92,-184.5 596.92,-181 596.92,-188"/>
 </a>
 </g>
 </g>
-<!-- Node63&#45;&gt;Node29 -->
-<g id="edge18_Node000063_Node000029" class="edge">
-<title>Node63&#45;&gt;Node29</title>
-<g id="a_edge18_Node000063_Node000029"><a xlink:title=" ">
+<!-- Node64&#45;&gt;Node29 -->
+<g id="edge18_Node000064_Node000029" class="edge">
+<title>Node64&#45;&gt;Node29</title>
+<g id="a_edge18_Node000064_Node000029"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M531.76,-196.51C550.29,-200.73 571.09,-205.47 589.55,-209.67"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="589.01,-213.14 599.54,-211.95 590.57,-206.31 589.01,-213.14"/>
 </a>
 </g>
 </g>
-<!-- Node67&#45;&gt;Node69 -->
-<g id="edge20_Node000067_Node000069" class="edge">
-<title>Node67&#45;&gt;Node69</title>
-<g id="a_edge20_Node000067_Node000069"><a xlink:title=" ">
+<!-- Node68&#45;&gt;Node70 -->
+<g id="edge20_Node000068_Node000070" class="edge">
+<title>Node68&#45;&gt;Node70</title>
+<g id="a_edge20_Node000068_Node000070"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M522.12,-94.95C542.49,-90.43 567.01,-85 588.5,-80.24"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="589.45,-83.62 598.46,-78.03 587.94,-76.78 589.45,-83.62"/>
 </a>
 </g>
 </g>
-<!-- Node70&#45;&gt;Node28 -->
-<g id="edge22_Node000070_Node000028" class="edge">
-<title>Node70&#45;&gt;Node28</title>
-<g id="a_edge22_Node000070_Node000028"><a xlink:title=" ">
+<!-- Node71&#45;&gt;Node28 -->
+<g id="edge22_Node000071_Node000028" class="edge">
+<title>Node71&#45;&gt;Node28</title>
+<g id="a_edge22_Node000071_Node000028"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M365.07,-271.04C422.8,-284.3 527.2,-308.26 589.86,-322.64"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="589.39,-326.13 599.92,-324.95 590.95,-319.31 589.39,-326.13"/>
 </a>

@@ -22,10 +22,10 @@
 <area shape="poly" id="edge9_Node000010_Node000011" title=" " alt="" coords="353,218,302,218,302,213,353,213"/>
 <area shape="rect" id="Node000012" href="$proc_8c.html#ae492ca9b3388c1829a98e7108c497153" title="Create a new process from an ELF binary." alt="" coords="5,203,147,228"/>
 <area shape="poly" id="edge10_Node000011_Node000012" title=" " alt="" coords="193,218,147,218,147,213,193,213"/>
-<area shape="rect" id="Node000018" href="$proc_8c.html#a2b513f19f4d4b38efc0a7da4d3d7cfe5" title="Fork / clone (no threads): duplicate the calling task." alt="" coords="195,252,313,277"/>
-<area shape="poly" id="edge12_Node000017_Node000018" title=" " alt="" coords="347,267,314,267,314,262,347,262"/>
-<area shape="rect" id="Node000019" href="$proc_8c.html#a8e1df0d5a8bdad3e0d90a18187ba3406" title="Clone the task like fork, but the child resumes with user RSP child_stack when non&#45;zero (musl posix_s..." alt="" coords="30,252,122,277"/>
-<area shape="poly" id="edge13_Node000018_Node000019" title=" " alt="" coords="181,267,122,267,122,262,181,262"/>
-<area shape="rect" id="Node000021" href="$proc_8c.html#a343bbb181246db8a2491f82d14f9d26e" title="Fork the current process." alt="" coords="35,301,117,327"/>
-<area shape="poly" id="edge14_Node000018_Node000021" title=" " alt="" coords="195,284,118,305,117,300,194,279"/>
+<area shape="rect" id="Node000018" href="$proc_8c.html#a7c40b6ae57090e6129b798be475c9a28" title="Clone the task like fork, but the child resumes with user RSP child_stack when non&#45;zero (musl posix_s..." alt="" coords="208,252,300,277"/>
+<area shape="poly" id="edge12_Node000017_Node000018" title=" " alt="" coords="347,267,300,267,300,262,347,262"/>
+<area shape="rect" id="Node000019" href="$proc_8c.html#a343bbb181246db8a2491f82d14f9d26e" title="Fork the current process." alt="" coords="35,252,117,277"/>
+<area shape="poly" id="edge13_Node000018_Node000019" title=" " alt="" coords="194,267,118,267,118,262,194,262"/>
+<area shape="rect" id="Node000021" href="$sys__proc_8c.html#abb73ea77ef1d8ed5f068ab9d52210cb6" title="Duplicate the calling process (clone)." alt="" coords="33,301,119,327"/>
+<area shape="poly" id="edge14_Node000018_Node000021" title=" " alt="" coords="196,283,120,305,119,300,194,278"/>
 </map>

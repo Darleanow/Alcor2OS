@@ -35,19 +35,19 @@
 </a>
 </g>
 </g>
-<!-- Node11 -->
-<g id="Node000011" class="node">
-<title>Node11</title>
-<g id="a_Node000011"><a xlink:href="vmm_8c.html#ae21b8be99797e7a1be0d7a5b328ef934" target="_top" xlink:title="Map a virtual page to a physical page in the current address space.">
+<!-- Node12 -->
+<g id="Node000012" class="node">
+<title>Node12</title>
+<g id="a_Node000012"><a xlink:href="vmm_8c.html#ae21b8be99797e7a1be0d7a5b328ef934" target="_top" xlink:title="Map a virtual page to a physical page in the current address space.">
 <polygon fill="white" stroke="#666666" points="211.5,-131 142.5,-131 142.5,-112 211.5,-112 211.5,-131"/>
 <text text-anchor="middle" x="177" y="-119" font-family="Helvetica,sans-Serif" font-size="10.00">vmm_map</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node11 -->
-<g id="edge8_Node000001_Node000011" class="edge">
-<title>Node1&#45;&gt;Node11</title>
-<g id="a_edge8_Node000001_Node000011"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node12 -->
+<g id="edge8_Node000001_Node000012" class="edge">
+<title>Node1&#45;&gt;Node12</title>
+<g id="a_edge8_Node000001_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M95.25,-109.47C107.35,-111.27 120.32,-113.2 132.25,-114.98"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="132.02,-118.48 142.42,-116.5 133.05,-111.56 132.02,-118.48"/>
 </a>
@@ -89,19 +89,19 @@
 </a>
 </g>
 </g>
-<!-- Node6 -->
-<g id="Node000006" class="node">
-<title>Node6</title>
-<g id="a_Node000006"><a xlink:href="vmm_8h.html#acfde1af0ea5a7f8a4a36bf179efeeab8" target="_top" xlink:title="Convert physical address to virtual (HHDM).">
+<!-- Node7 -->
+<g id="Node000007" class="node">
+<title>Node7</title>
+<g id="a_Node000007"><a xlink:href="vmm_8h.html#acfde1af0ea5a7f8a4a36bf179efeeab8" target="_top" xlink:title="Convert physical address to virtual (HHDM).">
 <polygon fill="#fff0f0" stroke="red" points="461,-93 384,-93 384,-74 461,-74 461,-93"/>
 <text text-anchor="middle" x="422.5" y="-81" font-family="Helvetica,sans-Serif" font-size="10.00">phys_to_virt</text>
 </a>
 </g>
 </g>
-<!-- Node2&#45;&gt;Node6 -->
-<g id="edge7_Node000002_Node000006" class="edge">
-<title>Node2&#45;&gt;Node6</title>
-<g id="a_edge7_Node000002_Node000006"><a xlink:title=" ">
+<!-- Node2&#45;&gt;Node7 -->
+<g id="edge7_Node000002_Node000007" class="edge">
+<title>Node2&#45;&gt;Node7</title>
+<g id="a_edge7_Node000002_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M223.23,-84.31C266.01,-84.14 329.99,-83.88 373.62,-83.7"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="373.72,-87.2 383.7,-83.66 373.69,-80.2 373.72,-87.2"/>
 </a>
@@ -111,7 +111,7 @@
 <g id="Node000005" class="node">
 <title>Node5</title>
 <g id="a_Node000005"><a xlink:href="kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" target="_top" xlink:title="Zero&#45;fill a memory region.">
-<polygon fill="white" stroke="#666666" points="444.5,-56 400.5,-56 400.5,-37 444.5,-37 444.5,-56"/>
+<polygon fill="#fff0f0" stroke="red" points="444.5,-56 400.5,-56 400.5,-37 444.5,-37 444.5,-56"/>
 <text text-anchor="middle" x="422.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">kzero</text>
 </a>
 </g>
@@ -125,73 +125,73 @@
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node6 -->
-<g id="edge5_Node000004_Node000006" class="edge">
-<title>Node4&#45;&gt;Node6</title>
-<g id="a_edge5_Node000004_Node000006"><a xlink:title=" ">
+<!-- Node4&#45;&gt;Node7 -->
+<g id="edge5_Node000004_Node000007" class="edge">
+<title>Node4&#45;&gt;Node7</title>
+<g id="a_edge5_Node000004_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M334.02,-55.09C348.71,-59.86 366.66,-65.69 382.47,-70.82"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="381.39,-74.15 391.99,-73.91 383.56,-67.5 381.39,-74.15"/>
 </a>
 </g>
 </g>
-<!-- Node8 -->
-<g id="Node000008" class="node">
-<title>Node8</title>
-<g id="a_Node000008"><a xlink:href="pmm_8c.html#aaf1cb4d4ed39fc7c0f16f239076e2817" target="_top" xlink:title="Allocate a single 4KB physical page.">
+<!-- Node9 -->
+<g id="Node000009" class="node">
+<title>Node9</title>
+<g id="a_Node000009"><a xlink:href="pmm_8c.html#aaf1cb4d4ed39fc7c0f16f239076e2817" target="_top" xlink:title="Allocate a single 4KB physical page.">
 <polygon fill="#fff0f0" stroke="red" points="458,-19 387,-19 387,0 458,0 458,-19"/>
 <text text-anchor="middle" x="422.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">pmm_alloc</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node8 -->
-<g id="edge6_Node000004_Node000008" class="edge">
-<title>Node4&#45;&gt;Node8</title>
-<g id="a_edge6_Node000004_Node000008"><a xlink:title=" ">
+<!-- Node4&#45;&gt;Node9 -->
+<g id="edge6_Node000004_Node000009" class="edge">
+<title>Node4&#45;&gt;Node9</title>
+<g id="a_edge6_Node000004_Node000009"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M335.55,-35.95C349.3,-31.72 365.67,-26.68 380.41,-22.14"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="381.78,-25.38 390.31,-19.1 379.72,-18.69 381.78,-25.38"/>
 </a>
 </g>
 </g>
-<!-- Node11&#45;&gt;Node3 -->
-<g id="edge10_Node000011_Node000003" class="edge">
-<title>Node11&#45;&gt;Node3</title>
-<g id="a_edge10_Node000011_Node000003"><a xlink:title=" ">
+<!-- Node12&#45;&gt;Node3 -->
+<g id="edge10_Node000012_Node000003" class="edge">
+<title>Node12&#45;&gt;Node3</title>
+<g id="a_edge10_Node000012_Node000003"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M211.69,-121.5C224.2,-121.5 238.68,-121.5 252.34,-121.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="252.59,-125 262.59,-121.5 252.59,-118 252.59,-125"/>
 </a>
 </g>
 </g>
-<!-- Node11&#45;&gt;Node4 -->
-<g id="edge11_Node000011_Node000004" class="edge">
-<title>Node11&#45;&gt;Node4</title>
-<g id="a_edge11_Node000011_Node000004"><a xlink:title=" ">
+<!-- Node12&#45;&gt;Node4 -->
+<g id="edge11_Node000012_Node000004" class="edge">
+<title>Node12&#45;&gt;Node4</title>
+<g id="a_edge11_Node000012_Node000004"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M205.16,-111.91C211.17,-109.44 217.4,-106.6 223,-103.5 244.95,-91.36 267.87,-74.07 283.43,-61.53"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="285.74,-64.15 291.26,-55.11 281.31,-58.74 285.74,-64.15"/>
 </a>
 </g>
 </g>
-<!-- Node11&#45;&gt;Node6 -->
-<g id="edge12_Node000011_Node000006" class="edge">
-<title>Node11&#45;&gt;Node6</title>
-<g id="a_edge12_Node000011_Node000006"><a xlink:title=" ">
+<!-- Node12&#45;&gt;Node7 -->
+<g id="edge12_Node000012_Node000007" class="edge">
+<title>Node12&#45;&gt;Node7</title>
+<g id="a_edge12_Node000012_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M203.52,-131.06C237.44,-142.27 298.83,-157.33 348,-140.5 370.99,-132.63 392.34,-114.32 406.05,-100.56"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="408.8,-102.75 413.18,-93.1 403.74,-97.91 408.8,-102.75"/>
 </a>
 </g>
 </g>
-<!-- Node12 -->
-<g id="Node000012" class="node">
-<title>Node12</title>
-<g id="a_Node000012"><a xlink:href="cpu_8c.html#a79c2518c5bb9a861f616254c974685b4" target="_top" xlink:title="Invalidate a single page in the TLB.">
+<!-- Node13 -->
+<g id="Node000013" class="node">
+<title>Node13</title>
+<g id="a_Node000013"><a xlink:href="cpu_8c.html#a79c2518c5bb9a861f616254c974685b4" target="_top" xlink:title="Invalidate a single page in the TLB.">
 <polygon fill="white" stroke="#666666" points="338,-207 269,-207 269,-188 338,-188 338,-207"/>
 <text text-anchor="middle" x="303.5" y="-195" font-family="Helvetica,sans-Serif" font-size="10.00">cpu_invlpg</text>
 </a>
 </g>
 </g>
-<!-- Node11&#45;&gt;Node12 -->
-<g id="edge9_Node000011_Node000012" class="edge">
-<title>Node11&#45;&gt;Node12</title>
-<g id="a_edge9_Node000011_Node000012"><a xlink:title=" ">
+<!-- Node12&#45;&gt;Node13 -->
+<g id="edge9_Node000012_Node000013" class="edge">
+<title>Node12&#45;&gt;Node13</title>
+<g id="a_edge9_Node000012_Node000013"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M192.45,-131.19C208.51,-141.86 235.31,-159.38 259,-173.5 264.32,-176.67 270.07,-179.95 275.6,-183.02"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="274.12,-186.2 284.57,-187.96 277.49,-180.07 274.12,-186.2"/>
 </a>

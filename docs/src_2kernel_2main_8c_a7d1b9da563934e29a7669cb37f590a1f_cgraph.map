@@ -1,13 +1,20 @@
 <map id="init_file_cache_hook" name="init_file_cache_hook">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,60,160,85"/>
-<area shape="rect" id="Node000002" href="$file__cache_8c.html#a8b1d42c49c65c4c34578da3e61a8c3ed" title="Invalidate cached pages belonging to one file." alt="" coords="208,31,367,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,59,194,54,195,59,161,64"/>
-<area shape="rect" id="Node000009" href="$vfs_8c.html#a51ccaf427e539dc7eb8209f8dceb8a45" title=" " alt="" coords="217,81,358,121"/>
-<area shape="poly" id="edge5_Node000001_Node000009" title=" " alt="" coords="161,81,203,87,203,92,160,86"/>
-<area shape="rect" id="Node000003" href="$file__cache_8c.html#a12fc8fe52345a89d3b55f010c241c35b" title=" " alt="" coords="415,31,576,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="367,41,401,41,401,46,367,46"/>
-<area shape="rect" id="Node000004" href="$file__cache_8c.html#a14c2976feed5d4f1110e86d9710cf89d" title=" " alt="" coords="624,5,796,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="576,31,610,27,611,32,577,36"/>
-<area shape="rect" id="Node000006" href="$pmm_8c.html#a1748abf05ac6d0d75cca5c6152b9005e" title="Free a single physical page." alt="" coords="665,55,755,80"/>
-<area shape="poly" id="edge4_Node000003_Node000006" title=" " alt="" coords="577,50,651,58,651,63,576,55"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,84,160,110"/>
+<area shape="rect" id="Node000002" href="$file__cache_8c.html#a8b1d42c49c65c4c34578da3e61a8c3ed" title="Invalidate cached pages belonging to one file." alt="" coords="208,55,367,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,83,194,78,195,84,161,89"/>
+<area shape="rect" id="Node000009" href="$vfs_8c.html#a51ccaf427e539dc7eb8209f8dceb8a45" title=" " alt="" coords="217,105,358,145"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="161,105,203,111,203,116,160,110"/>
+<area shape="rect" id="Node000003" href="$file__cache_8c.html#aadf30cb407a83b9abd3dfd7be8a1eb9a" title=" " alt="" coords="719,54,799,79"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="321,52,386,31,473,12,522,5,572,3,622,5,671,14,703,27,731,43,728,48,701,32,670,20,622,11,572,8,522,11,474,17,387,37,322,57"/>
+<area shape="rect" id="Node000004" href="$pmm_8c.html#a1748abf05ac6d0d75cca5c6152b9005e" title="Free a single physical page." alt="" coords="421,55,510,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="367,65,407,65,407,70,367,70"/>
+<area shape="rect" id="Node000007" href="$file__cache_8c.html#ae687b648fd47d98391c6c628e8fc95f1" title=" " alt="" coords="415,104,516,130"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="335,78,406,98,404,103,333,83"/>
+<area shape="rect" id="Node000005" href="$pmm_8c.html#a78d3f361acde9530698abc462b604bd1" title="Mark page as free in bitmap." alt="" coords="564,30,671,55"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="510,58,550,51,551,56,511,63"/>
+<area shape="rect" id="Node000006" href="$pmm_8c.html#a4f500963d3ac59e31b3e3cae70359e3a" title="Test if page is allocated." alt="" coords="567,79,667,104"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="511,72,554,79,553,84,510,77"/>
+<area shape="rect" id="Node000008" href="$file__cache_8c.html#a0f47483ae69b3ff22ff7a021bb627d74" title=" " alt="" coords="572,128,663,154"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="517,122,559,129,558,134,516,128"/>
+<area shape="poly" id="edge8_Node000008_Node000003" title=" " alt="" coords="646,126,669,115,724,84,726,88,672,119,649,131"/>
 </map>

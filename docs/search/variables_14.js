@@ -10,6 +10,7 @@ var searchData=
   ['vega_5fcli_5fhost_7',['vega_cli_host',['../host_8c.html#a84c88f8da931b4eba72a0555afe733e1',1,'vega_cli_host:&#160;host.c'],['../user_2apps_2vega_2main_8c.html#a84c88f8da931b4eba72a0555afe733e1',1,'vega_cli_host:&#160;host.c']]],
   ['vega_5fhost_8',['vega_host',['../internal_2host_8h.html#aaf491bcbe87132c65ab987fefb75c969',1,'vega_host:&#160;vega.c'],['../vega_8c.html#aaf491bcbe87132c65ab987fefb75c969',1,'vega_host:&#160;vega.c']]],
   ['vendor_5fid_9',['vendor_id',['../structpci__device.html#aca39513ba639b9231600d68603e0b81b',1,'pci_device']]],
-  ['vfork_5fwaiting_5ffor_10',['vfork_waiting_for',['../structproc.html#a68c51fda241e0a87abda1ff92437966f',1,'proc']]],
-  ['vol_11',['vol',['../structext2__file__t.html#a87d727d8a0c45d31d44ba5e07a135469',1,'ext2_file_t']]]
+  ['vfork_5fprivate_5fcr3_10',['vfork_private_cr3',['../structproc.html#a7dc185258be2df1e9786f4bae1e596d0',1,'proc']]],
+  ['vfork_5fwaiting_5ffor_11',['vfork_waiting_for',['../structproc.html#a68c51fda241e0a87abda1ff92437966f',1,'proc']]],
+  ['vol_12',['vol',['../structext2__file__t.html#a87d727d8a0c45d31d44ba5e07a135469',1,'ext2_file_t']]]
 ];

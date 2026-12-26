@@ -19,7 +19,7 @@ var searchData=
   ['elf_5fimage_16',['elf_image',['../structproc.html#a1ba399e64de1f1ddd44831b6c5e110a6',1,'proc']]],
   ['else_5fbranch_17',['else_branch',['../structast__node.html#ab953599788eb119a6a955adf14e3bf33',1,'ast_node']]],
   ['end_18',['end',['../structelf__info__t.html#ace54e702af36dc72625b6d2eca4f8389',1,'elf_info_t::end'],['../user_2apps_2shell_2platform_2atlas_8c.html#a204a3f4fa39b9c007f9784d3e4af4667',1,'end:&#160;atlas.c']]],
-  ['entries_19',['entries',['../structlimine__memmap__response.html#ade658143e4a0a7ea1046dca24f788717',1,'limine_memmap_response::entries'],['../structcomp__result__t.html#a5284bbfde4ed9a5fac65c219367f18a9',1,'comp_result_t::entries']]],
+  ['entries_19',['entries',['../structcomp__result__t.html#a5284bbfde4ed9a5fac65c219367f18a9',1,'comp_result_t::entries'],['../file__cache_8c.html#a1874142c23b3e30fdba8501075e8b154',1,'entries:&#160;file_cache.c'],['../structlimine__memmap__response.html#ade658143e4a0a7ea1046dca24f788717',1,'limine_memmap_response::entries']]],
   ['entry_20',['entry',['../structelf__info__t.html#aa161fa30ec97331b2276030e24312615',1,'elf_info_t']]],
   ['entry_5fcount_21',['entry_count',['../structlimine__memmap__response.html#a9390d086266203cff58a1e3c6495c0fd',1,'limine_memmap_response']]],
   ['environ_22',['environ',['../exec_8c.html#aa006daaf11f1e2e45a6ababaf463212b',1,'exec.c']]],

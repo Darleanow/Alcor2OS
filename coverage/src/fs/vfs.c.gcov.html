@@ -37,7 +37,7 @@
           </tr>
           <tr>
             <td class="headerItem">Test Date:</td>
-            <td class="headerValue">2026-12-26 15:35:44</td>
+            <td class="headerValue">2026-12-26 18:47:06</td>
             <td></td>
             <td class="headerItem">Functions:</td>
             <td class="headerCovTableEntryHi">95.9&nbsp;%</td>
@@ -255,7 +255,7 @@
 <span id="L176"><span class="lineNum">     176</span>         [<span class="tlaGBC" title="Branch 0 was taken 110 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">         111 :   if(path[0] == '/') {</span></span>
 <span id="L177"><span class="lineNum">     177</span>                 :<span class="tlaGNC">         110 :     kstrncpy(out, path, VFS_PATH_MAX);</span></span>
 <span id="L178"><span class="lineNum">     178</span>                 :<span class="tlaGNC">         110 :   } else {</span></span>
-<span id="L179"><span class="lineNum">     179</span>                 :<span class="tlaGNC">           1 :     proc_t     *p   = proc_current();</span></span>
+<span id="L179"><span class="lineNum">     179</span>                 :<span class="tlaGNC">           1 :     proc_t     *p   = proc_leader(proc_current());</span></span>
 <span id="L180"><span class="lineNum">     180</span> [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>][<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           1 :     const char *cwd = (p &amp;&amp; p-&gt;cwd[0]) ? p-&gt;cwd : &quot;/&quot;;</span></span>
 <span id="L181"><span class="lineNum">     181</span>                 :<span class="tlaGNC">           1 :     kstrncpy(out, cwd, VFS_PATH_MAX);</span></span>
 <span id="L182"><span class="lineNum">     182</span>                 :<span class="tlaGNC">           1 :     u64 len = kstrlen(out);</span></span>
@@ -290,7 +290,7 @@
 <span id="L211"><span class="lineNum">     211</span>                 :             :  */</span>
 <span id="L212"><span class="lineNum">     212</span>                 :             : static i32 fd_to_oft(i64 fd)</span>
 <span id="L213"><span class="lineNum">     213</span>                 :<span class="tlaGNC">          75 : {</span></span>
-<span id="L214"><span class="lineNum">     214</span>                 :<span class="tlaGNC">          75 :   proc_t *p = proc_current();</span></span>
+<span id="L214"><span class="lineNum">     214</span>                 :<span class="tlaGNC">          75 :   proc_t *p = proc_leader(proc_current());</span></span>
 <span id="L215"><span class="lineNum">     215</span> [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 75 times"> + </span>][<span class="tlaGBC" title="Branch 0 was taken 14 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 61 times"> + </span>]:<span class="tlaGNC">          75 :   if(!p || fd &lt; 0 || fd &gt;= VFS_MAX_FD)</span></span>
 <span class="lineNum">        </span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 61 times"> + </span>]
 <span id="L216"><span class="lineNum">     216</span>                 :<span class="tlaGNC">          14 :     return -1;</span></span>
@@ -349,7 +349,7 @@
 <span id="L265"><span class="lineNum">     265</span>                 :             :  */</span>
 <span id="L266"><span class="lineNum">     266</span>                 :             : i64 vfs_install_fd(i32 oft_idx)</span>
 <span id="L267"><span class="lineNum">     267</span>                 :<span class="tlaGNC">          73 : {</span></span>
-<span id="L268"><span class="lineNum">     268</span>                 :<span class="tlaGNC">          73 :   proc_t *p = proc_current();</span></span>
+<span id="L268"><span class="lineNum">     268</span>                 :<span class="tlaGNC">          73 :   proc_t *p = proc_leader(proc_current());</span></span>
 <span id="L269"><span class="lineNum">     269</span>         [<span class="tlaGBC" title="Branch 0 was taken 834 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">         837 :   for(i64 i = 3; i &lt; VFS_MAX_FD; i++) {</span></span>
 <span id="L270"><span class="lineNum">     270</span>         [<span class="tlaGBC" title="Branch 0 was taken 70 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 764 times"> + </span>]:<span class="tlaGNC">         834 :     if(p-&gt;fds[i] &lt; 0) {</span></span>
 <span id="L271"><span class="lineNum">     271</span>                 :<span class="tlaGNC">          70 :       p-&gt;fds[i] = oft_idx;</span></span>
@@ -474,7 +474,7 @@
 <span id="L390"><span class="lineNum">     390</span>                 :<span class="tlaGNC">           1 :     return fd;</span></span>
 <span id="L391"><span class="lineNum">     391</span>                 :<span class="tlaGNC">           1 :   }</span></span>
 <span id="L392"><span class="lineNum">     392</span>                 :             : </span>
-<span id="L393"><span class="lineNum">     393</span>                 :<span class="tlaGNC">          54 :   proc_t *p = proc_current();</span></span>
+<span id="L393"><span class="lineNum">     393</span>                 :<span class="tlaGNC">          54 :   proc_t *p = proc_leader(proc_current());</span></span>
 <span id="L394"><span class="lineNum">     394</span>         [<span class="tlaGBC" title="Branch 0 was taken 54 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">          54 :   if(p)</span></span>
 <span id="L395"><span class="lineNum">     395</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 51 times"> + </span>]:<span class="tlaGNC">          54 :     p-&gt;fd_cloexec[fd] = (flags &amp; O_CLOEXEC) ? 1 : 0;</span></span>
 <span id="L396"><span class="lineNum">     396</span>                 :             : </span>
@@ -546,7 +546,7 @@
 <span id="L462"><span class="lineNum">     462</span>                 :             :  */</span>
 <span id="L463"><span class="lineNum">     463</span>                 :             : i64 vfs_close(i64 fd)</span>
 <span id="L464"><span class="lineNum">     464</span>                 :<span class="tlaGNC">           7 : {</span></span>
-<span id="L465"><span class="lineNum">     465</span>                 :<span class="tlaGNC">           7 :   proc_t *p = proc_current();</span></span>
+<span id="L465"><span class="lineNum">     465</span>                 :<span class="tlaGNC">           7 :   proc_t *p = proc_leader(proc_current());</span></span>
 <span id="L466"><span class="lineNum">     466</span> [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 7 times"> + </span>][<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 6 times"> + </span>]:<span class="tlaGNC">           7 :   if(!p || fd &lt; 0 || fd &gt;= VFS_MAX_FD)</span></span>
 <span class="lineNum">        </span>         [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 6 times"> + </span>]
 <span id="L467"><span class="lineNum">     467</span>                 :<span class="tlaGNC">           1 :     return -EBADF;</span></span>
@@ -789,7 +789,7 @@
 <span id="L703"><span class="lineNum">     703</span>                 :<span class="tlaGNC">           4 :   vfs_stat_t st;</span></span>
 <span id="L704"><span class="lineNum">     704</span> [<span class="tlaUNC" title="Branch 0 was not taken"> - </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>][<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">           4 :   if(vfs_stat(abs, &amp;st) &lt; 0 || st.type != VFS_DIRECTORY)</span></span>
 <span id="L705"><span class="lineNum">     705</span>                 :<span class="tlaGNC">           1 :     return -ENOTDIR;</span></span>
-<span id="L706"><span class="lineNum">     706</span>                 :<span class="tlaGNC">           3 :   proc_t *p = proc_current();</span></span>
+<span id="L706"><span class="lineNum">     706</span>                 :<span class="tlaGNC">           3 :   proc_t *p = proc_leader(proc_current());</span></span>
 <span id="L707"><span class="lineNum">     707</span>         [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           3 :   if(p)</span></span>
 <span id="L708"><span class="lineNum">     708</span>                 :<span class="tlaGNC">           3 :     kstrncpy(p-&gt;cwd, abs, VFS_PATH_MAX);</span></span>
 <span id="L709"><span class="lineNum">     709</span>                 :<span class="tlaGNC">           3 :   return 0;</span></span>
@@ -803,7 +803,7 @@
 <span id="L717"><span class="lineNum">     717</span>                 :             :  */</span>
 <span id="L718"><span class="lineNum">     718</span>                 :             : const char *vfs_getcwd(void)</span>
 <span id="L719"><span class="lineNum">     719</span>                 :<span class="tlaGNC">           2 : {</span></span>
-<span id="L720"><span class="lineNum">     720</span>                 :<span class="tlaGNC">           2 :   proc_t *p = proc_current();</span></span>
+<span id="L720"><span class="lineNum">     720</span>                 :<span class="tlaGNC">           2 :   proc_t *p = proc_leader(proc_current());</span></span>
 <span id="L721"><span class="lineNum">     721</span>         [<span class="tlaGBC" title="Branch 0 was taken 2 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">           2 :   return p ? p-&gt;cwd : &quot;/&quot;;</span></span>
 <span id="L722"><span class="lineNum">     722</span>                 :<span class="tlaGNC">           2 : }</span></span>
 <span id="L723"><span class="lineNum">     723</span>                 :             : </span>
@@ -961,7 +961,7 @@
 <span id="L875"><span class="lineNum">     875</span>                 :<span class="tlaGNC">           5 :   i32 idx = fd_to_oft(oldfd);</span></span>
 <span id="L876"><span class="lineNum">     876</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 4 times"> + </span>]:<span class="tlaGNC">           5 :   if(idx &lt; 0)</span></span>
 <span id="L877"><span class="lineNum">     877</span>                 :<span class="tlaGNC">           1 :     return -EBADF;</span></span>
-<span id="L878"><span class="lineNum">     878</span>                 :<span class="tlaGNC">           4 :   proc_t *p = proc_current();</span></span>
+<span id="L878"><span class="lineNum">     878</span>                 :<span class="tlaGNC">           4 :   proc_t *p = proc_leader(proc_current());</span></span>
 <span id="L879"><span class="lineNum">     879</span> [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>][<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 2 times"> + </span>]:<span class="tlaGNC">           4 :   if(newfd &lt; 0 || newfd &gt;= VFS_MAX_FD)</span></span>
 <span id="L880"><span class="lineNum">     880</span>                 :<span class="tlaGNC">           2 :     return -EBADF;</span></span>
 <span id="L881"><span class="lineNum">     881</span>         [<span class="tlaGBC" title="Branch 0 was taken 1 time"> + </span><span class="tlaGBC" title="Branch 1 was taken 1 time"> + </span>]:<span class="tlaGNC">           2 :   if(p-&gt;fds[newfd] &gt;= 0)</span></span>
@@ -1096,7 +1096,7 @@
 <span id="L1010"><span class="lineNum">    1010</span>                 :             :  */</span>
 <span id="L1011"><span class="lineNum">    1011</span>                 :             : void vfs_proc_close_cloexec_fds(void)</span>
 <span id="L1012"><span class="lineNum">    1012</span>                 :<span class="tlaGNC">           3 : {</span></span>
-<span id="L1013"><span class="lineNum">    1013</span>                 :<span class="tlaGNC">           3 :   proc_t *p = proc_current();</span></span>
+<span id="L1013"><span class="lineNum">    1013</span>                 :<span class="tlaGNC">           3 :   proc_t *p = proc_leader(proc_current());</span></span>
 <span id="L1014"><span class="lineNum">    1014</span>         [<span class="tlaGBC" title="Branch 0 was taken 768 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 3 times"> + </span>]:<span class="tlaGNC">         771 :   for(int i = 0; i &lt; VFS_MAX_FD; i++) {</span></span>
 <span id="L1015"><span class="lineNum">    1015</span> [<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaGBC" title="Branch 1 was taken 765 times"> + </span>][<span class="tlaGBC" title="Branch 0 was taken 3 times"> + </span><span class="tlaUNC" title="Branch 1 was not taken"> - </span>]:<span class="tlaGNC">         768 :     if(p-&gt;fd_cloexec[i] &amp;&amp; p-&gt;fds[i] &gt;= 0) {</span></span>
 <span id="L1016"><span class="lineNum">    1016</span>                 :<span class="tlaGNC">           3 :       vfs_oft_release(p-&gt;fds[i]);</span></span>

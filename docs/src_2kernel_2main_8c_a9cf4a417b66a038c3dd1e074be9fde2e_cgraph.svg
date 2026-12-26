@@ -459,19 +459,19 @@ var sectionId = 'dynsection-18';
 </a>
 </g>
 </g>
-<!-- Node83 -->
-<g id="Node000083" class="node">
-<title>Node83</title>
-<g id="a_Node000083"><a xlink:href="pit_8c.html#aeb02a58361ba396db774530bfe97be0e" target="_top" xlink:title="Program PIT channel 0 for frequency Hz (clamped to a sane range).">
+<!-- Node84 -->
+<g id="Node000084" class="node">
+<title>Node84</title>
+<g id="a_Node000084"><a xlink:href="pit_8c.html#aeb02a58361ba396db774530bfe97be0e" target="_top" xlink:title="Program PIT channel 0 for frequency Hz (clamped to a sane range).">
 <polygon fill="white" stroke="#666666" points="357,-155.64 281,-155.64 281,-136.64 357,-136.64 357,-155.64"/>
 <text text-anchor="middle" x="319" y="-143.64" font-family="Helvetica,sans-Serif" font-size="10.00">pit_program</text>
 </a>
 </g>
 </g>
-<!-- Node24&#45;&gt;Node83 -->
-<g id="edge29_Node000024_Node000083" class="edge">
-<title>Node24&#45;&gt;Node83</title>
-<g id="a_edge29_Node000024_Node000083"><a xlink:title=" ">
+<!-- Node24&#45;&gt;Node84 -->
+<g id="edge29_Node000024_Node000084" class="edge">
+<title>Node24&#45;&gt;Node84</title>
+<g id="a_edge29_Node000024_Node000084"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M196.53,-177.86C216.82,-172.57 246.46,-164.82 271.39,-158.31"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="272.59,-161.62 281.38,-155.7 270.82,-154.84 272.59,-161.62"/>
 </a>
@@ -495,28 +495,28 @@ var sectionId = 'dynsection-18';
 </a>
 </g>
 </g>
-<!-- Node82 -->
-<g id="Node000082" class="node">
-<title>Node82</title>
-<g id="a_Node000082"><a xlink:href="proc_8c.html#a916f6799bcbfee16430e01cb28f57514" target="_top" xlink:title="Timer hook: request a reschedule at the next syscall boundary.">
+<!-- Node83 -->
+<g id="Node000083" class="node">
+<title>Node83</title>
+<g id="a_Node000083"><a xlink:href="proc_8c.html#a916f6799bcbfee16430e01cb28f57514" target="_top" xlink:title="Timer hook: request a reschedule at the next syscall boundary.">
 <polygon fill="white" stroke="#666666" points="492.5,-117.64 431.5,-117.64 431.5,-98.64 492.5,-98.64 492.5,-117.64"/>
 <text text-anchor="middle" x="462" y="-105.64" font-family="Helvetica,sans-Serif" font-size="10.00">proc_tick</text>
 </a>
 </g>
 </g>
-<!-- Node25&#45;&gt;Node82 -->
-<g id="edge28_Node000025_Node000082" class="edge">
-<title>Node25&#45;&gt;Node82</title>
-<g id="a_edge28_Node000025_Node000082"><a xlink:title=" ">
+<!-- Node25&#45;&gt;Node83 -->
+<g id="edge28_Node000025_Node000083" class="edge">
+<title>Node25&#45;&gt;Node83</title>
+<g id="a_edge28_Node000025_Node000083"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M363.84,-108.14C382.22,-108.14 403.44,-108.14 421.35,-108.14"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="421.46,-111.64 431.46,-108.14 421.46,-104.64 421.46,-111.64"/>
 </a>
 </g>
 </g>
-<!-- Node83&#45;&gt;Node5 -->
-<g id="edge30_Node000083_Node000005" class="edge">
-<title>Node83&#45;&gt;Node5</title>
-<g id="a_edge30_Node000083_Node000005"><a xlink:title=" ">
+<!-- Node84&#45;&gt;Node5 -->
+<g id="edge30_Node000084_Node000005" class="edge">
+<title>Node84&#45;&gt;Node5</title>
+<g id="a_edge30_Node000084_Node000005"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M357.12,-146.14C409.87,-146.14 505.36,-146.14 552.75,-146.14"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="552.91,-149.64 562.91,-146.14 552.91,-142.64 552.91,-149.64"/>
 </a>

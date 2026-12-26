@@ -1,44 +1,50 @@
 <map id="vfs_open" name="vfs_open">
-<area shape="rect" id="Node000001" title="Open or create a file and install a file descriptor." alt="" coords="5,132,87,157"/>
+<area shape="rect" id="Node000001" title="Open or create a file and install a file descriptor." alt="" coords="5,157,87,183"/>
 <area shape="rect" id="Node000002" href="$vfs_8c.html#a7a6905322835d34f51e6b34bd87075da" title="Allocate and zero a free OFT slot; refcount is initialised to 1." alt="" coords="170,5,247,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="55,130,87,90,133,48,157,34,159,39,136,52,91,94,59,133"/>
-<area shape="rect" id="Node000004" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="358,56,461,81"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="63,130,95,109,134,91,188,78,244,70,344,64,345,70,245,75,189,83,136,97,97,114,66,134"/>
-<area shape="rect" id="Node000005" href="$vfs_8c.html#aa3642862a395542eb9bd7c999dcf795f" title="Find the mount whose target is the longest prefix of path." alt="" coords="147,156,270,181"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="87,148,134,155,133,160,86,153"/>
-<area shape="rect" id="Node000009" href="$vfs_8c.html#af1e90ca12131ca668303e7b23f903842" title="Install a new fd in the calling process pointing at OFT slot oft_idx." alt="" coords="154,107,263,132"/>
-<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="86,136,140,127,141,133,87,141"/>
-<area shape="rect" id="Node000010" href="$vfs_8c.html#a51d7bce96d1618609b4420f3aa8146b7" title="Build an absolute, normalised path in out." alt="" coords="135,232,283,257"/>
-<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="70,155,177,223,174,227,67,160"/>
-<area shape="rect" id="Node000015" href="$vfs_8c.html#a717a1fb6f59873ee3957f52bbb945bc7" title="Decrement the OFT refcount for slot idx." alt="" coords="148,408,269,433"/>
-<area shape="poly" id="edge20_Node000001_Node000015" title=" " alt="" coords="57,156,195,394,191,397,53,159"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="51,156,82,105,106,75,133,48,156,34,159,38,136,52,110,78,87,108,56,158"/>
+<area shape="rect" id="Node000005" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="358,57,461,83"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="56,155,88,122,109,105,134,92,187,74,243,65,297,62,344,62,344,67,297,67,244,70,188,80,136,96,112,109,91,126,59,159"/>
+<area shape="rect" id="Node000006" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="360,107,459,132"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="87,164,282,141,346,129,347,135,283,146,87,169"/>
+<area shape="rect" id="Node000007" href="$vfs_8c.html#aa3642862a395542eb9bd7c999dcf795f" title="Find the mount whose target is the longest prefix of path." alt="" coords="147,360,270,385"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="59,181,191,348,187,351,55,184"/>
+<area shape="rect" id="Node000011" href="$vfs_8c.html#af1e90ca12131ca668303e7b23f903842" title="Install a new fd in the calling process pointing at OFT slot oft_idx." alt="" coords="154,107,263,132"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="86,155,153,134,155,139,88,160"/>
+<area shape="rect" id="Node000012" href="$vfs_8c.html#a51d7bce96d1618609b4420f3aa8146b7" title="Build an absolute, normalised path in out." alt="" coords="135,208,283,233"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="88,180,155,201,153,206,86,185"/>
+<area shape="rect" id="Node000017" href="$vfs_8c.html#a717a1fb6f59873ee3957f52bbb945bc7" title="Decrement the OFT refcount for slot idx." alt="" coords="148,460,269,485"/>
+<area shape="poly" id="edge24_Node000001_Node000017" title=" " alt="" coords="53,182,80,275,105,337,137,397,159,425,183,449,179,453,155,428,132,399,100,339,75,277,48,183"/>
 <area shape="rect" id="Node000003" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero&#45;fill a memory region." alt="" coords="380,5,439,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="248,15,366,15,366,21,248,21"/>
-<area shape="rect" id="Node000006" href="$kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" title="Get the length of a null&#45;terminated string." alt="" coords="548,181,615,207"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="270,170,534,188,534,194,270,175"/>
-<area shape="rect" id="Node000007" href="$vfs_8c.html#ac42cb3bc178697221980c90dfc9a1a1c" title="Return true if path begins with prefix as a path component." alt="" coords="331,105,488,131"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="259,153,345,131,346,137,261,158"/>
-<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="443,128,489,148,543,173,541,178,487,152,441,133"/>
-<area shape="rect" id="Node000008" href="$kstdlib_8c.html#ab77d8981772dbf05f403fca1354eb314" title="Compare two strings up to n characters." alt="" coords="540,105,623,131"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="488,115,526,115,526,121,488,121"/>
-<area shape="poly" id="edge10_Node000009_Node000004" title=" " alt="" coords="259,104,345,82,346,87,261,109"/>
-<area shape="poly" id="edge16_Node000010_Node000004" title=" " alt="" coords="232,230,257,213,281,191,296,165,302,140,310,115,329,91,344,81,347,85,332,95,314,118,307,141,301,167,285,194,261,217,235,234"/>
-<area shape="poly" id="edge14_Node000010_Node000006" title=" " alt="" coords="283,232,534,198,535,203,283,237"/>
-<area shape="rect" id="Node000011" href="$kstdlib_8c.html#a60bff60a47ea068c9e7014bc077d7d91" title="Bounded strcat (BSD strlcat semantics)." alt="" coords="374,257,445,283"/>
-<area shape="poly" id="edge12_Node000010_Node000011" title=" " alt="" coords="284,251,361,261,360,267,283,257"/>
-<area shape="rect" id="Node000012" href="$kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" title="Copy a string with a size limit." alt="" coords="542,308,621,333"/>
-<area shape="poly" id="edge15_Node000010_Node000012" title=" " alt="" coords="236,255,280,274,331,291,436,310,528,317,528,322,435,315,330,297,278,279,234,260"/>
-<area shape="rect" id="Node000013" href="$vfs_8c.html#a5d0202f169a3d00d5e2ecc92c208b621" title="Normalise an absolute path in&#45;place." alt="" coords="352,359,467,384"/>
-<area shape="poly" id="edge17_Node000010_Node000013" title=" " alt="" coords="225,255,271,294,332,337,360,351,358,356,329,342,268,299,222,259"/>
-<area shape="poly" id="edge13_Node000011_Node000006" title=" " alt="" coords="441,255,487,236,541,210,543,215,489,240,443,260"/>
-<area shape="poly" id="edge19_Node000013_Node000012" title=" " alt="" coords="453,356,528,333,530,338,454,361"/>
-<area shape="rect" id="Node000014" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory from src to dst." alt="" coords="538,359,625,384"/>
-<area shape="poly" id="edge18_Node000013_Node000014" title=" " alt="" coords="467,369,524,369,524,374,467,374"/>
-<area shape="rect" id="Node000016" href="$pipe_8c.html#a7d66e396964519ed6952f9c60577644f" title="Release the read end of a pipe." alt="" coords="347,408,472,433"/>
-<area shape="poly" id="edge21_Node000015_Node000016" title=" " alt="" coords="269,418,333,418,333,423,269,423"/>
-<area shape="rect" id="Node000018" href="$pipe_8c.html#ac2e75fc6920fc0eca44b783714aa1544" title="Release the write end of a pipe." alt="" coords="345,457,473,483"/>
-<area shape="poly" id="edge23_Node000015_Node000018" title=" " alt="" coords="262,431,344,451,343,457,260,436"/>
-<area shape="rect" id="Node000017" href="$proc_8c.html#ac88ca3415dfbf7f7ceac9528d43b4951" title="Wake p if it is blocked (set state to READY). Safe from IRQ." alt="" coords="536,432,627,457"/>
-<area shape="poly" id="edge22_Node000016_Node000017" title=" " alt="" coords="473,427,522,434,522,439,472,432"/>
-<area shape="poly" id="edge24_Node000018_Node000017" title=" " alt="" coords="473,458,522,451,523,456,474,463"/>
+<area shape="rect" id="Node000004" href="$kstdlib_8c.html#a53f4ad004ca51ec3d2aa9dbe906a23c0" title="Fill memory with a byte value." alt="" coords="539,5,623,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="439,15,525,15,525,21,439,21"/>
+<area shape="rect" id="Node000008" href="$kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" title="Get the length of a null&#45;terminated string." alt="" coords="548,335,615,360"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="270,366,534,348,534,353,270,371"/>
+<area shape="rect" id="Node000009" href="$vfs_8c.html#ac42cb3bc178697221980c90dfc9a1a1c" title="Return true if path begins with prefix as a path component." alt="" coords="331,411,488,436"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="261,383,346,405,345,410,259,388"/>
+<area shape="poly" id="edge9_Node000009_Node000008" title=" " alt="" coords="441,408,487,389,541,364,543,369,489,394,443,413"/>
+<area shape="rect" id="Node000010" href="$kstdlib_8c.html#ab77d8981772dbf05f403fca1354eb314" title="Compare two strings up to n characters." alt="" coords="540,411,623,436"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="488,421,526,421,526,426,488,426"/>
+<area shape="poly" id="edge12_Node000011_Node000005" title=" " alt="" coords="260,104,344,83,345,88,262,109"/>
+<area shape="poly" id="edge13_Node000011_Node000006" title=" " alt="" coords="264,117,346,117,346,122,264,122"/>
+<area shape="poly" id="edge19_Node000012_Node000005" title=" " alt="" coords="220,206,329,92,344,84,346,89,332,96,224,210"/>
+<area shape="poly" id="edge20_Node000012_Node000006" title=" " alt="" coords="242,206,281,186,305,168,329,149,358,135,360,140,332,154,308,172,284,191,245,210"/>
+<area shape="poly" id="edge17_Node000012_Node000008" title=" " alt="" coords="273,231,376,256,489,294,550,325,547,330,487,299,374,261,272,236"/>
+<area shape="rect" id="Node000013" href="$kstdlib_8c.html#a60bff60a47ea068c9e7014bc077d7d91" title="Bounded strcat (BSD strlcat semantics)." alt="" coords="374,309,445,335"/>
+<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="232,231,332,288,363,302,361,307,329,292,229,236"/>
+<area shape="rect" id="Node000014" href="$kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" title="Copy a string with a size limit." alt="" coords="542,157,621,183"/>
+<area shape="poly" id="edge18_Node000012_Node000014" title=" " alt="" coords="264,205,330,193,436,179,528,171,529,176,436,185,331,198,265,211"/>
+<area shape="rect" id="Node000015" href="$vfs_8c.html#a5d0202f169a3d00d5e2ecc92c208b621" title="Normalise an absolute path in&#45;place." alt="" coords="352,208,467,233"/>
+<area shape="poly" id="edge21_Node000012_Node000015" title=" " alt="" coords="283,218,338,218,338,223,283,223"/>
+<area shape="poly" id="edge16_Node000013_Node000008" title=" " alt="" coords="445,324,534,338,534,343,445,330"/>
+<area shape="poly" id="edge23_Node000015_Node000014" title=" " alt="" coords="453,205,528,183,530,188,454,210"/>
+<area shape="rect" id="Node000016" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory from src to dst." alt="" coords="538,208,625,233"/>
+<area shape="poly" id="edge22_Node000015_Node000016" title=" " alt="" coords="467,218,524,218,524,223,467,223"/>
+<area shape="rect" id="Node000018" href="$pipe_8c.html#a7d66e396964519ed6952f9c60577644f" title="Release the read end of a pipe." alt="" coords="347,460,472,485"/>
+<area shape="poly" id="edge25_Node000017_Node000018" title=" " alt="" coords="269,470,333,470,333,475,269,475"/>
+<area shape="rect" id="Node000020" href="$pipe_8c.html#ac2e75fc6920fc0eca44b783714aa1544" title="Release the write end of a pipe." alt="" coords="345,509,473,535"/>
+<area shape="poly" id="edge27_Node000017_Node000020" title=" " alt="" coords="262,483,344,503,343,509,260,488"/>
+<area shape="rect" id="Node000019" href="$proc_8c.html#ac88ca3415dfbf7f7ceac9528d43b4951" title="Wake p if it is blocked (set state to READY). Safe from IRQ." alt="" coords="536,484,627,509"/>
+<area shape="poly" id="edge26_Node000018_Node000019" title=" " alt="" coords="473,479,522,486,522,491,472,484"/>
+<area shape="poly" id="edge28_Node000020_Node000019" title=" " alt="" coords="473,510,522,503,523,508,474,515"/>
 </map>
