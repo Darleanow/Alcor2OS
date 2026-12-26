@@ -71,8 +71,8 @@ typedef void (*irq_handler_fn)(u8 irq);
 typedef struct
 {
   const char *(*current_name)(void);
-  void (*exit)(i64 code);
-  bool (*page_fault)(u64 address, u64 error_code);
+  void        (*exit)(i64 code);
+  bool        (*page_fault)(u64 address, u64 error_code);
 } idt_proc_hooks_t;
 
 void idt_set_proc_hooks(idt_proc_hooks_t hooks);

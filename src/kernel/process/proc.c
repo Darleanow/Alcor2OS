@@ -118,7 +118,7 @@ bool proc_handle_page_fault(u64 address, u64 error_code)
   if(!current_proc || (error_code & (PF_ERROR_PRESENT | PF_ERROR_RESERVED)))
     return false;
 
-  proc_t *p       = current_proc;
+  proc_t *p        = current_proc;
   u64     page     = address & ~(PAGE_SIZE - 1ULL);
   u64     page_end = page + PAGE_SIZE;
   if(address >= USER_STACK_BASE && address < USER_STACK_TOP)
@@ -127,7 +127,7 @@ bool proc_handle_page_fault(u64 address, u64 error_code)
   elf_image_t *image = p->elf_image;
   if(!image)
     return false;
-  bool         in_image = false;
+  bool in_image = false;
 
   for(u16 i = 0; i < image->segment_count; i++) {
     const elf_load_segment_t *segment = &image->segments[i];
@@ -362,15 +362,13 @@ static bool proc_initial_stack_pages(
     string_bytes += len;
   }
 
-  u64 string_count = (argv && argv[0] ? argc : 1) + envc;
-  u64 auxv_entries =
-      AUXV_BASE_ENTRIES + (has_phdr ? AUXV_PHDR_ENTRIES : 0);
+  u64 string_count  = (argv && argv[0] ? argc : 1) + envc;
+  u64 auxv_entries  = AUXV_BASE_ENTRIES + (has_phdr ? AUXV_PHDR_ENTRIES : 0);
   u64 padding_bytes = string_count * (sizeof(u64) - 1) + 15;
   u64 pointer_count = (u64)argc + envc + 3;
   u64 auxv_bytes    = auxv_entries * 2 * sizeof(u64);
-  u64 overhead = padding_bytes + pointer_count * sizeof(u64) + auxv_bytes;
-  if(overhead > PROC_USER_STACK ||
-     string_bytes > PROC_USER_STACK - overhead)
+  u64 overhead      = padding_bytes + pointer_count * sizeof(u64) + auxv_bytes;
+  if(overhead > PROC_USER_STACK || string_bytes > PROC_USER_STACK - overhead)
     return false;
 
   u64 pages = (string_bytes + overhead + PAGE_SIZE - 1) / PAGE_SIZE;
@@ -380,8 +378,8 @@ static bool proc_initial_stack_pages(
   else if(pages < PROC_USER_STACK / PAGE_SIZE)
     pages++;
 
-  *argc_out = argc;
-  *envc_out = envc;
+  *argc_out  = argc;
+  *envc_out  = envc;
   *pages_out = pages;
   return true;
 }
@@ -413,7 +411,7 @@ static int proc_setup_image(
     char *const argv[], char *const envp[]
 )
 {
-  u64 stack_top = USER_STACK_TOP;
+  u64 stack_top     = USER_STACK_TOP;
   p->user_stack     = (void *)USER_STACK_BASE;
   p->user_stack_top = (void *)stack_top;
 
@@ -428,7 +426,7 @@ static int proc_setup_image(
     vmm_switch(old_cr3);
     return -ENOEXEC;
   }
-  p->elf_image = elf_image;
+  p->elf_image    = elf_image;
   i64 setup_error = -E2BIG;
 
   int argc;
@@ -468,8 +466,8 @@ static int proc_setup_image(
   u64 env_ptrs[PROC_MAX_ARGV];
   if(envp) {
     for(int i = 0; i < envc; i++) {
-      sp             = push_string(sp, envp[i]);
-      env_ptrs[i]    = sp;
+      sp          = push_string(sp, envp[i]);
+      env_ptrs[i] = sp;
     }
   }
 
@@ -707,7 +705,7 @@ void proc_exit(i64 code)
 
   vfs_proc_release_fds(p->fds);
   proc_release_image(p);
-  p->state     = PROC_STATE_ZOMBIE;
+  p->state = PROC_STATE_ZOMBIE;
 
   /* Reparent children to init (PID 1) */
   for(int i = 0; i < PROC_MAX; i++) {
@@ -755,7 +753,7 @@ i64 proc_wait(u64 pid)
   if(child->state == PROC_STATE_ZOMBIE) {
     i64 code = child->exit_code;
     proc_release_image(child);
-    child->state     = PROC_STATE_FREE;
+    child->state = PROC_STATE_FREE;
     vmm_destroy_user_mappings(child->cr3);
     kfree(child->kernel_stack);
     return code;
@@ -772,7 +770,7 @@ i64 proc_wait(u64 pid)
   if(child && child->state == PROC_STATE_ZOMBIE) {
     i64 code = child->exit_code;
     proc_release_image(child);
-    child->state     = PROC_STATE_FREE;
+    child->state = PROC_STATE_FREE;
     vmm_destroy_user_mappings(child->cr3);
     kfree(child->kernel_stack);
     return code;
@@ -1289,7 +1287,7 @@ i64 proc_waitpid(i64 pid, i32 *status, i32 options)
 
   /* Free child */
   proc_release_image(child);
-  child->state     = PROC_STATE_FREE;
+  child->state = PROC_STATE_FREE;
   kfree(child->kernel_stack);
   vmm_destroy_user_mappings(child->cr3);
 

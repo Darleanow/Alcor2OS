@@ -360,22 +360,22 @@ static void init_enable_irqs(void)
 
 /** @brief Table-driven bring-up sequence. */
 static const boot_phase_t boot_sequence[] = {
-    {"GDT Structure",        gdt_init           },
-    {"IDT Structure",        idt_init           },
-    {"SSE/FPU Support",      cpu_enable_sse     },
-    {"PAT (WC memory type)", cpu_init_pat       },
-    {"Syscall Interface",    syscall_init       },
-    {"PIC/PIT Timers",       pic_init           },
-    {"Hardware Interrupts",  init_interrupts    },
-    {"VFS Orchestrator",     vfs_init           },
+    {"GDT Structure",        gdt_init            },
+    {"IDT Structure",        idt_init            },
+    {"SSE/FPU Support",      cpu_enable_sse      },
+    {"PAT (WC memory type)", cpu_init_pat        },
+    {"Syscall Interface",    syscall_init        },
+    {"PIC/PIT Timers",       pic_init            },
+    {"Hardware Interrupts",  init_interrupts     },
+    {"VFS Orchestrator",     vfs_init            },
     {NULL,                   init_file_cache_hook},
-    {"Storage & VFS",        init_storage       },
-    {"/init Overlay",        init_bin_overlay   },
-    {"PS/2 Mouse",           init_input         },
-    {"Process Table",        proc_init          },
-    {NULL,                   init_idt_proc_hooks},
-    {"Global Interrupts",    init_enable_irqs   },
-    {NULL,                   NULL               }
+    {"Storage & VFS",        init_storage        },
+    {"/init Overlay",        init_bin_overlay    },
+    {"PS/2 Mouse",           init_input          },
+    {"Process Table",        proc_init           },
+    {NULL,                   init_idt_proc_hooks },
+    {"Global Interrupts",    init_enable_irqs    },
+    {NULL,                   NULL                }
 };
 
 /**
