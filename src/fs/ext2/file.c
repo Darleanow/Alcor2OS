@@ -229,6 +229,11 @@ static i64 read_run_chunk(
 {
   u32 sectors  = run * (block_size / EXT2_SECTOR_SIZE);
   u32 base_sec = base_block * (block_size / EXT2_SECTOR_SIZE);
+  if(!block_offset && remaining >= (u64)run * block_size) {
+    if(vol_read_sectors(vol, base_sec, sectors, dst) < 0)
+      return -EIO;
+    return (i64)run * block_size;
+  }
   if(vol_read_sectors(vol, base_sec, sectors, run_buf) < 0)
     return -EIO;
   u64 avail   = (u64)run * block_size - block_offset;
