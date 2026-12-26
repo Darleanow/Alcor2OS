@@ -441,7 +441,6 @@ static void test_elf_copy_multi_page(void **state) {
   build_elf(buf, sizeof(buf), &ph);
 
   /* Make filesz span across a page boundary: set vaddr near page end */
-  Elf64_Ehdr *ehdr = (Elf64_Ehdr *)buf;
   Elf64_Phdr *phdr = (Elf64_Phdr *)(buf + sizeof(Elf64_Ehdr));
   phdr->p_vaddr   = 0x400FF0; /* 16 bytes before page end */
   phdr->p_memsz   = 0x1000;

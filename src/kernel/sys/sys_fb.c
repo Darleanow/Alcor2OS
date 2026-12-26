@@ -49,7 +49,7 @@ kern_err_t
   if(!fb_user_ready())
     return -ENODEV;
 
-  proc_t *p = proc_current();
+  proc_t *p = proc_leader(proc_current());
   if(!p)
     return -ENOMEM;
 

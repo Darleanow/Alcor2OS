@@ -1,5 +1,6 @@
 #include "test_common.h"
 
+#include <alcor2/arch/cpu.h>
 #include <alcor2/proc/proc.h>
 #include <alcor2/proc/signal.h>
 #include <alcor2/types.h>
@@ -50,9 +51,10 @@ proc_t *proc_get(u64 pid)
     return &g_proc;
   return NULL;
 }
-void proc_exit(i64 c)
+void proc_exit_group(i64 c)
 {
   (void)c;
+  abort();
 }
 void proc_wake(proc_t *p)
 {
@@ -276,7 +278,7 @@ static void sys_tkill_signal_zero_existence_check(void **state)
 static void sys_tgkill_sends_signal(void **state)
 {
   (void)state;
-  /* tgkill(tgid, tid, sig) — we route on tgid */
+  assert_int_equal((i64)sys_tgkill(9999, g_proc.pid, SIGUSR1, 0, 0, 0), -ESRCH);
   u64 ret = sys_tgkill(g_proc.pid, g_proc.pid, SIGUSR1, 0, 0, 0);
   assert_int_equal((i64)ret, 0);
   assert_true(g_proc.sig_pending & (1ULL << SIGUSR1));
@@ -495,7 +497,6 @@ static void proc_check_signals_no_proc_noop(void **state) {
   g_no_proc = false;
 }
 
-static int g_proc_exit_called = 0;
 
 /* proc_check_signals: SIG_DFL on ignore-default signal → return (line 349,351) */
 static void proc_check_signals_sig_dfl_fatal_exits(void **state) {

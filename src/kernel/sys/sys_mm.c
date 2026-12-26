@@ -110,7 +110,7 @@ kern_err_t
   if(length == 0)
     return -EINVAL;
 
-  proc_t *p = proc_current();
+  proc_t *p = proc_leader(proc_current());
   if(!p)
     return -ENOMEM;
 
@@ -205,7 +205,7 @@ kern_err_t sys_brk(u64 addr, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  proc_t *p = proc_current();
+  proc_t *p = proc_leader(proc_current());
   if(!p)
     return 0;
 

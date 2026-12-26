@@ -332,7 +332,7 @@ static const char *idt_hook_proc_name(void)
 
 static void idt_hook_proc_exit(i64 code)
 {
-  proc_exit(code);
+  proc_exit_group(code);
 }
 
 static void init_idt_proc_hooks(void)

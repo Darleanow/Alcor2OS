@@ -15,13 +15,16 @@
 #include <alcor2/proc/proc.h>
 #include <alcor2/sys/internal.h>
 
-#define ALCOR_CLONE_VM     0x00000100u
-#define ALCOR_CLONE_VFORK  0x00004000u
-#define ALCOR_CLONE_THREAD 0x00010000u
-#define ALCOR_CSIGNAL      0x000000ffu
+#define ALCOR_CLONE_THREAD_REQUIRED                                            \
+  (ALCOR_CLONE_VM | ALCOR_CLONE_FS | ALCOR_CLONE_FILES | ALCOR_CLONE_SIGHAND | \
+   ALCOR_CLONE_THREAD)
+#define ALCOR_CLONE_THREAD_SUPPORTED                                           \
+  (ALCOR_CLONE_THREAD_REQUIRED | ALCOR_CLONE_SYSVSEM | ALCOR_CLONE_SETTLS |    \
+   ALCOR_CLONE_PARENT_SETTID | ALCOR_CLONE_CHILD_CLEARTID |                    \
+   ALCOR_CLONE_DETACHED | ALCOR_CLONE_CHILD_SETTID)
 
-#define MAX_EXEC_ARGS      PROC_MAX_ARGV
-#define MAX_ARG_LEN        PROC_MAX_ARG_STRLEN
+#define MAX_EXEC_ARGS PROC_MAX_ARGV
+#define MAX_ARG_LEN   PROC_MAX_ARG_STRLEN
 
 /** @brief Return @c true if @p ptr is a valid, non-NULL user-space pointer. */
 static inline bool user_cstr_ok(u64 ptr)
@@ -82,13 +85,20 @@ kern_err_t sys_getpid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
   proc_t *p = proc_current();
-  return p ? p->pid : 1;
+  return p ? proc_leader(p)->pid : 1;
 }
 
-/** @brief Return the calling thread's TID - same as PID (no thread support). */
+/** @brief Return the calling thread's TID. */
 kern_err_t sys_gettid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
 {
-  return sys_getpid(a1, a2, a3, a4, a5, a6);
+  (void)a1;
+  (void)a2;
+  (void)a3;
+  (void)a4;
+  (void)a5;
+  (void)a6;
+  proc_t *p = proc_current();
+  return p ? p->pid : 1;
 }
 
 /** @brief Return the calling process's parent PID. */
@@ -101,29 +111,41 @@ kern_err_t sys_getppid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
   proc_t *p = proc_current();
-  return p ? p->parent_pid : 0;
+  return p ? proc_leader(p)->parent_pid : 0;
 }
 
 /**
  * @brief Duplicate the calling process (@c clone).
  *
- * Supports @c CLONE_VM | @c CLONE_VFORK | @c SIGCHLD (musl @c posix_spawn)
- * and the bare @c __clone (faccessat helper).  Full thread creation
- * (@c CLONE_THREAD) returns @c -ENOSYS.
+ * Supports the musl thread flag set and the existing vfork/fork-style uses.
  */
 kern_err_t
     sys_clone(u64 flags, u64 child_stack, u64 ptid, u64 ctid, u64 tls, u64 a6)
 {
-  (void)ptid;
-  (void)ctid;
-  (void)tls;
   (void)a6;
 
-  if(flags & ALCOR_CLONE_THREAD)
-    return -ENOSYS;
-
-  if(flags & ~(ALCOR_CLONE_VM | ALCOR_CLONE_VFORK | ALCOR_CSIGNAL))
+  if(flags > 0xFFFFFFFFu)
     return -EINVAL;
+  u32 clone_flags = (u32)flags;
+
+  if(clone_flags & ALCOR_CLONE_THREAD) {
+    if((clone_flags & ~ALCOR_CLONE_THREAD_SUPPORTED) ||
+       (clone_flags & ALCOR_CLONE_THREAD_REQUIRED) !=
+           ALCOR_CLONE_THREAD_REQUIRED ||
+       !child_stack)
+      return -EINVAL;
+
+    if((clone_flags & ALCOR_CLONE_PARENT_SETTID) &&
+       !user_buf_ok(ptid, sizeof(u32)))
+      return -EFAULT;
+    if((clone_flags &
+        (ALCOR_CLONE_CHILD_SETTID | ALCOR_CLONE_CHILD_CLEARTID)) &&
+       !user_buf_ok(ctid, sizeof(u32)))
+      return -EFAULT;
+  } else if(clone_flags &
+            ~(ALCOR_CLONE_VM | ALCOR_CLONE_VFORK | ALCOR_CSIGNAL)) {
+    return -EINVAL;
+  }
 
   const syscall_frame_t *frame = syscall_get_current_frame();
   if(!frame)
@@ -132,7 +154,7 @@ kern_err_t
   if(child_stack != 0 && !vmm_is_user_ptr((void *)child_stack))
     return -EFAULT;
 
-  return proc_clone(frame, child_stack, (u32)flags);
+  return proc_clone(frame, child_stack, clone_flags, ptid, ctid, tls);
 }
 
 /** @brief Duplicate the calling process (@c fork). */
@@ -232,6 +254,11 @@ kern_err_t sys_execve(u64 pathname, u64 argv, u64 envp, u64 a4, u64 a5, u64 a6)
     goto out;
   }
 
+  if(p->leader || p->thread_count > 1) {
+    rc_u = -EBUSY;
+    goto out;
+  }
+
   i64 rc = proc_exec_replace_image(p, name_storage, fd, new_argv, new_envp);
   vfs_close(fd);
   fd = -1;
@@ -272,11 +299,15 @@ kern_err_t sys_exit(u64 status, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   proc_exit((i64)status);
 }
 
-/** @brief Terminate all threads in the group - equivalent to ::sys_exit here.
- */
+/** @brief Terminate all threads in the current process group. */
 kern_err_t sys_exit_group(u64 status, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
 {
-  return sys_exit(status, a2, a3, a4, a5, a6);
+  (void)a2;
+  (void)a3;
+  (void)a4;
+  (void)a5;
+  (void)a6;
+  proc_exit_group((i64)status);
 }
 
 /**
@@ -353,18 +384,19 @@ kern_err_t sys_getegid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   return 0;
 }
 
-/** @brief Store the clear-child-tid address (no-op); returns the current TID.
+/** @brief Store the clear-child-tid address and return the current TID.
  */
 kern_err_t
     sys_set_tid_address(u64 tidptr, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
 {
-  (void)tidptr;
   (void)a2;
   (void)a3;
   (void)a4;
   (void)a5;
   (void)a6;
   proc_t *p = proc_current();
+  if(p)
+    p->clear_child_tid = tidptr;
   return p ? p->pid : 1;
 }
 

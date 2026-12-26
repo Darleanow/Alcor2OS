@@ -3,8 +3,8 @@
  * @brief Process lifecycle, scheduling, fork/exec/exit, and context switching.
  *
  * Each process owns a kernel stack, a user address space (cr3), and a saved
- * user context. The round-robin scheduler runs at syscall boundaries; the PIT
- * timer sets a preemption flag that is checked on every syscall return.
+ * user context. The PIT preempts user code directly. Kernel code defers
+ * scheduling until syscall return or an explicit blocking point.
  */
 
 #include <alcor2/arch/cpu.h>
@@ -26,12 +26,10 @@
 #include <alcor2/proc/proc.h>
 #include <alcor2/proc/signal.h>
 
-/** @brief POSIX @c clone flag: parent blocks until child @c execve or @c _exit.
- * musl @c posix_spawn relies on this so the parent does not run concurrently
- * with the child in the critical region before exec (avoids pipe sync
- * deadlocks).
- */
-#define ALCOR_CLONE_VFORK 0x00004000u
+#include <alcor2/sys/internal.h>
+
+/* Single CPU: retire the outgoing thread's stack after switching away. */
+static void *retired_stack;
 
 enum
 {
@@ -87,6 +85,10 @@ proc_t *proc_current(void)
   return current_proc;
 }
 
+static bool save_avx;
+static u8   g_default_fpu_state[sizeof(proc_table[0].fpu_state)]
+    __attribute__((aligned(64)));
+
 static void proc_release_image(proc_t *p)
 {
   elf_image_release(p->elf_image);
@@ -101,16 +103,67 @@ static void *proc_alloc_zeroed_page(void)
   return phys;
 }
 
-static bool proc_map_zero_page(proc_t *p, u64 page)
+static bool
+    read_image_range(const elf_image_t *image, u8 *dest, u64 offset, u64 length)
 {
-  void *phys = proc_alloc_zeroed_page();
-  if(!phys)
-    return false;
-  if(!vmm_map_in(p->cr3, page, (u64)phys, VMM_WRITE | VMM_USER)) {
-    pmm_free(phys);
-    return false;
+  while(length) {
+    u64 in_page = offset & (PAGE_SIZE - 1ULL);
+    u64 chunk   = PAGE_SIZE - in_page;
+    if(chunk > length)
+      chunk = length;
+
+    u64 phys;
+    i64 rc = file_cache_get_page(
+        image->file, image->mount_id, image->ino, offset - in_page,
+        image->file_size, &phys
+    );
+    if(rc == -ENOMEM || rc == -EAGAIN) {
+      if(vfs_file_ref_read_at(image->file, dest, chunk, offset) != (i64)chunk)
+        return false;
+    } else if(rc < 0) {
+      return false;
+    } else {
+      kmemcpy(dest, (const u8 *)phys_to_virt(phys) + in_page, chunk);
+    }
+    dest += chunk;
+    offset += chunk;
+    length -= chunk;
   }
   return true;
+}
+
+static void *load_image_page(const elf_image_t *image, u64 page)
+{
+  void *phys = NULL;
+  u64   end  = page + PAGE_SIZE;
+
+  /* Adjacent segments can share a page. Leave gaps and BSS zeroed. */
+  for(u16 i = 0; i < image->segment_count; i++) {
+    const elf_load_segment_t *seg = &image->segments[i];
+    if(end <= seg->vaddr || page >= seg->vaddr + seg->memsz)
+      continue;
+
+    if(!phys) {
+      phys = proc_alloc_zeroed_page();
+      if(!phys)
+        return NULL;
+    }
+
+    u64 start = page > seg->vaddr ? page : seg->vaddr;
+    u64 stop  = seg->vaddr + seg->filesz;
+    if(stop > end)
+      stop = end;
+    if(start >= stop)
+      continue;
+
+    u8 *dest   = (u8 *)phys_to_virt((u64)phys) + (start - page);
+    u64 offset = seg->file_offset + (start - seg->vaddr);
+    if(!read_image_range(image, dest, offset, stop - start)) {
+      pmm_free(phys);
+      return NULL;
+    }
+  }
+  return phys;
 }
 
 bool proc_handle_page_fault(u64 address, u64 error_code)
@@ -118,96 +171,43 @@ bool proc_handle_page_fault(u64 address, u64 error_code)
   if(!current_proc || (error_code & (PF_ERROR_PRESENT | PF_ERROR_RESERVED)))
     return false;
 
-  proc_t *p        = current_proc;
-  u64     page     = address & ~(PAGE_SIZE - 1ULL);
-  u64     page_end = page + PAGE_SIZE;
+  proc_t *owner = proc_leader(current_proc);
+  u64     page  = address & ~(PAGE_SIZE - 1ULL);
+  void   *phys  = NULL;
   if(address >= USER_STACK_BASE && address < USER_STACK_TOP)
-    return proc_map_zero_page(p, page);
+    phys = proc_alloc_zeroed_page();
+  else if(owner->elf_image)
+    phys = load_image_page(owner->elf_image, page);
 
-  elf_image_t *image = p->elf_image;
-  if(!image)
-    return false;
-  bool in_image = false;
-
-  for(u16 i = 0; i < image->segment_count; i++) {
-    const elf_load_segment_t *segment = &image->segments[i];
-    u64 segment_start                 = segment->vaddr & ~(PAGE_SIZE - 1ULL);
-    u64 segment_end =
-        (segment->vaddr + segment->memsz + PAGE_SIZE - 1) & ~(PAGE_SIZE - 1ULL);
-    if(page < segment_start || page >= segment_end)
-      continue;
-    in_image = true;
-    break;
-  }
-  if(!in_image)
-    return false;
-
-  void *phys = proc_alloc_zeroed_page();
   if(!phys)
     return false;
-  u8 *page_data = (u8 *)phys_to_virt((u64)phys);
+  if(vmm_map_in(owner->cr3, page, (u64)phys, VMM_WRITE | VMM_USER))
+    return true;
 
-  for(u16 i = 0; i < image->segment_count; i++) {
-    const elf_load_segment_t *segment  = &image->segments[i];
-    u64                       file_end = segment->vaddr + segment->filesz;
-    u64 copy_start = page > segment->vaddr ? page : segment->vaddr;
-    u64 copy_end   = page_end < file_end ? page_end : file_end;
-    if(copy_start >= copy_end)
-      continue;
-
-    u64 source_offset = segment->file_offset + (copy_start - segment->vaddr);
-    u64 dest_offset   = copy_start - page;
-    u64 remaining     = copy_end - copy_start;
-    while(remaining) {
-      u64 cached_offset = source_offset & ~(PAGE_SIZE - 1ULL);
-      u64 in_page       = source_offset & (PAGE_SIZE - 1ULL);
-      u64 chunk         = PAGE_SIZE - in_page;
-      if(chunk > remaining)
-        chunk = remaining;
-      u64 cached_phys;
-      i64 cache_result = file_cache_get_page(
-          image->file, image->mount_id, image->ino, cached_offset,
-          image->file_size, &cached_phys
-      );
-      if(cache_result < 0) {
-        if(cache_result != -ENOMEM && cache_result != -EAGAIN)
-          goto page_load_failed;
-        i64 bytes = vfs_file_ref_read_at(
-            image->file, page_data + dest_offset, chunk, source_offset
-        );
-        if(bytes != (i64)chunk)
-          goto page_load_failed;
-      } else {
-        kmemcpy(
-            page_data + dest_offset,
-            (const u8 *)phys_to_virt(cached_phys) + in_page, chunk
-        );
-      }
-      source_offset += chunk;
-      dest_offset += chunk;
-      remaining -= chunk;
-    }
-  }
-
-  if(!vmm_map_in(p->cr3, page, (u64)phys, VMM_WRITE | VMM_USER)) {
-    goto page_load_failed;
-  }
-  return true;
-
-page_load_failed:
   pmm_free(phys);
   return false;
 }
 
-/**
- * @brief FXSAVE area filled at boot after FPU init — baseline for future
- *        per-process FPU on fork/switch (see cpu_enable_sse).
- */
-static u8 g_default_fpu_state[512] __attribute__((aligned(16)));
-
-void      proc_capture_default_fpu(void)
+static void save_fpu(u8 *state)
 {
-  __asm__ volatile("fxsave (%0)" ::"r"(g_default_fpu_state) : "memory");
+  if(save_avx)
+    __asm__ volatile("xsave64 (%0)" ::"r"(state), "a"(7), "d"(0) : "memory");
+  else
+    __asm__ volatile("fxsave64 (%0)" ::"r"(state) : "memory");
+}
+
+static void restore_fpu(const u8 *state)
+{
+  if(save_avx)
+    __asm__ volatile("xrstor64 (%0)" ::"r"(state), "a"(7), "d"(0) : "memory");
+  else
+    __asm__ volatile("fxrstor64 (%0)" ::"r"(state) : "memory");
+}
+
+void proc_capture_default_fpu(bool avx)
+{
+  save_avx = avx;
+  save_fpu(g_default_fpu_state);
 }
 
 /**
@@ -268,6 +268,8 @@ static proc_t *proc_alloc(void)
       continue;
 
     kzero(p, sizeof *p);
+    p->thread_count = 1;
+    kmemcpy(p->fpu_state, g_default_fpu_state, sizeof p->fpu_state);
 
     /* Re-establish the few fields that are not zero-valued in their fresh
      * state. Everything else (signal actions / mask / pending, exit_code,
@@ -610,15 +612,29 @@ extern void proc_enter_first_time(void);
 
 static void proc_vfork_wake_parent(const proc_t *child);
 
-i64         proc_exec_replace_image(
-            proc_t *p, const char *name, i64 elf_fd, char *const argv[],
-            char *const envp[]
-        )
+/* A vfork child must never clear or reap the caller's page tables. */
+static void detach_vfork_mm(proc_t *p)
+{
+  if(p->vfork_private_cr3) {
+    p->cr3               = p->vfork_private_cr3;
+    p->vfork_private_cr3 = 0;
+    vmm_switch(p->cr3);
+  }
+}
+
+i64 proc_exec_replace_image(
+    proc_t *p, const char *name, i64 elf_fd, char *const argv[],
+    char *const envp[]
+)
 {
   /* We are running on @p p (this is its syscall handler), so p->cr3 IS the
    * current cr3. Wipe the user-space portion before loading the new image. */
+  if(p->vfork_private_cr3)
+    detach_vfork_mm(p);
+  else
+    vmm_clear_user_mappings(p->cr3);
+  p->clear_child_tid = 0;
   proc_release_image(p);
-  vmm_clear_user_mappings(p->cr3);
 
   int rc = proc_setup_image(p, name, NULL, 0, elf_fd, argv, envp);
   if(rc < 0)
@@ -685,6 +701,24 @@ void proc_notify_exec(const proc_t *p)
  *
  * @param code Exit code (typically 0 for success, non-zero for error).
  */
+void proc_exit_group(i64 code)
+{
+  proc_t *leader = proc_leader(current_proc);
+  for(int i = 0; i < PROC_MAX; i++) {
+    proc_t *t = &proc_table[i];
+    if(t == current_proc || t == leader || t->state == PROC_STATE_FREE ||
+       proc_leader(t) != leader)
+      continue;
+    sys_futex_cancel_waiter(t->pid);
+    kfree(t->kernel_stack);
+    t->state = PROC_STATE_FREE;
+  }
+  if(leader != current_proc)
+    sys_futex_cancel_waiter(leader->pid);
+  leader->thread_count = 1;
+  proc_exit(code);
+}
+
 void proc_exit(i64 code)
 {
   proc_t *p = current_proc;
@@ -694,6 +728,32 @@ void proc_exit(i64 code)
       cpu_halt();
   }
 
+  proc_t *leader = proc_leader(p);
+  sys_futex_cancel_waiter(p->pid);
+  if(vmm_user_word_writable(p->clear_child_tid)) {
+    *(volatile u32 *)p->clear_child_tid = 0;
+    sys_futex_wake_address(p->clear_child_tid, 1);
+  }
+  if(leader->thread_count)
+    leader->thread_count--;
+  if(p != leader) {
+    for(int i = 0; i < PROC_MAX; i++)
+      if(proc_table[i].parent_pid == p->pid)
+        proc_table[i].parent_pid = leader->pid;
+    if(retired_stack)
+      kfree(retired_stack);
+    retired_stack = p->kernel_stack;
+    p->state      = PROC_STATE_FREE;
+  } else if(leader->thread_count) {
+    leader->state = PROC_STATE_EXITED_THREAD;
+  }
+  if(leader->thread_count) {
+    proc_schedule();
+    for(;;)
+      cpu_halt();
+  }
+  p = leader;
+  detach_vfork_mm(p);
   proc_vfork_wake_parent(p);
   p->exit_code = code;
 
@@ -733,50 +793,31 @@ void proc_exit(i64 code)
     cpu_halt();
 }
 
-/**
- * @brief Wait for a specific child process to exit.
- *
- * If the child is already a zombie, immediately returns its exit code.
- * Otherwise blocks the current process until the child exits.
- *
- * @param pid Child process ID to wait for.
- * @return Child's exit code on success, -1 on error.
- */
+static void reap_child(proc_t *child)
+{
+  vmm_destroy_user_mappings(child->cr3);
+  kfree(child->kernel_stack);
+  child->state = PROC_STATE_FREE;
+}
+
 i64 proc_wait(u64 pid)
 {
   proc_t *child = proc_get(pid);
-  if(!child) {
+  if(!child || child->leader)
     return -1;
+
+  if(child->state != PROC_STATE_ZOMBIE) {
+    current_proc->state           = PROC_STATE_BLOCKED;
+    current_proc->waiting_for_pid = pid;
+    proc_schedule();
+    child = proc_get(pid);
+    if(!child || child->state != PROC_STATE_ZOMBIE)
+      return -1;
   }
 
-  /* If child is already zombie, get exit code and free */
-  if(child->state == PROC_STATE_ZOMBIE) {
-    i64 code = child->exit_code;
-    proc_release_image(child);
-    child->state = PROC_STATE_FREE;
-    vmm_destroy_user_mappings(child->cr3);
-    kfree(child->kernel_stack);
-    return code;
-  }
-
-  /* Block until child exits */
-  current_proc->state           = PROC_STATE_BLOCKED;
-  current_proc->waiting_for_pid = pid;
-
-  proc_schedule();
-
-  /* Woken up, child should be zombie now */
-  child = proc_get(pid);
-  if(child && child->state == PROC_STATE_ZOMBIE) {
-    i64 code = child->exit_code;
-    proc_release_image(child);
-    child->state = PROC_STATE_FREE;
-    vmm_destroy_user_mappings(child->cr3);
-    kfree(child->kernel_stack);
-    return code;
-  }
-
-  return -1;
+  i64 code = child->exit_code;
+  reap_child(child);
+  return code;
 }
 
 /**
@@ -830,6 +871,11 @@ void proc_schedule(void)
 {
   cpu_disable_interrupts();
 
+  if(retired_stack &&
+     (!current_proc || retired_stack != current_proc->kernel_stack)) {
+    kfree(retired_stack);
+    retired_stack = NULL;
+  }
   /* Find next ready process */
   proc_t *next = NULL;
 
@@ -905,6 +951,7 @@ void proc_switch(proc_t *next)
   /* Save current FS base (TLS) before switching */
   if(prev) {
     prev->fs_base = cpu_get_fs_base();
+    save_fpu(prev->fpu_state);
   }
 
   /* Update states */
@@ -922,7 +969,9 @@ void proc_switch(proc_t *next)
   current_proc_cr3 = next->cr3;
 
   /* Switch address space */
-  vmm_switch(next->cr3);
+  if(!prev || prev->cr3 != next->cr3)
+    vmm_switch(next->cr3);
+  restore_fpu(next->fpu_state);
 
   /* Restore FS base (TLS) for new process. Must run even when 0: otherwise
    * the previous task's %fs leaks across switches (fatal after execve). */
@@ -1011,172 +1060,159 @@ void proc_start_first(
                    : "memory");
 }
 
-/**
- * @brief Fork / clone (no threads): duplicate the calling task.
- *
- * @param frame        Saved syscall frame the child resumes from (RIP/RFLAGS,
- *                     plus a copy of every general-purpose register so the
- *                     child returns to the same user-mode RIP with @c rax = 0).
- * @param child_stack  If non-zero, the child resumes with this user RSP
- *                     (musl @c __clone). If zero, child uses the parent's
- *                     user RSP from @p frame (plain @c fork).
- * @param clone_flags  Bitmask: @c ALCOR_CLONE_VFORK makes the parent block
- *                     in @c PROC_STATE_BLOCKED until the child execve's or
- *                     exits (matches musl @c posix_spawn's wire usage).
- *
- * @return Child PID to the parent (the child returns 0 via @c rax in its
- *         own syscall frame), or negative errno on failure.
- */
-static i64 proc_fork_impl(
-    const syscall_frame_t *frame, u64 child_stack_arg, u32 clone_flags
+extern void proc_fork_child_entry(void);
+
+static void setup_child_stack(
+    proc_t *child, const syscall_frame_t *frame, u64 child_rsp
 )
 {
-  u64     child_rsp = child_stack_arg ? child_stack_arg : frame->rsp;
-  proc_t *parent    = current_proc;
+  child->user_rip    = frame->rip;
+  child->user_rsp    = child_rsp;
+  child->user_rflags = frame->rflags;
+
+  /* context_switch restores six registers, then returns to the trampoline. */
+  syscall_frame_t *child_frame = (syscall_frame_t *)child->kernel_stack_top - 1;
+  *child_frame                 = *frame;
+  child_frame->rax             = 0;
+  child_frame->rsp             = child_rsp;
+
+  u64 *ksp = (u64 *)child_frame;
+  *(--ksp) = (u64)proc_fork_child_entry;
+
+  for(int i = 0; i < 6; i++)
+    *(--ksp) = 0;
+
+  child->saved_rsp = (u64)ksp;
+}
+
+static i64 validate_thread(
+    const proc_t *leader, u32 clone_flags, u64 ptid, u64 ctid, u64 tls
+)
+{
+  if(leader->vfork_private_cr3)
+    return -EBUSY;
+  if((clone_flags & ALCOR_CLONE_SETTLS) && !vmm_is_user_ptr((void *)tls))
+    return -EINVAL;
+  if((clone_flags & ALCOR_CLONE_PARENT_SETTID) && !vmm_user_word_writable(ptid))
+    return -EFAULT;
+  if((clone_flags & (ALCOR_CLONE_CHILD_SETTID | ALCOR_CLONE_CHILD_CLEARTID)) &&
+     !vmm_user_word_writable(ctid))
+    return -EFAULT;
+  return 0;
+}
+
+static bool setup_child_mm(proc_t *child, proc_t *parent, u32 flags, u64 stack)
+{
+  const u32 vfork = ALCOR_CLONE_VM | ALCOR_CLONE_VFORK;
+  if(flags & ALCOR_CLONE_THREAD) {
+    child->cr3 = parent->cr3;
+  } else if((flags & vfork) == vfork && stack && !parent->leader &&
+            parent->thread_count == 1) {
+    /* Reserve the private address space before suspending the parent. */
+    child->vfork_private_cr3 = vmm_create_address_space();
+    if(!child->vfork_private_cr3)
+      return false;
+    child->cr3 = parent->cr3;
+  } else {
+    child->cr3 = vmm_clone_address_space(parent->cr3);
+  }
+  return child->cr3 != 0;
+}
+
+i64 proc_clone(
+    const syscall_frame_t *frame, u64 child_stack, u32 clone_flags, u64 ptid,
+    u64 ctid, u64 tls
+)
+{
+  proc_t *parent = current_proc;
   if(!parent)
     return -ESRCH;
 
-  /* Allocate child process slot */
+  bool    thread = (clone_flags & ALCOR_CLONE_THREAD) != 0;
+  proc_t *leader = proc_leader(parent);
+  if(thread) {
+    i64 rc = validate_thread(leader, clone_flags, ptid, ctid, tls);
+    if(rc < 0)
+      return rc;
+  }
+
   proc_t *child = proc_alloc();
   if(!child) {
     console_print("[PROC] fork: no free process slot\n");
     return -EAGAIN;
   }
 
-  /* Clone the address space */
-  child->cr3 = vmm_clone_address_space(parent->cr3);
-  if(!child->cr3) {
-    console_print("[PROC] fork: failed to clone address space\n");
+  child->kernel_stack = kmalloc(PROC_KERNEL_STACK);
+  if(!child->kernel_stack) {
     child->state = PROC_STATE_FREE;
     return -ENOMEM;
   }
-
-  /* Allocate kernel stack for child */
-  child->kernel_stack = kmalloc(PROC_KERNEL_STACK);
-  if(!child->kernel_stack) {
-    console_print("[PROC] fork: failed to allocate kernel stack\n");
-    vmm_destroy_user_mappings(child->cr3);
+  if(!setup_child_mm(child, parent, clone_flags, child_stack)) {
+    kfree(child->kernel_stack);
     child->state = PROC_STATE_FREE;
     return -ENOMEM;
   }
   child->kernel_stack_top =
       (void *)((u64)child->kernel_stack + PROC_KERNEL_STACK);
-  child->elf_image = parent->elf_image;
-  elf_image_retain(child->elf_image);
 
-  /* Copy user stack info (same virtual addresses, but different physical pages
-   * in cloned space) */
   child->user_stack     = parent->user_stack;
   child->user_stack_top = parent->user_stack_top;
 
-  /* Initialize child process */
   child->pid        = next_pid++;
-  child->parent_pid = parent->pid;
+  child->parent_pid = thread ? 0 : parent->pid;
+  save_fpu(child->fpu_state);
   kstrncpy(child->name, parent->name, PROC_NAME_MAX);
-  child->state             = PROC_STATE_READY;
-  child->exit_code         = 0;
-  child->waiting_for_pid   = 0;
-  child->vfork_waiting_for = 0;
-  child->fs_base           = parent->fs_base;
 
-  /* Copy per-process memory state */
-  child->program_break = parent->program_break;
-  child->heap_break    = parent->heap_break;
-  child->mmap_base     = parent->mmap_base;
+  child->fs_base = parent->fs_base;
 
-  /* Inherit parent's open file descriptors and per-fd cloexec bits. */
-  vfs_proc_inherit_fds(
-      child->fds, child->fd_cloexec, parent->fds, parent->fd_cloexec
-  );
-
-  kstrncpy(child->cwd, parent->cwd, VFS_PATH_MAX);
+  if(thread) {
+    child->leader = leader;
+    leader->thread_count++;
+    if(clone_flags & ALCOR_CLONE_SETTLS)
+      child->fs_base = tls;
+    if(clone_flags & ALCOR_CLONE_PARENT_SETTID)
+      *(u32 *)ptid = (u32)child->pid;
+    if(clone_flags & ALCOR_CLONE_CHILD_SETTID)
+      *(u32 *)ctid = (u32)child->pid;
+    if(clone_flags & ALCOR_CLONE_CHILD_CLEARTID)
+      child->clear_child_tid = ctid;
+  } else {
+    child->elf_image = leader->elf_image;
+    elf_image_retain(child->elf_image);
+    kmemcpy(child->sig_actions, leader->sig_actions, sizeof child->sig_actions);
+    child->program_break = leader->program_break;
+    child->heap_break    = leader->heap_break;
+    child->mmap_base     = leader->mmap_base;
+    vfs_proc_inherit_fds(
+        child->fds, child->fd_cloexec, leader->fds, leader->fd_cloexec
+    );
+    kstrncpy(child->cwd, leader->cwd, VFS_PATH_MAX);
+  }
   kstrncpy(child->exe_path, parent->exe_path, PROC_EXE_PATH_MAX);
   child->exe_path[PROC_EXE_PATH_MAX - 1] = '\0';
 
   kmemcpy(&child->termios, &parent->termios, sizeof(child->termios));
-  child->kbd_edit_len  = 0;
-  child->kbd_ready_len = 0;
 
-  /* POSIX fork: child inherits parent's signal dispositions and mask, but
-   * starts with an empty pending set. Without this copy the child would
-   * see whatever sig_actions table proc_alloc left behind (zeroed, i.e.
-   * SIG_DFL across the board) instead of what the parent has registered. */
-  kmemcpy(child->sig_actions, parent->sig_actions, sizeof child->sig_actions);
-  child->sig_mask    = parent->sig_mask;
-  child->sig_pending = 0;
+  child->sig_mask = parent->sig_mask;
 
-  /* Copy user context from syscall frame */
-  child->user_rip    = frame->rip;
-  child->user_rsp    = child_rsp;
-  child->user_rflags = frame->rflags;
-
-  /* Build the child's kernel stack so that resuming it via context_switch
-   * lands in proc_fork_child_entry, which pops the saved syscall frame and
-   * SYSRETs back into the user code with rax = 0.
-   *
-   * Layout (top → bottom of stack):
-   *   syscall_frame_t   ← child_frame (copy of parent's, with rax = 0)
-   *   proc_fork_child_entry   ← context_switch's ret target
-   *   r15 r14 r13 r12 rbx rbp ← popped by context_switch
-   */
-  u64 *ksp = (u64 *)((u64)child->kernel_stack_top - sizeof(syscall_frame_t));
-  syscall_frame_t *child_frame = (syscall_frame_t *)ksp;
-
-  child_frame->r15    = frame->r15;
-  child_frame->r14    = frame->r14;
-  child_frame->r13    = frame->r13;
-  child_frame->r12    = frame->r12;
-  child_frame->r11    = frame->r11;
-  child_frame->r10    = frame->r10;
-  child_frame->r9     = frame->r9;
-  child_frame->r8     = frame->r8;
-  child_frame->rbp    = frame->rbp;
-  child_frame->rdi    = frame->rdi;
-  child_frame->rsi    = frame->rsi;
-  child_frame->rdx    = frame->rdx;
-  child_frame->rcx    = frame->rcx;
-  child_frame->rbx    = frame->rbx;
-  child_frame->rax    = 0; /* fork() returns 0 in the child */
-  child_frame->rip    = frame->rip;
-  child_frame->rflags = frame->rflags;
-  child_frame->rsp    = child_rsp;
-
-  extern void proc_fork_child_entry(void);
-  *(--ksp) = (u64)proc_fork_child_entry; /* ret target after context_switch */
-
-  /* Six zeroed callee-saved slots (context_switch pops r15..rbp in order). */
-  for(int i = 0; i < 6; i++)
-    *(--ksp) = 0;
-
-  child->saved_rsp = (u64)ksp;
+  setup_child_stack(child, frame, child_stack ? child_stack : frame->rsp);
+  child->state = PROC_STATE_READY;
 
   if(clone_flags & ALCOR_CLONE_VFORK) {
     parent->vfork_waiting_for = child->pid;
-    parent->state             = PROC_STATE_BLOCKED;
-    proc_schedule();
+    while(parent->vfork_waiting_for) {
+      parent->state = PROC_STATE_BLOCKED;
+      proc_schedule();
+    }
   }
 
-  /* Parent returns child PID */
   return (i64)child->pid;
 }
 
 i64 proc_fork(const void *syscall_frame)
 {
-  return proc_fork_impl((const syscall_frame_t *)syscall_frame, 0, 0);
+  return proc_clone(syscall_frame, 0, 0, 0, 0, 0);
 }
-
-i64 proc_clone(const syscall_frame_t *frame, u64 child_stack, u32 clone_flags)
-{
-  return proc_fork_impl(frame, child_stack, clone_flags);
-}
-
-/**
- * @brief Entry point for forked child processes.
- *
- * Defined in proc.asm. This function pops the saved syscall frame from the
- * kernel stack and performs sysret to return to user mode with RAX=0.
- */
-extern void proc_fork_child_entry(void);
 
 /**
  * @brief Wait for child process(es) to change state.
@@ -1197,99 +1233,36 @@ i64 proc_waitpid(i64 pid, i32 *status, i32 options)
   if(!parent)
     return -1;
 
-  /* Find a child process */
-  proc_t *child = NULL;
-
-  if(pid == -1) {
-    /* Wait for any child */
-    for(int i = 0; i < PROC_MAX; i++) {
-      if(proc_table[i].parent_pid == parent->pid &&
-         proc_table[i].state != PROC_STATE_FREE) {
-        if(proc_table[i].state == PROC_STATE_ZOMBIE) {
-          child = &proc_table[i];
-          break;
-        }
-      }
-    }
-
-    /* No zombie child found */
-    if(!child) {
-      /* Check if we have any children at all */
-      int has_children = 0;
-      for(int i = 0; i < PROC_MAX; i++) {
-        if(proc_table[i].parent_pid == parent->pid &&
-           proc_table[i].state != PROC_STATE_FREE) {
-          has_children = 1;
-          break;
-        }
-      }
-
-      if(!has_children) {
-        return -ECHILD;
-      }
-
-      if(options & WNOHANG) {
-        return 0; /* No child ready yet */
-      }
-
-      /* Block until a child exits, looping against spurious wakeups. */
-      while(!child) {
-        parent->state           = PROC_STATE_BLOCKED;
-        parent->waiting_for_pid = 0;
-        proc_schedule();
-
-        for(int i = 0; i < PROC_MAX; i++) {
-          if(proc_table[i].parent_pid == parent->pid &&
-             proc_table[i].state == PROC_STATE_ZOMBIE) {
-            child = &proc_table[i];
-            break;
-          }
-        }
-      }
-    }
-  } else if(pid > 0) {
-    /* Wait for specific child */
-    child = proc_get(pid);
-    if(!child || child->parent_pid != parent->pid) {
-      return -ECHILD;
-    }
-
-    if(child->state != PROC_STATE_ZOMBIE) {
-      if(options & WNOHANG) {
-        return 0;
-      }
-
-      /* Loop in case we are woken by a signal before the child zombifies. */
-      while(child->state != PROC_STATE_ZOMBIE) {
-        parent->state           = PROC_STATE_BLOCKED;
-        parent->waiting_for_pid = (u64)pid;
-        proc_schedule();
-        child = proc_get((u64)pid);
-        if(!child || child->parent_pid != parent->pid)
-          return -ECHILD;
-      }
-    }
-  } else {
-    /* pid == 0 or pid < -1: wait for process group (not implemented) */
+  if(pid == 0 || pid < -1)
     return -EINVAL;
+
+  for(;;) {
+    bool found = false;
+    for(int i = 0; i < PROC_MAX; i++) {
+      proc_t *child = &proc_table[i];
+      if(child->state == PROC_STATE_FREE || child->parent_pid != parent->pid)
+        continue;
+      if(pid != -1 && child->pid != (u64)pid)
+        continue;
+
+      found = true;
+      if(child->state != PROC_STATE_ZOMBIE)
+        continue;
+
+      i64 child_pid = (i64)child->pid;
+      if(status)
+        *status = (i32)((child->exit_code & 0xFF) << 8);
+      reap_child(child);
+      return child_pid;
+    }
+
+    if(!found)
+      return -ECHILD;
+    if(options & WNOHANG)
+      return 0;
+
+    parent->waiting_for_pid = pid == -1 ? 0 : (u64)pid;
+    parent->state           = PROC_STATE_BLOCKED;
+    proc_schedule();
   }
-
-  if(!child || child->state != PROC_STATE_ZOMBIE) {
-    return -ECHILD;
-  }
-
-  /* Get exit status */
-  i64 child_pid = (i64)child->pid;
-  if(status) {
-    /* POSIX wait status: exit_code << 8 for normal termination */
-    *status = (i32)((child->exit_code & 0xFF) << 8);
-  }
-
-  /* Free child */
-  proc_release_image(child);
-  child->state = PROC_STATE_FREE;
-  kfree(child->kernel_stack);
-  vmm_destroy_user_mappings(child->cr3);
-
-  return child_pid;
 }

@@ -8,8 +8,7 @@
 /**
  * @brief Copy memory from src to dst.
  *
- * Uses REP MOVSB which on modern x86-64 CPUs (ERMSB) runs at full memory
- * bandwidth via microcode — equivalent to a tuned libc memcpy.
+ * Copy whole words first to reduce emulated REP iterations under QEMU.
  *
  * @param dst Destination buffer.
  * @param src Source buffer.
@@ -18,8 +17,11 @@
  */
 void *kmemcpy(void *dst, const void *src, u64 n)
 {
-  void       *ret = dst;
-  const void *s   = src;
+  void       *ret   = dst;
+  const void *s     = src;
+  u64         words = n / 8;
+  __asm__ volatile("rep movsq" : "+D"(dst), "+S"(s), "+c"(words)::"memory");
+  n %= 8;
   __asm__ volatile("rep movsb" : "+D"(dst), "+S"(s), "+c"(n)::"memory");
   return ret;
 }
@@ -27,7 +29,7 @@ void *kmemcpy(void *dst, const void *src, u64 n)
 /**
  * @brief Fill memory with a byte value.
  *
- * Uses REP STOSB which on modern x86-64 CPUs runs at full memory bandwidth.
+ * Replicate the low byte across each word, then handle the tail.
  *
  * @param dst Destination buffer.
  * @param val Byte value to fill with.
@@ -36,7 +38,14 @@ void *kmemcpy(void *dst, const void *src, u64 n)
  */
 void *kmemset(void *dst, int val, u64 n)
 {
-  void *ret = dst;
+  void *ret     = dst;
+  u64   words   = n / 8;
+  u64   pattern = (u8)val * 0x0101010101010101ULL;
+  __asm__ volatile("rep stosq"
+                   : "+D"(dst), "+c"(words)
+                   : "a"(pattern)
+                   : "memory");
+  n %= 8;
   __asm__ volatile("rep stosb" : "+D"(dst), "+c"(n) : "a"((u8)val) : "memory");
   return ret;
 }
@@ -44,15 +53,12 @@ void *kmemset(void *dst, int val, u64 n)
 /**
  * @brief Zero-fill a memory region.
  *
- * Same @c rep stosb sequence as @c kmemset(..., 0, n) without an extra function
- * call.
- *
  * @param dst Destination buffer.
  * @param n   Number of bytes to zero.
  */
 void kzero(void *dst, u64 n)
 {
-  __asm__ volatile("rep stosb" : "+D"(dst), "+c"(n) : "a"((u8)0) : "memory");
+  kmemset(dst, 0, n);
 }
 
 /**

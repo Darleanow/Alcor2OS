@@ -337,16 +337,26 @@ static void setup_lba48(ata_drive_t *d, u64 lba, u16 count)
 }
 
 /**
- * @brief Load PRDT with a single bounce-buffer entry.
+ * @brief Describe the bounce buffer without crossing a 64 KiB PRD boundary.
  * @param ch    Channel whose PRDT to program.
  * @param phys  Physical address of data buffer.
  * @param bytes Transfer size in bytes.
  */
 static void setup_prdt(ata_channel_t *ch, u64 phys, u32 bytes)
 {
+  /* At most two entries for the 64 KiB bounce buffer. A zero length
+   * encodes exactly 64 KiB for an aligned full-buffer transfer. */
+  u32 first = 0x10000u - (u32)(phys & 0xffff);
+  if(first > bytes)
+    first = bytes;
   ch->prdt[0].phys_addr  = (u32)phys;
-  ch->prdt[0].byte_count = (u16)(bytes & 0xFFFF);
-  ch->prdt[0].flags      = PRD_EOT;
+  ch->prdt[0].byte_count = (u16)first;
+  ch->prdt[0].flags      = first == bytes ? PRD_EOT : 0;
+  if(first < bytes) {
+    ch->prdt[1].phys_addr  = (u32)(phys + first);
+    ch->prdt[1].byte_count = (u16)(bytes - first);
+    ch->prdt[1].flags      = PRD_EOT;
+  }
   outl(ch->bmi + BMI_PRDT, (u32)ch->prdt_phys);
 }
 
@@ -354,7 +364,7 @@ static void setup_prdt(ata_channel_t *ch, u64 phys, u32 bytes)
  * @brief DMA read/write through bounce buffer with retries.
  * @param d     Target drive.
  * @param lba   Starting sector.
- * @param count Sector count (must fit in one page).
+ * @param count Sector count (must fit in the bounce buffer).
  * @param buf   Caller's buffer.
  * @param write true = write, false = read.
  * @return 0 on success, negative errno on failure.
@@ -597,8 +607,14 @@ i64 ata_read(u8 drive, u64 lba, u32 count, void *buf)
   ata_drive_t *d = &drives[drive];
   if(!d->present || d->atapi)
     return -ENODEV;
-  if(lba + count > d->sectors)
+  if(lba >= d->sectors || count > d->sectors - lba)
     return -EINVAL;
+
+  /* Stream large reads directly through the DMA bounce buffer. The cache
+   * is read-only, so bypassing it cannot miss dirty data. Keep small reads
+   * (especially ext2 indirect blocks) hot during executable loads. */
+  if(count > CACHE_BLOCK_SECTORS && count <= DMA_MAX_SECTORS)
+    return ata_read_raw(d, lba, count, buf);
 
   cache_init_once();
 

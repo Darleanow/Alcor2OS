@@ -75,7 +75,8 @@ void vmm_unmap(u64 virt);
  * @param virt Virtual address.
  * @return Physical address or 0 if not mapped.
  */
-u64 vmm_get_phys(u64 virt);
+u64  vmm_get_phys(u64 virt);
+bool vmm_user_word_writable(u64 addr);
 
 /**
  * @brief Switch to a different page table.

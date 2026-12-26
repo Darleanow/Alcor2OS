@@ -136,6 +136,21 @@ static u64 futex_wake_pa(u64 key_pa, u64 max_wake)
   return woke;
 }
 
+void sys_futex_wake_address(u64 uaddr, u32 count)
+{
+  futex_wake_pa(futex_key_pa(uaddr), count);
+}
+
+void sys_futex_cancel_waiter(u64 tid)
+{
+  for(int i = 0; i < FUTEX_QUEUE_LEN; i++) {
+    if(g_futex_q[i].waiter && g_futex_q[i].waiter->pid == tid) {
+      g_futex_q[i].waiter = NULL;
+      g_futex_q[i].key_pa = 0;
+    }
+  }
+}
+
 static u64 futex_requeue_pa(u64 from_pa, u64 to_pa, u64 max_mv)
 {
   u64 mv = 0;

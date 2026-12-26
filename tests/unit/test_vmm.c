@@ -146,6 +146,12 @@ static void test_vmm_get_phys(void **state)
   void *phys_page = pmm_alloc();
   vmm_map(0x4000, (u64)phys_page, VMM_PRESENT | VMM_WRITE);
 
+  assert_false(vmm_user_word_writable(0x4000));
+  vmm_map(0x5000, (u64)phys_page, VMM_USER | VMM_WRITE);
+  assert_true(vmm_user_word_writable(0x5ffc));
+  assert_false(vmm_user_word_writable(0x5fff));
+  assert_false(vmm_user_word_writable(0x6000));
+
   /* Exact base */
   u64 phys = vmm_get_phys(0x4000);
   assert_int_equal(phys, (u64)phys_page);

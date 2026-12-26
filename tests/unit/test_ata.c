@@ -172,6 +172,31 @@ static void test_ata_read(void **state) {
     assert_int_equal(res, 0);
 }
 
+static void test_stream_read(void **state)
+{
+  (void)state;
+  static u8 bounce[DMA_BOUNCE_BYTES], dst[DMA_BOUNCE_BYTES];
+  static ata_prd_t table[2];
+  channels[0].prdt = table;
+  channels[0].dma_ok = drives[0].dma = g_has_proc = true;
+  bounce_virt[0] = bounce;
+  bounce_phys[0] = 0x12000;
+  memset(bounce, 0x5a, sizeof bounce);
+  assert_int_equal(ata_read(0, 3, DMA_MAX_SECTORS, dst), 0);
+  assert_memory_equal(dst, bounce, sizeof dst);
+  assert_int_equal(g_cache_counter, 0);
+  assert_int_equal(table[0].byte_count, 0xe000);
+  assert_int_equal(table[0].flags, 0);
+  assert_int_equal(table[1].phys_addr, 0x20000);
+  assert_int_equal(table[1].byte_count, 0x2000);
+  assert_int_equal(table[1].flags, PRD_EOT);
+  setup_prdt(&channels[0], 0x20000, DMA_BOUNCE_BYTES);
+  assert_int_equal(table[0].byte_count, 0);
+  assert_int_equal(table[0].flags, PRD_EOT);
+  channels[0].dma_ok = g_has_proc = false;
+  bounce_virt[0] = NULL;
+}
+
 static void test_ata_write(void **state) {
     (void)state;
     u8 buf[512] = {0};
@@ -732,6 +757,7 @@ int main(void) {
     const struct CMUnitTest tests[] = {
         cmocka_unit_test_setup(test_ata_init, setup),
         cmocka_unit_test_setup(test_ata_read, setup),
+        cmocka_unit_test_setup(test_stream_read, setup),
         cmocka_unit_test_setup(test_ata_write, setup),
         /* trim_string */
         cmocka_unit_test(trim_string_trailing_spaces),

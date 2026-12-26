@@ -111,10 +111,10 @@ int main(int argc, char *argv[])
   /* Libraries are searched here. */
   push(fwd, &n, "-L" SYS_LIB);
 
-  /* This kernel does not support CLONE_THREAD, so LLD cannot parallelize. */
-  push(fwd, &n, "-Wl,--threads=1");
-
-  /* Avoid mmap output on filesystems with limited mmap support. */
+  /* lld-specific tweaks: avoid mmap-output (filesystems with limited mmap
+   * support) and allow two workers on the single CPU. User flags follow
+   * so -Wl,--threads=1 can still select serial linking. */
+  push(fwd, &n, "-Wl,--threads=2");
   push(fwd, &n, "-Wl,--no-mmap-output-file");
 
   /* User arguments, verbatim. */

@@ -184,8 +184,8 @@ void cpu_enable_sse(void)
   }
 
   /* Capture a known-good FPU state to copy into each fresh proc on alloc. */
-  extern void proc_capture_default_fpu(void);
-  proc_capture_default_fpu();
+  extern void proc_capture_default_fpu(bool avx);
+  proc_capture_default_fpu((ecx1 & (1UL << 26)) && (ecx1 & (1UL << 28)));
 
   console_print("[CPU] SSE/AVX/FPU enabled\n");
 }

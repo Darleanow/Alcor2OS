@@ -340,7 +340,7 @@ kern_err_t sys_fcntl(u64 fd, u64 cmd, u64 arg, u64 a4, u64 a5, u64 a6)
   case F_GETFD: {
     if((i64)fd < 0 || (i64)fd >= VFS_MAX_FD)
       return -EBADF;
-    proc_t *p = proc_current();
+    proc_t *p = proc_leader(proc_current());
     if(!p)
       return -EINVAL;
     return p->fd_cloexec[fd] ? FD_CLOEXEC : 0;
@@ -348,7 +348,7 @@ kern_err_t sys_fcntl(u64 fd, u64 cmd, u64 arg, u64 a4, u64 a5, u64 a6)
   case F_SETFD: {
     if((i64)fd < 0 || (i64)fd >= VFS_MAX_FD)
       return -EBADF;
-    proc_t *p = proc_current();
+    proc_t *p = proc_leader(proc_current());
     if(!p)
       return -EINVAL;
     if(fd > 2 && fd < 256 && p->fds[fd] < 0)
@@ -668,7 +668,7 @@ kern_err_t sys_pipe(u64 pipefd, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   i64 write_fd = vfs_install_fd(write_oft);
   if(write_fd < 0) {
     vfs_oft_release(write_oft);
-    proc_current()->fds[read_fd] = -1;
+    proc_leader(proc_current())->fds[read_fd] = -1;
     vfs_oft_release(read_oft);
     return write_fd;
   }
@@ -695,7 +695,7 @@ kern_err_t sys_pipe2(u64 pipefd, u64 flags, u64 a3, u64 a4, u64 a5, u64 a6)
    * attribute - it must NOT be stored in the shared OFT entry. */
   if((u32)flags & O_CLOEXEC) {
     const int *fds = (const int *)pipefd;
-    proc_t    *p   = proc_current();
+    proc_t    *p   = proc_leader(proc_current());
     if(p) {
       p->fd_cloexec[fds[0]] = 1;
       p->fd_cloexec[fds[1]] = 1;
