@@ -1,6 +1,5 @@
 var searchData=
 [
-  ['x86_5fexception_5fvector_5fcount_0',['X86_EXCEPTION_VECTOR_COUNT',['../idt_8c.html#adf764cbdea00d65edcd07bb9953ad2b7a445cc21ff23406388f01d8ff728c9d73',1,'idt.c']]],
-  ['x86_5fsegment_5frpl_5fmask_1',['X86_SEGMENT_RPL_MASK',['../idt_8c.html#adf764cbdea00d65edcd07bb9953ad2b7abe71a26890c69fd26db798cea11ca987',1,'idt.c']]],
-  ['x86_5fvec_5fpage_5ffault_2',['X86_VEC_PAGE_FAULT',['../idt_8c.html#adf764cbdea00d65edcd07bb9953ad2b7a316dc942b3261f69100bcac3682036a8',1,'idt.c']]]
+  ['none_0',['None',['../namespacefleed.html#a7c1baea512a3d69c41def9b5a01f61e9a6adf97f83acf6453d4a6a4b1070f3754',1,'fleed']]],
+  ['normal_1',['Normal',['../namespacefleed.html#ab9ca0a938a15c582b1d23485d144f921a960b44c579bc2f6818d2daaf9e4c16f0',1,'fleed']]]
 ];

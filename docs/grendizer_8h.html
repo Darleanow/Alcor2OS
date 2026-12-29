@@ -95,7 +95,7 @@ Include dependency graph for grendizer.h:</div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="grendizer_8h__dep__incl.svg" width="100%" height="382"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="grendizer_8h__dep__incl.svg" width="100%" height="393"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="grendizer_8h_source.html">Go to the source code of this file.</a></p>
@@ -220,7 +220,7 @@ Functions</h2></td></tr>
 <dl class="section user"><dt>Subcommands</dt><dd>Declare a sentinel-terminated <a class="el" href="structgr__cmd.html" title="Node in the subcommand tree.">gr_cmd</a> array and call <a class="el" href="grendizer_8h.html#a7f04d2a8ddb69baa1d282de4c9d8ff0e" title="Dispatch main arguments through the subcommand tree.">gr_dispatch</a>. Subcommands may be nested arbitrarily deep. <code>help</code> and <code>--help</code> are handled automatically at every level.</dd></dl>
 <dl class="section user"><dt>Quick start</dt><dd><div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="grendizer_8h.html">grendizer.h</a>&gt;</span></div>
 <div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="user_2apps_2ncurses-hello_2main_8c.html#a840291bc02cba5474a4cb46a9b9566fe">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {</div>
+<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="fleed_2src_2main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {</div>
 <div class="line">    <span class="keywordtype">int</span> verbose   = 0;</div>
 <div class="line">    <span class="keyword">const</span> <span class="keywordtype">char</span> *output = NULL;</div>
 <div class="line"> </div>
@@ -237,6 +237,7 @@ Functions</h2></td></tr>
 <div class="line"> </div>
 <div class="line">    <span class="comment">// rest.argv[0..rest.argc-1] = positional args</span></div>
 <div class="line">}</div>
+<div class="ttc" id="afleed_2src_2main_8cpp_html_a3c04138a5bfe5d72780bb7e82a18e627"><div class="ttname"><a href="fleed_2src_2main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></div><div class="ttdeci">int main(int argc, char **argv)</div><div class="ttdoc">Parse the file argument and run one editing session.</div><div class="ttdef"><b>Definition</b> main.cpp:18</div></div>
 <div class="ttc" id="agrendizer_8h_html"><div class="ttname"><a href="grendizer_8h.html">grendizer.h</a></div><div class="ttdoc">Single-header CLI parsing library for Alcor2 userland.</div></div>
 <div class="ttc" id="agrendizer_8h_html_a856ce27279fc9ff59cc800cb6b638444"><div class="ttname"><a href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444">gr_parse</a></div><div class="ttdeci">int gr_parse(const gr_spec *spec, int argc, char **argv, gr_rest *rest, char *errbuf, size_t errcap)</div><div class="ttdoc">Parse command-line arguments according to spec.</div><div class="ttdef"><b>Definition</b> grendizer.c:364</div></div>
 <div class="ttc" id="agroup__gr__macros_html_ga0d11684e807d19f33ad38d5568ff99b9"><div class="ttname"><a href="group__gr__macros.html#ga0d11684e807d19f33ad38d5568ff99b9">GR_END</a></div><div class="ttdeci">#define GR_END</div><div class="ttdoc">Sentinel that terminates a gr_opt array.</div><div class="ttdef"><b>Definition</b> grendizer.h:213</div></div>
@@ -247,7 +248,6 @@ Functions</h2></td></tr>
 <div class="ttc" id="astructgr__opt_html"><div class="ttname"><a href="structgr__opt.html">gr_opt</a></div><div class="ttdoc">Descriptor for one command-line option.</div><div class="ttdef"><b>Definition</b> grendizer.h:156</div></div>
 <div class="ttc" id="astructgr__rest_html"><div class="ttname"><a href="structgr__rest.html">gr_rest</a></div><div class="ttdoc">Positional arguments collected by gr_parse.</div><div class="ttdef"><b>Definition</b> grendizer.h:257</div></div>
 <div class="ttc" id="astructgr__spec_html"><div class="ttname"><a href="structgr__spec.html">gr_spec</a></div><div class="ttdoc">Parsing context passed to gr_parse.</div><div class="ttdef"><b>Definition</b> grendizer.h:223</div></div>
-<div class="ttc" id="auser_2apps_2ncurses-hello_2main_8c_html_a840291bc02cba5474a4cb46a9b9566fe"><div class="ttname"><a href="user_2apps_2ncurses-hello_2main_8c.html#a840291bc02cba5474a4cb46a9b9566fe">main</a></div><div class="ttdeci">int main(void)</div><div class="ttdef"><b>Definition</b> main.c:277</div></div>
 </div><!-- fragment --></dd></dl>
 <dl class="section user"><dt>Linking</dt><dd><div class="fragment"><div class="line">$(CC) ... -lgrendizer -lc</div>
 </div><!-- fragment --></dd></dl>
@@ -580,7 +580,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="grendizer_8h_a856ce27279fc9ff59cc800cb6b638444_icgraph.svg" width="192" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="grendizer_8h_a856ce27279fc9ff59cc800cb6b638444_icgraph.svg" width="192" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -628,7 +628,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="grendizer_8h_ae8d1395c4aff81c99dce0b92a2f27f79_icgraph.svg" width="322" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="grendizer_8h_ae8d1395c4aff81c99dce0b92a2f27f79_icgraph.svg" width="322" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

@@ -1,0 +1,11 @@
+<map id="fleed::Ui::pollAction" name="fleed::Ui::pollAction">
+<area shape="rect" id="Node000001" title="Block until one decoded event is available." alt="" coords="5,55,155,80"/>
+<area shape="rect" id="Node000002" href="$namespacefleed.html#acf74c26bd38943cf9e413233a9860776" title="Map a Spazer event to an action without changing editor state." alt="" coords="207,5,318,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="127,52,201,32,202,37,128,57"/>
+<area shape="rect" id="Node000003" href="$pad_8c.html#a30e5a0badb52612d47e41f5ac1df8616" title="Return the ncurses window used to draw into the pad." alt="" coords="203,55,323,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="155,65,189,65,189,70,155,70"/>
+<area shape="rect" id="Node000004" href="$input_8c.html#a0fd9874e6d543d1cb85219529623abe8" title="Block on focus until one event is decoded." alt="" coords="225,104,300,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="128,77,212,100,211,106,127,83"/>
+<area shape="rect" id="Node000005" href="$input_8c.html#a1275dcd3edeefb46d90f6a8365409c66" title="Convert a raw wget_wch result into an event." alt="" coords="371,104,440,129"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="300,114,357,114,357,119,300,119"/>
+</map>

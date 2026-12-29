@@ -1,0 +1,16 @@
+<map id="feed_byte_esc" name="feed_byte_esc">
+<area shape="rect" id="Node000001" title="Handle one byte while the parser is in the ESC&#45;was&#45;just&#45;seen state." alt="" coords="5,56,121,81"/>
+<area shape="rect" id="Node000002" href="$csi_8c.html#adda5433d65dd14ab767b6198142fa43c" title="Scroll the DECSTBM region down by one row." alt="" coords="169,56,316,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,66,156,66,156,71,122,71"/>
+<area shape="rect" id="Node000003" href="$cell_8c.html#a7d59eeeb30ee24818187cc25c9b4ea85" title="Render the cell at the live grid position (col, row)." alt="" coords="543,5,616,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="265,53,310,32,363,15,407,9,451,7,529,10,529,15,451,12,407,15,365,21,312,37,268,58"/>
+<area shape="rect" id="Node000025" href="$csi_8c.html#a9418cb606a7f4ed4c8dcd795fed66ec0" title="Blank the inclusive rectangle [(y0, x0), (y1, x1)] using the current SGR fg/bg." alt="" coords="384,31,475,56"/>
+<area shape="poly" id="edge4_Node000002_Node000025" title=" " alt="" coords="316,56,370,49,371,54,317,61"/>
+<area shape="rect" id="Node000026" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory from src to dst." alt="" coords="386,80,473,105"/>
+<area shape="poly" id="edge6_Node000002_Node000026" title=" " alt="" coords="317,75,372,83,372,88,316,81"/>
+<area shape="rect" id="Node000027" href="$csi_8c.html#ac0c59ee1deb45644fb12d51870311700" title="Grow the batch row range to cover [r0, r1] and mark every cell in those rows dirty." alt="" coords="364,129,495,155"/>
+<area shape="poly" id="edge7_Node000002_Node000027" title=" " alt="" coords="277,79,365,114,384,122,382,127,363,119,275,84"/>
+<area shape="rect" id="Node000004" href="$cell_8c.html#af5f3e7c39e55096a9396dfeb400f209c" title="Render c at grid (col, row)." alt="" coords="664,5,773,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="616,15,650,15,650,21,616,21"/>
+<area shape="poly" id="edge5_Node000025_Node000003" title=" " alt="" coords="474,33,528,24,529,29,475,38"/>
+</map>

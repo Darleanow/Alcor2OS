@@ -1,0 +1,9 @@
+<map id="spz_pad_scroll_to" name="spz_pad_scroll_to">
+<area shape="rect" id="Node000001" title="Set the top&#45;left viewport offset into the pad." alt="" coords="5,55,143,80"/>
+<area shape="rect" id="Node000002" href="$pad_8c.html#a90081feed89051788c804a4c68da7daf" title="Upper bound for off_col. Symmetric of max_off_row." alt="" coords="193,5,295,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,52,185,32,187,37,119,57"/>
+<area shape="rect" id="Node000003" href="$pad_8c.html#acdc7115bee9a911b055c242cad58f428" title="Upper bound for off_row so the viewport stays inside the pad." alt="" coords="191,55,297,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="143,65,177,65,177,70,143,70"/>
+<area shape="rect" id="Node000004" href="$init_8c.html#acca30a3e7640daecd8407769b5387ad3" title="Clamp val to [0, max] inclusive." alt="" coords="199,104,289,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="119,77,187,97,185,102,118,83"/>
+</map>

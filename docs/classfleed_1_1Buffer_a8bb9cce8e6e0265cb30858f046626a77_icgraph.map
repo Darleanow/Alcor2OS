@@ -1,0 +1,19 @@
+<map id="fleed::Buffer::lineCount" name="fleed::Buffer::lineCount">
+<area shape="rect" id="Node000001" title="Total line count." alt="" coords="621,95,792,121"/>
+<area shape="rect" id="Node000002" href="$classfleed_1_1Buffer.html#a218b1fe9b9a7ce922eda2de5f74d08b0" title="Move the cursor one byte right, wrapping to the next line." alt="" coords="383,5,569,45"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="660,93,572,60,538,48,540,43,574,55,662,88"/>
+<area shape="rect" id="Node000003" href="$classfleed_1_1Buffer.html#a1b8c5ee73e392d574efeacf91219d9c2" title="true if the document contains only one empty line." alt="" coords="401,70,551,95"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="607,100,551,94,552,88,608,94"/>
+<area shape="rect" id="Node000004" href="$classfleed_1_1Ui.html#a5402d48f62a3baed2cd1ee0a767f8a69" title="Repaint the whole buffer into the pad without refreshing." alt="" coords="411,119,541,145"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="608,121,541,128,541,123,607,116"/>
+<area shape="rect" id="Node000007" href="$classfleed_1_1Buffer.html#a57d76b5b461aea3af3c1c2b361918687" title="Move to the requested row, then clamp the offset to its length." alt="" coords="379,169,573,194"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="663,128,574,160,534,171,532,166,573,155,661,123"/>
+<area shape="rect" id="Node000005" href="$classfleed_1_1Editor.html#a4e569e89d9da3e110ebdb7bcf4c37820" title="Load the file, bring the UI up, and process keys until quit." alt="" coords="155,119,284,145"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="398,135,284,135,284,129,398,129"/>
+<area shape="rect" id="Node000006" href="$fleed_2src_2main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Parse the file argument and run one editing session." alt="" coords="5,119,60,145"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="141,135,60,135,60,129,141,129"/>
+<area shape="rect" id="Node000008" href="$classfleed_1_1Buffer.html#a31eabc4521e0b17af738327e37b22aa7" title="Move the cursor one line down, clamping the column if needed." alt="" coords="108,169,331,194"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="365,184,331,184,331,179,365,179"/>
+<area shape="rect" id="Node000009" href="$classfleed_1_1Buffer.html#a51bcefc47e649857783c29d12ecbff98" title="Move the cursor one line up, clamping the column if needed." alt="" coords="118,218,321,243"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="397,199,287,221,286,215,396,194"/>
+</map>

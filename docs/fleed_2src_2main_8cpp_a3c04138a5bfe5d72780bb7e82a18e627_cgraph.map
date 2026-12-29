@@ -1,0 +1,77 @@
+<map id="main" name="main">
+<area shape="rect" id="Node000001" title="Parse the file argument and run one editing session." alt="" coords="5,363,60,389"/>
+<area shape="rect" id="Node000002" href="$grendizer_8c.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse command&#45;line arguments according to spec." alt="" coords="133,238,212,263"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="46,361,146,270,149,274,50,365"/>
+<area shape="rect" id="Node000018" href="$grendizer_8c.html#ae8d1395c4aff81c99dce0b92a2f27f79" title="Emit formatted usage text for spec to stream." alt="" coords="319,363,401,389"/>
+<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="60,373,306,373,306,379,60,379"/>
+<area shape="rect" id="Node000019" href="$classfleed_1_1Editor.html#a4e569e89d9da3e110ebdb7bcf4c37820" title="Load the file, bring the UI up, and process keys until quit." alt="" coords="108,682,237,707"/>
+<area shape="poly" id="edge23_Node000001_Node000019" title=" " alt="" coords="42,388,163,668,158,671,37,390"/>
+<area shape="rect" id="Node000003" href="$grendizer_8c.html#aa797faea2bca5a766903925a39cb8257" title="Increment the accumulating counter storage." alt="" coords="296,62,424,87"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="178,236,216,171,247,132,284,98,295,91,298,95,287,102,251,135,221,174,182,239"/>
+<area shape="rect" id="Node000004" href="$grendizer_8c.html#a567dd32fb181a8127afb574abb37fb6b" title="Write a formatted diagnostic to buf or fallback stream. Truncates with &quot;...&quot; when buf is too small; f..." alt="" coords="701,163,773,189"/>
+<area shape="poly" id="edge16_Node000002_Node000004" title=" " alt="" coords="174,237,184,197,204,144,237,90,258,66,284,47,335,21,382,7,426,3,469,7,511,20,556,38,655,90,692,118,721,150,717,154,689,122,652,94,553,43,510,25,468,13,426,8,383,12,337,26,287,52,262,70,241,93,209,146,189,199,179,238"/>
+<area shape="rect" id="Node000007" href="$grendizer_8c.html#ad77dd2a004746af8d162015d09c07540" title="Set the boolean flag storage to 1." alt="" coords="302,113,418,138"/>
+<area shape="poly" id="edge4_Node000002_Node000007" title=" " alt="" coords="183,236,225,194,253,169,284,148,299,141,301,145,287,153,256,174,228,197,187,240"/>
+<area shape="rect" id="Node000008" href="$grendizer_8c.html#a7cd7ff450550ead6f6dea5d440874db8" title="Dispatch value parsing to the correct typed handler for o." alt="" coords="296,163,424,189"/>
+<area shape="poly" id="edge6_Node000002_Node000008" title=" " alt="" coords="199,235,284,197,303,191,305,196,286,202,201,240"/>
+<area shape="rect" id="Node000012" href="$grendizer_8c.html#a8c5930904c98c02e2c149425638d7a85" title="Find an option descriptor by long name, length&#45;bounded (no NUL required)." alt="" coords="310,213,410,238"/>
+<area shape="poly" id="edge14_Node000002_Node000012" title=" " alt="" coords="212,243,296,231,297,236,213,248"/>
+<area shape="rect" id="Node000013" href="$grendizer_8c.html#a5a02919a2bacd3e11e6c11c25f421f81" title="Find an option descriptor by its short character key." alt="" coords="307,262,413,287"/>
+<area shape="poly" id="edge15_Node000002_Node000013" title=" " alt="" coords="213,253,294,264,293,269,212,258"/>
+<area shape="rect" id="Node000014" href="$grendizer_8c.html#a5ad67079ff756c8f59550116192284db" title="Return non&#45;zero if the option kind requires a value token." alt="" coords="503,362,633,387"/>
+<area shape="poly" id="edge17_Node000002_Node000014" title=" " alt="" coords="202,261,286,296,397,330,498,356,496,361,396,335,284,301,200,266"/>
+<area shape="rect" id="Node000015" href="$grendizer_8c.html#a8dc5a5bb6f608ade07c04cc6d3028ac5" title="Resolve the display program name from spec and argv0." alt="" coords="303,413,417,438"/>
+<area shape="poly" id="edge18_Node000002_Node000015" title=" " alt="" coords="182,262,221,327,251,365,287,398,298,404,295,409,284,402,247,368,216,330,178,265"/>
+<area shape="poly" id="edge20_Node000002_Node000018" title=" " alt="" coords="189,261,231,300,287,342,313,355,310,360,284,346,227,304,185,265"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="425,78,533,94,595,108,654,127,707,153,705,158,652,132,593,113,532,100,424,83"/>
+<area shape="poly" id="edge5_Node000007_Node000004" title=" " alt="" coords="418,127,528,138,654,155,688,161,687,167,653,160,527,143,418,132"/>
+<area shape="poly" id="edge7_Node000008_Node000004" title=" " alt="" coords="424,173,688,173,688,179,424,179"/>
+<area shape="rect" id="Node000009" href="$grendizer_8c.html#a0eae8d348350684f2fa1b77435cd0c0e" title="Parse a floating&#45;point value from text into out. Hand&#45;rolled to avoid a strtod dependency in freestan..." alt="" coords="507,214,629,239"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="414,186,503,208,501,213,413,191"/>
+<area shape="rect" id="Node000010" href="$grendizer_8c.html#a91c2a6ae03cea75ee7262316b3c395f2" title="Parse a signed decimal integer from text into out." alt="" coords="513,263,623,289"/>
+<area shape="poly" id="edge10_Node000008_Node000010" title=" " alt="" coords="413,186,436,198,451,211,461,224,470,236,484,248,502,257,499,262,481,253,466,240,456,227,448,214,433,202,411,191"/>
+<area shape="rect" id="Node000011" href="$grendizer_8c.html#a8e70c9e2b4b39959c3a210f3aae769ce" title="Parse an unsigned decimal integer from text into out." alt="" coords="509,313,627,338"/>
+<area shape="poly" id="edge12_Node000008_Node000011" title=" " alt="" coords="418,186,436,198,448,211,455,224,461,249,467,274,474,286,484,298,498,307,495,312,481,302,469,289,462,276,456,251,450,226,444,214,433,202,415,191"/>
+<area shape="poly" id="edge9_Node000009_Node000004" title=" " alt="" coords="611,211,688,188,689,193,612,216"/>
+<area shape="poly" id="edge11_Node000010_Node000004" title=" " alt="" coords="622,261,652,248,686,224,714,197,718,201,689,228,655,253,624,266"/>
+<area shape="poly" id="edge13_Node000011_Node000004" title=" " alt="" coords="626,311,652,298,675,276,695,250,723,200,728,203,700,253,679,279,655,302,628,316"/>
+<area shape="rect" id="Node000016" href="$grendizer_8c.html#a4d249c789c4f5a7161db904ba8844fe5" title="Return the filename component of path (after the last &#39;/&#39;)." alt="" coords="509,411,627,437"/>
+<area shape="poly" id="edge19_Node000015_Node000016" title=" " alt="" coords="417,422,496,422,496,427,417,428"/>
+<area shape="poly" id="edge21_Node000018_Node000014" title=" " alt="" coords="401,373,489,372,489,378,401,378"/>
+<area shape="rect" id="Node000020" href="$classfleed_1_1Ui.html#a7b1cb93337432e7672ba536088cf2f75" title="Bring up ncurses and create the editor pad." alt="" coords="307,559,413,585"/>
+<area shape="poly" id="edge24_Node000019_Node000020" title=" " alt="" coords="192,679,327,590,330,594,195,684"/>
+<area shape="rect" id="Node000028" href="$classfleed_1_1Buffer.html#aa2f7687d21fbd39d5d15620dc2d0aadd" title="Load a file&#39;s contents into the buffer." alt="" coords="291,781,429,806"/>
+<area shape="poly" id="edge29_Node000019_Node000028" title=" " alt="" coords="199,705,323,771,321,776,197,710"/>
+<area shape="rect" id="Node000030" href="$classfleed_1_1Ui.html#a9df0ccd75d6872ff56e379f66d680a76" title="Block until one decoded event is available." alt="" coords="285,658,435,683"/>
+<area shape="poly" id="edge31_Node000019_Node000030" title=" " alt="" coords="237,684,271,679,272,685,238,689"/>
+<area shape="rect" id="Node000034" href="$classfleed_1_1Ui.html#a5402d48f62a3baed2cd1ee0a767f8a69" title="Repaint the whole buffer into the pad without refreshing." alt="" coords="295,707,425,733"/>
+<area shape="poly" id="edge35_Node000019_Node000034" title=" " alt="" coords="238,701,282,707,281,712,237,706"/>
+<area shape="rect" id="Node000036" href="$classfleed_1_1Ui.html#a062022e83470cdd28800b35b22a787b2" title="Display pending edits and bring the cursor into view." alt="" coords="295,905,425,930"/>
+<area shape="poly" id="edge38_Node000019_Node000036" title=" " alt="" coords="187,706,341,892,337,895,183,710"/>
+<area shape="rect" id="Node000021" href="$classfleed_1_1Ui.html#a97fd7f33da4779fbf1f3e4eb6c8e87fe" title="Clear the editor and return the shell cursor to the top left. Safe to call again after shutdown or a ..." alt="" coords="495,461,641,486"/>
+<area shape="poly" id="edge25_Node000020_Node000021" title=" " alt="" coords="377,557,423,526,482,495,500,488,502,493,484,500,426,531,380,561"/>
+<area shape="rect" id="Node000024" href="$init_8c.html#a71e949c132a7ed0839bb9c6bb9edd096" title="Initialise the ncurses context and register the spazer palette." alt="" coords="532,510,604,535"/>
+<area shape="poly" id="edge26_Node000020_Node000024" title=" " alt="" coords="413,557,518,532,519,537,414,562"/>
+<area shape="rect" id="Node000025" href="$pad_8c.html#a30e5a0badb52612d47e41f5ac1df8616" title="Return the ncurses window used to draw into the pad." alt="" coords="508,609,628,634"/>
+<area shape="poly" id="edge27_Node000020_Node000025" title=" " alt="" coords="414,582,501,603,500,608,413,587"/>
+<area shape="rect" id="Node000026" href="$pad_8c.html#ac0e465ddb73ca4b3ec6a01115435b1cd" title="Create a panel whose body is a scrollable pad." alt="" coords="513,559,623,585"/>
+<area shape="poly" id="edge28_Node000020_Node000026" title=" " alt="" coords="413,569,500,569,500,575,413,575"/>
+<area shape="rect" id="Node000029" href="$classfleed_1_1Buffer.html#adeb60f5f272ef5c9c9ebc50b6ca79dcc" title="Read&#45;only access to one line." alt="" coords="501,806,635,831"/>
+<area shape="poly" id="edge30_Node000028_Node000029" title=" " alt="" coords="429,799,488,806,487,811,429,804"/>
+<area shape="poly" id="edge33_Node000030_Node000025" title=" " alt="" coords="414,655,500,635,501,640,415,660"/>
+<area shape="rect" id="Node000031" href="$namespacefleed.html#acf74c26bd38943cf9e413233a9860776" title="Map a Spazer event to an action without changing editor state." alt="" coords="513,658,623,683"/>
+<area shape="poly" id="edge32_Node000030_Node000031" title=" " alt="" coords="435,668,499,668,499,673,435,673"/>
+<area shape="rect" id="Node000032" href="$input_8c.html#a0fd9874e6d543d1cb85219529623abe8" title="Block on focus until one event is decoded." alt="" coords="531,707,605,733"/>
+<area shape="poly" id="edge34_Node000030_Node000032" title=" " alt="" coords="415,681,518,705,516,711,414,686"/>
+<area shape="poly" id="edge37_Node000034_Node000025" title=" " alt="" coords="407,705,433,692,447,680,456,668,466,655,481,643,494,636,496,641,484,647,470,659,461,671,451,684,436,697,410,710"/>
+<area shape="rect" id="Node000035" href="$classfleed_1_1Buffer.html#a8bb9cce8e6e0265cb30858f046626a77" title="Total line count." alt="" coords="483,757,653,782"/>
+<area shape="poly" id="edge36_Node000034_Node000035" title=" " alt="" coords="415,730,501,751,500,756,414,735"/>
+<area shape="rect" id="Node000037" href="$classfleed_1_1Buffer.html#aa79d65ab87382ee961013b1adaa45747" title="Current cursor position." alt="" coords="493,855,643,881"/>
+<area shape="poly" id="edge39_Node000036_Node000037" title=" " alt="" coords="414,902,500,881,501,886,415,907"/>
+<area shape="rect" id="Node000038" href="$pad_8c.html#a25e2831657777a73c0c7d7bc3f08d6f0" title="Push pad viewport + frame to the screen." alt="" coords="504,905,632,930"/>
+<area shape="poly" id="edge40_Node000036_Node000038" title=" " alt="" coords="426,915,490,915,490,920,426,920"/>
+<area shape="rect" id="Node000040" href="$pad_8c.html#a673bde35baecfd9104b828b0fe87eac1" title="Set the cursor in pad&#45;virtual coordinates and slide the viewport so the cursor stays visible." alt="" coords="493,954,643,979"/>
+<area shape="poly" id="edge41_Node000036_Node000040" title=" " alt="" coords="415,927,501,948,500,953,414,933"/>
+<area shape="rect" id="Node000045" href="$bar_8c.html#ab670c60bb679e385ace779888b27df1b" title="Paint a one&#45;row bar at the bottom of the screen." alt="" coords="512,1003,624,1029"/>
+<area shape="poly" id="edge42_Node000036_Node000045" title=" " alt="" coords="380,928,426,958,484,990,502,997,500,1002,482,994,423,963,377,932"/>
+</map>

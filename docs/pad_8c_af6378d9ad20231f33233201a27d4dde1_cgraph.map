@@ -1,0 +1,9 @@
+<map id="follow_cursor" name="follow_cursor">
+<area shape="rect" id="Node000001" title="Slide the viewport so the cursor is visible, then clamp to bounds." alt="" coords="5,55,115,80"/>
+<area shape="rect" id="Node000002" href="$pad_8c.html#a90081feed89051788c804a4c68da7daf" title="Upper bound for off_col. Symmetric of max_off_row." alt="" coords="165,5,267,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,52,161,32,163,37,102,57"/>
+<area shape="rect" id="Node000003" href="$pad_8c.html#acdc7115bee9a911b055c242cad58f428" title="Upper bound for off_row so the viewport stays inside the pad." alt="" coords="163,55,269,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="115,65,149,65,149,70,115,70"/>
+<area shape="rect" id="Node000004" href="$init_8c.html#acca30a3e7640daecd8407769b5387ad3" title="Clamp val to [0, max] inclusive." alt="" coords="171,104,261,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="102,77,163,97,161,102,100,83"/>
+</map>

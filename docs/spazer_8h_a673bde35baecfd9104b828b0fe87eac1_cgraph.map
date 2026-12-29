@@ -1,0 +1,12 @@
+<map id="spz_pad_set_cursor" name="spz_pad_set_cursor">
+<area shape="rect" id="Node000001" title="Set the cursor in pad&#45;virtual coordinates and slide the viewport so the cursor stays visible." alt="" coords="5,79,155,104"/>
+<area shape="rect" id="Node000002" href="$pad_8c.html#af6378d9ad20231f33233201a27d4dde1" title="Slide the viewport so the cursor is visible, then clamp to bounds." alt="" coords="203,53,312,79"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="155,78,188,73,189,78,155,83"/>
+<area shape="rect" id="Node000005" href="$init_8c.html#acca30a3e7640daecd8407769b5387ad3" title="Clamp val to [0, max] inclusive." alt="" coords="368,104,459,129"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="155,94,355,110,354,115,155,100"/>
+<area shape="rect" id="Node000003" href="$pad_8c.html#a90081feed89051788c804a4c68da7daf" title="Upper bound for off_col. Symmetric of max_off_row." alt="" coords="363,5,464,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="299,51,357,32,359,37,300,56"/>
+<area shape="rect" id="Node000004" href="$pad_8c.html#acdc7115bee9a911b055c242cad58f428" title="Upper bound for off_row so the viewport stays inside the pad." alt="" coords="360,55,467,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="312,64,346,64,346,69,312,69"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="298,76,361,97,359,102,297,81"/>
+</map>

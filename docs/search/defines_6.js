@@ -14,9 +14,9 @@ var searchData=
   ['gdt_5ftss_11',['GDT_TSS',['../gdt_8h.html#afa2f85c6adeea0d29c4852d4cef33d4c',1,'gdt.h']]],
   ['gdt_5fuser_5fcode_12',['GDT_USER_CODE',['../gdt_8h.html#af5c033543fb4db7939b4b7587de03867',1,'gdt.h']]],
   ['gdt_5fuser_5fdata_13',['GDT_USER_DATA',['../gdt_8h.html#a9670040bead28fb1c0b09ea363152cd2',1,'gdt.h']]],
-  ['glyph_5farrow_14',['GLYPH_ARROW',['../spazer_8c.html#a2895e11223bbee3907926b33cd1ed079',1,'spazer.c']]],
-  ['glyph_5fempty_15',['GLYPH_EMPTY',['../spazer_8c.html#a1e48f8c7fdc1b70f3f4f0d5bca49b158',1,'spazer.c']]],
-  ['glyph_5ffill_16',['GLYPH_FILL',['../spazer_8c.html#aa26e1ccfe8c04b56d485ddfa0eb1e304',1,'spazer.c']]],
+  ['glyph_5farrow_14',['GLYPH_ARROW',['../menu_8c.html#a2895e11223bbee3907926b33cd1ed079',1,'menu.c']]],
+  ['glyph_5fempty_15',['GLYPH_EMPTY',['../widgets_8c.html#a1e48f8c7fdc1b70f3f4f0d5bca49b158',1,'widgets.c']]],
+  ['glyph_5ffill_16',['GLYPH_FILL',['../widgets_8c.html#aa26e1ccfe8c04b56d485ddfa0eb1e304',1,'widgets.c']]],
   ['gr_5fcmd_5fend_17',['GR_CMD_END',['../grendizer_8h.html#a93b030d830f670880dda9d9ae4ab2dfe',1,'grendizer.h']]],
   ['gr_5fmax_5fpositional_18',['GR_MAX_POSITIONAL',['../grendizer_8c.html#a30f0e71c551f1078dfb6e62f04ecc573',1,'grendizer.c']]]
 ];

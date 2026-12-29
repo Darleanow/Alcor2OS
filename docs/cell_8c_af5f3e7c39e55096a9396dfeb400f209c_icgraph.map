@@ -1,44 +1,59 @@
 <map id="blit_cell_data" name="blit_cell_data">
-<area shape="rect" id="Node000001" title="Render c at grid (col, row)." alt="" coords="727,413,836,439"/>
-<area shape="rect" id="Node000002" href="$cell_8c.html#a7d59eeeb30ee24818187cc25c9b4ea85" title="Render the cell at the live grid position (col, row)." alt="" coords="605,311,679,336"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="750,407,659,338,662,334,753,403"/>
-<area shape="rect" id="Node000010" href="$scrollback_8c.html#a61ff43d3d5b3019856f6a9344c9f0c60" title="Repaint the visible grid from the scrollback ring blended with the live cells, based on the current s..." alt="" coords="223,516,365,541"/>
-<area shape="poly" id="edge23_Node000001_Node000010" title=" " alt="" coords="739,446,656,478,558,506,457,522,365,529,365,524,457,516,557,501,655,473,737,441"/>
-<area shape="rect" id="Node000003" href="$caret_8c.html#aff670354979bdf3982f14170a545fce8" title="Re&#45;blit the cell currently showing the inverted caret block, restoring the glyph beneath...." alt="" coords="439,416,538,441"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="619,347,559,395,518,418,516,414,556,390,615,343"/>
-<area shape="rect" id="Node000022" href="$caret_8c.html#a223a1d2101ec698b1f4cd82cbf2077b1" title="Paint the caret at fb_ctx.cx/cy by drawing the cell with fg/bg swapped." alt="" coords="441,311,536,336"/>
-<area shape="poly" id="edge5_Node000002_Node000022" title=" " alt="" coords="591,326,536,326,536,321,591,321"/>
-<area shape="rect" id="Node000023" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after a fb_console_yield, fully repainting the framebuffer." alt="" coords="220,252,368,277"/>
-<area shape="poly" id="edge16_Node000002_Node000023" title=" " alt="" coords="592,311,557,302,458,285,368,274,368,269,459,280,558,297,593,306"/>
-<area shape="rect" id="Node000032" href="$atlas__install_8c.html#aa151a6fa3f2f88fb24a73fabf68f89a1" title="Repaint the whole grid and wake every TUI when the geometry changed." alt="" coords="223,353,365,393"/>
-<area shape="poly" id="edge22_Node000002_Node000032" title=" " alt="" coords="593,342,558,351,457,366,366,373,365,367,457,360,557,346,591,337"/>
-<area shape="rect" id="Node000034" href="$flush_8c.html#acbd1d56bd93968c876236a4f9db5bcc2" title="Commit cp with the live SGR state into c and either mark dirty (batch mode) or blit immediately." alt="" coords="427,41,550,67"/>
-<area shape="poly" id="edge10_Node000002_Node000034" title=" " alt="" coords="632,298,605,212,583,162,555,114,532,89,508,69,511,65,536,85,559,111,588,159,610,210,637,296"/>
-<area shape="rect" id="Node000043" href="$csi_8c.html#a9418cb606a7f4ed4c8dcd795fed66ec0" title="Blank the inclusive rectangle [(y0, x0), (y1, x1)] using the current SGR fg/bg." alt="" coords="443,125,534,151"/>
-<area shape="poly" id="edge12_Node000002_Node000043" title=" " alt="" coords="627,299,598,244,578,213,555,185,535,167,513,153,516,149,538,163,559,181,583,210,603,241,632,297"/>
-<area shape="rect" id="Node000047" href="$flush_8c.html#a2dabde3cffa3ed745cdc5c88d3951ce9" title="Slow&#45;path repaint used when the framebuffer is not 32&#45;bpp." alt="" coords="422,465,555,491"/>
-<area shape="poly" id="edge17_Node000002_Node000047" title=" " alt="" coords="633,350,605,403,584,431,559,456,540,467,537,463,556,452,580,428,600,400,628,347"/>
-<area shape="rect" id="Node000049" href="$fb__console_2mouse_8c.html#a906bc8eb5537d1c6fac0db66df2dad8e" title="Re&#45;blit every cell that the cursor footprint touched, restoring the characters under it." alt="" coords="420,195,557,235"/>
-<area shape="poly" id="edge20_Node000002_Node000049" title=" " alt="" coords="615,303,556,256,526,238,529,233,559,252,618,299"/>
-<area shape="rect" id="Node000004" href="$caret_8c.html#a674b75430f133c207889645eb15efcc0" title="caret_erase followed by caret_paint." alt="" coords="240,417,348,443"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="425,432,348,432,348,427,425,426"/>
-<area shape="poly" id="edge4_Node000003_Node000010" title=" " alt="" coords="434,449,422,456,407,469,398,481,389,494,373,507,350,518,347,514,371,502,385,490,394,478,403,465,418,452,431,445"/>
-<area shape="poly" id="edge6_Node000022_Node000004" title=" " alt="" coords="463,347,422,377,373,407,342,420,340,415,371,402,419,373,460,343"/>
-<area shape="poly" id="edge7_Node000022_Node000023" title=" " alt="" coords="432,309,336,280,338,275,433,304"/>
-<area shape="rect" id="Node000027" href="$api_8c.html#a7654752ac7d61f4811d1c6b0cd53f56c" title="Close a batch: flush queued pixel&#45;scrolls, repaint every dirty cell in one VRAM pass,..." alt="" coords="5,385,168,411"/>
-<area shape="poly" id="edge8_Node000022_Node000027" title=" " alt="" coords="428,324,328,327,272,333,217,343,159,364,111,388,109,383,156,359,215,338,271,327,327,321,427,318"/>
-<area shape="poly" id="edge9_Node000022_Node000032" title=" " alt="" coords="428,341,366,357,365,352,427,336"/>
-<area shape="rect" id="Node000035" href="$flush_8c.html#a44a71e48febb7915140c21fe215037ec" title="Emit one codepoint at the cell cursor and advance, wrapping or scrolling as needed." alt="" coords="228,5,360,31"/>
-<area shape="poly" id="edge11_Node000034_Node000035" title=" " alt="" coords="413,43,360,33,361,28,414,38"/>
-<area shape="rect" id="Node000044" href="$csi_8c.html#a70429ceb320ba5d04cd0d21ea2b0983f" title="CSI X (ECH) — erase Pn chars at the cursor, no cursor move." alt="" coords="231,55,357,80"/>
-<area shape="poly" id="edge13_Node000043_Node000044" title=" " alt="" coords="444,122,371,94,337,83,339,78,373,89,446,117"/>
-<area shape="rect" id="Node000045" href="$csi_8c.html#a7eae43490b5d98fbf307d2521bc09019" title="CSI J (ED) — erase in display (mode 0/1/2)." alt="" coords="225,104,363,129"/>
-<area shape="poly" id="edge14_Node000043_Node000045" title=" " alt="" coords="430,134,363,127,363,122,430,129"/>
-<area shape="rect" id="Node000046" href="$csi_8c.html#a26848e54b8dcf798b7cb2175e4af9a81" title="CSI K (EL) — erase in line (mode 0/1/2)." alt="" coords="237,153,351,179"/>
-<area shape="poly" id="edge15_Node000043_Node000046" title=" " alt="" coords="430,149,352,160,351,155,430,144"/>
-<area shape="rect" id="Node000048" href="$flush_8c.html#ae697d8dd44245a3287fe4df39c1873fb" title="Repaint every dirty cell in the [batch_r0, batch_r1] row range in one VRAM pass." alt="" coords="246,467,342,492"/>
-<area shape="poly" id="edge18_Node000047_Node000048" title=" " alt="" coords="408,481,342,482,342,476,408,476"/>
-<area shape="poly" id="edge19_Node000048_Node000027" title=" " alt="" coords="235,465,215,458,113,413,115,408,217,453,237,460"/>
-<area shape="rect" id="Node000050" href="$fb__console_2mouse_8c.html#a05afd0ea2119945dc3b079c2b5b99a66" title=" " alt="" coords="216,203,372,228"/>
-<area shape="poly" id="edge21_Node000049_Node000050" title=" " alt="" coords="406,218,372,218,372,213,406,213"/>
+<area shape="rect" id="Node000001" title="Render c at grid (col, row)." alt="" coords="727,160,836,185"/>
+<area shape="rect" id="Node000002" href="$cell_8c.html#a7d59eeeb30ee24818187cc25c9b4ea85" title="Render the cell at the live grid position (col, row)." alt="" coords="605,288,679,313"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="758,197,659,290,655,286,755,193"/>
+<area shape="rect" id="Node000010" href="$scrollback_8c.html#a61ff43d3d5b3019856f6a9344c9f0c60" title="Repaint the visible grid from the scrollback ring blended with the live cells, based on the current s..." alt="" coords="223,5,365,31"/>
+<area shape="poly" id="edge34_Node000001_Node000010" title=" " alt="" coords="752,154,668,98,614,69,557,46,508,33,457,25,365,19,365,14,458,20,509,28,558,41,616,64,670,93,755,150"/>
+<area shape="rect" id="Node000003" href="$caret_8c.html#aff670354979bdf3982f14170a545fce8" title="Re&#45;blit the cell currently showing the inverted caret block, restoring the glyph beneath...." alt="" coords="439,56,538,81"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="633,275,624,237,609,192,586,144,555,103,528,84,531,79,559,99,591,142,614,190,629,236,639,274"/>
+<area shape="rect" id="Node000022" href="$caret_8c.html#a223a1d2101ec698b1f4cd82cbf2077b1" title="Paint the caret at fb_ctx.cx/cy by drawing the cell with fg/bg swapped." alt="" coords="441,157,536,183"/>
+<area shape="poly" id="edge5_Node000002_Node000022" title=" " alt="" coords="622,278,593,242,556,205,521,185,524,181,559,201,597,238,626,275"/>
+<area shape="rect" id="Node000023" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after a fb_console_yield, fully repainting the framebuffer." alt="" coords="220,104,368,129"/>
+<area shape="poly" id="edge26_Node000002_Node000023" title=" " alt="" coords="632,276,623,245,607,209,585,175,556,147,511,125,463,113,414,109,368,110,368,104,414,104,464,108,513,120,559,142,589,171,612,207,628,243,637,274"/>
+<area shape="rect" id="Node000032" href="$atlas__install_8c.html#aa151a6fa3f2f88fb24a73fabf68f89a1" title="Repaint the whole grid and wake every TUI when the geometry changed." alt="" coords="223,205,365,245"/>
+<area shape="poly" id="edge32_Node000002_Node000032" title=" " alt="" coords="614,282,587,264,556,250,508,237,458,229,365,224,366,219,459,224,509,232,558,245,589,259,616,277"/>
+<area shape="rect" id="Node000034" href="$flush_8c.html#acbd1d56bd93968c876236a4f9db5bcc2" title="Commit cp with the live SGR state into c and either mark dirty (batch mode) or blit immediately." alt="" coords="427,375,550,400"/>
+<area shape="poly" id="edge10_Node000002_Node000034" title=" " alt="" coords="617,325,559,364,530,377,528,372,556,360,614,320"/>
+<area shape="rect" id="Node000043" href="$csi_8c.html#a2b42d30fbcee9d32e81093422b3d7c85" title="Delete lines at the cursor with CSI M (DL)." alt="" coords="231,615,357,640"/>
+<area shape="poly" id="edge12_Node000002_Node000043" title=" " alt="" coords="642,327,637,376,624,437,600,501,582,530,559,556,537,574,513,589,460,610,406,623,358,629,357,623,405,617,458,605,510,584,534,570,555,552,577,527,595,498,619,436,632,375,637,327"/>
+<area shape="rect" id="Node000044" href="$csi_8c.html#ad42bbb59c7c71ffa0102b5612db175a5" title="Insert blank lines at the cursor with CSI L (IL)." alt="" coords="233,664,355,689"/>
+<area shape="poly" id="edge14_Node000002_Node000044" title=" " alt="" coords="640,327,630,397,613,486,589,569,575,602,559,624,537,642,512,655,459,674,405,682,356,684,355,678,404,677,458,668,510,651,534,637,555,620,570,599,584,567,608,485,624,396,635,327"/>
+<area shape="rect" id="Node000045" href="$csi_8c.html#a9418cb606a7f4ed4c8dcd795fed66ec0" title="Blank the inclusive rectangle [(y0, x0), (y1, x1)] using the current SGR fg/bg." alt="" coords="443,516,534,541"/>
+<area shape="poly" id="edge16_Node000002_Node000045" title=" " alt="" coords="632,327,602,388,560,458,532,491,506,518,502,514,528,488,555,455,597,386,627,325"/>
+<area shape="rect" id="Node000049" href="$csi_8c.html#adda5433d65dd14ab767b6198142fa43c" title="Scroll the DECSTBM region down by one row." alt="" coords="221,417,367,443"/>
+<area shape="poly" id="edge33_Node000002_Node000049" title=" " alt="" coords="632,327,604,373,583,396,559,414,512,432,462,442,412,445,368,443,368,438,412,439,461,437,510,427,556,409,580,392,599,370,627,324"/>
+<area shape="rect" id="Node000051" href="$flush_8c.html#a2dabde3cffa3ed745cdc5c88d3951ce9" title="Slow&#45;path repaint used when the framebuffer is not 32&#45;bpp." alt="" coords="422,260,555,285"/>
+<area shape="poly" id="edge27_Node000002_Node000051" title=" " alt="" coords="591,294,555,287,556,282,592,289"/>
+<area shape="rect" id="Node000053" href="$fb__console_2mouse_8c.html#a906bc8eb5537d1c6fac0db66df2dad8e" title="Re&#45;blit every cell that the cursor footprint touched, restoring the characters under it." alt="" coords="420,310,557,350"/>
+<area shape="poly" id="edge30_Node000002_Node000053" title=" " alt="" coords="592,313,558,320,557,314,591,308"/>
+<area shape="rect" id="Node000004" href="$caret_8c.html#a674b75430f133c207889645eb15efcc0" title="caret_erase followed by caret_paint." alt="" coords="240,55,348,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="425,71,348,70,348,65,425,66"/>
+<area shape="poly" id="edge4_Node000003_Node000010" title=" " alt="" coords="425,55,343,33,344,28,426,50"/>
+<area shape="poly" id="edge6_Node000022_Node000004" title=" " alt="" coords="460,151,419,122,371,94,343,83,345,78,373,89,422,117,463,147"/>
+<area shape="poly" id="edge7_Node000022_Node000023" title=" " alt="" coords="428,156,340,132,342,127,429,151"/>
+<area shape="rect" id="Node000027" href="$api_8c.html#a7654752ac7d61f4811d1c6b0cd53f56c" title="Close a batch: flush queued pixel&#45;scrolls, repaint every dirty cell in one VRAM pass,..." alt="" coords="5,212,168,237"/>
+<area shape="poly" id="edge8_Node000022_Node000027" title=" " alt="" coords="428,175,328,182,216,195,132,215,131,209,216,190,328,176,427,170"/>
+<area shape="poly" id="edge9_Node000022_Node000032" title=" " alt="" coords="431,189,366,207,365,202,429,184"/>
+<area shape="rect" id="Node000035" href="$flush_8c.html#a44a71e48febb7915140c21fe215037ec" title="Emit one codepoint at the cell cursor and advance, wrapping or scrolling as needed." alt="" coords="228,368,360,393"/>
+<area shape="poly" id="edge11_Node000034_Node000035" title=" " alt="" coords="413,387,360,386,360,380,413,382"/>
+<area shape="rect" id="Node000037" href="$csi_8c.html#a13481ca709daa8398739bba14a24f240" title="Final&#45;byte dispatcher for the assembled CSI sequence." alt="" coords="41,565,132,591"/>
+<area shape="poly" id="edge13_Node000043_Node000037" title=" " alt="" coords="226,614,132,591,133,586,227,609"/>
+<area shape="poly" id="edge15_Node000044_Node000037" title=" " alt="" coords="232,662,215,655,154,623,105,593,108,589,157,619,217,650,234,657"/>
+<area shape="poly" id="edge17_Node000045_Node000043" title=" " alt="" coords="458,551,373,606,344,617,342,612,371,601,455,547"/>
+<area shape="poly" id="edge24_Node000045_Node000044" title=" " alt="" coords="473,554,432,605,404,632,373,655,350,666,348,661,371,650,401,628,428,601,469,551"/>
+<area shape="rect" id="Node000046" href="$csi_8c.html#a70429ceb320ba5d04cd0d21ea2b0983f" title="CSI X (ECH) — erase Pn chars at the cursor, no cursor move." alt="" coords="231,467,357,492"/>
+<area shape="poly" id="edge18_Node000045_Node000046" title=" " alt="" coords="429,517,344,495,346,489,431,511"/>
+<area shape="rect" id="Node000047" href="$csi_8c.html#a7eae43490b5d98fbf307d2521bc09019" title="CSI J (ED) — erase in display (mode 0/1/2)." alt="" coords="225,516,363,541"/>
+<area shape="poly" id="edge20_Node000045_Node000047" title=" " alt="" coords="430,531,363,531,363,526,430,526"/>
+<area shape="rect" id="Node000048" href="$csi_8c.html#a26848e54b8dcf798b7cb2175e4af9a81" title="CSI K (EL) — erase in line (mode 0/1/2)." alt="" coords="237,565,351,591"/>
+<area shape="poly" id="edge22_Node000045_Node000048" title=" " alt="" coords="431,546,346,568,344,563,429,541"/>
+<area shape="poly" id="edge25_Node000045_Node000049" title=" " alt="" coords="457,510,417,483,371,458,339,445,341,440,373,453,420,479,460,505"/>
+<area shape="poly" id="edge19_Node000046_Node000037" title=" " alt="" coords="237,499,217,507,157,538,109,568,106,563,154,533,215,502,235,494"/>
+<area shape="poly" id="edge21_Node000047_Node000037" title=" " alt="" coords="227,547,133,570,132,565,226,542"/>
+<area shape="poly" id="edge23_Node000048_Node000037" title=" " alt="" coords="223,581,133,581,133,575,223,575"/>
+<area shape="rect" id="Node000052" href="$flush_8c.html#ae697d8dd44245a3287fe4df39c1873fb" title="Repaint every dirty cell in the [batch_r0, batch_r1] row range in one VRAM pass." alt="" coords="246,269,342,295"/>
+<area shape="poly" id="edge28_Node000051_Node000052" title=" " alt="" coords="408,279,343,282,342,277,408,274"/>
+<area shape="poly" id="edge29_Node000052_Node000027" title=" " alt="" coords="233,268,133,240,134,235,235,263"/>
+<area shape="rect" id="Node000054" href="$fb__console_2mouse_8c.html#a05afd0ea2119945dc3b079c2b5b99a66" title=" " alt="" coords="216,319,372,344"/>
+<area shape="poly" id="edge31_Node000053_Node000054" title=" " alt="" coords="406,333,372,333,372,328,406,328"/>
 </map>

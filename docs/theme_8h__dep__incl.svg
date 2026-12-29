@@ -46,7 +46,7 @@
   </g>
 </defs>
 <script type="application/ecmascript">
-var viewWidth = 901;
+var viewWidth = 905;
 var viewHeight = 225;
 var sectionId = 'dynsection-1';
 </script>
@@ -178,7 +178,7 @@ var sectionId = 'dynsection-1';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="spazer_8h.html" target="_top" xlink:title=" ">
+<g id="a_Node000008"><a xlink:href="spazer_8h.html" target="_top" xlink:title="Spazer widgets and input handling for ncurses.">
 <polygon fill="white" stroke="#666666" points="807.5,-96 696.5,-96 696.5,-66 807.5,-66 807.5,-96"/>
 <text text-anchor="start" x="704.5" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">user/include/spazer</text>
 <text text-anchor="middle" x="752" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/spazer.h</text>
@@ -197,10 +197,10 @@ var sectionId = 'dynsection-1';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="user_2apps_2ncurses-hello_2main_8c.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="743,-30 611,-30 611,0 743,0 743,-30"/>
-<text text-anchor="start" x="619" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">user/apps/ncurses&#45;hello</text>
-<text text-anchor="middle" x="677" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/main.c</text>
+<g id="a_Node000009"><a xlink:href="Input_8hpp.html" target="_top" xlink:title="Keyboard modes, editor actions and command panel shortcuts.">
+<polygon fill="#fff0f0" stroke="red" points="741.5,-30 612.5,-30 612.5,0 741.5,0 741.5,-30"/>
+<text text-anchor="start" x="620.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">user/apps/fleed/include</text>
+<text text-anchor="middle" x="677" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fleed/Input.hpp</text>
 </a>
 </g>
 </g>
@@ -213,21 +213,21 @@ var sectionId = 'dynsection-1';
 </a>
 </g>
 </g>
-<!-- Node10 -->
-<g id="Node000010" class="node">
-<title>Node10</title>
-<g id="a_Node000010"><a xlink:href="spazer_8c.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="892.5,-24.5 761.5,-24.5 761.5,-5.5 892.5,-5.5 892.5,-24.5"/>
-<text text-anchor="middle" x="827" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">user/lib/spazer/spazer.c</text>
+<!-- Node16 -->
+<g id="Node000016" class="node">
+<title>Node16</title>
+<g id="a_Node000016"><a xlink:href="user_2lib_2spazer_2internal_8h.html" target="_top" xlink:title="Translation&#45;unit&#45;local helpers shared between spazer modules.">
+<polygon fill="#fff0f0" stroke="red" points="896.5,-24.5 759.5,-24.5 759.5,-5.5 896.5,-5.5 896.5,-24.5"/>
+<text text-anchor="middle" x="828" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">user/lib/spazer/internal.h</text>
 </a>
 </g>
 </g>
-<!-- Node8&#45;&gt;Node10 -->
-<g id="edge9_Node000008_Node000010" class="edge">
-<title>Node8&#45;&gt;Node10</title>
-<g id="a_edge9_Node000008_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M776.31,-59.26C789.95,-47.61 806.27,-33.69 816.64,-24.84"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="773.98,-56.64 768.64,-65.8 778.52,-61.97 773.98,-56.64"/>
+<!-- Node8&#45;&gt;Node16 -->
+<g id="edge9_Node000008_Node000016" class="edge">
+<title>Node8&#45;&gt;Node16</title>
+<g id="a_edge9_Node000008_Node000016"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M776.63,-59.26C790.46,-47.61 806.99,-33.69 817.5,-24.84"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="774.26,-56.68 768.87,-65.8 778.77,-62.03 774.26,-56.68"/>
 </a>
 </g>
 </g>

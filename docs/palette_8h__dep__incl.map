@@ -1,9 +1,27 @@
 <map id="user/include/spazer/palette.h" name="user/include/spazer/palette.h">
-<area shape="rect" id="Node000001" title="Spazer palette — re&#45;exports theme.h and boxdraw.h." alt="" coords="119,5,267,45"/>
-<area shape="rect" id="Node000002" href="$spazer_8h.html" title=" " alt="" coords="119,93,267,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="196,59,196,93,191,93,191,59"/>
-<area shape="rect" id="Node000003" href="$user_2apps_2ncurses-hello_2main_8c.html" title=" " alt="" coords="5,181,181,221"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="163,144,117,183,114,179,159,140"/>
-<area shape="rect" id="Node000004" href="$spazer_8c.html" title=" " alt="" coords="206,189,381,214"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="227,140,281,186,278,190,224,144"/>
+<area shape="rect" id="Node000001" title="Spazer palette — re&#45;exports theme.h and boxdraw.h." alt="" coords="467,5,615,45"/>
+<area shape="rect" id="Node000002" href="$spazer_8h.html" title="Spazer widgets and input handling for ncurses." alt="" coords="467,93,615,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="543,59,543,93,538,93,538,59"/>
+<area shape="rect" id="Node000003" href="$Input_8hpp.html" title="Keyboard modes, editor actions and command panel shortcuts." alt="" coords="188,181,360,221"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="470,140,333,184,332,179,468,135"/>
+<area shape="rect" id="Node000010" href="$user_2lib_2spazer_2internal_8h.html" title="Translation&#45;unit&#45;local helpers shared between spazer modules." alt="" coords="812,189,995,214"/>
+<area shape="poly" id="edge5_Node000002_Node000010" title=" " alt="" coords="629,133,855,186,854,191,628,138"/>
+<area shape="rect" id="Node000004" href="$Ui_8hpp.html" title="Terminal input and rendering through Spazer and ncurses." alt="" coords="5,269,177,309"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="223,230,132,272,130,267,220,225"/>
+<area shape="rect" id="Node000009" href="$Input_8cpp.html" title="Key lookup for insert, normal and command modes." alt="" coords="202,269,346,309"/>
+<area shape="poly" id="edge4_Node000003_Node000009" title=" " alt="" coords="277,235,277,269,271,269,271,235"/>
+<area shape="rect" id="Node000011" href="$bar_8c.html" title="Top / bottom one&#45;row bars (status, header)." alt="" coords="370,277,522,302"/>
+<area shape="poly" id="edge6_Node000010_Node000011" title=" " alt="" coords="824,219,535,272,499,279,498,274,533,267,823,214"/>
+<area shape="rect" id="Node000012" href="$init_8c.html" title="Library init / shutdown, palette registration, style resolution, and the shared border&#45;drawing helper..." alt="" coords="547,277,700,302"/>
+<area shape="poly" id="edge7_Node000010_Node000012" title=" " alt="" coords="853,221,662,279,660,274,852,216"/>
+<area shape="rect" id="Node000013" href="$input_8c.html" title="Decode one ncurses key event into a high&#45;level spz_event_t." alt="" coords="725,277,890,302"/>
+<area shape="poly" id="edge8_Node000010_Node000013" title=" " alt="" coords="882,225,822,278,819,274,879,221"/>
+<area shape="rect" id="Node000014" href="$menu_8c.html" title="Modal list selector built on top of a panel." alt="" coords="915,277,1084,302"/>
+<area shape="poly" id="edge9_Node000010_Node000014" title=" " alt="" coords="928,221,988,274,984,278,925,225"/>
+<area shape="rect" id="Node000015" href="$pad_8c.html" title="Scrollable pad inside a framed panel." alt="" coords="1108,277,1264,302"/>
+<area shape="poly" id="edge10_Node000010_Node000015" title=" " alt="" coords="955,216,1149,274,1147,279,954,221"/>
+<area shape="rect" id="Node000016" href="$panel_8c.html" title="Framed panel: outer frame window + derived body subwindow." alt="" coords="1289,277,1457,302"/>
+<area shape="poly" id="edge11_Node000010_Node000016" title=" " alt="" coords="982,214,1277,267,1315,274,1314,279,1276,272,981,219"/>
+<area shape="rect" id="Node000017" href="$widgets_8c.html" title="Stateless drawing primitives: label, progress, clear." alt="" coords="1481,277,1664,302"/>
+<area shape="poly" id="edge12_Node000010_Node000017" title=" " alt="" coords="1009,211,1222,234,1469,267,1513,274,1512,279,1468,272,1221,239,1008,216"/>
 </map>

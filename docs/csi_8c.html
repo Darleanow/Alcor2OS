@@ -82,7 +82,8 @@ $(function() {
 
 <p><code>CSI</code> sequence parser and dispatcher.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;<a class="el" href="types_8h_source.html">alcor2/types.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;<a class="el" href="kstdlib_8h_source.html">alcor2/kstdlib.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="types_8h_source.html">alcor2/types.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h_source.html">kernel/drivers/fb_console/internal.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for csi.c:</div>
@@ -137,6 +138,21 @@ Functions</h2></td></tr>
 <tr class="memitem:a70429ceb320ba5d04cd0d21ea2b0983f" id="r_a70429ceb320ba5d04cd0d21ea2b0983f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a70429ceb320ba5d04cd0d21ea2b0983f">csi_erase_chars</a> (void)</td></tr>
 <tr class="memdesc:a70429ceb320ba5d04cd0d21ea2b0983f"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> <code>X</code> (ECH) — erase Pn chars at the cursor, no cursor move.  <br /></td></tr>
 <tr class="separator:a70429ceb320ba5d04cd0d21ea2b0983f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea7df9ad907206a5740ca9e5fefd790a" id="r_aea7df9ad907206a5740ca9e5fefd790a"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#aea7df9ad907206a5740ca9e5fefd790a">csi_set_scroll_region</a> (void)</td></tr>
+<tr class="memdesc:aea7df9ad907206a5740ca9e5fefd790a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the scrolling margins with CSI r (DECSTBM).  <br /></td></tr>
+<tr class="separator:aea7df9ad907206a5740ca9e5fefd790a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0c59ee1deb45644fb12d51870311700" id="r_ac0c59ee1deb45644fb12d51870311700"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#ac0c59ee1deb45644fb12d51870311700">mark_rows_dirty</a> (int r0, int r1)</td></tr>
+<tr class="memdesc:ac0c59ee1deb45644fb12d51870311700"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grow the batch row range to cover <code></code>[r0, r1] and mark every cell in those rows dirty.  <br /></td></tr>
+<tr class="separator:ac0c59ee1deb45644fb12d51870311700"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adda5433d65dd14ab767b6198142fa43c" id="r_adda5433d65dd14ab767b6198142fa43c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#adda5433d65dd14ab767b6198142fa43c">scroll_region_down</a> (void)</td></tr>
+<tr class="memdesc:adda5433d65dd14ab767b6198142fa43c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scroll the DECSTBM region down by one row.  <br /></td></tr>
+<tr class="separator:adda5433d65dd14ab767b6198142fa43c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad42bbb59c7c71ffa0102b5612db175a5" id="r_ad42bbb59c7c71ffa0102b5612db175a5"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#ad42bbb59c7c71ffa0102b5612db175a5">csi_insert_lines</a> (void)</td></tr>
+<tr class="memdesc:ad42bbb59c7c71ffa0102b5612db175a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert blank lines at the cursor with CSI L (IL).  <br /></td></tr>
+<tr class="separator:ad42bbb59c7c71ffa0102b5612db175a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b42d30fbcee9d32e81093422b3d7c85" id="r_a2b42d30fbcee9d32e81093422b3d7c85"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a2b42d30fbcee9d32e81093422b3d7c85">csi_delete_lines</a> (void)</td></tr>
+<tr class="memdesc:a2b42d30fbcee9d32e81093422b3d7c85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete lines at the cursor with CSI M (DL).  <br /></td></tr>
+<tr class="separator:a2b42d30fbcee9d32e81093422b3d7c85"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7db7ffbb34457f15e761ac21391d95f5" id="r_a7db7ffbb34457f15e761ac21391d95f5"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a7db7ffbb34457f15e761ac21391d95f5">csi_repeat</a> (void)</td></tr>
 <tr class="memdesc:a7db7ffbb34457f15e761ac21391d95f5"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> <code>b</code> (REP) — repeat the last emitted codepoint Pn times.  <br /></td></tr>
 <tr class="separator:a7db7ffbb34457f15e761ac21391d95f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -359,6 +375,45 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a2b42d30fbcee9d32e81093422b3d7c85" name="a2b42d30fbcee9d32e81093422b3d7c85"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b42d30fbcee9d32e81093422b3d7c85">&#9670;&#160;</a></span>csi_delete_lines()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void csi_delete_lines </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Delete lines at the cursor with CSI M (DL). </p>
+<p>Shift the remaining rows up and fill the space at the bottom margin with the current background colour. Ignore the command outside the region. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="csi_8c_a2b42d30fbcee9d32e81093422b3d7c85_cgraph.svg" width="100%" height="513"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a2b42d30fbcee9d32e81093422b3d7c85_icgraph.svg" width="571" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="a70429ceb320ba5d04cd0d21ea2b0983f" name="a70429ceb320ba5d04cd0d21ea2b0983f"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a70429ceb320ba5d04cd0d21ea2b0983f">&#9670;&#160;</a></span>csi_erase_chars()</h2>
 
@@ -475,6 +530,45 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="ad42bbb59c7c71ffa0102b5612db175a5" name="ad42bbb59c7c71ffa0102b5612db175a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad42bbb59c7c71ffa0102b5612db175a5">&#9670;&#160;</a></span>csi_insert_lines()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void csi_insert_lines </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Insert blank lines at the cursor with CSI L (IL). </p>
+<p>Shift rows down within the scrolling region and discard rows that cross the bottom margin. Blank lines use the current background colour. Ignore the command when the cursor is outside the region. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="csi_8c_ad42bbb59c7c71ffa0102b5612db175a5_cgraph.svg" width="100%" height="513"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_ad42bbb59c7c71ffa0102b5612db175a5_icgraph.svg" width="567" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="a37411d42e9b1d6fea496d0d50b99507d" name="a37411d42e9b1d6fea496d0d50b99507d"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a37411d42e9b1d6fea496d0d50b99507d">&#9670;&#160;</a></span>csi_param1()</h2>
 
@@ -510,7 +604,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a37411d42e9b1d6fea496d0d50b99507d_icgraph.svg" width="592" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a37411d42e9b1d6fea496d0d50b99507d_icgraph.svg" width="592" height="283"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -554,7 +648,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="csi_8c_a12726087c8c2716aab2cf78cff0f2a79_icgraph.svg" width="100%" height="576"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="csi_8c_a12726087c8c2716aab2cf78cff0f2a79_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -660,6 +754,45 @@ Here is the caller graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_ae66d416fcb919f2a3ed00390e69035d7_icgraph.svg" width="570" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aea7df9ad907206a5740ca9e5fefd790a" name="aea7df9ad907206a5740ca9e5fefd790a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea7df9ad907206a5740ca9e5fefd790a">&#9670;&#160;</a></span>csi_set_scroll_region()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void csi_set_scroll_region </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Set the scrolling margins with CSI r (DECSTBM). </p>
+<p>Terminal rows start at 1 and both margins are inclusive. Omitted margins default to the screen edges. Invalid regions reset to full screen. The cursor returns to the origin. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_aea7df9ad907206a5740ca9e5fefd790a_cgraph.svg" width="312" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_aea7df9ad907206a5740ca9e5fefd790a_icgraph.svg" width="602" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -821,7 +954,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a9418cb606a7f4ed4c8dcd795fed66ec0_icgraph.svg" width="586" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="csi_8c_a9418cb606a7f4ed4c8dcd795fed66ec0_icgraph.svg" width="100%" height="512"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -854,6 +987,82 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a13481ca709daa8398739bba14a24f240_icgraph.svg" width="607" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ac0c59ee1deb45644fb12d51870311700" name="ac0c59ee1deb45644fb12d51870311700"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0c59ee1deb45644fb12d51870311700">&#9670;&#160;</a></span>mark_rows_dirty()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname">static void mark_rows_dirty </td>
+          <td>(</td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>r0</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>r1</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Grow the batch row range to cover <code></code>[r0, r1] and mark every cell in those rows dirty. </p>
+<p>Row copies bypass the per-cell dirty flags. Mark the destination rows so the next <a class="el" href="flush_8c.html#ae697d8dd44245a3287fe4df39c1873fb">flush_batch</a> repaints them. </p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="csi_8c_ac0c59ee1deb45644fb12d51870311700_icgraph.svg" width="100%" height="401"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="adda5433d65dd14ab767b6198142fa43c" name="adda5433d65dd14ab767b6198142fa43c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adda5433d65dd14ab767b6198142fa43c">&#9670;&#160;</a></span>scroll_region_down()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void scroll_region_down </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Scroll the DECSTBM region down by one row. </p>
+<p>Scroll the current DECSTBM region down by one row (reverse-index semantics): rows <code></code>[scroll_top, scroll_bot-1] move to <code></code>[scroll_top+1, scroll_bot], and the top row of the region is blanked with the current SGR background. Cells outside the region are untouched. Used by the <code>ESC<code>M</code> </code>(RI) handler to satisfy ncurses' line-insert sequence.</p>
+<p>Shared by <code>ESC<code>M</code> </code>(RI) and any future scroll-on-RI logic. The shift is bottom-up so source rows are read before overwrite. Cells outside the region are untouched. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="csi_8c_adda5433d65dd14ab767b6198142fa43c_cgraph.svg" width="100%" height="476"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_adda5433d65dd14ab767b6198142fa43c_icgraph.svg" width="667" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

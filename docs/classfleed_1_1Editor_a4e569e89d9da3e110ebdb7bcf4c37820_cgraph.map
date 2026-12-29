@@ -1,0 +1,56 @@
+<map id="fleed::Editor::run" name="fleed::Editor::run">
+<area shape="rect" id="Node000001" title="Load the file, bring the UI up, and process keys until quit." alt="" coords="5,312,135,337"/>
+<area shape="rect" id="Node000002" href="$classfleed_1_1Ui.html#a7b1cb93337432e7672ba536088cf2f75" title="Bring up ncurses and create the editor pad." alt="" coords="205,128,310,153"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,310,231,162,235,166,86,313"/>
+<area shape="rect" id="Node000012" href="$classfleed_1_1Buffer.html#aa2f7687d21fbd39d5d15620dc2d0aadd" title="Load a file&#39;s contents into the buffer." alt="" coords="189,368,326,393"/>
+<area shape="poly" id="edge9_Node000001_Node000012" title=" " alt="" coords="114,335,202,361,200,366,112,340"/>
+<area shape="rect" id="Node000014" href="$classfleed_1_1Ui.html#a9df0ccd75d6872ff56e379f66d680a76" title="Block until one decoded event is available." alt="" coords="183,251,332,276"/>
+<area shape="poly" id="edge11_Node000001_Node000014" title=" " alt="" coords="109,309,204,278,206,283,110,314"/>
+<area shape="rect" id="Node000018" href="$classfleed_1_1Ui.html#a5402d48f62a3baed2cd1ee0a767f8a69" title="Repaint the whole buffer into the pad without refreshing." alt="" coords="193,312,322,337"/>
+<area shape="poly" id="edge16_Node000001_Node000018" title=" " alt="" coords="135,322,179,322,179,327,135,327"/>
+<area shape="rect" id="Node000020" href="$classfleed_1_1Ui.html#a062022e83470cdd28800b35b22a787b2" title="Display pending edits and bring the cursor into view." alt="" coords="192,473,323,499"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="88,336,232,462,229,466,85,340"/>
+<area shape="rect" id="Node000003" href="$classfleed_1_1Ui.html#a97fd7f33da4779fbf1f3e4eb6c8e87fe" title="Clear the editor and return the shell cursor to the top left. Safe to call again after shutdown or a ..." alt="" coords="392,29,539,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="274,126,320,95,379,64,397,56,399,61,381,68,323,100,277,130"/>
+<area shape="rect" id="Node000006" href="$init_8c.html#a71e949c132a7ed0839bb9c6bb9edd096" title="Initialise the ncurses context and register the spazer palette." alt="" coords="429,79,501,104"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="310,126,415,100,416,106,311,131"/>
+<area shape="rect" id="Node000007" href="$pad_8c.html#a30e5a0badb52612d47e41f5ac1df8616" title="Return the ncurses window used to draw into the pad." alt="" coords="405,276,525,301"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="270,152,314,205,346,235,381,261,396,269,394,273,379,266,342,239,310,208,266,155"/>
+<area shape="rect" id="Node000008" href="$pad_8c.html#ac0e465ddb73ca4b3ec6a01115435b1cd" title="Create a panel whose body is a scrollable pad." alt="" coords="411,128,520,153"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="310,138,397,138,397,143,310,143"/>
+<area shape="rect" id="Node000004" href="$pad_8c.html#a6e58550189e315d0cf4442ea68ed8dd6" title="Destroy a pad and free its windows." alt="" coords="613,5,716,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="538,31,599,23,599,28,539,36"/>
+<area shape="rect" id="Node000005" href="$init_8c.html#a1c331a7a74ce09db39150a3f2eea1c82" title="Tear down the ncurses context." alt="" coords="607,55,722,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="539,49,594,56,594,61,538,54"/>
+<area shape="rect" id="Node000009" href="$init_8c.html#ab2c855c41cd9925f96a37561b412d234" title="Duplicate a NUL&#45;terminated string into a freshly malloc&#39;d buffer." alt="" coords="619,128,711,153"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="520,138,605,138,605,143,520,143"/>
+<area shape="rect" id="Node000013" href="$classfleed_1_1Buffer.html#adeb60f5f272ef5c9c9ebc50b6ca79dcc" title="Read&#45;only access to one line." alt="" coords="399,375,532,400"/>
+<area shape="poly" id="edge10_Node000012_Node000013" title=" " alt="" coords="327,380,385,382,385,387,326,386"/>
+<area shape="poly" id="edge13_Node000014_Node000007" title=" " alt="" coords="333,270,392,277,391,282,332,275"/>
+<area shape="rect" id="Node000015" href="$namespacefleed.html#acf74c26bd38943cf9e413233a9860776" title="Map a Spazer event to an action without changing editor state." alt="" coords="410,177,521,203"/>
+<area shape="poly" id="edge12_Node000014_Node000015" title=" " alt="" coords="287,248,379,211,402,204,404,209,381,217,289,253"/>
+<area shape="rect" id="Node000016" href="$input_8c.html#a0fd9874e6d543d1cb85219529623abe8" title="Block on focus until one event is decoded." alt="" coords="428,227,503,252"/>
+<area shape="poly" id="edge14_Node000014_Node000016" title=" " alt="" coords="332,252,414,242,415,248,333,257"/>
+<area shape="rect" id="Node000017" href="$input_8c.html#a1275dcd3edeefb46d90f6a8365409c66" title="Convert a raw wget_wch result into an event." alt="" coords="630,227,699,252"/>
+<area shape="poly" id="edge15_Node000016_Node000017" title=" " alt="" coords="503,237,616,237,616,242,503,242"/>
+<area shape="poly" id="edge18_Node000018_Node000007" title=" " alt="" coords="322,311,391,299,392,304,323,316"/>
+<area shape="rect" id="Node000019" href="$classfleed_1_1Buffer.html#a8bb9cce8e6e0265cb30858f046626a77" title="Total line count." alt="" coords="380,325,551,351"/>
+<area shape="poly" id="edge17_Node000018_Node000019" title=" " alt="" coords="323,326,366,329,366,334,322,331"/>
+<area shape="rect" id="Node000021" href="$classfleed_1_1Buffer.html#aa79d65ab87382ee961013b1adaa45747" title="Current cursor position." alt="" coords="391,424,540,449"/>
+<area shape="poly" id="edge20_Node000020_Node000021" title=" " alt="" coords="311,471,397,450,398,455,312,476"/>
+<area shape="rect" id="Node000022" href="$pad_8c.html#a25e2831657777a73c0c7d7bc3f08d6f0" title="Push pad viewport + frame to the screen." alt="" coords="401,473,529,499"/>
+<area shape="poly" id="edge21_Node000020_Node000022" title=" " alt="" coords="323,483,388,483,388,489,323,489"/>
+<area shape="rect" id="Node000024" href="$pad_8c.html#a673bde35baecfd9104b828b0fe87eac1" title="Set the cursor in pad&#45;virtual coordinates and slide the viewport so the cursor stays visible." alt="" coords="391,523,540,548"/>
+<area shape="poly" id="edge23_Node000020_Node000024" title=" " alt="" coords="312,496,398,517,397,522,311,501"/>
+<area shape="rect" id="Node000029" href="$bar_8c.html#ab670c60bb679e385ace779888b27df1b" title="Paint a one&#45;row bar at the bottom of the screen." alt="" coords="409,572,521,597"/>
+<area shape="poly" id="edge27_Node000020_Node000029" title=" " alt="" coords="278,496,324,526,381,557,402,565,400,570,379,562,321,531,275,501"/>
+<area shape="rect" id="Node000023" href="$init_8c.html#a884f04090ae64d6fe7a6cd77e03e0c4a" title="Draw a border + optional centred title in win." alt="" coords="599,447,731,472"/>
+<area shape="poly" id="edge22_Node000022_Node000023" title=" " alt="" coords="529,475,585,467,586,473,530,480"/>
+<area shape="rect" id="Node000025" href="$pad_8c.html#af6378d9ad20231f33233201a27d4dde1" title="Slide the viewport so the cursor is visible, then clamp to bounds." alt="" coords="610,548,719,573"/>
+<area shape="poly" id="edge24_Node000024_Node000025" title=" " alt="" coords="541,542,596,549,596,555,540,547"/>
+<area shape="rect" id="Node000028" href="$init_8c.html#acca30a3e7640daecd8407769b5387ad3" title="Clamp val to [0, max] inclusive." alt="" coords="779,523,869,548"/>
+<area shape="poly" id="edge26_Node000024_Node000028" title=" " alt="" coords="540,533,765,533,765,538,540,538"/>
+<area shape="poly" id="edge25_Node000025_Node000028" title=" " alt="" coords="719,549,765,542,765,547,720,555"/>
+<area shape="rect" id="Node000030" href="$bar_8c.html#aa793f70cc2f190033d1d7db546a723f0" title="Render one one&#45;row bar at the given screen row." alt="" coords="619,597,711,623"/>
+<area shape="poly" id="edge28_Node000029_Node000030" title=" " alt="" coords="522,589,605,600,604,605,521,594"/>
+</map>

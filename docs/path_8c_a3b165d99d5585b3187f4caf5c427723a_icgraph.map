@@ -10,7 +10,7 @@
 <area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="571,135,499,156,498,151,570,130"/>
 <area shape="rect" id="Node000010" href="$dir_8c.html#a040966dd0c8ee506f6df4f40a6729ad2" title="Validate the path&#45;target / split&#45;name / resolve&#45;parent triple." alt="" coords="369,203,536,228"/>
 <area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="605,141,574,168,537,192,507,205,505,200,535,188,571,163,602,137"/>
-<area shape="rect" id="Node000003" href="$ops_8c.html#a595f6c9fe7f4bf9922cc86d06469caa5" title="fs_ops_t.open shim — routes O_CREAT to ext2_create, else to ext2_open." alt="" coords="191,5,311,31"/>
+<area shape="rect" id="Node000003" href="$ops_8c.html#a595f6c9fe7f4bf9922cc86d06469caa5" title="fs_ops_t.open shim — routes O_CREAT to ext2_create, else to ext2_open, then applies O_TRUNC." alt="" coords="191,5,311,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="390,21,311,21,311,15,390,15"/>
 <area shape="rect" id="Node000005" href="$ops_8c.html#a2fc366e280a85e6ef6f5b18663c7d6c5" title="fs_ops_t.readlink shim." alt="" coords="180,55,321,80"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="383,70,321,70,321,65,383,65"/>

@@ -1,28 +1,37 @@
 <map id="blit_underline_32bpp" name="blit_underline_32bpp">
-<area shape="rect" id="Node000001" title="Paint the SGR underline bar at the bottom of the cell — 32&#45;bpp only." alt="" coords="665,322,824,347"/>
-<area shape="rect" id="Node000002" href="$cell_8c.html#af5f3e7c39e55096a9396dfeb400f209c" title="Render c at grid (col, row)." alt="" coords="508,322,617,347"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="652,337,618,337,618,332,652,332"/>
-<area shape="rect" id="Node000003" href="$cell_8c.html#a7d59eeeb30ee24818187cc25c9b4ea85" title="Render the cell at the live grid position (col, row)." alt="" coords="387,222,460,247"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="531,316,441,250,444,245,534,312"/>
-<area shape="rect" id="Node000011" href="$scrollback_8c.html#a61ff43d3d5b3019856f6a9344c9f0c60" title="Repaint the visible grid from the scrollback ring blended with the live cells, based on the current s..." alt="" coords="9,314,150,339"/>
-<area shape="poly" id="edge14_Node000002_Node000011" title=" " alt="" coords="527,356,465,383,383,409,338,417,292,422,246,420,201,411,168,397,137,378,92,342,95,337,140,374,170,392,202,405,246,415,292,416,338,412,382,403,463,378,525,351"/>
-<area shape="rect" id="Node000004" href="$caret_8c.html#aff670354979bdf3982f14170a545fce8" title="Re&#45;blit the cell currently showing the inverted caret block, restoring the glyph beneath...." alt="" coords="221,222,319,247"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="373,237,320,237,320,232,373,232"/>
-<area shape="rect" id="Node000023" href="$caret_8c.html#a223a1d2101ec698b1f4cd82cbf2077b1" title="Paint the caret at fb_ctx.cx/cy by drawing the cell with fg/bg swapped." alt="" coords="223,121,317,146"/>
-<area shape="poly" id="edge5_Node000003_Node000023" title=" " alt="" coords="397,215,337,168,301,148,304,144,340,163,400,210"/>
-<area shape="rect" id="Node000024" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after a fb_console_yield, fully repainting the framebuffer." alt="" coords="5,82,153,107"/>
-<area shape="poly" id="edge10_Node000003_Node000024" title=" " alt="" coords="411,210,384,157,363,131,337,110,292,92,244,83,195,81,151,85,150,79,195,76,244,78,294,87,340,106,367,127,388,154,416,208"/>
-<area shape="rect" id="Node000033" href="$atlas__install_8c.html#aa151a6fa3f2f88fb24a73fabf68f89a1" title="Repaint the whole grid and wake every TUI when the geometry changed." alt="" coords="8,153,151,193"/>
-<area shape="poly" id="edge13_Node000003_Node000033" title=" " alt="" coords="373,222,338,213,241,196,151,184,152,178,241,190,339,208,374,217"/>
-<area shape="rect" id="Node000035" href="$flush_8c.html#acbd1d56bd93968c876236a4f9db5bcc2" title="Commit cp with the live SGR state into c and either mark dirty (batch mode) or blit immediately." alt="" coords="209,271,331,297"/>
-<area shape="poly" id="edge8_Node000003_Node000035" title=" " alt="" coords="374,253,311,274,310,269,373,248"/>
-<area shape="rect" id="Node000044" href="$csi_8c.html#a9418cb606a7f4ed4c8dcd795fed66ec0" title="Blank the inclusive rectangle [(y0, x0), (y1, x1)] using the current SGR fg/bg." alt="" coords="225,321,315,346"/>
-<area shape="poly" id="edge9_Node000003_Node000044" title=" " alt="" coords="403,259,375,286,340,312,316,323,314,318,337,307,371,282,400,255"/>
-<area shape="rect" id="Node000048" href="$flush_8c.html#a2dabde3cffa3ed745cdc5c88d3951ce9" title="Slow&#45;path repaint used when the framebuffer is not 32&#45;bpp." alt="" coords="203,370,337,395"/>
-<area shape="poly" id="edge11_Node000003_Node000048" title=" " alt="" coords="413,261,385,311,365,338,340,361,321,372,318,368,337,357,361,334,380,308,409,258"/>
-<area shape="rect" id="Node000050" href="$fb__console_2mouse_8c.html#a906bc8eb5537d1c6fac0db66df2dad8e" title="Re&#45;blit every cell that the cursor footprint touched, restoring the characters under it." alt="" coords="201,5,339,45"/>
-<area shape="poly" id="edge12_Node000003_Node000050" title=" " alt="" coords="412,209,385,140,364,101,337,66,313,47,317,43,341,62,368,98,390,138,417,207"/>
-<area shape="poly" id="edge4_Node000004_Node000011" title=" " alt="" coords="220,255,202,262,103,316,100,312,200,258,218,250"/>
-<area shape="poly" id="edge6_Node000023_Node000024" title=" " alt="" coords="208,124,142,110,143,105,209,118"/>
-<area shape="poly" id="edge7_Node000023_Node000033" title=" " alt="" coords="210,149,151,161,150,156,209,143"/>
+<area shape="rect" id="Node000001" title="Paint the SGR underline bar at the bottom of the cell — 32&#45;bpp only." alt="" coords="665,140,824,166"/>
+<area shape="rect" id="Node000002" href="$cell_8c.html#af5f3e7c39e55096a9396dfeb400f209c" title="Render c at grid (col, row)." alt="" coords="508,140,617,166"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="652,156,618,156,618,150,652,150"/>
+<area shape="rect" id="Node000003" href="$cell_8c.html#a7d59eeeb30ee24818187cc25c9b4ea85" title="Render the cell at the live grid position (col, row)." alt="" coords="387,272,460,298"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="540,177,440,274,436,270,536,174"/>
+<area shape="rect" id="Node000011" href="$scrollback_8c.html#a61ff43d3d5b3019856f6a9344c9f0c60" title="Repaint the visible grid from the scrollback ring blended with the live cells, based on the current s..." alt="" coords="9,7,150,32"/>
+<area shape="poly" id="edge20_Node000002_Node000011" title=" " alt="" coords="534,134,498,106,451,74,396,44,338,22,290,13,241,9,151,12,150,7,241,4,291,7,339,17,398,39,454,70,501,101,538,129"/>
+<area shape="rect" id="Node000004" href="$caret_8c.html#aff670354979bdf3982f14170a545fce8" title="Re&#45;blit the cell currently showing the inverted caret block, restoring the glyph beneath...." alt="" coords="221,32,319,58"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="416,259,409,218,394,168,371,116,355,92,337,71,318,59,321,54,340,67,360,89,376,113,399,166,414,217,422,258"/>
+<area shape="rect" id="Node000023" href="$caret_8c.html#a223a1d2101ec698b1f4cd82cbf2077b1" title="Paint the caret at fb_ctx.cx/cy by drawing the cell with fg/bg swapped." alt="" coords="223,247,317,272"/>
+<area shape="poly" id="edge5_Node000003_Node000023" title=" " alt="" coords="372,279,317,270,318,265,373,274"/>
+<area shape="rect" id="Node000024" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after a fb_console_yield, fully repainting the framebuffer." alt="" coords="5,218,153,243"/>
+<area shape="poly" id="edge15_Node000003_Node000024" title=" " alt="" coords="394,266,368,250,338,237,291,227,243,222,153,224,153,219,243,217,292,222,339,232,370,245,397,262"/>
+<area shape="rect" id="Node000033" href="$atlas__install_8c.html#aa151a6fa3f2f88fb24a73fabf68f89a1" title="Repaint the whole grid and wake every TUI when the geometry changed." alt="" coords="8,280,151,320"/>
+<area shape="poly" id="edge18_Node000003_Node000033" title=" " alt="" coords="373,290,151,299,151,294,372,284"/>
+<area shape="rect" id="Node000035" href="$flush_8c.html#acbd1d56bd93968c876236a4f9db5bcc2" title="Commit cp with the live SGR state into c and either mark dirty (batch mode) or blit immediately." alt="" coords="209,399,331,424"/>
+<area shape="poly" id="edge8_Node000003_Node000035" title=" " alt="" coords="407,311,378,346,340,382,306,401,304,397,337,377,374,343,403,307"/>
+<area shape="rect" id="Node000044" href="$csi_8c.html#a2b42d30fbcee9d32e81093422b3d7c85" title="Delete lines at the cursor with CSI M (DL)." alt="" coords="16,476,143,502"/>
+<area shape="poly" id="edge9_Node000003_Node000044" title=" " alt="" coords="418,312,407,341,391,376,369,409,340,438,293,464,241,481,189,489,143,493,143,488,189,484,240,475,291,459,337,433,365,406,386,373,402,339,413,310"/>
+<area shape="rect" id="Node000045" href="$csi_8c.html#ad42bbb59c7c71ffa0102b5612db175a5" title="Insert blank lines at the cursor with CSI L (IL)." alt="" coords="18,526,141,551"/>
+<area shape="poly" id="edge10_Node000003_Node000045" title=" " alt="" coords="425,311,422,362,411,426,400,458,385,489,365,517,340,540,314,555,285,565,255,570,225,571,167,565,118,554,120,548,168,560,225,565,255,564,284,560,312,551,337,536,361,514,380,487,395,456,405,424,417,362,420,311"/>
+<area shape="rect" id="Node000046" href="$csi_8c.html#a9418cb606a7f4ed4c8dcd795fed66ec0" title="Blank the inclusive rectangle [(y0, x0), (y1, x1)] using the current SGR fg/bg." alt="" coords="225,500,315,526"/>
+<area shape="poly" id="edge11_Node000003_Node000046" title=" " alt="" coords="420,312,410,349,395,394,372,441,341,483,312,502,309,498,337,479,367,438,390,392,405,347,415,310"/>
+<area shape="rect" id="Node000050" href="$csi_8c.html#adda5433d65dd14ab767b6198142fa43c" title="Scroll the DECSTBM region down by one row." alt="" coords="6,392,153,418"/>
+<area shape="poly" id="edge19_Node000003_Node000050" title=" " alt="" coords="374,305,118,395,116,390,373,300"/>
+<area shape="rect" id="Node000052" href="$flush_8c.html#a2dabde3cffa3ed745cdc5c88d3951ce9" title="Slow&#45;path repaint used when the framebuffer is not 32&#45;bpp." alt="" coords="203,82,337,107"/>
+<area shape="poly" id="edge16_Node000003_Node000052" title=" " alt="" coords="413,260,387,191,365,154,337,122,317,109,320,105,340,118,369,151,392,189,418,258"/>
+<area shape="rect" id="Node000054" href="$fb__console_2mouse_8c.html#a906bc8eb5537d1c6fac0db66df2dad8e" title="Re&#45;blit every cell that the cursor footprint touched, restoring the characters under it." alt="" coords="201,132,339,172"/>
+<area shape="poly" id="edge17_Node000003_Node000054" title=" " alt="" coords="403,263,374,228,337,192,310,174,313,169,340,188,377,224,407,260"/>
+<area shape="poly" id="edge4_Node000004_Node000011" title=" " alt="" coords="206,39,150,32,151,26,207,34"/>
+<area shape="poly" id="edge6_Node000023_Node000024" title=" " alt="" coords="208,253,153,244,154,239,209,248"/>
+<area shape="poly" id="edge7_Node000023_Node000033" title=" " alt="" coords="210,275,151,287,150,282,209,270"/>
+<area shape="poly" id="edge12_Node000046_Node000044" title=" " alt="" coords="211,508,143,500,143,494,211,503"/>
+<area shape="poly" id="edge13_Node000046_Node000045" title=" " alt="" coords="212,523,141,533,140,528,211,518"/>
+<area shape="poly" id="edge14_Node000046_Node000050" title=" " alt="" coords="233,496,102,420,104,415,236,491"/>
 </map>

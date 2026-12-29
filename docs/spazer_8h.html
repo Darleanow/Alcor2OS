@@ -75,305 +75,218 @@ $(function() {
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
-<a href="#define-members">Macros</a> &#124;
 <a href="#typedef-members">Typedefs</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">spazer.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Spazer widgets and input handling for ncurses.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;curses.h&gt;</code><br />
+<code>#include &lt;stddef.h&gt;</code><br />
+<code>#include &lt;stdint.h&gt;</code><br />
+<code>#include &lt;wchar.h&gt;</code><br />
 <code>#include &lt;<a class="el" href="palette_8h_source.html">spazer/palette.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for spazer.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h__incl.svg" width="280" height="271"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h__incl.svg" width="572" height="271"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h__dep__incl.svg" width="387" height="139"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="spazer_8h__dep__incl.svg" width="100%" height="536"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="spazer_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structspz__panel.html">spz_panel</a></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structspz__rect__t.html">spz_rect_t</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:a077f9d0828ca886c26026ff95e7c2bcf" id="r_a077f9d0828ca886c26026ff95e7c2bcf"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a077f9d0828ca886c26026ff95e7c2bcf">SPZ_PAIR_BORDER</a>&#160;&#160;&#160;1</td></tr>
-<tr class="separator:a077f9d0828ca886c26026ff95e7c2bcf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a86a7bcb8d19870322c6833a1a98ed2b5" id="r_a86a7bcb8d19870322c6833a1a98ed2b5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a86a7bcb8d19870322c6833a1a98ed2b5">SPZ_PAIR_TITLE</a>&#160;&#160;&#160;2</td></tr>
-<tr class="separator:a86a7bcb8d19870322c6833a1a98ed2b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af93328dc2cebd665198087a3c7d29358" id="r_af93328dc2cebd665198087a3c7d29358"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#af93328dc2cebd665198087a3c7d29358">SPZ_PAIR_TEXT</a>&#160;&#160;&#160;3</td></tr>
-<tr class="separator:af93328dc2cebd665198087a3c7d29358"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aef78fc11aa374c95a28c0040411cf4d0" id="r_aef78fc11aa374c95a28c0040411cf4d0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#aef78fc11aa374c95a28c0040411cf4d0">SPZ_PAIR_ACCENT</a>&#160;&#160;&#160;4</td></tr>
-<tr class="separator:aef78fc11aa374c95a28c0040411cf4d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa4bdf4fe94ea56c0d7db702ad1dfe94f" id="r_aa4bdf4fe94ea56c0d7db702ad1dfe94f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#aa4bdf4fe94ea56c0d7db702ad1dfe94f">SPZ_PAIR_SELECT</a>&#160;&#160;&#160;5</td></tr>
-<tr class="separator:aa4bdf4fe94ea56c0d7db702ad1dfe94f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afec21a35f65fb1d2ed8781514f3dad05" id="r_afec21a35f65fb1d2ed8781514f3dad05"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#afec21a35f65fb1d2ed8781514f3dad05">SPZ_PAIR_DIM</a>&#160;&#160;&#160;6</td></tr>
-<tr class="separator:afec21a35f65fb1d2ed8781514f3dad05"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a11ffe0f7f5c471878cbd2d337e139661" id="r_a11ffe0f7f5c471878cbd2d337e139661"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a11ffe0f7f5c471878cbd2d337e139661">SPZ_PAIR_STATUS</a>&#160;&#160;&#160;7</td></tr>
-<tr class="separator:a11ffe0f7f5c471878cbd2d337e139661"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa6abf99ac194223847aea0607f37c0c5" id="r_aa6abf99ac194223847aea0607f37c0c5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#aa6abf99ac194223847aea0607f37c0c5">SPZ_STYLE_NORMAL</a>&#160;&#160;&#160;0</td></tr>
-<tr class="separator:aa6abf99ac194223847aea0607f37c0c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a058032fae3b5f47e0bb65faa1d44d44a" id="r_a058032fae3b5f47e0bb65faa1d44d44a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a058032fae3b5f47e0bb65faa1d44d44a">SPZ_STYLE_TITLE</a>&#160;&#160;&#160;1</td></tr>
-<tr class="separator:a058032fae3b5f47e0bb65faa1d44d44a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a364ffd49c2c8be42c18ea1de32837966" id="r_a364ffd49c2c8be42c18ea1de32837966"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a364ffd49c2c8be42c18ea1de32837966">SPZ_STYLE_ACCENT</a>&#160;&#160;&#160;2</td></tr>
-<tr class="separator:a364ffd49c2c8be42c18ea1de32837966"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae88494664e5c25a9667ef5bedd207e85" id="r_ae88494664e5c25a9667ef5bedd207e85"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#ae88494664e5c25a9667ef5bedd207e85">SPZ_STYLE_DIM</a>&#160;&#160;&#160;3</td></tr>
-<tr class="separator:ae88494664e5c25a9667ef5bedd207e85"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5deee059533bac667728afe615042d1e" id="r_a5deee059533bac667728afe615042d1e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a5deee059533bac667728afe615042d1e">SPZ_STYLE_SELECT</a>&#160;&#160;&#160;4</td></tr>
-<tr class="separator:a5deee059533bac667728afe615042d1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa01f730ac372131c6355cadd72db1145" id="r_aa01f730ac372131c6355cadd72db1145"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#aa01f730ac372131c6355cadd72db1145">SPZ_BORDER_SINGLE</a>&#160;&#160;&#160;0 /* ┌─┐│└┘ */</td></tr>
-<tr class="separator:aa01f730ac372131c6355cadd72db1145"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a96c601f5ca905ee5dbd7b36e46eb9df4" id="r_a96c601f5ca905ee5dbd7b36e46eb9df4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a96c601f5ca905ee5dbd7b36e46eb9df4">SPZ_BORDER_DOUBLE</a>&#160;&#160;&#160;1 /* ╔═╗║╚╝ */</td></tr>
-<tr class="separator:a96c601f5ca905ee5dbd7b36e46eb9df4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4bb3db905376af77626d39010460b797" id="r_a4bb3db905376af77626d39010460b797"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a4bb3db905376af77626d39010460b797">SPZ_BORDER_HEAVY</a>&#160;&#160;&#160;2 /* ┏━┓┃┗┛ */</td></tr>
-<tr class="separator:a4bb3db905376af77626d39010460b797"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structspz__bar__t.html">spz_bar_t</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structspz__menu__t.html">spz_menu_t</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structspz__key__t.html">spz_key_t</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structspz__mouse__t.html">spz_mouse_t</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structspz__event__t.html">spz_event_t</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
 <tr class="memitem:af6fd8ee17b0af0e6b6f0d146e0ff4325" id="r_af6fd8ee17b0af0e6b6f0d146e0ff4325"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structspz__panel.html">spz_panel</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a></td></tr>
 <tr class="separator:af6fd8ee17b0af0e6b6f0d146e0ff4325"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2df4b1d28646be5d24bfcff9b25bd2db" id="r_a2df4b1d28646be5d24bfcff9b25bd2db"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structspz__pad.html">spz_pad</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a></td></tr>
+<tr class="separator:a2df4b1d28646be5d24bfcff9b25bd2db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:a6b7b47dd702d9e331586d485013fd1ea" id="r_a6b7b47dd702d9e331586d485013fd1ea"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <br />
+&#160;&#160;<a class="el" href="spazer_8h.html#a6b7b47dd702d9e331586d485013fd1eaaedd09ba7eb3c2523cee532eedb706e0f">SPZ_PAIR_BORDER</a> = 1
+, <a class="el" href="spazer_8h.html#a6b7b47dd702d9e331586d485013fd1eaa7c6d46aab00745e054c7a25aaefd254e">SPZ_PAIR_TITLE</a> = 2
+, <a class="el" href="spazer_8h.html#a6b7b47dd702d9e331586d485013fd1eaac6fa38a36841813fa9591bd31fd0a46e">SPZ_PAIR_TEXT</a> = 3
+, <a class="el" href="spazer_8h.html#a6b7b47dd702d9e331586d485013fd1eaa6fe945c41d0620e8d16c7315af02d393">SPZ_PAIR_ACCENT</a> = 4
+, <br />
+&#160;&#160;<a class="el" href="spazer_8h.html#a6b7b47dd702d9e331586d485013fd1eaaa887b14fc72bf2e5e7e4af65445a515c">SPZ_PAIR_SELECT</a> = 5
+, <a class="el" href="spazer_8h.html#a6b7b47dd702d9e331586d485013fd1eaa387f02ed723748c842bc984e65e9f751">SPZ_PAIR_DIM</a> = 6
+, <a class="el" href="spazer_8h.html#a6b7b47dd702d9e331586d485013fd1eaa9b360119f8d30065cb36f74857d41d89">SPZ_PAIR_STATUS</a> = 7
+<br />
+ }</td></tr>
+<tr class="separator:a6b7b47dd702d9e331586d485013fd1ea"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a693151fd122d6bca875521ad5b72ff43" id="r_a693151fd122d6bca875521ad5b72ff43"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43">spz_style_t</a> { <br />
+&#160;&#160;<a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43ad8f35a5a5ad95e4db9d08baa76809ae6">SPZ_STYLE_NORMAL</a> = 0
+, <a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43a27254fa097470419291b1743eba2a3b5">SPZ_STYLE_TITLE</a> = 1
+, <a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43a9907f8bf5ab1b12d09c81e3edc6e6a85">SPZ_STYLE_ACCENT</a> = 2
+, <a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43a2253fa767095d5a8313e9d1a443ac188">SPZ_STYLE_DIM</a> = 3
+, <br />
+&#160;&#160;<a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43ad50a2ad77adcbf415677c227ca9529b8">SPZ_STYLE_SELECT</a> = 4
+, <a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43a9a03414390a1e8f0279752373dd6481e">SPZ_STYLE_STATUS</a> = 5
+<br />
+ }</td></tr>
+<tr class="separator:a693151fd122d6bca875521ad5b72ff43"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1308e37143eeb1103c4b8534f99737b7" id="r_a1308e37143eeb1103c4b8534f99737b7"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a1308e37143eeb1103c4b8534f99737b7">spz_border_t</a> { <a class="el" href="spazer_8h.html#a1308e37143eeb1103c4b8534f99737b7a8103b30021bc680fe585b3b17efcb0ff">SPZ_BORDER_NONE</a> = 0
+, <a class="el" href="spazer_8h.html#a1308e37143eeb1103c4b8534f99737b7a0b4ae2060edd6eeec503056b56b7a6a5">SPZ_BORDER_SINGLE</a> = 1
+, <a class="el" href="spazer_8h.html#a1308e37143eeb1103c4b8534f99737b7a866ad6dbec7f8d8590d69b2b9f65fc04">SPZ_BORDER_DOUBLE</a> = 2
+, <a class="el" href="spazer_8h.html#a1308e37143eeb1103c4b8534f99737b7a160413fd9d42d3d70c032445fc477967">SPZ_BORDER_HEAVY</a> = 3
+ }</td></tr>
+<tr class="separator:a1308e37143eeb1103c4b8534f99737b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af08b7704af2db8923ee9f361b2d2403d" id="r_af08b7704af2db8923ee9f361b2d2403d"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#af08b7704af2db8923ee9f361b2d2403d">spz_event_kind_t</a> { <a class="el" href="spazer_8h.html#af08b7704af2db8923ee9f361b2d2403da135e0d3245ef5afe6a4f6980310967b0">SPZ_EV_NONE</a> = 0
+, <a class="el" href="spazer_8h.html#af08b7704af2db8923ee9f361b2d2403da03437b48beb00cccc458faabac423fe3">SPZ_EV_KEY</a> = 1
+, <a class="el" href="spazer_8h.html#af08b7704af2db8923ee9f361b2d2403dae9adc33095e6c07fee334847395b5048">SPZ_EV_RESIZE</a> = 2
+, <a class="el" href="spazer_8h.html#af08b7704af2db8923ee9f361b2d2403da050909aa8b0e85fd38d60b2b56d2b47c">SPZ_EV_MOUSE</a> = 3
+ }</td></tr>
+<tr class="separator:af08b7704af2db8923ee9f361b2d2403d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6dd63bb42facacf4d35672e08a636755" id="r_a6dd63bb42facacf4d35672e08a636755"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755">spz_key_kind_t</a> { <br />
+&#160;&#160;<a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755a76ffad9a4d0e659d66f852a5afc9044b">SPZ_KEY_NONE</a> = 0
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755aa943473e19898fc613fc304801904845">SPZ_KEY_CHAR</a> = 1
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755a55ea4fddfe23246561441deb873a1501">SPZ_KEY_ENTER</a> = 2
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755aec80b1e42561c698095af3d66684fb05">SPZ_KEY_TAB</a> = 3
+, <br />
+&#160;&#160;<a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755a8f60cdd366c8b79b09b8ccb3ae392e67">SPZ_KEY_BACKSPACE</a> = 4
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755acf0d76a7158284be28df11ce84e07e77">SPZ_KEY_ESCAPE</a> = 5
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755a5a23e69009273b5e0caceeebd43511f2">SPZ_KEY_UP</a> = 6
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755a19c608047311899f6b57dcfa969851fa">SPZ_KEY_DOWN</a> = 7
+, <br />
+&#160;&#160;<a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755abcfc63b773145cd76395a92fbb1f1690">SPZ_KEY_LEFT</a> = 8
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755ae29bbbd057b7f77f8a3fcbd8ef2b7146">SPZ_KEY_RIGHT</a> = 9
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755af8426e00720ce357e53082759b2fcb63">SPZ_KEY_HOME</a> = 10
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755a10b8e09a172690e19347c61fa3d0e94c">SPZ_KEY_END</a> = 11
+, <br />
+&#160;&#160;<a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755abfc56b6bf2e22c6546387d2812174904">SPZ_KEY_PAGE_UP</a> = 12
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755af2ee7f36f4dc222173b88753ef60c982">SPZ_KEY_PAGE_DOWN</a> = 13
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755a8d53637da440fc9b0a7304328fbf41c2">SPZ_KEY_DELETE</a> = 14
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755a41f7c85930f72147490452dea9abba71">SPZ_KEY_F1</a> = 100
+, <br />
+&#160;&#160;<a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755a4c891d7d48f5a8a7ee07a8904c928cf9">SPZ_KEY_F2</a> = 101
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755a1ba365ddfe64135d5ac74a2d7f9535f2">SPZ_KEY_F3</a> = 102
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755acc6e6e65946bfff3e8844b31f42715c2">SPZ_KEY_F4</a> = 103
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755a14eae1465fb846c3cb5b7c0d1b09e0f3">SPZ_KEY_F5</a> = 104
+, <br />
+&#160;&#160;<a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755adbd7f128e686ab430c79c0732bdaea95">SPZ_KEY_F6</a> = 105
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755a64c1de5196973297cc4b59e2852c90b3">SPZ_KEY_F7</a> = 106
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755a19e3489cafce0c2898542ba950387912">SPZ_KEY_F8</a> = 107
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755a635bbd926f24994b9cd3ed9a7012f630">SPZ_KEY_F9</a> = 108
+, <br />
+&#160;&#160;<a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755abdfcc585a653cb950edc4788354f2609">SPZ_KEY_F10</a> = 109
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755ab3bcd6d08451f58b5a4bf3c84d5e540d">SPZ_KEY_F11</a> = 110
+, <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755aa7b44f756954bbd3bf03f13a1c9005ac">SPZ_KEY_F12</a> = 111
+<br />
+ }</td></tr>
+<tr class="separator:a6dd63bb42facacf4d35672e08a636755"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a1bd73a655b155bd8a565e7202634de84" id="r_a1bd73a655b155bd8a565e7202634de84"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a1bd73a655b155bd8a565e7202634de84">spz_init</a> (void)</td></tr>
-<tr class="separator:a1bd73a655b155bd8a565e7202634de84"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3c15ac437f9ced5f1c63c0efa7406e9a" id="r_a3c15ac437f9ced5f1c63c0efa7406e9a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a3c15ac437f9ced5f1c63c0efa7406e9a">spz_panel_new</a> (int y, int x, int rows, int cols, const char *title, int border_style)</td></tr>
-<tr class="separator:a3c15ac437f9ced5f1c63c0efa7406e9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0b4ab5dcfb2068e9b906f75de8f1fd78" id="r_a0b4ab5dcfb2068e9b906f75de8f1fd78"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a0b4ab5dcfb2068e9b906f75de8f1fd78">spz_panel_refresh</a> (<a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a> *p)</td></tr>
-<tr class="separator:a0b4ab5dcfb2068e9b906f75de8f1fd78"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acc8a84e0c39e0ecc82c0682da852a7b4" id="r_acc8a84e0c39e0ecc82c0682da852a7b4"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#acc8a84e0c39e0ecc82c0682da852a7b4">spz_panel_redraw</a> (<a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a> *p, const char *title)</td></tr>
-<tr class="separator:acc8a84e0c39e0ecc82c0682da852a7b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71e949c132a7ed0839bb9c6bb9edd096" id="r_a71e949c132a7ed0839bb9c6bb9edd096"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a71e949c132a7ed0839bb9c6bb9edd096">spz_init</a> (void)</td></tr>
+<tr class="memdesc:a71e949c132a7ed0839bb9c6bb9edd096"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise the ncurses context and register the spazer palette.  <br /></td></tr>
+<tr class="separator:a71e949c132a7ed0839bb9c6bb9edd096"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1c331a7a74ce09db39150a3f2eea1c82" id="r_a1c331a7a74ce09db39150a3f2eea1c82"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a1c331a7a74ce09db39150a3f2eea1c82">spz_shutdown</a> (void)</td></tr>
+<tr class="memdesc:a1c331a7a74ce09db39150a3f2eea1c82"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tear down the ncurses context.  <br /></td></tr>
+<tr class="separator:a1c331a7a74ce09db39150a3f2eea1c82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa118f88b589b5afde5cc07c2cef36b56" id="r_aa118f88b589b5afde5cc07c2cef36b56"><td class="memItemLeft" align="right" valign="top"><a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#aa118f88b589b5afde5cc07c2cef36b56">spz_panel_new</a> (<a class="el" href="structspz__rect__t.html">spz_rect_t</a> r, const char *title, <a class="el" href="spazer_8h.html#a1308e37143eeb1103c4b8534f99737b7">spz_border_t</a> b)</td></tr>
+<tr class="memdesc:aa118f88b589b5afde5cc07c2cef36b56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a framed panel on the screen.  <br /></td></tr>
+<tr class="separator:aa118f88b589b5afde5cc07c2cef36b56"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a8d74493be99c8c9595d8bb86276f0fd5" id="r_a8d74493be99c8c9595d8bb86276f0fd5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a8d74493be99c8c9595d8bb86276f0fd5">spz_panel_del</a> (<a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a> *p)</td></tr>
+<tr class="memdesc:a8d74493be99c8c9595d8bb86276f0fd5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy a panel and free its windows.  <br /></td></tr>
 <tr class="separator:a8d74493be99c8c9595d8bb86276f0fd5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a474b55d4c50e2a6bdc7a4e2d3d94872e" id="r_a474b55d4c50e2a6bdc7a4e2d3d94872e"><td class="memItemLeft" align="right" valign="top">WINDOW *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a474b55d4c50e2a6bdc7a4e2d3d94872e">spz_panel_body</a> (<a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a> *p)</td></tr>
+<tr class="memdesc:a474b55d4c50e2a6bdc7a4e2d3d94872e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the window used to draw the panel contents.  <br /></td></tr>
+<tr class="separator:a474b55d4c50e2a6bdc7a4e2d3d94872e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1ce26fe72c2b00b3aa19fb91c0278148" id="r_a1ce26fe72c2b00b3aa19fb91c0278148"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a1ce26fe72c2b00b3aa19fb91c0278148">spz_panel_set_title</a> (<a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a> *p, const char *title)</td></tr>
+<tr class="memdesc:a1ce26fe72c2b00b3aa19fb91c0278148"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the title and force a frame repaint on next refresh.  <br /></td></tr>
+<tr class="separator:a1ce26fe72c2b00b3aa19fb91c0278148"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0b4ab5dcfb2068e9b906f75de8f1fd78" id="r_a0b4ab5dcfb2068e9b906f75de8f1fd78"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a0b4ab5dcfb2068e9b906f75de8f1fd78">spz_panel_refresh</a> (<a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a> *p)</td></tr>
+<tr class="memdesc:a0b4ab5dcfb2068e9b906f75de8f1fd78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Push the panel's frame + body to the screen.  <br /></td></tr>
+<tr class="separator:a0b4ab5dcfb2068e9b906f75de8f1fd78"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a51eb5412f4682b9a4b50f5301600414d" id="r_a51eb5412f4682b9a4b50f5301600414d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a51eb5412f4682b9a4b50f5301600414d">spz_panel_invalidate</a> (<a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a> *p)</td></tr>
+<tr class="memdesc:a51eb5412f4682b9a4b50f5301600414d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark the whole panel dirty so the next refresh repaints from scratch.  <br /></td></tr>
+<tr class="separator:a51eb5412f4682b9a4b50f5301600414d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac0e465ddb73ca4b3ec6a01115435b1cd" id="r_ac0e465ddb73ca4b3ec6a01115435b1cd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#ac0e465ddb73ca4b3ec6a01115435b1cd">spz_pad_new</a> (<a class="el" href="structspz__rect__t.html">spz_rect_t</a> outer, <a class="el" href="structspz__rect__t.html">spz_rect_t</a> virt, const char *title, <a class="el" href="spazer_8h.html#a1308e37143eeb1103c4b8534f99737b7">spz_border_t</a> b)</td></tr>
+<tr class="memdesc:ac0e465ddb73ca4b3ec6a01115435b1cd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a panel whose body is a scrollable pad.  <br /></td></tr>
+<tr class="separator:ac0e465ddb73ca4b3ec6a01115435b1cd"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e58550189e315d0cf4442ea68ed8dd6" id="r_a6e58550189e315d0cf4442ea68ed8dd6"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a6e58550189e315d0cf4442ea68ed8dd6">spz_pad_del</a> (<a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a> *p)</td></tr>
+<tr class="memdesc:a6e58550189e315d0cf4442ea68ed8dd6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Destroy a pad and free its windows.  <br /></td></tr>
+<tr class="separator:a6e58550189e315d0cf4442ea68ed8dd6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a30e5a0badb52612d47e41f5ac1df8616" id="r_a30e5a0badb52612d47e41f5ac1df8616"><td class="memItemLeft" align="right" valign="top">WINDOW *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a30e5a0badb52612d47e41f5ac1df8616">spz_pad_buffer</a> (<a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a> *p)</td></tr>
+<tr class="memdesc:a30e5a0badb52612d47e41f5ac1df8616"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the ncurses window used to draw into the pad.  <br /></td></tr>
+<tr class="separator:a30e5a0badb52612d47e41f5ac1df8616"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52e817596846995b0395b1c635559e95" id="r_a52e817596846995b0395b1c635559e95"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a52e817596846995b0395b1c635559e95">spz_pad_scroll_to</a> (<a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a> *p, int row, int col)</td></tr>
+<tr class="memdesc:a52e817596846995b0395b1c635559e95"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the top-left viewport offset into the pad.  <br /></td></tr>
+<tr class="separator:a52e817596846995b0395b1c635559e95"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a673bde35baecfd9104b828b0fe87eac1" id="r_a673bde35baecfd9104b828b0fe87eac1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a673bde35baecfd9104b828b0fe87eac1">spz_pad_set_cursor</a> (<a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a> *p, int row, int col)</td></tr>
+<tr class="memdesc:a673bde35baecfd9104b828b0fe87eac1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the cursor in pad-virtual coordinates and slide the viewport so the cursor stays visible.  <br /></td></tr>
+<tr class="separator:a673bde35baecfd9104b828b0fe87eac1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a25e2831657777a73c0c7d7bc3f08d6f0" id="r_a25e2831657777a73c0c7d7bc3f08d6f0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a25e2831657777a73c0c7d7bc3f08d6f0">spz_pad_refresh</a> (<a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a> *p)</td></tr>
+<tr class="memdesc:a25e2831657777a73c0c7d7bc3f08d6f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Push pad viewport + frame to the screen.  <br /></td></tr>
+<tr class="separator:a25e2831657777a73c0c7d7bc3f08d6f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a84f5e8f6f793b16716c7f4ff8d38d3e8" id="r_a84f5e8f6f793b16716c7f4ff8d38d3e8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a84f5e8f6f793b16716c7f4ff8d38d3e8">spz_pad_resize</a> (<a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a> *p, int virt_rows, int virt_cols)</td></tr>
+<tr class="memdesc:a84f5e8f6f793b16716c7f4ff8d38d3e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grow the underlying pad.  <br /></td></tr>
+<tr class="separator:a84f5e8f6f793b16716c7f4ff8d38d3e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab670c60bb679e385ace779888b27df1b" id="r_ab670c60bb679e385ace779888b27df1b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#ab670c60bb679e385ace779888b27df1b">spz_statusbar</a> (const <a class="el" href="structspz__bar__t.html">spz_bar_t</a> *bar)</td></tr>
+<tr class="memdesc:ab670c60bb679e385ace779888b27df1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paint a one-row bar at the bottom of the screen.  <br /></td></tr>
+<tr class="separator:ab670c60bb679e385ace779888b27df1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a801ff0ca49f76670c6ae6ad8cdd8fcfc" id="r_a801ff0ca49f76670c6ae6ad8cdd8fcfc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a801ff0ca49f76670c6ae6ad8cdd8fcfc">spz_headerbar</a> (const <a class="el" href="structspz__bar__t.html">spz_bar_t</a> *bar)</td></tr>
+<tr class="memdesc:a801ff0ca49f76670c6ae6ad8cdd8fcfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paint a one-row bar at the top of the screen.  <br /></td></tr>
+<tr class="separator:a801ff0ca49f76670c6ae6ad8cdd8fcfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3bfacae6f0cc88048d2eacad9047593e" id="r_a3bfacae6f0cc88048d2eacad9047593e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a3bfacae6f0cc88048d2eacad9047593e">spz_menu_run</a> (const <a class="el" href="structspz__menu__t.html">spz_menu_t</a> *m)</td></tr>
+<tr class="memdesc:a3bfacae6f0cc88048d2eacad9047593e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run a modal menu.  <br /></td></tr>
+<tr class="separator:a3bfacae6f0cc88048d2eacad9047593e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a24b220f201f4d76f6dd731eec252ecf0" id="r_a24b220f201f4d76f6dd731eec252ecf0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a24b220f201f4d76f6dd731eec252ecf0">spz_label</a> (WINDOW *win, int y, int x, const char *text, <a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43">spz_style_t</a> style)</td></tr>
+<tr class="memdesc:a24b220f201f4d76f6dd731eec252ecf0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a styled label at <code></code>(y, x) in <code>win</code>.  <br /></td></tr>
+<tr class="separator:a24b220f201f4d76f6dd731eec252ecf0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a788a90f8f21e9365ae5ab4f71d04d7c1" id="r_a788a90f8f21e9365ae5ab4f71d04d7c1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a788a90f8f21e9365ae5ab4f71d04d7c1">spz_progress</a> (WINDOW *win, int y, int x, int <a class="el" href="console_8c.html#a3493a463d6aea4f34d10929b9d41a8b1">width</a>, int num, int den)</td></tr>
+<tr class="memdesc:a788a90f8f21e9365ae5ab4f71d04d7c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render a horizontal progress bar <code>width</code> cells wide.  <br /></td></tr>
 <tr class="separator:a788a90f8f21e9365ae5ab4f71d04d7c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0859dec92d5b0eb613363977e0805c6e" id="r_a0859dec92d5b0eb613363977e0805c6e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a0859dec92d5b0eb613363977e0805c6e">spz_statusbar</a> (const char *left, const char *center, const char *right)</td></tr>
-<tr class="separator:a0859dec92d5b0eb613363977e0805c6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a494217fd4b328802c926e25e7802bd9d" id="r_a494217fd4b328802c926e25e7802bd9d"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a494217fd4b328802c926e25e7802bd9d">spz_menu</a> (int y, int x, const char *const *items, int n, const char *title)</td></tr>
-<tr class="separator:a494217fd4b328802c926e25e7802bd9d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3e1e17f9df3d47f92408cd737377e985" id="r_a3e1e17f9df3d47f92408cd737377e985"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a3e1e17f9df3d47f92408cd737377e985">spz_label</a> (WINDOW *win, int y, int x, const char *text, int style)</td></tr>
-<tr class="separator:a3e1e17f9df3d47f92408cd737377e985"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a5ad4eca0ee1876c9c2107d18cc686bf8" id="r_a5ad4eca0ee1876c9c2107d18cc686bf8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a5ad4eca0ee1876c9c2107d18cc686bf8">spz_clear_region</a> (WINDOW *win, int y, int x, int rows, int cols)</td></tr>
+<tr class="memdesc:a5ad4eca0ee1876c9c2107d18cc686bf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blank a region using the window's current background attribute.  <br /></td></tr>
 <tr class="separator:a5ad4eca0ee1876c9c2107d18cc686bf8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0fd9874e6d543d1cb85219529623abe8" id="r_a0fd9874e6d543d1cb85219529623abe8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="spazer_8h.html#a0fd9874e6d543d1cb85219529623abe8">spz_poll</a> (WINDOW *focus, <a class="el" href="structspz__event__t.html">spz_event_t</a> *out)</td></tr>
+<tr class="memdesc:a0fd9874e6d543d1cb85219529623abe8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Block on <code>focus</code> until one event is decoded.  <br /></td></tr>
+<tr class="separator:a0fd9874e6d543d1cb85219529623abe8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Macro Definition Documentation</h2>
-<a id="a96c601f5ca905ee5dbd7b36e46eb9df4" name="a96c601f5ca905ee5dbd7b36e46eb9df4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a96c601f5ca905ee5dbd7b36e46eb9df4">&#9670;&#160;</a></span>SPZ_BORDER_DOUBLE</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Spazer widgets and input handling for ncurses. </p>
+<p>Layered on top of ncurses (panels, pads, windows are reified as opaque handles). Caller owns every handle: every <code>spz_*_new</code> has a matching <code>spz_*_del</code>, and refresh is explicit. No hidden globals beyond the one-time <code>spz_init</code> / <code>spz_shutdown</code> pair that owns the colour palette.</p>
+<p>Threading: not thread-safe. Single-threaded TUI loop only. </p>
+</div><h2 class="groupheader">Typedef Documentation</h2>
+<a id="a2df4b1d28646be5d24bfcff9b25bd2db" name="a2df4b1d28646be5d24bfcff9b25bd2db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2df4b1d28646be5d24bfcff9b25bd2db">&#9670;&#160;</a></span>spz_pad_t</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SPZ_BORDER_DOUBLE&#160;&#160;&#160;1 /* ╔═╗║╚╝ */</td>
+          <td class="memname">typedef struct <a class="el" href="structspz__pad.html">spz_pad</a> <a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a4bb3db905376af77626d39010460b797" name="a4bb3db905376af77626d39010460b797"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4bb3db905376af77626d39010460b797">&#9670;&#160;</a></span>SPZ_BORDER_HEAVY</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPZ_BORDER_HEAVY&#160;&#160;&#160;2 /* ┏━┓┃┗┛ */</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aa01f730ac372131c6355cadd72db1145" name="aa01f730ac372131c6355cadd72db1145"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa01f730ac372131c6355cadd72db1145">&#9670;&#160;</a></span>SPZ_BORDER_SINGLE</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPZ_BORDER_SINGLE&#160;&#160;&#160;0 /* ┌─┐│└┘ */</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aef78fc11aa374c95a28c0040411cf4d0" name="aef78fc11aa374c95a28c0040411cf4d0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aef78fc11aa374c95a28c0040411cf4d0">&#9670;&#160;</a></span>SPZ_PAIR_ACCENT</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPZ_PAIR_ACCENT&#160;&#160;&#160;4</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a077f9d0828ca886c26026ff95e7c2bcf" name="a077f9d0828ca886c26026ff95e7c2bcf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a077f9d0828ca886c26026ff95e7c2bcf">&#9670;&#160;</a></span>SPZ_PAIR_BORDER</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPZ_PAIR_BORDER&#160;&#160;&#160;1</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="afec21a35f65fb1d2ed8781514f3dad05" name="afec21a35f65fb1d2ed8781514f3dad05"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afec21a35f65fb1d2ed8781514f3dad05">&#9670;&#160;</a></span>SPZ_PAIR_DIM</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPZ_PAIR_DIM&#160;&#160;&#160;6</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aa4bdf4fe94ea56c0d7db702ad1dfe94f" name="aa4bdf4fe94ea56c0d7db702ad1dfe94f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa4bdf4fe94ea56c0d7db702ad1dfe94f">&#9670;&#160;</a></span>SPZ_PAIR_SELECT</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPZ_PAIR_SELECT&#160;&#160;&#160;5</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a11ffe0f7f5c471878cbd2d337e139661" name="a11ffe0f7f5c471878cbd2d337e139661"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a11ffe0f7f5c471878cbd2d337e139661">&#9670;&#160;</a></span>SPZ_PAIR_STATUS</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPZ_PAIR_STATUS&#160;&#160;&#160;7</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="af93328dc2cebd665198087a3c7d29358" name="af93328dc2cebd665198087a3c7d29358"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af93328dc2cebd665198087a3c7d29358">&#9670;&#160;</a></span>SPZ_PAIR_TEXT</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPZ_PAIR_TEXT&#160;&#160;&#160;3</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a86a7bcb8d19870322c6833a1a98ed2b5" name="a86a7bcb8d19870322c6833a1a98ed2b5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a86a7bcb8d19870322c6833a1a98ed2b5">&#9670;&#160;</a></span>SPZ_PAIR_TITLE</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPZ_PAIR_TITLE&#160;&#160;&#160;2</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a364ffd49c2c8be42c18ea1de32837966" name="a364ffd49c2c8be42c18ea1de32837966"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a364ffd49c2c8be42c18ea1de32837966">&#9670;&#160;</a></span>SPZ_STYLE_ACCENT</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPZ_STYLE_ACCENT&#160;&#160;&#160;2</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ae88494664e5c25a9667ef5bedd207e85" name="ae88494664e5c25a9667ef5bedd207e85"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae88494664e5c25a9667ef5bedd207e85">&#9670;&#160;</a></span>SPZ_STYLE_DIM</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPZ_STYLE_DIM&#160;&#160;&#160;3</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aa6abf99ac194223847aea0607f37c0c5" name="aa6abf99ac194223847aea0607f37c0c5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa6abf99ac194223847aea0607f37c0c5">&#9670;&#160;</a></span>SPZ_STYLE_NORMAL</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPZ_STYLE_NORMAL&#160;&#160;&#160;0</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a5deee059533bac667728afe615042d1e" name="a5deee059533bac667728afe615042d1e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5deee059533bac667728afe615042d1e">&#9670;&#160;</a></span>SPZ_STYLE_SELECT</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPZ_STYLE_SELECT&#160;&#160;&#160;4</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a058032fae3b5f47e0bb65faa1d44d44a" name="a058032fae3b5f47e0bb65faa1d44d44a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a058032fae3b5f47e0bb65faa1d44d44a">&#9670;&#160;</a></span>SPZ_STYLE_TITLE</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define SPZ_STYLE_TITLE&#160;&#160;&#160;1</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<h2 class="groupheader">Typedef Documentation</h2>
 <a id="af6fd8ee17b0af0e6b6f0d146e0ff4325" name="af6fd8ee17b0af0e6b6f0d146e0ff4325"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af6fd8ee17b0af0e6b6f0d146e0ff4325">&#9670;&#160;</a></span>spz_panel_t</h2>
 
@@ -385,6 +298,135 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="a6b7b47dd702d9e331586d485013fd1ea" name="a6b7b47dd702d9e331586d485013fd1ea"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b7b47dd702d9e331586d485013fd1ea">&#9670;&#160;</a></span>anonymous enum</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">anonymous enum</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a6b7b47dd702d9e331586d485013fd1eaaedd09ba7eb3c2523cee532eedb706e0f" name="a6b7b47dd702d9e331586d485013fd1eaaedd09ba7eb3c2523cee532eedb706e0f"></a>SPZ_PAIR_BORDER&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6b7b47dd702d9e331586d485013fd1eaa7c6d46aab00745e054c7a25aaefd254e" name="a6b7b47dd702d9e331586d485013fd1eaa7c6d46aab00745e054c7a25aaefd254e"></a>SPZ_PAIR_TITLE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6b7b47dd702d9e331586d485013fd1eaac6fa38a36841813fa9591bd31fd0a46e" name="a6b7b47dd702d9e331586d485013fd1eaac6fa38a36841813fa9591bd31fd0a46e"></a>SPZ_PAIR_TEXT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6b7b47dd702d9e331586d485013fd1eaa6fe945c41d0620e8d16c7315af02d393" name="a6b7b47dd702d9e331586d485013fd1eaa6fe945c41d0620e8d16c7315af02d393"></a>SPZ_PAIR_ACCENT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6b7b47dd702d9e331586d485013fd1eaaa887b14fc72bf2e5e7e4af65445a515c" name="a6b7b47dd702d9e331586d485013fd1eaaa887b14fc72bf2e5e7e4af65445a515c"></a>SPZ_PAIR_SELECT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6b7b47dd702d9e331586d485013fd1eaa387f02ed723748c842bc984e65e9f751" name="a6b7b47dd702d9e331586d485013fd1eaa387f02ed723748c842bc984e65e9f751"></a>SPZ_PAIR_DIM&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6b7b47dd702d9e331586d485013fd1eaa9b360119f8d30065cb36f74857d41d89" name="a6b7b47dd702d9e331586d485013fd1eaa9b360119f8d30065cb36f74857d41d89"></a>SPZ_PAIR_STATUS&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a1308e37143eeb1103c4b8534f99737b7" name="a1308e37143eeb1103c4b8534f99737b7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1308e37143eeb1103c4b8534f99737b7">&#9670;&#160;</a></span>spz_border_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="spazer_8h.html#a1308e37143eeb1103c4b8534f99737b7">spz_border_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a1308e37143eeb1103c4b8534f99737b7a8103b30021bc680fe585b3b17efcb0ff" name="a1308e37143eeb1103c4b8534f99737b7a8103b30021bc680fe585b3b17efcb0ff"></a>SPZ_BORDER_NONE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a1308e37143eeb1103c4b8534f99737b7a0b4ae2060edd6eeec503056b56b7a6a5" name="a1308e37143eeb1103c4b8534f99737b7a0b4ae2060edd6eeec503056b56b7a6a5"></a>SPZ_BORDER_SINGLE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a1308e37143eeb1103c4b8534f99737b7a866ad6dbec7f8d8590d69b2b9f65fc04" name="a1308e37143eeb1103c4b8534f99737b7a866ad6dbec7f8d8590d69b2b9f65fc04"></a>SPZ_BORDER_DOUBLE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a1308e37143eeb1103c4b8534f99737b7a160413fd9d42d3d70c032445fc477967" name="a1308e37143eeb1103c4b8534f99737b7a160413fd9d42d3d70c032445fc477967"></a>SPZ_BORDER_HEAVY&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="af08b7704af2db8923ee9f361b2d2403d" name="af08b7704af2db8923ee9f361b2d2403d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af08b7704af2db8923ee9f361b2d2403d">&#9670;&#160;</a></span>spz_event_kind_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="spazer_8h.html#af08b7704af2db8923ee9f361b2d2403d">spz_event_kind_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="af08b7704af2db8923ee9f361b2d2403da135e0d3245ef5afe6a4f6980310967b0" name="af08b7704af2db8923ee9f361b2d2403da135e0d3245ef5afe6a4f6980310967b0"></a>SPZ_EV_NONE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="af08b7704af2db8923ee9f361b2d2403da03437b48beb00cccc458faabac423fe3" name="af08b7704af2db8923ee9f361b2d2403da03437b48beb00cccc458faabac423fe3"></a>SPZ_EV_KEY&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="af08b7704af2db8923ee9f361b2d2403dae9adc33095e6c07fee334847395b5048" name="af08b7704af2db8923ee9f361b2d2403dae9adc33095e6c07fee334847395b5048"></a>SPZ_EV_RESIZE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="af08b7704af2db8923ee9f361b2d2403da050909aa8b0e85fd38d60b2b56d2b47c" name="af08b7704af2db8923ee9f361b2d2403da050909aa8b0e85fd38d60b2b56d2b47c"></a>SPZ_EV_MOUSE&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a6dd63bb42facacf4d35672e08a636755" name="a6dd63bb42facacf4d35672e08a636755"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6dd63bb42facacf4d35672e08a636755">&#9670;&#160;</a></span>spz_key_kind_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="spazer_8h.html#a6dd63bb42facacf4d35672e08a636755">spz_key_kind_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755a76ffad9a4d0e659d66f852a5afc9044b" name="a6dd63bb42facacf4d35672e08a636755a76ffad9a4d0e659d66f852a5afc9044b"></a>SPZ_KEY_NONE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755aa943473e19898fc613fc304801904845" name="a6dd63bb42facacf4d35672e08a636755aa943473e19898fc613fc304801904845"></a>SPZ_KEY_CHAR&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755a55ea4fddfe23246561441deb873a1501" name="a6dd63bb42facacf4d35672e08a636755a55ea4fddfe23246561441deb873a1501"></a>SPZ_KEY_ENTER&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755aec80b1e42561c698095af3d66684fb05" name="a6dd63bb42facacf4d35672e08a636755aec80b1e42561c698095af3d66684fb05"></a>SPZ_KEY_TAB&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755a8f60cdd366c8b79b09b8ccb3ae392e67" name="a6dd63bb42facacf4d35672e08a636755a8f60cdd366c8b79b09b8ccb3ae392e67"></a>SPZ_KEY_BACKSPACE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755acf0d76a7158284be28df11ce84e07e77" name="a6dd63bb42facacf4d35672e08a636755acf0d76a7158284be28df11ce84e07e77"></a>SPZ_KEY_ESCAPE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755a5a23e69009273b5e0caceeebd43511f2" name="a6dd63bb42facacf4d35672e08a636755a5a23e69009273b5e0caceeebd43511f2"></a>SPZ_KEY_UP&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755a19c608047311899f6b57dcfa969851fa" name="a6dd63bb42facacf4d35672e08a636755a19c608047311899f6b57dcfa969851fa"></a>SPZ_KEY_DOWN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755abcfc63b773145cd76395a92fbb1f1690" name="a6dd63bb42facacf4d35672e08a636755abcfc63b773145cd76395a92fbb1f1690"></a>SPZ_KEY_LEFT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755ae29bbbd057b7f77f8a3fcbd8ef2b7146" name="a6dd63bb42facacf4d35672e08a636755ae29bbbd057b7f77f8a3fcbd8ef2b7146"></a>SPZ_KEY_RIGHT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755af8426e00720ce357e53082759b2fcb63" name="a6dd63bb42facacf4d35672e08a636755af8426e00720ce357e53082759b2fcb63"></a>SPZ_KEY_HOME&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755a10b8e09a172690e19347c61fa3d0e94c" name="a6dd63bb42facacf4d35672e08a636755a10b8e09a172690e19347c61fa3d0e94c"></a>SPZ_KEY_END&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755abfc56b6bf2e22c6546387d2812174904" name="a6dd63bb42facacf4d35672e08a636755abfc56b6bf2e22c6546387d2812174904"></a>SPZ_KEY_PAGE_UP&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755af2ee7f36f4dc222173b88753ef60c982" name="a6dd63bb42facacf4d35672e08a636755af2ee7f36f4dc222173b88753ef60c982"></a>SPZ_KEY_PAGE_DOWN&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755a8d53637da440fc9b0a7304328fbf41c2" name="a6dd63bb42facacf4d35672e08a636755a8d53637da440fc9b0a7304328fbf41c2"></a>SPZ_KEY_DELETE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755a41f7c85930f72147490452dea9abba71" name="a6dd63bb42facacf4d35672e08a636755a41f7c85930f72147490452dea9abba71"></a>SPZ_KEY_F1&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755a4c891d7d48f5a8a7ee07a8904c928cf9" name="a6dd63bb42facacf4d35672e08a636755a4c891d7d48f5a8a7ee07a8904c928cf9"></a>SPZ_KEY_F2&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755a1ba365ddfe64135d5ac74a2d7f9535f2" name="a6dd63bb42facacf4d35672e08a636755a1ba365ddfe64135d5ac74a2d7f9535f2"></a>SPZ_KEY_F3&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755acc6e6e65946bfff3e8844b31f42715c2" name="a6dd63bb42facacf4d35672e08a636755acc6e6e65946bfff3e8844b31f42715c2"></a>SPZ_KEY_F4&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755a14eae1465fb846c3cb5b7c0d1b09e0f3" name="a6dd63bb42facacf4d35672e08a636755a14eae1465fb846c3cb5b7c0d1b09e0f3"></a>SPZ_KEY_F5&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755adbd7f128e686ab430c79c0732bdaea95" name="a6dd63bb42facacf4d35672e08a636755adbd7f128e686ab430c79c0732bdaea95"></a>SPZ_KEY_F6&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755a64c1de5196973297cc4b59e2852c90b3" name="a6dd63bb42facacf4d35672e08a636755a64c1de5196973297cc4b59e2852c90b3"></a>SPZ_KEY_F7&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755a19e3489cafce0c2898542ba950387912" name="a6dd63bb42facacf4d35672e08a636755a19e3489cafce0c2898542ba950387912"></a>SPZ_KEY_F8&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755a635bbd926f24994b9cd3ed9a7012f630" name="a6dd63bb42facacf4d35672e08a636755a635bbd926f24994b9cd3ed9a7012f630"></a>SPZ_KEY_F9&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755abdfcc585a653cb950edc4788354f2609" name="a6dd63bb42facacf4d35672e08a636755abdfcc585a653cb950edc4788354f2609"></a>SPZ_KEY_F10&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755ab3bcd6d08451f58b5a4bf3c84d5e540d" name="a6dd63bb42facacf4d35672e08a636755ab3bcd6d08451f58b5a4bf3c84d5e540d"></a>SPZ_KEY_F11&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a6dd63bb42facacf4d35672e08a636755aa7b44f756954bbd3bf03f13a1c9005ac" name="a6dd63bb42facacf4d35672e08a636755aa7b44f756954bbd3bf03f13a1c9005ac"></a>SPZ_KEY_F12&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a693151fd122d6bca875521ad5b72ff43" name="a693151fd122d6bca875521ad5b72ff43"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a693151fd122d6bca875521ad5b72ff43">&#9670;&#160;</a></span>spz_style_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">enum <a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43">spz_style_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a693151fd122d6bca875521ad5b72ff43ad8f35a5a5ad95e4db9d08baa76809ae6" name="a693151fd122d6bca875521ad5b72ff43ad8f35a5a5ad95e4db9d08baa76809ae6"></a>SPZ_STYLE_NORMAL&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a693151fd122d6bca875521ad5b72ff43a27254fa097470419291b1743eba2a3b5" name="a693151fd122d6bca875521ad5b72ff43a27254fa097470419291b1743eba2a3b5"></a>SPZ_STYLE_TITLE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a693151fd122d6bca875521ad5b72ff43a9907f8bf5ab1b12d09c81e3edc6e6a85" name="a693151fd122d6bca875521ad5b72ff43a9907f8bf5ab1b12d09c81e3edc6e6a85"></a>SPZ_STYLE_ACCENT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a693151fd122d6bca875521ad5b72ff43a2253fa767095d5a8313e9d1a443ac188" name="a693151fd122d6bca875521ad5b72ff43a2253fa767095d5a8313e9d1a443ac188"></a>SPZ_STYLE_DIM&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a693151fd122d6bca875521ad5b72ff43ad50a2ad77adcbf415677c227ca9529b8" name="a693151fd122d6bca875521ad5b72ff43ad50a2ad77adcbf415677c227ca9529b8"></a>SPZ_STYLE_SELECT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a693151fd122d6bca875521ad5b72ff43a9a03414390a1e8f0279752373dd6481e" name="a693151fd122d6bca875521ad5b72ff43a9a03414390a1e8f0279752373dd6481e"></a>SPZ_STYLE_STATUS&#160;</td><td class="fielddoc"></td></tr>
+</table>
 
 </div>
 </div>
@@ -432,22 +474,60 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a5ad4eca0ee1876c9c2107d18cc686bf8_icgraph.svg" width="398" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
+
+<p>Blank a region using the window's current background attribute. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">win</td><td>Target window. </td></tr>
+    <tr><td class="paramname">y</td><td>Top row in <code>win</code>. </td></tr>
+    <tr><td class="paramname">x</td><td>Left column in <code>win</code>. </td></tr>
+    <tr><td class="paramname">rows</td><td>Row count. </td></tr>
+    <tr><td class="paramname">cols</td><td>Column count. </td></tr>
+  </table>
+  </dd>
+</dl>
 
 </div>
 </div>
-<a id="a1bd73a655b155bd8a565e7202634de84" name="a1bd73a655b155bd8a565e7202634de84"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1bd73a655b155bd8a565e7202634de84">&#9670;&#160;</a></span>spz_init()</h2>
+<a id="a801ff0ca49f76670c6ae6ad8cdd8fcfc" name="a801ff0ca49f76670c6ae6ad8cdd8fcfc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a801ff0ca49f76670c6ae6ad8cdd8fcfc">&#9670;&#160;</a></span>spz_headerbar()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void spz_init </td>
+          <td class="memname">void spz_headerbar </td>
+          <td>(</td>
+          <td class="paramtype">const <a class="el" href="structspz__bar__t.html">spz_bar_t</a> *&#160;</td>
+          <td class="paramname"><em>bar</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Paint a one-row bar at the top of the screen. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bar</td><td>Bar specification; NULL fields are skipped. Style defaults to <code>SPZ_STYLE_TITLE</code> if zero. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a801ff0ca49f76670c6ae6ad8cdd8fcfc_cgraph.svg" width="455" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a71e949c132a7ed0839bb9c6bb9edd096" name="a71e949c132a7ed0839bb9c6bb9edd096"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71e949c132a7ed0839bb9c6bb9edd096">&#9670;&#160;</a></span>spz_init()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int spz_init </td>
           <td>(</td>
           <td class="paramtype">void&#160;</td>
           <td class="paramname"></td><td>)</td>
@@ -455,16 +535,20 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Initialise the ncurses context and register the spazer palette. </p>
+<p>Must be called once before any other spz_* function. Sets raw mode, disables echo, enables <code>keypad</code> on stdscr, hides the default cursor. Idempotent: a second call returns success without re-initialising.</p>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 if ncurses initialisation failed. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a1bd73a655b155bd8a565e7202634de84_icgraph.svg" width="186" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a71e949c132a7ed0839bb9c6bb9edd096_icgraph.svg" width="516" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="a3e1e17f9df3d47f92408cd737377e985" name="a3e1e17f9df3d47f92408cd737377e985"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3e1e17f9df3d47f92408cd737377e985">&#9670;&#160;</a></span>spz_label()</h2>
+<a id="a24b220f201f4d76f6dd731eec252ecf0" name="a24b220f201f4d76f6dd731eec252ecf0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a24b220f201f4d76f6dd731eec252ecf0">&#9670;&#160;</a></span>spz_label()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -496,7 +580,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43">spz_style_t</a>&#160;</td>
           <td class="paramname"><em>style</em>&#160;</td>
         </tr>
         <tr>
@@ -506,49 +590,152 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Draw a styled label at <code></code>(y, x) in <code>win</code>. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">win</td><td>Target window. </td></tr>
+    <tr><td class="paramname">y</td><td>Row in <code>win</code>. </td></tr>
+    <tr><td class="paramname">x</td><td>Column in <code>win</code>. </td></tr>
+    <tr><td class="paramname">text</td><td>UTF-8 text. NULL is a no-op. </td></tr>
+    <tr><td class="paramname">style</td><td>Style preset; see <a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43">spz_style_t</a>. </td></tr>
+  </table>
+  </dd>
+</dl>
 <div class="dynheader">
-Here is the caller graph for this function:</div>
+Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a3e1e17f9df3d47f92408cd737377e985_icgraph.svg" width="355" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a24b220f201f4d76f6dd731eec252ecf0_cgraph.svg" width="280" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="a494217fd4b328802c926e25e7802bd9d" name="a494217fd4b328802c926e25e7802bd9d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a494217fd4b328802c926e25e7802bd9d">&#9670;&#160;</a></span>spz_menu()</h2>
+<a id="a3bfacae6f0cc88048d2eacad9047593e" name="a3bfacae6f0cc88048d2eacad9047593e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3bfacae6f0cc88048d2eacad9047593e">&#9670;&#160;</a></span>spz_menu_run()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int spz_menu </td>
+          <td class="memname">int spz_menu_run </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>y</em>, </td>
+          <td class="paramtype">const <a class="el" href="structspz__menu__t.html">spz_menu_t</a> *&#160;</td>
+          <td class="paramname"><em>m</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run a modal menu. </p>
+<p>Blocks until the user picks an item with Enter or aborts with ESC. Restores the screen contents under the menu on return.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">m</td><td>Menu spec. <code>initial</code> is clamped to <code></code>[0, n_items). </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Selected index, or -1 on ESC / error. </dd></dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a3bfacae6f0cc88048d2eacad9047593e_cgraph.svg" width="651" height="332"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a30e5a0badb52612d47e41f5ac1df8616" name="a30e5a0badb52612d47e41f5ac1df8616"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a30e5a0badb52612d47e41f5ac1df8616">&#9670;&#160;</a></span>spz_pad_buffer()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">WINDOW * spz_pad_buffer </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the ncurses window used to draw into the pad. </p>
+<p>Owned by the pad; do not <code>delwin</code> it.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Pad. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Pad <code>WINDOW</code> pointer, or NULL if <code>p</code> is NULL. </dd></dl>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a30e5a0badb52612d47e41f5ac1df8616_icgraph.svg" width="615" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a6e58550189e315d0cf4442ea68ed8dd6" name="a6e58550189e315d0cf4442ea68ed8dd6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e58550189e315d0cf4442ea68ed8dd6">&#9670;&#160;</a></span>spz_pad_del()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void spz_pad_del </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Destroy a pad and free its windows. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Pad to destroy. NULL is a no-op. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a6e58550189e315d0cf4442ea68ed8dd6_icgraph.svg" width="643" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ac0e465ddb73ca4b3ec6a01115435b1cd" name="ac0e465ddb73ca4b3ec6a01115435b1cd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0e465ddb73ca4b3ec6a01115435b1cd">&#9670;&#160;</a></span>spz_pad_new()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a> * spz_pad_new </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structspz__rect__t.html">spz_rect_t</a>&#160;</td>
+          <td class="paramname"><em>outer</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>x</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *const *&#160;</td>
-          <td class="paramname"><em>items</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>n</em>, </td>
+          <td class="paramtype"><a class="el" href="structspz__rect__t.html">spz_rect_t</a>&#160;</td>
+          <td class="paramname"><em>virt</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>title</em>&#160;</td>
+          <td class="paramname"><em>title</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="spazer_8h.html#a1308e37143eeb1103c4b8534f99737b7">spz_border_t</a>&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -557,15 +744,252 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Create a panel whose body is a scrollable pad. </p>
+<p>The pad is an off-screen buffer of <code>virt</code> rows x cols; the panel body acts as a viewport into it. Suitable for editors, log viewers, anything larger than the on-screen body.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">outer</td><td>On-screen rectangle of the panel (frame + body). </td></tr>
+    <tr><td class="paramname">virt</td><td>Virtual size of the underlying pad; <code>virt.y</code> / <code>virt.x</code> are ignored. </td></tr>
+    <tr><td class="paramname">title</td><td>Border title, NULL for none. </td></tr>
+    <tr><td class="paramname">b</td><td>Border style. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Heap-allocated handle, NULL on failure. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a494217fd4b328802c926e25e7802bd9d_cgraph.svg" width="438" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_ac0e465ddb73ca4b3ec6a01115435b1cd_cgraph.svg" width="522" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a494217fd4b328802c926e25e7802bd9d_icgraph.svg" width="359" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_ac0e465ddb73ca4b3ec6a01115435b1cd_icgraph.svg" width="554" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a25e2831657777a73c0c7d7bc3f08d6f0" name="a25e2831657777a73c0c7d7bc3f08d6f0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a25e2831657777a73c0c7d7bc3f08d6f0">&#9670;&#160;</a></span>spz_pad_refresh()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void spz_pad_refresh </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Push pad viewport + frame to the screen. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Pad. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a25e2831657777a73c0c7d7bc3f08d6f0_cgraph.svg" width="319" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a25e2831657777a73c0c7d7bc3f08d6f0_icgraph.svg" width="598" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a84f5e8f6f793b16716c7f4ff8d38d3e8" name="a84f5e8f6f793b16716c7f4ff8d38d3e8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a84f5e8f6f793b16716c7f4ff8d38d3e8">&#9670;&#160;</a></span>spz_pad_resize()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int spz_pad_resize </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>virt_rows</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>virt_cols</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Grow the underlying pad. </p>
+<p>Each axis grows independently: a request that shrinks one dimension is silently clamped to the current size on that axis so callers can compute a desired <code></code>(rows, cols) without first reading the current geometry. To shrink a pad, destroy it and create a new one.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Pad. </td></tr>
+    <tr><td class="paramname">virt_rows</td><td>Desired row count; clamped to &gt;= current. </td></tr>
+    <tr><td class="paramname">virt_cols</td><td>Desired column count; clamped to &gt;= current. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on allocation failure or invalid args. </dd></dl>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a84f5e8f6f793b16716c7f4ff8d38d3e8_icgraph.svg" width="336" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a52e817596846995b0395b1c635559e95" name="a52e817596846995b0395b1c635559e95"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52e817596846995b0395b1c635559e95">&#9670;&#160;</a></span>spz_pad_scroll_to()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void spz_pad_scroll_to </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>row</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>col</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the top-left viewport offset into the pad. </p>
+<p>Negative values clamp to 0; values past <code>virt</code> - viewport_size clamp to the last fully-visible row/column.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Pad. </td></tr>
+    <tr><td class="paramname">row</td><td>Top-left row of the viewport, in pad coordinates. </td></tr>
+    <tr><td class="paramname">col</td><td>Top-left column of the viewport, in pad coordinates. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a52e817596846995b0395b1c635559e95_cgraph.svg" width="303" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a673bde35baecfd9104b828b0fe87eac1" name="a673bde35baecfd9104b828b0fe87eac1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a673bde35baecfd9104b828b0fe87eac1">&#9670;&#160;</a></span>spz_pad_set_cursor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void spz_pad_set_cursor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="spazer_8h.html#a2df4b1d28646be5d24bfcff9b25bd2db">spz_pad_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>row</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">int&#160;</td>
+          <td class="paramname"><em>col</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Set the cursor in pad-virtual coordinates and slide the viewport so the cursor stays visible. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Pad. </td></tr>
+    <tr><td class="paramname">row</td><td>Cursor row, in pad coordinates. </td></tr>
+    <tr><td class="paramname">col</td><td>Cursor column, in pad coordinates. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a673bde35baecfd9104b828b0fe87eac1_cgraph.svg" width="472" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a673bde35baecfd9104b828b0fe87eac1_icgraph.svg" width="619" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a474b55d4c50e2a6bdc7a4e2d3d94872e" name="a474b55d4c50e2a6bdc7a4e2d3d94872e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a474b55d4c50e2a6bdc7a4e2d3d94872e">&#9670;&#160;</a></span>spz_panel_body()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">WINDOW * spz_panel_body </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Return the window used to draw the panel contents. </p>
+<p>Owned by the panel; do not <code>delwin</code> it. Valid until <a class="el" href="spazer_8h.html#a8d74493be99c8c9595d8bb86276f0fd5">spz_panel_del</a>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Panel. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Body <code>WINDOW</code> pointer, or NULL if <code>p</code> is NULL. </dd></dl>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a474b55d4c50e2a6bdc7a4e2d3d94872e_icgraph.svg" width="302" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -585,16 +1009,51 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Destroy a panel and free its windows. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Panel to destroy. NULL is a no-op. </td></tr>
+  </table>
+  </dd>
+</dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a8d74493be99c8c9595d8bb86276f0fd5_icgraph.svg" width="522" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a8d74493be99c8c9595d8bb86276f0fd5_icgraph.svg" width="290" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="a3c15ac437f9ced5f1c63c0efa7406e9a" name="a3c15ac437f9ced5f1c63c0efa7406e9a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3c15ac437f9ced5f1c63c0efa7406e9a">&#9670;&#160;</a></span>spz_panel_new()</h2>
+<a id="a51eb5412f4682b9a4b50f5301600414d" name="a51eb5412f4682b9a4b50f5301600414d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a51eb5412f4682b9a4b50f5301600414d">&#9670;&#160;</a></span>spz_panel_invalidate()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void spz_panel_invalidate </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Mark the whole panel dirty so the next refresh repaints from scratch. </p>
+<p>Use after a resize, after toggling colour pairs at runtime, or after a low-level escape sequence bypassed ncurses' virtual screen.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Panel. </td></tr>
+  </table>
+  </dd>
+</dl>
+
+</div>
+</div>
+<a id="aa118f88b589b5afde5cc07c2cef36b56" name="aa118f88b589b5afde5cc07c2cef36b56"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa118f88b589b5afde5cc07c2cef36b56">&#9670;&#160;</a></span>spz_panel_new()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -602,26 +1061,8 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname"><a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a> * spz_panel_new </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>y</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>x</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>rows</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>cols</em>, </td>
+          <td class="paramtype"><a class="el" href="structspz__rect__t.html">spz_rect_t</a>&#160;</td>
+          <td class="paramname"><em>r</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -632,8 +1073,8 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>border_style</em>&#160;</td>
+          <td class="paramtype"><a class="el" href="spazer_8h.html#a1308e37143eeb1103c4b8534f99737b7">spz_border_t</a>&#160;</td>
+          <td class="paramname"><em>b</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -642,53 +1083,26 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Create a framed panel on the screen. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">r</td><td>On-screen rectangle, frame included. Clamped to stdscr. </td></tr>
+    <tr><td class="paramname">title</td><td>Centred title text drawn in the top border, NULL for none. </td></tr>
+    <tr><td class="paramname">b</td><td>Border style; <code>SPZ_BORDER_NONE</code> leaves the full rect available as the body. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>Heap-allocated handle, NULL on allocation failure. Caller owns; pair with <a class="el" href="spazer_8h.html#a8d74493be99c8c9595d8bb86276f0fd5">spz_panel_del</a>. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a3c15ac437f9ced5f1c63c0efa7406e9a_cgraph.svg" width="283" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_aa118f88b589b5afde5cc07c2cef36b56_cgraph.svg" width="603" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a3c15ac437f9ced5f1c63c0efa7406e9a_icgraph.svg" width="528" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="acc8a84e0c39e0ecc82c0682da852a7b4" name="acc8a84e0c39e0ecc82c0682da852a7b4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc8a84e0c39e0ecc82c0682da852a7b4">&#9670;&#160;</a></span>spz_panel_redraw()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void spz_panel_redraw </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a> *&#160;</td>
-          <td class="paramname"><em>p</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>title</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_acc8a84e0c39e0ecc82c0682da852a7b4_cgraph.svg" width="300" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_acc8a84e0c39e0ecc82c0682da852a7b4_icgraph.svg" width="411" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_aa118f88b589b5afde5cc07c2cef36b56_icgraph.svg" width="296" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -708,10 +1122,115 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Push the panel's frame + body to the screen. </p>
+<p>Internally uses <code>wnoutrefresh</code> on both windows and a single <code>doupdate</code>.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Panel. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a0b4ab5dcfb2068e9b906f75de8f1fd78_cgraph.svg" width="331" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a0b4ab5dcfb2068e9b906f75de8f1fd78_icgraph.svg" width="570" height="287"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a0b4ab5dcfb2068e9b906f75de8f1fd78_icgraph.svg" width="315" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a1ce26fe72c2b00b3aa19fb91c0278148" name="a1ce26fe72c2b00b3aa19fb91c0278148"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1ce26fe72c2b00b3aa19fb91c0278148">&#9670;&#160;</a></span>spz_panel_set_title()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void spz_panel_set_title </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="spazer_8h.html#af6fd8ee17b0af0e6b6f0d146e0ff4325">spz_panel_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">const char *&#160;</td>
+          <td class="paramname"><em>title</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Replace the title and force a frame repaint on next refresh. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">p</td><td>Panel. </td></tr>
+    <tr><td class="paramname">title</td><td>New title text, NULL to clear. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a1ce26fe72c2b00b3aa19fb91c0278148_cgraph.svg" width="559" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a0fd9874e6d543d1cb85219529623abe8" name="a0fd9874e6d543d1cb85219529623abe8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0fd9874e6d543d1cb85219529623abe8">&#9670;&#160;</a></span>spz_poll()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">int spz_poll </td>
+          <td>(</td>
+          <td class="paramtype">WINDOW *&#160;</td>
+          <td class="paramname"><em>focus</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structspz__event__t.html">spz_event_t</a> *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Block on <code>focus</code> until one event is decoded. </p>
+<p>Enable <code>keypad</code> on the focused window before passing it as <code>focus</code> so ncurses can decode arrow keys.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">focus</td><td>Focused window (drives <code>wget_wch</code>). </td></tr>
+    <tr><td class="paramname">out</td><td>Filled with the decoded event on return. </td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section return"><dt>Returns</dt><dd>1 on event, 0 on timeout (currently never times out), -1 on error. </dd></dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a0fd9874e6d543d1cb85219529623abe8_cgraph.svg" width="203" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a0fd9874e6d543d1cb85219529623abe8_icgraph.svg" width="563" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -766,10 +1285,54 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
+<p>Render a horizontal progress bar <code>width</code> cells wide. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">win</td><td>Target window. </td></tr>
+    <tr><td class="paramname">y</td><td>Row in <code>win</code>. </td></tr>
+    <tr><td class="paramname">x</td><td>Column in <code>win</code>. </td></tr>
+    <tr><td class="paramname">width</td><td>Total cell width of the bar. </td></tr>
+    <tr><td class="paramname">num</td><td>Filled units. </td></tr>
+    <tr><td class="paramname">den</td><td>Total units; clamped to 1 to avoid division by zero. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a788a90f8f21e9365ae5ab4f71d04d7c1_cgraph.svg" width="256" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
 </div>
 </div>
-<a id="a0859dec92d5b0eb613363977e0805c6e" name="a0859dec92d5b0eb613363977e0805c6e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0859dec92d5b0eb613363977e0805c6e">&#9670;&#160;</a></span>spz_statusbar()</h2>
+<a id="a1c331a7a74ce09db39150a3f2eea1c82" name="a1c331a7a74ce09db39150a3f2eea1c82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c331a7a74ce09db39150a3f2eea1c82">&#9670;&#160;</a></span>spz_shutdown()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void spz_shutdown </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Tear down the ncurses context. </p>
+<p>Releases palette state. After this every handle still alive is invalid and any further <code>spz_*</code> call is undefined behaviour. </p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a1c331a7a74ce09db39150a3f2eea1c82_icgraph.svg" width="655" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ab670c60bb679e385ace779888b27df1b" name="ab670c60bb679e385ace779888b27df1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab670c60bb679e385ace779888b27df1b">&#9670;&#160;</a></span>spz_statusbar()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -777,32 +1340,29 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">void spz_statusbar </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>left</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype">const <a class="el" href="structspz__bar__t.html">spz_bar_t</a> *&#160;</td>
+          <td class="paramname"><em>bar</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>center</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>right</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
+
+<p>Paint a one-row bar at the bottom of the screen. </p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">bar</td><td>Bar specification; NULL fields are skipped. Style defaults to <code>SPZ_STYLE_STATUS</code> if zero. </td></tr>
+  </table>
+  </dd>
+</dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_ab670c60bb679e385ace779888b27df1b_cgraph.svg" width="450" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_a0859dec92d5b0eb613363977e0805c6e_icgraph.svg" width="555" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="spazer_8h_ab670c60bb679e385ace779888b27df1b_icgraph.svg" width="582" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

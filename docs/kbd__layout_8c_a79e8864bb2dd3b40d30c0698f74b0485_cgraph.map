@@ -2,10 +2,10 @@
 <area shape="rect" id="Node000001" title="Block until at least one layout&#45;translated byte is available." alt="" coords="5,438,160,464"/>
 <area shape="rect" id="Node000002" href="$kbd__layout_8c.html#a7563fa1166b876f198b727e912747c09" title="read(2) on stdin honoring the process&#39;s termios (ICANON, VMIN/VTIME)." alt="" coords="208,338,372,364"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,436,249,367,251,372,112,440"/>
-<area shape="rect" id="Node000148" href="$ktermios_8c.html#a1a9811c2c69a777da120ed3d4dd28520" title="Reset t to the cooked&#45;TTY defaults a freshly forked PID would expect (ICRNL|ONLCR|CS8|CREAD|CLOCAL|IS..." alt="" coords="209,438,371,464"/>
-<area shape="poly" id="edge22_Node000001_Node000148" title=" " alt="" coords="160,448,196,448,196,454,160,454"/>
-<area shape="rect" id="Node000149" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="239,488,341,513"/>
-<area shape="poly" id="edge24_Node000001_Node000149" title=" " alt="" coords="137,461,226,482,225,488,136,466"/>
+<area shape="rect" id="Node000153" href="$ktermios_8c.html#a1a9811c2c69a777da120ed3d4dd28520" title="Reset t to the cooked&#45;TTY defaults a freshly forked PID would expect (ICRNL|ONLCR|CS8|CREAD|CLOCAL|IS..." alt="" coords="209,438,371,464"/>
+<area shape="poly" id="edge22_Node000001_Node000153" title=" " alt="" coords="160,448,196,448,196,454,160,454"/>
+<area shape="rect" id="Node000154" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="239,488,341,513"/>
+<area shape="poly" id="edge24_Node000001_Node000154" title=" " alt="" coords="137,461,226,482,225,488,136,466"/>
 <area shape="rect" id="Node000003" href="$kbd__layout_8c.html#a69aaaa8b82d087686cfb75adb82d243f" title=" " alt="" coords="420,388,563,413"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="343,361,426,382,425,387,342,366"/>
 <area shape="rect" id="Node000004" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory from src to dst." alt="" coords="657,413,744,438"/>
@@ -14,10 +14,10 @@
 <area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="302,336,351,286,418,225,458,195,461,199,422,229,355,290,305,340"/>
 <area shape="rect" id="Node000070" href="$kbd__layout_8c.html#a6daec33a349a589e3e1c460d7a5d8d7e" title=" " alt="" coords="434,240,549,265"/>
 <area shape="poly" id="edge17_Node000002_Node000070" title=" " alt="" coords="309,336,358,306,419,274,435,267,437,272,421,279,361,310,312,340"/>
-<area shape="rect" id="Node000146" href="$kbd__layout_8c.html#a16b699983816072933124817dffd01f5" title=" " alt="" coords="431,338,552,364"/>
-<area shape="poly" id="edge19_Node000002_Node000146" title=" " alt="" coords="372,348,417,348,417,354,372,354"/>
-<area shape="rect" id="Node000147" href="$kbd__layout_8c.html#a342be6d76690ad784575a84da6983226" title=" " alt="" coords="435,289,548,314"/>
-<area shape="poly" id="edge21_Node000002_Node000147" title=" " alt="" coords="342,336,425,315,426,320,343,341"/>
+<area shape="rect" id="Node000151" href="$kbd__layout_8c.html#a16b699983816072933124817dffd01f5" title=" " alt="" coords="431,338,552,364"/>
+<area shape="poly" id="edge19_Node000002_Node000151" title=" " alt="" coords="372,348,417,348,417,354,372,354"/>
+<area shape="rect" id="Node000152" href="$kbd__layout_8c.html#a342be6d76690ad784575a84da6983226" title=" " alt="" coords="435,289,548,314"/>
+<area shape="poly" id="edge21_Node000002_Node000152" title=" " alt="" coords="342,336,425,315,426,320,343,341"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="564,406,644,416,643,421,563,412"/>
 <area shape="rect" id="Node000006" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI instruction)." alt="" coords="839,237,1008,262"/>
 <area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="514,187,564,225,587,252,596,262,612,271,645,282,680,287,751,288,817,278,873,264,874,269,818,283,751,293,679,293,644,287,610,276,593,266,583,255,561,229,511,191"/>
@@ -39,7 +39,7 @@
 <area shape="poly" id="edge14_Node000011_Node000007" title=" " alt="" coords="757,237,789,222,828,189,862,149,888,110,907,76,912,79,893,112,866,152,832,192,792,227,759,242"/>
 <area shape="rect" id="Node000071" href="$api_8c.html#aded4c255c4f1f8e44ae3f666ca54aae8" title="Convenience: begin + raw + end as one call." alt="" coords="635,338,767,364"/>
 <area shape="poly" id="edge18_Node000070_Node000071" title=" " alt="" coords="539,263,564,274,579,285,589,296,598,306,612,317,642,331,640,336,609,321,594,310,585,299,575,289,561,279,537,267"/>
-<area shape="poly" id="edge20_Node000146_Node000071" title=" " alt="" coords="552,348,621,348,621,354,552,354"/>
+<area shape="poly" id="edge20_Node000151_Node000071" title=" " alt="" coords="552,348,621,348,621,354,552,354"/>
 <area shape="rect" id="Node000089" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero&#45;fill a memory region." alt="" coords="462,489,521,514"/>
-<area shape="poly" id="edge23_Node000148_Node000089" title=" " alt="" coords="342,461,450,489,448,494,341,466"/>
+<area shape="poly" id="edge23_Node000153_Node000089" title=" " alt="" coords="342,461,450,489,448,494,341,466"/>
 </map>

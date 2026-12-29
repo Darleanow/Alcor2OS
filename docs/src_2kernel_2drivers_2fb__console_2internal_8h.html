@@ -358,6 +358,9 @@ Functions</h2></td></tr>
 <tr class="memitem:a20a43904baf76078b5399667db4f67d3" id="r_a20a43904baf76078b5399667db4f67d3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#a20a43904baf76078b5399667db4f67d3">scroll_one</a> (void)</td></tr>
 <tr class="memdesc:a20a43904baf76078b5399667db4f67d3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the top row off the grid into the scrollback ring and shift every remaining row up. Increments the pending-scroll counter so the next flush copies pixels in a single move.  <br /></td></tr>
 <tr class="separator:a20a43904baf76078b5399667db4f67d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adda5433d65dd14ab767b6198142fa43c" id="r_adda5433d65dd14ab767b6198142fa43c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#adda5433d65dd14ab767b6198142fa43c">scroll_region_down</a> (void)</td></tr>
+<tr class="memdesc:adda5433d65dd14ab767b6198142fa43c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scroll the current DECSTBM region down by one row (reverse-index semantics): rows <code></code>[scroll_top, scroll_bot-1] move to <code></code>[scroll_top+1, scroll_bot], and the top row of the region is blanked with the current SGR background. Cells outside the region are untouched. Used by the <code>ESC<code>M</code> </code>(RI) handler to satisfy ncurses' line-insert sequence.  <br /></td></tr>
+<tr class="separator:adda5433d65dd14ab767b6198142fa43c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a61ff43d3d5b3019856f6a9344c9f0c60" id="r_a61ff43d3d5b3019856f6a9344c9f0c60"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#a61ff43d3d5b3019856f6a9344c9f0c60">scrollback_repaint</a> (void)</td></tr>
 <tr class="memdesc:a61ff43d3d5b3019856f6a9344c9f0c60"><td class="mdescLeft">&#160;</td><td class="mdescRight">Repaint the visible grid from the scrollback ring blended with the live cells, based on the current scroll-up offset. Called when entering scrollback mode or scrolling within it.  <br /></td></tr>
 <tr class="separator:a61ff43d3d5b3019856f6a9344c9f0c60"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -2135,7 +2138,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="src_2kernel_2drivers_2fb__console_2internal_8h_a12726087c8c2716aab2cf78cff0f2a79_icgraph.svg" width="100%" height="576"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="src_2kernel_2drivers_2fb__console_2internal_8h_a12726087c8c2716aab2cf78cff0f2a79_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -2639,6 +2642,38 @@ Here is the call graph for this function:</div>
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="src_2kernel_2drivers_2fb__console_2internal_8h_a20a43904baf76078b5399667db4f67d3_icgraph.svg" width="100%" height="437"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="adda5433d65dd14ab767b6198142fa43c" name="adda5433d65dd14ab767b6198142fa43c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adda5433d65dd14ab767b6198142fa43c">&#9670;&#160;</a></span>scroll_region_down()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">void scroll_region_down </td>
+          <td>(</td>
+          <td class="paramtype">void&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Scroll the current DECSTBM region down by one row (reverse-index semantics): rows <code></code>[scroll_top, scroll_bot-1] move to <code></code>[scroll_top+1, scroll_bot], and the top row of the region is blanked with the current SGR background. Cells outside the region are untouched. Used by the <code>ESC<code>M</code> </code>(RI) handler to satisfy ncurses' line-insert sequence. </p>
+<p>Scroll the current DECSTBM region down by one row (reverse-index semantics): rows <code></code>[scroll_top, scroll_bot-1] move to <code></code>[scroll_top+1, scroll_bot], and the top row of the region is blanked with the current SGR background. Cells outside the region are untouched. Used by the <code>ESC<code>M</code> </code>(RI) handler to satisfy ncurses' line-insert sequence.</p>
+<p>Shared by <code>ESC<code>M</code> </code>(RI) and any future scroll-on-RI logic. The shift is bottom-up so source rows are read before overwrite. Cells outside the region are untouched. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="src_2kernel_2drivers_2fb__console_2internal_8h_adda5433d65dd14ab767b6198142fa43c_cgraph.svg" width="100%" height="476"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="src_2kernel_2drivers_2fb__console_2internal_8h_adda5433d65dd14ab767b6198142fa43c_icgraph.svg" width="667" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

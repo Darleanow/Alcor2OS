@@ -1,0 +1,11 @@
+<map id="spz_pad_del" name="spz_pad_del">
+<area shape="rect" id="Node000001" title="Destroy a pad and free its windows." alt="" coords="535,31,637,56"/>
+<area shape="rect" id="Node000002" href="$classfleed_1_1Ui.html#a97fd7f33da4779fbf1f3e4eb6c8e87fe" title="Clear the editor and return the shell cursor to the top left. Safe to call again after shutdown or a ..." alt="" coords="340,31,487,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="521,46,487,46,487,41,521,41"/>
+<area shape="rect" id="Node000003" href="$classfleed_1_1Ui.html#a7b1cb93337432e7672ba536088cf2f75" title="Bring up ncurses and create the editor pad." alt="" coords="185,5,290,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="326,33,290,28,290,23,327,28"/>
+<area shape="rect" id="Node000006" href="$classfleed_1_1Ui.html#ab0b1602bfa6574c5e99e987f6bd83f17" title="Restore the terminal if the session is still active." alt="" coords="183,55,292,80"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="327,58,293,63,292,57,326,52"/>
+<area shape="rect" id="Node000004" href="$classfleed_1_1Editor.html#a4e569e89d9da3e110ebdb7bcf4c37820" title="Load the file, bring the UI up, and process keys until quit." alt="" coords="5,5,135,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="171,21,135,21,135,15,171,15"/>
+</map>
