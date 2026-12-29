@@ -33,19 +33,22 @@ static i64 g_unlink_ret= 0;
 static i64 g_rmdir_ret = 0;
 static i64 g_readdir_ret = 1;
 static i64 g_truncate_ret= 0;
+static int g_truncate_calls;
+static u64 g_truncate_len;
+static int g_close_calls;
 static i64 g_stat_ret  = 0;
 static i64 g_readlink_ret = 5;
 static i64 g_mount_ret = 0;
 
 ext2_file_t *ext2_open(ext2_volume_t *v, const char *p)   { (void)v; (void)p; return (ext2_file_t *)g_open_ret; }
 ext2_file_t *ext2_create(ext2_volume_t *v, const char *p) { (void)v; (void)p; return (ext2_file_t *)g_create_ret; }
-void         ext2_close(ext2_file_t *f)                   { (void)f; }
+void         ext2_close(ext2_file_t *f)                   { (void)f; g_close_calls++; }
 i64          ext2_read(ext2_file_t *f, void *b, u64 n, u64 o) { (void)f;(void)b;(void)n;(void)o; return g_read_ret; }
 i64          ext2_write(ext2_file_t *f, const void *b, u64 n, u64 o) { (void)f;(void)b;(void)n;(void)o; return g_write_ret; }
 i64          ext2_mkdir(ext2_volume_t *v, const char *p)  { (void)v;(void)p; return g_mkdir_ret; }
 i64          ext2_unlink(ext2_volume_t *v, const char *p) { (void)v;(void)p; return g_unlink_ret; }
 i64          ext2_rmdir(ext2_volume_t *v, const char *p)  { (void)v;(void)p; return g_rmdir_ret; }
-i64          ext2_truncate(ext2_file_t *f, u64 l)         { (void)f;(void)l; return g_truncate_ret; }
+i64          ext2_truncate(ext2_file_t *f, u64 l)         { (void)f; g_truncate_calls++; g_truncate_len = l; return g_truncate_ret; }
 i64          ext2_readlink(const ext2_volume_t *v, const char *p, char *b, u64 c) {
   (void)v;(void)p;(void)c;
   if(b) memcpy(b, "hello", 5);
@@ -107,6 +110,9 @@ static int setup(void **state)
   g_rmdir_ret   = 0;
   g_readdir_ret = 1;
   g_truncate_ret= 0;
+  g_truncate_calls = 0;
+  g_truncate_len   = (u64)-1;
+  g_close_calls    = 0;
   g_stat_ret    = 0;
   g_readlink_ret= 5;
   g_mount_ret   = 1;
@@ -126,6 +132,52 @@ static void ops_open_creat_calls_ext2_create(void **state) {
   (void)state;
   fs_handle_t fh = ext2_ops_open(&g_vol, "/f", O_CREAT);
   assert_ptr_equal(fh, &g_file);
+}
+
+/* ext2_ops_open: no O_TRUNC leaves the contents alone */
+static void ops_open_without_trunc_does_not_truncate(void **state) {
+  (void)state;
+  fs_handle_t fh = ext2_ops_open(&g_vol, "/f", O_WRONLY);
+  assert_ptr_equal(fh, &g_file);
+  assert_int_equal(g_truncate_calls, 0);
+}
+
+/* ext2_ops_open: O_TRUNC on an existing file drops the old contents, so a
+ * shorter rewrite cannot leave the previous tail past the new size. */
+static void ops_open_trunc_truncates_to_zero(void **state) {
+  (void)state;
+  fs_handle_t fh = ext2_ops_open(&g_vol, "/f", O_WRONLY | O_CREAT | O_TRUNC);
+  assert_ptr_equal(fh, &g_file);
+  assert_int_equal(g_truncate_calls, 1);
+  assert_int_equal(g_truncate_len, 0);
+}
+
+/* ext2_ops_open: O_TRUNC on a directory is not applied. */
+static void ops_open_trunc_skips_directory(void **state) {
+  (void)state;
+  g_file.is_dir  = true;
+  fs_handle_t fh = ext2_ops_open(&g_vol, "/d", O_RDONLY | O_TRUNC);
+  assert_ptr_equal(fh, &g_file);
+  assert_int_equal(g_truncate_calls, 0);
+}
+
+/* ext2_ops_open: a failed truncate closes the handle and fails the open
+ * rather than handing back a file with stale contents. */
+static void ops_open_trunc_failure_closes_handle(void **state) {
+  (void)state;
+  g_truncate_ret = -EIO;
+  fs_handle_t fh = ext2_ops_open(&g_vol, "/f", O_WRONLY | O_TRUNC);
+  assert_null(fh);
+  assert_int_equal(g_close_calls, 1);
+}
+
+/* ext2_ops_open: a failed open is not dereferenced by the O_TRUNC path. */
+static void ops_open_trunc_on_missing_file_returns_null(void **state) {
+  (void)state;
+  g_open_ret     = 0;
+  fs_handle_t fh = ext2_ops_open(&g_vol, "/nope", O_WRONLY | O_TRUNC);
+  assert_null(fh);
+  assert_int_equal(g_truncate_calls, 0);
 }
 
 /* ext2_ops_close: does not crash */
@@ -280,6 +332,11 @@ int main(void)
   const struct CMUnitTest tests[] = {
       cmocka_unit_test_setup(ops_open_no_creat_calls_ext2_open, setup),
       cmocka_unit_test_setup(ops_open_creat_calls_ext2_create, setup),
+      cmocka_unit_test_setup(ops_open_without_trunc_does_not_truncate, setup),
+      cmocka_unit_test_setup(ops_open_trunc_truncates_to_zero, setup),
+      cmocka_unit_test_setup(ops_open_trunc_skips_directory, setup),
+      cmocka_unit_test_setup(ops_open_trunc_failure_closes_handle, setup),
+      cmocka_unit_test_setup(ops_open_trunc_on_missing_file_returns_null, setup),
       cmocka_unit_test_setup(ops_close_noop, setup),
       cmocka_unit_test_setup(ops_read_returns_bytes, setup),
       cmocka_unit_test_setup(ops_write_returns_bytes, setup),
