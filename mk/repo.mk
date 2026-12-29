@@ -7,7 +7,7 @@
 all: kernel
 
 help:
-	@echo "Alcor2 $(GIT_VERSION) - useful targets"
+	@echo "Alcor2 $(GIT_VERSION)"
 	@echo ""
 	@echo "  Build"
 	@echo "    all (default)        kernel"
@@ -313,8 +313,7 @@ ifeq ($(UNAME),Linux)
 	@cp user/build/apps/*.elf mnt/bin/ 2>/dev/null; \
 	 for f in mnt/bin/*.elf; do [ -f "$$f" ] && mv "$$f" "$${f%.elf}"; done; true
 	@# Shared headers + static libs the on-disk toolchain links against.
-	@# disk-populate strips libgrendizer.a; we skip the strip here — cost is a
-	@# few extra KB on disk, gained: no duplicated logic with disk-populate.sh.
+	@# Keep debug symbols during quick sync. A full disk build strips them.
 	@cp user/build/lib/libgrendizer.a mnt/usr/lib/libgrendizer.a 2>/dev/null || true
 	@cp user/include/grendizer.h      mnt/usr/include/grendizer.h 2>/dev/null || true
 	@fusermount -uz mnt

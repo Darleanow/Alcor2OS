@@ -18,8 +18,7 @@ extern "C"
   /**
    * @brief Resolve a style preset to its ncurses colour-pair + attribute mask.
    *
-   * Centralises the lookup so callers (label, status/header bar, menu) share
-   * one table — adding a style means touching one switch.
+   * Labels, bars and menus share the same style table.
    *
    * @param style  Style preset.
    * @param pair   Out: ncurses colour-pair index.
@@ -30,9 +29,8 @@ extern "C"
   /**
    * @brief Draw a border + optional centred title in @p win.
    *
-   * Assumes @p win is exactly @p rows x @p cols. @c ACS_* glyphs are
-   * populated by ncurses at runtime — using @c waddch is the only portable
-   * way in non-wide ncurses.
+   * @p win must have @p rows rows and @p cols columns. ncurses sets up
+   * the @c ACS_* glyphs at runtime.
    *
    * @param win    Target window (a frame).
    * @param rows   Total rows of the frame.

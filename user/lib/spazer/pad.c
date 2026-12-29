@@ -2,11 +2,8 @@
  * @file user/lib/spazer/pad.c
  * @brief Scrollable pad inside a framed panel.
  *
- * The pad is an off-screen @c newpad of @c virt rows/cols; the panel body
- * acts as a viewport into it. The caller paints anywhere in the pad with the
- * standard ncurses API and we project a slice of it onto the screen with
- * @c pnoutrefresh on every refresh. No DECSTBM / IL / DL acrobatics needed at
- * the terminal layer — repainting the visible slice is cheap and correct.
+ * Draw into the off-screen pad with ncurses. Each refresh uses
+ * @c pnoutrefresh to display the portion visible inside the panel.
  */
 
 #include "internal.h"
@@ -215,8 +212,7 @@ int spz_pad_resize(spz_pad_t *p, int virt_rows, int virt_cols)
   if(!p || virt_rows < 1 || virt_cols < 1)
     return -1;
 
-  /* Each axis grows independently — a request that would shrink one axis is
-   * clamped to the current size on that axis. */
+  /* Growing one dimension must preserve the other. */
   int new_rows = (virt_rows > p->virt_rows) ? virt_rows : p->virt_rows;
   int new_cols = (virt_cols > p->virt_cols) ? virt_cols : p->virt_cols;
   if(new_rows == p->virt_rows && new_cols == p->virt_cols)

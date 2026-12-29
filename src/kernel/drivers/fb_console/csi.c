@@ -317,16 +317,11 @@ static void csi_erase_chars(void)
 }
 
 /**
- * @brief @c CSI @c r (DECSTBM) — set the top + bottom margins of the
- * scrolling region.
+ * @brief Set the scrolling margins with CSI r (DECSTBM).
  *
- * Empty params reset to "full screen" (top=0, bot=rows-1). On the wire the
- * params are 1-based and inclusive: @c CSI@c 2;23r means rows 2..23 in
- * 1-based — internally we store them 0-based, so 1..22 in cell coords.
- *
- * Out-of-range or swapped values silently clamp to the grid so a runaway
- * @c stty rows can't desync the parser. The cursor is moved to @c (0, 0)
- * (origin mode), matching xterm behaviour.
+ * Terminal rows start at 1 and both margins are inclusive. Omitted margins
+ * default to the screen edges. Invalid regions reset to full screen. The cursor
+ * returns to the origin.
  */
 static void csi_set_scroll_region(void)
 {
@@ -340,7 +335,6 @@ static void csi_set_scroll_region(void)
   if(bot >= fb_ctx.rows)
     bot = fb_ctx.rows - 1;
   if(top >= bot) {
-    /* Invalid region — fall back to full screen rather than wedge. */
     top = 0;
     bot = fb_ctx.rows - 1;
   }
@@ -355,9 +349,8 @@ static void csi_set_scroll_region(void)
  * @brief Grow the batch row range to cover @c [r0, r1] and mark every cell in
  * those rows dirty.
  *
- * Used by IL / DL after shifting cell rows so the next @ref flush_batch
- * repaints the moved region — the cells were already changed by the shift but
- * @c commit_cell_at-style dirty bookkeeping was bypassed.
+ * Row copies bypass the per-cell dirty flags. Mark the destination rows
+ * so the next @ref flush_batch repaints them.
  */
 static void mark_rows_dirty(int r0, int r1)
 {
@@ -408,16 +401,11 @@ void scroll_region_down(void)
 }
 
 /**
- * @brief @c CSI @c L (IL) — insert Pn blank lines at the cursor row.
+ * @brief Insert blank lines at the cursor with CSI L (IL).
  *
- * Operates strictly inside the DECSTBM region: rows @c [cy, scroll_bot-n] are
- * shifted down by @p n, the @p n rows starting at @c cy are blanked with the
- * current SGR background, and rows that would slide past @c scroll_bot are
- * discarded. A no-op when the cursor sits outside the region — matches xterm.
- *
- * Without this, ncurses' line-insert optimisation (used after a line split in
- * an editor) emits the sequence and the kernel silently dropped it, leaving
- * the screen out of sync with the application's idea of the grid.
+ * Shift rows down within the scrolling region and discard rows that cross
+ * the bottom margin. Blank lines use the current background colour. Ignore
+ * the command when the cursor is outside the region.
  */
 static void csi_insert_lines(void)
 {
@@ -455,12 +443,10 @@ static void csi_insert_lines(void)
 }
 
 /**
- * @brief @c CSI @c M (DL) — delete Pn lines at the cursor row.
+ * @brief Delete lines at the cursor with CSI M (DL).
  *
- * Operates strictly inside the DECSTBM region: rows @c [cy+n, scroll_bot] are
- * shifted up to @c [cy, scroll_bot-n], and the @p n rows at the bottom of the
- * region are blanked with the current SGR background. A no-op when the cursor
- * sits outside the region. Symmetric of @ref csi_insert_lines.
+ * Shift the remaining rows up and fill the space at the bottom margin with
+ * the current background colour. Ignore the command outside the region.
  */
 static void csi_delete_lines(void)
 {

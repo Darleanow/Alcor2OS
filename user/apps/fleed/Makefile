@@ -11,7 +11,7 @@ $(error Need thirdparty/musl-cross/bin/x86_64-linux-musl-g++)
 endif
 
 ifneq ($(words $(wildcard $(NC_A))),$(words $(NC_A)))
-$(error fleed: missing ncurses libs - run from repo root: make ncurses)
+$(error fleed requires ncurses. Run "make ncurses" from the repository root.)
 endif
 endif
 

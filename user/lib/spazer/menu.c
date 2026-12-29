@@ -76,8 +76,7 @@ int spz_menu_run(const spz_menu_t *m)
   keypad(body, TRUE);
   notimeout(body, TRUE);
 
-  /* The menu owns the cursor while it's modal — hide it and restore the
-   * caller's visibility on exit. */
+  /* Restore the previous cursor visibility when the menu closes. */
   int prev_curs = curs_set(0);
   int result    = -1;
   int sel       = spz_clamp(m->initial, m->n_items - 1);

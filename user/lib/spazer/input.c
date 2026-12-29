@@ -85,7 +85,7 @@ static int decode(int kind, wint_t ch, spz_event_t *out)
   case 27:
     out->key.kind = SPZ_KEY_ESCAPE;
     return 1;
-  /* DEL (0x7F) and BS (0x08) — both used as backspace by various terminals. */
+  /* Terminals send either DEL or BS for Backspace. */
   case 127:
   case 8:
     out->key.kind = SPZ_KEY_BACKSPACE;

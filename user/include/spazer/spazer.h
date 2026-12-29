@@ -1,6 +1,6 @@
 /**
  * @file spazer/spazer.h
- * @brief Public API for spazer — a thin, ncurses-based TUI toolkit.
+ * @brief Spazer widgets and input handling for ncurses.
  *
  * Layered on top of ncurses (panels, pads, windows are reified as opaque
  * handles). Caller owns every handle: every @c spz_*_new has a matching
@@ -98,7 +98,7 @@ extern "C"
   void spz_panel_del(spz_panel_t *p);
 
   /**
-   * @brief Body window — caller paints here.
+   * @brief Return the window used to draw the panel contents.
    *
    * Owned by the panel; do not @c delwin it. Valid until @ref spz_panel_del.
    *
@@ -163,8 +163,7 @@ extern "C"
   void spz_pad_del(spz_pad_t *p);
 
   /**
-   * @brief Pad @c WINDOW — caller paints with @c mvwaddstr /
-   *        @c mvwaddwstr / etc.
+   * @brief Return the ncurses window used to draw into the pad.
    *
    * Owned by the pad; do not @c delwin it.
    *
@@ -361,8 +360,8 @@ extern "C"
   /**
    * @brief Block on @p focus until one event is decoded.
    *
-   * @p focus must be the window that owns @c keypad(TRUE) — pass the body of
-   * the focused panel/pad so arrow keys decode to @c SPZ_KEY_UP/...
+   * Enable @c keypad on the focused window before passing it as @p focus
+   * so ncurses can decode arrow keys.
    *
    * @param focus  Focused window (drives @c wget_wch).
    * @param out    Filled with the decoded event on return.

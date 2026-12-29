@@ -19,8 +19,7 @@ namespace {
  *  inserts at end-of-line don't force a pad resize. */
 constexpr int kPadWidthPad = 16;
 
-/** Minimum virtual pad rows / cols at creation time — avoids one resize on
- *  the first redraw for typical small files. */
+/** Start with enough space for a standard 80-column terminal. */
 constexpr int kPadMinRows = 32;
 constexpr int kPadMinCols = 80;
 

@@ -1034,14 +1034,11 @@ static void test_gr_help_walk_argc_zero_direct(void **state) {
   (void)state;
   gr_cmd cmds[] = {{"sub", "sub", NULL, help_walk_dummy_run, NULL, 0}};
   gr_app app    = {"prog", NULL, cmds, 1, NULL};
-  /* call gr__help_walk indirectly: gr_dispatch("help") with argc==1 passes
-   * argc-1==0 to gr__help_walk — but gr_dispatch handles "help" alone as
-   * top-level listing. Call directly instead. */
+  /* gr_dispatch handles bare help before it reaches gr__help_walk. */
   char  buf[64];
   char *argv_empty[] = {};
   int   r = gr__help_walk("prog", &app, cmds, 1, "", 0, argv_empty);
   assert_int_equal(r, 2);
-  /* verify the error message was printed to stderr — return code is enough */
   (void)buf;
 }
 
@@ -1099,8 +1096,6 @@ static void test_gr_parse_float_no_sign_before_exp_digit(void **state) {
   (void)state;
   double f   = 0.0;
   char   buf[64];
-  /* "2e3" — exponent starts directly with digit, no sign → falls through both
-   * if(*p=='-') and else if(*p=='+'), covering the implicit else path */
   assert_int_equal(gr__parse_float("2e3", &f, buf, sizeof buf, "-f"), GR_OK);
   assert_true(f > 1999.0 && f < 2001.0);
 }
