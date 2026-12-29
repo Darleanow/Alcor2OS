@@ -9,8 +9,7 @@ Diagnostics:
   ClangTidy:
     Checks: "-*"
 ---
-# Without per-file entries (e.g. musl/libstdc++ paths missing), clangd can fall
-# back to a kernel command and apply -std=gnu11 to C++ — invalid for C++.
+# clangd can inherit the kernel C flags when a C++ file has no database entry.
 If:
   PathMatch: (^|.*/)user/.*\.cpp$
 CompileFlags:
@@ -19,3 +18,9 @@ CompileFlags:
     - -ffreestanding
   Add:
     - -std=gnu++17
+---
+# Prefer a local host compilation database when working on Fleed.
+If:
+  PathMatch: user/apps/fleed/.*
+CompileFlags:
+  CompilationDatabase: Ancestors

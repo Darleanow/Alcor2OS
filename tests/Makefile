@@ -146,11 +146,12 @@ coverage: test
 	@echo "               GLOBAL COVERAGE (KERNEL + USER)             "
 	@echo "==========================================================="
 	$(LLVM_COV) report $(COV_TEST_BINS) \
-	  -instr-profile=$(COV)/merged.profdata $(COV_KERNEL_SRCS) $(COV_USER_SRCS) | tee $(COV)/coverage.txt
+	  -instr-profile=$(COV)/merged.profdata $(COV_KERNEL_SRCS) $(COV_USER_SRCS) > $(COV)/coverage.txt
+	@cat $(COV)/coverage.txt
 	$(LLVM_COV) export $(COV_TEST_BINS) \
 	  -instr-profile=$(COV)/merged.profdata \
 	  --format=lcov $(COV_KERNEL_SRCS) $(COV_USER_SRCS) > $(LCOV_INFO)
-	@if [ -n "$(GENHTML)" ]; then \
+	@set -e; if [ -n "$(GENHTML)" ]; then \
 	  mkdir -p $(COV)/html; \
 	  $(GENHTML) $(LCOV_INFO) \
 	    --output-directory $(COV)/html \

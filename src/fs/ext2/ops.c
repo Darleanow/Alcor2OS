@@ -15,7 +15,7 @@
 
 /**
  * @brief @c fs_ops_t.open shim — routes O_CREAT to @ref ext2_create, else
- * to @ref ext2_open.
+ * to @ref ext2_open, then applies O_TRUNC.
  *
  * Keeping the create/open choice in the bridge rather than inside the ext2
  * core preserves the core's "open never creates" invariant.
@@ -28,8 +28,17 @@
 static fs_handle_t ext2_ops_open(void *fs_data, const char *path, u32 flags)
 {
   ext2_volume_t *v = fs_data;
-  return (fs_handle_t)((flags & O_CREAT) ? ext2_create(v, path)
-                                         : ext2_open(v, path));
+  ext2_file_t   *f =
+      (flags & O_CREAT) ? ext2_create(v, path) : ext2_open(v, path);
+  if(!f)
+    return NULL;
+
+  if((flags & O_TRUNC) && !f->is_dir && ext2_truncate(f, 0) < 0) {
+    ext2_close(f);
+    return NULL;
+  }
+
+  return (fs_handle_t)f;
 }
 
 /**
