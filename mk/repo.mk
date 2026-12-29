@@ -2,7 +2,7 @@
 
 .PHONY: all help kernel user iso iso-kernel run run-trace debug disk disk-mount disk-umount \
         disk-populate disk-resync disk-quick clean clean-all distclean \
-        format fmt lint check qa compile_commands
+        format fmt format-check lint cppcheck check qa compile_commands
 
 all: kernel
 
@@ -37,8 +37,9 @@ help:
 	@echo "  Quality"
 	@echo "    format / fmt    clang-format all sources in-place"
 	@echo "    lint            clang-tidy"
-	@echo "    check           cppcheck"
-	@echo "    qa              lint + check"
+	@echo "    cppcheck        C/C++ static analysis"
+	@echo "    qa              clang-tidy + cppcheck"
+	@echo "    check           local CI: format, QA, ISO, userland, tests, coverage, docs"
 	@echo ""
 	@echo "  Clean"
 	@echo "    clean           remove build/"
@@ -349,14 +350,15 @@ clean-all: clean
 distclean: clean-all
 	rm -rf thirdparty $(DISK)
 
+FORMAT_SOURCES = find src include user -type f \
+  \( -name '*.c' -o -name '*.h' -o -name '*.cpp' -o -name '*.hpp' \) \
+  ! -path '*/thirdparty/*' ! -path '*/.cache/*' ! -path '*/doomgeneric/*'
+
 format fmt:
-	@find src include user \
-	  -type f \
-	  \( -name '*.c' -o -name '*.h' -o -name '*.cpp' \) \
-	  ! -path '*/thirdparty/*' \
-	  ! -path '*/.cache/*' \
-	  ! -path '*/doomgeneric/*' \
-	  -print0 | xargs -0 clang-format-21 -i
+	@$(FORMAT_SOURCES) -exec clang-format-21 -i {} +
+
+format-check:
+	@$(FORMAT_SOURCES) -exec clang-format-21 --dry-run --Werror {} +
 
 lint:
 	clang-tidy \
@@ -376,7 +378,7 @@ lint:
 	     -DSYS_TRACE=0 \
 	     -std=gnu11
 
-check:
+cppcheck:
 	cppcheck \
 	  --enable=all \
 	  --suppress=missingIncludeSystem \
@@ -395,4 +397,4 @@ check:
 	  -Iuser/games/doom/doomgeneric/doomgeneric \
 	  $(SRC) user
 
-qa: lint check
+qa: lint cppcheck

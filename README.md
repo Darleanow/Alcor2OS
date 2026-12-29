@@ -81,7 +81,7 @@ Alcor2/
 ├── include/alcor2/             Kernel headers (UAPI + internal)
 ├── user/
 │   ├── bin/                    cat, echo, ls, mkdir, pwd, rm, touch, cc
-│   ├── apps/                   shell (vega REPL), vega (CLI), font-demo, fleed, ncurses-hello, ...
+│   ├── apps/                   shell (vega REPL), vega (CLI), font-demo, fleed, ...
 │   ├── lib/                    libvega (language interpreter), libgrendizer (option parser)
 │   ├── crt/                    crt0, stdio TTY shim
 │   └── init/                   PID 1
@@ -95,9 +95,15 @@ Alcor2/
 
 ## CI / Release
 
-**CI** runs on every push and pull request:
-- `clang-format` diff check + `cppcheck` static analysis
-- Kernel ISO build with clang-18 and ccache
+Run `make -j6 check` before pushing. It checks formatting without editing files,
+runs clang-tidy and cppcheck, builds the kernel ISO in `build/check/` and the
+userland, runs the Fleed and kernel tests, and generates coverage and Doxygen
+reports. The first run may download and build third-party dependencies.
+
+In addition to the build tools, install clang-format-21, clang-tidy, cppcheck,
+Clang, LLD, LLVM, libcmocka-dev, lcov, g++, libncurses-dev, ncurses-base,
+Doxygen and Graphviz. For a shorter run, use `make qa` for static analysis or
+`make -C user/apps/fleed test` for the C++ buffer and terminal tests.
 
 **Release** runs on `main` push and `v*` tags:
 - Full build: kernel + userland + third-party
