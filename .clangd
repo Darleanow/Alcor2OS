@@ -19,3 +19,9 @@ CompileFlags:
     - -ffreestanding
   Add:
     - -std=gnu++17
+---
+# Prefer a local host compilation database when working on Fleed.
+If:
+  PathMatch: user/apps/fleed/.*
+CompileFlags:
+  CompilationDatabase: Ancestors
