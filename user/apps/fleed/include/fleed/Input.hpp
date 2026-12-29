@@ -10,7 +10,7 @@
 namespace fleed {
 
 /** @brief Keyboard mode used by @ref fleed::classify and the status bar. */
-enum class Mode
+enum class Mode : std::uint8_t
 {
   Insert,  /**< Type and edit text. Space inserts a literal space. */
   Normal,  /**< Navigate the buffer and open the command panel with Space. */

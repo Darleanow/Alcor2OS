@@ -5,7 +5,9 @@
 
 #include <fleed/Input.hpp>
 
+#include <algorithm>
 #include <cwctype>
+#include <iterator>
 
 namespace fleed {
 
@@ -34,10 +36,12 @@ KeyAction panelAction(const spz_key_t &key)
   if(key.kind != SPZ_KEY_CHAR)
     return {};
 
-  for(const auto &binding : commands)
-    if(key.ch == binding.key)
-      return {binding.command};
-  return {};
+  const auto binding = std::find_if(
+      std::begin(commands), std::end(commands),
+      [&key](const Binding &entry) { return entry.key == key.ch; }
+  );
+  return binding == std::end(commands) ? KeyAction {}
+                                       : KeyAction {binding->command};
 }
 
 } /* namespace */
@@ -71,7 +75,7 @@ KeyAction classify(const spz_event_t &ev, Mode mode)
   case SPZ_KEY_ENTER:
     return {Command::Enter};
   case SPZ_KEY_CHAR:
-    if(std::iswprint(key.ch))
+    if(std::iswprint(static_cast<std::wint_t>(key.ch)))
       return {Command::Insert, key.ch};
     break;
   default:

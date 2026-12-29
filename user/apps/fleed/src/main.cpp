@@ -17,12 +17,12 @@
  */
 int main(int argc, char **argv)
 {
-  gr_opt    opts[] = {GR_END};
-  gr_spec   spec   = {"fleed", "<file>", opts, nullptr};
-  gr_rest   rest {};
-  char      errbuf[128] {};
+  gr_opt        opts[] = {GR_END};
+  const gr_spec spec   = {"fleed", "<file>", opts, nullptr};
+  gr_rest       rest {};
+  char          errbuf[128] {};
 
-  const int rc = gr_parse(&spec, argc, argv, &rest, errbuf, sizeof errbuf);
+  const int     rc = gr_parse(&spec, argc, argv, &rest, errbuf, sizeof errbuf);
   if(rc == GR_HELP)
     return 0;
   if(rc != GR_OK) {

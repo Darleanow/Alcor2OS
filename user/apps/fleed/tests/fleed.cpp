@@ -5,9 +5,11 @@
 #include <fstream>
 #include <stdexcept>
 
+namespace {
+
 using namespace fleed;
 
-static void editing()
+void editing()
 {
   Buffer buffer;
   assert(buffer.empty());
@@ -31,7 +33,7 @@ static void editing()
   assert(buffer.cursor().y == 0 && buffer.cursor().x == 8);
 }
 
-static void cursorLimits()
+void cursorLimits()
 {
   Buffer buffer;
   buffer.cursorMoveUp();
@@ -57,12 +59,13 @@ static void cursorLimits()
 
   try {
     buffer.line(buffer.lineCount());
-    assert(false && "line past the end must throw");
   } catch(const std::out_of_range &) {
+    return;
   }
+  assert(false && "line past the end must throw");
 }
 
-static void splitAtEdges()
+void splitAtEdges()
 {
   Buffer buffer;
   buffer.insert("test");
@@ -77,7 +80,7 @@ static void splitAtEdges()
   assert(buffer.cursor().x == 4 && buffer.lineCount() == 1);
 }
 
-static void fileRoundTrip(const std::filesystem::path &path)
+void fileRoundTrip(const std::filesystem::path &path)
 {
   Buffer buffer;
   std::ofstream(path) << "first\nsecond\n";
@@ -103,7 +106,7 @@ static void fileRoundTrip(const std::filesystem::path &path)
   assert(buffer.load(path) && buffer.empty());
 }
 
-static void fileContents(const std::filesystem::path &path)
+void fileContents(const std::filesystem::path &path)
 {
   Buffer buffer;
   assert(buffer.save(path));
@@ -122,7 +125,7 @@ static void fileContents(const std::filesystem::path &path)
   assert(buffer.line(2) == "end");
 }
 
-static void fileErrors(const std::filesystem::path &path)
+void fileErrors(const std::filesystem::path &path)
 {
   Buffer buffer;
   buffer.insert("keep");
@@ -136,7 +139,7 @@ static void fileErrors(const std::filesystem::path &path)
   assert(buffer.line(0) == "keep" && buffer.cursor().x == 4);
 }
 
-static void navigationKeys()
+void navigationKeys()
 {
   spz_event_t event {};
   assert(classify(event, Mode::Insert).cmd == Command::None);
@@ -156,7 +159,7 @@ static void navigationKeys()
   check(SPZ_KEY_F1, Command::None);
 }
 
-static void editingKeys()
+void editingKeys()
 {
   spz_event_t event {};
   event.kind       = SPZ_EV_KEY;
@@ -173,7 +176,7 @@ static void editingKeys()
   check(SPZ_KEY_CHAR, Command::None);
 }
 
-static void bindings()
+void bindings()
 {
   spz_event_t event {};
   event.kind       = SPZ_EV_KEY;
@@ -193,6 +196,8 @@ static void bindings()
   assert(classify(event, Mode::Normal).cmd == Command::ToggleMode);
   assert(classify(event, Mode::Commands).cmd == Command::CloseCommands);
 }
+
+} // namespace
 
 int main(int argc, char **argv)
 {

@@ -56,8 +56,8 @@ bool Ui::init(const std::string &header)
   getmaxyx(stdscr, rows, cols);
 
   /* Reserve the bottom row for the status bar. */
-  spz_rect_t outer = {0, 0, rows - 1, cols};
-  spz_rect_t virt  = {
+  const spz_rect_t outer = {0, 0, rows - 1, cols};
+  const spz_rect_t virt  = {
       0, 0, std::max(kPadMinRows, rows), std::max(kPadMinCols, cols)
   };
   m_pad = spz_pad_new(outer, virt, header.c_str(), SPZ_BORDER_SINGLE);
@@ -83,7 +83,7 @@ void Ui::shutdown()
     spz_shutdown();
     endwin();
     /* endwin leaves the cursor on the last row. */
-    std::fputs("\033[H", stdout);
+    (void)std::fputs("\033[H", stdout);
     delscreen(m_scr);
     m_scr = nullptr;
   }
@@ -148,9 +148,10 @@ void Ui::refresh(const Buffer &buffer, Mode mode, const char *status)
 {
   const auto pos = buffer.cursor();
   char       location[48];
-  std::snprintf(
-      location, sizeof(location), "L:%zu C:%zu", pos.y + 1, pos.x + 1
-  );
+  if(std::snprintf(
+         location, sizeof(location), "L:%zu C:%zu", pos.y + 1, pos.x + 1
+     ) < 0)
+    location[0] = 0;
   spz_bar_t bar = {
       "INSERT", status ? status : location, "Esc normal", SPZ_STYLE_STATUS
   };
@@ -177,7 +178,7 @@ void Ui::showCommands()
   const int     width  = std::min(COLS, 32);
   /* Leave the bottom border and status bar visible. */
   const int top = std::max(0, LINES - height - 2);
-  std::unique_ptr<WINDOW, decltype(&delwin)> window(
+  const std::unique_ptr<WINDOW, decltype(&delwin)> window(
       newwin(height, width, top, (COLS - width) / 2), &delwin
   );
   auto *panel = window.get();

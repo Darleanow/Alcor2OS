@@ -54,7 +54,10 @@ void Buffer::newLine()
   auto &line = currentLine();
   auto  tail = line.substr(m_cursor.x);
   line.erase(m_cursor.x);
-  m_text.insert(m_text.begin() + m_cursor.y + 1, std::move(tail));
+  m_text.insert(
+      m_text.begin() + static_cast<std::ptrdiff_t>(m_cursor.y + 1),
+      std::move(tail)
+  );
   ++m_cursor.y;
   m_cursor.x = 0;
 }
@@ -73,7 +76,7 @@ bool Buffer::popBack()
   const auto row = m_cursor.y;
   cursorMoveLeft();
   currentLine() += m_text[row];
-  m_text.erase(m_text.begin() + row);
+  m_text.erase(m_text.begin() + static_cast<std::ptrdiff_t>(row));
   return true;
 }
 
