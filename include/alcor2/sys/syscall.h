@@ -44,7 +44,6 @@
 #define SYS_DUP2              33
 #define SYS_NANOSLEEP         35
 #define SYS_GETPID            39
-#define SYS_FACCESSAT         48
 #define SYS_CLONE             56
 #define SYS_FORK              57
 #define SYS_EXECVE            59
@@ -86,6 +85,7 @@
 #define SYS_GETDENTS64        217
 #define SYS_OPENAT            257
 #define SYS_NEWFSTATAT        262
+#define SYS_FACCESSAT         269
 #define SYS_PIPE2             293
 #define SYS_SIGALTSTACK       131
 #define SYS_ALCOR_FB_INFO     498 /**< User FB geometry (@ref alcor_fb_info_t). */
