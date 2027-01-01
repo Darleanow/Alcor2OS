@@ -211,20 +211,6 @@ void proc_capture_default_fpu(bool avx)
 }
 
 /**
- * @brief Map a live proc_t* to its fixed slot in proc_table.
- */
-int proc_table_index(const proc_t *p)
-{
-  if(!p)
-    return -1;
-  for(unsigned i = 0; i < PROC_MAX; i++) {
-    if(&proc_table[i] == p)
-      return (int)i;
-  }
-  return -1;
-}
-
-/**
  * @brief Get process by PID.
  * @param pid Process ID to find.
  * @return Pointer to process, or NULL if not found.
@@ -794,26 +780,6 @@ static void reap_child(proc_t *child)
   vmm_destroy_user_mappings(child->cr3);
   kfree(child->kernel_stack);
   child->state = PROC_STATE_FREE;
-}
-
-i64 proc_wait(u64 pid)
-{
-  proc_t *child = proc_get(pid);
-  if(!child || child->leader)
-    return -1;
-
-  if(child->state != PROC_STATE_ZOMBIE) {
-    current_proc->state           = PROC_STATE_BLOCKED;
-    current_proc->waiting_for_pid = pid;
-    proc_schedule();
-    child = proc_get(pid);
-    if(!child || child->state != PROC_STATE_ZOMBIE)
-      return -1;
-  }
-
-  i64 code = child->exit_code;
-  reap_child(child);
-  return code;
 }
 
 /**

@@ -166,15 +166,6 @@ void proc_init(void);
 proc_t *proc_current(void);
 
 /**
- * @brief Index of @p in the kernel process table (0 .. PROC_MAX-1), or -1 if
- *        @p is NULL or not a current table slot.
- *
- * Used for per-slot counters (e.g. syscall preemption) - do not use PID as an
- * array index.
- */
-int proc_table_index(const proc_t *p);
-
-/**
  * @brief Create a process from an ELF image held in kernel memory.
  *
  * Loading from an open file descriptor is internal (exec path uses
@@ -204,13 +195,6 @@ void proc_exit_group(i64 code) __attribute__((noreturn));
 
 /** @brief Resolve a fault in a demand-paged ELF segment or user stack. */
 bool proc_handle_page_fault(u64 address, u64 error_code);
-
-/**
- * @brief Wait for a child process to exit.
- * @param pid Child PID to wait for.
- * @return Child's exit code.
- */
-i64 proc_wait(u64 pid);
 
 /**
  * @brief Wait for any child or specific child process.

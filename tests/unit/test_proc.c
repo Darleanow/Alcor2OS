@@ -497,7 +497,7 @@ static void test_proc_alloc_reuses_freed_slot(void **state)
   proc_t *p      = proc_get(pid1);
   p->state       = PROC_STATE_FREE;
   u64 pid2       = proc_create_mem("p2", NULL, 0, argv, argv);
-  assert_int_equal(proc_table_index(proc_get(pid2)), 0);
+  assert_ptr_equal(proc_get(pid2), &proc_table[0]);
 }
 
 static void test_schedule_wraps_around_table(void **state)
@@ -564,26 +564,6 @@ static void test_proc_switch_noop_when_same(void **state)
   current_proc        = &proc_table[0];
   proc_switch(&proc_table[0]);
   assert_ptr_equal(current_proc, &proc_table[0]);
-}
-
-static void test_proc_wait_zombie_immediate(void **state)
-{
-  (void)state;
-  char *argv[]     = {NULL};
-  u64   pid        = proc_create_mem("child", NULL, 0, argv, argv);
-  current_proc     = &proc_table[0];
-  proc_t *child    = proc_get(pid);
-  child->state     = PROC_STATE_ZOMBIE;
-  child->exit_code = 7;
-  i64 code         = proc_wait(pid);
-  assert_int_equal(code, 7);
-  assert_int_equal(child->state, PROC_STATE_FREE);
-}
-
-static void test_proc_wait_unknown_pid(void **state)
-{
-  (void)state;
-  assert_int_equal(proc_wait(9999), -1);
 }
 
 static void test_waitpid_any_child_finds_zombie(void **state)
@@ -778,17 +758,6 @@ static void test_proc_get_ignores_free_slot(void **state)
   assert_null(proc_get(42));
 }
 
-static void test_proc_table_index(void **state)
-{
-  (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p", NULL, 0, argv, argv);
-  assert_int_equal(proc_table_index(&proc_table[0]), 0);
-  assert_int_equal(proc_table_index(NULL), -1);
-  proc_t fake;
-  assert_int_equal(proc_table_index(&fake), -1);
-}
-
 static void test_proc_name(void **state)
 {
   (void)state;
@@ -908,23 +877,6 @@ static void test_reparenting_on_exit(void **state)
   if(setjmp(halt_jmp) == 0)
     proc_exit(0);
   assert_int_equal(child->parent_pid, 1);
-}
-
-/* proc_wait: non-zombie child - blocks then returns -1 (child not zombie
-   after schedule, since context_switch is a noop and child stays READY). */
-static void test_proc_wait_non_zombie_returns_minus1(void **state)
-{
-  (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
-  current_proc              = &proc_table[0];
-  current_proc->state       = PROC_STATE_RUNNING;
-  syscall_frame_t frame     = {0};
-  i64             child_pid = proc_fork(&frame);
-  proc_t         *child     = proc_get(child_pid);
-  child->state              = PROC_STATE_READY; /* not zombie */
-  i64 ret                   = proc_wait((u64)child_pid);
-  assert_int_equal(ret, -1);
 }
 
 /* proc_wake on a non-BLOCKED process is a noop */
@@ -1381,12 +1333,6 @@ int main(void)
           test_proc_switch_noop_when_same, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
-          test_proc_wait_zombie_immediate, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_wait_unknown_pid, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
           test_waitpid_any_child_finds_zombie, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
@@ -1431,7 +1377,6 @@ int main(void)
       cmocka_unit_test_setup_teardown(
           test_proc_get_ignores_free_slot, setup, teardown
       ),
-      cmocka_unit_test_setup_teardown(test_proc_table_index, setup, teardown),
       cmocka_unit_test_setup_teardown(test_proc_name, setup, teardown),
       cmocka_unit_test_setup_teardown(
           test_proc_block_wake_transitions, setup, teardown
@@ -1456,9 +1401,6 @@ int main(void)
       ),
       cmocka_unit_test_setup_teardown(
           test_reparenting_on_exit, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_wait_non_zombie_returns_minus1, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
           test_proc_wake_noop_on_non_blocked, setup, teardown
