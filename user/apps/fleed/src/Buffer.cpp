@@ -6,22 +6,35 @@
 #include <fleed/Buffer.hpp>
 
 #include <algorithm>
+#include <array>
+#include <cstdio>
 #include <fstream>
+#include <memory>
+#include <sstream>
 #include <utility>
 
 namespace fleed {
 
 bool Buffer::load(const std::filesystem::path &path)
 {
-  std::ifstream in(path, std::ios::binary);
+  /* Not an ifstream: libc++ reports a read error as the end of the file. */
+  const std::unique_ptr<std::FILE, int (*)(std::FILE *)> in(
+      std::fopen(path.c_str(), "rb"), std::fclose
+  );
   if(!in)
     return false;
 
-  std::vector<std::string> lines;
-  for(std::string line; std::getline(in, line);)
-    lines.push_back(line);
-  if(in.bad() || !in.eof())
+  std::string            text;
+  std::array<char, 4096> chunk {};
+  while(const size_t size = std::fread(chunk.data(), 1, chunk.size(), in.get()))
+    text.append(chunk.data(), size);
+  if(std::ferror(in.get()))
     return false;
+
+  std::vector<std::string> lines;
+  std::istringstream       stream(text);
+  for(std::string line; std::getline(stream, line);)
+    lines.push_back(line);
 
   /* Keep one empty line so callers can assume lineCount() >= 1. */
   if(lines.empty())
