@@ -13,6 +13,14 @@
 /* Config space: 256-byte array indexed by (bus<<16|slot<<11|func<<8|offset). */
 static u32 cfgspace[256 / 4]; /* one device worth of 32-bit registers */
 static u32 last_addr_write;
+static int empty_func = -1; /* function that reads as absent */
+
+static u32 config_read(void)
+{
+  if((int)((last_addr_write >> 8) & 0x7) == empty_func)
+    return 0xFFFFFFFFu;
+  return cfgspace[(last_addr_write & 0xFF) >> 2];
+}
 
 #define ALCOR2_IO_H
 #define outl(port, val)                                                        \
@@ -23,9 +31,7 @@ static u32 last_addr_write;
                             (u32)(val),                                        \
                         0)                                                     \
                      : 0)))
-#define inl(port)                                                              \
-  ((u32)((port) == PCI_CONFIG_DATA ? cfgspace[((last_addr_write) & 0xFF) >> 2] \
-                                   : 0))
+#define inl(port)  ((port) == PCI_CONFIG_DATA ? config_read() : 0)
 #define outb(p, v) ((void)(p), (void)(v))
 #define inb(p)     ((u8)0)
 #define outw(p, v) ((void)(p), (void)(v))
@@ -44,6 +50,7 @@ static int reset(void **state)
   (void)state;
   memset(cfgspace, 0, sizeof(cfgspace));
   last_addr_write = 0;
+  empty_func      = -1;
   return 0;
 }
 
@@ -123,7 +130,7 @@ static void bar_mmio(void **state)
 {
   (void)state;
   pci_device_t dev = {0};
-  dev.bar[0]       = 0xF0000000; /* bit 0 = 0 → MMIO */
+  dev.bar[0]       = 0xF0000000; /* bit 0 = 0 -> MMIO */
   assert_true(pci_bar_is_mmio(&dev, 0));
 }
 
@@ -141,7 +148,7 @@ static void bar_32bit(void **state)
 {
   (void)state;
   pci_device_t dev = {0};
-  dev.bar[0]       = 0xF0000000; /* type bits [2:1] = 0b00 → 32-bit */
+  dev.bar[0]       = 0xF0000000; /* type bits [2:1] = 0b00 -> 32-bit */
   assert_false(pci_bar_is_64(&dev, 0));
 }
 
@@ -149,7 +156,7 @@ static void bar_64bit(void **state)
 {
   (void)state;
   pci_device_t dev = {0};
-  dev.bar[0]       = 0x4; /* type bits [2:1] = 0b10 → 64-bit */
+  dev.bar[0]       = 0x4; /* type bits [2:1] = 0b10 -> 64-bit */
   assert_true(pci_bar_is_64(&dev, 0));
 }
 
@@ -324,63 +331,56 @@ static void find_device_by_class_found(void **state)
   assert_true(pci_find_device(0x01, 0x01, &dev));
 }
 
-/* pci_find_device: all 0xFFFF — device absent */
+/* pci_find_device: all 0xFFFF - device absent */
 static void find_device_all_ff_not_found(void **state)
 {
   (void)state;
-  /* All cfgspace is 0 which means vendor=0 → pci_for_each skips 0 too.
+  /* All cfgspace is 0 which means vendor=0 -> pci_for_each skips 0 too.
      Set vendor to 0xFFFF to simulate absent device. */
   cfgspace[PCI_VENDOR_ID / 4] = 0xFFFFFFFFu;
   pci_device_t dev;
   assert_false(pci_find_device(0x01, 0x01, &dev));
 }
 
-/* pci_for_each: multifunction device — func>0 with 0xFFFF vendor skips
- * (continue) */
+static bool match_func_2(const pci_device_t *dev, void *ctx)
+{
+  (void)ctx;
+  return dev->func == 2;
+}
+
+/* pci_for_each: a missing function does not hide the ones after it */
 static void for_each_multifunction_gap_continue(void **state)
 {
   (void)state;
-  /* slot=0, func=0 → vendor=0x8086, header bit7=1 (multifunction) */
   cfgspace[PCI_VENDOR_ID / 4] = 0x12348086u;
-  cfgspace[0x08 / 4]          = (0x01u << 24); /* class=0x01 */
-  /* header_type at 0x0E (bits [15:8] of dword 0x0C): set bit7 for multifunction
-   */
-  cfgspace[0x0C / 4] = (0x80u << 16); /* header type with bit7 set */
-  /* func=1 vendor = 0xFFFF (gap in multifunction) → continue */
-  /* func=2 has the matching device */
-  /* Since our cfgspace only has one slot, func=1 will read 0xFFFF from empty
-   * cfgspace — the continue path is exercised automatically */
+  cfgspace[0x0C / 4]          = 0x80u << 16; /* multifunction */
+  empty_func                  = 1;
+
   pci_device_t out;
-  bool         found = pci_find_device(0x01, 0x00, &out);
-  /* Whether found or not, the continue path was exercised */
-  (void)found;
+  assert_true(pci_for_each(match_func_2, NULL, &out));
+  assert_int_equal(out.slot, 0);
+  assert_int_equal(out.func, 2);
 }
 
-/* pci_for_each: single-function device (header bit7=0) → break after func=0 */
+/* pci_for_each: the other functions of a single-function device are skipped */
 static void for_each_single_function_breaks(void **state)
 {
   (void)state;
   cfgspace[PCI_VENDOR_ID / 4] = 0x12348086u;
-  cfgspace[0x08 / 4] = (0x02u << 24); /* class=0x02 (network), not 0x01 */
-  /* header_type bit7=0 → single function, break after func=0 */
-  cfgspace[0x0C / 4] = 0; /* bit7 clear */
   pci_device_t out;
-  /* Looking for class 0x01 which won't match — but single-func break is taken
-   */
-  assert_false(pci_find_device(0x01, 0x00, &out));
+  assert_false(pci_for_each(match_func_2, NULL, &out));
 }
 
-/* pci_bar_is_64: bar with IO bit set → returns false (line 133) */
+/* pci_bar_is_64: bar with IO bit set -> returns false */
 static void bar_is_64_io_port_returns_false(void **state)
 {
   (void)state;
   pci_device_t dev = {0};
-  dev.bar[0]       = 0x01; /* bit0=1 → I/O port, not MMIO */
+  dev.bar[0]       = 0x01; /* bit0=1 -> I/O port, not MMIO */
   assert_false(pci_bar_is_64(&dev, 0));
 }
 
-/* pci_bar_is_64: MMIO bar but type bits != 0x2 → returns false (line 131 path)
- */
+/* pci_bar_is_64: MMIO bar but type bits != 0x2 -> returns false */
 static void bar_is_64_mmio_32bit_returns_false(void **state)
 {
   (void)state;
@@ -389,7 +389,7 @@ static void bar_is_64_mmio_32bit_returns_false(void **state)
   assert_false(pci_bar_is_64(&dev, 0));
 }
 
-/* pci_find_capability_next: walk through multiple caps (line 184 path) */
+/* pci_find_capability_next: walk through multiple caps */
 static void find_capability_next_walks_chain(void **state)
 {
   (void)state;
@@ -403,7 +403,7 @@ static void find_capability_next_walks_chain(void **state)
 
   pci_device_t dev = {.bus = 0, .slot = 0, .func = 0};
   u8           off = 0;
-  /* Starting from 0x40, walk to find id=0x05 → needs 2 iterations of the while
+  /* Starting from 0x40, walk to find id=0x05 -> needs 2 iterations of the while
    */
   assert_true(pci_find_capability_next(&dev, 0x40, 0x05, &off));
   assert_int_equal(off, 0x60);
@@ -439,7 +439,6 @@ int main(void)
       cmocka_unit_test_setup(enable_bus_master_sets_bits, reset),
       cmocka_unit_test_setup(find_device_by_class_found, reset),
       cmocka_unit_test_setup(find_device_all_ff_not_found, reset),
-      /* new coverage */
       cmocka_unit_test_setup(for_each_multifunction_gap_continue, reset),
       cmocka_unit_test_setup(for_each_single_function_breaks, reset),
       cmocka_unit_test_setup(bar_is_64_io_port_returns_false, reset),

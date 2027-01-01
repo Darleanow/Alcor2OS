@@ -1,4 +1,4 @@
-/* Unit tests for src/drivers/pit/pit.c — divisor clamping, frequency
+/* Unit tests for src/drivers/pit/pit.c - divisor clamping, frequency
  * tracking, and the fast-mode vote counter. */
 
 #include "test_common.h"
@@ -63,7 +63,7 @@ static void set_frequency_updates_getter(void **state)
 static void frequency_clamped_below_min(void **state)
 {
   (void)state;
-  /* Divisor must fit in 16 bits: min valid = PIT_FREQ/65535 ≈ 19. */
+  /* Divisor must fit in 16 bits: min valid = PIT_FREQ/65535 ~ 19. */
   pit_set_frequency(1);
   assert_int_equal(pit_get_frequency(), 19);
 }

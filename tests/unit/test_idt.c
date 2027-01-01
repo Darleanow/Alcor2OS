@@ -13,7 +13,7 @@
 #include <setjmp.h>
 #include <string.h>
 
-/* Link-only stubs — pulled in by code paths we never execute here. */
+/* Link-only stubs - pulled in by code paths we never execute here. */
 void       *isr_stub_table[256];
 void       *irq_stub_table[16];
 
@@ -47,7 +47,7 @@ NORETURN void  cpu_halt(void)
   __builtin_unreachable();
 }
 
-/* pic_eoi is actually called by irq_handler — record it. */
+/* irq_handler calls pic_eoi: record it. */
 static unsigned eoi_count;
 static u8       eoi_last_irq;
 void            pic_eoi(u8 irq)
@@ -176,7 +176,7 @@ static void irq_handler_out_of_range_still_eois(void **state)
 static void irq_register_bounds_check(void **state)
 {
   (void)state;
-  /* PIC_IRQ_LINE_COUNT and above must be ignored — not an OOB write. */
+  /* PIC_IRQ_LINE_COUNT and above must be ignored - not an OOB write. */
   irq_register(PIC_IRQ_LINE_COUNT, recording_handler);
   irq_register(255, recording_handler);
   irq_handler(0);
@@ -193,14 +193,7 @@ static void irq_register_deregisters_on_null(void **state)
   assert_int_equal(eoi_count, 1);
 }
 
-static void idt_set_proc_hooks_stores_hooks(void **state)
-{
-  (void)state;
-  idt_proc_hooks_t h = {0};
-  idt_set_proc_hooks(h);
-}
-
-/* exception_handler tests — escape cpu_halt via longjmp */
+/* exception_handler tests - escape cpu_halt via longjmp */
 
 /* Kernel exception (cs RPL=0): prints KERNEL PANIC and halts */
 static void exception_handler_kernel_fault_panics(void **state)
@@ -306,7 +299,7 @@ static i64  g_exit_code;
 static void hook_exit(i64 code)
 {
   g_exit_code = code;
-  /* don't longjmp here — let cpu_halt do it */
+  /* don't longjmp here - let cpu_halt do it */
 }
 static void exception_handler_user_fault_calls_exit_hook(void **state)
 {
@@ -339,7 +332,6 @@ int main(void)
       cmocka_unit_test_setup(irq_handler_out_of_range_still_eois, setup),
       cmocka_unit_test_setup(irq_register_bounds_check, setup),
       cmocka_unit_test_setup(irq_register_deregisters_on_null, setup),
-      cmocka_unit_test(idt_set_proc_hooks_stores_hooks),
       /* exception_handler */
       cmocka_unit_test_setup(exception_handler_kernel_fault_panics, setup),
       cmocka_unit_test_setup(exception_handler_prints_exception_name, setup),

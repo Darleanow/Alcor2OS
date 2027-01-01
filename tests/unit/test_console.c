@@ -1,4 +1,4 @@
-/* Unit tests for src/drivers/console/console.c — console_printf formatting.
+/* Unit tests for src/drivers/console/console.c - console_printf formatting.
  *
  * Like klog, outb is static inline asm. We block io.h and redirect
  * console_putchar output to a capture buffer via test-by-inclusion. */
@@ -17,7 +17,7 @@ static unsigned cap_len;
 
 /* Block io.h so the static inline asm outb/inb never get defined.
  * Instead provide function-like macros that capture debugcon writes and
- * silently drop everything else — no privileged instructions, no recursion. */
+ * silently drop everything else - no privileged instructions, no recursion. */
 #define ALCOR2_IO_H
 
 #define outb(port, val)                                                        \
@@ -160,7 +160,7 @@ static void mixed_format(void **state)
   assert_string_equal(captured(), "[tag] n=10");
 }
 
-/* ---- framebuffer-backed tests ---- */
+/* Framebuffer-backed tests */
 
 #define FB_COLS 16
 #define FB_ROWS 4
@@ -308,14 +308,15 @@ static void console_print_prints_string(void **state)
   assert_int_equal(cap[2], '\n');
 }
 
-/* fb_put_pixel: OOB pixel is silently dropped */
-static void fb_put_pixel_oob_no_crash(void **state)
+/* fb_put_pixel: a pixel outside the screen is dropped */
+static void fb_put_pixel_oob_is_dropped(void **state)
 {
   (void)state;
   setup_fb32();
-  /* Writing past width/height must not crash */
-  fb_put_pixel(FB_W + 10, 0, 0xFFFFFF);
-  fb_put_pixel(0, FB_H + 10, 0xFFFFFF);
+  static u8 blank[sizeof(g_fb32)];
+  fb_put_pixel(FB_W, 0, 0xFFFFFF);
+  fb_put_pixel(0, FB_H, 0xFFFFFF);
+  assert_memory_equal(g_fb32, blank, sizeof(g_fb32));
 }
 
 /* console_init: 24bpp framebuffer */
@@ -358,8 +359,7 @@ static void scroll_non32bpp(void **state)
   assert_true(ctx.cursor_y < (u32)FB_H);
 }
 
-/* fb_put_pixel: 16bpp path — exercises fb_store16 (lines 67-74) and case 2
- * (90-92) */
+/* fb_put_pixel: 16bpp path - exercises fb_store16 and case 2 (90-92) */
 static void fb_put_pixel_16bpp_writes(void **state)
 {
   (void)state;
@@ -370,15 +370,15 @@ static void fb_put_pixel_16bpp_writes(void **state)
   assert_true(fb16[0] != 0 || fb16[1] != 0);
 }
 
-/* bytes_pp_from_bpp: default case (lines 108-113) */
+/* bytes_pp_from_bpp: default case */
 static void bytes_pp_from_bpp_default_case(void **state)
 {
   (void)state;
   assert_int_equal(bytes_pp_from_bpp(15), 2); /* guess=2 */
-  assert_int_equal(bytes_pp_from_bpp(1), 4);  /* guess=0 → fallback 4 */
+  assert_int_equal(bytes_pp_from_bpp(1), 4);  /* guess=0 -> fallback 4 */
 }
 
-/* fb_clear_rectangle: odd width 32bpp → last-pixel write (line 150) */
+/* fb_clear_rectangle: odd width 32bpp -> last-pixel write */
 static void fb_clear_odd_width_32bpp(void **state)
 {
   (void)state;
@@ -387,16 +387,6 @@ static void fb_clear_odd_width_32bpp(void **state)
   console_init(fb32, 9, FB_H, 9 * 4, 32);
   console_clear();
   assert_int_equal(*(u32 *)fb32, ctx.bg);
-}
-
-/* draw_glyph: unmapped char falls back to '?' (line 175) */
-static void draw_glyph_unmapped_char(void **state)
-{
-  (void)state;
-  static u8 fb32[FB_H * FB_W * 4];
-  memset(fb32, 0, sizeof(fb32));
-  console_init(fb32, FB_W, FB_H, FB_W * 4, 32);
-  console_putchar('\x01'); /* unmapped → tries '?' fallback */
 }
 
 int main(void)
@@ -429,7 +419,7 @@ int main(void)
       cmocka_unit_test_setup(putchar_scroll_on_overflow, reset),
       cmocka_unit_test_setup(putchar_wraps_at_right_edge, reset),
       cmocka_unit_test_setup(console_print_prints_string, reset),
-      cmocka_unit_test_setup(fb_put_pixel_oob_no_crash, reset),
+      cmocka_unit_test_setup(fb_put_pixel_oob_is_dropped, reset),
       cmocka_unit_test_setup(console_init_24bpp, reset),
       cmocka_unit_test_setup(console_init_16bpp, reset),
       cmocka_unit_test_setup(console_clear_non32bpp, reset),
@@ -437,7 +427,6 @@ int main(void)
       cmocka_unit_test_setup(fb_put_pixel_16bpp_writes, reset),
       cmocka_unit_test_setup(bytes_pp_from_bpp_default_case, reset),
       cmocka_unit_test_setup(fb_clear_odd_width_32bpp, reset),
-      cmocka_unit_test_setup(draw_glyph_unmapped_char, reset),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

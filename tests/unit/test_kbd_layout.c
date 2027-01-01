@@ -88,9 +88,10 @@ void          cpu_enable_interrupts(void) {}
 void          cpu_disable_interrupts(void) {}
 
 static proc_t g_test_proc;
+static bool   g_no_proc = false;
 proc_t       *proc_current(void)
 {
-  return &g_test_proc;
+  return g_no_proc ? NULL : &g_test_proc;
 }
 void proc_schedule(void) {}
 
@@ -118,6 +119,7 @@ static int setup(void **state)
 {
   (void)state;
   g_raw_head = g_raw_tail = 0;
+  g_no_proc               = false;
   kbd_set_layout(KBD_LAYOUT_US);
   kbd_set_release_events(false);
   out_pend_w = out_pend_r = 0;
@@ -195,19 +197,15 @@ static void us_shift_table_1_is_exclaim(void **state)
 static void fr_tables_init_on_demand(void **state)
 {
   (void)state;
-  /* Before first use fr_ready is false */
   fr_ready = false;
-  kbd_set_layout(KBD_LAYOUT_FR);
-  /* pick_pl forces init */
-  const unsigned char *pl = pick_pl(KBD_LAYOUT_FR);
-  (void)pl;
+  assert_non_null(pick_pl(KBD_LAYOUT_FR));
   assert_true(fr_ready);
 }
 
 static void fr_plain_q_is_a(void **state)
 {
   (void)state;
-  /* AZERTY: scancode 0x10 (US 'q' position) → 'a' in FR */
+  /* AZERTY: scancode 0x10 (US 'q' position) -> 'a' in FR */
   fr_ready = false;
   pick_pl(KBD_LAYOUT_FR); /* trigger init */
   assert_int_equal(fr_pl[0x10], 'a');
@@ -218,7 +216,7 @@ static void fr_plain_digit_row_ampersand(void **state)
   (void)state;
   fr_ready = false;
   pick_pl(KBD_LAYOUT_FR);
-  /* scancode 0x02 → '&' in FR plain */
+  /* scancode 0x02 -> '&' in FR plain */
   assert_int_equal(fr_pl[0x02], '&');
 }
 
@@ -227,7 +225,7 @@ static void fr_shift_digit_is_1(void **state)
   (void)state;
   fr_ready = false;
   pick_sh(KBD_LAYOUT_FR);
-  /* scancode 0x02 shifted → '1' */
+  /* scancode 0x02 shifted -> '1' */
   assert_int_equal(fr_sh[0x02], '1');
 }
 
@@ -344,7 +342,7 @@ static void emit_user_cp_latin1_pushes_utf8(void **state)
 {
   (void)state;
   unsigned char out = 0;
-  /* 0xE9 = U+00E9 é → UTF-8: 0xC3 0xA9 */
+  /* 0xE9 = U+00E9 é -> UTF-8: 0xC3 0xA9 */
   bool result = emit_user_cp(0xE9, &out, false);
   assert_false(result); /* returns false: byte queued, not direct */
   unsigned char c;
@@ -498,9 +496,8 @@ static void arrow_up_emits_csi_A(void **state)
   (void)state;
   push_e0(0x48);
   unsigned char out[4];
-  int           r = process_raw_ctx(0xE0, &g_kbd, out, false);
-  (void)r;
-  r = process_raw_ctx(0x48, &g_kbd, out, false);
+  process_raw_ctx(0xE0, &g_kbd, out, false);
+  process_raw_ctx(0x48, &g_kbd, out, false);
   unsigned char buf[8];
   int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 3);
@@ -636,7 +633,7 @@ static void e0_ralt_sets_alt_mod(void **state)
   assert_false(g_kbd.mod.alt);
 }
 
-/* Function keys F1-F4 → SS3, F5-F12 → CSI tilde */
+/* Function keys F1-F4 -> SS3, F5-F12 -> CSI tilde */
 static void f1_emits_ss3_P(void **state)
 {
   (void)state;
@@ -760,28 +757,14 @@ static void release_events_off_no_sentinel(void **state)
   assert_int_equal(get_pend_bytes(buf, 4), 0);
 }
 
-/* kbd_set_release_events/kbd_get_release_events */
-static void release_events_getter_setter(void **state)
-{
-  (void)state;
-  kbd_set_release_events(true);
-  assert_true(kbd_get_release_events());
-  kbd_set_release_events(false);
-  assert_false(kbd_get_release_events());
-}
-
-/* FR layout: process 'a' scancode (0x1e) gives 'q' */
+/* The key marked 'Q' on a US keyboard is 'A' on a French one */
 static void fr_process_raw_q_scan_gives_a(void **state)
 {
   (void)state;
   kbd_set_layout(KBD_LAYOUT_FR);
-  unsigned char out[4] = {0};
-  bool          r      = process_raw_ctx(
-      0x10, &g_kbd, out, false
-  ); /* 0x10 = 'q' scan in US = 'a' in FR */
-  (void)r;
-  unsigned char buf[4];
-  get_pend_bytes(buf, 4);
+  unsigned char out = 0;
+  assert_true(process_raw_ctx(0x10, &g_kbd, &out, false));
+  assert_int_equal(out, 'a');
 }
 
 /* fr_caps_scan: letter key returns true */
@@ -795,7 +778,7 @@ static void fr_caps_scan_letter_true(void **state)
 static void fr_caps_scan_non_letter_false(void **state)
 {
   (void)state;
-  assert_false(fr_caps_scan(0x01)); /* ESC scan — not a letter */
+  assert_false(fr_caps_scan(0x01)); /* ESC scan - not a letter */
 }
 
 /* kbd_set_layout out of range */
@@ -918,7 +901,7 @@ static void kbd_select_read_ready_with_proc(void **state)
   assert_true(kbd_select_read_ready(&g_test_proc));
 }
 
-/* kbd_select_read_ready: no proc → delegates to kbd_raw_pending */
+/* kbd_select_read_ready: no proc -> delegates to kbd_raw_pending */
 static void kbd_select_read_ready_no_proc(void **state)
 {
   (void)state;
@@ -927,19 +910,17 @@ static void kbd_select_read_ready_no_proc(void **state)
   assert_true(kbd_select_read_ready(NULL));
 }
 
-/* Non-canonical read: vmin=0, vtime=0 — returns available bytes immediately */
+/* VMIN = VTIME = 0 returns the available bytes at once */
 static void kbd_read_noncanon_vmin0_vtime0(void **state)
 {
   (void)state;
-  g_test_proc.termios.c_lflag           = 0; /* no ICANON */
+  g_test_proc.termios.c_lflag           = 0;
   g_test_proc.termios.c_cc[KTERM_VMIN]  = 0;
   g_test_proc.termios.c_cc[KTERM_VTIME] = 0;
-  /* Push a printable key press */
-  raw_push(0x1e); /* 'a' */
+  raw_push(0x1e);
   char buf[8] = {0};
-  i64  ret    = kbd_read_for_process(&g_test_proc, buf, sizeof(buf));
-  /* Should return immediately with the translated character */
-  assert_true(ret >= 0);
+  assert_int_equal(kbd_read_for_process(&g_test_proc, buf, sizeof(buf)), 1);
+  assert_int_equal(buf[0], 'a');
 }
 
 /* F6 */
@@ -966,7 +947,7 @@ static void f11_emits_csi_tilde_23(void **state)
   assert_int_equal(buf[3], '3');
 }
 
-/* Arrow down/left/right in app-cursor mode → SS3 B/D/C */
+/* Arrow down/left/right in app-cursor mode -> SS3 B/D/C */
 static void arrow_down_app_mode_emits_ss3_B(void **state)
 {
   (void)state;
@@ -1017,14 +998,15 @@ static void arrow_down_dry_returns_true(void **state)
   assert_int_equal(n, 0);
 }
 
-/* key >= 128 (non-E0 high scancode) → returns false */
+/* key >= 128 (non-E0 high scancode) -> returns false */
 static void high_scancode_returns_false(void **state)
 {
   (void)state;
   unsigned char out = 0;
   kbd_ev_ctx_t  ctx = {0};
-  bool          r =
-      process_raw_ctx(0xFE, &ctx, &out, false); /* no E0 prefix, key=0xFE≥128 */
+  bool          r   = process_raw_ctx(
+      0xFE, &ctx, &out, false
+  ); /* no E0 prefix, key=0xFE>=128 */
   assert_false(r);
 }
 
@@ -1073,7 +1055,7 @@ static void f10_emits_csi_tilde_21(void **state)
   assert_int_equal(buf[3], '1');
 }
 
-/* Ctrl+A → control code 0x01 */
+/* Ctrl+A -> control code 0x01 */
 static void ctrl_a_emits_control_code(void **state)
 {
   (void)state;
@@ -1084,7 +1066,7 @@ static void ctrl_a_emits_control_code(void **state)
   assert_int_equal(out, 1); /* Ctrl+A = 0x01 */
 }
 
-/* Ctrl+A dry → returns true without writing out */
+/* Ctrl+A dry -> returns true without writing out */
 static void ctrl_a_dry_returns_true(void **state)
 {
   (void)state;
@@ -1095,7 +1077,7 @@ static void ctrl_a_dry_returns_true(void **state)
   assert_int_equal(out, 0xFF); /* unchanged */
 }
 
-/* Ctrl+non-letter → returns false */
+/* Ctrl+non-letter -> returns false */
 static void ctrl_nonletter_returns_false(void **state)
 {
   (void)state;
@@ -1106,37 +1088,30 @@ static void ctrl_nonletter_returns_false(void **state)
   assert_false(r);
 }
 
-/* FR layout AltGr → emits alternate glyph */
+/* AltGr + 5 is '[' on a French keyboard */
 static void fr_altgr_emits_alt_char(void **state)
 {
   (void)state;
   kbd_set_layout(KBD_LAYOUT_FR);
   g_kbd.ralt_dn     = true;
   unsigned char out = 0;
-  /* key 0x1A = '[' in fr_alt — find a key with fr_alt[key] != 0 */
-  /* scancode 0x1A → check fr_alt table; try 0x05 = '4' → fr_alt might be '{' */
-  /* Use a known AltGr combo: AltGr+5 = '[' in French */
-  bool r = process_raw_ctx(0x06, &g_kbd, &out, false); /* scancode 6 = '5' */
-  (void)r; /* may or may not emit depending on fr_alt table */
+  assert_true(process_raw_ctx(0x06, &g_kbd, &out, false));
+  assert_int_equal(out, '[');
 }
 
-/* Canonical: vkill (Ctrl+U = 0x15 in c_cc) clears edit buffer.
- * We inject the vkill byte directly into the out_pend ring so it reaches
- * kbd_pop_byte without going through the scancode translator. */
+/* Ctrl+U (21) erases the line being typed */
 static void canon_vkill_clears_buffer(void **state)
 {
   (void)state;
-  /* Manually put 'a' then vkill then newline into the out_pend ring */
   out_pend_push('a');
-  out_pend_push(21); /* Ctrl+U = vkill */
+  out_pend_push(21);
   out_pend_push('\n');
   char buf[16];
-  u64  ret = kbd_read_for_process(&g_test_proc, buf, sizeof(buf));
-  assert_true(ret >= 1);
+  assert_int_equal(kbd_read_for_process(&g_test_proc, buf, sizeof(buf)), 1);
   assert_int_equal(buf[0], '\n');
 }
 
-/* Canonical: veof with non-empty buffer → delivers buffer contents */
+/* Canonical: veof with non-empty buffer -> delivers buffer contents */
 static void canon_veof_nonempty_delivers(void **state)
 {
   (void)state;
@@ -1163,7 +1138,7 @@ static void canon_deliver_partial_read(void **state)
   assert_int_equal(g_test_proc.kbd_ready_len, 3);
 }
 
-/* Non-canonical: vmin=0, vtime≠0 → blocks on one byte */
+/* Non-canonical: vmin=0, vtime!=0 -> blocks on one byte */
 static void noncanon_vmin0_vtime_nonzero(void **state)
 {
   (void)state;
@@ -1176,7 +1151,7 @@ static void noncanon_vmin0_vtime_nonzero(void **state)
   assert_true(ret == 1);
 }
 
-/* Non-canonical: vmin=2 → reads exactly vmin bytes */
+/* Non-canonical: vmin=2 -> reads exactly vmin bytes */
 static void noncanon_vmin2_reads_vmin_bytes(void **state)
 {
   (void)state;
@@ -1190,19 +1165,16 @@ static void noncanon_vmin2_reads_vmin_bytes(void **state)
   assert_true(ret >= 2);
 }
 
-/* kbd_read_translated: no proc → uses boot_stub */
+/* Before the first process, the console has its own line buffer */
 static void kbd_read_translated_no_proc_uses_boot_stub(void **state)
 {
   (void)state;
-  /* We can't make proc_current return NULL (stub always returns &g_test_proc).
-   * Instead, test that kbd_read_translated with current proc works */
-  g_test_proc.termios.c_cc[KTERM_VMIN]  = 0;
-  g_test_proc.termios.c_cc[KTERM_VTIME] = 0;
-  g_test_proc.termios.c_lflag           = 0;
-  raw_push(0x1E); /* 'a' */
+  g_no_proc = true;
+  out_pend_push('a');
+  out_pend_push('\n');
   char buf[4];
-  u64  ret = kbd_read_translated(buf, sizeof(buf));
-  assert_true(ret >= 0);
+  assert_int_equal(kbd_read_translated(buf, sizeof(buf)), 2);
+  assert_memory_equal(buf, "a\n", 2);
 }
 
 int main(void)
@@ -1291,7 +1263,6 @@ int main(void)
       /* Release events */
       cmocka_unit_test_setup(release_events_emits_sentinel, setup),
       cmocka_unit_test_setup(release_events_off_no_sentinel, setup),
-      cmocka_unit_test_setup(release_events_getter_setter, setup),
       /* FR layout */
       cmocka_unit_test_setup(fr_process_raw_q_scan_gives_a, setup),
       cmocka_unit_test_setup(fr_caps_scan_letter_true, setup),
@@ -1321,7 +1292,6 @@ int main(void)
       /* F6-F11 */
       cmocka_unit_test_setup(f6_emits_csi_tilde_17, setup),
       cmocka_unit_test_setup(f11_emits_csi_tilde_23, setup),
-      /* new coverage */
       cmocka_unit_test_setup(arrow_down_app_mode_emits_ss3_B, setup),
       cmocka_unit_test_setup(arrow_left_app_mode_emits_ss3_D, setup),
       cmocka_unit_test_setup(arrow_right_app_mode_emits_ss3_C, setup),

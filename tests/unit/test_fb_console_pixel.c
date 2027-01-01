@@ -20,6 +20,14 @@ static void setup_fb(u16 bpp)
   memset(mock_fb_mem, 0, sizeof(mock_fb_mem));
 }
 
+static bool screen_is_blank(void)
+{
+  for(size_t i = 0; i < sizeof(mock_fb_mem); i++)
+    if(mock_fb_mem[i] != 0)
+      return false;
+  return true;
+}
+
 static void test_fb_put_get_pixel_32(void **state)
 {
   (void)state;
@@ -64,45 +72,40 @@ static void test_fb_draw_fallback_char(void **state)
   (void)state;
   setup_fb(32);
   fb_draw_fallback_char(10, 10, 'A', 0xFFFFFF, 0x000000);
-  // 'A' should draw at least some lit pixels and some bg pixels
-  // Let's just verify it didn't crash and affected memory
-  bool changed = false;
-  for(int i = 0; i < 800 * 600 * 4; i++) {
-    if(mock_fb_mem[i] != 0) {
-      changed = true;
-      break;
-    }
-  }
-  assert_true(changed);
+  assert_int_equal(fb_get_pixel(0, 0), 0);
+  assert_false(screen_is_blank());
 }
 
-/* fb_put_pixel: no base → no-op (line 95) */
+/* fb_put_pixel: no base -> no-op */
 static void test_fb_put_pixel_no_base(void **state)
 {
   (void)state;
+  setup_fb(32);
   fb_ctx.base = NULL;
-  fb_put_pixel(0, 0, 0xFF0000); /* must not crash */
+  fb_put_pixel(0, 0, 0xFF0000);
+  assert_true(screen_is_blank());
 }
 
-/* fb_put_pixel: out-of-bounds → no-op */
+/* fb_put_pixel: out-of-bounds -> no-op */
 static void test_fb_put_pixel_oob(void **state)
 {
   (void)state;
   setup_fb(32);
-  fb_put_pixel(800, 0, 0xFF0000);            /* x == width → out-of-bounds */
+  fb_put_pixel(800, 0, 0xFF0000);            /* x == width -> out-of-bounds */
   assert_int_equal(fb_get_pixel(799, 0), 0); /* unchanged */
 }
 
-/* fb_put_pixel: unknown bytes_pp → default: return (line 119) */
+/* fb_put_pixel: unknown bytes_pp -> default: return */
 static void test_fb_put_pixel_unknown_bpp(void **state)
 {
   (void)state;
   setup_fb(32);
-  fb_ctx.bytes_pp = 5;          /* unsupported */
-  fb_put_pixel(0, 0, 0xFF0000); /* hits default: return */
+  fb_ctx.bytes_pp = 5; /* unsupported */
+  fb_put_pixel(0, 0, 0xFF0000);
+  assert_true(screen_is_blank());
 }
 
-/* fb_get_pixel: no base → 0 (line 135) */
+/* fb_get_pixel: no base -> 0 */
 static void test_fb_get_pixel_no_base(void **state)
 {
   (void)state;
@@ -110,7 +113,7 @@ static void test_fb_get_pixel_no_base(void **state)
   assert_int_equal(fb_get_pixel(0, 0), 0);
 }
 
-/* fb_get_pixel: unknown bytes_pp → default: return 0 (line 153) */
+/* fb_get_pixel: unknown bytes_pp -> default: return 0 */
 static void test_fb_get_pixel_unknown_bpp(void **state)
 {
   (void)state;
@@ -119,22 +122,26 @@ static void test_fb_get_pixel_unknown_bpp(void **state)
   assert_int_equal(fb_get_pixel(0, 0), 0);
 }
 
-/* fb_draw_glyph: null glyph → no-op (line 172) */
+/* fb_draw_glyph: null glyph -> no-op */
 static void test_fb_draw_glyph_null(void **state)
 {
   (void)state;
   setup_fb(32);
-  fb_draw_glyph(0, 0, NULL, 0xFF0000, 0x000000); /* must not crash */
+  fb_draw_glyph(0, 0, NULL, 0xFF0000, 0x000000);
+  assert_true(screen_is_blank());
 }
 
-/* fb_draw_fallback_char: non-printable char → falls back to '?' (line 197) */
-static void test_fb_draw_fallback_char_nonprintable(void **state)
+/* The font has a glyph for every byte, control characters included */
+static void test_fb_draw_fallback_char_control(void **state)
 {
   (void)state;
   setup_fb(32);
-  /* 0x01 is likely not in the atlas → font_glyph_index returns <0 → '?' */
   fb_draw_fallback_char(0, 0, '\x01', 0xFFFFFF, 0x000000);
-  /* Just verify no crash — some pixels should be set */
+  for(u32 y = 0; y < FONT_H; y++)
+    for(u32 x = 0; x < FONT_W; x++)
+      assert_int_equal(
+          fb_get_pixel(x, y), (font_latin1[1][y] & (0x80 >> x)) ? 0xFFFFFF : 0
+      );
 }
 
 int main(void)
@@ -145,14 +152,13 @@ int main(void)
       cmocka_unit_test(test_fb_put_get_pixel_16),
       cmocka_unit_test(test_fb_draw_glyph),
       cmocka_unit_test(test_fb_draw_fallback_char),
-      /* new coverage */
       cmocka_unit_test(test_fb_put_pixel_no_base),
       cmocka_unit_test(test_fb_put_pixel_oob),
       cmocka_unit_test(test_fb_put_pixel_unknown_bpp),
       cmocka_unit_test(test_fb_get_pixel_no_base),
       cmocka_unit_test(test_fb_get_pixel_unknown_bpp),
       cmocka_unit_test(test_fb_draw_glyph_null),
-      cmocka_unit_test(test_fb_draw_fallback_char_nonprintable),
+      cmocka_unit_test(test_fb_draw_fallback_char_control),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

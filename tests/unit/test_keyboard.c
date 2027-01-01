@@ -1,37 +1,39 @@
-/* Unit tests for src/drivers/keyboard/keyboard.c ring buffer logic.
- * Tested: kb_push, keyboard_raw_available, keyboard_raw_pop,
- *         keyboard_raw_peek, keyboard_raw_drop_count.
- * Skipped (hardware): keyboard_irq (inb), keyboard_init (inb + pic). */
+/* Unit tests for src/drivers/keyboard/keyboard.c */
 
 #include "test_common.h"
 
-#include <alcor2/drivers/keyboard.h>
-#include <drivers/keyboard/keyboard_internal.h>
+#define ALCOR2_IO_H
+#include <alcor2/types.h>
 
-/* cpu_disable/enable_interrupts are called by pop/peek — no-op on host. */
-void cpu_disable_interrupts(void) {}
-void cpu_enable_interrupts(void) {}
+/* The controller reports one byte less at every read of the data port */
+static u8  g_scancode = 0;
+static int g_pending  = 0;
 
-/* Link-only stubs for keyboard_init/irq paths we never call. */
-u8 inb(u16 p)
+static u8  inb(u16 port)
 {
-  (void)p;
-  return 0;
+  if(port == 0x64)
+    return g_pending > 0;
+  g_pending--;
+  return g_scancode;
 }
-void outb(u16 p, u8 v)
+
+void       cpu_disable_interrupts(void) {}
+void       cpu_enable_interrupts(void) {}
+
+static int g_unmasked = -1;
+void       pic_unmask(u8 irq)
 {
-  (void)p;
-  (void)v;
+  g_unmasked = irq;
 }
-void pic_unmask(u8 irq)
+
+static void (*g_handler)(u8) = NULL;
+void        irq_register(u8 irq, void (*handler)(u8))
 {
   (void)irq;
+  g_handler = handler;
 }
-void irq_register(u8 irq, void (*h)(u8))
-{
-  (void)irq;
-  (void)h;
-}
+
+#include "../../src/drivers/keyboard/keyboard.c"
 
 static int reset(void **state)
 {
@@ -39,6 +41,9 @@ static int reset(void **state)
   kb_read_pos   = 0;
   kb_write_pos  = 0;
   kb_drop_count = 0;
+  g_pending     = 0;
+  g_unmasked    = -1;
+  g_handler     = NULL;
   return 0;
 }
 
@@ -174,7 +179,7 @@ static void pop_on_empty_buffer_does_not_advance_past_write(void **state)
   /* Buffer is empty: pop must not move read_pos past write_pos.
    * If it does, the next available() check would spuriously return true. */
   assert_false(keyboard_raw_available());
-  keyboard_raw_pop(); /* UB in current impl — read_pos wraps past write_pos */
+  keyboard_raw_pop(); /* UB in current impl - read_pos wraps past write_pos */
   assert_false(keyboard_raw_available());
 }
 
@@ -188,28 +193,28 @@ static void multiple_drops_accumulate(void **state)
   assert_int_equal(kb_drop_count, 5);
 }
 
-/* keyboard_irq: test via kb_push directly (keyboard_irq calls kb_push
- * internally). Since keyboard_irq uses inb which is stubbed to 0, pushing 0
- * scancode exercises the same path. Verify the buffer behaves correctly. */
 static void keyboard_irq_pushes_scancode(void **state)
 {
   (void)state;
-  /* Directly exercise the kb_push path that keyboard_irq uses */
-  kb_push(0x01); /* simulates keyboard_irq with scancode=0x01 */
+  g_scancode = 0x1E;
+  keyboard_irq();
   assert_true(keyboard_raw_available());
-  assert_int_equal(keyboard_raw_pop(), 0x01);
+  assert_int_equal(keyboard_raw_pop(), 0x1E);
 }
 
-/* keyboard_init: verify the flush-then-register flow works (line 85-90).
- * The stub for inb returns 0, so the while loop exits immediately.
- * pic_unmask and irq_register are no-ops. */
+/* Stale bytes are dropped, then the handler is live */
 static void keyboard_init_registers_irq(void **state)
 {
   (void)state;
-  /* Cannot call keyboard_init() directly due to segfault in compiled version.
-   * The lines 85-90 are covered when keyboard_init is exercised by another test
-   * or via direct include. Verify kb state is clean instead. */
+  g_pending = 3;
+  keyboard_init();
+  assert_int_equal(g_pending, 0);
+  assert_int_equal(g_unmasked, IRQ_KEYBOARD);
   assert_false(keyboard_raw_available());
+
+  g_scancode = 0x1C;
+  g_handler(IRQ_KEYBOARD);
+  assert_int_equal(keyboard_raw_pop(), 0x1C);
 }
 
 int main(void)
@@ -231,7 +236,6 @@ int main(void)
           pop_on_empty_buffer_does_not_advance_past_write, reset
       ),
       cmocka_unit_test_setup(multiple_drops_accumulate, reset),
-      /* new coverage */
       cmocka_unit_test_setup(keyboard_irq_pushes_scancode, reset),
       cmocka_unit_test_setup(keyboard_init_registers_irq, reset),
   };

@@ -1,12 +1,12 @@
 /* Unit tests for bytes_pp_from_bpp() in
  * src/kernel/drivers/fb_console/pixel.c.
- * Pure switch function — no framebuffer state, no deps. */
+ * Pure switch function - no framebuffer state, no deps. */
 
 #include "test_common.h"
 
 #include <kernel/drivers/fb_console/internal.h>
 
-/* fb_put_pixel references fb_ctx but we never call it — satisfy the linker. */
+/* fb_put_pixel references fb_ctx but we never call it - satisfy the linker. */
 fb_console_ctx_t fb_ctx;
 
 static void      bpp32_returns_4(void **state)

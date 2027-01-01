@@ -1,4 +1,4 @@
-/* Unit tests for src/drivers/mouse_ps2/mouse_ps2.c — packet decode logic.
+/* Unit tests for src/drivers/mouse_ps2/mouse_ps2.c - packet decode logic.
  * All hardware I/O is stubbed. We drive mouse_ps2_irq directly by feeding
  * simulated status+data byte sequences through the inb stub. */
 
@@ -9,7 +9,7 @@
 
 #include <string.h>
 
-/* io.h stubs — inb feeds from a scripted sequence, outb is silent. */
+/* io.h stubs - inb feeds from a scripted sequence, outb is silent. */
 #define ALCOR2_IO_H
 
 static u8  inb_seq[64];
@@ -96,7 +96,7 @@ static void basic_move_right(void **state)
 static void basic_move_up_inverts_y(void **state)
 {
   (void)state;
-  /* PS/2 +Y = up, screen +Y = down → dy must be negated. */
+  /* PS/2 +Y = up, screen +Y = down -> dy must be negated. */
   call_irq(STATUS_MOUSE_READY, 0x08);
   call_irq(STATUS_MOUSE_READY, 0);
   call_irq(STATUS_MOUSE_READY, 5);
@@ -106,7 +106,7 @@ static void basic_move_up_inverts_y(void **state)
 static void x_sign_extension(void **state)
 {
   (void)state;
-  /* PKT_X_SIGN=0x10 → dx = raw - 256. raw=250 → dx = -6. */
+  /* PKT_X_SIGN=0x10 -> dx = raw - 256. raw=250 -> dx = -6. */
   call_irq(STATUS_MOUSE_READY, 0x08 | 0x10);
   call_irq(STATUS_MOUSE_READY, 250);
   call_irq(STATUS_MOUSE_READY, 0);
@@ -116,7 +116,7 @@ static void x_sign_extension(void **state)
 static void y_sign_extension(void **state)
 {
   (void)state;
-  /* PKT_Y_SIGN=0x20 → dy_raw = raw - 256, then negated. raw=10 → dy_raw=-246,
+  /* PKT_Y_SIGN=0x20 -> dy_raw = raw - 256, then negated. raw=10 -> dy_raw=-246,
    * negated=246. */
   call_irq(STATUS_MOUSE_READY, 0x08 | 0x20);
   call_irq(STATUS_MOUSE_READY, 0);
@@ -127,7 +127,7 @@ static void y_sign_extension(void **state)
 static void overflow_packet_dropped(void **state)
 {
   (void)state;
-  /* PKT_X_OVERFLOW=0x40 → packet must be dropped. */
+  /* PKT_X_OVERFLOW=0x40 -> packet must be dropped. */
   call_irq(STATUS_MOUSE_READY, 0x08 | 0x40);
   call_irq(STATUS_MOUSE_READY, 0);
   call_irq(STATUS_MOUSE_READY, 0);
@@ -146,7 +146,7 @@ static void y_overflow_packet_dropped(void **state)
 static void stray_byte_without_bit3_resyncs(void **state)
 {
   (void)state;
-  /* First byte without bit 3 set → discarded, phase stays 0. */
+  /* First byte without bit 3 set -> discarded, phase stays 0. */
   call_irq(STATUS_MOUSE_READY, 0x00); /* stray, bit3=0 */
   assert_int_equal(s_phase, 0);
   assert_int_equal(ev_count, 0);
@@ -190,13 +190,13 @@ static void middle_button_mapped(void **state)
 static void non_aux_byte_ignored(void **state)
 {
   (void)state;
-  /* Status without AUX_DATA (0x20) bit → byte must be ignored. */
+  /* Status without AUX_DATA (0x20) bit -> byte must be ignored. */
   call_irq(0x01, 0x08); /* OUTPUT_FULL but no AUX_DATA */
   assert_int_equal(s_phase, 0);
   assert_int_equal(ev_count, 0);
 }
 
-/* irq: status OUTPUT_FULL not set — early return, phase unchanged */
+/* irq: status OUTPUT_FULL not set - early return, phase unchanged */
 static void irq_no_output_full_ignored(void **state)
 {
   (void)state;
@@ -221,7 +221,7 @@ static void irq_second_byte_increments_phase(void **state)
   assert_int_equal(ev_count, 1);
 }
 
-/* Helper: fill inb_seq to simulate init — status alternates between
+/* Helper: fill inb_seq to simulate init - status alternates between
  * input-clear (0x00) for wait_input, output-full (0x01) for wait_output,
  * and ACK (0xFA) as data bytes for mouse commands.
  * Layout: for each wait_input_clear call: one 0x00 byte.

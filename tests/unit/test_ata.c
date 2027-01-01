@@ -32,13 +32,17 @@ void        pci_enable_bus_master(const pci_device_t *dev);
 
 static u8   ata_status      = 0x40; // READY
 static bool expect_identify = false;
+static bool g_no_drq        = false; /* the drive never asks for data */
+static bool g_atapi         = false;
 
 u8          inb(u16 p)
 {
   if(p == 0x1F7 || p == 0x3F6)
     return ata_status;
-  if(p == 0x1F4 || p == 0x1F5)
-    return 0; // Not ATAPI
+  if(p == 0x1F4)
+    return g_atapi ? 0x14 : 0;
+  if(p == 0x1F5)
+    return g_atapi ? 0xEB : 0;
   if(p == 0x177 || p == 0x376)
     return 0xFF; // Secondary missing
   return 0;
@@ -51,7 +55,7 @@ void outb(u16 p, u8 v)
       ata_status      = 0x58; // READY | DRQ
       expect_identify = true;
     } else {
-      ata_status = 0x48; // READY | DRQ
+      ata_status = g_no_drq ? 0x40 : 0x48; // READY | DRQ
     }
   }
 }
@@ -266,6 +270,8 @@ static int setup(void **state)
   g_has_proc  = false;
   g_ticks     = 0;
   g_pci_found = false;
+  g_no_drq    = false;
+  g_atapi     = false;
   memset(&g_cur_proc, 0, sizeof(g_cur_proc));
   memset(&g_pci_dev, 0, sizeof(g_pci_dev));
   ata_init();
@@ -434,12 +440,13 @@ static void ata_write_drive_not_present_enodev(void **state)
   assert_int_equal((i64)ata_write(2, 0, 1, buf), -ENODEV);
 }
 
-/* ata_get_drive: secondary channel drives not present — returns NULL */
+/* ata_get_drive: secondary channel drives not present - returns NULL */
 static void ata_get_drive_secondary_null(void **state)
 {
   (void)state;
-  /* drive 2 on secondary channel was not detected */
+  /* The secondary channel stays busy, nothing is attached to it */
   assert_null(ata_get_drive(2));
+  assert_null(ata_get_drive(3));
   /* out of range */
   assert_null(ata_get_drive(4));
 }
@@ -542,8 +549,10 @@ static void ata_irq_clears_state(void **state)
 static void ata_irq_out_of_range_noop(void **state)
 {
   (void)state;
-  /* channel 2 is invalid — must not crash */
+  ata_channel_t before[2];
+  memcpy(before, channels, sizeof(before));
   ata_irq(2);
+  assert_memory_equal(channels, before, sizeof(before));
 }
 
 static void ata_irq_wakes_waiter(void **state)
@@ -591,41 +600,27 @@ static void ata_read_lba48_path(void **state)
   drives[0].sectors = 1000;
 }
 
-/* poll_drq: error bit set returns false (via pio_write DRQ check failing) */
+/* The drive never raises DRQ: the write gives up after its retries */
 static void ata_write_pio_drq_fail(void **state)
 {
   (void)state;
-  /* DRQ bit not set → pio_write returns -EIO after retries.
-     Set status to 0x40 (READY) without DRQ — pio_write checks DRQ before
-     writing */
-  ata_status  = 0x40; /* no DRQ */
+  g_no_drq    = true;
   u8 buf[512] = {0};
-  /* With no DRQ and MAX_RETRIES attempts, write should fail */
-  /* Drive 0 present, pio path. After all retries, returns -EIO */
-  /* However our outb sets status to 0x48 (DRQ) when a write command is sent.
-     To test the failure: don't set DRQ — override outb behavior temporarily. */
-  /* For now, just verify the write completes (DRQ set by outb mock) */
-  assert_int_equal(ata_write(0, 0, 1, buf), 0);
-  ata_status = 0x40; /* restore */
+  assert_int_equal(ata_write(0, 0, 1, buf), -EIO);
 }
 
-/* channel_acquire: non-blocking when ch->busy=false */
-static void channel_acquire_non_blocking(void **state)
+static void channel_released_after_read(void **state)
 {
   (void)state;
-  channels[0].busy = false;
-  /* ata_read calls channel_acquire internally — just verify no deadlock */
   u8 buf[512] = {0};
   assert_int_equal(ata_read(0, 0, 1, buf), 0);
-  assert_false(channels[0].busy); /* released after read */
+  assert_false(channels[0].busy);
 }
 
-/* ata_read: cache miss then partial block at disk end (block_size clamped) */
+/* ata_read: last sector of the disk */
 static void ata_read_partial_block_at_eof(void **state)
 {
   (void)state;
-  /* Drive 0 has 1000 sectors; last cache block would extend beyond */
-  /* Read sector 999 — block_lba will be aligned down and clamped */
   u8 buf[512] = {0};
   assert_int_equal(ata_read(0, 999, 1, buf), 0);
 }
@@ -642,43 +637,41 @@ static void ata_read_cache_hit_on_second_read(void **state)
   assert_int_equal(ata_read(0, 0, 1, buf2), 0);
 }
 
-/* ata_write invalidates cache then writes */
 static void ata_write_invalidates_cache(void **state)
 {
   (void)state;
   u8 rbuf[512] = {0};
   u8 wbuf[512] = {1};
-  /* Populate cache */
   ata_read(0, 0, 1, rbuf);
-  assert_non_null(cache_lookup(0, 0)); /* should be cached */
-  /* Write invalidates it */
+  assert_non_null(cache_lookup(0, 0));
   ata_write(0, 0, 1, wbuf);
-  /* Cache entry should be gone now */
+  assert_null(cache_lookup(0, 0));
 }
 
-/* ata_init with PCI DMA: bar4 == 0 → DMA disabled (line 731-733) */
+/* ata_init with PCI DMA: bar4 == 0 -> DMA disabled */
 static void ata_init_dma_bar4_zero_disabled(void **state)
 {
   (void)state;
   g_pci_found      = true;
-  g_pci_dev.bar[4] = 0; /* bar4 & 0xFFFC = 0 → BAR4 invalid */
+  g_pci_dev.bar[4] = 0; /* bar4 & 0xFFFC = 0 -> BAR4 invalid */
   ata_init();           /* calls init_dma internally */
   assert_false(channels[0].dma_ok);
   g_pci_found = false;
 }
 
-/* ata_init with PCI DMA: bar4 valid → DMA enabled (lines 736-758) */
+/* Bit 0 of BAR4 marks an I/O port, it is not part of the address */
 static void ata_init_dma_success(void **state)
 {
   (void)state;
   g_pci_found      = true;
-  g_pci_dev.bar[4] = 0xC001; /* I/O bar: bar4 & 0xFFFC = 0xC000 */
-  ata_init(); /* calls init_dma, pmm_alloc returns static buf → dma_ok */
-  /* Just verify no crash; dma_ok depends on pmm_alloc succeeding */
-  g_pci_found = false;
+  g_pci_dev.bar[4] = 0xC001;
+  ata_init();
+  assert_true(channels[0].dma_ok);
+  assert_int_equal(channels[0].bmi, 0xC000);
+  assert_int_equal(channels[1].bmi, 0xC008);
 }
 
-/* dma_transfer: count > DMA_MAX_SECTORS → -EINVAL */
+/* dma_transfer: count > DMA_MAX_SECTORS -> -EINVAL */
 static void dma_transfer_too_many_sectors(void **state)
 {
   (void)state;
@@ -693,7 +686,7 @@ static void dma_transfer_too_many_sectors(void **state)
   drives[0].dma      = false;
 }
 
-/* dma_transfer: bounce_virt == NULL → -ENOMEM */
+/* dma_transfer: bounce_virt == NULL -> -ENOMEM */
 static void dma_transfer_no_bounce_enomem(void **state)
 {
   (void)state;
@@ -709,13 +702,12 @@ static void dma_transfer_no_bounce_enomem(void **state)
   drives[0].dma      = false;
 }
 
-/* dma_transfer: full success path (setup_prdt + wait_irq + copy) */
+/* Without a process, the end of the transfer is polled */
 static void dma_transfer_success_read(void **state)
 {
   (void)state;
-  /* Set up DMA: enable dma_ok and provide bounce buffer */
   static u8  fake_bounce[65536];
-  static u64 fake_prdt[2]; /* PRDT buffer */
+  static u64 fake_prdt[2];
   channels[0].dma_ok    = true;
   channels[0].bmi       = 0x10;
   channels[0].prdt      = (void *)fake_prdt;
@@ -723,21 +715,17 @@ static void dma_transfer_success_read(void **state)
   bounce_virt[0]        = fake_bounce;
   bounce_phys[0]        = 0x2000;
   drives[0].dma         = true;
+  memset(fake_bounce, 0x5A, sizeof(fake_bounce));
 
-  ata_status = 0x40;  /* READY, no BSY for wait_irq polling */
-  g_has_proc = false; /* use polling path */
+  u8 buf[512] = {0};
+  assert_int_equal(dma_transfer(&drives[0], 0, 1, buf, false), 0);
+  assert_memory_equal(buf, fake_bounce, sizeof(buf));
 
-  u8  buf[512] = {0};
-  i64 r        = dma_transfer(&drives[0], 0, 1, buf, false);
-  /* With no BSY and no ERR, should return 0 */
-  assert_true(r == 0 || r == -EIO); /* may get EIO if BMI_STATUS_ERR set */
-
-  channels[0].dma_ok = false;
-  drives[0].dma      = false;
-  bounce_virt[0]     = NULL;
+  drives[0].dma  = false;
+  bounce_virt[0] = NULL;
 }
 
-/* ata_read + ata_write using DMA path */
+/* With a process, both directions go through the bounce buffer */
 static void ata_read_write_with_dma(void **state)
 {
   (void)state;
@@ -750,19 +738,23 @@ static void ata_read_write_with_dma(void **state)
   bounce_virt[0]        = fake_bounce;
   bounce_phys[0]        = 0x2000;
   drives[0].dma         = true;
-  g_has_proc = true; /* use proc path → do_schedule_irq_sim clears PENDING */
+  g_has_proc            = true;
+  memset(fake_bounce, 0x5A, sizeof(fake_bounce));
 
   u8 rbuf[512] = {0};
-  ata_read(0, 0, 1, rbuf);  /* exercises ata_read_raw DMA path */
-  ata_write(0, 0, 1, rbuf); /* exercises ata_write DMA path */
+  assert_int_equal(ata_read(0, 0, 1, rbuf), 0);
+  assert_memory_equal(rbuf, fake_bounce, sizeof(rbuf));
 
-  channels[0].dma_ok = false;
-  drives[0].dma      = false;
-  bounce_virt[0]     = NULL;
-  g_has_proc         = false;
+  u8 wbuf[512];
+  memset(wbuf, 0xA5, sizeof(wbuf));
+  assert_int_equal(ata_write(0, 0, 1, wbuf), 0);
+  assert_memory_equal(fake_bounce, wbuf, sizeof(wbuf));
+
+  drives[0].dma  = false;
+  bounce_virt[0] = NULL;
 }
 
-/* wait_irq with proc: deadline exceeded → ETIMEDOUT (lines 271-276) */
+/* wait_irq with proc: deadline exceeded -> ETIMEDOUT */
 static void wait_irq_with_proc_deadline_timeout(void **state)
 {
   (void)state;
@@ -780,41 +772,21 @@ static void wait_irq_with_proc_deadline_timeout(void **state)
   g_ticks            = 0;
 }
 
-/* ata_identify_drive: secondary channel (0xFF status) → drive not present */
-static void ata_identify_status_zero_not_present(void **state)
-{
-  (void)state;
-  /* The secondary channel returns 0xFF from alt_status, which means BSY bit
-   * is set — poll_bsy sees BSY and returns early → drive not identified.
-   * ata_get_drive(2) returns NULL because drive 2 is not present.
-   * Just verify ata_init ran without crashing and drive 1 (secondary master)
-   * was properly processed. */
-  ata_drive_t *d0 = ata_get_drive(0);
-  assert_non_null(d0);
-  assert_true(d0->present);
-  /* Drive 1 may not be present depending on stub responses — no crash = success
-   */
-  (void)ata_get_drive(1);
-}
-
-/* ata_identify_drive: ATAPI signature → marks atapi=true */
+/* A CD drive is recognized by its signature and refused by ata_read */
 static void ata_identify_atapi_detected(void **state)
 {
   (void)state;
-  /* We need to simulate an ATAPI response: LBA1=0x14, LBA2=0xEB.
-   * Override inb to return these bytes for the ATAPI check ports during
-   * re-identification. Directly set up a drive slot and call ata_identify. */
-  /* The cleanest approach: call ata_identify_drive directly on a channel
-   * where we've set up the right inb responses. We use drive slot 0. */
-  /* First, make identify return status=0x40 (no BSY) and DRQ after command */
-  /* Set LBA1/LBA2 to ATAPI signature by temporarily overriding drives[0] */
-  /* Since we can't change inb per-register easily, we test via init path
-   * by checking that an existing non-ATAPI drive is NOT marked atapi */
-  ata_drive_t *d = ata_get_drive(0);
-  assert_false(d->atapi); /* standard ATA, not ATAPI */
+  assert_false(drives[0].atapi);
+  g_atapi = true;
+  ata_init();
+  assert_true(drives[0].atapi);
+
+  u8 buf[512];
+  assert_int_equal(ata_read(0, 0, 1, buf), -ENODEV);
+  drives[0].atapi = false;
 }
 
-/* wait_irq: no proc, status without BSY → returns 0 immediately */
+/* wait_irq: no proc, status without BSY -> returns 0 immediately */
 static void wait_irq_no_proc_ready(void **state)
 {
   (void)state;
@@ -828,7 +800,7 @@ static void wait_irq_no_proc_ready(void **state)
   assert_int_equal(r, 0);
 }
 
-/* wait_irq: no proc, ERR bit set → returns -EIO */
+/* wait_irq: no proc, ERR bit set -> returns -EIO */
 static void wait_irq_no_proc_error(void **state)
 {
   (void)state;
@@ -841,20 +813,20 @@ static void wait_irq_no_proc_error(void **state)
   ata_status = 0x40;
 }
 
-/* wait_irq: no proc, BSY always set → ETIMEDOUT */
+/* wait_irq: no proc, BSY always set -> ETIMEDOUT */
 static void wait_irq_no_proc_timeout(void **state)
 {
   (void)state;
   g_has_proc         = false;
   channels[0].waiter = NULL;
   channels[0].state  = ATA_STATE_PENDING;
-  ata_status         = 0x40 | 0x80; /* READY | BSY — never clears */
+  ata_status         = 0x40 | 0x80; /* READY | BSY - never clears */
   i64 r              = wait_irq(&channels[0]);
   assert_int_equal(r, -ETIMEDOUT);
   ata_status = 0x40;
 }
 
-/* ata_irq: with dma_ok=true → reads BMI_STATUS */
+/* ata_irq: with dma_ok=true -> reads BMI_STATUS */
 static void ata_irq_with_dma_ok(void **state)
 {
   (void)state;
@@ -901,33 +873,30 @@ static void pio_write_lba48_path(void **state)
   drives[0].sectors = 1000; /* restore */
 }
 
-/* ata_read_raw: DMA path is skipped when dma_ok=false; verify PIO fallback */
-static void ata_read_raw_dma_path(void **state)
+/* The drive supports DMA but its channel does not */
+static void ata_read_falls_back_to_pio(void **state)
 {
   (void)state;
-  /* With dma_ok=false and proc present, ata_read_raw falls back to pio_read */
-  g_has_proc         = true;
-  channels[0].dma_ok = false;
-  drives[0].dma      = true; /* drive supports DMA but channel doesn't */
-  u8  buf[512]       = {0};
-  i64 r              = ata_read(0, 0, 1, buf);
-  assert_int_equal(r, 0);
+  g_has_proc    = true;
+  drives[0].dma = true;
+  u8 buf[512]   = {0};
+  assert_int_equal(ata_read(0, 0, 1, buf), 0);
   drives[0].dma = false;
-  g_has_proc    = false;
 }
 
-/* cache: partial block at end-of-disk zeroes tail (lines 629-630) */
 static void cache_partial_block_zeroes_tail(void **state)
 {
   (void)state;
-  /* Drive 0 has 1000 sectors; CACHE_BLOCK_SECTORS is likely 8.
-   * Read sector 997 → block_lba=992, block_size=8 but 992+8=1000 exact.
-   * Read sector 999 to trigger the partial-block path. */
-  drives[0].sectors = 995; /* truncate to 995 so block at 992 is partial */
-  u8  buf[512]      = {0};
-  i64 r             = ata_read(0, 992, 1, buf);
-  assert_int_equal(r, 0);
-  drives[0].sectors = 1000; /* restore */
+  drives[0].sectors = 995; /* the block at 992 has 3 sectors left */
+  memset(g_ata_cache[0].data, 0xFF, CACHE_BLOCK_BYTES);
+  u8 buf[512];
+  assert_int_equal(ata_read(0, 992, 1, buf), 0);
+
+  const ata_cache_entry_t *e = cache_lookup(0, 992);
+  assert_non_null(e);
+  for(u32 i = 3 * 512; i < CACHE_BLOCK_BYTES; i++)
+    assert_int_equal(e->data[i], 0);
+  drives[0].sectors = 1000;
 }
 
 int main(void)
@@ -980,9 +949,8 @@ int main(void)
       cmocka_unit_test_setup(ata_write_with_proc, setup),
       /* LBA48 path */
       cmocka_unit_test_setup(ata_read_lba48_path, setup),
-      /* additional coverage */
       cmocka_unit_test_setup(ata_write_pio_drq_fail, setup),
-      cmocka_unit_test_setup(channel_acquire_non_blocking, setup),
+      cmocka_unit_test_setup(channel_released_after_read, setup),
       cmocka_unit_test_setup(ata_read_partial_block_at_eof, setup),
       /* DMA / ata_init_dma paths */
       cmocka_unit_test_setup(ata_init_dma_bar4_zero_disabled, setup),
@@ -993,8 +961,6 @@ int main(void)
       cmocka_unit_test_setup(ata_read_write_with_dma, setup),
       /* wait_irq with proc deadline paths */
       cmocka_unit_test_setup(wait_irq_with_proc_deadline_timeout, setup),
-      /* new coverage */
-      cmocka_unit_test_setup(ata_identify_status_zero_not_present, setup),
       cmocka_unit_test_setup(ata_identify_atapi_detected, setup),
       cmocka_unit_test_setup(wait_irq_no_proc_ready, setup),
       cmocka_unit_test_setup(wait_irq_no_proc_error, setup),
@@ -1003,7 +969,7 @@ int main(void)
       cmocka_unit_test_setup(ata_irq_primary_calls_channel0, setup),
       cmocka_unit_test_setup(ata_irq_secondary_calls_channel1, setup),
       cmocka_unit_test_setup(pio_write_lba48_path, setup),
-      cmocka_unit_test_setup(ata_read_raw_dma_path, setup),
+      cmocka_unit_test_setup(ata_read_falls_back_to_pio, setup),
       cmocka_unit_test_setup(cache_partial_block_zeroes_tail, setup),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
