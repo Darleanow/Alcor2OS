@@ -173,13 +173,13 @@ jobs:
 
     steps:
       - name: Download coverage HTML
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: coverage-html-${{ github.sha }}
           path: site/coverage
 
       - name: Download Doxygen HTML
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v7
         with:
           name: doxygen-html-${{ github.sha }}
           path: site/docs
