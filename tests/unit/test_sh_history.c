@@ -25,7 +25,7 @@ static void test_hist_push_duplicate_skipped(void **state)
   int before = sh_hist_count();
   sh_hist_push("pwd_unique_dedup");
   sh_hist_push("pwd_unique_dedup");
-  /* second push of the same line is skipped — count grows by exactly 1 */
+  /* second push of the same line is skipped - count grows by exactly 1 */
   assert_int_equal(sh_hist_count(), before + 1);
 }
 

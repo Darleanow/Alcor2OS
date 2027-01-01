@@ -225,7 +225,8 @@ static void test_expand_nested_cmd_sub(void **state)
 static void test_expand_cmd_sub_pipe_fail(void **state)
 {
   (void)state;
-  /* pipe() fails → run_substitution returns NULL → expand_word returns NULL */
+  /* pipe() fails -> run_substitution returns NULL -> expand_word returns NULL
+   */
   will_return(mock_pipe, 0);
   will_return(mock_pipe, 0);
   will_return(mock_pipe, -1); /* pipe() fails */
@@ -237,18 +238,21 @@ static void test_expand_cmd_sub_pipe_fail(void **state)
 static void test_expand_cmd_sub_fork_child_path(void **state)
 {
   (void)state;
-  /* fork=0: child does close(pipefd[0]), dup2(pipefd[1],1), close(pipefd[1]),
-   * then vega_run, then _exit → longjmp. mock_close is a no-op, need dup2. */
+  mock_reset();
   will_return(mock_pipe, 30);
   will_return(mock_pipe, 31);
   will_return(mock_pipe, 0);
   will_return(mock_fork, 0);
-  will_return(mock_dup2, 0); /* dup2(pipefd[1], 1) in child */
-  will_return(vega_run, 0);
+  will_return(mock_dup2, 0);
+  will_return(vega_run, 5);
 
-  if(setjmp(mock_exit_jmp) == 0)
-    (void)expand_word("$(echo hi)");
-  /* child longjmped out — test passes if no crash */
+  if(setjmp(mock_exit_jmp) == 0) {
+    expand_word("$(echo hi)");
+    fail_msg("the child returned");
+  }
+  assert_int_equal(mock_exit_status, 5);
+  assert_int_equal(mock_dup2_calls[0][0], 31);
+  assert_int_equal(mock_dup2_calls[0][1], 1);
 }
 
 static void test_expand_setvar_max_vars(void **state)
@@ -267,7 +271,7 @@ static void test_expand_setvar_max_vars(void **state)
 static void test_expand_word_with_brace_pid(void **state)
 {
   (void)state;
-  /* {$} interpolation inside a word → expand_brace with '$' special var */
+  /* {$} interpolation inside a word -> expand_brace with '$' special var */
   char *r = expand_word("pid={$}");
   assert_non_null(r);
   assert_true(strlen(r) > 4);
@@ -291,7 +295,7 @@ static void test_expand_cmd_sub_fork_fail(void **state)
   will_return(mock_pipe, 40);
   will_return(mock_pipe, 41);
   will_return(mock_pipe, 0);
-  will_return(mock_fork, -1); /* fork fails → NULL returned */
+  will_return(mock_fork, -1); /* fork fails -> NULL returned */
 
   char *r = expand_word("$(echo hi)");
   assert_null(r);
@@ -319,7 +323,7 @@ static void test_expand_cmd_sub_trailing_newlines_stripped(void **state)
 static void test_expand_dollar_sign_followed_by_digit(void **state)
 {
   (void)state;
-  /* $1 is not a name_start char (digit) → emit '$' literally, not consumed */
+  /* $1 is not a name_start char (digit) -> emit '$' literally, not consumed */
   char *r = expand_word("$1abc");
   assert_non_null(r);
   /* '$' emitted literally, then '1abc' as literal chars */
@@ -330,7 +334,7 @@ static void test_expand_dollar_sign_followed_by_digit(void **state)
 static void test_expand_brace_long_name_capped(void **state)
 {
   (void)state;
-  /* {NAME} where NAME >= NAME_MAX (64) chars — nlen capped */
+  /* {NAME} where NAME >= NAME_MAX (64) chars - nlen capped */
   char word[80 + 4];
   word[0] = '{';
   for(int i = 1; i <= 70; i++)
@@ -346,7 +350,7 @@ static void test_expand_brace_long_name_capped(void **state)
 static void test_expand_dollar_brace_long_name_capped(void **state)
 {
   (void)state;
-  /* ${NAME} where NAME >= NAME_MAX — nlen capped */
+  /* ${NAME} where NAME >= NAME_MAX - nlen capped */
   char word[80 + 4];
   word[0] = '$';
   word[1] = '{';
@@ -363,7 +367,7 @@ static void test_expand_dollar_brace_long_name_capped(void **state)
 static void test_expand_dollar_name_long_capped(void **state)
 {
   (void)state;
-  /* $NAME where NAME >= NAME_MAX — nlen capped in expand_one */
+  /* $NAME where NAME >= NAME_MAX - nlen capped in expand_one */
   char word[80];
   word[0] = '$';
   for(int i = 1; i <= 70; i++)
@@ -386,7 +390,7 @@ static void test_expand_pid_buf_lazy_second_call(void **state)
   free(r2);
 }
 
-/* buf_append: value large enough to trigger capacity doubling (line 109) */
+/* buf_append: value large enough to trigger capacity doubling */
 static void test_expand_var_long_value_triggers_realloc(void **state)
 {
   (void)state;
@@ -442,7 +446,6 @@ int main(void)
       cmocka_unit_test(test_expand_dollar_brace_long_name_capped),
       cmocka_unit_test(test_expand_dollar_name_long_capped),
       cmocka_unit_test(test_expand_pid_buf_lazy_second_call),
-      /* new coverage */
       cmocka_unit_test(test_expand_var_long_value_triggers_realloc),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);

@@ -35,6 +35,17 @@ static ast_t *make_builtin_cmd(const char *name)
   return n;
 }
 
+/* Run @p n until the forked child, or the shell itself, exits. */
+static int exit_status_of(ast_t *n)
+{
+  mock_reset();
+  if(setjmp(mock_exit_jmp) == 0) {
+    vega_exec(n);
+    fail_msg("vega_exec returned");
+  }
+  return mock_exit_status;
+}
+
 static void setup_builtin_call(int retcode)
 {
   will_return(mock_is_builtin, true);
@@ -118,7 +129,7 @@ static void test_exec_cmd_external_parent_wait(void **state)
   free(argv[0]);
 }
 
-static void test_exec_cmd_external_success(void **state)
+static void test_exec_cmd_execve_fails(void **state)
 {
   (void)state;
   char *argv[] = {strdup("/bin/true"), NULL};
@@ -126,8 +137,8 @@ static void test_exec_cmd_external_success(void **state)
   will_return(mock_is_builtin, false);
   will_return(mock_fork, 0);
   will_return(mock_execve, -1);
-  if(setjmp(mock_exit_jmp) == 0)
-    vega_exec(&n);
+  assert_int_equal(exit_status_of(&n), 127);
+  assert_string_equal(mock_exec_path, "/bin/true");
   free(argv[0]);
 }
 
@@ -147,13 +158,12 @@ static void test_exec_cmd_not_found(void **state)
 static void test_exec_cmd_found_via_path_search(void **state)
 {
   (void)state;
-  /* bare name → PATH search; stat succeeds on first dir → return 1 (line 216)
-   */
+  /* bare name -> PATH search; stat succeeds on first dir -> return 1 */
   char *argv[] = {strdup("mybin"), NULL};
   ast_t n      = make_cmd(argv, 1);
 
   will_return(mock_is_builtin, false);
-  will_return(mock_stat, 0); /* /init/mybin stat ok → found */
+  will_return(mock_stat, 0); /* /init/mybin stat ok -> found */
 
   will_return(mock_fork, 77);
   will_return(mock_waitpid, 0);
@@ -166,7 +176,7 @@ static void test_exec_cmd_found_via_path_search(void **state)
 static void test_exec_stage_cmd_redir_fail_in_child(void **state)
 {
   (void)state;
-  /* exec_stage_in_child: apply_redirs fails → _exit(1) (line 413)
+  /* exec_stage_in_child: apply_redirs fails -> _exit(1)
    * Use absolute path so resolve_path skips PATH and is_builtin is
    * still called (fntab_get returns NULL for "/bin/echo_redir_test") */
   char   *target = strdup("/no/such/path");
@@ -185,10 +195,9 @@ static void test_exec_stage_cmd_redir_fail_in_child(void **state)
 
   will_return(mock_fork, 0);
   /* apply_redirs is called before fntab/is_builtin in exec_stage_in_child */
-  will_return(mock_open, -1); /* REDIR_OUT open fails → _exit(1) */
+  will_return(mock_open, -1); /* REDIR_OUT open fails -> _exit(1) */
 
-  if(setjmp(mock_exit_jmp) == 0)
-    vega_exec(&n);
+  assert_int_equal(exit_status_of(&n), 1);
 
   free(stage->u.cmd.argv[0]);
   free(stage->u.cmd.argv);
@@ -200,7 +209,7 @@ static void test_exec_stage_cmd_redir_fail_in_child(void **state)
 static void test_exec_pipeline_middle_stage_child(void **state)
 {
   (void)state;
-  /* 3-stage pipeline: stage 1 is child → dup2(pipe[0][0],0) +
+  /* 3-stage pipeline: stage 1 is child -> dup2(pipe[0][0],0) +
    * dup2(pipe[1][1],1) */
   ast_t  *s1 = make_builtin_cmd("echo");
   ast_t  *s2 = make_builtin_cmd("cat");
@@ -225,15 +234,19 @@ static void test_exec_pipeline_middle_stage_child(void **state)
 
   /* stage 0: parent */
   will_return(mock_fork, 10);
-  /* stage 1: child → dup2 in AND out, then exec_stage_in_child → _exit */
+  /* stage 1: child -> dup2 in AND out, then exec_stage_in_child -> _exit */
   will_return(mock_fork, 0);
   will_return(mock_dup2, 0); /* dup2(pipes[0][0], 0) */
   will_return(mock_dup2, 0); /* dup2(pipes[1][1], 1) */
   will_return(mock_is_builtin, true);
-  will_return(mock_run_builtin, 0);
+  will_return(mock_run_builtin, 7);
 
-  if(setjmp(mock_exit_jmp) == 0)
-    vega_exec(&n);
+  assert_int_equal(exit_status_of(&n), 7);
+  assert_int_equal(mock_dup2_count, 2);
+  assert_int_equal(mock_dup2_calls[0][0], 5);
+  assert_int_equal(mock_dup2_calls[0][1], 0);
+  assert_int_equal(mock_dup2_calls[1][0], 8);
+  assert_int_equal(mock_dup2_calls[1][1], 1);
 
   free(s1->u.cmd.argv[0]);
   free(s1->u.cmd.argv);
@@ -781,7 +794,7 @@ static void test_exec_cmd_builtin_heredoc(void **state)
 static void test_exec_while_one_iteration(void **state)
 {
   (void)state;
-  /* cond succeeds once then fails → body runs once */
+  /* cond succeeds once then fails -> body runs once */
   ast_t *cond     = make_builtin_cmd("cond");
   ast_t *body     = make_let_node("WHILE1", "ran");
   ast_t  n        = {0};
@@ -789,9 +802,9 @@ static void test_exec_while_one_iteration(void **state)
   n.u.while_.cond = cond;
   n.u.while_.body = body;
 
-  /* first call to cond: success (0) → body runs */
+  /* first call to cond: success (0) -> body runs */
   setup_builtin_call(0);
-  /* second call to cond: fail (1) → loop exits */
+  /* second call to cond: fail (1) -> loop exits */
   setup_builtin_call(1);
 
   int rc = vega_exec(&n);
@@ -808,7 +821,7 @@ static void test_exec_while_one_iteration(void **state)
 static void test_exec_pipeline_too_long(void **state)
 {
   (void)state;
-  /* N > MAX_PIPE_STAGES (16) → returns 1 with error message */
+  /* N > MAX_PIPE_STAGES (16) -> returns 1 with error message */
   int     N      = 17;
   ast_t **stages = calloc(N, sizeof(ast_t *));
   for(int i = 0; i < N; i++)
@@ -873,10 +886,11 @@ static void test_exec_builtin_with_redir_saved_in_negative(void **state)
   will_return(mock_open, 3);
   will_return(mock_dup2, 0);
   will_return(mock_run_builtin, 0);
-  /* restore: close(0) and close(1) instead of dup2 */
-
+  mock_reset();
   int rc = vega_exec(n);
   assert_int_equal(rc, 0);
+  assert_true(mock_closed & 1);
+  assert_true(mock_closed & 2);
   free(n->u.cmd.argv[0]);
   free(n->u.cmd.argv);
   free(n);
@@ -886,7 +900,7 @@ static void test_exec_builtin_with_redir_saved_in_negative(void **state)
 static void test_exec_fork_fail(void **state)
 {
   (void)state;
-  /* fork < 0 → run_external returns -1 → exec_cmd returns -1 but writes
+  /* fork < 0 -> run_external returns -1 -> exec_cmd returns -1 but writes
    * "command not found" so rc is 127 */
   char *argv[] = {strdup("/bin/echo"), NULL};
   ast_t n      = make_cmd(argv, 1);
@@ -895,7 +909,8 @@ static void test_exec_fork_fail(void **state)
   will_return(mock_fork, -1);
 
   int rc = vega_exec(&n);
-  /* run_external returns -1 → exec_cmd detects ret < 0 → prints error → 127 */
+  /* run_external returns -1 -> exec_cmd detects ret < 0 -> prints error -> 127
+   */
   assert_int_equal(rc, 127);
   free(argv[0]);
 }
@@ -913,7 +928,7 @@ static void test_exec_waitpid_fail(void **state)
   will_return(mock_waitpid, 0); /* *status = 0 */
   will_return(
       mock_waitpid, -1
-  ); /* return value < 0 → run_external returns -1 */
+  ); /* return value < 0 -> run_external returns -1 */
 
   int rc = vega_exec(&n);
   assert_int_equal(rc, 127);
@@ -931,7 +946,7 @@ static void test_exec_default_ast_kind(void **state)
 static void test_exec_redir_default_kind(void **state)
 {
   (void)state;
-  /* REDIR kind not in switch (e.g. out-of-range) → default → return -1 */
+  /* REDIR kind not in switch (e.g. out-of-range) -> default -> return -1 */
   char   *target  = strdup("dummy");
   redir_t r       = {(redir_kind_t)99, target, NULL};
   ast_t  *n       = make_builtin_cmd("echo");
@@ -940,7 +955,7 @@ static void test_exec_redir_default_kind(void **state)
   will_return(mock_is_builtin, true);
   will_return(mock_dup, 10);
   will_return(mock_dup, 11);
-  /* apply_one_redir hits default → frees target → returns -1 */
+  /* apply_one_redir hits default -> frees target -> returns -1 */
   will_return(mock_dup2, 0);
   will_return(mock_dup2, 0);
 
@@ -955,7 +970,7 @@ static void test_exec_redir_default_kind(void **state)
 static void test_exec_redir_dup2_fail(void **state)
 {
   (void)state;
-  /* dup2(fd, dest_fd) fails → apply_one_redir returns -1 */
+  /* dup2(fd, dest_fd) fails -> apply_one_redir returns -1 */
   char   *target  = strdup("/tmp/out.txt");
   redir_t r       = {REDIR_OUT, target, NULL};
   ast_t  *n       = make_builtin_cmd("echo");
@@ -1014,12 +1029,12 @@ static void test_exec_fn_with_redir(void **state)
 {
   (void)state;
   /* Overwrite an existing slot ("myfn" registered earlier) so the table
-   * is not full when we get here — use a name we know exists */
+   * is not full when we get here - use a name we know exists */
   ast_t *body = make_let_node("FN_REDIR_OUT", "yes");
   char  *name = strdup("myfn"); /* registered in test_exec_fn_register */
   int    ok   = fntab_set(name, NULL, 0, body);
   if(ok != 0) {
-    /* Table unexpectedly full — skip rather than mislead */
+    /* Table unexpectedly full - skip rather than mislead */
     free(name);
     free(body->u.let_.name);
     free(body->u.let_.value);
@@ -1060,7 +1075,7 @@ static void test_exec_fn_with_redir(void **state)
 static void test_exec_for_body_null(void **state)
 {
   (void)state;
-  /* for loop with NULL body — still iterates, just does nothing per word */
+  /* for loop with NULL body - still iterates, just does nothing per word */
   char **words = malloc(2 * sizeof(char *));
   words[0]     = strdup("a");
   words[1]     = strdup("b");
@@ -1085,7 +1100,7 @@ static void test_exec_for_body_null(void **state)
 static void test_exec_let_setvar_fail(void **state)
 {
   (void)state;
-  /* Fill MAX_VARS so vega_setvar fails → AST_LET returns status=1 */
+  /* Fill MAX_VARS so vega_setvar fails -> AST_LET returns status=1 */
   for(int i = 0; i < 32; i++) {
     char name[16];
     snprintf(name, sizeof(name), "LV%d", i);
@@ -1107,7 +1122,7 @@ static void test_exec_let_setvar_fail(void **state)
 static void test_exec_fail_fast(void **state)
 {
   (void)state;
-  /* fail_fast=1 + ret!=0 → copies name, writes message, calls exit(ret) */
+  /* fail_fast=1 + ret!=0 -> copies name, writes message, calls exit(ret) */
   char *argv_arr[]  = {strdup("/bin/false"), NULL};
   ast_t n           = make_cmd(argv_arr, 1);
   n.u.cmd.fail_fast = 1;
@@ -1117,16 +1132,15 @@ static void test_exec_fail_fast(void **state)
   will_return(mock_waitpid, 1 << 8); /* exit code 1 */
   will_return(mock_waitpid, 33);
 
-  if(setjmp(mock_exit_jmp) == 0)
-    vega_exec(&n);
-  /* longjmped out via exit(ret) — test passes if no crash */
+  assert_int_equal(exit_status_of(&n), 1);
+  assert_non_null(strstr(mock_written, "/bin/false!' failed\n"));
   free(argv_arr[0]);
 }
 
 static void test_exec_pipeline_fork_fail(void **state)
 {
   (void)state;
-  /* fork fails on second stage — pipeline cleans up pipes and returns 1 */
+  /* fork fails on second stage - pipeline cleans up pipes and returns 1 */
   ast_t  *s1 = make_builtin_cmd("echo");
   ast_t  *s2 = make_builtin_cmd("cat");
 
@@ -1143,9 +1157,9 @@ static void test_exec_pipeline_fork_fail(void **state)
   will_return(mock_pipe, 6);
   will_return(mock_pipe, 0);
 
-  /* stage 0 fork succeeds → parent */
+  /* stage 0 fork succeeds -> parent */
   will_return(mock_fork, 10);
-  /* stage 1 fork fails → pipeline returns 1 immediately, no waitpid */
+  /* stage 1 fork fails -> pipeline returns 1 immediately, no waitpid */
   will_return(mock_fork, -1);
 
   int rc = vega_exec(&n);
@@ -1165,7 +1179,7 @@ static void test_exec_stage_in_child_non_cmd(void **state)
   (void)state;
   /* Pipeline stage that is a non-CMD node (e.g. AST_LET) runs via vega_exec
    * inside the child process, then _exit */
-  ast_t  *let_stage = make_let_node("STAGE_VAR", "set");
+  ast_t  *let_stage = make_let_node("LETVAR", "set");
 
   ast_t **stages = malloc(sizeof(ast_t *));
   stages[0]      = let_stage;
@@ -1175,12 +1189,10 @@ static void test_exec_stage_in_child_non_cmd(void **state)
   n.u.pipeline.stages = stages;
   n.u.pipeline.n      = 1;
 
-  /* fork → child (pid=0) → exec_stage_in_child for non-CMD → vega_exec →
-   * AST_LET sets var → _exit(0) → longjmp */
   will_return(mock_fork, 0);
 
-  if(setjmp(mock_exit_jmp) == 0)
-    vega_exec(&n);
+  assert_int_equal(exit_status_of(&n), 0);
+  assert_string_equal(expand_getvar("LETVAR"), "set");
 
   free(let_stage->u.let_.name);
   free(let_stage->u.let_.value);
@@ -1191,7 +1203,7 @@ static void test_exec_stage_in_child_non_cmd(void **state)
 static void test_exec_stage_cmd_zero_argc_in_child(void **state)
 {
   (void)state;
-  /* exec_stage_in_child with AST_CMD argc==0 → _exit(0) */
+  /* exec_stage_in_child with AST_CMD argc==0 -> _exit(0) */
   ast_t *stage      = calloc(1, sizeof(ast_t));
   stage->kind       = AST_CMD;
   stage->u.cmd.argv = NULL;
@@ -1207,8 +1219,7 @@ static void test_exec_stage_cmd_zero_argc_in_child(void **state)
 
   will_return(mock_fork, 0);
 
-  if(setjmp(mock_exit_jmp) == 0)
-    vega_exec(&n);
+  assert_int_equal(exit_status_of(&n), 0);
 
   free(stage);
   free(stages);
@@ -1217,7 +1228,7 @@ static void test_exec_stage_cmd_zero_argc_in_child(void **state)
 static void test_exec_stage_cmd_builtin_in_child(void **state)
 {
   (void)state;
-  /* exec_stage_in_child: builtin command → run_builtin → _exit */
+  /* exec_stage_in_child: builtin command -> run_builtin -> _exit */
   ast_t  *stage  = make_builtin_cmd("cd");
   ast_t **stages = malloc(sizeof(ast_t *));
   stages[0]      = stage;
@@ -1229,10 +1240,9 @@ static void test_exec_stage_cmd_builtin_in_child(void **state)
 
   will_return(mock_fork, 0);
   will_return(mock_is_builtin, true);
-  will_return(mock_run_builtin, 0);
+  will_return(mock_run_builtin, 3);
 
-  if(setjmp(mock_exit_jmp) == 0)
-    vega_exec(&n);
+  assert_int_equal(exit_status_of(&n), 3);
 
   free(stage->u.cmd.argv[0]);
   free(stage->u.cmd.argv);
@@ -1243,7 +1253,7 @@ static void test_exec_stage_cmd_builtin_in_child(void **state)
 static void test_exec_stage_cmd_fn_in_child(void **state)
 {
   (void)state;
-  /* exec_stage_in_child: fn lookup succeeds → call_function → _exit(rc)
+  /* exec_stage_in_child: fn lookup succeeds -> call_function -> _exit(rc)
    * "fn0" is always in the table after test_exec_fn_table_full fills it */
   ast_t  *stage  = make_builtin_cmd("fn0");
   ast_t **stages = malloc(sizeof(ast_t *));
@@ -1255,10 +1265,10 @@ static void test_exec_stage_cmd_fn_in_child(void **state)
   n.u.pipeline.n      = 1;
 
   will_return(mock_fork, 0);
-  /* fn0 is found in fntab → call_function → _exit(0) — no is_builtin call */
+  /* fn0 is found in fntab -> call_function -> _exit(0) - no is_builtin call */
 
-  if(setjmp(mock_exit_jmp) == 0)
-    vega_exec(&n);
+  assert_int_equal(exit_status_of(&n), 0);
+  assert_string_equal(expand_getvar("X"), "y");
 
   free(stage->u.cmd.argv[0]);
   free(stage->u.cmd.argv);
@@ -1269,7 +1279,8 @@ static void test_exec_stage_cmd_fn_in_child(void **state)
 static void test_exec_stage_cmd_not_found_in_child(void **state)
 {
   (void)state;
-  /* exec_stage_in_child: no fn, not builtin, resolve_path fails → _exit(127) */
+  /* exec_stage_in_child: no fn, not builtin, resolve_path fails -> _exit(127)
+   */
   ast_t  *stage  = make_builtin_cmd("no_such_cmd_xyz");
   ast_t **stages = malloc(sizeof(ast_t *));
   stages[0]      = stage;
@@ -1285,8 +1296,8 @@ static void test_exec_stage_cmd_not_found_in_child(void **state)
   will_return(mock_stat, -1);
   will_return(mock_stat, -1);
 
-  if(setjmp(mock_exit_jmp) == 0)
-    vega_exec(&n);
+  assert_int_equal(exit_status_of(&n), 127);
+  assert_string_equal(mock_written, "no_such_cmd_xyz: command not found\n");
 
   free(stage->u.cmd.argv[0]);
   free(stage->u.cmd.argv);
@@ -1297,8 +1308,8 @@ static void test_exec_stage_cmd_not_found_in_child(void **state)
 static void test_exec_stage_cmd_external_in_child(void **state)
 {
   (void)state;
-  /* exec_stage_in_child: resolve_path succeeds → child_argv0 → execve → _exit
-   */
+  /* exec_stage_in_child: resolve_path succeeds -> child_argv0 -> execve ->
+   * _exit */
   ast_t  *stage  = make_builtin_cmd("/bin/echo");
   ast_t **stages = malloc(sizeof(ast_t *));
   stages[0]      = stage;
@@ -1312,8 +1323,8 @@ static void test_exec_stage_cmd_external_in_child(void **state)
   will_return(mock_is_builtin, false);
   will_return(mock_execve, -1);
 
-  if(setjmp(mock_exit_jmp) == 0)
-    vega_exec(&n);
+  assert_int_equal(exit_status_of(&n), 127);
+  assert_string_equal(mock_exec_path, "/bin/echo");
 
   free(stage->u.cmd.argv[0]);
   free(stage->u.cmd.argv);
@@ -1321,36 +1332,10 @@ static void test_exec_stage_cmd_external_in_child(void **state)
   free(stages);
 }
 
-static void test_exec_builtin_redir_dup_returns_neg1(void **state)
-{
-  (void)state;
-  /* run_in_process_redirected: dup(0)=-1 dup(1)=-1 → close(0) close(1) on
-   * restore */
-  char   *target  = strdup("/tmp/out.txt");
-  redir_t r       = {REDIR_OUT, target, NULL};
-  ast_t  *n       = make_builtin_cmd("echo");
-  n->u.cmd.redirs = &r;
-
-  will_return(mock_is_builtin, true);
-  will_return(mock_dup, -1); /* saved_in = -1 */
-  will_return(mock_dup, -1); /* saved_out = -1 */
-  will_return(mock_open, 3);
-  will_return(mock_dup2, 0);
-  will_return(mock_run_builtin, 0);
-  /* restore: close(0), close(1) instead of dup2 */
-
-  int rc = vega_exec(n);
-  assert_int_equal(rc, 0);
-  free(n->u.cmd.argv[0]);
-  free(n->u.cmd.argv);
-  free(n);
-  free(target);
-}
-
 static void test_exec_pipeline_second_pipe_fail(void **state)
 {
   (void)state;
-  /* 3-stage pipeline: first pipe succeeds, second fails → cleans up first */
+  /* 3-stage pipeline: first pipe succeeds, second fails -> cleans up first */
   ast_t  *s1 = make_builtin_cmd("echo");
   ast_t  *s2 = make_builtin_cmd("cat");
   ast_t  *s3 = make_builtin_cmd("wc");
@@ -1393,7 +1378,7 @@ static void test_exec_pipeline_child_fork_plumbing(void **state)
 {
   (void)state;
   /* 2-stage pipeline, second fork=0: child does dup2(pipe[0],0), then
-   * exec_stage_in_child → longjmp */
+   * exec_stage_in_child -> longjmp */
   ast_t  *s1 = make_builtin_cmd("echo");
   ast_t  *s2 = make_builtin_cmd("cat");
 
@@ -1412,14 +1397,16 @@ static void test_exec_pipeline_child_fork_plumbing(void **state)
 
   /* stage 0: parent */
   will_return(mock_fork, 10);
-  /* stage 1: child → plumbing dup2s then exec_stage_in_child → _exit */
+  /* stage 1: child -> plumbing dup2s then exec_stage_in_child -> _exit */
   will_return(mock_fork, 0);
   will_return(mock_dup2, 0); /* dup2(pipes[0][0], 0) */
   will_return(mock_is_builtin, true);
-  will_return(mock_run_builtin, 0);
+  will_return(mock_run_builtin, 7);
 
-  if(setjmp(mock_exit_jmp) == 0)
-    vega_exec(&n);
+  assert_int_equal(exit_status_of(&n), 7);
+  assert_int_equal(mock_dup2_count, 1);
+  assert_int_equal(mock_dup2_calls[0][0], 5);
+  assert_int_equal(mock_dup2_calls[0][1], 0);
 
   free(s1->u.cmd.argv[0]);
   free(s1->u.cmd.argv);
@@ -1433,7 +1420,7 @@ static void test_exec_pipeline_child_fork_plumbing(void **state)
 static void test_exec_apply_pipe_input_dup2_fail(void **state)
 {
   (void)state;
-  /* apply_pipe_input: dup2(pipefd[0], 0) fails → returns -1 */
+  /* apply_pipe_input: dup2(pipefd[0], 0) fails -> returns -1 */
   char   *content = strdup("text");
   redir_t r       = {REDIR_HERESTRING, content, NULL};
   ast_t  *n       = make_builtin_cmd("cat");
@@ -1459,7 +1446,7 @@ static void test_exec_apply_pipe_input_dup2_fail(void **state)
   free(content);
 }
 
-/* child_argv0_to_resolved_path: null argv → -1 */
+/* child_argv0_to_resolved_path: null argv -> -1 */
 static void test_child_argv0_null_args_returns_minus1(void **state)
 {
   (void)state;
@@ -1470,14 +1457,14 @@ static void test_child_argv0_null_args_returns_minus1(void **state)
   free(argv0);
 }
 
-/* free_expanded_argv: null argv → no-op (line 167) */
+/* free_expanded_argv: null argv -> no-op */
 static void test_free_expanded_argv_null_noop(void **state)
 {
   (void)state;
-  free_expanded_argv(NULL, 0); /* must not crash */
+  free_expanded_argv(NULL, 1); /* must not crash */
 }
 
-/* apply_pipe_input: pipe() fails → returns -1 */
+/* apply_pipe_input: pipe() fails -> returns -1 */
 static void test_apply_pipe_input_pipe_fail(void **state)
 {
   (void)state;
@@ -1489,13 +1476,10 @@ static void test_apply_pipe_input_pipe_fail(void **state)
   assert_int_equal(rc, -1);
 }
 
-/* apply_one_redir: expand_word returns NULL → -1 */
+/* apply_one_redir: expand_word returns NULL -> -1 */
 static void test_apply_one_redir_expand_fail(void **state)
 {
   (void)state;
-  /* Create a redir where target expansion fails — use a sentinel that
-   * expand_word can't expand into a valid path. Since expand_word with NULL
-   * returns NULL: */
   redir_t r  = {.kind = REDIR_OUT, .target = NULL};
   int     rc = apply_one_redir(&r);
   assert_int_equal(rc, -1);
@@ -1511,7 +1495,7 @@ int main(void)
       cmocka_unit_test(test_exec_cmd_builtin),
       cmocka_unit_test(test_exec_cmd_builtin_nonzero),
       cmocka_unit_test(test_exec_cmd_external_parent_wait),
-      cmocka_unit_test(test_exec_cmd_external_success),
+      cmocka_unit_test(test_exec_cmd_execve_fails),
       cmocka_unit_test(test_exec_cmd_not_found),
       cmocka_unit_test(test_exec_cmd_found_via_path_search),
       cmocka_unit_test(test_exec_stage_cmd_redir_fail_in_child),
@@ -1566,14 +1550,12 @@ int main(void)
       cmocka_unit_test(test_exec_stage_cmd_external_in_child),
 
       /* run_in_process_redirected: dup returns -1 */
-      cmocka_unit_test(test_exec_builtin_redir_dup_returns_neg1),
 
       /* exec_pipeline: pipe fail after first pipe already open */
       cmocka_unit_test(test_exec_pipeline_second_pipe_fail),
 
       /* exec_pipeline: child fork=0 path with plumbing */
       cmocka_unit_test(test_exec_pipeline_child_fork_plumbing),
-      /* new coverage */
       cmocka_unit_test(test_child_argv0_null_args_returns_minus1),
       cmocka_unit_test(test_free_expanded_argv_null_noop),
       cmocka_unit_test(test_apply_pipe_input_pipe_fail),
