@@ -204,8 +204,7 @@ static void ext2_mount_fails_on_gdt_read_error(void **state)
   ext2_init(&mock_dev);
   setup_valid_sb();
 
-  // GDT is at block 2, which corresponds to LBA 4 (since block size is 1024 and
-  // sector size is 512). Let's just make the dev_read fail on LBA 4 and 5.
+  /* The table is in block 2, sectors 4 and 5 */
   fail_lba_start = 4;
   fail_lba_end   = 6;
 
@@ -228,7 +227,8 @@ static void ext2_unmount_ignores_null_or_unmounted(void **state)
   assert_false(mock_dev_write_called);
 }
 
-static void ext2_unmount_write_superblock_read_fail(void **state)
+/* Nothing is written over a superblock that cannot be read back */
+static void flush_superblock_read_fail(void **state)
 {
   (void)state;
   ext2_init(&mock_dev);
@@ -236,35 +236,11 @@ static void ext2_unmount_write_superblock_read_fail(void **state)
   ext2_volume_t *vol = ext2_mount(&mock_dev, 0);
   assert_non_null(vol);
 
-  /* Superblock is at LBA 2-3; block that during unmount to hit
-   * write_superblock's vol_read_sectors fail path (line 100) */
-  fail_lba_start = 2;
-  fail_lba_end   = 4;
-  ext2_unmount(vol);
-  fail_lba_start = -1ULL;
-  fail_lba_end   = -1ULL;
-  /* unmount returns void; we just verify it didn't crash */
-}
-
-static void ext2_unmount_write_superblock_write_fail(void **state)
-{
-  (void)state;
-  ext2_init(&mock_dev);
-  setup_valid_sb();
-  ext2_volume_t *vol = ext2_mount(&mock_dev, 0);
-  assert_non_null(vol);
-
-  /* Allow the read but block the write; fail_lba_start blocks write_sectors
-   * on the same LBA range. We use mock_dev_write returning -EIO by marking
-   * the write LBAs as fail after the read succeeds. */
-  /* Approach: let read go through, then fail write via fail_lba on write path.
-   * The mock checks fail_lba_start on both read and write calls. We need to
-   * fail only the write. Simplest: after the first read completes, set fail. */
-  /* Since both read and write use the same fail_lba check, we fail both to
-   * hit at least one of the two EIO branches in write_superblock. */
-  fail_lba_start = 2;
-  fail_lba_end   = 4;
-  ext2_unmount(vol);
+  fail_lba_start        = 2;
+  fail_lba_end          = 4;
+  mock_dev_write_called = false;
+  assert_int_equal(flush_metadata(vol), -EIO);
+  assert_false(mock_dev_write_called);
   fail_lba_start = -1ULL;
   fail_lba_end   = -1ULL;
 }
@@ -272,7 +248,6 @@ static void ext2_unmount_write_superblock_write_fail(void **state)
 static void ext2_mount_gdt_kmalloc2_fail(void **state)
 {
   (void)state;
-  /* Make the 2nd kmalloc call (for gdt_buf) fail → hits line 271-278 */
   kmalloc_call_count = 0;
   kmalloc_fail_on    = 2;
   ext2_init(&mock_dev);
@@ -283,24 +258,6 @@ static void ext2_mount_gdt_kmalloc2_fail(void **state)
   kmalloc_call_count = 0;
 }
 
-static void ext2_mount_gdt_write_block_fail(void **state)
-{
-  (void)state;
-  ext2_init(&mock_dev);
-  setup_valid_sb();
-  ext2_volume_t *vol = ext2_mount(&mock_dev, 0);
-  assert_non_null(vol);
-
-  /* Force vol_write_block to fail on next GDT write by blocking LBA 4-5
-   * (block 2 = GDT block, sectors 4-5) during unmount's write_group_descriptors
-   */
-  fail_lba_start = 4;
-  fail_lba_end   = 6;
-  ext2_unmount(vol);
-  fail_lba_start = -1ULL;
-  fail_lba_end   = -1ULL;
-}
-
 static void flush_superblock_write_fail(void **state)
 {
   (void)state;
@@ -308,14 +265,14 @@ static void flush_superblock_write_fail(void **state)
   setup_valid_sb();
   ext2_volume_t *vol = ext2_mount(&mock_dev, 0);
   assert_non_null(vol);
+
   write_call_count = 0;
   write_fail_on    = 1;
-  ext2_unmount(vol);
-  write_fail_on    = -1;
-  write_call_count = 0;
+  assert_int_equal(flush_metadata(vol), -EIO);
+  assert_int_equal(write_call_count, 1);
+  write_fail_on = -1;
 }
 
-/* write_group_descriptors: kmalloc fails → via unmount (line 126) */
 static void write_gdt_kmalloc_fail(void **state)
 {
   (void)state;
@@ -323,41 +280,31 @@ static void write_gdt_kmalloc_fail(void **state)
   setup_valid_sb();
   ext2_volume_t *vol = ext2_mount(&mock_dev, 0);
   assert_non_null(vol);
-  /* Make kmalloc fail on next call during unmount → write_group_descriptors
-   * ENOMEM */
+
   kmalloc_call_count = 0;
   kmalloc_fail_on    = 1;
-  ext2_unmount(vol); /* calls write_group_descriptors → ENOMEM on kmalloc */
-  kmalloc_fail_on    = -1;
-  kmalloc_call_count = 0;
+  assert_int_equal(flush_metadata(vol), -ENOMEM);
+  kmalloc_fail_on = -1;
 }
 
-/* write_group_descriptors: multiple blocks → count clamped (line 135) */
+/* 35 groups need two blocks, the second one is only partly used */
 static void write_gdt_multiblock_clamping(void **state)
 {
   (void)state;
-  /* Set up a superblock with groups_count > groups_per_block (32 for 1KB
-   * blocks) so the loop runs more than once and count clamping is triggered */
-  memset(mock_disk, 0, sizeof(mock_disk));
-  ext2_superblock_t *sb  = (ext2_superblock_t *)(mock_disk + 1024);
-  sb->s_magic            = EXT2_MAGIC;
-  sb->s_log_block_size   = 0; /* 1024 bytes */
-  sb->s_blocks_per_group = 8192;
-  sb->s_inodes_per_group = 8192;
-  sb->s_rev_level        = 0;
-  sb->s_inodes_count     = 8192 * 35; /* 35 groups */
-  sb->s_blocks_count     = 8192 * 35;
-  sb->s_first_data_block = 1;
-  /* Set up 35 group descriptors in mock_disk */
-  /* GDT starts at block 2 = LBA 4; each group desc = 32 bytes, 35 groups = 1120
-   * bytes > 1024 → 2 blocks */
-  /* Just attempt mount — if it succeeds GDT is multi-block; coverage hit */
   ext2_init(&mock_dev);
-  ext2_volume_t *vol = ext2_mount(&mock_dev, 0);
-  /* May succeed or fail depending on mock disk content — no crash is the goal
-   */
-  if(vol)
-    ext2_unmount(vol);
+  setup_valid_sb();
+  ext2_superblock_t *sb = (ext2_superblock_t *)(mock_disk + 1024);
+  sb->s_inodes_count    = 8192 * 35;
+  sb->s_blocks_count    = 8192 * 35;
+  ext2_volume_t *vol    = ext2_mount(&mock_dev, 0);
+  assert_non_null(vol);
+  assert_int_equal(vol->groups_count, 35);
+
+  vol->groups[34].bg_free_blocks_count = 1234;
+  assert_int_equal(flush_metadata(vol), 0);
+  const ext2_group_desc_t *gdt = (const ext2_group_desc_t *)(mock_disk + 2048);
+  assert_int_equal(gdt[34].bg_free_blocks_count, 1234);
+  assert_int_equal(gdt[35].bg_free_blocks_count, 0);
 }
 
 static void write_gdt_write_block_fail(void **state)
@@ -367,14 +314,15 @@ static void write_gdt_write_block_fail(void **state)
   setup_valid_sb();
   ext2_volume_t *vol = ext2_mount(&mock_dev, 0);
   assert_non_null(vol);
+
   write_call_count = 0;
-  write_fail_on    = 2;
-  ext2_unmount(vol);
-  write_fail_on    = -1;
-  write_call_count = 0;
+  write_fail_on    = 2; /* 1 is the superblock */
+  assert_int_equal(flush_metadata(vol), -EIO);
+  assert_int_equal(write_call_count, 2);
+  write_fail_on = -1;
 }
 
-/* ext2_mount: vol->groups kmalloc fails → NULL (line 271) */
+/* ext2_mount: vol->groups kmalloc fails -> NULL */
 static void ext2_mount_groups_kmalloc_fail(void **state)
 {
   (void)state;
@@ -401,11 +349,8 @@ int main(void)
       cmocka_unit_test(ext2_mount_validates_superblock_cleanly),
       cmocka_unit_test(ext2_unmount_flushes_metadata_and_frees_volume),
       cmocka_unit_test(ext2_unmount_ignores_null_or_unmounted),
-      cmocka_unit_test(ext2_unmount_write_superblock_read_fail),
-      cmocka_unit_test(ext2_unmount_write_superblock_write_fail),
+      cmocka_unit_test(flush_superblock_read_fail),
       cmocka_unit_test(ext2_mount_gdt_kmalloc2_fail),
-      cmocka_unit_test(ext2_mount_gdt_write_block_fail),
-      /* new coverage */
       cmocka_unit_test(flush_superblock_write_fail),
       cmocka_unit_test(write_gdt_kmalloc_fail),
       cmocka_unit_test(write_gdt_multiblock_clamping),

@@ -657,11 +657,11 @@ static void ext2_unlink_defers_free_when_file_open(void **state)
   will_return(dir_remove_entry, 0);
 
   memset(g_files, 0, sizeof(g_files));
-  /* g_files[0]: same vol but different inode → branch false at line 364 */
+  /* g_files[0]: same vol but different inode -> branch false */
   g_files[0].in_use    = true;
   g_files[0].vol       = &vol;
   g_files[0].inode_num = 99;
-  /* g_files[1]: same vol and same inode → is_open = true */
+  /* g_files[1]: same vol and same inode -> is_open = true */
   g_files[1].in_use    = true;
   g_files[1].vol       = &vol;
   g_files[1].inode_num = 4;
@@ -765,7 +765,7 @@ static void ext2_readdir_not_dir_returns_einval(void **state)
   assert_int_equal((i64)ext2_readdir(&dir, 0, &entry), -EINVAL);
 }
 
-/* ext2_readdir: cache_get_block fails → -ENOMEM */
+/* ext2_readdir: cache_get_block fails -> -ENOMEM */
 static void ext2_readdir_no_cache_returns_enomem(void **state)
 {
   (void)state;
@@ -783,7 +783,7 @@ static void ext2_readdir_no_cache_returns_enomem(void **state)
   assert_int_equal((i64)ext2_readdir(&dir, 0, &entry), -ENOMEM);
 }
 
-/* ext2_readdir: block is 0 (sparse) — skip it, return 0 (end of dir) */
+/* ext2_readdir: block is 0 (sparse) - skip it, return 0 (end of dir) */
 static void ext2_readdir_sparse_block_returns_zero(void **state)
 {
   (void)state;
@@ -880,7 +880,7 @@ static void ext2_readdir_read_inode_fail_size_zero(void **state)
   expect_any(vol_read_block, buf);
   will_return(vol_read_block, 0);
 
-  /* read_inode fails → entry->size = 0 (line 58 false branch) */
+  /* read_inode fails -> entry->size = 0 */
   expect_any(read_inode, vol);
   expect_value(read_inode, ino, 5);
   will_return(read_inode, -1);
@@ -891,7 +891,7 @@ static void ext2_readdir_read_inode_fail_size_zero(void **state)
   assert_int_equal(entry.size, 0);
 }
 
-/* ext2_readdir: vol_read_block fails → -EIO */
+/* ext2_readdir: vol_read_block fails -> -EIO */
 static void ext2_readdir_read_fails_eio(void **state)
 {
   (void)state;
@@ -953,7 +953,7 @@ static void ext2_readdir_returns_second_entry(void **state)
   expect_any(vol_read_block, buf);
   will_return(vol_read_block, 0);
 
-  /* no read_inode for inode 5 — fill_entry_from_dirent not called for skipped
+  /* no read_inode for inode 5 - fill_entry_from_dirent not called for skipped
    */
 
   /* Second iteration: file_block=0 again (pos=16, 16/1024=0) */
@@ -1004,7 +1004,7 @@ static void ext2_readdir_zero_rec_len_skips_block(void **state)
   assert_int_equal(ret, 0); /* no entry found */
 }
 
-/* ext2_readdir: inode=0 entry (deleted) — not counted */
+/* ext2_readdir: inode=0 entry (deleted) - not counted */
 static void ext2_readdir_skips_deleted_inode(void **state)
 {
   (void)state;
@@ -1038,7 +1038,7 @@ static void ext2_readdir_skips_deleted_inode(void **state)
   expect_value(vol_read_block, block, 7);
   expect_any(vol_read_block, buf);
   will_return(vol_read_block, 0);
-  /* deleted inode → not counted, pos+=16 */
+  /* deleted inode -> not counted, pos+=16 */
 
   /* Second iteration: file_block=0 for de1 */
   expect_any(get_block_num, vol);
@@ -1060,12 +1060,12 @@ static void ext2_readdir_skips_deleted_inode(void **state)
   assert_int_equal(entry.inode, 9);
 }
 
-/* ext2_unlink: i_links_count > 1 → write_inode (line 377) */
+/* ext2_unlink: i_links_count > 1 -> write_inode */
 static void ext2_unlink_hardlink_writes_inode(void **state)
 {
   (void)state;
   ext2_volume_t vol = create_mock_vol();
-  /* File has 2 hard links — after decrement still > 0 → write_inode */
+  /* File has 2 hard links - after decrement still > 0 -> write_inode */
   ext2_inode_t file_inode   = {.i_mode = EXT2_S_IFREG, .i_links_count = 2};
   ext2_inode_t parent_inode = {.i_mode = EXT2_S_IFDIR};
 
@@ -1092,7 +1092,7 @@ static void ext2_unlink_hardlink_writes_inode(void **state)
 
   memset(g_files, 0, sizeof(g_files));
 
-  /* i_links_count=2-1=1 > 0 → write_inode called (line 377) */
+  /* i_links_count=2-1=1 > 0 -> write_inode called */
   expect_value(write_inode, vol, &vol);
   expect_value(write_inode, ino, 5);
   expect_any(write_inode, inode);
@@ -1105,7 +1105,7 @@ static void ext2_unlink_hardlink_writes_inode(void **state)
   assert_int_equal(ret, 0);
 }
 
-/* ext2_mkdir: mkdir_seed_first_block alloc_block fails → ENOSPC */
+/* ext2_mkdir: mkdir_seed_first_block alloc_block fails -> ENOSPC */
 static void ext2_mkdir_seed_kmalloc_fail_enomem(void **state)
 {
   (void)state;
@@ -1134,12 +1134,12 @@ static void ext2_mkdir_seed_kmalloc_fail_enomem(void **state)
   expect_value(alloc_inode, is_dir, true);
   will_return(alloc_inode, (u32)10);
 
-  /* alloc_block returns 0 → ENOSPC in mkdir_seed_first_block */
+  /* alloc_block returns 0 -> ENOSPC in mkdir_seed_first_block */
   expect_value(alloc_block, vol, &vol);
   expect_any(alloc_block, preferred_group);
   will_return(alloc_block, (u32)0);
 
-  /* mkdir_finalize_or_rollback called with seed=-ENOSPC → rollback */
+  /* mkdir_finalize_or_rollback called with seed=-ENOSPC -> rollback */
   expect_value(free_inode, vol, &vol);
   expect_value(free_inode, ino, (u32)10);
   expect_value(free_inode, is_dir, true);
@@ -1181,7 +1181,8 @@ static void ext2_mkdir_seed_block_buf_kmalloc_fail(void **state)
   expect_any(alloc_block, preferred_group);
   will_return(alloc_block, (u32)7);
 
-  /* kmalloc for block_buf fails → free_block + free_inode rollback → -ENOMEM */
+  /* kmalloc for block_buf fails -> free_block + free_inode rollback -> -ENOMEM
+   */
   g_kmalloc_fail_next = 1;
 
   expect_value(free_block, vol, &vol);
@@ -1197,7 +1198,7 @@ static void ext2_mkdir_seed_block_buf_kmalloc_fail(void **state)
   assert_int_equal(ret, -ENOMEM);
 }
 
-/* ext2_mkdir: vol_write_block fails → -EIO + rollback (lines 200-204) */
+/* ext2_mkdir: vol_write_block fails -> -EIO + rollback */
 static void ext2_mkdir_seed_write_block_fail_eio(void **state)
 {
   (void)state;
@@ -1286,7 +1287,7 @@ static void ext2_mkdir_write_inode_fail(void **state)
   expect_any(vol_write_block, buf);
   will_return(vol_write_block, (i64)0);
 
-  /* write_inode fails → finalize returns -EIO → rollback */
+  /* write_inode fails -> finalize returns -EIO -> rollback */
   expect_value(write_inode, vol, &vol);
   expect_value(write_inode, ino, (u32)13);
   expect_any(write_inode, inode);
@@ -1305,7 +1306,7 @@ static void ext2_mkdir_write_inode_fail(void **state)
   assert_int_equal(ret, -EIO);
 }
 
-/* fill_entry_from_dirent: name_len clamped to EXT2_NAME_MAX (line 51) */
+/* fill_entry_from_dirent: name_len clamped to EXT2_NAME_MAX */
 static void ext2_readdir_name_len_clamped(void **state)
 {
   (void)state;
@@ -1347,7 +1348,7 @@ static void ext2_readdir_name_len_clamped(void **state)
   assert_int_equal(ret, 1);
 }
 
-/* fill_entry_from_dirent: name_len > EXT2_NAME_MAX → clamped (line 51) */
+/* fill_entry_from_dirent: name_len > EXT2_NAME_MAX -> clamped */
 static void ext2_readdir_name_len_over_max_clamped(void **state)
 {
   (void)state;
@@ -1387,7 +1388,7 @@ static void ext2_readdir_name_len_over_max_clamped(void **state)
   assert_int_equal(ret, 1);
 }
 
-/* ext2_mkdir: null vol → -EINVAL */
+/* ext2_mkdir: null vol -> -EINVAL */
 static void ext2_mkdir_null_vol_einval(void **state)
 {
   (void)state;
@@ -1401,7 +1402,7 @@ static void ext2_mkdir_null_path_einval(void **state)
   assert_int_equal((i64)ext2_mkdir(&vol, NULL), -EINVAL);
 }
 
-/* ext2_mkdir: unmounted vol → -EINVAL */
+/* ext2_mkdir: unmounted vol -> -EINVAL */
 static void ext2_mkdir_unmounted_einval(void **state)
 {
   (void)state;
@@ -1429,7 +1430,7 @@ static void ext2_rmdir_dir_not_found(void **state)
   assert_int_equal((i64)ext2_rmdir(&vol, "/nosuchdir"), -ENOENT);
 }
 
-/* ext2_unlink: null vol → -EINVAL */
+/* ext2_unlink: null vol -> -EINVAL */
 static void ext2_unlink_null_vol_einval(void **state)
 {
   (void)state;
@@ -1450,7 +1451,7 @@ static void ext2_unlink_null_path_einval(void **state)
   assert_int_equal((i64)ext2_unlink(&vol, NULL), -EINVAL);
 }
 
-/* ext2_unlink: parent resolve fails → -ENOENT */
+/* ext2_unlink: parent resolve fails -> -ENOENT */
 static void ext2_unlink_parent_enoent(void **state)
 {
   (void)state;
@@ -1477,7 +1478,7 @@ static void ext2_unlink_parent_enoent(void **state)
   assert_int_equal((i64)ext2_unlink(&vol, "/dir/f"), -ENOENT);
 }
 
-/* ext2_unlink: dir_remove_entry fails → -EIO */
+/* ext2_unlink: dir_remove_entry fails -> -EIO */
 static void ext2_unlink_remove_entry_eio(void **state)
 {
   (void)state;
@@ -1512,7 +1513,7 @@ static void ext2_unlink_remove_entry_eio(void **state)
   assert_int_equal((i64)ext2_unlink(&vol, "/f"), -EIO);
 }
 
-/* ext2_rmdir: null vol → -EINVAL */
+/* ext2_rmdir: null vol -> -EINVAL */
 static void ext2_rmdir_null_vol_einval(void **state)
 {
   (void)state;
@@ -1533,7 +1534,7 @@ static void ext2_rmdir_null_path_einval(void **state)
   assert_int_equal((i64)ext2_rmdir(&vol, NULL), -EINVAL);
 }
 
-/* ext2_rmdir: parent resolve fails → -ENOENT */
+/* ext2_rmdir: parent resolve fails -> -ENOENT */
 static void ext2_rmdir_parent_enoent(void **state)
 {
   (void)state;
@@ -1561,7 +1562,7 @@ static void ext2_rmdir_parent_enoent(void **state)
   assert_int_equal((i64)ext2_rmdir(&vol, "/a/b"), -ENOENT);
 }
 
-/* ext2_rmdir: dir_remove_entry fails → -EIO */
+/* ext2_rmdir: dir_remove_entry fails -> -EIO */
 static void ext2_rmdir_remove_entry_eio(void **state)
 {
   (void)state;
@@ -1634,7 +1635,6 @@ int main(void)
       cmocka_unit_test(ext2_readdir_returns_second_entry),
       cmocka_unit_test(ext2_readdir_zero_rec_len_skips_block),
       cmocka_unit_test(ext2_readdir_skips_deleted_inode),
-      /* new coverage */
       cmocka_unit_test(ext2_mkdir_null_vol_einval),
       cmocka_unit_test(ext2_mkdir_null_path_einval),
       cmocka_unit_test(ext2_mkdir_unmounted_einval),

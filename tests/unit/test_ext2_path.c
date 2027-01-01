@@ -507,9 +507,8 @@ static void test_ext2_readlink_success(void **state)
   fs_add(EXT2_ROOT_INODE, 0, "/", EXT2_FT_DIR, EXT2_S_IFDIR | 0755, 0);
   fs_add_symlink(3, EXT2_ROOT_INODE, "lnk", "/target");
   char buf[64];
-  i64  ret = ext2_readlink(&dummy_vol, "/lnk", buf, sizeof(buf));
-  assert_true(ret >= 0);
-  /* read_symlink_target returns 0; buf filled via direct memcpy of i_block */
+  assert_int_equal(ext2_readlink(&dummy_vol, "/lnk", buf, sizeof(buf)), 7);
+  assert_memory_equal(buf, "/target", 7);
 }
 
 /* ext2_readlink: parent not found */
@@ -554,14 +553,13 @@ static void test_read_symlink_zero_size(void **state)
   fs_reset();
   fs_add(EXT2_ROOT_INODE, 0, "/", EXT2_FT_DIR, EXT2_S_IFDIR | 0755, 0);
   /* Symlink with size=0 */
-  mock_entry_t *e = fs_add(
+  fs_add(
       3, EXT2_ROOT_INODE, "lnk", EXT2_FT_SYMLINK, EXT2_S_IFLNK | 0777,
       0 /* size=0 */
   );
-  (void)e;
   char buf[64];
   i64  ret = ext2_readlink(&dummy_vol, "/lnk", buf, sizeof(buf));
-  /* read_symlink_target: len==0 → -EINVAL → ext2_readlink returns -EIO */
+  /* read_symlink_target: len==0 -> -EINVAL -> ext2_readlink returns -EIO */
   assert_int_equal(ret, -EIO);
 }
 
@@ -573,15 +571,12 @@ static void test_read_symlink_slow_oom(void **state)
   fs_reset();
   fs_add(EXT2_ROOT_INODE, 0, "/", EXT2_FT_DIR, EXT2_S_IFDIR | 0755, 0);
   /* Symlink with size=65 (> 60 = EXT2_FAST_SYMLINK_MAX) */
-  mock_entry_t *e = fs_add(
-      3, EXT2_ROOT_INODE, "lnk", EXT2_FT_SYMLINK, EXT2_S_IFLNK | 0777, 65
-  );
-  (void)e;
-  /* cache_get_block returns NULL → -ENOMEM */
+  fs_add(3, EXT2_ROOT_INODE, "lnk", EXT2_FT_SYMLINK, EXT2_S_IFLNK | 0777, 65);
+  /* cache_get_block returns NULL -> -ENOMEM */
   char buf[128];
   i64  ret = ext2_readlink(&dummy_vol, "/lnk", buf, sizeof(buf));
-  /* cache_get_block returns NULL → read_symlink_target returns -ENOMEM
-     → ext2_readlink propagates as -EIO */
+  /* cache_get_block returns NULL -> read_symlink_target returns -ENOMEM
+     -> ext2_readlink propagates as -EIO */
   assert_int_equal(ret, -EIO);
 }
 
@@ -590,7 +585,7 @@ static void test_build_symlink_path_relative(void **state)
 {
   (void)state;
   char out[256];
-  /* base="/foo/bar", relative target="baz" → out should be "/foo/baz" */
+  /* base="/foo/bar", relative target="baz" -> out should be "/foo/baz" */
   build_symlink_path("/foo/bar", "baz", out, sizeof(out));
   assert_string_equal(out, "/foo/baz");
 }
@@ -604,40 +599,39 @@ static void test_build_symlink_path_absolute(void **state)
   assert_string_equal(out, "/abs/target");
 }
 
-/* build_symlink_path: no slash in base → target used directly */
+/* build_symlink_path: no slash in base -> target used directly */
 static void test_build_symlink_path_no_slash_base(void **state)
 {
   (void)state;
   char out[256];
-  /* base with no slash → last_slash=0 → kstrncpy target into out */
+  /* base with no slash -> last_slash=0 -> kstrncpy target into out */
   build_symlink_path("nodir", "rel", out, sizeof(out));
   assert_string_equal(out, "rel");
 }
 
-/* build_symlink_path: last_slash >= outsz → fallback to target copy (line 110)
- */
+/* build_symlink_path: last_slash >= outsz -> fallback to target copy */
 static void test_build_symlink_path_tiny_outsz(void **state)
 {
   (void)state;
   char out[4];
-  /* base="/foo/bar/baz" has last_slash=9; outsz=4 < 9 → kstrncpy target */
+  /* base="/foo/bar/baz" has last_slash=9; outsz=4 < 9 -> kstrncpy target */
   build_symlink_path("/foo/bar/baz", "rel", out, 4);
   /* out should contain "rel\0" (target copied directly) */
   assert_string_equal(out, "rel");
 }
 
-/* resolve_path: symlink with remaining path → concat (lines 212-215) */
+/* resolve_path: symlink with remaining path -> concat */
 static void test_resolve_path_symlink_with_rest(void **state)
 {
   (void)state;
   fs_reset();
-  /* Set up: root → dir "a" → symlink "lnk" → dir "b" (absolute) */
+  /* Set up: root -> dir "a" -> symlink "lnk" -> dir "b" (absolute) */
   /* /a/lnk is a symlink to /b; resolve /a/lnk/file should follow lnk then file
    */
   fs_add(EXT2_ROOT_INODE, 0, "/", EXT2_FT_DIR, EXT2_S_IFDIR | 0755, 0);
   /* dir "a" under root */
   fs_add(10, EXT2_ROOT_INODE, "a", EXT2_FT_DIR, EXT2_S_IFDIR | 0755, 0);
-  /* symlink "lnk" under a → points to "/b" (fast symlink) */
+  /* symlink "lnk" under a -> points to "/b" (fast symlink) */
   mock_entry_t *sym =
       fs_add(11, 10, "lnk", EXT2_FT_SYMLINK, EXT2_S_IFLNK | 0777, 2);
   memcpy(sym->inode.i_block, "/b", 2);
@@ -648,7 +642,7 @@ static void test_resolve_path_symlink_with_rest(void **state)
 
   u32          ino;
   ext2_inode_t inode;
-  /* resolve /a/lnk/file → follows lnk to /b, then resolves /file under b */
+  /* resolve /a/lnk/file -> follows lnk to /b, then resolves /file under b */
   i64 ret = resolve_path(&dummy_vol, "/a/lnk/file", &ino, &inode);
   assert_int_equal(ret, 0);
   assert_int_equal(ino, 13);
@@ -673,7 +667,7 @@ static void test_read_symlink_slow_success(void **state)
   g_cache_ok    = false;
 }
 
-/* read_symlink_target slow path: vol_read_block fails → -EIO (lines 66-68) */
+/* read_symlink_target slow path: vol_read_block fails -> -EIO */
 static void test_read_symlink_slow_read_fail_eio(void **state)
 {
   (void)state;
@@ -683,7 +677,7 @@ static void test_read_symlink_slow_read_fail_eio(void **state)
       3, EXT2_ROOT_INODE, "lnk", EXT2_FT_SYMLINK, EXT2_S_IFLNK | 0777, 65
   );
   e->inode.i_block[0] = 5;
-  g_vol_read_ok       = false; /* read fails → -EIO */
+  g_vol_read_ok       = false; /* read fails -> -EIO */
   char buf[128];
   i64  ret = ext2_readlink(&dummy_vol, "/lnk", buf, sizeof(buf));
   assert_int_equal(ret, -EIO);
@@ -701,14 +695,14 @@ static void test_read_symlink_slow_len_clamped(void **state)
   g_vol_read_ok       = true;
   g_cache_ok          = true;
   memcpy(g_vol_read_buf, "/some/long/path/here", 21);
-  char buf[10]; /* cap=10 < i_size=65 → -ENAMETOOLONG */
+  char buf[10]; /* cap=10 < i_size=65 -> -ENAMETOOLONG */
   i64  ret = ext2_readlink(&dummy_vol, "/lnk", buf, sizeof(buf));
   assert_int_equal(ret, -ENAMETOOLONG);
   g_vol_read_ok = false;
   g_cache_ok    = false;
 }
 
-/* follow_symlink_step: read_symlink_target fails → -EIO (line 189) */
+/* follow_symlink_step: read_symlink_target fails -> -EIO */
 static void test_follow_symlink_read_fail_eio(void **state)
 {
   (void)state;
@@ -725,7 +719,8 @@ static void test_follow_symlink_read_fail_eio(void **state)
 
   u32          ino;
   ext2_inode_t inode;
-  /* resolve /lnk/file → traverses symlink → read_symlink_target fails → -EIO */
+  /* resolve /lnk/file -> traverses symlink -> read_symlink_target fails -> -EIO
+   */
   i64 ret = resolve_path(&dummy_vol, "/lnk/something", &ino, &inode);
   assert_int_equal(ret, -EIO);
 
@@ -755,7 +750,7 @@ static void test_ext2_readlink_empty_filename(void **state)
   fs_reset();
   fs_add(EXT2_ROOT_INODE, 0, "/", EXT2_FT_DIR, EXT2_S_IFDIR | 0755, 0);
   char buf[64];
-  /* path "/" → filename="" → -EINVAL (line 470) */
+  /* path "/" -> filename="" -> -EINVAL */
   i64 ret = ext2_readlink(&dummy_vol, "/", buf, sizeof(buf));
   assert_int_equal(ret, -EINVAL);
 }
@@ -789,7 +784,7 @@ static void test_ext2_readlink_not_symlink(void **state)
   fs_add(EXT2_ROOT_INODE, 0, "/", EXT2_FT_DIR, EXT2_S_IFDIR | 0755, 0);
   fs_add(3, EXT2_ROOT_INODE, "reg", EXT2_FT_REG_FILE, EXT2_S_IFREG | 0644, 10);
   char buf[64];
-  /* /reg exists but is not a symlink → -EINVAL (line 488) */
+  /* /reg exists but is not a symlink -> -EINVAL */
   i64 ret = ext2_readlink(&dummy_vol, "/reg", buf, sizeof(buf));
   assert_int_equal(ret, -EINVAL);
 }
@@ -876,7 +871,6 @@ int main(void)
       cmocka_unit_test(test_build_symlink_path_relative),
       cmocka_unit_test(test_build_symlink_path_absolute),
       cmocka_unit_test(test_build_symlink_path_no_slash_base),
-      /* new coverage */
       cmocka_unit_test(test_build_symlink_path_tiny_outsz),
       cmocka_unit_test(test_resolve_path_symlink_with_rest),
       cmocka_unit_test(test_read_symlink_slow_success),

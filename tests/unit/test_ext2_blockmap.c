@@ -1,4 +1,4 @@
-/* Adversarial tests for blockmap.c — targeting off-by-ones at every
+/* Adversarial tests for blockmap.c - targeting off-by-ones at every
  * level boundary, hole propagation, and indirect-tree traversal correctness.
  *
  * Each test is structured so that a plausible implementation bug (wrong
@@ -97,10 +97,13 @@ u32        alloc_block(ext2_volume_t *v, u32 g)
   (void)g;
   return g_next_block ? g_next_block++ : 0;
 }
-i64 free_block(ext2_volume_t *v, u32 b)
+static u32 g_freed[16];
+static int g_freed_count = 0;
+i64        free_block(ext2_volume_t *v, u32 b)
 {
   (void)v;
-  (void)b;
+  assert_true(g_freed_count < 16);
+  g_freed[g_freed_count++] = b;
   return 0;
 }
 i64 write_inode(const ext2_volume_t *v, u32 i, const ext2_inode_t *n)
@@ -117,8 +120,9 @@ static int reset(void **s)
 {
   (void)s;
   memset(g_store, 0, sizeof(g_store));
-  g_next_block = 0;
-  g_read_fail  = false;
+  g_next_block  = 0;
+  g_freed_count = 0;
+  g_read_fail   = false;
   return 0;
 }
 
@@ -185,7 +189,7 @@ static void single_indirect_last_slot_correct(void **state)
   u32 *dind = (u32 *)g_store[6];
   dind[0]   = 7;
   u32 *ind2 = (u32 *)g_store[7];
-  ind2[0]   = 0xBBBB; /* first dind slot — must NOT be returned */
+  ind2[0]   = 0xBBBB; /* first dind slot - must NOT be returned */
 
   u32 fb = EXT2_NDIR_BLOCKS + (u32)PPB - 1;
   assert_int_equal(get_block_num(&v, &inode, fb), 0xAAAA);
@@ -198,12 +202,12 @@ static void double_indirect_first_slot_correct(void **state)
   ext2_inode_t  inode;
   memset(&inode, 0, sizeof(inode));
 
-  /* Single-indirect block's last slot holds 0xAAAA — must NOT be returned. */
+  /* Single-indirect block's last slot holds 0xAAAA - must NOT be returned. */
   inode.i_block[EXT2_IND_BLOCK] = 5;
   u32 *ind                      = (u32 *)g_store[5];
   ind[PPB - 1]                  = 0xAAAA;
 
-  /* Double-indirect: dind→ind→data */
+  /* Double-indirect: dind->ind->data */
   inode.i_block[EXT2_DIND_BLOCK] = 8;
   u32 *dind                      = (u32 *)g_store[8];
   dind[0]                        = 9;
@@ -224,7 +228,7 @@ static void hole_indirect_never_reads_block_zero(void **state)
   /* Poison block 0 so that any inadvertent read returns non-zero. */
   memset(g_store[0], 0xFF, BLOCK_SZ);
 
-  inode.i_block[EXT2_IND_BLOCK] = 0; /* null pointer → hole */
+  inode.i_block[EXT2_IND_BLOCK] = 0; /* null pointer -> hole */
 
   assert_int_equal(get_block_num(&v, &inode, EXT2_NDIR_BLOCKS), 0);
   assert_int_equal(get_block_num(&v, &inode, EXT2_NDIR_BLOCKS + 1), 0);
@@ -252,11 +256,11 @@ static void double_indirect_slot_arithmetic(void **state)
   ext2_inode_t  inode;
   memset(&inode, 0, sizeof(inode));
 
-  /* Target: dind slot 1 → ind block 11 → slot 3 = 0x1234 */
+  /* Target: dind slot 1 -> ind block 11 -> slot 3 = 0x1234 */
   inode.i_block[EXT2_DIND_BLOCK] = 10;
   u32 *dind                      = (u32 *)g_store[10];
-  dind[0]                        = 12; /* slot 0 — wrong slot for our target */
-  dind[1] = 11; /* slot 1 — correct for i=1               */
+  dind[0]                        = 12; /* slot 0 - wrong slot for our target */
+  dind[1] = 11; /* slot 1 - correct for i=1               */
 
   u32 *ind0 = (u32 *)g_store[12]; /* decoy */
   ind0[3]   = 0xDEAD;
@@ -379,41 +383,32 @@ static void alloc_file_block_returns_zero_when_alloc_fails(void **state)
   assert_int_equal(blk, 0);
 }
 
-/* free_indirect_subtree: with a real singly-indirect block */
+/* The data block is freed, then the indirect block that points to it */
 static void free_indirect_subtree_single(void **state)
 {
   (void)state;
-  ext2_volume_t     v = make_vol();
-  ext2_group_desc_t gd;
-  memset(&gd, 0, sizeof(gd));
-  v.groups = &gd;
-
-  /* Store an indirect block at slot 5 pointing to data block 7 */
+  ext2_volume_t v        = make_vol();
   ((u32 *)g_store[5])[0] = 7;
-  /* free_indirect_subtree at depth=0 should free data block 7, then block 5 */
   free_indirect_subtree(&v, 5, 0);
-  /* After freeing, the block entries are cleared via free_block (noop stub) */
-  /* Just verify no crash and the function completes */
+  assert_int_equal(g_freed_count, 2);
+  assert_int_equal(g_freed[0], 7);
+  assert_int_equal(g_freed[1], 5);
 }
 
-/* free_indirect_subtree: depth=1 walks double-indirect */
 static void free_indirect_subtree_double(void **state)
 {
   (void)state;
-  ext2_volume_t     v = make_vol();
-  ext2_group_desc_t gd;
-  memset(&gd, 0, sizeof(gd));
-  v.groups = &gd;
-
-  /* dind[4] points to an indirect block at slot 8 */
+  ext2_volume_t v        = make_vol();
   ((u32 *)g_store[4])[0] = 8;
-  /* ind block 8 points to data block 12 */
   ((u32 *)g_store[8])[0] = 12;
-
-  free_indirect_subtree(&v, 4, 1); /* depth=1 → double indirect */
+  free_indirect_subtree(&v, 4, 1);
+  assert_int_equal(g_freed_count, 3);
+  assert_int_equal(g_freed[0], 12);
+  assert_int_equal(g_freed[1], 8);
+  assert_int_equal(g_freed[2], 4);
 }
 
-/* free_inode_blocks: with indirect blocks set — walks and clears them */
+/* free_inode_blocks: with indirect blocks set - walks and clears them */
 static void free_inode_blocks_with_indirect(void **state)
 {
   (void)state;
@@ -467,32 +462,15 @@ static void alloc_file_block_double_indirect(void **state)
   assert_true(blk > 0);
 }
 
-/* alloc_zeroed_block: write fails but still returns the allocated block */
+/* The block is still returned when zeroing it on disk fails */
 static void alloc_zeroed_block_write_fails(void **state)
 {
   (void)state;
-  ext2_volume_t     v = make_vol();
-  ext2_group_desc_t gd;
-  memset(&gd, 0, sizeof(gd));
-  v.groups                = &gd;
-  v.block_size            = 1024;
-  gd.bg_free_blocks_count = 10;
-  gd.bg_block_bitmap      = 0;
-
-  /* alloc_block will fail because g_store[bg_block_bitmap=0] read fails
-     since vol_read_block returns -EIO for blocks >= STORE_BLOCKS (which 0 is
-     not). Actually block 0 is in range — alloc_block will succeed since it
-     reads bitmap from g_store[0] which is zeroed. */
-  gd.bg_free_blocks_count = 1;
-  g_next_block            = 7;
-
-  ext2_inode_t inode;
+  ext2_volume_t v = make_vol();
+  ext2_inode_t  inode;
   memset(&inode, 0, sizeof(inode));
-  /* alloc_block allocates block 7; kmalloc for zeroing succeeds;
-     vol_write_block(7) — block 7 is in g_store. */
-  u32 blk = alloc_zeroed_block(&v, 0, &inode);
-  /* Should return block 7 regardless of write result */
-  assert_int_equal(blk, 7);
+  g_next_block = STORE_BLOCKS; /* past the end of the mocked disk */
+  assert_int_equal(alloc_zeroed_block(&v, 0, &inode), STORE_BLOCKS);
 }
 
 /* ensure_indirect_slot: kmalloc fails returns 0 */
@@ -515,7 +493,7 @@ static void ensure_indirect_slot_read_fails(void **state)
   ext2_volume_t v = make_vol();
   ext2_inode_t  inode;
   memset(&inode, 0, sizeof(inode));
-  /* Block STORE_BLOCKS is out of range → vol_read_block returns -EIO */
+  /* Block STORE_BLOCKS is out of range -> vol_read_block returns -EIO */
   u32 result = ensure_indirect_slot(&v, &inode, STORE_BLOCKS, 0, 0);
   assert_int_equal(result, 0);
 }
@@ -552,7 +530,7 @@ static void ensure_inode_slot_alloc_fails(void **state)
   ext2_inode_t inode;
   memset(&inode, 0, sizeof(inode));
 
-  /* g_next_block=0 so alloc_block returns 0 → ensure_inode_slot returns 0 */
+  /* g_next_block=0 so alloc_block returns 0 -> ensure_inode_slot returns 0 */
   g_next_block = 0;
   /* Single-indirect range: NDIR_BLOCKS */
   u32 blk = alloc_file_block(&v, &inode, EXT2_NDIR_BLOCKS, 0);
@@ -575,11 +553,11 @@ static void get_block_num_single_indirect_read(void **state)
   assert_int_equal(blk, 42);
 }
 
-/* read_indirect_slot: OOM → returns 0 */
+/* read_indirect_slot: I/O error -> returns 0 */
 static void read_indirect_slot_oom(void **state)
 {
   (void)state;
-  /* vol_read_block fail path → lines 90-92 */
+  /* vol_read_block fail */
   ext2_volume_t v = make_vol();
   g_read_fail     = true;
   u32 result      = read_indirect_slot(&v, 1, 0);
@@ -595,7 +573,7 @@ static void read_indirect_slot_kmalloc_fail(void **state)
   assert_int_equal(result, 0);
 }
 
-/* read_indirect_slot: indirect_block == 0 → returns 0 (hole) */
+/* read_indirect_slot: indirect_block == 0 -> returns 0 (hole) */
 static void read_indirect_slot_hole(void **state)
 {
   (void)state;
@@ -604,7 +582,7 @@ static void read_indirect_slot_hole(void **state)
   assert_int_equal(result, 0);
 }
 
-/* read_indirect_slot: success → returns slot value */
+/* read_indirect_slot: success -> returns slot value */
 static void read_indirect_slot_success(void **state)
 {
   (void)state;
@@ -614,7 +592,7 @@ static void read_indirect_slot_success(void **state)
   assert_int_equal(result, 99);
 }
 
-/* ensure_indirect_slot: vol_read_block fails → returns 0 */
+/* ensure_indirect_slot: vol_read_block fails -> returns 0 */
 static void ensure_indirect_slot_read_fail(void **state)
 {
   (void)state;
@@ -638,49 +616,15 @@ static void ensure_indirect_slot_alloc_zeroed_fails(void **state)
   v.groups = &gd;
   ext2_inode_t inode;
   memset(&inode, 0, sizeof(inode));
-  /* slot 0 in block 1 is 0 (hole); alloc_block returns 0 → alloc_zeroed_block=0
-   * → lines 131-133 */
+  /* slot 0 in block 1 is 0 (hole); alloc_block returns 0 ->
+   * alloc_zeroed_block=0 */
   memset(g_store[1], 0, BLOCK_SZ); /* ensure slot is 0 */
   g_next_block = 0;                /* make alloc_block fail */
   u32 result   = ensure_indirect_slot(&v, &inode, 1, 0, 0);
   assert_int_equal(result, 0);
 }
 
-/* free_indirect_subtree: depth=0 with real data block → frees it */
-static void free_indirect_subtree_depth0_frees_leaf(void **state)
-{
-  (void)state;
-  ext2_volume_t     v = make_vol();
-  ext2_group_desc_t gd;
-  memset(&gd, 0, sizeof(gd));
-  v.groups = &gd;
-
-  /* block 2 is the indirect block; slot 0 points to data block 5 */
-  ((u32 *)g_store[2])[0] = 5;
-  /* Call free_indirect_subtree at depth=0 — should read block 2,
-   * find buf[0]=5, call free_block(5), then free_block(2) */
-  free_indirect_subtree(&v, 2, 0);
-  /* No crash = success; free_block is a no-op stub */
-}
-
-/* free_indirect_subtree: depth=1 recurses into sub-indirect */
-static void free_indirect_subtree_depth1_recurses(void **state)
-{
-  (void)state;
-  ext2_volume_t     v = make_vol();
-  ext2_group_desc_t gd;
-  memset(&gd, 0, sizeof(gd));
-  v.groups = &gd;
-
-  /* block 4 is double-indirect; slot 0 → block 6 (single-indirect) */
-  ((u32 *)g_store[4])[0] = 6;
-  /* block 6 is single-indirect; slot 0 → data block 9 */
-  ((u32 *)g_store[6])[0] = 9;
-
-  free_indirect_subtree(&v, 4, 1);
-}
-
-/* alloc_file_block: double-indirect dind alloc fails → returns 0 */
+/* alloc_file_block: double-indirect dind alloc fails -> returns 0 */
 static void alloc_file_block_dind_alloc_fails(void **state)
 {
   (void)state;
@@ -697,8 +641,7 @@ static void alloc_file_block_dind_alloc_fails(void **state)
   assert_int_equal(result, 0);
 }
 
-/* alloc_file_block: triple-indirect dind slot (2nd level) fails → returns 0
- * (line 254) */
+/* alloc_file_block: triple-indirect dind slot (2nd level) fails -> returns 0 */
 static void alloc_file_block_tind_dind_slot_fails(void **state)
 {
   (void)state;
@@ -709,7 +652,7 @@ static void alloc_file_block_tind_dind_slot_fails(void **state)
   g_next_block =
       1; /* tind alloc succeeds (returns 1), then dind slot read fails */
   g_read_fail =
-      true; /* ensure_indirect_slot's vol_read_block fails → returns 0 */
+      true; /* ensure_indirect_slot's vol_read_block fails -> returns 0 */
   ext2_inode_t inode;
   memset(&inode, 0, sizeof(inode));
   u32 fb     = EXT2_NDIR_BLOCKS + PPB + PPB * PPB; /* triple-indirect range */
@@ -718,7 +661,7 @@ static void alloc_file_block_tind_dind_slot_fails(void **state)
   g_read_fail = false;
 }
 
-/* alloc_file_block: triple-indirect tind alloc fails → returns 0 */
+/* alloc_file_block: triple-indirect tind alloc fails -> returns 0 */
 static void alloc_file_block_tind_alloc_fails(void **state)
 {
   (void)state;
@@ -765,18 +708,14 @@ int main(void)
       cmocka_unit_test_setup(alloc_file_block_triple_indirect, reset),
       cmocka_unit_test_setup(ensure_inode_slot_alloc_fails, reset),
       cmocka_unit_test_setup(get_block_num_single_indirect_read, reset),
-      /* new coverage */
       cmocka_unit_test_setup(read_indirect_slot_oom, reset),
       cmocka_unit_test_setup(read_indirect_slot_kmalloc_fail, reset),
       cmocka_unit_test_setup(read_indirect_slot_hole, reset),
       cmocka_unit_test_setup(read_indirect_slot_success, reset),
       cmocka_unit_test_setup(ensure_indirect_slot_read_fail, reset),
       cmocka_unit_test_setup(ensure_indirect_slot_alloc_zeroed_fails, reset),
-      cmocka_unit_test_setup(free_indirect_subtree_depth0_frees_leaf, reset),
-      cmocka_unit_test_setup(free_indirect_subtree_depth1_recurses, reset),
       cmocka_unit_test_setup(alloc_file_block_dind_alloc_fails, reset),
       cmocka_unit_test_setup(alloc_file_block_tind_alloc_fails, reset),
-      /* new coverage */
       cmocka_unit_test_setup(alloc_file_block_tind_dind_slot_fails, reset),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);

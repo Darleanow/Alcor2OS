@@ -1,6 +1,6 @@
 /* Unit tests for ext2/alloc.c bitmap primitives.
  * bitmap_set/clear/find_clear are pure bit-manipulation and are the most
- * critical path in the allocator — a single wrong shift corrupts the FS. */
+ * critical path in the allocator - a single wrong shift corrupts the FS. */
 
 #include "test_common.h"
 
@@ -192,7 +192,7 @@ static void find_clear_returns_minus1_when_full(void **state)
 static void find_clear_respects_size_boundary(void **state)
 {
   (void)state;
-  /* Only 4 bits valid; bits 4-7 are set but outside size → not returned. */
+  /* Only 4 bits valid; bits 4-7 are set but outside size -> not returned. */
   u8 bm[1] = {0x0F}; /* bits 0-3 set, 4-7 set but out-of-size */
   assert_int_equal(bitmap_find_clear(bm, 4), (u32)-1);
 }
@@ -414,7 +414,7 @@ static void free_inode_dir_decrements_dir_count(void **state)
   assert_int_equal(vol.groups[0].bg_used_dirs_count, 1);
 }
 
-/* alloc_block_in_group: bitmap full (all bits set) → bitmap_find_clear returns
+/* alloc_block_in_group: bitmap full (all bits set) -> bitmap_find_clear returns
  * -1 */
 static void alloc_block_bitmap_full(void **state)
 {
@@ -427,7 +427,7 @@ static void alloc_block_bitmap_full(void **state)
   assert_int_equal(alloc_block_in_group(&vol, 0), 0);
 }
 
-/* alloc_block_in_group: vol_write_block fails → returns 0 */
+/* alloc_block_in_group: vol_write_block fails -> returns 0 */
 static void alloc_block_write_fails(void **state)
 {
   (void)state;
@@ -469,7 +469,7 @@ static void alloc_block_fallback_group(void **state)
   g_io_ok      = true;
   memset(g_bitmap_buf, 0, sizeof(g_bitmap_buf)); /* group 1 bitmap: free */
 
-  /* preferred_group=0 is full → should fall back to group 1 */
+  /* preferred_group=0 is full -> should fall back to group 1 */
   u32 block = alloc_block(&vol, 0);
   assert_true(block > 0);
   /* block should be in group 1's range */
@@ -503,7 +503,7 @@ static void free_block_write_io_fail(void **state)
   g_write_fail = false;
 }
 
-/* alloc_inode_in_group: group out of range → 0 */
+/* alloc_inode_in_group: group out of range -> 0 */
 static void alloc_inode_group_oob(void **state)
 {
   (void)state;
@@ -512,7 +512,7 @@ static void alloc_inode_group_oob(void **state)
   assert_int_equal(alloc_inode_in_group(&vol, 1, false), 0);
 }
 
-/* alloc_inode_in_group: no free inodes → 0 */
+/* alloc_inode_in_group: no free inodes -> 0 */
 static void alloc_inode_no_free(void **state)
 {
   (void)state;
@@ -522,7 +522,7 @@ static void alloc_inode_no_free(void **state)
   assert_int_equal(alloc_inode_in_group(&vol, 0, false), 0);
 }
 
-/* alloc_inode_in_group: kmalloc fail → 0 */
+/* alloc_inode_in_group: kmalloc fail -> 0 */
 static void alloc_inode_kmalloc_fail(void **state)
 {
   (void)state;
@@ -532,7 +532,7 @@ static void alloc_inode_kmalloc_fail(void **state)
   assert_int_equal(alloc_inode_in_group(&vol, 0, false), 0);
 }
 
-/* alloc_inode_in_group: read fail → 0 */
+/* alloc_inode_in_group: read fail -> 0 */
 static void alloc_inode_read_fail(void **state)
 {
   (void)state;
@@ -543,7 +543,7 @@ static void alloc_inode_read_fail(void **state)
   assert_int_equal(alloc_inode_in_group(&vol, 0, false), 0);
 }
 
-/* alloc_inode_in_group: write fail → 0 */
+/* alloc_inode_in_group: write fail -> 0 */
 static void alloc_inode_write_fail(void **state)
 {
   (void)state;
@@ -586,7 +586,7 @@ static void alloc_inode_fallback_group(void **state)
   assert_true(ino > vol.inodes_per_group);
 }
 
-/* free_inode: kmalloc fail → -ENOMEM */
+/* free_inode: kmalloc fail -> -ENOMEM */
 static void free_inode_kmalloc_fail(void **state)
 {
   (void)state;
@@ -596,7 +596,7 @@ static void free_inode_kmalloc_fail(void **state)
   assert_int_equal((i64)free_inode(&vol, 1, false), -ENOMEM);
 }
 
-/* free_inode: read fail → -EIO */
+/* free_inode: read fail -> -EIO */
 static void free_inode_read_fail(void **state)
 {
   (void)state;
@@ -607,7 +607,7 @@ static void free_inode_read_fail(void **state)
   assert_int_equal((i64)free_inode(&vol, 1, false), -EIO);
 }
 
-/* free_inode: write fail → -EIO */
+/* free_inode: write fail -> -EIO */
 static void free_inode_write_fail(void **state)
 {
   (void)state;
@@ -653,7 +653,6 @@ int main(void)
       cmocka_unit_test(alloc_inode_dir_bumps_dir_count),
       cmocka_unit_test(free_inode_zero_einval),
       cmocka_unit_test(free_inode_dir_decrements_dir_count),
-      /* new coverage */
       cmocka_unit_test(alloc_block_bitmap_full),
       cmocka_unit_test(alloc_block_write_fails),
       cmocka_unit_test(alloc_block_fallback_group),

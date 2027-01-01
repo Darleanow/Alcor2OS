@@ -180,10 +180,12 @@ static void ops_open_trunc_on_missing_file_returns_null(void **state) {
   assert_int_equal(g_truncate_calls, 0);
 }
 
-/* ext2_ops_close: does not crash */
-static void ops_close_noop(void **state) {
+/* ext2_ops_close */
+static void ops_close_closes_file(void **state) {
   (void)state;
+  g_close_calls = 0;
   ext2_ops_close(&g_file);
+  assert_int_equal(g_close_calls, 1);
 }
 
 /* ext2_ops_read */
@@ -337,7 +339,7 @@ int main(void)
       cmocka_unit_test_setup(ops_open_trunc_skips_directory, setup),
       cmocka_unit_test_setup(ops_open_trunc_failure_closes_handle, setup),
       cmocka_unit_test_setup(ops_open_trunc_on_missing_file_returns_null, setup),
-      cmocka_unit_test_setup(ops_close_noop, setup),
+      cmocka_unit_test_setup(ops_close_closes_file, setup),
       cmocka_unit_test_setup(ops_read_returns_bytes, setup),
       cmocka_unit_test_setup(ops_write_returns_bytes, setup),
       cmocka_unit_test_setup(ops_mkdir_success, setup),

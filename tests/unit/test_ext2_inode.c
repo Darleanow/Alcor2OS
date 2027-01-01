@@ -1,4 +1,4 @@
-/* Adversarial tests for inode.c — targeting the read-modify-write correctness
+/* Adversarial tests for inode.c - targeting the read-modify-write correctness
  * of write_inode.  The critical bug class: writing inode N reads the block,
  * patches bytes [offset, offset+sizeof(inode)), then writes it back.  Any
  * arithmetic error in `offset` corrupts the neighboring inodes that share
@@ -346,7 +346,6 @@ int main(void)
       cmocka_unit_test_setup(write_all_inodes_leaves_each_intact, reset),
       cmocka_unit_test_setup(overwrite_inode_updates_only_target_fields, reset),
       cmocka_unit_test_setup(overwrite_middle_inode_preserves_neighbors, reset),
-      /* new coverage */
       cmocka_unit_test_setup(write_inode_updates_open_file_handle, reset),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
