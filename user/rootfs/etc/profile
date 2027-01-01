@@ -1,0 +1,4 @@
+# Use: . /etc/profile
+export TERM="${TERM:-xterm-256color}"
+export TERMINFO="${TERMINFO:-/usr/share/terminfo}"
+export DOOMWADDIR=/games/doom
