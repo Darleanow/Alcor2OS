@@ -941,15 +941,6 @@ i32 vfs_select_write_ready(i64 fd)
   return 1;
 }
 
-/** @brief Return @c true if @p fd refers to either end of a pipe. */
-bool vfs_fd_is_pipe(u64 fd)
-{
-  i32 idx = fd_to_oft((i64)fd);
-  if(idx < 0)
-    return false;
-  return oft[idx].kind == VFS_KIND_PIPE_RD || oft[idx].kind == VFS_KIND_PIPE_WR;
-}
-
 /** @brief Return @c true if @p fd is currently open in the calling process. */
 bool vfs_fd_is_valid(i64 fd)
 {

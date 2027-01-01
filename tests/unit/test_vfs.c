@@ -516,20 +516,6 @@ static void vfs_write_append_updates_offset(void **state) {
   assert_int_equal(oft[oft_idx].offset, 1024 + 10);
 }
 
-static void vfs_fd_is_pipe_false_for_file(void **state) {
-  (void)state;
-  vfs_mount("dev", "/", "dummy");
-  i64 fd = vfs_open("/foo", 0);
-  assert_false(vfs_fd_is_pipe(fd));
-}
-
-static void vfs_fd_is_pipe_true_for_pipe(void **state) {
-  (void)state;
-  i32 oft_idx = vfs_oft_alloc_pipe(VFS_KIND_PIPE_RD, (void*)0x1234);
-  i64 fd = vfs_install_fd(oft_idx);
-  assert_true(vfs_fd_is_pipe(fd));
-}
-
 static void vfs_fd_is_valid_false_for_closed(void **state) {
   (void)state;
   assert_false(vfs_fd_is_valid(10));
@@ -1207,12 +1193,6 @@ static void vfs_readlink_success(void **state) {
   assert_string_equal(buf, "/target/path");
 }
 
-/* vfs_fd_is_pipe: bad fd returns false */
-static void vfs_fd_is_pipe_bad_fd_false(void **state) {
-  (void)state;
-  assert_false(vfs_fd_is_pipe((u64)-1));
-}
-
 /* vfs_dup2: bad newfd (out of range) returns -EBADF */
 static void vfs_dup2_bad_newfd_ebadf(void **state) {
   (void)state;
@@ -1378,8 +1358,6 @@ int main(void) {
       cmocka_unit_test_setup(vfs_dup2_same_fd_noop, setup_vfs),
       cmocka_unit_test_setup(vfs_dup_allocates_lowest_fd, setup_vfs),
       cmocka_unit_test_setup(vfs_dup_retains_oft, setup_vfs),
-      cmocka_unit_test_setup(vfs_fd_is_pipe_false_for_file, setup_vfs),
-      cmocka_unit_test_setup(vfs_fd_is_pipe_true_for_pipe, setup_vfs),
       cmocka_unit_test_setup(vfs_fd_is_valid_false_for_closed, setup_vfs),
       cmocka_unit_test_setup(vfs_fd_is_valid_true_for_open, setup_vfs),
       cmocka_unit_test_setup(vfs_getdents_returns_error_on_first_failure, setup_vfs),
@@ -1498,7 +1476,6 @@ int main(void) {
       cmocka_unit_test_setup(vfs_getdents_small_buf_breaks, setup_vfs),
       cmocka_unit_test_setup(vfs_rename_success, setup_vfs),
       cmocka_unit_test_setup(vfs_readlink_success, setup_vfs),
-      cmocka_unit_test_setup(vfs_fd_is_pipe_bad_fd_false, setup_vfs),
       cmocka_unit_test_setup(vfs_dup2_bad_newfd_ebadf, setup_vfs),
       cmocka_unit_test_setup(vfs_select_write_ready_bad_fd_ebadf, setup_vfs),
       cmocka_unit_test_setup(vfs_select_read_ready_bad_fd_ebadf, setup_vfs),

@@ -590,9 +590,6 @@ i32 vfs_select_read_ready(i64 fd);
  */
 i32 vfs_select_write_ready(i64 fd);
 
-/** @return @c true if @p fd refers to either end of a pipe. */
-bool vfs_fd_is_pipe(u64 fd);
-
 /** @return @c true if @p fd is currently open in the calling process. */
 bool vfs_fd_is_valid(i64 fd);
 
