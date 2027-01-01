@@ -196,7 +196,7 @@ static void init_bin_overlay(void)
   const u64         bin_prefix_n = sizeof(bin_prefix) - 1;
 
   if(!module_request.response || module_request.response->module_count == 0) {
-    console_print("[INIT] No boot modules — /init overlay disabled.\n");
+    console_print("[INIT] No boot modules - /init overlay disabled.\n");
     return;
   }
 
@@ -241,7 +241,7 @@ static void init_bin_overlay(void)
 static void launch_init(void)
 {
   if(!g_shell_module) {
-    console_print("[KERNEL] No shell module (/boot/shell.elf) — halting.\n");
+    console_print("[KERNEL] No shell module (/boot/shell.elf) - halting.\n");
     return;
   }
 
@@ -287,7 +287,7 @@ static void init_input(void)
   }
 
   if(!mouse_ps2_init())
-    console_print("[INIT] No PS/2 mouse — /dev/mouse will be quiet.\n");
+    console_print("[INIT] No PS/2 mouse - /dev/mouse will be quiet.\n");
 }
 
 /**

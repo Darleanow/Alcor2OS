@@ -386,8 +386,8 @@ void scroll_region_down(void)
     return;
 
   for(int y = bot; y > top; y--) {
-    fb_cell_t *dst = &fb_ctx.cells[(size_t)y * (size_t)fb_ctx.cols];
-    fb_cell_t *src = &fb_ctx.cells[(size_t)(y - 1) * (size_t)fb_ctx.cols];
+    fb_cell_t       *dst = &fb_ctx.cells[(size_t)y * (size_t)fb_ctx.cols];
+    const fb_cell_t *src = &fb_ctx.cells[(size_t)(y - 1) * (size_t)fb_ctx.cols];
     kmemcpy(dst, src, (size_t)fb_ctx.cols * sizeof(fb_cell_t));
   }
   erase_rect(top, 0, top, fb_ctx.cols - 1);
@@ -424,8 +424,8 @@ static void csi_insert_lines(void)
   /* Shift rows [cy, bot-n] down to [cy+n, bot]. Iterate from bottom up so we
    * don't overwrite source rows before they have been copied. */
   for(int y = bot; y >= fb_ctx.cy + n; y--) {
-    fb_cell_t *dst = &fb_ctx.cells[(size_t)y * (size_t)fb_ctx.cols];
-    fb_cell_t *src = &fb_ctx.cells[(size_t)(y - n) * (size_t)fb_ctx.cols];
+    fb_cell_t       *dst = &fb_ctx.cells[(size_t)y * (size_t)fb_ctx.cols];
+    const fb_cell_t *src = &fb_ctx.cells[(size_t)(y - n) * (size_t)fb_ctx.cols];
     kmemcpy(dst, src, (size_t)fb_ctx.cols * sizeof(fb_cell_t));
   }
   /* Blank the n rows the insert opened up at the cursor. erase_rect already
@@ -465,8 +465,8 @@ static void csi_delete_lines(void)
   /* Shift rows [cy+n, bot] up to [cy, bot-n]. Top-down iteration is safe
    * here since src is always below dst. */
   for(int y = fb_ctx.cy; y <= bot - n; y++) {
-    fb_cell_t *dst = &fb_ctx.cells[(size_t)y * (size_t)fb_ctx.cols];
-    fb_cell_t *src = &fb_ctx.cells[(size_t)(y + n) * (size_t)fb_ctx.cols];
+    fb_cell_t       *dst = &fb_ctx.cells[(size_t)y * (size_t)fb_ctx.cols];
+    const fb_cell_t *src = &fb_ctx.cells[(size_t)(y + n) * (size_t)fb_ctx.cols];
     kmemcpy(dst, src, (size_t)fb_ctx.cols * sizeof(fb_cell_t));
   }
   /* Blank the n rows that the delete vacated at the bottom of the region. */

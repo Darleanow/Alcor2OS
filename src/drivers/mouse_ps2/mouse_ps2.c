@@ -201,7 +201,7 @@ bool mouse_ps2_init(void)
 
   /* Initialise the mouse: defaults, raise the report rate, enable reporting. */
   if(mouse_cmd(MOUSE_CMD_SET_DEFAULTS) != MOUSE_ACK) {
-    console_print("[mouse-ps2] no ACK to SET_DEFAULTS — absent?\n");
+    console_print("[mouse-ps2] no ACK to SET_DEFAULTS - absent?\n");
     return false;
   }
   if(mouse_cmd(MOUSE_CMD_SET_SAMPLE) == MOUSE_ACK)

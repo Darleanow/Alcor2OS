@@ -35,7 +35,7 @@ vfs_file_ref_t *vfs_file_ref_create(i64 fd)
 
 void vfs_file_ref_release(vfs_file_ref_t *ref) { (void)ref; }
 
-i64 vfs_file_ref_stat(vfs_file_ref_t *ref, vfs_stat_t *st)
+i64 vfs_file_ref_stat(const vfs_file_ref_t *ref, vfs_stat_t *st)
 {
     (void)ref;
     st->type = VFS_FILE;
@@ -51,7 +51,7 @@ u64 vfs_file_ref_mount_id(const vfs_file_ref_t *ref)
 }
 
 i64 vfs_file_ref_read_at(
-    vfs_file_ref_t *ref, void *buf, u64 count, u64 offset
+    const vfs_file_ref_t *ref, void *buf, u64 count, u64 offset
 )
 {
     (void)ref;

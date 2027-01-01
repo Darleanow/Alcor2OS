@@ -235,8 +235,8 @@ i64 proc_fork(const void *syscall_frame);
  * `faccessat` helper); when zero, same as fork (parent RSP).
  */
 i64 proc_clone(
-    const syscall_frame_t *frame, u64 child_stack, u32 clone_flags,
-    u64 parent_tid, u64 child_tid, u64 tls
+    const syscall_frame_t *frame, u64 child_stack, u32 clone_flags, u64 ptid,
+    u64 ctid, u64 tls
 );
 
 /**

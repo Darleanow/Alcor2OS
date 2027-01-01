@@ -305,7 +305,7 @@ kern_err_t sys_dup2(u64 oldfd, u64 newfd, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a6;
 
   if(oldfd == newfd)
-    return newfd;
+    return (kern_err_t)newfd;
 
   return vfs_dup2((i64)oldfd, (i64)newfd);
 }
@@ -332,7 +332,7 @@ kern_err_t sys_fcntl(u64 fd, u64 cmd, u64 arg, u64 a4, u64 a5, u64 a6)
   switch((int)cmd) {
   case F_DUPFD:
     if(fd <= 2)
-      return fd;
+      return (kern_err_t)fd;
     {
       i64 result = vfs_dup((i64)fd);
       return (result < 0) ? -EBADF : result;
@@ -415,7 +415,7 @@ kern_err_t sys_getcwd(u64 buf, u64 size, u64 a3, u64 a4, u64 a5, u64 a6)
   if(len + 1 > size)
     return -ERANGE;
   kstrncpy((char *)buf, cwd, size);
-  return len + 1;
+  return (kern_err_t)(len + 1);
 }
 
 /** @brief Change the calling process's working directory to @p path. */
@@ -615,7 +615,7 @@ kern_err_t sys_readlink(u64 path, u64 buf, u64 bufsiz, u64 a4, u64 a5, u64 a6)
     if(len >= bufsiz)
       return -ERANGE;
     kmemcpy((void *)buf, p->exe_path, len);
-    return len;
+    return (kern_err_t)len;
   }
 
   char ktarget[VFS_PATH_MAX];
@@ -688,7 +688,7 @@ kern_err_t sys_pipe2(u64 pipefd, u64 flags, u64 a3, u64 a4, u64 a5, u64 a6)
 
   u64 rc = sys_pipe(pipefd, 0, 0, 0, 0, 0);
   if(rc != 0)
-    return rc;
+    return (kern_err_t)rc;
 
   /* Apply O_CLOEXEC per-fd so exec auto-closes these ends (musl posix_spawn
    * relies on this for its error-reporting pipe).  FD_CLOEXEC is a per-fd

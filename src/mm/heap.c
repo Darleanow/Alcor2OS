@@ -317,8 +317,7 @@ void *krealloc(void *ptr, u64 new_size)
     return NULL;
   }
 
-  u64 copy_size = block->size < new_size ? block->size : new_size;
-  kmemcpy(new_ptr, ptr, copy_size);
+  kmemcpy(new_ptr, ptr, block->size);
 
   kfree(ptr);
   return new_ptr;

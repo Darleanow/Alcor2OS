@@ -43,7 +43,7 @@ static int copy_file(const char *src, const char *dst)
 
   struct stat from, to;
   if(fstat(in, &from) < 0 || !S_ISREG(from.st_mode)) {
-    fprintf(stderr, "cp: cannot copy '%s' as a regular file\n", src);
+    (void)fprintf(stderr, "cp: cannot copy '%s' as a regular file\n", src);
     close(in);
     return 1;
   }
@@ -59,13 +59,13 @@ static int copy_file(const char *src, const char *dst)
   if(fstat(out, &to) < 0) {
     perror(dst);
   } else if(from.st_dev == to.st_dev && from.st_ino == to.st_ino) {
-    fprintf(stderr, "cp: '%s' and '%s' are the same file\n", src, dst);
+    (void)fprintf(stderr, "cp: '%s' and '%s' are the same file\n", src, dst);
   } else if(S_ISREG(to.st_mode) && ftruncate(out, 0) < 0) {
     perror(dst);
   } else {
     rc = copy_data(in, out);
     if(rc)
-      fprintf(stderr, "cp: error copying '%s' to '%s'\n", src, dst);
+      (void)fprintf(stderr, "cp: error copying '%s' to '%s'\n", src, dst);
   }
   close(in);
   if(close(out) < 0) {
@@ -91,7 +91,7 @@ int main(int argc, char *argv[])
     return (rc == GR_HELP) ? 0 : 1;
 
   if(rest.argc < 2) {
-    fprintf(stderr, "cp: missing operand\n");
+    (void)fprintf(stderr, "cp: missing operand\n");
     return 1;
   }
 
@@ -102,7 +102,7 @@ int main(int argc, char *argv[])
   int         dst_is_dir = (stat(dst, &st) == 0 && S_ISDIR(st.st_mode));
 
   if(!dst_is_dir && nsrc > 1) {
-    fprintf(stderr, "cp: target '%s' is not a directory\n", dst);
+    (void)fprintf(stderr, "cp: target '%s' is not a directory\n", dst);
     return 1;
   }
 
@@ -115,7 +115,7 @@ int main(int argc, char *argv[])
     char        path[4096];
     int         n = snprintf(path, sizeof path, "%s/%s", dst, gr_basename(src));
     if(n < 0 || (size_t)n >= sizeof path) {
-      fprintf(stderr, "cp: path too long for '%s'\n", src);
+      (void)fprintf(stderr, "cp: path too long for '%s'\n", src);
       exit_code = 1;
       continue;
     }

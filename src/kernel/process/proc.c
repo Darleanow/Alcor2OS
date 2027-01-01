@@ -171,9 +171,9 @@ bool proc_handle_page_fault(u64 address, u64 error_code)
   if(!current_proc || (error_code & (PF_ERROR_PRESENT | PF_ERROR_RESERVED)))
     return false;
 
-  proc_t *owner = proc_leader(current_proc);
-  u64     page  = address & ~(PAGE_SIZE - 1ULL);
-  void   *phys  = NULL;
+  const proc_t *owner = proc_leader(current_proc);
+  u64           page  = address & ~(PAGE_SIZE - 1ULL);
+  void         *phys  = NULL;
   if(address >= USER_STACK_BASE && address < USER_STACK_TOP)
     phys = proc_alloc_zeroed_page();
   else if(owner->elf_image)
@@ -518,7 +518,7 @@ static int proc_setup_image(
 setup_failed:
   proc_release_image(p);
   vmm_switch(old_cr3);
-  return setup_error;
+  return (int)setup_error;
 }
 
 /**
@@ -1101,7 +1101,8 @@ static i64 validate_thread(
   return 0;
 }
 
-static bool setup_child_mm(proc_t *child, proc_t *parent, u32 flags, u64 stack)
+static bool
+    setup_child_mm(proc_t *child, const proc_t *parent, u32 flags, u64 stack)
 {
   const u32 vfork = ALCOR_CLONE_VM | ALCOR_CLONE_VFORK;
   if(flags & ALCOR_CLONE_THREAD) {

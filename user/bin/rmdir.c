@@ -120,19 +120,19 @@ static int remove_with_parents(
     const char *path, int parents, int content, int verbose, int simulate
 )
 {
-  char buf[PATH_MAX];
-  int  len = (int)strlen(path);
+  char   buf[PATH_MAX];
+  size_t len = strlen(path);
 
   if(len == 0) {
     (void)fprintf(stderr, "rmdir: empty path\n");
     return -1;
   }
-  if(len >= (int)sizeof(buf)) {
+  if(len >= sizeof(buf)) {
     (void)fprintf(stderr, "rmdir: path too long\n");
     return -1;
   }
 
-  memcpy(buf, path, (size_t)(len + 1));
+  memcpy(buf, path, len + 1);
 
   /* Strip trailing slashes, except for root. */
   while(len > 1 && buf[len - 1] == '/')
@@ -147,11 +147,11 @@ static int remove_with_parents(
     return 0;
 
   while(len > 1) {
-    int i = len - 1;
+    size_t i = len - 1;
     while(i > 0 && buf[i] != '/')
       i--;
 
-    if(i <= 0)
+    if(i == 0)
       break;
 
     buf[i] = '\0';

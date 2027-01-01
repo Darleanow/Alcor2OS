@@ -47,7 +47,7 @@ static inline long alcor_fb_info(alcor_fb_info_t *info)
 static inline void *
     alcor_fb_mmap_hint(unsigned long addr_or_zero, unsigned long size_or_zero)
 {
-  long r = syscall(SYS_ALCOR_FB_MMAP, addr_or_zero, size_or_zero);
+  const long r = syscall(SYS_ALCOR_FB_MMAP, addr_or_zero, size_or_zero);
   if(r < 0)
     return (void *)-1;
   return (void *)r;

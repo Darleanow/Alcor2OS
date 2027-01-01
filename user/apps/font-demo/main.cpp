@@ -19,12 +19,14 @@
 #include <hb-ft.h>
 #include <hb.h>
 
-static int load_file(const char *path, uint8_t **out, size_t *osz)
+namespace {
+
+int load_file(const char *path, uint8_t **out, size_t *osz)
 {
-  int fd = open(path, O_RDONLY);
+  const int fd = open(path, O_RDONLY);
   if(fd < 0)
     return -1;
-  off_t sz = lseek(fd, 0, SEEK_END);
+  const off_t sz = lseek(fd, 0, SEEK_END);
   if(sz <= 0 || sz > (off_t)(16 * 1024 * 1024)) {
     close(fd);
     return -1;
@@ -35,7 +37,7 @@ static int load_file(const char *path, uint8_t **out, size_t *osz)
     close(fd);
     return -1;
   }
-  ssize_t n = read(fd, buf, (size_t)sz);
+  const ssize_t n = read(fd, buf, (size_t)sz);
   close(fd);
   if(n != sz) {
     free(buf);
@@ -46,7 +48,7 @@ static int load_file(const char *path, uint8_t **out, size_t *osz)
   return 0;
 }
 
-static void put_px(
+void put_px(
     uint8_t *fb, const alcor_fb_info_t *inf, int x, int y, uint32_t rgb, int a
 )
 {
@@ -54,12 +56,12 @@ static void put_px(
     return;
   if(inf->bpp != 32 || inf->pitch < 4)
     return;
-  size_t   o  = (size_t)y * inf->pitch + (size_t)x * 4;
-  uint8_t  nr = (uint8_t)((rgb >> 16) & 0xffu);
-  uint8_t  ng = (uint8_t)((rgb >> 8) & 0xffu);
-  uint8_t  nb = (uint8_t)(rgb & 0xffu);
-  uint8_t *p  = fb + o;
-  uint32_t aa = (uint32_t)a;
+  const size_t   o  = (size_t)y * inf->pitch + (size_t)x * 4;
+  const uint8_t  nr = (uint8_t)((rgb >> 16) & 0xffu);
+  const uint8_t  ng = (uint8_t)((rgb >> 8) & 0xffu);
+  const uint8_t  nb = (uint8_t)(rgb & 0xffu);
+  uint8_t       *p  = fb + o;
+  const uint32_t aa = (uint32_t)a;
   if(aa >= 255u) {
     p[0] = nb;
     p[1] = ng;
@@ -67,35 +69,35 @@ static void put_px(
     p[3] = 0xff;
     return;
   }
-  uint32_t b0 = p[0], g0 = p[1], r0 = p[2];
+  const uint32_t b0 = p[0], g0 = p[1], r0 = p[2];
   p[0] = (uint8_t)((nb * aa + b0 * (255u - aa)) / 255u);
   p[1] = (uint8_t)((ng * aa + g0 * (255u - aa)) / 255u);
   p[2] = (uint8_t)((nr * aa + r0 * (255u - aa)) / 255u);
   p[3] = 0xff;
 }
 
-static void fill_bg(uint8_t *fb, const alcor_fb_info_t *inf, uint32_t rgb)
+void fill_bg(uint8_t *fb, const alcor_fb_info_t *inf, uint32_t rgb)
 {
   for(uint32_t y = 0; y < inf->height; y++)
     for(uint32_t x = 0; x < inf->width; x++)
       put_px(fb, inf, (int)x, (int)y, rgb, 255);
 }
 
-static void blit_gray(
+void blit_gray(
     uint8_t *fb, const alcor_fb_info_t *inf, int x0, int y0,
     const FT_Bitmap *bm, uint32_t fg
 )
 {
   for(unsigned yy = 0; yy < bm->rows; yy++) {
     for(unsigned xx = 0; xx < bm->width; xx++) {
-      uint8_t a = bm->buffer[yy * bm->pitch + xx];
+      const uint8_t a = bm->buffer[yy * bm->pitch + xx];
       if(a)
         put_px(fb, inf, x0 + (int)xx, y0 + (int)yy, fg, (int)a);
     }
   }
 }
 
-static void shape_draw_line(
+void shape_draw_line(
     uint8_t *fb, const alcor_fb_info_t *inf, FT_Face face, hb_font_t *hbfont,
     unsigned pixel_h, int pen_x, int baseline_y, const char *utf8, uint32_t fg
 )
@@ -120,7 +122,7 @@ static void shape_draw_line(
     x += pos[i].x_offset >> 6;
     y -= pos[i].y_offset >> 6;
 
-    hb_codepoint_t gid = info[i].codepoint;
+    const hb_codepoint_t gid = info[i].codepoint;
     if(FT_Load_Glyph(face, gid, FT_LOAD_DEFAULT) != 0 ||
        FT_Render_Glyph(face->glyph, FT_RENDER_MODE_NORMAL) != 0) {
       x += pos[i].x_advance >> 6;
@@ -129,8 +131,8 @@ static void shape_draw_line(
     }
 
     FT_GlyphSlot slot = face->glyph;
-    int          bx   = x + slot->bitmap_left;
-    int          by   = y - slot->bitmap_top;
+    const int    bx   = x + slot->bitmap_left;
+    const int    by   = y - slot->bitmap_top;
     blit_gray(fb, inf, bx, by, &slot->bitmap, fg);
 
     x += pos[i].x_advance >> 6;
@@ -139,6 +141,8 @@ static void shape_draw_line(
 
   hb_buffer_destroy(buf);
 }
+
+} // namespace
 
 int main(int argc, char **argv)
 {
@@ -195,8 +199,8 @@ int main(int argc, char **argv)
 
   fill_bg(fb, &inf, 0x001a2430u);
 
-  unsigned pxy = inf.height > 480 ? 32u : 22u;
-  int      y0  = (int)(inf.height / 5);
+  const unsigned pxy = inf.height > 480 ? 32u : 22u;
+  const int      y0  = (int)(inf.height / 5);
 
   /* Ligatures: => -> != are shaped as one glyph when the font provides them. */
   const char *line1 = "Fira Code + HarfBuzz + FreeType — =>  ->  !=  **  flamb"

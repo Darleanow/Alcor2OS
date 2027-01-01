@@ -167,13 +167,13 @@ kern_err_t sys_readv(u64 fd, u64 iov_ptr, u64 iovcnt, u64 a4, u64 a5, u64 a6)
 
     u64 chunk = sys_read(fd, (u64)vec[i].iov_base, vec[i].iov_len, 0, 0, 0);
     if((i64)chunk < 0)
-      return chunk;
+      return (kern_err_t)chunk;
     total += chunk;
     if(chunk < vec[i].iov_len)
       break;
   }
 
-  return total;
+  return (kern_err_t)total;
 }
 
 /**
@@ -204,11 +204,11 @@ kern_err_t sys_writev(u64 fd, u64 iov, u64 iovcnt, u64 a4, u64 a5, u64 a6)
       u64 written =
           sys_write(fd, (u64)vec[i].iov_base, vec[i].iov_len, 0, 0, 0);
       if((i64)written < 0)
-        return written;
+        return (kern_err_t)written;
       total += written;
     }
   }
-  return total;
+  return (kern_err_t)total;
 }
 
 #define SEL_NFDBITS    64

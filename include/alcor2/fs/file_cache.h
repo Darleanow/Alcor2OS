@@ -18,8 +18,8 @@
  * @return 0 on success, or negative errno.
  */
 i64 file_cache_get_page(
-    vfs_file_ref_t *file, u64 mount_id, u64 ino, u64 file_offset, u64 file_size,
-    u64 *phys
+    const vfs_file_ref_t *file, u64 mount_id, u64 ino, u64 file_offset,
+    u64 file_size, u64 *phys
 );
 
 /** @brief Invalidate cached pages belonging to one file. */

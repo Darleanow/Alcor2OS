@@ -254,7 +254,7 @@ i64 dir_find_entry(
       kfree(block_buf);
       return -EIO;
     }
-    ext2_dirent_t *de =
+    const ext2_dirent_t *de =
         dir_block_find_name(block_buf, block_size, name, name_len);
     if(de) {
       *out_ino  = de->inode;

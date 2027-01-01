@@ -208,8 +208,8 @@ kern_err_t sys_rt_sigreturn(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   if(p)
     p->sig_mask = ctx->sig_mask;
 
-  /* Return ctx->rax — syscall_dispatch stores it back into frame->rax */
-  return ctx->rax;
+  /* Return ctx->rax - syscall_dispatch stores it back into frame->rax */
+  return (kern_err_t)ctx->rax;
 }
 
 /**

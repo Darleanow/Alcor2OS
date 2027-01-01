@@ -187,7 +187,7 @@ kern_err_t
     u64 k = futex_key_pa(uaddr);
     if(!k)
       return -EFAULT;
-    return futex_wake_pa(k, 256);
+    return (kern_err_t)futex_wake_pa(k, 256);
   }
 
   if(cmd == FUTEX_FD)
@@ -234,7 +234,7 @@ kern_err_t
     u64 k = futex_key_pa(uaddr);
     if(!k)
       return -EFAULT;
-    return futex_wake_pa(k, val ? val : ~(u64)0);
+    return (kern_err_t)futex_wake_pa(k, val ? val : ~(u64)0);
   }
 
   /* REQUEUE variants (musl pthread_cond). Keep semantics loose: wake every
@@ -263,7 +263,7 @@ kern_err_t
     u64 wk = futex_wake_pa(k1, ~(u64)0);
     u64 rq = futex_requeue_pa(k1, k2, ~(u64)0);
     (void)timeout;
-    return wk + rq;
+    return (kern_err_t)(wk + rq);
   }
 
   return -ENOSYS;
@@ -331,7 +331,7 @@ kern_err_t sys_sched_getaffinity(
   m[0]  = 0x01; /* CPU 0 only */
   for(u64 i = 1; i < cpusetsize; i++)
     m[i] = 0;
-  return cpusetsize;
+  return (kern_err_t)cpusetsize;
 }
 
 /** Linux rlimit struct: each value is rlim_t (u64 on x86_64). */

@@ -50,7 +50,7 @@ bool vmm_map_in(u64 cr3, u64 virt, u64 phys, u64 flags)
 void *pmm_alloc(void) { return malloc(PAGE_SIZE); }
 void pmm_free(void *page) { free(page); }
 i64 file_cache_get_page(
-    vfs_file_ref_t *file, u64 mount_id, u64 ino, u64 file_offset,
+    const vfs_file_ref_t *file, u64 mount_id, u64 ino, u64 file_offset,
     u64 file_size, u64 *phys
 )
 {
@@ -64,7 +64,7 @@ i64 file_cache_get_page(
   return g_file_cache_result;
 }
 i64 vfs_file_ref_read_at(
-    vfs_file_ref_t *file, void *buf, u64 count, u64 offset
+    const vfs_file_ref_t *file, void *buf, u64 count, u64 offset
 )
 {
   (void)file;

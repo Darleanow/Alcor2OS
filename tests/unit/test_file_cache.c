@@ -47,7 +47,7 @@ u64 vmm_get_hhdm(void)
 }
 
 i64 vfs_file_ref_read_at(
-    vfs_file_ref_t *file, void *buffer, u64 count, u64 offset
+    const vfs_file_ref_t *file, void *buffer, u64 count, u64 offset
 )
 {
   (void)file;

@@ -78,5 +78,5 @@ kern_err_t
     vmm_map_in(p->cr3, base + i * PAGE_SIZE, phys0 + i * PAGE_SIZE, flags);
   }
 
-  return base + px_off;
+  return (kern_err_t)(base + px_off);
 }
