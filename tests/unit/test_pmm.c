@@ -11,9 +11,6 @@
 
 #define ALL_BITS_SET 0xFFFFFFFFFFFFFFFFULL
 
-/* We need to define some dummy structures to satisfy limine types if not fully
-   included, but they should be in alcor2/limine.h */
-
 #include "../../src/mm/pmm.c"
 
 /* Helper to setup a basic environment */
@@ -39,7 +36,7 @@ static int teardown(void **state)
   return 0;
 }
 
-/* 1. Test pmm_init with a valid memory map */
+/* pmm_init with a valid memory map */
 static void test_pmm_init_success(void **state)
 {
   (void)state;
@@ -60,28 +57,17 @@ static void test_pmm_init_success(void **state)
       total_pages, 0x400000 / PAGE_SIZE
   ); // highest addr is 0x400000
 
-  /* The bitmap takes some bytes. It's placed at e1.base. e1.base was 0x100000.
-     bitmap_size for 1024 pages (0x400000/0x1000) is (1024+63)/64 * 8 = 16 * 8 =
-     128 bytes. */
-  assert_true(bitmap_size > 0);
+  /* One bit per page, at the start of the first usable region */
+  assert_int_equal(bitmap_size, 128);
   assert_non_null(bitmap);
   assert_true((u64)bitmap == (u64)fake_hhdm);
 
-  /* e1 was usable. Its length was 0x200000 (512 pages).
-     The bitmap took 128 bytes. So usable length is 0x200000 - 128.
-     Start page is (0x100000 + 4096 - 1) / 4096 = 256.
-     End page is (0x100000 + 0x200000) / 4096 = 768.
-     Wait, because of bitmap taking 128 bytes, e1.base becomes 0x100080.
-     start page for free becomes (0x100080 + 4095)/4096 = 257.
-     end page is 768.
-     So free pages = 768 - 257 = 511. */
+  /* 512 usable pages, minus the one holding the bitmap */
   assert_int_equal(free_pages, 511);
   assert_int_equal(pmm_get_free(), 511 * PAGE_SIZE);
 }
 
-/* 2. Test out of bounds free doesn't crash (Wait, it DOES crash in the real
- * code if page is too large) */
-static void test_pmm_free_out_of_bounds(void **state)
+static void test_pmm_free(void **state)
 {
   (void)state;
   struct limine_memmap_entry e1 = {
@@ -106,17 +92,13 @@ static void test_pmm_free_out_of_bounds(void **state)
   pmm_free(ptr);
   assert_int_equal(free_pages, free_before);
 
-  /* BUGS in original code:
-     1. pmm_free doesn't check if page < total_pages.
-     If we pass a huge address, it will read/write out of bounds of bitmap
-     array! We'll simulate it by observing if it accesses beyond bitmap_size.
-     Actually, a segfault will occur in the test if it goes beyond fake_hhdm
-     size.
-  */
-  // pmm_free((void*)(0xFFFFFFFF00000000ULL)); // This would segfault!
+  /* Freeing past the end of memory is ignored */
+  pmm_free((void *)0xFFFFFFFF00000000ULL);
+  pmm_free_pages((void *)0xFFFFFFFF00000000ULL, 2);
+  assert_int_equal(free_pages, free_before);
 }
 
-/* 3. Test pmm_alloc_pages with exact count */
+/* pmm_alloc_pages with exact count */
 static void test_pmm_alloc_pages(void **state)
 {
   (void)state;
@@ -130,8 +112,7 @@ static void test_pmm_alloc_pages(void **state)
   u64                           hhdm_offset = (u64)fake_hhdm - 0x100000;
   pmm_init(&memmap, hhdm_offset);
 
-  /* e1 has 10 pages. Bitmap takes 128 bytes. start page is 257. end page is
-   * 266. Free pages = 9. */
+  /* The first of the 10 pages holds the bitmap */
   assert_int_equal(free_pages, 9);
 
   void *ptr = pmm_alloc_pages(5);
@@ -151,7 +132,7 @@ static void test_pmm_alloc_pages(void **state)
   assert_int_equal(free_pages, 5);
 }
 
-/* 4. Test pmm_init with no usable memory */
+/* pmm_init with no usable memory */
 static void test_pmm_init_no_usable(void **state)
 {
   (void)state;
@@ -162,14 +143,6 @@ static void test_pmm_init_no_usable(void **state)
 
   u64                           hhdm_offset = (u64)fake_hhdm - 0x100000;
 
-  /* BUG: highest_addr will be 0. total_pages = 0. bitmap_size = 0.
-     But the second loop tries to find an entry for the bitmap. It won't find
-     any. So `bitmap` will remain whatever it was (uninitialized static, so
-     NULL). Then `for(u64 i = 0; i < bitmap_size / sizeof(u64); i++)` executes 0
-     times since bitmap_size is 0. This actually survives, but free_pages will
-     be 0. */
-
-  // Let's ensure bitmap is NULL initially to simulate pristine state
   bitmap = NULL;
   pmm_init(&memmap, hhdm_offset);
   assert_int_equal(free_pages, 0);
@@ -224,7 +197,7 @@ static void test_pmm_alloc_bitmap_full_no_free_bit(void **state)
   pmm_init(&memmap, hhdm_offset);
 
   /* Force all bitmap words to ALL_BITS_SET so the inner scan finds no free bit,
-     but free_pages > 0 — exercises the final `return 0` in pmm_alloc */
+     but free_pages > 0 - exercises the final `return 0` in pmm_alloc */
   u64 words = bitmap_size / sizeof(u64);
   for(u64 i = 0; i < words; i++)
     bitmap[i] = ALL_BITS_SET;
@@ -234,12 +207,10 @@ static void test_pmm_alloc_bitmap_full_no_free_bit(void **state)
   assert_null(result);
 }
 
-/* pmm_alloc_pages: not enough consecutive pages → returns 0 (line 168) */
+/* pmm_alloc_pages: not enough consecutive pages -> returns 0 */
 static void test_pmm_alloc_pages_not_enough_consecutive(void **state)
 {
   (void)state;
-  /* 20 pages available but fragmented: free_pages>=10 but no 10 consecutive →
-   * line 168 */
   struct limine_memmap_entry e1 = {
       .base   = 0x100000,
       .length = PAGE_SIZE * 20,
@@ -249,14 +220,12 @@ static void test_pmm_alloc_pages_not_enough_consecutive(void **state)
   struct limine_memmap_response memmap = {.entry_count = 1, .entries = entries};
   u64                           hhdm_offset = (u64)fake_hhdm - 0x100000;
   pmm_init(&memmap, hhdm_offset);
-  /* Alloc all 20 pages, then free every other one: pages 0,2,4,...18 freed,
-   * 1,3,5,...19 allocated */
+  /* Free every other page: 10 are free, never two in a row */
   void *pages[20];
   for(int i = 0; i < 20; i++)
     pages[i] = pmm_alloc();
   for(int i = 0; i < 20; i += 2)
     pmm_free(pages[i]);
-  /* free_pages=10 >= 3, but max consecutive=1 → loop exhausts, hits line 168 */
   void *r = pmm_alloc_pages(3);
   assert_null(r);
 }
@@ -267,9 +236,7 @@ int main(void)
       cmocka_unit_test_setup_teardown(
           test_pmm_init_success, setup_empty, teardown
       ),
-      cmocka_unit_test_setup_teardown(
-          test_pmm_free_out_of_bounds, setup_empty, teardown
-      ),
+      cmocka_unit_test_setup_teardown(test_pmm_free, setup_empty, teardown),
       cmocka_unit_test_setup_teardown(
           test_pmm_alloc_pages, setup_empty, teardown
       ),

@@ -199,10 +199,12 @@ void ktermios_init_default(k_termios_t *t)
 {
   (void)t;
 }
-void proc_signal(u64 pid, int signum)
+static u64 g_signalled[PROC_MAX];
+static int g_signal_count = 0;
+void       proc_signal(u64 pid, int signum)
 {
-  (void)pid;
   (void)signum;
+  g_signalled[g_signal_count++] = pid;
 }
 
 jmp_buf halt_jmp;
@@ -280,6 +282,7 @@ static int setup(void **state)
   next_pid              = 1;
   need_resched          = false;
   g_context_switch_cb   = NULL;
+  g_signal_count        = 0;
   g_vmm_clone_fail      = false;
   g_vmm_create_fail     = false;
   g_pmm_fail            = false;
@@ -389,22 +392,6 @@ static void test_waitpid_edge_cases(void **state)
 
   ret = proc_waitpid(9999, &status, 0);
   assert_int_equal(ret, -ECHILD);
-}
-
-static void test_zombie_leaks(void **state)
-{
-  (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("init", NULL, 0, argv, argv);
-  u64 parent_pid = proc_create_mem("parent", NULL, 0, argv, argv);
-  current_proc   = proc_get(parent_pid);
-
-  syscall_frame_t frame     = {0};
-  i64             child_pid = proc_fork(&frame);
-  proc_t         *child     = proc_get(child_pid);
-  if(setjmp(halt_jmp) == 0)
-    proc_exit(0);
-  assert_int_equal(child->parent_pid, 1);
 }
 
 static void test_proc_init_clears_table(void **state)
@@ -891,6 +878,7 @@ static void test_proc_signal_broadcast_skips_free_zombie(void **state)
   proc_table[0].state = PROC_STATE_FREE;
   proc_table[1].state = PROC_STATE_ZOMBIE;
   proc_signal_broadcast(9);
+  assert_int_equal(g_signal_count, 0);
 }
 
 static void test_waitpid_wnohang_no_zombie(void **state)
@@ -922,7 +910,7 @@ static void test_reparenting_on_exit(void **state)
   assert_int_equal(child->parent_pid, 1);
 }
 
-/* proc_wait: non-zombie child — blocks then returns -1 (child not zombie
+/* proc_wait: non-zombie child - blocks then returns -1 (child not zombie
    after schedule, since context_switch is a noop and child stays READY). */
 static void test_proc_wait_non_zombie_returns_minus1(void **state)
 {
@@ -955,17 +943,18 @@ static void test_proc_wake_noop_on_non_blocked(void **state)
   assert_int_equal(p->state, PROC_STATE_RUNNING);
 }
 
-/* proc_signal_broadcast: signals running processes, skips free/zombie */
 static void test_proc_signal_broadcast_signals_running(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p0", NULL, 0, argv, argv);
-  proc_create_mem("p1", NULL, 0, argv, argv);
-  proc_table[0].state = PROC_STATE_RUNNING;
-  proc_table[1].state = PROC_STATE_READY;
-  /* proc_signal is a stub noop — just ensure it doesn't crash */
+  char *argv[]          = {NULL};
+  u64   p0              = proc_create_mem("p0", NULL, 0, argv, argv);
+  u64   p1              = proc_create_mem("p1", NULL, 0, argv, argv);
+  u64   dead            = proc_create_mem("dead", NULL, 0, argv, argv);
+  proc_get(dead)->state = PROC_STATE_ZOMBIE;
   proc_signal_broadcast(SIGUSR1);
+  assert_int_equal(g_signal_count, 2);
+  assert_int_equal(g_signalled[0], p0);
+  assert_int_equal(g_signalled[1], p1);
 }
 
 /* proc_waitpid: fills status when child is zombie */
@@ -988,8 +977,7 @@ static void test_waitpid_fills_status(void **state)
   assert_int_equal(status, (42 & 0xFF) << 8);
 }
 
-/* proc_waitpid: specific child not zombie, WNOHANG → 0 (already tested via
-   test_waitpid_wnohang_no_zombie, but add explicit status=NULL variant) */
+/* proc_waitpid: WNOHANG with a running child and no status */
 static void test_waitpid_specific_not_zombie_wnohang_null_status(void **state)
 {
   (void)state;
@@ -1004,53 +992,20 @@ static void test_waitpid_specific_not_zombie_wnohang_null_status(void **state)
   assert_int_equal(ret, 0);
 }
 
-/* proc_waitpid: blocking for any child — after schedule child is still not
-   zombie, then proc_schedule runs and the while loop exits because
-   context_switch is noop and proc_schedule just returns after switching. The
-   loop then finds the child zombie if we set it. We set child to zombie before
-   calling so it's found immediately on first scan. */
-static void test_waitpid_any_child_zombie_found_in_loop(void **state)
+static void test_waitpid_zombie_null_status(void **state)
 {
   (void)state;
   char *argv[] = {NULL};
   proc_create_mem("parent", NULL, 0, argv, argv);
-  current_proc              = &proc_table[0];
-  current_proc->state       = PROC_STATE_RUNNING;
-  syscall_frame_t frame     = {0};
-  i64             child_pid = proc_fork(&frame);
-  proc_t         *child     = proc_get(child_pid);
-  /* Child is zombie from the start so the initial scan finds it */
-  child->state     = PROC_STATE_ZOMBIE;
-  child->exit_code = 7;
-
-  i32 status = 0;
-  i64 ret    = proc_waitpid(-1, &status, 0);
-  assert_int_equal(ret, child_pid);
-  assert_int_equal(status, (7 & 0xFF) << 8);
+  current_proc          = &proc_table[0];
+  current_proc->state   = PROC_STATE_RUNNING;
+  syscall_frame_t frame = {0};
+  i64             pid   = proc_fork(&frame);
+  proc_get(pid)->state  = PROC_STATE_ZOMBIE;
+  assert_int_equal(proc_waitpid(pid, NULL, 0), pid);
 }
 
-/* proc_waitpid: specific child becomes zombie after schedule (simulate by
-   setting child zombie before the blocking while loop would run). Since
-   context_switch is noop, proc_schedule returns immediately and re-checks. */
-static void
-    test_waitpid_specific_child_found_zombie_after_schedule(void **state)
-{
-  (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
-  current_proc              = &proc_table[0];
-  current_proc->state       = PROC_STATE_RUNNING;
-  syscall_frame_t frame     = {0};
-  i64             child_pid = proc_fork(&frame);
-  proc_t         *child     = proc_get(child_pid);
-  child->state              = PROC_STATE_ZOMBIE;
-  child->exit_code          = 99;
-
-  i64 ret = proc_waitpid(child_pid, NULL, 0);
-  assert_int_equal(ret, child_pid);
-}
-
-/* proc_exit: parent waiting_for_pid doesn't match child — parent not woken */
+/* proc_exit: parent waiting_for_pid doesn't match child - parent not woken */
 static void test_proc_exit_parent_waiting_for_other_not_woken(void **state)
 {
   (void)state;
@@ -1161,6 +1116,13 @@ static void    make_child_zombie(void)
     g_blocking_child->state = PROC_STATE_ZOMBIE;
 }
 
+static void free_child(void)
+{
+  kfree(g_blocking_child->kernel_stack);
+  g_blocking_child->kernel_stack = NULL;
+  g_blocking_child->state        = PROC_STATE_FREE;
+}
+
 static void test_waitpid_any_child_enters_blocking_loop(void **state)
 {
   (void)state;
@@ -1196,7 +1158,7 @@ static void test_waitpid_specific_blocking_loop(void **state)
   i64             child_pid = proc_fork(&frame);
   proc_t         *child     = proc_get(child_pid);
 
-  /* Child is READY — not zombie — so blocking while loop will be entered */
+  /* Child is READY - not zombie - so blocking while loop will be entered */
   child->state        = PROC_STATE_READY;
   child->exit_code    = 5;
   g_blocking_child    = child;
@@ -1221,67 +1183,19 @@ static void test_proc_alloc_exhaustion_returns_zero(void **state)
     proc_table[i].state = PROC_STATE_FREE;
 }
 
-/* proc_waitpid blocking for any child: child becomes zombie after schedule */
-static void test_waitpid_any_child_blocking_loop(void **state)
-{
-  (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
-  current_proc              = &proc_table[0];
-  current_proc->state       = PROC_STATE_RUNNING;
-  syscall_frame_t frame     = {0};
-  i64             child_pid = proc_fork(&frame);
-  proc_t         *child     = proc_get(child_pid);
-
-  /* No zombie child at first — proc_schedule will make it zombie */
-  child->state     = PROC_STATE_RUNNING;
-  child->exit_code = 3;
-  /* After first proc_schedule call (which is a noop), the loop re-scans.
-     We manually set to zombie so the second scan finds it. */
-  child->state = PROC_STATE_ZOMBIE;
-
-  i32 status = 0;
-  i64 ret    = proc_waitpid(-1, &status, 0);
-  assert_int_equal(ret, child_pid);
-}
-
-/* proc_waitpid: specific child blocking loop — child disappears after schedule
- */
+/* proc_waitpid: the child is reaped by someone else while we sleep */
 static void test_waitpid_specific_child_disappears_after_schedule(void **state)
 {
   (void)state;
   char *argv[] = {NULL};
   proc_create_mem("parent", NULL, 0, argv, argv);
-  current_proc              = &proc_table[0];
-  current_proc->state       = PROC_STATE_RUNNING;
-  syscall_frame_t frame     = {0};
-  i64             child_pid = proc_fork(&frame);
-  proc_t         *child     = proc_get(child_pid);
-  /* Mark zombie before waiting so blocking loop exits immediately */
-  child->state     = PROC_STATE_ZOMBIE;
-  child->exit_code = 5;
-
-  i64 ret = proc_waitpid(child_pid, NULL, 0);
-  assert_int_equal(ret, child_pid);
-}
-
-/* proc_signal: stubbed as noop — verify it doesn't crash on valid pid */
-static void test_proc_signal_valid_pid_noop(void **state)
-{
-  (void)state;
-  char *argv[] = {NULL};
-  u64   pid    = proc_create_mem("p", NULL, 0, argv, argv);
-  assert_true(pid > 0);
-  /* proc_signal is a stub noop in this test harness */
-  proc_signal(pid, SIGUSR1);
-}
-
-/* proc_signal: unknown pid is a no-op (no crash) */
-static void test_proc_signal_unknown_pid_noop(void **state)
-{
-  (void)state;
-  /* proc_signal returns void; just verify it doesn't crash */
-  proc_signal(9999, SIGUSR1);
+  current_proc          = &proc_table[0];
+  current_proc->state   = PROC_STATE_RUNNING;
+  syscall_frame_t frame = {0};
+  i64             pid   = proc_fork(&frame);
+  g_blocking_child      = proc_get(pid);
+  g_context_switch_cb   = free_child;
+  assert_int_equal(proc_waitpid(pid, NULL, 0), -ECHILD);
 }
 
 /* proc_exec_replace_image: replaces image on current proc */
@@ -1298,7 +1212,7 @@ static void test_proc_exec_replace_image(void **state)
   assert_string_equal(current_proc->name, "newprog");
 }
 
-/* proc_setup_image: with real argv and envp → pushes strings onto stack */
+/* proc_setup_image: with real argv and envp -> pushes strings onto stack */
 static void test_proc_setup_image_with_argv(void **state)
 {
   (void)state;
@@ -1309,7 +1223,7 @@ static void test_proc_setup_image_with_argv(void **state)
   assert_int_equal(g_last_pmm_page_count, 2);
 }
 
-/* proc_clone: no current_proc → -ESRCH */
+/* proc_clone: no current_proc -> -ESRCH */
 static void test_proc_fork_no_current_esrch(void **state)
 {
   (void)state;
@@ -1319,7 +1233,7 @@ static void test_proc_fork_no_current_esrch(void **state)
   assert_int_equal(ret, -ESRCH);
 }
 
-/* proc_clone: vmm_clone_address_space fails → -ENOMEM */
+/* proc_clone: vmm_clone_address_space fails -> -ENOMEM */
 static void test_proc_fork_clone_fail_enomem(void **state)
 {
   (void)state;
@@ -1333,7 +1247,7 @@ static void test_proc_fork_clone_fail_enomem(void **state)
   g_vmm_clone_fail = false;
 }
 
-/* proc_waitpid: no current proc → -1 */
+/* proc_waitpid: no current proc -> -1 */
 static void test_proc_waitpid_no_current(void **state)
 {
   (void)state;
@@ -1342,7 +1256,7 @@ static void test_proc_waitpid_no_current(void **state)
   assert_int_equal(ret, -1);
 }
 
-/* proc_waitpid: specific pid not a child → -ECHILD */
+/* proc_waitpid: specific pid not a child -> -ECHILD */
 static void test_proc_waitpid_specific_no_child_echild(void **state)
 {
   (void)state;
@@ -1367,8 +1281,7 @@ static void test_proc_create_mem_with_argv_envp(void **state)
   assert_string_equal(p->name, "myapp");
 }
 
-/* proc_create_inner: vmm_create_address_space fails → returns 0 (line 413-414)
- */
+/* proc_create_inner: vmm_create_address_space fails -> returns 0 */
 static void test_proc_create_vmm_fail(void **state)
 {
   (void)state;
@@ -1379,8 +1292,7 @@ static void test_proc_create_vmm_fail(void **state)
   g_vmm_create_fail = false;
 }
 
-/* proc_create_inner: pmm_alloc_pages (kernel stack) fails → returns 0 (line
- * 419-421) */
+/* proc_create_inner: pmm_alloc_pages (kernel stack) fails -> returns 0 */
 static void test_proc_create_stack_fail(void **state)
 {
   (void)state;
@@ -1391,7 +1303,7 @@ static void test_proc_create_stack_fail(void **state)
   g_pmm_fail = false;
 }
 
-/* proc_create_inner: elf_load fails → returns 0 (lines 426-429) */
+/* proc_create_inner: elf_load fails -> returns 0 */
 static void test_proc_create_elf_fail_enoexec(void **state)
 {
   (void)state;
@@ -1404,7 +1316,7 @@ static void test_proc_create_elf_fail_enoexec(void **state)
   g_elf_load_ret = 0;
 }
 
-/* proc_setup_image: elf_info.phdr != 0 → pushes AT_PHDR auxv (lines 342-345) */
+/* proc_setup_image: elf_info.phdr != 0 -> pushes AT_PHDR auxv */
 static void test_proc_setup_image_with_phdr(void **state)
 {
   (void)state;
@@ -1415,12 +1327,12 @@ static void test_proc_setup_image_with_phdr(void **state)
   g_elf_load_phdr = 0;
 }
 
-/* proc_setup_image: user stack pmm_alloc_pages fails → -ENOMEM (line 210) */
+/* proc_setup_image: user stack pmm_alloc_pages fails -> -ENOMEM */
 static void test_proc_setup_image_elf_enomem(void **state)
 {
   (void)state;
-  /* pmm_alloc_pages returns NULL → proc_setup_image returns -ENOMEM
-   * → proc_create_inner returns 0 */
+  /* pmm_alloc_pages returns NULL -> proc_setup_image returns -ENOMEM
+   * -> proc_create_inner returns 0 */
   g_pmm_fail   = true;
   char *argv[] = {(char *)"prog", NULL};
   u64   pid    = proc_create_mem("prog", NULL, 0, argv, argv);
@@ -1435,7 +1347,6 @@ int main(void)
       cmocka_unit_test_setup_teardown(test_preemption_stress, setup, teardown),
       cmocka_unit_test_setup_teardown(test_queue_corruption, setup, teardown),
       cmocka_unit_test_setup_teardown(test_waitpid_edge_cases, setup, teardown),
-      cmocka_unit_test_setup_teardown(test_zombie_leaks, setup, teardown),
       cmocka_unit_test_setup_teardown(
           test_proc_init_clears_table, setup, teardown
       ),
@@ -1562,11 +1473,7 @@ int main(void)
           test_waitpid_specific_not_zombie_wnohang_null_status, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
-          test_waitpid_any_child_zombie_found_in_loop, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
-          test_waitpid_specific_child_found_zombie_after_schedule, setup,
-          teardown
+          test_waitpid_zombie_null_status, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
           test_proc_exit_parent_waiting_for_other_not_woken, setup, teardown
@@ -1586,18 +1493,8 @@ int main(void)
           test_proc_alloc_exhaustion_returns_zero, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
-          test_waitpid_any_child_blocking_loop, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
           test_waitpid_specific_child_disappears_after_schedule, setup, teardown
       ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_signal_valid_pid_noop, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_signal_unknown_pid_noop, setup, teardown
-      ),
-      /* new coverage */
       cmocka_unit_test_setup_teardown(
           test_proc_exec_replace_image, setup, teardown
       ),
@@ -1619,7 +1516,6 @@ int main(void)
       cmocka_unit_test_setup_teardown(
           test_proc_create_mem_with_argv_envp, setup, teardown
       ),
-      /* new coverage */
       cmocka_unit_test_setup_teardown(
           test_proc_create_vmm_fail, setup, teardown
       ),

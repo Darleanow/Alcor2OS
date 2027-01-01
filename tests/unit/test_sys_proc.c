@@ -47,12 +47,12 @@ void console_printf(const char *fmt, ...)
 }
 
 /* vmm stubs */
-static bool g_user_ptr_ok   = true;
-static bool g_user_range_ok = true;
-bool        vmm_is_user_ptr(const void *p)
+static bool        g_user_ptr_ok   = true;
+static const void *g_bad_ptr       = NULL;
+static bool        g_user_range_ok = true;
+bool               vmm_is_user_ptr(const void *p)
 {
-  (void)p;
-  return g_user_ptr_ok;
+  return g_user_ptr_ok && p != g_bad_ptr;
 }
 bool vmm_is_user_range(const void *p, u64 n)
 {
@@ -168,6 +168,7 @@ i64 vfs_stat(const char *p, vfs_stat_t *s)
 }
 void        vfs_proc_close_cloexec_fds(void) {}
 static bool g_exec_replace_ok = false;
+static char g_exec_arg[2][16];
 i64         proc_exec_replace_image(
             proc_t *p, const char *n, i64 fd, char *const argv[], char *const envp[]
         )
@@ -175,8 +176,9 @@ i64         proc_exec_replace_image(
   (void)p;
   (void)n;
   (void)fd;
-  (void)argv;
   (void)envp;
+  for(int i = 0; i < 2 && argv[i]; i++)
+    strncpy(g_exec_arg[i], argv[i], sizeof(g_exec_arg[i]) - 1);
   return g_exec_replace_ok ? 0 : -ENOSYS;
 }
 void proc_notify_exec(const proc_t *p)
@@ -197,16 +199,18 @@ static int setup(void **state)
   g_no_frame        = false;
   g_exec_replace_ok = false;
   g_user_ptr_ok     = true;
-  g_user_range_ok   = true;
-  g_fork_ret        = 10;
-  g_clone_ret       = 11;
-  g_waitpid_ret     = 5;
-  g_waitpid_status  = 0;
-  g_fs_base         = 0;
-  g_gs_base         = 0;
-  g_kmalloc_fail    = false;
-  g_vfs_open_ret    = 3;
-  g_vfs_stat_ret    = 0;
+  g_bad_ptr         = NULL;
+  memset(g_exec_arg, 0, sizeof(g_exec_arg));
+  g_user_range_ok  = true;
+  g_fork_ret       = 10;
+  g_clone_ret      = 11;
+  g_waitpid_ret    = 5;
+  g_waitpid_status = 0;
+  g_fs_base        = 0;
+  g_gs_base        = 0;
+  g_kmalloc_fail   = false;
+  g_vfs_open_ret   = 3;
+  g_vfs_stat_ret   = 0;
   memset(&g_vfs_stat_out, 0, sizeof(g_vfs_stat_out));
   g_vfs_stat_out.type = VFS_FILE;
   return 0;
@@ -258,7 +262,7 @@ static void getppid_no_proc_returns_zero(void **state)
   assert_int_equal(sys_getppid(0, 0, 0, 0, 0, 0), 0);
 }
 
-/* sys_getuid/getgid/geteuid/getegid — all return 0 */
+/* sys_getuid/getgid/geteuid/getegid - all return 0 */
 static void identity_syscalls_return_zero(void **state)
 {
   (void)state;
@@ -493,44 +497,25 @@ static void execve_efault_on_bad_argv(void **state)
   );
 }
 
-/* sys_execve: with valid argv array — exercises copy_user_strvec loop */
 static void execve_with_valid_argv(void **state)
 {
   (void)state;
-  char  path[] = "/bin/sh";
-  char  arg1[] = "arg1";
-  char *argv[] = {arg1, NULL};
-
-  /* vfs_stat returns VFS_FILE, open succeeds, exec returns -ENOSYS */
-  g_vfs_open_ret = 3;
-  /* proc_exec_replace_image stub returns -ENOSYS which causes proc_exit(127)
-     but proc_exit calls longjmp(g_exit_jmp, 1) */
-  if(setjmp(g_exit_jmp) == 0)
-    sys_execve((u64)path, (u64)argv, 0, 0, 0, 0);
-  /* Either exits via proc_exit or returns with ENOENT/ENOSYS */
+  char *argv[]      = {"sh", "arg1", NULL};
+  g_exec_replace_ok = true;
+  assert_int_equal(sys_execve((u64) "/bin/sh", (u64)argv, 0, 0, 0, 0), 0);
+  assert_string_equal(g_exec_arg[0], "sh");
+  assert_string_equal(g_exec_arg[1], "arg1");
 }
 
-/* sys_execve: argv with individual bad pointer → EFAULT in inner loop */
+/* sys_execve: one bad pointer inside argv */
 static void execve_argv_bad_individual_ptr(void **state)
 {
   (void)state;
-  char path[] = "/bin/sh";
-  /* argv[0] is non-NULL but user_cstr_ok fails (user_ptr_ok=false for it) */
-  /* We can't easily distinguish individual pointer checks in the loop
-     without a more complex mock. Test the outer argv check instead. */
-  /* argv pointer itself is valid (range ok), but let argv[0] be a bad pointer
-   */
-  char *fake_ptr =
-      (char *)0x1; /* non-null but user_ptr_ok stub will return false */
-  char *argv[]  = {fake_ptr, NULL};
-  g_user_ptr_ok = false; /* all user_ptr checks fail */
-  /* user_cstr_ok(path) uses g_user_ptr_ok — so this also blocks the path check.
-     Use a path that passes (g_user_ptr_ok=true for path, false for argv) */
-  /* Actually easier: leave g_user_ptr_ok=true, g_user_range_ok=false to fail
-     the argv range check earlier */
-  g_user_ptr_ok   = true;
-  g_user_range_ok = false;
-  assert_int_equal((i64)sys_execve((u64)path, (u64)argv, 0, 0, 0, 0), -EFAULT);
+  char *argv[] = {"sh", (char *)0x1, NULL};
+  g_bad_ptr    = argv[1];
+  assert_int_equal(
+      (i64)sys_execve((u64) "/bin/sh", (u64)argv, 0, 0, 0, 0), -EFAULT
+  );
 }
 
 /* sys_clone: bad flags with extra bits outside valid mask */
@@ -539,11 +524,11 @@ static void clone_extra_flags_einval(void **state)
   (void)state;
   /* Flags with bits outside ALCOR_CLONE_VM|VFORK|CSIGNAL but not CLONE_THREAD
    */
-  u32 bad = 0x00020000u; /* CLONE_FILES — not supported */
+  u32 bad = 0x00020000u; /* CLONE_FILES - not supported */
   assert_int_equal((i64)sys_clone(bad, 0, 0, 0, 0, 0), -EINVAL);
 }
 
-/* sys_execve: envp pointer fails vmm_is_user_range → -EFAULT */
+/* sys_execve: envp pointer fails vmm_is_user_range -> -EFAULT */
 static void execve_envp_bad_ptr_efault(void **state)
 {
   (void)state;
@@ -555,38 +540,25 @@ static void execve_envp_bad_ptr_efault(void **state)
   g_user_range_ok = true;
 }
 
-/* copy_user_strvec: user_buf_ok fails mid-array → -EFAULT propagated as argv
- * fail */
-static void execve_argv_mid_array_bad_efault(void **state)
+static void execve_bad_path_efault(void **state)
 {
   (void)state;
-  /* Provide a non-null argv pointer but user_ptr_ok fails → copy_user_strvec
-   * EFAULT */
-  char path[]   = "/bin/prog";
-  u64  argv_ptr = 0x2000; /* non-null pointer, will trigger user_buf_ok check */
-  g_user_ptr_ok = false;  /* Make user_cstr_ok fail for individual ptrs */
-  /* argv check: user_buf_ok(&user_vec[0]) fails → -EFAULT */
-  u64 ret = sys_execve((u64)path, argv_ptr, 0, 0, 0, 0);
-  assert_int_equal((i64)ret, -EFAULT);
-  g_user_ptr_ok = true;
+  g_bad_ptr = "/bin/prog";
+  assert_int_equal((i64)sys_execve((u64)g_bad_ptr, 0, 0, 0, 0, 0), -EFAULT);
 }
 
-/* copy_user_strvec: envp strvec individual cstr bad → -EFAULT via envp copy */
-static void execve_argv_cstr_bad_efault(void **state)
+/* sys_execve: one bad pointer inside envp */
+static void execve_envp_bad_individual_ptr(void **state)
 {
   (void)state;
-  /* Test the envp copy_user_strvec failure path using g_user_range_ok=false
-   * on the second call by disabling after argv succeeds (argv=0 → skipped). */
-  char path[] = "/bin/prog";
-  /* argv=0 skips copy; envp=non-null, user_range fails → -EFAULT */
-  u64 envp_ptr    = 0x3000;
-  g_user_range_ok = false; /* fails on the envp user_buf_ok check */
-  u64 ret         = sys_execve((u64)path, 0, envp_ptr, 0, 0, 0);
-  assert_int_equal((i64)ret, -EFAULT);
-  g_user_range_ok = true;
+  char *envp[] = {(char *)0x1, NULL};
+  g_bad_ptr    = envp[0];
+  assert_int_equal(
+      (i64)sys_execve((u64) "/bin/prog", 0, (u64)envp, 0, 0, 0), -EFAULT
+  );
 }
 
-/* sys_execve: no current proc → -EINVAL */
+/* sys_execve: no current proc -> -EINVAL */
 static void execve_no_proc_einval(void **state)
 {
   (void)state;
@@ -596,24 +568,18 @@ static void execve_no_proc_einval(void **state)
   assert_int_equal((i64)ret, -EINVAL);
 }
 
-/* sys_execve: success path (exec_replace_image fails → proc_exit → longjmp) */
-static void execve_success_path(void **state)
+/* The old image is gone when the new one fails to load */
+static void execve_load_failure_exits_127(void **state)
 {
   (void)state;
-  char path[] = "/bin/prog";
-  /* proc_exec_replace_image returns -ENOSYS → calls proc_exit(127) → longjmp */
   if(setjmp(g_exit_jmp) == 0) {
-    sys_execve((u64)path, 0, 0, 0, 0, 0);
-    /* After exec_replace_image failure → proc_exit invoked */
+    sys_execve((u64) "/bin/prog", 0, 0, 0, 0, 0);
+    fail_msg("sys_execve returned");
   }
-  /* exec_replace_image returned -ENOSYS → proc_exit(127) */
-  /* The success path (vfs_proc_close_cloexec_fds + proc_notify_exec) is
-   * not reached since exec fails, but we cover the out: label + fd cleanup. */
   assert_int_equal(g_exit_code, 127);
 }
 
-/* sys_execve: exec_replace_image succeeds → cloexec + notify + frame update
- * (lines 241-250) */
+/* sys_execve: exec_replace_image succeeds -> cloexec + notify + frame update */
 static void execve_success_closes_cloexec_and_updates_frame(void **state)
 {
   (void)state;
@@ -672,12 +638,11 @@ int main(void)
       cmocka_unit_test_setup(execve_with_valid_argv, setup),
       cmocka_unit_test_setup(execve_argv_bad_individual_ptr, setup),
       cmocka_unit_test_setup(clone_extra_flags_einval, setup),
-      /* new coverage */
       cmocka_unit_test_setup(execve_envp_bad_ptr_efault, setup),
-      cmocka_unit_test_setup(execve_argv_mid_array_bad_efault, setup),
+      cmocka_unit_test_setup(execve_bad_path_efault, setup),
       cmocka_unit_test_setup(execve_no_proc_einval, setup),
-      cmocka_unit_test_setup(execve_success_path, setup),
-      cmocka_unit_test_setup(execve_argv_cstr_bad_efault, setup),
+      cmocka_unit_test_setup(execve_load_failure_exits_127, setup),
+      cmocka_unit_test_setup(execve_envp_bad_individual_ptr, setup),
       cmocka_unit_test_setup(
           execve_success_closes_cloexec_and_updates_frame, setup
       ),

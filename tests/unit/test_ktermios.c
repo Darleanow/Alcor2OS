@@ -1,4 +1,4 @@
-/* Unit tests for src/kernel/ktermios.c — default termios initialisation.
+/* Unit tests for src/kernel/ktermios.c - default termios initialisation.
  * Every field is pinned to a documented value; divergence from the musl ABI
  * would silently break userspace TTY behaviour. */
 
@@ -76,7 +76,7 @@ static void default_zeros_unset_cc_slots(void **state)
   /* Poison the buffer, then verify kzero clears the whole struct first. */
   __builtin_memset(&t, 0xFF, sizeof(t));
   ktermios_init_default(&t);
-  /* Slots 7..31 are unspecified — must be zero, not leftover garbage. */
+  /* Slots 7..31 are unspecified - must be zero, not leftover garbage. */
   for(int i = 7; i < KTERM_MUSL_NCCS; i++)
     assert_int_equal(t.c_cc[i], 0);
 }

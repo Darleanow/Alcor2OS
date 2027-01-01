@@ -120,6 +120,7 @@ static void proc_signal_ignores_unknown_pid(void **state)
 {
   (void)state;
   proc_signal(9999, SIGUSR1);
+  assert_int_equal(g_proc.sig_pending, 0);
 }
 
 static void proc_signal_rejects_signum_zero(void **state)
@@ -471,40 +472,40 @@ static void sigprocmask_bad_set_returns_efault(void **state)
 static void sigreturn_no_frame_returns_einval(void **state)
 {
   (void)state;
-  /* syscall_get_current_frame returns NULL → sys_rt_sigreturn returns -EINVAL
+  /* syscall_get_current_frame returns NULL -> sys_rt_sigreturn returns -EINVAL
    */
   g_return_frame = false;
   u64 ret        = sys_rt_sigreturn(0, 0, 0, 0, 0, 0);
   assert_int_equal((i64)ret, -EINVAL);
 }
 
-/* sig_ucontext_t needs a matching struct layout — look at signal.h */
+/* sig_ucontext_t needs a matching struct layout - look at signal.h */
 #include <alcor2/proc/signal.h>
 
-/* proc_check_signals: no current proc → early return (line 320) */
+/* proc_check_signals: no current proc -> early return */
 static void proc_check_signals_no_proc_noop(void **state)
 {
   (void)state;
-  g_no_proc = true;
-  proc_check_signals(&g_frame); /* must not crash */
-  g_no_proc = false;
+  g_no_proc              = true;
+  g_proc.sig_pending     = 1ULL << SIGUSR1;
+  syscall_frame_t before = g_frame;
+  proc_check_signals(&g_frame);
+  assert_memory_equal(&g_frame, &before, sizeof(before));
+  assert_int_equal(g_proc.sig_pending, 1ULL << SIGUSR1);
 }
 
-/* proc_check_signals: SIG_DFL on ignore-default signal → return (line 349,351)
- */
+/* proc_check_signals: SIG_DFL on ignore-default signal -> return */
 static void proc_check_signals_sig_dfl_fatal_exits(void **state)
 {
   (void)state;
-  /* SIGCHLD is default-ignore → hits line 349 (!sig_default_ignore = false) →
-   * return */
   g_proc.sig_pending                     = 1ULL << SIGCHLD;
   g_proc.sig_mask                        = 0;
   g_proc.sig_actions[SIGCHLD].sa_handler = SIG_DFL;
-  proc_check_signals(&g_frame); /* must not crash, returns at line 351 */
+  proc_check_signals(&g_frame); /* must not crash */
   assert_int_equal(g_proc.sig_pending & (1ULL << SIGCHLD), 0);
 }
 
-/* proc_check_signals: SIG_IGN → silently discard (already tested via existing
+/* proc_check_signals: SIG_IGN -> silently discard (already tested via existing
  * tests) */
 static void proc_check_signals_sigkill_exits(void **state)
 {
@@ -517,7 +518,7 @@ static void proc_check_signals_sigkill_exits(void **state)
   assert_int_equal(g_proc.sig_pending & (1ULL << SIGUSR1), 0);
 }
 
-/* proc_check_signals: SA_RESETHAND → resets handler to SIG_DFL (line 414) */
+/* proc_check_signals: SA_RESETHAND -> resets handler to SIG_DFL */
 static void proc_check_signals_sa_resethand(void **state)
 {
   (void)state;
@@ -527,18 +528,18 @@ static void proc_check_signals_sa_resethand(void **state)
   g_proc.sig_actions[SIGUSR2].sa_flags    = SA_RESETHAND;
   g_proc.sig_actions[SIGUSR2].sa_restorer = 0x401000;
   g_return_frame                          = true;
-  /* Set up user stack — frame->rsp points to writable memory */
+  /* Set up user stack - frame->rsp points to writable memory */
   static u8 fake_stack[256];
   g_frame.rsp           = (u64)(fake_stack + 128); /* mid-buffer */
   g_proc.user_stack     = fake_stack;
   g_proc.user_stack_top = (void *)(fake_stack + 256);
 
   proc_check_signals(&g_frame);
-  /* SA_RESETHAND → handler reset to SIG_DFL */
+  /* SA_RESETHAND -> handler reset to SIG_DFL */
   assert_ptr_equal(g_proc.sig_actions[SIGUSR2].sa_handler, SIG_DFL);
 }
 
-/* sigreturn: frame valid but ctx vmm check fails → -EFAULT */
+/* sigreturn: frame valid but ctx vmm check fails -> -EFAULT */
 static void sigreturn_bad_ctx_returns_efault(void **state)
 {
   (void)state;
@@ -549,8 +550,8 @@ static void sigreturn_bad_ctx_returns_efault(void **state)
   assert_int_equal((i64)ret, -EFAULT);
 }
 
-/* sigreturn: frame valid, ctx valid → restores signal mask and returns ctx->rax
- */
+/* sigreturn: frame valid, ctx valid -> restores signal mask and returns
+ * ctx->rax */
 static void sigreturn_restores_registers(void **state)
 {
   (void)state;
@@ -560,11 +561,11 @@ static void sigreturn_restores_registers(void **state)
   memset(&ctx, 0, sizeof(ctx));
   ctx.sig_mask = 0xAB;
   /* rax is at offset 14*8 = 112 bytes from start of ctx:
-   * r15,r14,r13,r12,r11,r10,r9,r8 (8×8=64), rbp,rdi,rsi,rdx,rcx,rbx (6×8=48),
+   * r15,r14,r13,r12,r11,r10,r9,r8 (8x8=64), rbp,rdi,rsi,rdx,rcx,rbx (6x8=48),
    * rax So index [14] in a u64 array gives rax */
   ((u64 *)&ctx)[14] = 0x1111; /* ctx.rax = 0x1111 */
 
-  g_frame.rsp = (u64)&ctx; /* frame->rsp → ctx */
+  g_frame.rsp = (u64)&ctx; /* frame->rsp -> ctx */
 
   u64 ret = sys_rt_sigreturn(0, 0, 0, 0, 0, 0);
   /* sys_rt_sigreturn returns ctx->rax */
@@ -630,7 +631,6 @@ int main(void)
       cmocka_unit_test_setup(sigprocmask_bad_oldset_returns_efault, setup),
       cmocka_unit_test_setup(sigprocmask_bad_set_returns_efault, setup),
       cmocka_unit_test_setup(sigreturn_no_frame_returns_einval, setup),
-      /* new coverage */
       cmocka_unit_test_setup(sigreturn_bad_ctx_returns_efault, setup),
       cmocka_unit_test_setup(sigreturn_restores_registers, setup),
       cmocka_unit_test_setup(proc_check_signals_no_proc_noop, setup),

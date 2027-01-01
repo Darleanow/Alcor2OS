@@ -194,9 +194,7 @@ static void test_heap_merge_free_blocks(void **state)
   kfree(ptr2);
 
   assert_true(b1->free);
-  assert_int_equal(
-      b1->size, b1->size
-  ); // We just assert it merged correctly by checking b1->next
+  assert_int_equal(b1->size, 3 * 128 + 2 * HEAP_HEADER_SIZE);
   assert_true(b1->next == (heap_block_t *)((u8 *)ptr4 - HEAP_HEADER_SIZE));
 
   kfree(ptr4);
@@ -223,7 +221,7 @@ static void test_heap_expand_pmm_fail(void **state)
 static void test_heap_expand_twice_links_blocks(void **state)
 {
   (void)state;
-  /* Second expand appends a new block — exercises heap_end->next = block */
+  /* Second expand appends a new block - exercises heap_end->next = block */
   heap_expand(1);
   heap_block_t *first = heap_start;
   heap_expand(1);
@@ -234,44 +232,52 @@ static void test_kfree_null_is_noop(void **state)
 {
   (void)state;
   heap_expand(1);
-  kfree(NULL); /* must not crash */
+  u64 used = heap_used;
+  kfree(NULL);
+  assert_int_equal(heap_used, used);
 }
 
 static void test_kfree_bad_magic_is_noop(void **state)
 {
   (void)state;
   heap_expand(1);
-  /* Corrupt a fake block with wrong magic */
   static heap_block_t fake = {0};
   fake.magic               = 0xDEAD;
-  kfree((void *)((u8 *)&fake + HEAP_HEADER_SIZE)); /* must not crash */
+  u64 used                 = heap_used;
+  kfree((void *)((u8 *)&fake + HEAP_HEADER_SIZE));
+  assert_int_equal(fake.free, 0);
+  assert_int_equal(heap_used, used);
 }
 
+/* The rest of a split block is linked between its two neighbours */
 static void test_split_block_updates_next_prev(void **state)
 {
   (void)state;
-  /* Allocate two chunks so split_block has a following block (line 112) */
   heap_expand(2);
-  void *p1 = kmalloc(32);
+  void *p1 = kmalloc(1024);
   void *p2 = kmalloc(32);
   kfree(p1);
-  /* Reallocate p1 with a smaller size — forces split with block->next != NULL
-   */
-  void *p3 = kmalloc(16);
-  (void)p2;
-  (void)p3;
+  void *p3 = kmalloc(32);
+  assert_ptr_equal(p3, p1);
+
+  heap_block_t *used = (heap_block_t *)((u8 *)p3 - HEAP_HEADER_SIZE);
+  heap_block_t *next = (heap_block_t *)((u8 *)p2 - HEAP_HEADER_SIZE);
+  heap_block_t *rest = used->next;
+  assert_true(rest->free);
+  assert_ptr_equal(rest->prev, used);
+  assert_ptr_equal(rest->next, next);
+  assert_ptr_equal(next->prev, rest);
 }
 
 static void test_heap_init_pmm_fail(void **state)
 {
   (void)state;
   pmm_fail = true;
-  heap_init(); /* hits the "Init failed!" console_print path */
+  heap_init();
+  assert_null(heap_start);
+  assert_int_equal(heap_size, 0);
+  assert_null(kmalloc(16));
   pmm_fail = false;
-  /* Reinit for teardown */
-  heap_start = NULL;
-  heap_end   = NULL;
-  heap_size  = 0;
 }
 
 /* heap_init: success path hits console_printf */
@@ -282,7 +288,7 @@ static void test_heap_init_success(void **state)
   assert_non_null(heap_start);
 }
 
-/* kmalloc(0) → NULL */
+/* kmalloc(0) -> NULL */
 static void test_kmalloc_zero_returns_null(void **state)
 {
   (void)state;
@@ -290,17 +296,20 @@ static void test_kmalloc_zero_returns_null(void **state)
   assert_null(kmalloc(0));
 }
 
-/* kfree: double free detected (no crash) */
 static void test_kfree_double_free(void **state)
 {
   (void)state;
   heap_expand(1);
-  void *p = kmalloc(32);
+  void         *p     = kmalloc(32);
+  heap_block_t *block = (heap_block_t *)((u8 *)p - HEAP_HEADER_SIZE);
   kfree(p);
-  kfree(p); /* second free — hits "Double free detected" path */
+  u64 size = block->size;
+  kfree(p);
+  assert_true(block->free);
+  assert_int_equal(block->size, size);
 }
 
-/* krealloc: ptr == NULL → kmalloc */
+/* krealloc: ptr == NULL -> kmalloc */
 static void test_krealloc_null_ptr_acts_as_malloc(void **state)
 {
   (void)state;
@@ -310,7 +319,7 @@ static void test_krealloc_null_ptr_acts_as_malloc(void **state)
   kfree(p);
 }
 
-/* krealloc: new_size == 0 → kfree + NULL */
+/* krealloc: new_size == 0 -> kfree + NULL */
 static void test_krealloc_zero_size_acts_as_free(void **state)
 {
   (void)state;
@@ -320,33 +329,26 @@ static void test_krealloc_zero_size_acts_as_free(void **state)
   assert_null(r);
 }
 
-/* split_block: block->next != NULL → next->prev updated (line 112) */
 static void test_kmalloc_expand_fails_null(void **state)
 {
   (void)state;
-  /* Do NOT expand — heap_start=NULL. kmalloc will call find_free_block (NULL),
-   * then try heap_expand. If pmm_fail=true, expand fails → line 211. */
   pmm_fail = true;
-  void *r  = kmalloc(32);
-  assert_null(r);
+  assert_null(kmalloc(32));
   pmm_fail = false;
 }
 
+/* The old block survives a krealloc that fails */
 static void test_krealloc_kmalloc_fails_null(void **state)
 {
   (void)state;
   heap_expand(1);
-  /* Alloc a block, then try to grow it when expand will fail → line 317 */
-  void *p = kmalloc(32);
-  assert_non_null(p);
+  char *p = kmalloc(32);
+  memset(p, 'A', 32);
   pmm_fail = true;
-  void *r  = krealloc(
-      p, 4096
-  ); /* 4096 > current block → needs kmalloc → expand fails */
-  assert_null(r);
+  assert_null(krealloc(p, 4096));
   pmm_fail = false;
-  /* p was freed inside krealloc path? Actually krealloc calls kmalloc which
-   * fails, so p is NOT freed by krealloc. kfree it. */
+  for(int i = 0; i < 32; i++)
+    assert_int_equal(p[i], 'A');
   kfree(p);
 }
 
@@ -364,7 +366,7 @@ static void test_split_block_next_prev_updated(void **state)
 {
   (void)state;
   heap_expand(2);
-  /* block->size=160 bytes, size=16: remaining=144 > 64 → split happens with
+  /* block->size=160 bytes, size=16: remaining=144 > 64 -> split happens with
    * block->next!=NULL */
   void *p1 = kmalloc(160);
   void *p2 = kmalloc(32);
@@ -418,7 +420,6 @@ int main(void)
       cmocka_unit_test_setup_teardown(
           test_heap_init_pmm_fail, setup_empty, teardown
       ),
-      /* new coverage */
       cmocka_unit_test_setup_teardown(
           test_heap_init_success, setup_empty, teardown
       ),

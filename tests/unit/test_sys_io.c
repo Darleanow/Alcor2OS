@@ -323,7 +323,7 @@ static void ms_to_ticks_basic(void **state)
 static void ms_to_ticks_zero_ms_tick_fallback(void **state)
 {
   (void)state;
-  g_pit_freq = 2000; /* 2000 Hz: ms_tick = 1000/2000 = 0 → forced to 1 */
+  g_pit_freq = 2000; /* 2000 Hz: ms_tick = 1000/2000 = 0 -> forced to 1 */
   u64 t      = io__ms_to_hlt_ticks(1);
   assert_true(t >= 1);
 }
@@ -517,7 +517,7 @@ static void select_efault_on_bad_readfds(void **state)
   assert_int_equal((i64)sys_select(1, (u64)rset, 0, 0, 0, 0), -EFAULT);
 }
 
-/* sys_select: immediate poll — read fd 0 ready */
+/* sys_select: immediate poll - read fd 0 ready */
 static void select_poll_read_ready(void **state)
 {
   (void)state;
@@ -546,8 +546,8 @@ static void select_nfds_zero_immediate_returns_zero(void **state)
   assert_int_equal(sys_select(0, 0, 0, 0, (u64)&tv, 0), 0);
 }
 
-/* sys_select: one-tick timeout with no ready fds returns 0 */
-static void select_timeout_no_ready(void **state)
+/* sys_select: no fd ready, no waiting */
+static void select_immediate_no_ready(void **state)
 {
   (void)state;
   g_vfs_sel_read = 0;
@@ -555,7 +555,6 @@ static void select_timeout_no_ready(void **state)
   unsigned long rset[16];
   kzero(rset, sizeof(rset));
   rset[0] = 1UL;
-  /* timeout = 0ms = immediate → poll_mode=true → returns total (0) */
   struct
   {
     i64 sec;
@@ -602,15 +601,14 @@ static void poll_fd_ready_returns_count(void **state)
   assert_true(p[0].revents & 0x001);
 }
 
-/* sys_poll: timeout with no ready fds */
-static void poll_timeout_no_ready(void **state)
+/* sys_poll: no fd ready, no waiting */
+static void poll_immediate_no_ready(void **state)
 {
   (void)state;
   g_vfs_sel_read    = 0;
   poll_entry_t p[1] = {
       {3, 0x001, 0}
   };
-  /* timeout=0 = immediate poll */
   u64 ret = sys_poll((u64)p, 1, 0, 0, 0, 0);
   assert_int_equal(ret, 0);
   assert_int_equal(p[0].revents, 0);
@@ -625,9 +623,9 @@ static void readv_partial_read_stops_early(void **state)
       {b1, 8},
       {b2, 8}
   };
-  g_vfs_read_ret = 4; /* read returns less than iov_len → stops */
+  g_vfs_read_ret = 4; /* read returns less than iov_len -> stops */
   u64 ret        = sys_readv(3, (u64)v, 2, 0, 0, 0);
-  /* First iov: 4 of 8 read → break. Total = 4. */
+  /* First iov: 4 of 8 read -> break. Total = 4. */
   assert_int_equal(ret, 4);
 }
 
@@ -644,7 +642,7 @@ static void readv_iov_len_zero_skipped(void **state)
   assert_int_equal(sys_readv(3, (u64)v, 2, 0, 0, 0), 4);
 }
 
-/* readv: read returns error → propagate */
+/* readv: read returns error -> propagate */
 static void readv_read_error_propagated(void **state)
 {
   (void)state;
@@ -656,7 +654,7 @@ static void readv_read_error_propagated(void **state)
   assert_int_equal((i64)sys_readv(3, (u64)v, 1, 0, 0, 0), -EBADF);
 }
 
-/* writev: write returns error → propagate */
+/* writev: write returns error -> propagate */
 static void writev_write_error_propagated(void **state)
 {
   (void)state;
@@ -682,18 +680,20 @@ static void sel_write_ready_oob_ebadf(void **state)
   assert_int_equal(sel_write_ready(VFS_MAX_FD), -EBADF);
 }
 
-/* poll__fill_one: fd not open → NVAL */
 static void poll_fill_fd_not_open_nval(void **state)
 {
   (void)state;
-  /* Override vfs_fd_is_valid to return false */
-  poll_entry_t e = {.fd = 3, .events = 0x001};
-  /* Make vfs_fd_is_valid return false by invalidating fd */
-  /* Since our stub always returns true, we can't easily force false.
-     Instead test with a negative fd which poll__fd_is_open checks first */
-  e.fd = -1;
-  /* fd=-1 is caught by poll__fd_is_open → returns false → revents=0 */
-  assert_int_equal(poll__fill_one((void *)&e), 0);
+  poll__fd_abi_t e = {.fd = 3, .events = POLL__IN};
+  g_vfs_fd_valid   = false;
+  assert_int_equal(poll__fill_one(&e), 1);
+  assert_int_equal(e.revents, POLL__NVAL);
+}
+
+static void poll_fill_negative_fd_ignored(void **state)
+{
+  (void)state;
+  poll__fd_abi_t e = {.fd = -1, .events = POLL__IN};
+  assert_int_equal(poll__fill_one(&e), 0);
   assert_int_equal(e.revents, 0);
 }
 
@@ -766,15 +766,7 @@ static void poll_fill_pri_ready(void **state)
   assert_true(e.revents & 0x002);
 }
 
-/* sys_poll: nfds=0 with finite timeout (ticks > 0) */
-static void poll_nfds_zero_with_ticks(void **state)
-{
-  (void)state;
-  /* timeout=0  immediate, nfds=0 returns 0 without sleeping */
-  assert_int_equal(sys_poll(0, 0, 0, 0, 0, 0), 0);
-}
-
-/* readv: first read returns < len → partial read breaks early */
+/* readv: first read returns < len -> partial read breaks early */
 static void readv_partial_first_iov_breaks(void **state)
 {
   (void)state;
@@ -783,7 +775,7 @@ static void readv_partial_first_iov_breaks(void **state)
       {buf1, 4},
       {buf2, 4}
   };
-  g_vfs_read_ret = 2; /* returns 2 < 4 → break early (partial) */
+  g_vfs_read_ret = 2; /* returns 2 < 4 -> break early (partial) */
   i64 ret        = (i64)sys_readv(3, (u64)v, 2, 0, 0, 0);
   assert_int_equal(ret, 2); /* only first iov partial result */
 }
@@ -816,7 +808,8 @@ static void select_scan_write_error(void **state)
   assert_int_equal(ret, -EBADF);
 }
 
-/* sys_select: no fds ready, immediate poll mode → returns 0 with zeroed sets */
+/* sys_select: no fds ready, immediate poll mode -> returns 0 with zeroed sets
+ */
 static void select_timeout_exhausted_returns_zero(void **state)
 {
   (void)state;
@@ -825,8 +818,8 @@ static void select_timeout_exhausted_returns_zero(void **state)
   unsigned long rset[16];
   kzero(rset, sizeof(rset));
   rset[0] = 1UL; /* fd 0 in read set */
-  /* timeout: sec=0, usec=0 → poll_mode=true → scans once, no ready → total=0
-   * → copies rout (cleared) back and returns 0 */
+  /* timeout: sec=0, usec=0 -> poll_mode=true -> scans once, no ready -> total=0
+   * -> copies rout (cleared) back and returns 0 */
   struct
   {
     i64 sec;
@@ -854,7 +847,7 @@ static void select_writefds_efault(void **state)
   assert_int_equal((i64)sys_select(1, 0, (u64)wset, 0, (u64)&tv, 0), -EFAULT);
 }
 
-/* poll__fill_one: fd valid but vfs_fd_is_valid returns false → POLL_NVAL */
+/* poll__fill_one: fd valid but vfs_fd_is_valid returns false -> POLL_NVAL */
 static void poll_fill_fd_valid_but_closed_nval(void **state)
 {
   (void)state;
@@ -865,20 +858,21 @@ static void poll_fill_fd_valid_but_closed_nval(void **state)
   g_vfs_fd_valid = true;
 }
 
-/* sys_poll: immediate poll with no ready fds → returns 0 with zeroed revents */
+/* sys_poll: immediate poll with no ready fds -> returns 0 with zeroed revents
+ */
 static void poll_timeout_exhausted_returns_zero(void **state)
 {
   (void)state;
   g_vfs_sel_read  = 0;
   g_vfs_sel_write = 0;
   poll_entry_t e  = {.fd = 3, .events = 0x001, .revents = 0xFF};
-  /* timeout=0 → immediate → scans once, no ready → copies back revents=0 */
+  /* timeout=0 -> immediate -> scans once, no ready -> copies back revents=0 */
   u64 ret = sys_poll((u64)&e, 1, 0, 0, 0, 0);
   assert_int_equal(ret, 0);
   assert_int_equal(e.revents, 0);
 }
 
-/* sys_select: nlongs > SEL_FDSET_LONG → -EINVAL */
+/* sys_select: nlongs > SEL_FDSET_LONG -> -EINVAL */
 static void select_nlongs_too_large_einval(void **state)
 {
   (void)state;
@@ -890,7 +884,7 @@ static void select_nlongs_too_large_einval(void **state)
     i64 sec;
     i64 usec;
   } tv = {0, 0};
-  /* nfds = 1025 → nlongs = ceil(1025/64) = 17 > SEL_FDSET_LONG=16 */
+  /* nfds = 1025 -> nlongs = ceil(1025/64) = 17 > SEL_FDSET_LONG=16 */
   assert_int_equal(
       (i64)sys_select(1025, (u64)rset, 0, 0, (u64)&tv, 0), -EINVAL
   );
@@ -947,13 +941,13 @@ int main(void)
       cmocka_unit_test_setup(select_efault_on_bad_readfds, setup),
       cmocka_unit_test_setup(select_poll_read_ready, setup),
       cmocka_unit_test_setup(select_nfds_zero_immediate_returns_zero, setup),
-      cmocka_unit_test_setup(select_timeout_no_ready, setup),
+      cmocka_unit_test_setup(select_immediate_no_ready, setup),
       /* sys_poll */
       cmocka_unit_test_setup(poll_nfds_too_large, setup),
       cmocka_unit_test_setup(poll_efault_on_bad_fds, setup),
       cmocka_unit_test_setup(poll_nfds_zero_immediate, setup),
       cmocka_unit_test_setup(poll_fd_ready_returns_count, setup),
-      cmocka_unit_test_setup(poll_timeout_no_ready, setup),
+      cmocka_unit_test_setup(poll_immediate_no_ready, setup),
       /* readv/writev extra paths */
       cmocka_unit_test_setup(readv_partial_read_stops_early, setup),
       cmocka_unit_test_setup(readv_iov_len_zero_skipped, setup),
@@ -964,6 +958,7 @@ int main(void)
       cmocka_unit_test_setup(sel_write_ready_oob_ebadf, setup),
       /* poll__fill_one extra */
       cmocka_unit_test_setup(poll_fill_fd_not_open_nval, setup),
+      cmocka_unit_test_setup(poll_fill_negative_fd_ignored, setup),
       cmocka_unit_test_setup(poll_fill_pri_ready, setup),
       /* select_scan write set */
       cmocka_unit_test_setup(select_scan_write_ready, setup),
@@ -972,8 +967,6 @@ int main(void)
       cmocka_unit_test_setup(select_with_writefds, setup),
       cmocka_unit_test_setup(select_with_exceptfds_efault, setup),
       /* poll extras */
-      cmocka_unit_test_setup(poll_nfds_zero_with_ticks, setup),
-      /* new coverage */
       cmocka_unit_test_setup(readv_partial_first_iov_breaks, setup),
       cmocka_unit_test_setup(select_scan_read_error, setup),
       cmocka_unit_test_setup(select_scan_write_error, setup),

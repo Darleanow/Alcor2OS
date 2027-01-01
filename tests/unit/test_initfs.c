@@ -52,9 +52,11 @@ void      *kzalloc(u64 n)
 
 #include <alcor2/fs/vfs.h>
 
-i64 vfs_register_fs(const fs_type_t *fstype)
+static int g_register_calls;
+i64        vfs_register_fs(const fs_type_t *fstype)
 {
   (void)fstype;
+  g_register_calls++;
   return 0;
 }
 #include "../../src/fs/initfs.c"
@@ -319,21 +321,12 @@ static void strip_slash_root_gives_empty(void **state)
   assert_string_equal(strip_slash(s), "");
 }
 
-static void initfs_close_is_noop(void **state)
+static void initfs_init_registers_once(void **state)
 {
   (void)state;
-  /* init_close is a no-op; calling it should not crash */
-  init_close(INITFS_ROOT_HANDLE);
-  init_close(NULL);
-}
-
-static void initfs_init_is_idempotent(void **state)
-{
-  (void)state;
-  /* Calling initfs_init twice must not re-register — the static guard
-   * absorbs the second call silently */
   initfs_init();
   initfs_init();
+  assert_int_equal(g_register_calls, 1);
 }
 
 static void initfs_mount_cb_returns_nonnull(void **state)
@@ -358,7 +351,7 @@ static void initfs_readdir_with_stat_fills_stat(void **state)
   assert_int_equal(initfs_register("statme", "hello", 5), 0);
   vfs_stat_t st;
   char       name[VFS_NAME_MAX];
-  /* readdir at index 0 with a stat buffer — covers fill_stat branch */
+  /* readdir at index 0 with a stat buffer - covers fill_stat branch */
   i64 rc = init_readdir(INITFS_ROOT_HANDLE, 0, name, &st);
   assert_int_equal(rc, 1);
   assert_int_equal(st.type, VFS_FILE);
@@ -411,8 +404,7 @@ int main(void)
       cmocka_unit_test_setup(strip_slash_null_returns_null, reset_files),
       cmocka_unit_test_setup(strip_slash_removes_leading_slash, reset_files),
       cmocka_unit_test_setup(strip_slash_root_gives_empty, reset_files),
-      cmocka_unit_test_setup(initfs_close_is_noop, reset_files),
-      cmocka_unit_test_setup(initfs_init_is_idempotent, reset_files),
+      cmocka_unit_test_setup(initfs_init_registers_once, reset_files),
       cmocka_unit_test_setup(initfs_mount_cb_returns_nonnull, reset_files),
       cmocka_unit_test_setup(
           initfs_register_kzalloc_fail_returns_enomem, reset_files

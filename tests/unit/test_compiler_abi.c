@@ -1,14 +1,4 @@
-/* Adversarial tests for compiler_abi.c — memmove overlap correctness.
- *
- * Problem: compiler_abi.c redefines memcpy/memset/memmove, which collides
- * with cmocka's libc usage.  We isolate by wrapping the implementations
- * under test behind abi_* aliases so cmocka can still use its own libc
- * symbols safely.
- *
- * The critical bug class: a memmove that always copies forward corrupts data
- * when dst > src and regions overlap (right-shift case).  Every test puts
- * a distinct expected value at every byte so even 1 byte of corruption fails.
- */
+/* memmove must survive overlapping regions, in both directions */
 
 #include "test_common.h"
 
@@ -29,8 +19,7 @@ void kzero(void *dst, u64 n)
   memset(dst, 0, n);
 }
 
-/* Rename the ABI symbols before including so they don't clash with libc.
- * cmocka internaly calls the real memcpy/memset; we test our abi_memmove. */
+/* cmocka needs the real libc functions, so the tested ones are renamed */
 #define memcpy  abi_memcpy
 #define memset  abi_memset
 #define memmove abi_memmove
@@ -44,9 +33,6 @@ static void memmove_right_shift_by_1(void **state)
   (void)state;
   char buf[] = "ABCDEFGH";
   abi_memmove(buf + 1, buf, 7);
-  /* Expected: "AABCDEFG"
-   * Forward-copy bug produces: "AABCDEFI" (dst[6] == buf[5] already = 'F'
-   * by the time we read buf[6], so we'd get 'F' not 'G') — distinctly wrong */
   assert_int_equal(buf[1], 'A');
   assert_int_equal(buf[2], 'B');
   assert_int_equal(buf[3], 'C');

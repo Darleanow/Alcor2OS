@@ -63,14 +63,11 @@ void proc_wake(proc_t *p)
     p->state = PROC_STATE_READY;
 }
 
-/* vmm_get_phys: identity mapping so phys_to_virt(vmm_get_phys(p)) == p.
- * Requires caller address is non-NULL and 4-byte aligned. */
+/* Identity mapping, so that phys_to_virt(vmm_get_phys(p)) == p */
 static bool g_phys_ok = true;
 u64         vmm_get_phys(u64 v)
 {
-  if(!g_phys_ok || !v || (v & 3ULL))
-    return 0;
-  return v; /* identity: PA == VA since hhdm=0 */
+  return g_phys_ok ? v : 0;
 }
 u64 vmm_get_hhdm(void)
 {
@@ -205,7 +202,7 @@ static void clock_gettime_null_returns_efault(void **state)
 static void futex_key_pa_null_returns_zero(void **state)
 {
   (void)state;
-  /* uaddr=0 → invalid */
+  /* uaddr=0 -> invalid */
   assert_int_equal(futex_key_pa(0), 0);
 }
 
@@ -221,7 +218,7 @@ static void futex_key_pa_unaligned_returns_zero(void **state)
 static void futex_key_pa_aligned_returns_nonzero(void **state)
 {
   (void)state;
-  /* 4-byte aligned → vmm_get_phys succeeds → non-zero PA */
+  /* 4-byte aligned -> vmm_get_phys succeeds -> non-zero PA */
   u64 pa = futex_key_pa(0x2000);
   assert_true(pa != 0);
 }
@@ -371,19 +368,10 @@ static void prlimit64_null_old_limit_noop(void **state)
   assert_int_equal((i64)ret, 0);
 }
 
-static void prlimit64_null_buf_returns_efault(void **state)
+static void prlimit64_null_buf_is_allowed(void **state)
 {
   (void)state;
-  struct
-  {
-    u64 cur;
-    u64 max;
-  } rl = {0};
-  /* old_limit is non-NULL but vmm_is_user_range returns false for NULL ptr
-     inside user_buf_ok — pass a non-NULL but ensure vmm check fails */
-  (void)rl;
-  u64 ret = sys_prlimit64(0, 0, 0, 0 /* NULL old_limit */, 0, 0);
-  assert_int_equal((i64)ret, 0); /* NULL old_limit is allowed (no-op) */
+  assert_int_equal(sys_prlimit64(0, 0, 0, 0, 0, 0), 0);
 }
 
 static void getrlimit_default_infinite(void **state)
@@ -439,7 +427,7 @@ static void sys_futex_wait_eagain_when_val_mismatch(void **state)
 {
   (void)state;
   u32 word = 99;
-  /* val = 42 != word = 99 → EAGAIN */
+  /* val = 42 != word = 99 -> EAGAIN */
   u64 ret = sys_futex((u64)&word, FUTEX_WAIT, 42, 0, 0, 0);
   assert_int_equal((i64)ret, -EAGAIN);
 }
@@ -470,10 +458,11 @@ static void sys_futex_wait_blocks_then_wakes(void **state)
   static proc_t p = {.state = PROC_STATE_RUNNING};
   g_cur_proc      = &p;
   u32 word        = 42;
-  /* val matches, proc is valid — should block proc then return 0 */
+  /* val matches, proc is valid - should block proc then return 0 */
   u64 ret = sys_futex((u64)&word, FUTEX_WAIT, 42, 0, 0, 0);
   assert_int_equal((i64)ret, 0);
-  /* proc_schedule is a no-op stub, waiter still set → cleanup path clears it */
+  /* proc_schedule is a no-op stub, waiter still set -> cleanup path clears it
+   */
 }
 
 static void sys_futex_wait_bitset_same_as_wait(void **state)
@@ -514,7 +503,7 @@ static void sys_futex_wake_bitset_same_as_wake(void **state)
   (void)state;
   u32 word = 0;
   u64 ret  = sys_futex((u64)&word, FUTEX_WAKE_BITSET, 0, 0, 0, 0);
-  assert_int_equal((i64)ret, 0); /* no waiters, val=0 → wake all = 0 woken */
+  assert_int_equal((i64)ret, 0); /* no waiters, val=0 -> wake all = 0 woken */
 }
 
 /* sys_futex WAKE_OP path */
@@ -532,7 +521,7 @@ static void sys_futex_wake_op_succeeds(void **state)
   (void)state;
   u32 word = 0;
   u64 ret  = sys_futex((u64)&word, FUTEX_WAKE_OP, 1, 0, (u64)&word, 0);
-  assert_int_equal((i64)ret, 0); /* no waiters → woke 0 */
+  assert_int_equal((i64)ret, 0); /* no waiters -> woke 0 */
 }
 
 /* sys_futex FD path */
@@ -573,7 +562,7 @@ static void sys_futex_wait_requeue_pi_treated_as_wait(void **state)
 {
   (void)state;
   u32 word = 5;
-  /* val=99 != word=5 → rewritten to FUTEX_WAIT → EAGAIN */
+  /* val=99 != word=5 -> rewritten to FUTEX_WAIT -> EAGAIN */
   u64 ret = sys_futex((u64)&word, FUTEX_WAIT_REQUEUE_PI, 99, 0, 0, 0);
   assert_int_equal((i64)ret, -EAGAIN);
 }
@@ -610,7 +599,7 @@ static void sys_futex_cmp_requeue_pi_treated_as_cmp_requeue(void **state)
 {
   (void)state;
   u32 w1 = 7, w2 = 0;
-  /* val mismatch → EAGAIN via CMP_REQUEUE path */
+  /* val mismatch -> EAGAIN via CMP_REQUEUE path */
   u64 ret = sys_futex((u64)&w1, FUTEX_CMP_REQUEUE_PI, 99, 0, (u64)&w2, 0);
   assert_int_equal((i64)ret, -EAGAIN);
 }
@@ -628,12 +617,12 @@ static void sys_futex_private_flag_stripped(void **state)
 {
   (void)state;
   u32 word = 0;
-  /* FUTEX_FD | FUTEX_PRIVATE_FLAG → still ENOSYS */
+  /* FUTEX_FD | FUTEX_PRIVATE_FLAG -> still ENOSYS */
   u64 ret = sys_futex((u64)&word, FUTEX_FD | FUTEX_PRIVATE_FLAG, 0, 0, 0, 0);
   assert_int_equal((i64)ret, -ENOSYS);
 }
 
-/* futex queue full → ENOMEM */
+/* futex queue full -> ENOMEM */
 static void sys_futex_wait_queue_full_enomem(void **state)
 {
   (void)state;
@@ -649,86 +638,67 @@ static void sys_futex_wait_queue_full_enomem(void **state)
   assert_int_equal((i64)ret, -ENOMEM);
 }
 
-/* futex_read_u32: bad pointer → returns false (line 109) */
+/* futex_read_u32: bad pointer -> returns false */
 static void futex_read_u32_bad_ptr_returns_false(void **state)
 {
   (void)state;
-  /* vmm_is_user_range(NULL) returns false → futex_read_u32 returns false */
   u32  val;
-  bool r = futex_read_u32(0, &val); /* NULL addr → user_buf_ok fails */
+  bool r = futex_read_u32(0, &val); /* NULL addr -> user_buf_ok fails */
   assert_false(r);
 }
 
-/* sys_futex FUTEX_WAIT: futex_key_pa returns 0 (no phys) → EFAULT (line 189) */
-static void sys_futex_wait_key_pa_zero_efault(void **state)
+static void sys_futex_wait_misaligned_efault(void **state)
 {
   (void)state;
-  static proc_t p = {.state = PROC_STATE_RUNNING};
+  u32    words[2] = {0};
+  proc_t p        = {.state = PROC_STATE_RUNNING};
   g_cur_proc      = &p;
-  u32 word        = 1;
-  g_phys_ok       = false; /* vmm_get_phys returns 0 → key = 0 */
-  /* futex_read_u32 also uses phys — uaddr needs to pass user_buf_ok.
-   * With g_phys_ok=false, futex_read_u32 returns false → hits line 183 EFAULT
-   * first. To hit line 189, we need futex_read_u32 to succeed but futex_key_pa
-   * to return 0. futex_read_u32 calls vmm_get_phys; futex_key_pa also calls
-   * vmm_get_phys. With g_phys_ok=false both fail at the same point. Use a
-   * misaligned address to pass futex_read_u32 but fail key_pa: Actually with
-   * g_phys_ok=false, futex_read_u32 returns false → line 183 EFAULT. The line
-   * 189 path is hit when curv == val but key_pa returns 0. Easiest: use aligned
-   * addr with phys_ok=true but make key calculation fail. */
-  g_phys_ok = true;
-  u64 ret   = sys_futex((u64)&word, FUTEX_WAIT, 1, 0, 0, 0);
-  /* curv=1, val=1 → passes check; key_pa might return valid phys → waits
-   * or returns 0 making it EFAULT. With identity mapping: key_pa(uaddr)=uaddr.
-   */
-  /* Word = 1 == val = 1 → goes to futex_key_pa. With phys_ok, returns uaddr.
-   * Then blocks. Since proc_block/proc_schedule are stubs and word != expected,
-   * this test just checks no crash. */
-  (void)ret;
+  assert_int_equal(
+      (i64)sys_futex((u64)words + 1, FUTEX_WAIT, 0, 0, 0, 0), -EFAULT
+  );
+  assert_int_equal(p.state, PROC_STATE_RUNNING);
 }
 
-/* sys_futex FUTEX_REQUEUE: success path (lines 247-250) */
+/* sys_futex FUTEX_REQUEUE: every waiter is woken */
 static void sys_futex_requeue_success(void **state)
 {
   (void)state;
-  u32 word1 = 0, word2 = 0;
-  /* FUTEX_REQUEUE: wake up to val waiters on uaddr, requeue rest to uaddr2 */
-  u64 ret = sys_futex((u64)&word1, FUTEX_REQUEUE, 0, 0, (u64)&word2, 0);
-  /* With no waiters on key1, wk=0, rq=0 → returns 0 */
-  assert_int_equal(ret, 0);
+  static proc_t p     = {.state = PROC_STATE_BLOCKED};
+  u32           word1 = 0, word2 = 0;
+  g_futex_q[0].key_pa = futex_key_pa((u64)&word1);
+  g_futex_q[0].waiter = &p;
+  assert_int_equal(
+      sys_futex((u64)&word1, FUTEX_REQUEUE, 0, 0, (u64)&word2, 0), 1
+  );
+  assert_int_equal(p.state, PROC_STATE_READY);
+  assert_null(g_futex_q[0].waiter);
 }
 
-/* sys_sched_getaffinity: null mask → EINVAL; valid mask works */
+/* sys_sched_getaffinity: null mask -> EINVAL; valid mask works */
 static void sys_sched_getaffinity_bad_mask_efault(void **state)
 {
   (void)state;
-  /* null mask → EINVAL (line 308-309) */
+  /* null mask -> EINVAL */
   u64 ret = sys_sched_getaffinity(0, 8, 0, 0, 0, 0);
   assert_int_equal((i64)ret, -EINVAL);
-  /* valid mask → success (covers line 314-317) */
+  /* valid mask -> success */
   u8 buf[8] = {0};
   ret       = sys_sched_getaffinity(0, 8, (u64)buf, 0, 0, 0);
   assert_int_equal(ret, 8);
   assert_int_equal(buf[0], 0x01);
 }
 
-/* sys_prlimit64: bad old_limit ptr → EFAULT (line 388) */
-static void sys_prlimit64_bad_old_limit_efault(void **state)
+static void sys_prlimit64_fills_old_limit(void **state)
 {
   (void)state;
-  /* old_limit=non-NULL but vmm_is_user_range fails for 0x1 with size > allowed
-   */
-  /* vmm_is_user_range(p, n) returns p!=NULL → always true for non-NULL.
-   * Use user_buf_ok which calls vmm_is_user_range. With g_phys_ok irrelevant,
-   * vmm_is_user_range stub returns p!=NULL. So we can't easily force EFAULT
-   * without changing the stub. Instead test normal path with valid old_limit:
-   */
-  u8  buf[64] = {0};
-  u64 ret     = sys_prlimit64(0, 0, 0, (u64)buf, 0, 0); /* RLIMIT_CPU */
-  assert_int_equal(ret, 0);
+  struct k_rlimit limit, expected;
+  memset(&limit, 0xAA, sizeof(limit));
+  fill_default_rlimit(0, &expected);
+  assert_int_equal(sys_prlimit64(0, 0, 0, (u64)&limit, 0, 0), 0);
+  assert_memory_equal(&limit, &expected, sizeof(limit));
 }
 
-/* sys_futex FUTEX_WAIT: futex_read_u32 fails → EFAULT (line 183) */
+/* sys_futex FUTEX_WAIT: futex_read_u32 fails -> EFAULT */
 static void sys_futex_wait_read_u32_fails_efault(void **state)
 {
   (void)state;
@@ -743,7 +713,7 @@ static void sys_futex_wait_read_u32_fails_efault(void **state)
   g_cur_proc = NULL;
 }
 
-/* sys_futex FUTEX_CMP_REQUEUE: futex_read_u32 fails → EFAULT (line 234) */
+/* sys_futex FUTEX_CMP_REQUEUE: futex_read_u32 fails -> EFAULT */
 static void sys_futex_cmp_requeue_read_fails_efault(void **state)
 {
   (void)state;
@@ -754,7 +724,7 @@ static void sys_futex_cmp_requeue_read_fails_efault(void **state)
   g_phys_ok = true;
 }
 
-/* sys_sched_getaffinity: vmm_is_user_range fails → EFAULT (line 312) */
+/* sys_sched_getaffinity: vmm_is_user_range fails -> EFAULT */
 static void sys_sched_getaffinity_vmm_fails_efault(void **state)
 {
   (void)state;
@@ -765,7 +735,7 @@ static void sys_sched_getaffinity_vmm_fails_efault(void **state)
   g_vmm_user_range_ok = true;
 }
 
-/* sys_prlimit64: user_buf_ok fails for old_limit → EFAULT (line 388) */
+/* sys_prlimit64: user_buf_ok fails for old_limit -> EFAULT */
 static void sys_prlimit64_vmm_fails_efault(void **state)
 {
   (void)state;
@@ -810,7 +780,7 @@ int main(void)
       cmocka_unit_test_setup(getrlimit_default_infinite, setup),
       cmocka_unit_test_setup(prlimit64_old_limit_filled, setup),
       cmocka_unit_test_setup(prlimit64_null_old_limit_noop, setup),
-      cmocka_unit_test_setup(prlimit64_null_buf_returns_efault, setup),
+      cmocka_unit_test_setup(prlimit64_null_buf_is_allowed, setup),
       /* sched_yield */
       cmocka_unit_test_setup(sched_yield_returns_zero, setup),
       /* futex_requeue_pa helpers */
@@ -848,12 +818,11 @@ int main(void)
       /* sys_futex unknown / flags */
       cmocka_unit_test_setup(sys_futex_unknown_op_enosys, setup),
       cmocka_unit_test_setup(sys_futex_private_flag_stripped, setup),
-      /* new coverage */
       cmocka_unit_test_setup(futex_read_u32_bad_ptr_returns_false, setup),
-      cmocka_unit_test_setup(sys_futex_wait_key_pa_zero_efault, setup),
+      cmocka_unit_test_setup(sys_futex_wait_misaligned_efault, setup),
       cmocka_unit_test_setup(sys_futex_requeue_success, setup),
       cmocka_unit_test_setup(sys_sched_getaffinity_bad_mask_efault, setup),
-      cmocka_unit_test_setup(sys_prlimit64_bad_old_limit_efault, setup),
+      cmocka_unit_test_setup(sys_prlimit64_fills_old_limit, setup),
       cmocka_unit_test_setup(sys_futex_wait_read_u32_fails_efault, setup),
       cmocka_unit_test_setup(sys_futex_cmp_requeue_read_fails_efault, setup),
       cmocka_unit_test_setup(sys_sched_getaffinity_vmm_fails_efault, setup),

@@ -238,17 +238,23 @@ static i32 g_oft_rd           = 0;
 static i32 g_oft_wr           = 1;
 static i32 g_oft_seq          = 0;
 static i64 g_fd_seq           = 3;
+static int g_oft_fail_on      = -1; /* fail on Nth call (1-based), -1=never */
+static int g_oft_count        = 0;
+static int g_oft_released     = 0;
 static int g_fd_install_count = 0;  /* counts vfs_install_fd calls */
 static int g_fd_fail_on       = -1; /* fail on Nth call (1-based), -1=never */
 i32        vfs_oft_alloc_pipe(i32 kind, void *pipe)
 {
   (void)kind;
   (void)pipe;
+  if(++g_oft_count == g_oft_fail_on)
+    return -1;
   return g_oft_seq++;
 }
 void vfs_oft_release(i32 idx)
 {
   (void)idx;
+  g_oft_released++;
 }
 i64 vfs_install_fd(i32 idx)
 {
@@ -324,6 +330,9 @@ static int setup(void **state)
   g_fd_seq           = 3;
   g_fd_install_count = 0;
   g_fd_fail_on       = -1;
+  g_oft_fail_on      = -1;
+  g_oft_count        = 0;
+  g_oft_released     = 0;
   return 0;
 }
 
@@ -840,7 +849,7 @@ static void access_proc_self_exe_success(void **state)
   assert_int_equal(sys_access((u64)path, 0, 0, 0, 0, 0), 0);
 }
 
-/* sys_access: stat fails → ENOENT */
+/* sys_access: stat fails -> ENOENT */
 static void access_stat_fails_enoent(void **state)
 {
   (void)state;
@@ -1011,7 +1020,7 @@ static void readlink_proc_exe_erange(void **state)
   assert_int_equal((i64)sys_readlink((u64)path, (u64)buf, 3, 0, 0, 0), -ERANGE);
 }
 
-/* sys_pipe: pipe_alloc_obj returns NULL → ENOMEM */
+/* sys_pipe: pipe_alloc_obj returns NULL -> ENOMEM */
 static void pipe_no_pipe_obj_enomem(void **state)
 {
   (void)state;
@@ -1020,7 +1029,7 @@ static void pipe_no_pipe_obj_enomem(void **state)
   assert_int_equal((i64)sys_pipe((u64)fds, 0, 0, 0, 0, 0), -ENOMEM);
 }
 
-/* sys_pread64: seek fails → propagated */
+/* sys_pread64: seek fails -> propagated */
 static void pread64_seek_fail(void **state)
 {
   (void)state;
@@ -1029,7 +1038,7 @@ static void pread64_seek_fail(void **state)
   assert_int_equal((i64)sys_pread64(3, (u64)buf, 8, 100, 0, 0), -EBADF);
 }
 
-/* sys_pwrite64: seek fails → propagated */
+/* sys_pwrite64: seek fails -> propagated */
 static void pwrite64_seek_fail(void **state)
 {
   (void)state;
@@ -1053,7 +1062,7 @@ static void newfstatat_efault_on_bad_pathname(void **state)
   g_user_ptr_ok = true;
 }
 
-/* sys_newfstatat: relative path with non-AT_FDCWD dirfd → ENOSYS */
+/* sys_newfstatat: relative path with non-AT_FDCWD dirfd -> ENOSYS */
 static void newfstatat_relative_non_fdcwd_enosys2(void **state)
 {
   (void)state;
@@ -1064,7 +1073,7 @@ static void newfstatat_relative_non_fdcwd_enosys2(void **state)
   );
 }
 
-/* sys_fcntl: F_GETFD no proc → EINVAL */
+/* sys_fcntl: F_GETFD no proc -> EINVAL */
 static void fcntl_getfd_no_proc_einval(void **state)
 {
   (void)state;
@@ -1072,7 +1081,7 @@ static void fcntl_getfd_no_proc_einval(void **state)
   assert_int_equal((i64)sys_fcntl(3, F_GETFD, 0, 0, 0, 0), -EINVAL);
 }
 
-/* sys_fcntl: F_SETFD no proc → EINVAL */
+/* sys_fcntl: F_SETFD no proc -> EINVAL */
 static void fcntl_setfd_no_proc_einval(void **state)
 {
   (void)state;
@@ -1080,14 +1089,14 @@ static void fcntl_setfd_no_proc_einval(void **state)
   assert_int_equal((i64)sys_fcntl(3, F_SETFD, 0, 0, 0, 0), -EINVAL);
 }
 
-/* sys_ftruncate: fd <= 2 → EBADF */
+/* sys_ftruncate: fd <= 2 -> EBADF */
 static void ftruncate_stdio_fd_ebadf(void **state)
 {
   (void)state;
   assert_int_equal((i64)sys_ftruncate(1, 0, 0, 0, 0, 0), -EBADF);
 }
 
-/* sys_readlink: bufsiz == 0 → EINVAL */
+/* sys_readlink: bufsiz == 0 -> EINVAL */
 static void readlink_zero_bufsiz_einval(void **state)
 {
   (void)state;
@@ -1096,44 +1105,45 @@ static void readlink_zero_bufsiz_einval(void **state)
   assert_int_equal((i64)sys_readlink((u64)path, (u64)buf, 0, 0, 0, 0), -EINVAL);
 }
 
-/* sys_readlink: non-proc-self-exe, vfs_readlink succeeds → returns tlen */
 static void readlink_vfs_path_success_len(void **state)
 {
   (void)state;
-  char path[] = "/other/link";
   char buf[32];
-  g_vfs_readlink_ret = 5; /* returns 5 bytes */
-  u64 ret            = sys_readlink((u64)path, (u64)buf, sizeof(buf), 0, 0, 0);
-  assert_int_equal(ret, 5);
+  g_vfs_readlink_ret = 7;
+  assert_int_equal(
+      sys_readlink((u64) "/other/link", (u64)buf, sizeof(buf), 0, 0, 0), 7
+  );
+  assert_memory_equal(buf, "/target", 7);
 }
 
-/* sys_pipe: vfs_oft_alloc_pipe for read returns < 0 → ENFILE */
 static void pipe_oft_alloc_fails_enfile(void **state)
 {
   (void)state;
   int fds[2];
-  /* Make first oft alloc fail by returning -1 */
-  g_oft_seq = -1; /* negative → vfs_oft_alloc_pipe returns -1 */
-  /* But our stub always returns g_oft_seq++ — need to make it negative */
-  /* Actually stub returns g_oft_seq++ so if g_oft_seq starts at -1, returns -1
-   */
-  u64 ret = sys_pipe((u64)fds, 0, 0, 0, 0, 0);
-  assert_int_equal((i64)ret, -ENFILE);
+  g_oft_fail_on = 1;
+  assert_int_equal((i64)sys_pipe((u64)fds, 0, 0, 0, 0, 0), -ENFILE);
+  assert_int_equal(g_oft_released, 0);
 }
 
-/* sys_pipe: write_fd vfs_install_fd fails → cleanup (lines 676-679) */
+static void pipe_second_oft_alloc_fails_enfile(void **state)
+{
+  (void)state;
+  int fds[2];
+  g_oft_fail_on = 2;
+  assert_int_equal((i64)sys_pipe((u64)fds, 0, 0, 0, 0, 0), -ENFILE);
+  assert_int_equal(g_oft_released, 1);
+}
+
 static void pipe_write_fd_fails_enfile(void **state)
 {
   (void)state;
   int fds[2];
-  /* First install (read_fd) succeeds, second (write_fd) fails */
-  g_fd_fail_on = 2; /* fail on 2nd install_fd call */
-  u64 ret      = sys_pipe((u64)fds, 0, 0, 0, 0, 0);
-  assert_int_equal((i64)ret, -ENFILE);
-  g_fd_fail_on = -1;
+  g_fd_fail_on = 2;
+  assert_int_equal((i64)sys_pipe((u64)fds, 0, 0, 0, 0, 0), -ENFILE);
+  assert_int_equal(g_oft_released, 2);
 }
 
-/* sys_openat: efault on bad pathname (line 414) */
+/* sys_openat: efault on bad pathname */
 static void sys_openat_efault_path(void **state)
 {
   (void)state;
@@ -1144,7 +1154,7 @@ static void sys_openat_efault_path(void **state)
   g_user_ptr_ok = true;
 }
 
-/* sys_fstat: fd <= 2 → stdio stat (pipe-like) */
+/* sys_fstat: fd <= 2 -> stdio stat (pipe-like) */
 static void fstat_stdio_fd_returns_chardev(void **state)
 {
   (void)state;
@@ -1154,7 +1164,7 @@ static void fstat_stdio_fd_returns_chardev(void **state)
   assert_int_equal(st.st_ino, 1);
 }
 
-/* sys_fstat: vfs_fstat fails → EBADF */
+/* sys_fstat: vfs_fstat fails -> EBADF */
 static void fstat_vfs_fail_ebadf(void **state)
 {
   (void)state;
@@ -1163,73 +1173,46 @@ static void fstat_vfs_fail_ebadf(void **state)
   assert_int_equal((i64)sys_fstat(5, (u64)&st, 0, 0, 0, 0), -EBADF);
 }
 
-/* sys_fcntl: F_GETFD bad fd → EBADF */
+/* sys_fcntl: F_GETFD bad fd -> EBADF */
 static void fcntl_getfd_bad_fd_ebadf(void **state)
 {
   (void)state;
   assert_int_equal((i64)sys_fcntl(-1, F_GETFD, 0, 0, 0, 0), -EBADF);
 }
 
-/* sys_fcntl: F_SETFD bad fd → EBADF */
+/* sys_fcntl: F_SETFD bad fd -> EBADF */
 static void fcntl_setfd_bad_fd_ebadf(void **state)
 {
   (void)state;
   assert_int_equal((i64)sys_fcntl(-1, F_SETFD, 0, 0, 0, 0), -EBADF);
 }
 
-/* sys_fcntl: F_SETFD on unopened fd > 2 → EBADF */
+/* sys_fcntl: F_SETFD on unopened fd > 2 -> EBADF */
 static void fcntl_setfd_closed_fd_ebadf(void **state)
 {
   (void)state;
-  /* fd=5, fds[5]=-1 (closed) → EBADF */
+  /* fd=5, fds[5]=-1 (closed) -> EBADF */
   g_proc.fds[5] = -1;
   assert_int_equal((i64)sys_fcntl(5, F_SETFD, FD_CLOEXEC, 0, 0, 0), -EBADF);
 }
 
-/* sys_fcntl: default cmd → returns 0 */
+/* sys_fcntl: default cmd -> returns 0 */
 static void fcntl_unknown_cmd_returns_zero(void **state)
 {
   (void)state;
   assert_int_equal((i64)sys_fcntl(3, 0xFF, 0, 0, 0, 0), 0);
 }
 
-/* sys_pipe: vfs_install_fd for write end fails → cleans up */
-static void pipe_write_fd_install_fails(void **state)
+static void pipe_read_fd_fails_emfile(void **state)
 {
   (void)state;
   int fds[2];
-  /* First install (read_fd) succeeds (returns 3), second (write_fd) fails */
-  g_fd_seq = 3;
-  /* Make second install fail by using a counter: override g_fd_seq to
-   * return -EMFILE on second call. Since vfs_install_fd stub just returns
-   * g_fd_seq++, we need it to fail on call 2. Patch by setting after first. */
-  /* Simpler: make all fds full so second install fails.
-   * But stub always succeeds. Use g_fd_seq = -EMFILE trick won't work.
-   * Instead test that pipe_write_oft fails (g_oft_seq overflow). */
-  /* Most reliable: alloc read_oft ok (0), alloc write_oft fails (return -1).
-   * We can't make vfs_oft_alloc_pipe fail easily since stub always succeeds.
-   * Test the install_fd-fails path indirectly via write_fd < 0. */
-  /* Skip — path requires stub control not available. Test read_fd fail instead.
-   */
-  /* pipe: read_fd install fails because all fds full → cleans up */
-  for(int i = 0; i < VFS_MAX_FD; i++)
-    g_proc.fds[i] = 0; /* mark all used */
-  g_fd_seq = -EMFILE;  /* make vfs_install_fd return -EMFILE */
-  u64 ret  = sys_pipe((u64)fds, 0, 0, 0, 0, 0);
-  assert_int_equal((i64)ret, -EMFILE);
+  g_fd_seq = -EMFILE;
+  assert_int_equal((i64)sys_pipe((u64)fds, 0, 0, 0, 0, 0), -EMFILE);
+  assert_int_equal(g_oft_released, 2);
 }
 
-/* sys_readlink: success path via vfs_readlink (non-proc-self-exe) */
-static void readlink_vfs_success(void **state)
-{
-  (void)state;
-  char buf[32];
-  g_vfs_readlink_ret = 7; /* "/target" */
-  u64 ret = sys_readlink((u64) "/some/link", (u64)buf, sizeof(buf), 0, 0, 0);
-  assert_int_equal(ret, 7);
-}
-
-/* sys_readlink: vfs_readlink returns tlen >= bufsiz → ERANGE */
+/* sys_readlink: vfs_readlink returns tlen >= bufsiz -> ERANGE */
 static void readlink_vfs_result_too_long(void **state)
 {
   (void)state;
@@ -1322,30 +1305,27 @@ int main(void)
       cmocka_unit_test_setup(fcntl_setfl_stdio_returns_zero, setup),
       /* sys_stat: proc/self/exe */
       cmocka_unit_test_setup(stat_proc_self_exe, setup),
-      /* sys_fstat: for pipe fd → FIFO */
+      /* sys_fstat: for pipe fd -> FIFO */
       cmocka_unit_test_setup(fstat_pipe_returns_fifo, setup),
       /* sys_readlink: ERANGE */
       cmocka_unit_test_setup(readlink_erange, setup),
       cmocka_unit_test_setup(readlink_proc_exe_erange, setup),
-      /* sys_pipe: pipe_alloc_obj fails → ENOMEM */
+      /* sys_pipe: pipe_alloc_obj fails -> ENOMEM */
       cmocka_unit_test_setup(pipe_no_pipe_obj_enomem, setup),
-      /* sys_pread64: seek fails → propagated */
+      /* sys_pread64: seek fails -> propagated */
       cmocka_unit_test_setup(pread64_seek_fail, setup),
-      /* sys_pwrite64: seek fails → propagated */
+      /* sys_pwrite64: seek fails -> propagated */
       cmocka_unit_test_setup(pwrite64_seek_fail, setup),
-      /* new coverage */
       cmocka_unit_test_setup(fstat_stdio_fd_returns_chardev, setup),
       cmocka_unit_test_setup(fstat_vfs_fail_ebadf, setup),
       cmocka_unit_test_setup(fcntl_getfd_bad_fd_ebadf, setup),
       cmocka_unit_test_setup(fcntl_setfd_bad_fd_ebadf, setup),
       cmocka_unit_test_setup(fcntl_setfd_closed_fd_ebadf, setup),
       cmocka_unit_test_setup(fcntl_unknown_cmd_returns_zero, setup),
-      cmocka_unit_test_setup(pipe_write_fd_install_fails, setup),
-      cmocka_unit_test_setup(readlink_vfs_success, setup),
+      cmocka_unit_test_setup(pipe_read_fd_fails_emfile, setup),
       cmocka_unit_test_setup(readlink_vfs_result_too_long, setup),
       cmocka_unit_test_setup(pipe_write_fd_fails_enfile, setup),
       cmocka_unit_test_setup(sys_openat_efault_path, setup),
-      /* new coverage */
       cmocka_unit_test_setup(newfstatat_efault_on_bad_pathname, setup),
       cmocka_unit_test_setup(newfstatat_relative_non_fdcwd_enosys2, setup),
       cmocka_unit_test_setup(fcntl_getfd_no_proc_einval, setup),
@@ -1354,6 +1334,7 @@ int main(void)
       cmocka_unit_test_setup(readlink_zero_bufsiz_einval, setup),
       cmocka_unit_test_setup(readlink_vfs_path_success_len, setup),
       cmocka_unit_test_setup(pipe_oft_alloc_fails_enfile, setup),
+      cmocka_unit_test_setup(pipe_second_oft_alloc_fails_enfile, setup),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

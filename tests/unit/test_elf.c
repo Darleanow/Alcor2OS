@@ -410,7 +410,7 @@ static void build_elf(u8 *buf, u64 bufsz, Elf64_Phdr *phdr_out)
     *phdr_out = *phdr;
 }
 
-/* elf_map_segment_pages failure → elf_load returns -1 */
+/* elf_map_segment_pages failure -> elf_load returns -1 */
 static void test_elf_load_map_fail(void **state)
 {
   (void)state;
@@ -442,7 +442,7 @@ static void test_elf_load_skip_zero_memsz(void **state)
   ehdr->e_entry           = 0x400000;
 
   Elf64_Phdr *ph = (Elf64_Phdr *)(buf + sizeof(Elf64_Ehdr));
-  /* First segment: memsz=0 → skipped */
+  /* First segment: memsz=0 -> skipped */
   ph[0].p_type   = PT_LOAD;
   ph[0].p_memsz  = 0;
   ph[0].p_filesz = 0;
@@ -475,7 +475,7 @@ static void test_elf_copy_multi_page(void **state)
   Elf64_Phdr *phdr = (Elf64_Phdr *)(buf + sizeof(Elf64_Ehdr));
   phdr->p_vaddr    = 0x400FF0; /* 16 bytes before page end */
   phdr->p_memsz    = 0x1000;
-  phdr->p_filesz   = 0x20; /* 32 bytes → crosses page boundary */
+  phdr->p_filesz   = 0x20; /* 32 bytes -> crosses page boundary */
 
   elf_info_t info = {0};
   will_return(vmm_map_range_alloc, true);
@@ -490,7 +490,7 @@ static void test_elf_copy_multi_page(void **state)
   assert_int_equal(ret, 0);
 }
 
-/* elf_info_track_segment: vaddr < base with p_offset==0 → sets info->phdr */
+/* elf_info_track_segment: vaddr < base with p_offset==0 -> sets info->phdr */
 static void test_elf_info_phdr_tracked(void **state)
 {
   (void)state;
@@ -515,7 +515,7 @@ static void test_elf_info_phdr_tracked(void **state)
   will_return(vmm_get_phys, (u64)pm0);
   will_return(vmm_get_hhdm, 0);
   will_return(vmm_map_range_alloc, true); /* second segment map */
-  /* second segment filesz=4 → needs read+copy → vmm_get_phys */
+  /* second segment filesz=4 -> needs read+copy -> vmm_get_phys */
   static u8 pm1[4096];
   will_return(vmm_get_phys, (u64)pm1);
   will_return(vmm_get_hhdm, 0);
@@ -525,7 +525,7 @@ static void test_elf_info_phdr_tracked(void **state)
   assert_true(info.phdr != 0);
 }
 
-/* elf_load_fd: e_phnum == 0 → returns -1 */
+/* elf_load_fd: e_phnum == 0 -> returns -1 */
 static void test_elf_load_fd_no_phnum(void **state)
 {
   (void)state;
@@ -552,7 +552,7 @@ static void test_elf_load_fd_no_phnum(void **state)
   assert_int_equal(ret, -1);
 }
 
-/* elf_load_fd: read phdrs fails → returns -1 */
+/* elf_load_fd: read phdrs fails -> returns -1 */
 static void test_elf_load_fd_read_phdrs_fail(void **state)
 {
   (void)state;
@@ -670,7 +670,6 @@ int main(void)
       cmocka_unit_test(test_elf_load_map_fail),
       cmocka_unit_test(test_elf_load_skip_zero_memsz),
       cmocka_unit_test(test_elf_copy_multi_page),
-      /* new coverage */
       cmocka_unit_test(test_elf_info_phdr_tracked),
       cmocka_unit_test(test_elf_load_fd_no_phnum),
       cmocka_unit_test(test_elf_load_fd_read_phdrs_fail),
