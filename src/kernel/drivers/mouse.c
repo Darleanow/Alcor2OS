@@ -3,9 +3,8 @@
  * @brief Kernel mouse broker.
  *
  * Owns the cursor position and the event ring served via /dev/mouse. The
- * producer is the PS/2 mouse IRQ handler (via @ref mouse_post_event); consumers
- * are syscalls that drain via @ref mouse_read_block. Single-waiter model: one
- * process can sleep on the ring; additional pollers get -EAGAIN.
+ * producer is the PS/2 mouse IRQ handler (via @ref mouse_post_event); readers
+ * get -EAGAIN when the ring is empty and use poll()/select() to wait.
  */
 
 #include <alcor2/arch/cpu.h>
@@ -16,7 +15,6 @@
 #include <alcor2/fs/vfs.h>
 #include <alcor2/kstdlib.h>
 #include <alcor2/mm/vmm.h>
-#include <alcor2/proc/sched.h>
 
 #define RING_CAP 256
 
@@ -31,7 +29,6 @@ static struct
   i32                  cursor_y;
   u32                  screen_w;
   u32                  screen_h;
-  proc_t              *waiter;
 } g;
 
 static inline u16 ring_count(void)
@@ -203,41 +200,6 @@ void mouse_post_event(i32 dx, i32 dy, i16 dwheel, u8 buttons)
     e->buttons              = buttons;
     e->flags                = 0;
     g.head                  = (u16)(g.head + 1);
-  }
-
-  if(g.waiter) {
-    proc_t *w = g.waiter;
-    g.waiter  = NULL;
-    proc_wake(w);
-  }
-}
-
-i64 mouse_read_block(alcor2_mouse_event_t *out)
-{
-  while(1) {
-    cpu_disable_interrupts();
-    if(!ring_empty()) {
-      *out   = g.ring[g.tail & (RING_CAP - 1)];
-      g.tail = (u16)(g.tail + 1);
-      cpu_enable_interrupts();
-      return 0;
-    }
-
-    proc_t *me = proc_current();
-    if(!me || g.waiter) {
-      /* No process context, or another reader already parked. Spin to a
-       * non-empty ring with interrupts on so IRQs can deliver. */
-      cpu_enable_interrupts();
-      if(!me)
-        return -EAGAIN;
-      __asm__ volatile("pause");
-      continue;
-    }
-    g.waiter = me;
-    proc_block(me);
-    cpu_enable_interrupts();
-    proc_schedule();
-    /* Loop and re-check the ring after waking. */
   }
 }
 

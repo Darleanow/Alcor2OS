@@ -10,7 +10,7 @@
 #include <alcor2/mouse.h>
 #include <alcor2/types.h>
 
-/** @brief Initialise the broker: clear the ring, cursor, and waiter slot. */
+/** @brief Initialise the broker: clear the ring and the cursor. */
 void mouse_init(void);
 
 /**
@@ -27,7 +27,7 @@ bool mouse_ps2_init(void);
  *
  * Called from the mouse IRQ handler (interrupts already off). Updates the
  * cursor (clamped to the screen in free mode, pinned to centre in relative
- * mode), enqueues the event, and wakes any blocked reader.
+ * mode) and enqueues the event.
  * @param dx      X delta (right positive).
  * @param dy      Y delta (down positive).
  * @param dwheel  Wheel delta (up positive).
@@ -41,13 +41,6 @@ void mouse_post_event(i32 dx, i32 dy, i16 dwheel, u8 buttons);
  * @param height Screen height in pixels.
  */
 void mouse_set_screen(u32 width, u32 height);
-
-/**
- * @brief Block until one event is available, then dequeue it.
- * @param out Destination event.
- * @return 0 on success, or a negative errno.
- */
-i64 mouse_read_block(alcor2_mouse_event_t *out);
 
 /**
  * @brief Enable or disable relative mode (cursor pinned to centre, raw deltas
