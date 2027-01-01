@@ -19,6 +19,10 @@
  * enforces, also referenced by ioctl marshalling for length checks. */
 #define KTERM_SZ 60
 
+/** @brief Bytes TCGETS/TCSETS transfer: the Linux kernel struct, i.e. up to
+ * c_cc[18]. A libc's own struct may be longer, but not every one is. */
+#define KTERM_WIRE_SZ 36
+
 /**
  * @brief Kernel mirror of musl's @c struct @c termios.
  *
@@ -33,13 +37,13 @@ typedef struct
   u32 c_cflag;
   u32 c_lflag;
   u8  c_line;
-  u8  pad[3];
   u8  c_cc[KTERM_MUSL_NCCS];
   u32 __c_ispeed;
   u32 __c_ospeed;
 } k_termios_t;
 
 _Static_assert(sizeof(k_termios_t) == KTERM_SZ, "k_termios_t must be 60 bytes");
+_Static_assert(__builtin_offsetof(k_termios_t, c_cc) == 17, "c_cc ABI offset");
 
 /* The KTERM_* flag values below mirror musl's @c arch/generic/bits/termios.h
  * verbatim (octal in musl, octal here) so userspace setting a TCSETS bit and

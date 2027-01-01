@@ -204,11 +204,11 @@ static i64 tty_ioctl(void *ctx, u64 request, u64 arg)
       return -EFAULT;
     return 0;
   case KTERM_TCGETS:
-    return copy_to_user(arg, &p->termios, sizeof(p->termios));
+    return copy_to_user(arg, &p->termios, KTERM_WIRE_SZ);
   case KTERM_TCSETS:
   case KTERM_TCSETSW:
   case KTERM_TCSETSF:
-    return copy_from_user(&p->termios, arg, sizeof(p->termios));
+    return copy_from_user(&p->termios, arg, KTERM_WIRE_SZ);
 
   case ALCOR2_IOC_KBD_SET_LAYOUT: {
     u32 lid;
