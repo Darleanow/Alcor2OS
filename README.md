@@ -1,143 +1,131 @@
+# Alcor2
+
 [![CI](https://github.com/Darleanow/Alcor2OS/actions/workflows/ci.yml/badge.svg)](https://github.com/Darleanow/Alcor2OS/actions/workflows/ci.yml)
 [![Release](https://github.com/Darleanow/Alcor2OS/actions/workflows/release.yml/badge.svg)](https://github.com/Darleanow/Alcor2OS/actions/workflows/release.yml)
 
-# Alcor2
+An x86_64 operating system written from scratch in C. It has its own kernel,
+shell and text editor, compiles C and C++ programs by itself, and runs Doom.
 
-x86_64 operating system written from scratch.
+![Compiling and running a C program in Alcor2](docs/images/shell.png)
 
----
+| Fleed, the text editor | Doom |
+|---|---|
+| ![Fleed](docs/images/fleed.png) | ![Doom](docs/images/doom.png) |
 
-## What's in it
+[Website](https://alcor.darleanow.com/) ·
+[Code documentation](https://darleanow.github.io/Alcor2OS/docs/) ·
+[Test coverage](https://darleanow.github.io/Alcor2OS/coverage/)
+
+## Try it
+
+Download `alcor2.iso` and `disk.img` from the
+[latest release](https://github.com/Darleanow/Alcor2OS/releases/latest), then:
+
+```sh
+qemu-system-x86_64 -m 2048M -enable-kvm -cpu host -boot order=d \
+  -cdrom alcor2.iso -drive file=disk.img,format=raw,if=ide
+```
+
+Once in the shell:
+
+```sh
+kbd us                                 # keyboard layout: us or fr
+cc /home/hi.c -o /tmp/hi && /tmp/hi    # compile and run a program
+fleed /home/hi.c                       # edit it
+cd /games/doom && ./doom               # with the Freedoom levels
+```
+
+## What's inside
 
 **Kernel**
-- Physical and virtual memory management (PMM, VMM, slab heap)
-- Process model: fork, exec (ELF), scheduler, signals
-- VFS layer with ext2 (read) and ramfs
-- Syscall table dispatched from ring 0 → ring 3
-- Drivers: ATA block device, PS/2 keyboard, PIC, PIT, PCI, framebuffer console
+- Processes and threads, with `fork`, `execve`, signals, futexes and pipes
+- Virtual memory with one address space per process
+- A VFS with ext2, a ramfs and device files
+- Linux system call numbers, so that musl runs without a port
+- Drivers for ATA disks, PS/2 keyboard and mouse, PCI and the framebuffer,
+  with an ANSI terminal
 
-**Userland** (statically linked against musl)
-- `init` — PID 1, launches the shell
-- `vega` — custom shell with bash-flavored syntax (brace-delimited control flow, `fn` functions, `let` variables, pipes, heredocs, `cmd!` fail-fast)
-- Standard binaries: `cat`, `echo`, `ls`, `mkdir`, `pwd`, `rm`, `touch`, `cc`
-- **Grendizer** — zero-allocation CLI option parser and subcommand dispatcher ([docs](user/docs/grendizer.md))
-- ncurses, FreeType, HarfBuzz (cross-compiled for the target)
+**Userland**
+- [Vega](user/sdk/vega/README.md), the shell and its language
+- Fleed, a text editor
+- `cat`, `cp`, `ls`, `mkdir`, `rm`, `wc` and the other usual commands
+- [Grendizer](user/docs/grendizer.md), a library that parses command lines
+- `clang` and `lld`, with musl, libc++, ncurses, FreeType and HarfBuzz
 
-**Toolchain**
-- Kernel: `clang` + `lld` + `nasm`
-- Userland: `musl-cross` (`x86_64-linux-musl`) + `clang++` for C++ apps
-- Bootloader: Limine (BIOS + UEFI)
-- Disk image: 1 GiB ext2, populated via `fuse2fs`
-
----
-
-## Requirements
-
-Host: Linux with the following packages installed.
-
-| Tool | Purpose |
-|------|---------|
-| `clang`, `lld`, `nasm` | Compiler + assembler |
-| `make` | Build orchestration |
-| `xorriso` | ISO generation |
-| `e2fsprogs`, `fuse2fs` | ext2 disk image creation and population |
-| `qemu-system-x86_64` | Emulation |
-| `meson`, `ninja` | Third-party builds (ncurses, FreeType, HarfBuzz) |
-
----
-
-## Build
-
-```sh
-# Local dev: bootstraps the full toolchain (musl-cross, FreeType, HarfBuzz,
-# ncurses, on-disk clang+lld), then builds kernel + userland + ISO + disk
-# and boots in QEMU. First run is ~1h on a clean tree (clang is the slow
-# part); subsequent runs are incremental.
-make run
-
-# CI / quick sanity check: kernel-only ISO, skips userland and toolchain.
-make iso-kernel
-
-# Clean
-make clean         # build/ only, keeps thirdparty/
-make distclean     # also wipes thirdparty/ and disk.img
-```
-
-CI accelerates builds with ccache. Pass `CCACHE=1` to enable it locally.
-
----
-
-## Repository layout
-
-```
-Alcor2/
-├── src/                        Kernel source
-│   ├── arch/x86_64/            GDT, IDT, ISR, syscall entry, user trampoline
-│   ├── drivers/                ATA, console, keyboard, PCI, PIC, PIT
-│   ├── fs/                     VFS, ext2, ramfs
-│   ├── kernel/                 Process, scheduler, signals, syscall handlers
-│   ├── lib/                    Kernel stdlib, compiler ABI stubs
-│   └── mm/                     PMM, VMM, heap
-├── include/alcor2/             Kernel headers (UAPI + internal)
-├── user/
-│   ├── bin/                    cat, echo, ls, mkdir, pwd, rm, touch, cc
-│   ├── apps/                   shell (vega REPL), vega (CLI), font-demo, fleed, ...
-│   ├── lib/                    libvega (language interpreter), libgrendizer (option parser)
-│   ├── crt/                    crt0, stdio TTY shim
-│   └── init/                   PID 1
-├── mk/                         Makefile modules (config, kernel, thirdparty, repo)
-├── scripts/                    Linker script, Limine config, disk population
-├── thirdparty/                 Limine, musl, musl-cross, ncurses, FreeType, HarfBuzz
-└── .github/workflows/          CI (lint + kernel build) and Release (full ISO + disk)
-```
-
----
-
-## CI / Release
-
-Run `make -j6 check` before pushing. It checks formatting without editing files,
-runs clang-tidy and cppcheck, builds the kernel ISO in `build/check/` and the
-userland, runs the Fleed and kernel tests, and generates coverage and Doxygen
-reports. The first run may download and build third-party dependencies.
-
-In addition to the build tools, install clang-format-21, clang-tidy, cppcheck,
-Clang, LLD, LLVM, libcmocka-dev, lcov, g++, libncurses-dev, ncurses-base,
-Doxygen and Graphviz. For a shorter run, use `make qa` for static analysis or
-`make -C user/apps/fleed test` for the C++ buffer and terminal tests.
-
-**Release** runs on `main` push and `v*` tags:
-- Full build: kernel + userland + third-party
-- Produces `alcor2.iso` (bootable BIOS/UEFI) and `disk.img` (ext2 userland)
-- Pushes to a rolling `nightly` GitHub Release, or a named release for `v*` tags
-
-### Quick boot from a release
-
-```sh
-qemu-system-x86_64 \
-  -cdrom alcor2.iso \
-  -drive file=disk.img,format=raw,if=ide,cache=writeback \
-  -boot order=d \
-  -m 2048M -enable-kvm -cpu host
-```
-
----
-
-## Vega shell
-
-Vega is the Alcor2 userland shell. Bash-flavored syntax with a few cleanups:
+Vega looks like bash, with braces instead of `then` and `fi`:
 
 ```sh
 let name alcor2
-echo "running on {name}"
+fn greet(who) { echo "hi, {who}" }
 
-fn greet(who) {
-  echo "hi, {who}"
-}
-greet world
-
-ls / | cat > /tmp.out
-if cd /work { echo ok } else { echo missing }
-cd! /work    # exits shell on failure
+greet "{name}"
+if cd /games { ls } else { echo "no games" }
+for f in a b c { echo "{f}" > "/tmp/{f}" }
 ```
 
-Full language reference: [user/lib/vega/README.md](user/lib/vega/README.md)
+## Build
+
+Alcor2 is built on Linux with clang, lld, nasm and [xmake](https://xmake.io) 3.
+On Debian or Ubuntu:
+
+```sh
+sudo apt install clang lld llvm libclang-rt-dev nasm make cmake ninja-build \
+  git curl unzip xz-utils ncurses-bin xorriso e2fsprogs \
+  qemu-system-x86 qemu-system-gui qemu-utils
+curl -fsSL https://xmake.io/shget.text | bash
+```
+
+Then:
+
+```sh
+git clone --recursive https://github.com/Darleanow/Alcor2OS.git
+cd Alcor2OS
+xmake deps     # download and build the third-party software, once
+xmake clang    # optional: the compiler that runs inside Alcor2, 30 to 90 min
+xmake run      # build everything and boot in QEMU
+```
+
+The first `xmake run` creates `disk.img`. The next ones only update the apps on
+it, so the files you made in Alcor2 stay. `xmake disk` starts again from a new
+disk, which you need after `xmake clang`.
+
+## Develop
+
+`xmake ci` and the commands below need a few more tools:
+
+```sh
+sudo apt install clang-tidy cppcheck libcmocka-dev doxygen graphviz fuse2fs pipx
+pipx install --suffix=-21 'clang-format==21.*'
+```
+
+| Command | |
+|---|---|
+| `xmake` | Build `out/alcor2.iso` |
+| `xmake run iso -s -S` | Boot and wait for GDB on port 1234 |
+| `xmake f --trace=y` | Log every system call, `--trace=n` to stop |
+| `xmake mount` | Open `disk.img` in `mnt/`, `xmake umount` to close it |
+| `xmake test` | Run the tests, `xmake test test_pmm/*` for one suite |
+| `xmake coverage` | Run the tests and write `out/coverage/html` |
+| `xmake boot` | Check that the ISO boots, without a window |
+| `xmake lint` | Run clang-tidy and cppcheck |
+| `xmake fmt` | Format the sources |
+| `xmake ci` | Run everything the CI runs, before you push |
+
+Each build updates `compile_commands.json` for clangd. A `v*` tag publishes a
+release with the ISO and the disk.
+
+```
+src/        kernel: arch, drivers, fs, kernel (processes, system calls), lib, mm
+include/    kernel headers
+user/
+  apps/     shell, fleed and the demos
+  bin/      the small commands
+  core/     Vega: lexer and parser
+  sdk/      Vega: expansion and execution
+  lib/      Grendizer, and Spazer for ncurses interfaces
+  games/    Doom
+  rootfs/   files copied to the disk
+tests/      unit tests, run on the host
+xmake/      the commands above
+scripts/    third-party software, clang and disk image
+```
