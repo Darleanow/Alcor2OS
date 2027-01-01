@@ -34,10 +34,6 @@
 /** @brief Lines of history retained in the scrollback ring. */
 #define SCROLLBACK_ROWS 500
 
-/** @brief Bytes held in the keyboard input ring. Large enough for a paste while
- * userspace is busy. */
-#define INPUT_RING 256
-
 /** @brief Sentinel returned by @ref atlas_lookup when no glyph maps the
  * codepoint. Sized to never collide with a real atlas index (max 16384). */
 #define ATLAS_NO_GLYPH 0xFFFFFFFFu
@@ -331,10 +327,6 @@ typedef struct
    * can skip the full 80x25 scan when only a few rows changed. */
   bool in_batch;
   int  batch_r0, batch_r1;
-
-  /* Input ring (keyboard -> reader). */
-  u8           in_buf[INPUT_RING];
-  unsigned int in_head, in_tail;
 
   /* Userspace-submitted glyph atlas; bitmap font is the fallback. */
   bool atlas_active;

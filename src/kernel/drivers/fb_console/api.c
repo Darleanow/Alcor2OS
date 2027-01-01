@@ -55,7 +55,6 @@ static void
   fb_ctx.cur_attr       = 0;
   fb_ctx.cursor_visible = 1;
   fb_ctx.yielded        = false;
-  fb_ctx.in_head = fb_ctx.in_tail = 0;
 }
 
 /**
@@ -172,46 +171,6 @@ void fb_console_write(const void *buf, size_t len)
   fb_console_write_begin();
   fb_console_write_raw(buf, len);
   fb_console_write_end();
-}
-
-/**
- * @brief Push one byte from the keyboard IRQ into the read ring.
- *
- * Drops on overflow rather than blocking: the IRQ path must not stall. The
- * blink phase is forced visible so the cursor stays solid while the user is
- * actively typing.
- *
- * @param byte  Byte produced by the keyboard layer (UTF-8 / xterm seq).
- */
-void fb_console_push_input(u8 byte)
-{
-  unsigned int next = (fb_ctx.in_tail + 1u) % INPUT_RING;
-  if(next == fb_ctx.in_head)
-    return;
-  fb_ctx.in_buf[fb_ctx.in_tail] = byte;
-  fb_ctx.in_tail                = next;
-  fb_ctx.blink_ticks            = FB_BLINK_PERIOD_TICKS;
-  fb_ctx.blink_on               = 1;
-}
-
-/**
- * @brief Drain up to @p max bytes from the input ring.
- *
- * Stops at ring-empty rather than blocking.
- *
- * @param buf  Destination buffer.
- * @param max  Capacity.
- * @return Bytes copied (0..max).
- */
-size_t fb_console_read(void *buf, size_t max)
-{
-  u8    *out = buf;
-  size_t n   = 0;
-  while(n < max && fb_ctx.in_head != fb_ctx.in_tail) {
-    out[n++]       = fb_ctx.in_buf[fb_ctx.in_head];
-    fb_ctx.in_head = (fb_ctx.in_head + 1u) % INPUT_RING;
-  }
-  return n;
 }
 
 /**

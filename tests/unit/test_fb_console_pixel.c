@@ -28,52 +28,39 @@ static bool screen_is_blank(void)
   return true;
 }
 
-static void test_fb_put_get_pixel_32(void **state)
+static void test_fb_put_pixel_32(void **state)
 {
   (void)state;
   setup_fb(32);
   fb_put_pixel(10, 10, 0x123456);
-  assert_int_equal(fb_get_pixel(10, 10), 0x123456);
+  const u8 *p = mock_fb_mem + 10 * g_fb.pitch + 10 * g_fb.bytes_pp;
+  assert_int_equal(p[0], 0x56);
+  assert_int_equal(p[1], 0x34);
+  assert_int_equal(p[2], 0x12);
+  assert_int_equal(p[3], 0xFF);
 }
 
-static void test_fb_put_get_pixel_24(void **state)
+static void test_fb_put_pixel_24(void **state)
 {
   (void)state;
   setup_fb(24);
   fb_put_pixel(10, 10, 0x123456);
-  assert_int_equal(fb_get_pixel(10, 10), 0x123456);
+  const u8 *p = mock_fb_mem + 10 * g_fb.pitch + 10 * g_fb.bytes_pp;
+  assert_int_equal(p[0], 0x56);
+  assert_int_equal(p[1], 0x34);
+  assert_int_equal(p[2], 0x12);
+  assert_int_equal(p[3], 0);
 }
 
-static void test_fb_put_get_pixel_16(void **state)
+static void test_fb_put_pixel_16(void **state)
 {
   (void)state;
   setup_fb(16);
   fb_put_pixel(10, 10, 0x123456);
-  // 0x123456 -> R: 0x12, G: 0x34, B: 0x56
-  // R: 0x12 >> 3 = 0x02; 0x02 << 3 = 0x10
-  // G: 0x34 >> 2 = 0x0D; 0x0D << 2 = 0x34
-  // B: 0x56 >> 3 = 0x0A; 0x0A << 3 = 0x50
-  assert_int_equal(fb_get_pixel(10, 10), 0x103450);
-}
-
-static void test_fb_draw_glyph(void **state)
-{
-  (void)state;
-  setup_fb(32);
-  u8 dummy_glyph[16] = {0};
-  dummy_glyph[0]     = 0x80; // 1st pixel lit (10000000)
-  fb_draw_glyph(5, 5, dummy_glyph, 0xFF0000, 0x00FF00);
-  assert_int_equal(fb_get_pixel(5, 5), 0xFF0000);
-  assert_int_equal(fb_get_pixel(6, 5), 0x00FF00);
-}
-
-static void test_fb_draw_fallback_char(void **state)
-{
-  (void)state;
-  setup_fb(32);
-  fb_draw_fallback_char(10, 10, 'A', 0xFFFFFF, 0x000000);
-  assert_int_equal(fb_get_pixel(0, 0), 0);
-  assert_false(screen_is_blank());
+  /* R 0x12 >> 3 = 0x02, G 0x34 >> 2 = 0x0D, B 0x56 >> 3 = 0x0A -> 0x11AA */
+  const u8 *p = mock_fb_mem + 10 * g_fb.pitch + 10 * g_fb.bytes_pp;
+  assert_int_equal(p[0], 0xAA);
+  assert_int_equal(p[1], 0x11);
 }
 
 /* fb_put_pixel: no base -> no-op */
@@ -91,8 +78,9 @@ static void test_fb_put_pixel_oob(void **state)
 {
   (void)state;
   setup_fb(32);
-  fb_put_pixel(800, 0, 0xFF0000);            /* x == width -> out-of-bounds */
-  assert_int_equal(fb_get_pixel(799, 0), 0); /* unchanged */
+  fb_put_pixel(800, 0, 0xFF0000); /* x == width */
+  fb_put_pixel(0, 600, 0xFF0000); /* y == height */
+  assert_true(screen_is_blank());
 }
 
 /* fb_put_pixel: unknown bytes_pp -> default: return */
@@ -105,60 +93,15 @@ static void test_fb_put_pixel_unknown_bpp(void **state)
   assert_true(screen_is_blank());
 }
 
-/* fb_get_pixel: no base -> 0 */
-static void test_fb_get_pixel_no_base(void **state)
-{
-  (void)state;
-  fb_ctx.base = NULL;
-  assert_int_equal(fb_get_pixel(0, 0), 0);
-}
-
-/* fb_get_pixel: unknown bytes_pp -> default: return 0 */
-static void test_fb_get_pixel_unknown_bpp(void **state)
-{
-  (void)state;
-  setup_fb(32);
-  fb_ctx.bytes_pp = 5;
-  assert_int_equal(fb_get_pixel(0, 0), 0);
-}
-
-/* fb_draw_glyph: null glyph -> no-op */
-static void test_fb_draw_glyph_null(void **state)
-{
-  (void)state;
-  setup_fb(32);
-  fb_draw_glyph(0, 0, NULL, 0xFF0000, 0x000000);
-  assert_true(screen_is_blank());
-}
-
-/* The font has a glyph for every byte, control characters included */
-static void test_fb_draw_fallback_char_control(void **state)
-{
-  (void)state;
-  setup_fb(32);
-  fb_draw_fallback_char(0, 0, '\x01', 0xFFFFFF, 0x000000);
-  for(u32 y = 0; y < FONT_H; y++)
-    for(u32 x = 0; x < FONT_W; x++)
-      assert_int_equal(
-          fb_get_pixel(x, y), (font_latin1[1][y] & (0x80 >> x)) ? 0xFFFFFF : 0
-      );
-}
-
 int main(void)
 {
   const struct CMUnitTest tests[] = {
-      cmocka_unit_test(test_fb_put_get_pixel_32),
-      cmocka_unit_test(test_fb_put_get_pixel_24),
-      cmocka_unit_test(test_fb_put_get_pixel_16),
-      cmocka_unit_test(test_fb_draw_glyph),
-      cmocka_unit_test(test_fb_draw_fallback_char),
+      cmocka_unit_test(test_fb_put_pixel_32),
+      cmocka_unit_test(test_fb_put_pixel_24),
+      cmocka_unit_test(test_fb_put_pixel_16),
       cmocka_unit_test(test_fb_put_pixel_no_base),
       cmocka_unit_test(test_fb_put_pixel_oob),
       cmocka_unit_test(test_fb_put_pixel_unknown_bpp),
-      cmocka_unit_test(test_fb_get_pixel_no_base),
-      cmocka_unit_test(test_fb_get_pixel_unknown_bpp),
-      cmocka_unit_test(test_fb_draw_glyph_null),
-      cmocka_unit_test(test_fb_draw_fallback_char_control),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

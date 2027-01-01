@@ -60,20 +60,6 @@ void fb_console_write_raw(const void *buf, size_t len);
 void fb_console_write_end(void);
 
 /**
- * @brief Read one input byte from the keyboard layer into the console's
- * input ring. Called from the keyboard IRQ. Plain pass-through queueing - the
- * kernel keyboard already handles line discipline + layout translation.
- */
-void fb_console_push_input(u8 byte);
-
-/**
- * @brief Drain up to @p max bytes of pending input into @p buf.
- *
- * @return Bytes copied; 0 if the ring is empty.
- */
-size_t fb_console_read(void *buf, size_t max);
-
-/**
  * @brief Tick the cursor blink phase. Called from the PIT IRQ (100 Hz).
  *
  * Internally divides by ~50 -> ~2 Hz blink. Any write or input keystroke resets
