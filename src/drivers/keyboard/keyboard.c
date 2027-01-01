@@ -15,9 +15,8 @@
 #define KB_CMD_PORT  0x64
 
 u8           kb_buffer[KB_BUFFER_SIZE];
-volatile u32 kb_read_pos   = 0;
-volatile u32 kb_write_pos  = 0;
-u32          kb_drop_count = 0;
+volatile u32 kb_read_pos  = 0;
+volatile u32 kb_write_pos = 0;
 
 void         kb_push(u8 b)
 {
@@ -25,14 +24,7 @@ void         kb_push(u8 b)
   if(next != kb_read_pos) {
     kb_buffer[kb_write_pos] = b;
     kb_write_pos            = next;
-  } else {
-    kb_drop_count++;
   }
-}
-
-u32 keyboard_raw_drop_count(void)
-{
-  return kb_drop_count;
 }
 
 bool keyboard_raw_available(void)

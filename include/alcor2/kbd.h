@@ -61,22 +61,10 @@ typedef enum
 void kbd_set_layout(kbd_layout_t layout);
 
 /**
- * @brief Query the active layout.
- * @return The current ::kbd_layout_t.
- */
-kbd_layout_t kbd_get_layout(void);
-
-/**
  * @brief Toggle \x00<char> key-release sentinels.
  * @param enabled Non-zero to emit a sentinel on each printable key-up.
  */
 void kbd_set_release_events(bool enabled);
-
-/**
- * @brief Query whether release sentinels are enabled.
- * @return @c true if enabled.
- */
-bool kbd_get_release_events(void);
 
 /**
  * @brief Block until at least one layout-translated byte is available.

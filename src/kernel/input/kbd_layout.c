@@ -306,19 +306,9 @@ void                kbd_set_layout(kbd_layout_t layout)
   g_kbd.ralt_dn           = false;
 }
 
-kbd_layout_t kbd_get_layout(void)
-{
-  return g_layout;
-}
-
 void kbd_set_release_events(bool enabled)
 {
   release_events = enabled;
-}
-
-bool kbd_get_release_events(void)
-{
-  return release_events;
 }
 
 /* dry=true: report whether the scancode would emit without touching state

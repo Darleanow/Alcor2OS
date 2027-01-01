@@ -136,36 +136,36 @@ static int setup(void **state)
 static void kbd_default_layout_is_us(void **state)
 {
   (void)state;
-  assert_int_equal(kbd_get_layout(), KBD_LAYOUT_US);
+  assert_int_equal(g_layout, KBD_LAYOUT_US);
 }
 
 static void kbd_set_layout_fr_works(void **state)
 {
   (void)state;
   kbd_set_layout(KBD_LAYOUT_FR);
-  assert_int_equal(kbd_get_layout(), KBD_LAYOUT_FR);
+  assert_int_equal(g_layout, KBD_LAYOUT_FR);
 }
 
 static void kbd_set_layout_out_of_range_falls_back_to_us(void **state)
 {
   (void)state;
   kbd_set_layout((kbd_layout_t)99);
-  assert_int_equal(kbd_get_layout(), KBD_LAYOUT_US);
+  assert_int_equal(g_layout, KBD_LAYOUT_US);
 }
 
 static void kbd_release_events_default_off(void **state)
 {
   (void)state;
-  assert_false(kbd_get_release_events());
+  assert_false(release_events);
 }
 
 static void kbd_release_events_toggle(void **state)
 {
   (void)state;
   kbd_set_release_events(true);
-  assert_true(kbd_get_release_events());
+  assert_true(release_events);
   kbd_set_release_events(false);
-  assert_false(kbd_get_release_events());
+  assert_false(release_events);
 }
 
 static void us_plain_table_a_key(void **state)
