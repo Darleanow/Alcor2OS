@@ -3,7 +3,7 @@
  * @brief vega tokenizer.
  *
  * Splits a line of input into tokens. The full vega token vocabulary is
- * recognised here so the lexer is stable across later phases — only the
+ * recognised here so the lexer is stable across later phases - only the
  * parser/executor grow.
  */
 

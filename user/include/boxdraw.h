@@ -2,7 +2,7 @@
  * @file boxdraw.h
  * @brief UTF-8 box-drawing character literals for write()/printf() output.
  *
- * Inside ncurses windows use ACS_* macros with waddch() instead — waddstr()
+ * Inside ncurses windows use ACS_* macros with waddch() instead - waddstr()
  * with these strings outputs each byte as a separate cell in non-wide ncurses.
  */
 
@@ -20,4 +20,4 @@
 #define BD_BL_R    "\xe2\x95\xb0" /* ╰ U+2570 */
 #define BD_LT      "\xe2\x94\x9c" /* ├ U+251C */
 #define BD_RT      "\xe2\x94\xa4" /* ┤ U+2524 */
-#define BD_ARROW_R "\xe2\x86\x92" /* → U+2192 */
+#define BD_ARROW_R "\xe2\x86\x92" /* -> U+2192 */

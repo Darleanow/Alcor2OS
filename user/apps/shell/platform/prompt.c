@@ -44,7 +44,7 @@ void sh_write_prompt_header(void)
  * Includes ANSI colour escapes; visible column width is 4.
  *
  * @param out  Destination buffer.
- * @param cap  Capacity of @p out (must be ≥ ~32 bytes for the full prompt).
+ * @param cap  Capacity of @p out (must be >= ~32 bytes for the full prompt).
  */
 void sh_format_prompt(char *out, size_t cap)
 {

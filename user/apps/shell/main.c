@@ -58,8 +58,8 @@ int                   main(int argc, char *argv[])
   if(!(fb_off && fb_off[0] == '0'))
     (void)atlas_submit(font);
 
-  /* ncurses: input-only. We never call refresh/addstr — output goes through
-   * write(STDOUT_FILENO, …) so child stdout and prompt drawing share the
+  /* ncurses: input-only. We never call refresh/addstr - output goes through
+   * write(STDOUT_FILENO, ...) so child stdout and prompt drawing share the
    * same scrollable stream. */
   const char *term = getenv("TERM");
   if(!term || !*term)
@@ -114,8 +114,8 @@ int                   main(int argc, char *argv[])
   );
 #undef BNR_H34
 
-  /* Source /home/.vconf if it exists — equivalent of .bashrc. Runs as a vega
-   * script so any language feature (let, if, fn, kbd, …) works. tcsetattr is
+  /* Source /home/.vconf if it exists - equivalent of .bashrc. Runs as a vega
+   * script so any language feature (let, if, fn, kbd, ...) works. tcsetattr is
    * required so children inside the script see canonical mode. */
   tcsetattr(STDIN_FILENO, TCSANOW, &s_cooked_t);
   sh_source_vconf("/home/.vconf");
@@ -144,14 +144,14 @@ int                   main(int argc, char *argv[])
        * in canonical mode). We bypass ncurses' endwin/reset_prog_mode pair
        * because those re-emit terminfo init strings on every iteration,
        * scrolling the screen and slowing things down. Direct tcsetattr is
-       * a no-op on the framebuffer — it just toggles input-side flags. */
+       * a no-op on the framebuffer - it just toggles input-side flags. */
       tcsetattr(STDIN_FILENO, TCSANOW, &s_cooked_t);
       vega_run(line);
       tcsetattr(STDIN_FILENO, TCSANOW, &s_raw_t);
       /* A child running its own ncurses session (ncurses-hello) calls
        * endwin() on exit, which sends rmkx (`\E[?1l\E>`) and turns DECCKM
        * off in the kernel. The shell's keypad mode is still on, so the
-       * next arrow press would arrive as CSI instead of SS3 — UP/DOWN/etc.
+       * next arrow press would arrive as CSI instead of SS3 - UP/DOWN/etc.
        * would stop translating to KEY_*. Re-assert DECCKM-on here so the
        * kernel emits SS3 again. */
       (void)write(STDOUT_FILENO, "\033[?1h", 5);

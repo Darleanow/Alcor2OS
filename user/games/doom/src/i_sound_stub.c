@@ -14,7 +14,7 @@
 #include "i_sound.h"
 #include <stddef.h>
 
-/* Variables declared extern in i_sound.h — must be defined exactly once. */
+/* Variables declared extern in i_sound.h - must be defined exactly once. */
 int   snd_sfxdevice       = SNDDEVICE_NONE;
 int   snd_musicdevice     = SNDDEVICE_NONE;
 int   snd_samplerate      = 44100;

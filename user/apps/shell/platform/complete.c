@@ -41,7 +41,7 @@ static void try_add(
 /**
  * @brief Scan a directory for command-name entries matching @p prefix.
  *
- * Used for command completion — entries are bare filenames (no path prefix).
+ * Used for command completion - entries are bare filenames (no path prefix).
  *
  * @param out    Result accumulator.
  * @param dir    Directory path to scan.

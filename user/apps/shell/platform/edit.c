@@ -49,11 +49,11 @@ static void redraw_line(
 )
 {
   char tail[16];
-  /* \r → col 0; \033[K → clear to end of line. */
+  /* \r -> col 0; \033[K -> clear to end of line. */
   sh_puts("\r\033[K");
   sh_puts(prompt);
   sh_puts(buf);
-  /* CHA — Cursor Horizontal Absolute (1-based). */
+  /* CHA - Cursor Horizontal Absolute (1-based). */
   (void)snprintf(tail, sizeof tail, "\r\033[%dC", prompt_cols + cur_cols);
   if(cur_cols + prompt_cols > 0)
     sh_puts(tail);
@@ -308,7 +308,7 @@ static void handle_tab(
  * @brief Read one input line with editing, history, and tab completion.
  *
  * Blocks until the user presses Enter, Ctrl-C, Ctrl-D, or Ctrl-L. Cursor
- * motion (←/→, Home, End, Backspace, Delete) and history navigation (↑/↓)
+ * motion (<-/->, Home, End, Backspace, Delete) and history navigation (↑/↓)
  * are handled in-place via ::redraw_line.
  *
  * @param buf     Caller-owned buffer; receives a NUL-terminated line.

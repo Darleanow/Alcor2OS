@@ -130,8 +130,8 @@ const char *sh_hist_at(int idx);
 typedef enum
 {
   RL_EOF       = -1, /**< Ctrl-D on an empty line. */
-  RL_INTERRUPT = -2, /**< Ctrl-C — in-progress line is discarded. */
-  RL_CLEAR     = -3, /**< Ctrl-L — caller should clear the screen. */
+  RL_INTERRUPT = -2, /**< Ctrl-C - in-progress line is discarded. */
+  RL_CLEAR     = -3, /**< Ctrl-L - caller should clear the screen. */
 } rl_result_t;
 
 /**
@@ -162,7 +162,7 @@ void sh_write_prompt_header(void);
  * @brief Format the bottom-line prompt (`╰─ $ `) into @p out.
  *
  * @param out  Destination buffer (NUL-terminated on return).
- * @param cap  Capacity of @p out (≥ 32 bytes recommended for full prompt).
+ * @param cap  Capacity of @p out (>= 32 bytes recommended for full prompt).
  */
 void sh_format_prompt(char *out, size_t cap);
 
@@ -179,7 +179,7 @@ int sh_read_complete_statement(char *buf, size_t size);
 /**
  * @brief Source @p path as a vega script with stdout redirected to /dev/null.
  *
- * Acts like @c .bashrc — silently ignored if @p path doesn't exist. Restores
+ * Acts like @c .bashrc - silently ignored if @p path doesn't exist. Restores
  * the original stdout on return.
  *
  * @param path  Absolute path to the config file (e.g. @c "/home/.vconf").

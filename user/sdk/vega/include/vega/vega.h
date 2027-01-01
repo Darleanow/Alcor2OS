@@ -1,6 +1,6 @@
 /**
  * @file vega/vega.h
- * @brief vega — Alcor2's shell scripting language. Public entry points.
+ * @brief vega - Alcor2's shell scripting language. Public entry points.
  *
  * vega is a from-scratch bash-flavoured shell language with cleaner syntax:
  * brace-delimited control flow, brace string interpolation, and a single

@@ -23,14 +23,15 @@
 #include <vega/internal/host.h>
 #include <vega/vega.h>
 
-/* musl exposes this; must not pass NULL to execve — breaks getenv, setenv,
- * ncurses terminfo lookup, etc. (undefined environ → faults like CR2 ~0x45). */
+/* musl exposes this; must not pass NULL to execve - breaks getenv, setenv,
+ * ncurses terminfo lookup, etc. (undefined environ -> faults like CR2 ~0x45).
+ */
 extern char **environ;
 
 #define MAX_EXEC_PATH   256
 #define MAX_PIPE_STAGES 16
 
-/** musl/clang treat argv[0] like /proc/self/exe — must be the resolved path.
+/** musl/clang treat argv[0] like /proc/self/exe - must be the resolved path.
  *  @return 0 on success, -1 if strdup fails (caller should _exit in the child).
  */
 static int child_argv0_to_resolved_path(char **argv, const char *path)
@@ -73,7 +74,7 @@ static int apply_pipe_input(const char *text, int append_newline)
 
 /* Open @p target with flags appropriate for the redir kind, then dup2 onto the
  * canonical fd (0 for IN, 1 for OUT/APPEND). Returns 0 on success, -1 on any
- * error — caller is expected to bail out. The redir's target is expanded here
+ * error - caller is expected to bail out. The redir's target is expanded here
  * (rather than once up-front) so that loop-bodies see fresh values per
  * iteration. */
 static int apply_one_redir(const redir_t *r)
@@ -183,7 +184,7 @@ static int resolve_path(const char *name, char *out_path)
     return 1;
   }
 
-  /* POSIX: if the command name contains '/', search PATH is skipped — path is
+  /* POSIX: if the command name contains '/', search PATH is skipped - path is
    * relative to cwd (e.g. ./a.out, bin/foo). */
   if(strchr(name, '/')) {
     char       *p = out_path;
@@ -244,7 +245,7 @@ static int run_external(char **argv, const redir_t *redirs)
 /* Run an in-process callee (language builtin or host builtin) under @p redirs.
  * Saves fds 0/1 with dup; if dup returns -EBADF that just means the shell is
  * using the kernel's stdio fallback (no per-process fd installed), so there's
- * nothing to restore — after the call we close fd 0/1 again to drop back to
+ * nothing to restore - after the call we close fd 0/1 again to drop back to
  * the fallback. */
 typedef int (*builtin_fn_t)(int argc, char *const argv[]);
 
@@ -389,10 +390,10 @@ static int exec_cmd(ast_t *n)
 
 /* Run @p stage in the current child after the pipeline plumbing has set up
  * stdin/stdout. Compound nodes (if/while/for/fn) are exec'd via vega_exec
- * and the child exits with their status — the registration/state changes
+ * and the child exits with their status - the registration/state changes
  * stay confined to the child, but most pipeline stages are simple commands
  * anyway. AST_CMD: expand argv inside the child (so the AST is never mutated
- * and parent-side var changes between stages would be visible — though
+ * and parent-side var changes between stages would be visible - though
  * pipelines are forked simultaneously today), apply stage redirs (which
  * override the pipeline plumbing per-fd, matching bash), then either run a
  * function/builtin and exit, or execve. Never returns. */
@@ -457,7 +458,7 @@ static int exec_pipeline(ast_t *n)
   /* Expansion happens inside each child via exec_stage_in_child to avoid
    * mutating the shared AST (loop bodies re-execute the same nodes). The
    * last stage inherits fd 1 from the shell, which lands directly in the
-   * kernel fb_console — no host-side capture/relay needed. */
+   * kernel fb_console - no host-side capture/relay needed. */
 
   int pipes[MAX_PIPE_STAGES - 1][2];
   for(int i = 0; i < N - 1; i++) {
@@ -589,7 +590,7 @@ int vega_exec(ast_t *node)
     /* Register, transferring ownership to the table. After the steal,
      * ast_free finds NULL pointers and does nothing. If body is already
      * NULL (e.g. an AST_FN nested inside another fn body that has been
-     * called once already), this is a no-op — the function stays
+     * called once already), this is a no-op - the function stays
      * registered from the first call. */
     if(node->u.fn.body) {
       if(fntab_set(

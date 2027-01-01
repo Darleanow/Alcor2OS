@@ -40,18 +40,16 @@ enum
   BX_W = 8
 };
 
-/* ── Rounded-corner arc renderer ────────────────────────────────────────
+/* Rounded corners
  *
  * U+256D ╭  U+256E ╮  U+256F ╯  U+2570 ╰
  *
  * These are NOT in the procedural light-box subset (0x2500-0x253F), so
- * FreeType was used before — its glyph strokes sit at different vertical
+ * FreeType was used before - its glyph strokes sit at different vertical
  * midpoints than our procedural ─/│, causing visible gaps.
  *
  * We draw them ourselves: straight arms to each connecting edge plus a
- * quarter-circle arc (Bresenham integers, no SSE) that bridges them
- * seamlessly.
- * ─────────────────────────────────────────────────────────────────────── */
+ * quarter-circle arc (Bresenham integers, no SSE) that joins them. */
 static int is_arc_corner(uint32_t cp)
 {
   return cp >= 0x256Du && cp <= 0x2570u;
@@ -138,7 +136,7 @@ static void rasterise_arc_corner(uint32_t idx, uint32_t cp, uint8_t *pixels)
   SET_PX(arc_cx, cy1);
   SET_PX(cx1, arc_cy);
 
-  /* Bresenham arc: each point drawn as a 2×2 block toward (X-1, Y-1)
+  /* Bresenham arc: each point drawn as a 2x2 block toward (X-1, Y-1)
    * so the arc stays 2px thick and joins the 2px arms without a center
    * block that would make the elbow look square. */
   int ax = r, ay = 0, err = 1 - r;
@@ -202,17 +200,17 @@ static int box_edges_for(uint32_t cp)
  *  edge to the cell centre.
  *
  *  Stroke layout for CELL_W=12, CELL_H=22  (cx=6, cy=11):
- *    horizontal: rows cy-1..cy  (10,11) — centred on cy
- *    vertical:   cols cx-1..cx  ( 5, 6) — centred on cx
+ *    horizontal: rows cy-1..cy  (10,11) - centred on cy
+ *    vertical:   cols cx-1..cx  ( 5, 6) - centred on cx
  *
- *  Every box-drawing character in this file uses the same row/col set,
- *  guaranteeing seamless joins between adjacent cells.                   */
+ *  Every box-drawing character in this file uses the same row/col set, so
+ *  adjacent cells join without a gap. */
 static void rasterise_box(uint32_t idx, int edges, uint8_t *pixels)
 {
   int cx  = CELL_W / 2; /* 6  */
   int cy  = CELL_H / 2; /* 11 */
-  int cx1 = cx - 1;     /* 5  — second vertical column   */
-  int cy1 = cy - 1;     /* 10 — second horizontal row    */
+  int cx1 = cx - 1;     /* 5  - second vertical column   */
+  int cy1 = cy - 1;     /* 10 - second horizontal row    */
 
   if(edges & BX_W)
     for(int x = 0; x <= cx; x++) {
@@ -326,7 +324,7 @@ int atlas_submit(const char *font_path)
 
   uint32_t n_glyphs = n_regular * 3u; /* regular | bold | italic */
 
-  /* Flat atlas: (n_glyphs × CELL_W × CELL_H), 1-byte alpha per pixel.
+  /* Flat atlas: (n_glyphs x CELL_W x CELL_H), 1-byte alpha per pixel.
    * Slots [0, n_regular): regular.
    * Slots [n_regular, 2*n_regular): bold (FT_GlyphSlot_Embolden).
    * Slots [2*n_regular, 3*n_regular): italic (FT_GlyphSlot_Oblique). */
@@ -341,7 +339,7 @@ int atlas_submit(const char *font_path)
     free(font_data);
     return -1;
   }
-  /* 0xFFFFFFFF = no glyph → kernel falls back to CP437 bitmap. */
+  /* 0xFFFFFFFF = no glyph -> kernel falls back to CP437 bitmap. */
   for(uint32_t i = 0; i < CP_MAP_SIZE; i++)
     cp_map[i] = 0xFFFFFFFFu;
 
@@ -350,7 +348,7 @@ int atlas_submit(const char *font_path)
   uint32_t next_idx     = 1;
 
   /* Baseline at ~13/16 of the cell height leaves room for descenders below
-   * (Fira's descender at FIRA_PX ≈ 4–5 px). With CELL_H=22 → baseline=17,
+   * (Fira's descender at FIRA_PX ~ 4-5 px). With CELL_H=22 -> baseline=17,
    * which matches Fira's ascender at 20 px almost exactly. */
   const int baseline = (int)(CELL_H * 13 / 16);
 
@@ -388,7 +386,7 @@ int atlas_submit(const char *font_path)
 
   /* Bold pass: slots n_regular..n_glyphs-1.
    * FreeType glyphs: re-render then apply FT_GlyphSlot_Embolden.
-   * Procedural glyphs (box drawing / arc corners): memcpy — already thick. */
+   * Procedural glyphs (box drawing / arc corners): memcpy - already thick. */
   size_t cell_bytes = (size_t)CELL_W * (size_t)CELL_H;
 
   if(FT_Load_Char(face, (uint32_t)'?', FT_LOAD_RENDER) == 0) {

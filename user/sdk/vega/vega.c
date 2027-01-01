@@ -1,6 +1,6 @@
 /**
  * @file sdk/vega/vega.c
- * @brief vega top-level: host registration + lex → parse → execute → free.
+ * @brief vega top-level: host registration + lex -> parse -> execute -> free.
  */
 
 #include <vega/ast.h>

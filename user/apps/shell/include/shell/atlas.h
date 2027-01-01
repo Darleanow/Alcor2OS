@@ -13,7 +13,7 @@
  *
  * @return 0 on success, -1 if the font file cannot be opened, FreeType setup
  *         fails, or the kernel rejects the atlas (in which case the kernel
- *         keeps its built-in CP437 bitmap fallback — the shell is still
+ *         keeps its built-in CP437 bitmap fallback - the shell is still
  *         usable, just without Fira).
  */
 int atlas_submit(const char *font_path);

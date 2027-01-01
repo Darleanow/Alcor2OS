@@ -267,7 +267,7 @@ static ast_t *parse_while(lexer_t *L)
 }
 
 /* `let` consumed by parse_unit; expects NAME VALUE as two word-ish tokens.
- * The VALUE is captured raw — exec.c expand_word()s it at run time so $vars
+ * The VALUE is captured raw - exec.c expand_word()s it at run time so $vars
  * in the source resolve at the point of assignment, not at parse time. */
 static ast_t *parse_let(lexer_t *L)
 {
@@ -421,7 +421,7 @@ static ast_t *parse_fn(lexer_t *L)
   return ast_new_fn(name_tok.text, arg_names, n_args, body);
 }
 
-/* A "unit" is a single command in the pipeline grammar — either a compound
+/* A "unit" is a single command in the pipeline grammar - either a compound
  * statement (`if`, `while`, `for`, `fn`) or a simple command. */
 static ast_t *parse_unit(lexer_t *L)
 {

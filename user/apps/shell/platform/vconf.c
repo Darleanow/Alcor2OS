@@ -2,7 +2,7 @@
  * @file platform/vconf.c
  * @brief Source @c /home/.vconf (or any path) as a vega script on startup.
  *
- * Equivalent of @c .bashrc — runs any vega language feature (let, if, fn,
+ * Equivalent of @c .bashrc - runs any vega language feature (let, if, fn,
  * pipes, builtins like @c kbd). Stdout is redirected to @c /dev/null for the
  * duration so the script's commands don't print to the user's console.
  */

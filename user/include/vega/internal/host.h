@@ -1,7 +1,7 @@
 /**
  * @file vega/internal/host.h
  * @brief libvega-internal access to the registered host ops. Do not include
- * from outside libvega — use <vega/host.h> + vega_init() instead.
+ * from outside libvega - use <vega/host.h> + vega_init() instead.
  */
 
 #ifndef VEGA_INTERNAL_HOST_H

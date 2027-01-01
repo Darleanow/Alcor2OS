@@ -4,7 +4,7 @@
  *
  * Implements the five DG_* hooks. The framebuffer is 32bpp 0xAARRGGBB, matching
  * DG_ScreenBuffer, so a pixel blit is one OR with 0xFF000000 (no swizzle).
- * stdin runs raw with the FR layout (ZQSD → z/q/s/d); key-up uses the kernel's
+ * stdin runs raw with the FR layout (ZQSD -> z/q/s/d); key-up uses the kernel's
  * \x00<ch> release sentinels, so a key is held until its precise break code.
  */
 
@@ -36,8 +36,8 @@
 /**
  * @brief Upper bound on the framebuffer upscale factor.
  *
- * A 320×200 source gains no visible detail past ~5× (1600×1000), while the
- * per-frame write volume grows quadratically — an unclamped 10× at 4K is
+ * A 320x200 source gains no visible detail past ~5x (1600x1000), while the
+ * per-frame write volume grows quadratically - an unclamped 10x at 4K is
  * 25 MB/frame and saturates the bus even with write-combining.  This also
  * bounds the DG_DrawFrame row buffer, so it must not be raised without
  * resizing that buffer.
@@ -45,7 +45,7 @@
 #define MAX_SCALE 5u
 
 /*
- * Keyboard layout ioctl — mirrors include/alcor2/kbd.h values so this file
+ * Keyboard layout ioctl - mirrors include/alcor2/kbd.h values so this file
  * does not depend on kernel headers.
  */
 
@@ -82,13 +82,13 @@ extern int  mousebfire, mousebstrafe, mousebforward, mousebuse;
 static void apply_alcor_key_bindings(void)
 {
   /* FR (AZERTY) layout, mouse-centric:
-   *   Z/S   — forward / backward
-   *   Q/D   — strafe left / right  (mouse handles turning)
-   *   ←/→   — turn left / right
-   *   A     — fire (keyboard)
-   *   E     — use / open
-   *   Space — use (secondary)
-   *   Shift — run
+   *   Z/S   - forward / backward
+   *   Q/D   - strafe left / right  (mouse handles turning)
+   *   Left/Right - turn left / right
+   *   A     - fire (keyboard)
+   *   E     - use / open
+   *   Space - use (secondary)
+   *   Shift - run
    */
   key_up    = 'z';
   key_down  = 's';
@@ -120,7 +120,7 @@ static void apply_alcor_key_bindings(void)
 static uint32_t       *s_fb32; /* mapped framebuffer (u32 pixels)   */
 static alcor_fb_info_t s_fbinfo;
 static uint32_t        s_pitch32; /* framebuffer pitch in u32 units    */
-static uint32_t        s_scale;   /* Doom pixels → native pixels       */
+static uint32_t        s_scale;   /* Doom pixels -> native pixels       */
 static uint32_t        s_off_x;   /* left margin to centre the image   */
 static uint32_t        s_off_y;   /* top margin to centre the image    */
 
@@ -154,7 +154,7 @@ static int evq_push(unsigned char dk, int pressed)
 {
   uint32_t next = (s_evq_w + 1u) & (EVT_QUEUE_CAP - 1u);
   if(next == s_evq_r)
-    return 0; /* queue full — drop */
+    return 0; /* queue full - drop */
   s_evq[s_evq_w].dk      = dk;
   s_evq[s_evq_w].pressed = pressed;
   s_evq_w                = next;
@@ -173,7 +173,7 @@ static int evq_pop(unsigned char *dk, int *pressed)
 
 /* Held-key tracking. The kernel emits a precise \x00<ch> break code on every
  * key-up (ALCOR2_IOC_KBD_RELEASE_EVENTS), so a key is held from its make code
- * until its break code — no repeat-timeout heuristic, which would otherwise
+ * until its break code - no repeat-timeout heuristic, which would otherwise
  * kill a held key once PS/2 stops repeating it (it only repeats the last key,
  * breaking Z then D). */
 
@@ -191,7 +191,7 @@ static void hold_press(unsigned char dk)
       return;
     }
   }
-  /* All slots occupied (>8 keys held simultaneously) — drop. */
+  /* All slots occupied (>8 keys held simultaneously) - drop. */
 }
 
 /** Break code: clear the held key and push a release. */
@@ -240,7 +240,7 @@ static void parse_input(const uint8_t *buf, int n)
   for(int i = 0; i < n;) {
     unsigned char dk;
 
-    /* \x00<ch> — key-release sentinel emitted by the kernel when
+    /* \x00<ch> - key-release sentinel emitted by the kernel when
      * ALCOR2_IOC_KBD_RELEASE_EVENTS is enabled.  Process immediately without
      * going through hold_press. */
     if(buf[i] == 0x00u) {
@@ -250,7 +250,7 @@ static void parse_input(const uint8_t *buf, int n)
           hold_release(dk);
         i += 2;
       } else
-        i++; /* lone \x00 — skip */
+        i++; /* lone \x00 - skip */
       continue;
     }
 
@@ -291,14 +291,14 @@ static void parse_input(const uint8_t *buf, int n)
             dk = (fk >= 0) ? (unsigned char)(KEY_F1 + fk) : 0;
             i  = j;
           } else {
-            i++; /* unrecognised — consume ESC and retry */
+            i++; /* unrecognised - consume ESC and retry */
             continue;
           }
           break;
         }
         }
       } else if(i + 2 < n && buf[i + 1] == 'O') {
-        /* SS3 sequence: \x1b O <suffix> — emitted by the kernel in DECCKM
+        /* SS3 sequence: \x1b O <suffix> - emitted by the kernel in DECCKM
          * mode (app_cursor_keys=true) and for F1-F4 unconditionally. */
         switch(buf[i + 2]) {
         case 'A':
@@ -360,7 +360,10 @@ static void parse_input(const uint8_t *buf, int n)
 static void restore_terminal(void)
 {
   /* Hand the framebuffer back; fb_console repaints the whole screen (margins
-   * included) with the console theme, clearing the game image. */
+   * included) with the console theme, clearing the game image.
+   *
+   * sig_handler calls this too: musl's ioctl is a bare syscall, hence safe.
+   * NOLINTNEXTLINE(bugprone-signal-handler,cert-msc54-cpp,cert-sig30-c) */
   ioctl(STDOUT_FILENO, FB_CONSOLE_RECLAIM, 0);
 
   /* Drop the elevated timer rate. */
@@ -409,7 +412,7 @@ static int s_mouse_last_buttons;
  * Called once per tick before doomgeneric_Tick(). All packets queued since the
  * last tick are coalesced into a single event: X deltas are summed (clamped),
  * and the button state is re-posted every tick so held buttons keep firing.
- * data3 (vertical) stays zero — classic Doom has no vertical look.
+ * data3 (vertical) stays zero - classic Doom has no vertical look.
  */
 static void feed_mouse_events(void)
 {
@@ -475,7 +478,7 @@ void DG_Init(void)
   s_pitch32 = s_fbinfo.pitch / 4u;
 
   /* Largest uniform scale that fits both axes, so the image fills as much of
-   * the screen as possible without distorting Doom's 320×200 aspect ratio. */
+   * the screen as possible without distorting Doom's 320x200 aspect ratio. */
   uint32_t sx = s_fbinfo.width / DOOMGENERIC_RESX;
   uint32_t sy = s_fbinfo.height / DOOMGENERIC_RESY;
   s_scale     = (sx < sy) ? sx : sy;
@@ -508,7 +511,7 @@ void DG_Init(void)
   tcsetattr(STDIN_FILENO, TCSANOW, &raw);
   s_raw_mode_active = 1;
 
-  /* Switch to FR (AZERTY) layout: physical ZQSD → z/q/s/d. */
+  /* Switch to FR (AZERTY) layout: physical ZQSD -> z/q/s/d. */
   uint32_t fr = KBD_LAYOUT_FR;
   if(ioctl(STDIN_FILENO, ALCOR2_IOC_KBD_SET_LAYOUT, &fr) == 0)
     s_layout_changed = 1;
@@ -520,7 +523,7 @@ void DG_Init(void)
   ioctl(STDIN_FILENO, ALCOR2_IOC_KBD_RELEASE_EVENTS, &rel);
 
   /* Open the mouse device in non-blocking mode.  Failure is silently
-   * tolerated — the game runs keyboard-only if the mouse is unavailable. */
+   * tolerated - the game runs keyboard-only if the mouse is unavailable. */
   s_mouse_fd = open("/dev/mouse", O_RDONLY | O_NONBLOCK);
   if(s_mouse_fd >= 0) {
     /* Pin the cursor to the screen centre and let deltas flow freely. */
@@ -617,7 +620,7 @@ void DG_SetWindowTitle(const char *title)
 
 /* WAD candidates searched in order when the user does not pass -iwad. */
 static const char *s_wad_candidates[] = {
-    "/games/doom/freedoom1.wad", /* Freedoom phase 1 — free IWAD replacement  */
+    "/games/doom/freedoom1.wad", /* Freedoom phase 1 - free IWAD replacement  */
     "/games/doom/freedoom2.wad", /* Freedoom phase 2 */
     "/games/doom/doom1.wad", /* id shareware                               */
     "/games/doom/doom.wad",  /* id registered / Ultimate Doom              */
@@ -630,7 +633,7 @@ static const char *find_default_wad(void)
   for(int i = 0; s_wad_candidates[i]; i++)
     if(access(s_wad_candidates[i], R_OK) == 0)
       return s_wad_candidates[i];
-  return s_wad_candidates[0]; /* not found — let doom print the error */
+  return s_wad_candidates[0]; /* not found - let doom print the error */
 }
 
 int main(int argc, char **argv)
