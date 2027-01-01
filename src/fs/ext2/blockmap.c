@@ -6,12 +6,7 @@
  * inode, then a single-indirect block, then a double-indirect block, then a
  * triple-indirect block. @ref get_block_num walks them read-only; @ref
  * alloc_file_block grows the indirect tree on demand; @ref free_inode_blocks
- * undoes both passes. Kept in one file because the three operations share
- * the same level/range arithmetic and getting it wrong in one mirrors it in
- * the others.
- *
- * Each level reuses the same primitives so the per-level code stays a thin
- * recipe rather than an inlined copy of the alloc / zero / write-back dance.
+ * undoes both passes.
  */
 
 #include <alcor2/errno.h>
@@ -24,9 +19,6 @@
 /**
  * @brief Number of u32 block-pointer slots per indirect block.
  *
- * Single source of truth for the indirect-tree fan-out; every level math
- * (direct→single→double→triple) is derived from this.
- *
  * @param vol  Volume (block size is per-mount).
  * @return Fan-out of one indirect block.
  */
@@ -38,9 +30,7 @@ static inline u32 ptrs_per_block(const ext2_volume_t *vol)
 /**
  * @brief Allocate a fresh block, zero it, and bill the inode for it.
  *
- * Used for both data and metadata (indirect) blocks: in both cases the
- * caller wants a known-zero block they own, and @c i_blocks must track
- * every block charged to the inode regardless of role.
+ * For data and indirect blocks alike.
  *
  * @param vol              Target volume.
  * @param preferred_group  Locality hint for @ref alloc_block.
@@ -68,9 +58,7 @@ static u32 alloc_zeroed_block(
  * @brief Read slot @p slot_idx out of indirect block @p indirect_block.
  *
  * @p indirect_block @c == @c 0 means "this branch of the tree was never
- * allocated"; returning 0 there is the read-only counterpart of @ref
- * get_block_num's "hole" semantics. I/O failure also folds into 0 since
- * the read-only path has no error channel to bubble up.
+ * allocated". I/O errors read as holes too.
  *
  * @param vol             Volume.
  * @param indirect_block  Block number of the indirect block, or 0 for hole.
@@ -99,10 +87,8 @@ static u32 read_indirect_slot(
  * @brief Resolve slot @p slot_idx of @p indirect_block; allocate it if hole.
  *
  * Read-modify-write of one indirect-block slot. On hole, allocates a fresh
- * zeroed child block via @ref alloc_zeroed_block, plugs it into the slot,
- * and writes the parent indirect block back. The same primitive serves
- * both "leaf data block" and "next-level indirect block" callers because
- * the on-disk layout treats them identically.
+ * zeroed child block via @ref alloc_zeroed_block, plugs it into the slot, and
+ * writes the parent indirect block back.
  *
  * @param vol              Volume.
  * @param inode            Inode being grown (forwarded to @ref
@@ -164,7 +150,7 @@ static u32 ensure_inode_slot(
 /**
  * @brief Resolve a file-relative block index to an on-disk block number.
  *
- * Four ranges, mapped left-to-right: 12 direct slots → single → double →
+ * Four ranges, mapped left-to-right: 12 direct slots -> single -> double ->
  * triple. The @c file_block subtraction at each boundary lets the same
  * range check (@c file_block @c < @c ppb) repeat at each level instead of
  * accumulating offsets.
@@ -261,11 +247,9 @@ u32 alloc_file_block(
 /**
  * @brief Recursively free an indirect-block subtree.
  *
- * @p depth selects how many indirection levels remain under @p block_num:
- * 0 = the children are leaf data blocks, 1 = single-indirect children,
- * 2 = double-indirect children. Folding the three "free the indirect
- * tree" variants into one recursive walk drops the linear repetition that
- * dominated the original @ref free_inode_blocks.
+ * @p depth selects how many indirection levels remain under @p block_num: 0 =
+ * the children are leaf data blocks, 1 = single-indirect children, 2 =
+ * double-indirect children.
  *
  * @param vol        Volume.
  * @param block_num  Block to free (skipped if 0).
@@ -302,7 +286,7 @@ static void free_indirect_subtree(ext2_volume_t *vol, u32 block_num, u32 depth)
  *
  * @param vol    Volume.
  * @param inode  Inode (mutated in place).
- * @return Always 0; preserved for callers that fold this into an errno chain.
+ * @return Always 0.
  */
 i64 free_inode_blocks(ext2_volume_t *vol, ext2_inode_t *inode)
 {

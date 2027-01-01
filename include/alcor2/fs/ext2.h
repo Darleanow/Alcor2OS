@@ -228,7 +228,7 @@ typedef struct
 /**
  * @brief ext2 file handle.
  *
- * Read/write position lives in the VFS open-file-table — drivers receive an
+ * Read/write position lives in the VFS open-file-table - drivers receive an
  * explicit @c offset argument on every I/O call, so this struct does not
  * carry a position field of its own.
  */

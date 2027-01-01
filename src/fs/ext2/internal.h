@@ -3,11 +3,8 @@
  * @brief Shared state, sizing macros, and private helpers for the ext2
  *        module split.
  *
- * Not part of any public/UAPI surface — purely the contract between the
- * source files under @c src/fs/ext2/. Public consumers go through
- * @c <alcor2/fs/ext2.h> instead. Splitting the original 2.7 KLOC monolith
- * required a single source of truth for the shared volume / file pools and
- * the cross-file helpers; this header is that source.
+ * Only for the source files under @c src/fs/ext2/. The public API is in @c
+ * <alcor2/fs/ext2.h>.
  */
 
 #ifndef ALCOR2_FS_EXT2_INTERNAL_H
@@ -45,11 +42,11 @@
 /** @brief Mounted-volume pool. Defined in @c super.c. */
 extern ext2_volume_t g_volumes[EXT2_MAX_VOLUMES];
 
-/** @brief Default block device — first to register, used by mount("ext2")
+/** @brief Default block device - first to register, used by mount("ext2")
  * when no @c source path is supplied. Defined in @c super.c. */
 extern const blockdev_t *g_default_dev;
 
-/** @brief Open-file pool — every @ref ext2_file_t handed back to userspace
+/** @brief Open-file pool - every @ref ext2_file_t handed back to userspace
  * lives here. Defined in @c file.c. */
 extern ext2_file_t g_files[EXT2_MAX_FILES];
 
@@ -58,7 +55,7 @@ extern ext2_file_t g_files[EXT2_MAX_FILES];
  *
  * Pool entries are @ref EXT2_MAX_BLOCK_SIZE bytes each so any block size we
  * support fits without reallocation. Falls back to @c kmalloc when the pool
- * is exhausted or @p size exceeds the pool entry size — the caller's
+ * is exhausted or @p size exceeds the pool entry size - the caller's
  * @ref cache_put_block knows which side to free.
  *
  * @param size  Required buffer size in bytes.
@@ -69,8 +66,7 @@ u8 *cache_get_block(u32 size);
 /**
  * @brief Release a buffer previously returned by @ref cache_get_block.
  *
- * Detects pool vs heap origin by pointer identity against the pool entries,
- * so callers don't need to track which path they came from.
+ * Detects pool vs heap origin by pointer identity against the pool entries.
  *
  * @param buf  Buffer to release.
  */
@@ -79,10 +75,7 @@ void cache_put_block(u8 *buf);
 /**
  * @brief Read a sector run from a volume.
  *
- * Inlined here so the multi-block DMA fast path in @ref ext2_read can use it
- * without paying for an extra function call per @c EXT2_READ_RUN_MAX-sized
- * chunk. Adds the partition LBA so callers stay in partition-local sector
- * coordinates.
+ * Adds the partition LBA so callers stay in partition-local sector coordinates.
  *
  * @param vol     Source volume.
  * @param sector  Sector offset within the partition.
@@ -156,12 +149,12 @@ extern const fs_type_t g_ext2_fstype;
 /**
  * @brief Resolve a file-block index into its on-disk block number.
  *
- * Walks direct → single → double → triple indirect blocks as needed. Defined
+ * Walks direct -> single -> double -> triple indirect blocks as needed. Defined
  * in @c blockmap.c. Returns 0 (the disk's "no block" marker for ext2) when
  * the index falls in a hole.
  *
  * @param vol         Source volume.
- * @param inode       File inode (read-only — no allocation happens here).
+ * @param inode       File inode (read-only - no allocation happens here).
  * @param file_block  Zero-based file block index.
  * @return On-disk block number, or 0 when the index is unallocated.
  */
@@ -179,7 +172,7 @@ u32 get_block_num(
  * @param inode            File inode; mutated in place when new blocks are
  *                         added.
  * @param file_block       Zero-based file block index.
- * @param preferred_group  Group hint passed through to @ref alloc_block —
+ * @param preferred_group  Group hint passed through to @ref alloc_block -
  *                         pass the inode's group to keep allocations local.
  * @return On-disk block number, or 0 on allocation failure.
  */
@@ -284,7 +277,7 @@ i64 dir_remove_entry(
 /**
  * @brief Check whether @p dir_inode contains anything beyond @c . and @c ..
  *
- * @return true when empty (or unreadable — fail safe), false when it holds
+ * @return true when empty (or unreadable - fail safe), false when it holds
  *         user entries.
  */
 bool dir_is_empty(const ext2_volume_t *vol, const ext2_inode_t *dir_inode);
@@ -293,7 +286,7 @@ bool dir_is_empty(const ext2_volume_t *vol, const ext2_inode_t *dir_inode);
  * @brief Read inode @p ino from disk into @p inode.
  *
  * Defined in @c inode.c. Locates the inode by walking
- * @c group → @c inode_table → @c offset; the block read goes through
+ * @c group -> @c inode_table -> @c offset; the block read goes through
  * @ref vol_read_block.
  *
  * @param vol    Source volume.

@@ -48,7 +48,7 @@ bool pipe_poll_write_ready(const void *pipe);
  * @param pipe  Opaque pipe pointer.
  * @param buf   Destination buffer.
  * @param count Maximum bytes to read.
- * @return Bytes read (≥ 0), or negative @c -errno on error.
+ * @return Bytes read (>= 0), or negative @c -errno on error.
  */
 i64 pipe_read_obj(void *pipe, void *buf, u64 count);
 
@@ -61,7 +61,7 @@ i64 pipe_read_obj(void *pipe, void *buf, u64 count);
  * @param pipe  Opaque pipe pointer.
  * @param buf   Source buffer.
  * @param count Bytes to write.
- * @return Bytes written (≥ 0), or negative @c -errno on error.
+ * @return Bytes written (>= 0), or negative @c -errno on error.
  */
 i64 pipe_write_obj(void *pipe, const void *buf, u64 count);
 

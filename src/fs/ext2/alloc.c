@@ -159,10 +159,8 @@ u32 alloc_block(ext2_volume_t *vol, u32 preferred_group)
 /**
  * @brief Mark @p block as free in its owning group's bitmap.
  *
- * Bumps the per-group and superblock free counters so subsequent allocs
- * see the space; the bitmap write is the source of truth and the counters
- * are only hints — staying in sync prevents quiet under-utilisation when
- * @ref alloc_block_in_group short-circuits on a zero count.
+ * Bumps the per-group and superblock free counters so subsequent allocs see the
+ * space.
  *
  * @param vol    Target volume.
  * @param block  Absolute block number to free.
@@ -205,7 +203,7 @@ i64 free_block(ext2_volume_t *vol, u32 block)
  * @brief Try to allocate one inode inside @p group.
  *
  * Mirror of @ref alloc_block_in_group on the inode bitmap. When @p is_dir is
- * set, the group's @c bg_used_dirs_count is also bumped — the allocator uses
+ * set, the group's @c bg_used_dirs_count is also bumped - the allocator uses
  * that hint to spread directories across groups.
  *
  * @param vol     Target volume.
@@ -259,7 +257,7 @@ static u32 alloc_inode_in_group(ext2_volume_t *vol, u32 group, bool is_dir)
  *
  * Same locality strategy as @ref alloc_block: preferred group first, then
  * linear fallback. @p is_dir is forwarded so the per-group dir count tracks
- * actual usage — Orlov-style placement uses it to spread directories.
+ * actual usage - Orlov-style placement uses it to spread directories.
  *
  * @param vol              Target volume.
  * @param preferred_group  Locality hint (parent directory's group for files,
@@ -285,10 +283,8 @@ u32 alloc_inode(ext2_volume_t *vol, u32 preferred_group, bool is_dir)
 /**
  * @brief Mark inode @p ino as free in its owning group's bitmap.
  *
- * Mirror of @ref free_block on the inode bitmap. The @p is_dir guard
- * matches the bump done at alloc time so the per-group dir count stays
- * accurate; the @c > @c 0 check survives a stale flag from a corrupted
- * caller without underflowing.
+ * Mirror of @ref free_block on the inode bitmap. The @p is_dir guard matches
+ * the bump done at alloc time so the per-group dir count stays accurate.
  *
  * @param vol     Target volume.
  * @param ino     Inode number to free (1-indexed).

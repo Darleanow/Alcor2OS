@@ -77,7 +77,7 @@ static init_file_t *lookup(const char *name)
  * Initfs is read-only; any write-side flag fails the open. The namespace is
  * flat (no nested paths).
  *
- * @param fs_data  Ignored — initfs holds a single global table.
+ * @param fs_data  Ignored - initfs holds a single global table.
  * @param path     Mount-relative path; "/" returns the root sentinel.
  * @param flags    POSIX open flags; only read-side combinations are allowed.
  * @return Root sentinel for "/", a node pointer for a registered file, or
@@ -102,7 +102,7 @@ static fs_handle_t init_open(void *fs_data, const char *path, u32 flags)
   return f ? (fs_handle_t)f : NULL;
 }
 
-/** @brief Nothing to release — handles are sentinels or kernel-lifetime
+/** @brief Nothing to release - handles are sentinels or kernel-lifetime
  * node pointers. Kept non-NULL because not every VFS close path is
  * NULL-guarded. */
 static void init_close(fs_handle_t fh)
@@ -241,7 +241,7 @@ static i64 init_readdir(fs_handle_t fh, u64 index, char *name, vfs_stat_t *st)
   return 1;
 }
 
-/** @brief Operations table — only read-side and stat are wired. */
+/** @brief Operations table - only read-side and stat are wired. */
 static const fs_ops_t init_ops = {
     .open    = init_open,
     .close   = init_close,

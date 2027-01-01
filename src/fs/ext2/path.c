@@ -5,9 +5,8 @@
  *
  * Walks a path component-by-component, following symlinks with a recursion
  * depth cap to bound runaway loops. Symlink-target reading covers both fast
- * symlinks (target inline in @c i_block[]) and slow symlinks (target stored
- * in the first data block); centralising both in one helper keeps the
- * fast/slow choice in one place.
+ * symlinks (target inline in @c i_block[]) and slow symlinks (target stored in
+ * the first data block).
  */
 
 #include <alcor2/errno.h>
@@ -21,7 +20,7 @@
 /**
  * @brief Inline-storage capacity for fast symlinks.
  *
- * ext2 stores the @c i_block[] array as 15 × @c u32; targets up to 60
+ * ext2 stores the @c i_block[] array as 15 x @c u32; targets up to 60
  * bytes fit inline and skip the data-block round trip.
  */
 #define EXT2_FAST_SYMLINK_MAX 60u
@@ -30,16 +29,15 @@
  * @brief Spare bytes reserved when growing @c base_for_link in
  *        @ref follow_symlink_step.
  *
- * The dummy filename appended before @ref build_symlink_path is "/X\0"
- * (3 bytes); 8 is a conservative ceiling that survives future tweaks to
- * the dummy without recomputing the bound.
+ * The dummy filename appended before @ref build_symlink_path is "/X\0" (3
+ * bytes).
  */
 #define SYMLINK_BASE_RESERVE_BYTES 8u
 
 /**
  * @brief Read the target of a symlink inode into a buffer.
  *
- * Handles both fast symlinks (target ≤ @ref EXT2_FAST_SYMLINK_MAX bytes,
+ * Handles both fast symlinks (target <= @ref EXT2_FAST_SYMLINK_MAX bytes,
  * stored inline in @c i_block[]) and slow symlinks (target stored in the
  * first data block).
  *
@@ -114,9 +112,7 @@ static void build_symlink_path(
 /**
  * @brief Maximum symlink chase depth before declaring @c -ELOOP.
  *
- * Same constant Linux uses. Far above any sane userland chain, low enough
- * to keep the recursive @ref resolve_path_depth from blowing the kernel
- * stack on a hand-crafted symlink cycle.
+ * Bounds the recursion of @ref resolve_path_depth on a symlink cycle.
  */
 #define SYMLINK_MAX_FOLLOW 8
 
@@ -148,7 +144,7 @@ static bool parse_path_component(const char **p, char *component)
   return true;
 }
 
-/* Forward decl — @ref follow_symlink_step recurses through resolve_path_depth.
+/* Forward decl - @ref follow_symlink_step recurses through resolve_path_depth.
  */
 static i64 resolve_path_depth(
     const ext2_volume_t *vol, const char *path, u32 *out_ino,
@@ -158,10 +154,8 @@ static i64 resolve_path_depth(
 /**
  * @brief Reparent a path through a symlink and recurse.
  *
- * Builds @c "<dir-of-symlink>/<target>/<rest-of-original>" and feeds it
- * back into @ref resolve_path_depth with the depth counter bumped. Kept
- * separate from the path walker because the path-building math (dummy
- * filename, base offset) is its own concern.
+ * Builds @c "<dir-of-symlink>/<target>/<rest-of-original>" and feeds it back
+ * into @ref resolve_path_depth with the depth counter bumped.
  *
  * @param vol           Volume.
  * @param work          Original path being walked.
@@ -219,9 +213,6 @@ static i64 follow_symlink_step(
 /**
  * @brief Look up @p component inside @p current_inode and advance the
  *        cursor to the resolved inode.
- *
- * Wraps the "must be a directory + dir_find_entry + read_inode" sequence
- * so the path walker doesn't carry it inline.
  *
  * @param vol            Volume.
  * @param current_ino    In/out inode number; updated to the resolved entry.
@@ -358,10 +349,8 @@ void path_split(const char *path, char *parent, char *name)
  * @brief Translate an ext2 on-disk mode field to a directory-entry
  *        file_type code.
  *
- * @c i_mode encodes the kind of inode in its high bits; @c file_type is
- * the user-facing summary stat reports. The mapping is a one-line per
- * case but spelling it out as a switch makes adding a new EXT2_FT_* code
- * a single-line change.
+ * @c i_mode encodes the kind of inode in its high bits; @c file_type is the
+ * user-facing summary stat reports.
  *
  * @param mode  Raw @c i_mode value.
  * @return Matching @c EXT2_FT_* code (or @c EXT2_FT_UNKNOWN).
@@ -390,9 +379,6 @@ static u8 mode_to_file_type(u16 mode)
 
 /**
  * @brief Copy the basename of @p path into @p name.
- *
- * Centralised so @ref ext2_stat doesn't carry a second copy of the
- * last-slash scan that already lives in @ref path_split.
  *
  * @param path  Full path.
  * @param name  Output buffer of @c EXT2_NAME_MAX+1 bytes.
@@ -439,11 +425,10 @@ i64 ext2_stat(const ext2_volume_t *vol, const char *path, ext2_entry_t *entry)
 /**
  * @brief Read the target of the symlink at @p path into @p buf.
  *
- * Splits the path so the target's *containing directory* is resolved (not
- * the symlink itself — that would follow it). The final component is then
- * looked up directly, its inode validated as a symlink, and the target
- * read via the shared @ref read_symlink_target so fast/slow link layouts
- * stay in one place.
+ * Splits the path so the target's *containing directory* is resolved (not the
+ * symlink itself - that would follow it). The final component is then looked up
+ * directly, its inode validated as a symlink, and the target read with @ref
+ * read_symlink_target.
  *
  * @param vol   Volume handle.
  * @param path  Absolute path of the symlink.

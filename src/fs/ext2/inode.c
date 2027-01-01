@@ -2,10 +2,7 @@
  * @file src/fs/ext2/inode.c
  * @brief On-disk inode read + write.
  *
- * Two functions, almost-symmetric. They share the same block-locate math
- * (group → inode table → offset) because the inode lives in a packed
- * variable-stride table; centralising here keeps the math in exactly one
- * place per direction.
+ * The inode table is a packed array: group, then block, then offset.
  */
 
 #include <alcor2/errno.h>
@@ -18,7 +15,7 @@
  * @brief Load on-disk inode @p ino into the caller-provided @p inode.
  *
  * The inode table is a packed array with stride @c vol->inode_size, which
- * can exceed @c sizeof(ext2_inode_t) on newer revisions — so the math
+ * can exceed @c sizeof(ext2_inode_t) on newer revisions - so the math
  * uses @c inode_size for both the per-block count and the offset, and the
  * @c kmemcpy clips to the in-memory struct size.
  *

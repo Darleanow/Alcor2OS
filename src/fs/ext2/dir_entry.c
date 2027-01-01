@@ -1,19 +1,10 @@
 /**
  * @file src/fs/ext2/dir_entry.c
- * @brief On-disk directory entry primitives — lookup, insert, remove,
+ * @brief On-disk directory entry primitives - lookup, insert, remove,
  *        emptiness check.
  *
- * The on-disk directory format is a sequence of variable-length records
- * inside the directory's data blocks; every helper here walks that
- * structure with the same offset / @c rec_len arithmetic. Kept in one file
- * so the dirent layout knowledge stays in a single place and the higher-
- * level ops in @c dir.c only depend on the typed interface (find / add /
- * remove / is_empty), never on @c rec_len byte math.
- *
- * The per-block scanners (@ref dir_block_find_name, @ref
- * dir_block_remove_name, @ref dir_block_count_entries, @ref
- * dir_block_try_insert) own the inner dirent walk; the public functions
- * just iterate the directory's data blocks and delegate.
+ * The on-disk directory format is a sequence of variable-length records inside
+ * the directory's data blocks.
  */
 
 #include <alcor2/errno.h>
@@ -34,7 +25,7 @@
 /**
  * @brief Aligned on-disk size of a dirent with @p name_len bytes of name.
  *
- * @param name_len  Name length in bytes (excluding NUL — dirents are not
+ * @param name_len  Name length in bytes (excluding NUL - dirents are not
  *                  NUL-terminated).
  * @return Bytes the dirent occupies on disk, rounded up to
  *         @ref EXT2_DIRENT_ALIGN.
@@ -48,10 +39,8 @@ static inline u32 dirent_aligned_len(u32 name_len)
 /**
  * @brief Locate the dirent named @p name inside a single block buffer.
  *
- * Returns a mutable pointer so the remove path can splice without a
- * second scan; the find path treats it as read-only. Stops at the first
- * zero @c rec_len because that's how ext2 marks "no more dirents in this
- * block".
+ * Returns a mutable pointer for the remove path. Stops at the first zero @c
+ * rec_len which marks "no more dirents in this block".
  *
  * @param block_buf  Loaded block contents.
  * @param block_size Block size in bytes.
@@ -116,9 +105,7 @@ static bool dir_block_remove_name(
 /**
  * @brief Count non-./.. dirents in a single block buffer.
  *
- * @c . and @c .. are the structural entries every directory carries; the
- * emptiness check is interested only in user-visible children, so they
- * are filtered out here rather than at the caller.
+ * @c . and @c .. are in every directory, even an empty one.
  *
  * @param block_buf  Loaded block contents.
  * @param block_size Block size in bytes.
@@ -221,10 +208,7 @@ static void dir_init_first_entry(
 /**
  * @brief Find a directory entry by name.
  *
- * Walks the directory's data blocks; the per-block scan is done by
- * @ref dir_block_find_name so the dirent layout stays in one place.
- * Holes (sparse blocks) are skipped silently — a hole means "no entries
- * in this slot".
+ * Holes (sparse blocks) hold no entries and are skipped.
  *
  * @param vol        Volume.
  * @param dir_inode  Directory inode.
@@ -271,10 +255,8 @@ i64 dir_find_entry(
 /**
  * @brief Try to splice the new entry into any existing block's slack.
  *
- * Sweep over every allocated block in the directory; on the first block
- * with enough slack, @ref dir_block_try_insert mutates it in place and
- * we persist with @ref vol_write_block. -ENOENT is the "nowhere to put
- * it" sentinel that tells @ref dir_add_entry to fall through to growth.
+ * Writes the first block with enough slack. On -ENOENT the caller grows the
+ * directory.
  *
  * @param vol        Volume.
  * @param dir_inode  Directory inode.
@@ -347,9 +329,8 @@ static i64 dir_grow_with_entry(
 /**
  * @brief Add a directory entry.
  *
- * Two-phase: try @ref dir_try_insert_into_existing first; on -ENOENT,
- * fall through to @ref dir_grow_with_entry. The scratch buffer is owned
- * here so both helpers reuse the same allocation.
+ * Two-phase: try @ref dir_try_insert_into_existing first; on -ENOENT, fall
+ * through to @ref dir_grow_with_entry.
  *
  * @param vol        Volume.
  * @param dir_ino    Directory inode number.
@@ -382,9 +363,7 @@ i64 dir_add_entry(
 /**
  * @brief Remove a directory entry.
  *
- * Per-block scan via @ref dir_block_remove_name; on hit, the block is
- * written back since the scanner mutated it in place (either tombstoned
- * the head dirent or merged into the previous one).
+ * See @ref dir_block_remove_name for what is left on disk.
  *
  * @param vol        Volume.
  * @param dir_inode  Directory inode.
@@ -425,14 +404,10 @@ i64 dir_remove_entry(
 /**
  * @brief Check if a directory is empty.
  *
- * Sums non-./.. counts across blocks via @ref dir_block_count_entries.
- * Short-circuits once any block produces a non-zero count so a large
- * directory with one user entry near the start exits early.
- *
  * @param vol        Volume.
  * @param dir_inode  Directory inode.
  * @return true if only . and .. are present, false otherwise (including
- *         on allocation / I/O failure — safer to refuse rmdir than to
+ *         on allocation / I/O failure - safer to refuse rmdir than to
  *         delete a directory we couldn't fully inspect).
  */
 bool dir_is_empty(const ext2_volume_t *vol, const ext2_inode_t *dir_inode)
