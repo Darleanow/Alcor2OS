@@ -284,16 +284,9 @@ static void
     for(int gx = 0; gx < fb_ctx.cell_w; gx++)
       fb_put_pixel(px_x + (u32)gx, px_y + (u32)gy, eff_bg);
 
-  u8  glyph_idx = (cp <= BYTE_MASK) ? (u8)cp : (u8)'?';
-  int gi        = font_glyph_index(glyph_idx);
-  if(gi < 0)
-    gi = font_glyph_index((u8)'?');
-  if(gi < 0)
-    return;
-
   int gx_off      = (fb_ctx.cell_w > FONT_W) ? (fb_ctx.cell_w - FONT_W) / 2 : 0;
   int gy_off      = (fb_ctx.cell_h > FONT_H) ? (fb_ctx.cell_h - FONT_H) / 2 : 0;
-  const u8 *glyph = font_latin1[gi];
+  const u8 *glyph = font_latin1[cp <= BYTE_MASK ? cp : '?'];
   for(int gy = 0; gy < FONT_H && gy < fb_ctx.cell_h; gy++) {
     u8 bits = glyph[gy];
     for(int gx = 0; gx < FONT_W && gx < fb_ctx.cell_w; gx++)

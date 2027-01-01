@@ -170,13 +170,7 @@ void console_clear(void)
  */
 static void draw_glyph(char c, u32 px, u32 py)
 {
-  int gi = font_glyph_index((u8)c);
-  if(gi < 0)
-    gi = font_glyph_index((unsigned char)'?');
-  if(gi < 0)
-    return;
-
-  const u8 *glyph = font_latin1[gi];
+  const u8 *glyph = font_latin1[(u8)c];
   for(int row = 0; row < FONT_H; row++) {
     u8 bits = glyph[row];
     for(int col = 0; col < FONT_W; col++) {

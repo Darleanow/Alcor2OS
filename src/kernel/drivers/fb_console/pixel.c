@@ -192,9 +192,5 @@ void fb_draw_glyph(u32 x, u32 y, const u8 *glyph, u32 fg, u32 bg)
  */
 void fb_draw_fallback_char(u32 x, u32 y, char c, u32 fg, u32 bg)
 {
-  int gi = font_glyph_index((u8)c);
-  if(gi < 0 || gi >= (int)FONT_GLYPHS)
-    gi = font_glyph_index((u8)'?');
-  const u8 *glyph = font_latin1[gi];
-  fb_draw_glyph(x, y, glyph, fg, bg);
+  fb_draw_glyph(x, y, font_latin1[(u8)c], fg, bg);
 }
