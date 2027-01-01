@@ -1,6 +1,6 @@
 # release.yml: full build (ISO + 1 GiB ext2 disk image) on a v* tag.
 # Release notes are generated against the previous tag.
-# ccache and thirdparty deps are cached across runs.
+# Third-party software is cached across runs.
 
 name: Release
 
@@ -18,9 +18,6 @@ permissions:
   contents: write   # needed to create / update GitHub Releases
 
 env:
-  MUSL_VER:       "1.2.5"
-  LIMINE_REV:     "v8.x-binary"
-  TCC_VER:        "0.9.27"
   LLVM_VER:       "18"
 
 jobs:
@@ -40,125 +37,27 @@ jobs:
           fetch-depth: 0
           submodules: recursive
 
-      # System packages
-      - name: Install build dependencies
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends \
-            clang-18 \
-            lld-18 \
-            gcc \
-            nasm \
-            xorriso \
-            mtools \
-            e2fsprogs \
-            fuse2fs \
-            curl \
-            git \
-            make \
-            ccache \
-            ca-certificates \
-            meson \
-            ninja-build
+      - name: Setup
+        uses: ./.github/actions/setup
 
-          sudo update-alternatives --install /usr/bin/clang   clang   /usr/bin/clang-18   100
-          sudo update-alternatives --install /usr/bin/ld.lld  ld.lld  /usr/bin/ld.lld-18  100
-
-      # ccache
-      - name: Restore ccache
-        id: ccache-restore
-        uses: actions/cache/restore@v5
-        with:
-          path: ~/.ccache
-          key: ccache-clang18-${{ hashFiles('src/**/*.c', 'src/**/*.h', 'include/**/*.h') }}
-          restore-keys: |
-            ccache-clang18-
-
-      - name: Configure ccache
-        run: |
-          ccache --max-size=512M
-          ccache --zero-stats
-          echo "CCACHE_DIR=$HOME/.ccache" >> $GITHUB_ENV
-
-      # Third-party caches
-      - name: Restore Limine cache
+      - name: Restore the clang shipped on the disk
+        id: clang
         uses: actions/cache@v5
         with:
-          path: thirdparty/limine
-          key: limine-${{ env.LIMINE_REV }}-${{ hashFiles('mk/versions.mk') }}
-          restore-keys: |
-            limine-${{ env.LIMINE_REV }}-
+          path: thirdparty/clang-install
+          key: clang-${{ hashFiles('user/clang.cfg', 'scripts/deps.sh', 'scripts/clang.sh') }}
 
-      - name: Restore musl cache
-        uses: actions/cache@v5
-        with:
-          path: thirdparty/musl
-          key: musl-${{ env.MUSL_VER }}-${{ hashFiles('mk/thirdparty.mk', 'mk/versions.mk') }}
-          restore-keys: |
-            musl-${{ env.MUSL_VER }}-
+      - name: Build the clang shipped on the disk
+        if: steps.clang.outputs.cache-hit != 'true'
+        run: xmake clang
 
-      - name: Restore heavy third-party cache
-        uses: actions/cache@v5
-        with:
-          path: |
-            thirdparty/musl-cross
-            thirdparty/clang-install
-            thirdparty/freetype-install
-            thirdparty/harfbuzz-install
-            thirdparty/ncurses-install
-          key: thirdparty-heavy-${{ env.LLVM_VER }}-${{ env.MUSL_VER }}-${{ hashFiles('mk/thirdparty.mk', 'mk/versions.mk') }}
-
-      # Build kernel + full ISO (with user/)
-      - name: Build kernel
-        run: |
-          make kernel \
-            CC=clang \
-            LD=ld.lld \
-            CCACHE=1 \
-            -j$(nproc)
-
-      - name: Build third-party dependencies
-        run: |
-          make clang ncurses freetype harfbuzz \
-            -j$(nproc)
-
-      - name: Build userland
-        run: |
-          make user \
-            -j$(nproc)
-
-      - name: Build ISO (kernel + userland)
-        run: |
-          make iso \
-            CC=clang \
-            LD=ld.lld \
-            -j$(nproc)
-
-      # Skip save when restore had an exact key hit; saving the same key fails on GH Cache.
-      - name: Save ccache
-        if: always() && steps.ccache-restore.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v5
-        with:
-          path: ~/.ccache
-          key: ccache-clang18-${{ hashFiles('src/**/*.c', 'src/**/*.h', 'include/**/*.h') }}
-
-      - name: Print ccache stats
-        if: always()
-        run: ccache --show-stats
-
-      # Build disk image
-      - name: Create ext2 disk image
-        run: make disk
-
-      - name: Populate disk image
-        run: |
-          # fuse2fs is installed, no sudo needed
-          make disk-populate
+      - name: Build ISO and disk image
+        run: xmake && xmake disk
 
       - name: Prepare release assets
         run: |
           mkdir -p release
-          cp build/alcor2.iso  release/alcor2.iso
+          cp out/alcor2.iso    release/alcor2.iso
           cp disk.img          release/disk.img
 
           cat > release/BUILD_INFO.txt <<EOF

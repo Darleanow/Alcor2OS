@@ -1,21 +1,20 @@
 # ci.yml: runs on every push and pull-request (all branches).
 #
 # Jobs:
-#   lint          clang-format diff check + cppcheck
-#   build         kernel compiled with clang-18 + ccache into a bootable ISO
-#   unit-tests    cmocka tests + lcov/genhtml coverage report
+#   lint          clang-format, clang-tidy, cppcheck
+#   build         kernel and userland (clang-18) in a bootable ISO, booted in QEMU
+#   unit-tests    cmocka tests + llvm-cov coverage report
 #   build-docs    Doxygen HTML documentation
-#   deploy-pages  assemble coverage + docs → gh-pages (main only)
-#   user-apps     musl + musl-cross + full user/ (C and C++ apps)
+#   deploy-pages  assemble coverage + docs -> gh-pages (main only)
 #
 # GitHub Pages setup (one-time):
-#   Settings → Pages → Source: Deploy from branch → gh-pages → / (root)
+#   Settings -> Pages -> Source: Deploy from branch -> gh-pages -> / (root)
 #
 #   Landing : https://darleanow.github.io/Alcor2OS/
 #   Coverage: https://darleanow.github.io/Alcor2OS/coverage/
 #   Docs    : https://darleanow.github.io/Alcor2OS/docs/
 #
-# The build ISO is kernel-only (fast); the full disk image is in release.yml.
+# The full disk image is in release.yml.
 
 name: CI
 
@@ -31,11 +30,6 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  MUSL_VER:    "1.2.5"
-  LIMINE_REV:  "v8.x-binary"
-  LLVM_VER:    "18"
-
 jobs:
   # Lint & QA
   lint:
@@ -48,148 +42,54 @@ jobs:
         with:
           submodules: recursive
 
+      - name: Setup
+        uses: ./.github/actions/setup
+
       - name: Install lint tools
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends curl gnupg ca-certificates
-          curl -fsSL https://apt.llvm.org/llvm-snapshot.gpg.key \
-            | sudo gpg --dearmor -o /etc/apt/trusted.gpg.d/llvm.gpg
-          echo "deb http://apt.llvm.org/noble/ llvm-toolchain-noble-21 main" \
-            | sudo tee /etc/apt/sources.list.d/llvm-21.list
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends \
-            clang-format-21 \
-            clang-tidy-18 \
-            cppcheck \
-            libfreetype-dev \
-            libharfbuzz-dev
-          sudo update-alternatives \
-            --install /usr/bin/clang-tidy clang-tidy /usr/bin/clang-tidy-18 100
-          mkdir -p thirdparty/freetype-install/usr/include
-          ln -s /usr/include/freetype2 thirdparty/freetype-install/usr/include/freetype2
-          mkdir -p thirdparty/harfbuzz-install/usr/include
-          ln -s /usr/include/harfbuzz thirdparty/harfbuzz-install/usr/include/harfbuzz
-
-      - name: Restore musl cache
-        uses: actions/cache@v5
-        with:
-          path: thirdparty/musl
-          key: musl-${{ env.MUSL_VER }}-${{ hashFiles('mk/thirdparty.mk', 'mk/versions.mk') }}
-          restore-keys: |
-            musl-${{ env.MUSL_VER }}-
-
-      - name: Build musl (if cache miss)
-        run: make musl
+          sudo apt-get install -y --no-install-recommends cppcheck
+          pipx install --suffix=-21 'clang-format==21.*'
 
       - name: clang-format diff check
-        run: make format-check
+        run: xmake fmt --check
 
-      - name: make qa (clang-tidy + cppcheck)
-        run: make qa
+      - name: clang-tidy + cppcheck
+        run: xmake lint
 
-  # Build kernel ISO
+  # Bootable ISO
   build:
-    name: Build kernel ISO (clang-18, ccache)
+    name: Build ISO (clang-18)
     runs-on: ubuntu-24.04
 
     steps:
       - name: Checkout
         uses: actions/checkout@v6
         with:
-          fetch-depth: 0   # limine clone inside Makefile needs history
+          fetch-depth: 0   # the version comes from git describe
+          submodules: recursive
 
-      # System packages
-      - name: Install build dependencies
+      - name: Setup
+        uses: ./.github/actions/setup
+
+      - name: Build ISO
+        run: xmake
+
+      - name: Boot it in QEMU
         run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends \
-            clang-18 \
-            lld-18 \
-            nasm \
-            xorriso \
-            mtools \
-            e2fsprogs \
-            curl \
-            git \
-            make \
-            ccache \
-            ca-certificates
-
-          # Expose clang-18 as plain `clang` / `ld.lld` for the Makefile
-          sudo update-alternatives --install /usr/bin/clang   clang   /usr/bin/clang-18   100
-          sudo update-alternatives --install /usr/bin/ld.lld  ld.lld  /usr/bin/ld.lld-18  100
-
-      # ccache: key hashes all sources; restore-key falls back to the last cache.
-      - name: Restore ccache
-        id: ccache-restore
-        uses: actions/cache/restore@v5
-        with:
-          path: ~/.ccache
-          key: ccache-clang18-${{ hashFiles('src/**/*.c', 'src/**/*.h', 'include/**/*.h') }}
-          restore-keys: |
-            ccache-clang18-
-
-      - name: Configure ccache
-        run: |
-          ccache --max-size=512M
-          ccache --zero-stats
-          echo "CCACHE_DIR=$HOME/.ccache" >> $GITHUB_ENV
-
-      # Third-party: Limine
-      # Key: version string + versions.mk hash (changes when LIMINE_REV changes)
-      - name: Restore Limine cache
-        id: cache-limine
-        uses: actions/cache@v5
-        with:
-          path: thirdparty/limine
-          key: limine-${{ env.LIMINE_REV }}-${{ hashFiles('mk/versions.mk') }}
-          restore-keys: |
-            limine-${{ env.LIMINE_REV }}-
-
-      # Third-party: musl
-      - name: Restore musl cache
-        id: cache-musl
-        uses: actions/cache@v5
-        with:
-          path: thirdparty/musl
-          key: musl-${{ env.MUSL_VER }}-${{ hashFiles('mk/thirdparty.mk', 'mk/versions.mk') }}
-          restore-keys: |
-            musl-${{ env.MUSL_VER }}-
-
-      # Build
-      - name: Build kernel + ISO (kernel-only, fast)
-        run: |
-          make iso-kernel \
-            CC=clang \
-            LD=ld.lld \
-            CCACHE=1 \
-            -j$(nproc) \
-            2>&1
-
-      - name: Print ccache stats
-        if: always()
-        run: ccache --show-stats
-
-      # Skip save on an exact key hit (re-saving the same key errors on GH Cache).
-      - name: Save ccache
-        if: always() && steps.ccache-restore.outputs.cache-hit != 'true'
-        uses: actions/cache/save@v5
-        with:
-          path: ~/.ccache
-          key: ccache-clang18-${{ hashFiles('src/**/*.c', 'src/**/*.h', 'include/**/*.h') }}
+          sudo apt-get install -y --no-install-recommends qemu-system-x86
+          xmake boot
 
       # Artifact
       - name: Prepare artifact metadata
         run: |
           mkdir -p release
-          cp build/alcor2.iso release/alcor2.iso
+          cp out/alcor2.iso release/alcor2.iso
           cat > release/BUILD_INFO.txt <<EOF
           Alcor2 OS - CI build
           ====================
           Commit  : ${{ github.sha }}
           Ref     : ${{ github.ref_name }}
           Runner  : ubuntu-24.04 / clang-18
-          ccache  : ${{ steps.ccache-restore.outputs.cache-hit == 'true' && 'HIT' || 'MISS (first build or key changed)' }}
           Date    : $(date -u +"%Y-%m-%dT%H:%M:%SZ")
           EOF
 
@@ -212,37 +112,22 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Install test dependencies
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends \
-            clang-18 \
-            lld-18 \
-            llvm-18 \
-            libcmocka-dev \
-            g++ libncurses-dev ncurses-base \
-            lcov \
-            nasm \
-            make
-          sudo update-alternatives --install /usr/bin/clang clang /usr/bin/clang-18 100
-          sudo update-alternatives --install /usr/bin/ld.lld ld.lld /usr/bin/ld.lld-18 100
-
-      - name: Fleed unit and terminal tests
-        run: make -C user/apps/fleed test
+      - name: Setup
+        uses: ./.github/actions/setup
 
       - name: Run unit tests + coverage
-        run: make coverage
+        run: xmake coverage
 
       - name: Coverage summary
         if: always()
-        run: cat tests/build/coverage/coverage.txt || true
+        run: cat out/coverage/coverage.txt || true
 
-      - name: Upload coverage report (genhtml)
+      - name: Upload coverage report
         if: always()
         uses: actions/upload-artifact@v7
         with:
           name: coverage-html-${{ github.sha }}
-          path: tests/build/coverage/html
+          path: out/coverage/html
           retention-days: 14
 
       - name: Upload lcov tracefile
@@ -250,7 +135,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: coverage-lcov-${{ github.sha }}
-          path: tests/build/coverage/lcov.info
+          path: out/coverage/lcov.info
           retention-days: 14
 
   # Build Doxygen documentation
@@ -306,7 +191,7 @@ jobs:
           <html lang="en">
           <head>
             <meta charset="UTF-8">
-            <title>Alcor2OS — Developer Portal</title>
+            <title>Alcor2OS - Developer Portal</title>
             <style>
               body { font-family: system-ui, sans-serif; max-width: 600px; margin: 80px auto; padding: 0 1rem; }
               h1 { font-size: 2rem; }
@@ -321,7 +206,7 @@ jobs:
             <h1>Alcor2OS</h1>
             <a class="card" href="coverage/">
               <h2>Coverage Report</h2>
-              <p>Unit test line, branch and function coverage (genhtml)</p>
+              <p>Unit test line, branch and function coverage</p>
             </a>
             <a class="card" href="docs/">
               <h2>API Documentation</h2>
@@ -337,64 +222,3 @@ jobs:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           publish_dir: ./site
           commit_message: "chore: update pages [coverage + docs] @ ${{ github.sha }}"
-
-  # Userland + apps (needs musl-cross for C++ targets)
-  user-apps:
-    name: Build userland + apps (musl-cross)
-    runs-on: ubuntu-24.04
-
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v6
-        with:
-          fetch-depth: 0
-          submodules: recursive
-
-      - name: Install build dependencies
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y --no-install-recommends \
-            gcc \
-            g++ \
-            nasm \
-            curl \
-            git \
-            make \
-            ca-certificates \
-            meson \
-            ninja-build
-
-      - name: Restore Limine cache
-        uses: actions/cache@v5
-        with:
-          path: thirdparty/limine
-          key: limine-${{ env.LIMINE_REV }}-${{ hashFiles('mk/versions.mk') }}
-          restore-keys: |
-            limine-${{ env.LIMINE_REV }}-
-
-      - name: Restore musl cache
-        uses: actions/cache@v5
-        with:
-          path: thirdparty/musl
-          key: musl-${{ env.MUSL_VER }}-${{ hashFiles('mk/thirdparty.mk', 'mk/versions.mk') }}
-          restore-keys: |
-            musl-${{ env.MUSL_VER }}-
-
-      - name: Restore heavy third-party cache (musl-cross for user/apps)
-        uses: actions/cache@v5
-        with:
-          path: |
-            thirdparty/musl-cross
-            thirdparty/clang-install
-            thirdparty/freetype-install
-            thirdparty/harfbuzz-install
-            thirdparty/ncurses-install
-          key: thirdparty-heavy-${{ env.LLVM_VER }}-${{ env.MUSL_VER }}-${{ hashFiles('mk/thirdparty.mk', 'mk/versions.mk') }}
-
-      - name: Build userland (crt, shell, apps/)
-        run: make user -j$(nproc)
-
-      - name: List user build outputs
-        run: |
-          ls -la user/build/apps/ 2>/dev/null || true
-          ls -la user/build/bin/   2>/dev/null || true
