@@ -11,7 +11,7 @@
 #include <alcor2/sys/syscall.h>
 
 /* Set to 1 to trace every syscall with its arguments */
-/* Build-time toggle: pass SYS_TRACE=1 via CFLAGS (e.g. `make run-trace`)
+/* Build-time toggle: "xmake f --trace=y" sets it to 1
  * to log every syscall with name, args, and return value to debugcon. */
 #ifndef SYS_TRACE
   #define SYS_TRACE 0

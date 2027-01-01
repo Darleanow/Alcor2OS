@@ -252,11 +252,7 @@ void proc_signal_broadcast(int signum)
 /**
  * @brief Allocate a free process slot from the process table.
  *
- * The slot is fully zeroed before any non-zero defaults are installed.
- * Going through @c kzero rather than field-by-field resets means a stale
- * @c sig_actions handler, @c sig_pending bit, etc. from a previously
- * reaped occupant cannot survive into the new process — and any future
- * field added to @c proc_t inherits the right "blank" default for free.
+ * The slot is zeroed, so nothing of its previous owner survives.
  *
  * @return Pointer to free process slot, or NULL if table is full.
  */
@@ -641,7 +637,7 @@ i64 proc_exec_replace_image(
     return rc;
 
   /* Old TLS base pointed into the previous address space. Mappings are gone,
-   * but %fs MSR is not cleared by loading a new ELF — keep proc_t in sync
+   * but %fs MSR is not cleared by loading a new ELF - keep proc_t in sync
    * and let context switch install 0 until arch_prctl(SET_FS) runs.
    *
    * execve returns on the same CPU without context_switch, so clear the MSR
@@ -655,7 +651,7 @@ i64 proc_exec_replace_image(
 
   /* POSIX execve: reset every caught signal to SIG_DFL. SIG_IGN stays IGN.
    * Without this, a stale handler from the old image points into freed user
-   * memory — first signal delivery faults and the new image dies. */
+   * memory - first signal delivery faults and the new image dies. */
   for(int i = 1; i < NSIG; i++) {
     if(p->sig_actions[i].sa_handler != SIG_IGN) {
       p->sig_actions[i].sa_handler  = SIG_DFL;
@@ -894,7 +890,7 @@ void proc_schedule(void)
 
   if(!next) {
     /* If the current process is still runnable (just yielding cooperatively),
-     * let it keep running — no context switch needed. */
+     * let it keep running - no context switch needed. */
     if(current_proc && current_proc->state == PROC_STATE_RUNNING) {
       cpu_enable_interrupts();
       return;
@@ -1025,7 +1021,7 @@ void proc_start_first(
   current_proc = p;
 
   /* Install /dev/tty as fds 0 (stdin), 1 (stdout), 2 (stderr) so the first
-   * process — and all its fork children — have real VFS-backed stdio instead
+   * process - and all its fork children - have real VFS-backed stdio instead
    * of relying on the sys_io.c fd-fallback paths. */
   {
     i64 tty = vfs_open("/dev/tty", O_RDWR);

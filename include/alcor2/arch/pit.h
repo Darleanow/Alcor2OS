@@ -60,7 +60,7 @@ void pit_enable_sched(void);
 
 /**
  * @brief Raw tick count since init.
- * @return Ticks elapsed. Rate-dependent — use ::pit_get_ns for wall time.
+ * @return Ticks elapsed. Rate-dependent - use ::pit_get_ns for wall time.
  */
 u64 pit_get_ticks(void);
 

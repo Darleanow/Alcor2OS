@@ -2,9 +2,10 @@
  * @file src/kernel/main.c
  * @brief Kernel entry point and bring-up sequence.
  *
- * Typical order: console → PMM (Limine map) → VMM (HHDM) → GDT/IDT → PIC/PIT →
- * kernel heap → ATA disk → ext2 volume on `/` → VFS → keyboard → syscall MSRs →
- * scheduler → first user program (shell or binary from module).
+ * Typical order: console -> PMM (Limine map) -> VMM (HHDM) -> GDT/IDT ->
+ * PIC/PIT -> kernel heap -> ATA disk -> ext2 volume on `/` -> VFS -> keyboard
+ * -> syscall MSRs -> scheduler -> first user program (shell or binary from
+ * module).
  */
 
 #include <alcor2/arch/cpu.h>
@@ -390,7 +391,7 @@ void kmain(void)
     cpu_halt();
   }
 
-  /* Early init (console, memory) — required for any output or allocation. */
+  /* Early init (console, memory) - required for any output or allocation. */
   init_early(
       fb_request.response->framebuffers[0], memmap_request.response,
       hhdm_request.response

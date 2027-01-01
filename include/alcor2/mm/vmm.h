@@ -59,7 +59,8 @@ void vmm_map(u64 virt, u64 phys, u64 flags);
  *
  * @param virt_start First virtual address (page-aligned).
  * @param count      Number of 4 KiB pages.
- * @param flags      Page flags (VMM_WRITE, VMM_USER, …); VMM_PRESENT is added.
+ * @param flags      Page flags (VMM_WRITE, VMM_USER, ...); VMM_PRESENT is
+ * added.
  * @return true on success, false if physical memory is exhausted.
  */
 bool vmm_map_range_alloc(u64 virt_start, u64 count, u64 flags);

@@ -1,6 +1,6 @@
 /**
  * @file src/mm/vmm.c
- * @brief x86_64 virtual memory manager (PML4 → PT, address-space clone, tear
+ * @brief x86_64 virtual memory manager (PML4 -> PT, address-space clone, tear
  * down user maps).
  *
  * Provides `vmm_map` / `vmm_unmap`, fork-time clone, and `vmm_map_range_alloc`
@@ -121,7 +121,7 @@ void vmm_map(u64 virt, u64 phys, u64 flags)
  *
  * Reads CR3 once and caches intermediate page table levels across pages.
  * Within the same 2 MB region (same PT), only a single PT lookup is needed
- * for up to 512 consecutive pages — greatly reducing the per-page walk cost
+ * for up to 512 consecutive pages - greatly reducing the per-page walk cost
  * compared to calling vmm_map() in a loop.
  *
  * Skips pages that are already mapped (safe for overlapping ELF segments).
@@ -129,7 +129,8 @@ void vmm_map(u64 virt, u64 phys, u64 flags)
  *
  * @param virt_start First virtual address to map (page-aligned).
  * @param count      Number of 4 KiB pages to map.
- * @param flags      Page flags (VMM_WRITE, VMM_USER, …); VMM_PRESENT is added.
+ * @param flags      Page flags (VMM_WRITE, VMM_USER, ...); VMM_PRESENT is
+ * added.
  * @return true on full success, false if pmm_alloc() failed.
  */
 bool vmm_map_range_alloc(u64 virt_start, u64 count, u64 flags)
@@ -137,7 +138,7 @@ bool vmm_map_range_alloc(u64 virt_start, u64 count, u64 flags)
   u64  cr3  = cpu_read_cr3();
   u64 *pml4 = (u64 *)phys_to_virt(cr3 & PAGE_FRAME_MASK);
 
-  /* Cached pointers — invalidated when the corresponding index changes */
+  /* Cached pointers - invalidated when the corresponding index changes */
   u64  c_pml4_idx = ~0ULL, c_pdpt_idx = ~0ULL, c_pd_idx = ~0ULL;
   u64 *pdpt = NULL, *pd = NULL, *pt = NULL;
 
@@ -366,7 +367,7 @@ u64 vmm_get_current_pml4(void)
  * with its content @c kmemcpy'd from the source. Walk levels themselves
  * are also freshly allocated by @c vmm_map_in.
  *
- * NOT a copy-on-write implementation — every page is materialised at fork
+ * NOT a copy-on-write implementation - every page is materialised at fork
  * time. Adding COW would mark both sides read-only and fault-trap the
  * first write; today's userland tolerates the eager cost.
  *

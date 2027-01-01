@@ -2,8 +2,7 @@
  * @file include/alcor2/errno.h
  * @brief Standard error number definitions (Linux-compatible).
  *
- * All kernel functions that can fail should return negative errno values.
- * This ensures consistent error handling across the entire codebase.
+ * Kernel functions that can fail return negative errno values.
  */
 
 #ifndef ALCOR2_ERRNO_H

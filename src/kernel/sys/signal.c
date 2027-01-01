@@ -262,7 +262,7 @@ kern_err_t sys_tgkill(u64 tgid, u64 tid, u64 sig, u64 a4, u64 a5, u64 a6)
   return sys_kill(tid, sig, 0, a4, a5, a6);
 }
 
-/* sigaltstack(const stack_t *ss, stack_t *old_ss) — alternate signal stack.
+/* sigaltstack(const stack_t *ss, stack_t *old_ss) - alternate signal stack.
  * No real altstack support: zero out old_ss if requested, ignore ss. */
 kern_err_t sys_sigaltstack(u64 ss, u64 old_ss, u64 a3, u64 a4, u64 a5, u64 a6)
 {
@@ -288,7 +288,7 @@ kern_err_t sys_sigaltstack(u64 ss, u64 old_ss, u64 a3, u64 a4, u64 a5, u64 a6)
  * @brief Mark a signal as pending for a process and wake it if blocked.
  *
  * @param pid    Target process ID.
- * @param signum Signal number (1 … NSIG-1).
+ * @param signum Signal number (1 ... NSIG-1).
  */
 void proc_signal(u64 pid, int signum)
 {
@@ -315,8 +315,8 @@ void proc_signal(u64 pid, int signum)
  *
  * Delivery layout on user stack (grows down):
  * @code
- *   [new RSP]        → sa_restorer address  (return address for the handler)
- *   [new RSP + 8]    → sig_ucontext_t       (saved context for rt_sigreturn)
+ *   [new RSP]        -> sa_restorer address  (return address for the handler)
+ *   [new RSP + 8]    -> sig_ucontext_t       (saved context for rt_sigreturn)
  * @endcode
  *
  * @param frame Pointer to the syscall_frame_t on the kernel stack.
@@ -370,9 +370,9 @@ void proc_check_signals(void *frame)
    * Stack layout we construct (addresses decrease downward):
    *
    *   syscall_frame->rsp (original user RSP)
-   *     − 128        red zone (ABI requirement)
-   *     − sizeof(sig_ucontext_t)  aligned down to 16
-   *     − 8          sa_restorer address  ← new RSP
+   *     - 128        red zone (ABI requirement)
+   *     - sizeof(sig_ucontext_t)  aligned down to 16
+   *     - 8          sa_restorer address  <- new RSP
    */
   u64 user_rsp = syscall_frame->rsp;
   user_rsp -= 128; /* skip System V x86-64 red zone */

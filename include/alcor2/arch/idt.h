@@ -58,7 +58,7 @@ typedef struct PACKED
   u64 ss;
 } interrupt_frame_t;
 
-/** @brief IRQ handler callback — receives the raw IRQ number (0-15). */
+/** @brief IRQ handler callback - receives the raw IRQ number (0-15). */
 typedef void (*irq_handler_fn)(u8 irq);
 
 /**

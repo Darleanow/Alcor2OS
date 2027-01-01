@@ -41,7 +41,7 @@ proc_enter_first_time:
 proc_fork_child_entry:
     ;; CR3 has been switched by proc_switch
 
-    ;; Set user data segments. Skip FS/GS — loading a selector clobbers
+    ;; Set user data segments. Skip FS/GS - loading a selector clobbers
     ;; FS_BASE / GS_BASE MSRs (descriptor base = 0 for user data), which
     ;; would wipe the TLS pointer that proc_switch just restored.
     mov ax, 0x3B            ; User Data Segment | RPL 3

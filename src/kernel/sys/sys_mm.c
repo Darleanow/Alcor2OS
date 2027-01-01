@@ -2,7 +2,7 @@
  * @file src/kernel/sys/sys_mm.c
  * @brief Memory syscalls: `mmap`, `mprotect`, `munmap`, `brk`.
  *
- * Page alignment, prot → PTE flags, filling file-backed pages through the VFS,
+ * Page alignment, prot -> PTE flags, filling file-backed pages through the VFS,
  * and anonymous ranges via `vmm_map_range_alloc` where applicable.
  */
 

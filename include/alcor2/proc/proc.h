@@ -14,7 +14,7 @@
 #include <alcor2/proc/signal.h>
 #include <alcor2/types.h>
 
-/* Forward declaration — callers that dereference syscall_frame_t fields must
+/* Forward declaration - callers that dereference syscall_frame_t fields must
  * include <alcor2/arch/cpu.h> directly. */
 typedef struct syscall_frame syscall_frame_t;
 typedef struct elf_image     elf_image_t;
@@ -22,7 +22,7 @@ typedef struct elf_image     elf_image_t;
 /** @brief Maximum number of processes. */
 #define PROC_MAX 64
 
-/** @brief Max argv entries for execve / ELF stack build (clang → cc1 needs
+/** @brief Max argv entries for execve / ELF stack build (clang -> cc1 needs
  * many). */
 #define PROC_MAX_ARGV 128
 
@@ -169,7 +169,7 @@ proc_t *proc_current(void);
  * @brief Index of @p in the kernel process table (0 .. PROC_MAX-1), or -1 if
  *        @p is NULL or not a current table slot.
  *
- * Used for per-slot counters (e.g. syscall preemption) — do not use PID as an
+ * Used for per-slot counters (e.g. syscall preemption) - do not use PID as an
  * array index.
  */
 int proc_table_index(const proc_t *p);
@@ -254,7 +254,7 @@ void proc_notify_exec(const proc_t *p);
  * caller is responsible for updating its in-flight syscall frame so the
  * sysret return path lands in the new image. On catastrophic failure the
  * old image has already been destroyed and the process can no longer
- * continue — the caller should @c proc_exit.
+ * continue - the caller should @c proc_exit.
  *
  * Does not @c vfs_close @p elf_fd; the syscall wrapper closes scratch fds after
  * success when appropriate (see @c sys_execve).

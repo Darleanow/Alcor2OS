@@ -1,8 +1,8 @@
 /**
  * @file include/alcor2/kbd.h
- * @brief Keyboard layouts and tty-line translation (scancode → characters).
+ * @brief Keyboard layouts and tty-line translation (scancode -> characters).
  *
- * Layout logic lives outside the PS/2 driver — similar to Linux kbd/console.
+ * Layout logic lives outside the PS/2 driver - similar to Linux kbd/console.
  */
 
 #ifndef ALCOR2_KBD_H
@@ -15,10 +15,10 @@ struct proc;
 
 /*
  * Linux ioctl direction/size encoding (same as _IOW et al.):
- * bits 31:30 — direction (01 = write, user → kernel)
- * bits 23:16 — argument size in bytes
- * bits 15:8  — type character ('K' = keyboard)
- * bits  7:0  — command ordinal
+ * bits 31:30 - direction (01 = write, user -> kernel)
+ * bits 23:16 - argument size in bytes
+ * bits 15:8  - type character ('K' = keyboard)
+ * bits  7:0  - command ordinal
  */
 
 /**

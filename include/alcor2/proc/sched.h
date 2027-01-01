@@ -11,10 +11,10 @@
 
 #include <alcor2/types.h>
 
-/* Forward declaration only — drivers must not dereference proc_t fields. */
+/* Forward declaration only - drivers must not dereference proc_t fields. */
 typedef struct proc proc_t;
 
-/** @brief Timer tick — request reschedule at next syscall return. */
+/** @brief Timer tick - request reschedule at next syscall return. */
 void proc_tick(void);
 
 /** @brief Run the scheduler; switch to the next ready process. */

@@ -1,6 +1,6 @@
 /**
  * @file src/kernel/sys/sys_fs.c
- * @brief Filesystem syscalls: open, close, stat, seek, rename, chdir, …
+ * @brief Filesystem syscalls: open, close, stat, seek, rename, chdir, ...
  *
  * Every entry point validates user pointers through the VMM before touching
  * them, then delegates to the VFS layer.  The @c stat_buf layout follows the
@@ -157,7 +157,7 @@ kern_err_t sys_stat(u64 path, u64 statbuf, u64 a3, u64 a4, u64 a5, u64 a6)
 /**
  * @brief Stat the open file descriptor @p fd into a POSIX @c stat buffer.
  *
- * FDs 0–2 (stdio) return synthetic character-device metadata since they have
+ * FDs 0-2 (stdio) return synthetic character-device metadata since they have
  * no OFT entry in the default configuration.
  */
 kern_err_t sys_fstat(u64 fd, u64 statbuf, u64 a3, u64 a4, u64 a5, u64 a6)
@@ -284,7 +284,7 @@ kern_err_t sys_newfstatat(
   return sys_stat(pathname, statbuf, 0, 0, 0, 0);
 }
 
-/** @brief Duplicate @p oldfd to the lowest free fd ≥ 3. */
+/** @brief Duplicate @p oldfd to the lowest free fd >= 3. */
 kern_err_t sys_dup(u64 oldfd, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
 {
   (void)a2;
@@ -544,7 +544,7 @@ kern_err_t sys_pread64(u64 fd, u64 buf, u64 count, u64 offset, u64 a5, u64 a6)
  * @brief Write @p count bytes to @p fd at absolute @p offset without moving the
  * seek position.
  *
- * Stdio fds (0–2) delegate to ::sys_write since they have no seekable OFT
+ * Stdio fds (0-2) delegate to ::sys_write since they have no seekable OFT
  * entry.  For regular files, the OFT offset is saved and restored.
  */
 kern_err_t sys_pwrite64(u64 fd, u64 buf, u64 count, u64 offset, u64 a5, u64 a6)
