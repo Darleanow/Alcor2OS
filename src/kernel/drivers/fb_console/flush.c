@@ -3,14 +3,8 @@
  * @brief Dirty-cell flush batch + character emission for the framebuffer
  * console.
  *
- * Two related responsibilities:
- *   - @ref put_cp_at_cursor — write one codepoint at the cell cursor, mark
- *     the cell dirty (in batch mode) or blit it immediately, and advance.
- *     Called once per glyph emitted by the ANSI/UTF-8 feeder.
- *   - @ref flush_batch — turn every cell whose @c dirty bit is set in the
- *     [@c batch_r0, @c batch_r1] row range into pixels, in one VRAM pass,
- *     using a heap-owned per-row scratch (@ref s_flush_ci) so we can avoid
- *     re-resolving the atlas glyph for every scanline of every cell.
+ * @ref put_cp_at_cursor writes one codepoint in the grid, @ref flush_batch
+ * turns the dirty cells into pixels in one VRAM pass.
  */
 
 #include <alcor2/kstdlib.h>
@@ -21,9 +15,7 @@
 /**
  * @brief Per-cell scratch built by @ref flush_batch before walking scanlines.
  *
- * Holds everything a single cell's row blit needs so the inner scanline loop
- * never re-touches the @ref fb_cell_t — that loop already runs @c cell_h times
- * per dirty cell, so any per-cell work paid up-front is amortised.
+ * Filled once per cell, read @c cell_h times.
  *
  * @c glyph_base @c == @c NULL signals "bg-only" (space, blink-off, or atlas
  * miss): the scanline loop fills the cell width with @c bg_pk and skips the
@@ -43,15 +35,14 @@ struct flush_cell_cache
 /**
  * @brief Per-row scratch used by @ref flush_batch.
  *
- * Sized at ~48 B per cell — at 160+ cols far too large for the 8 KiB kernel
+ * Sized at ~48 B per cell - at 160+ cols far too large for the 8 KiB kernel
  * stack, so heap-owned and only grown via @ref flush_ci_ensure when the grid
  * widens. NULL until the first reflow allocates it.
  */
 static struct flush_cell_cache *s_flush_ci = NULL;
 
 /**
- * @brief Capacity of @ref s_flush_ci, in cells. Tracked separately because the
- * heap allocator does not let us query a block's size.
+ * @brief Capacity of @ref s_flush_ci, in cells.
  */
 static int s_flush_ci_cols = 0;
 
@@ -59,8 +50,7 @@ static int s_flush_ci_cols = 0;
  * @brief Grow the per-row scratch to hold at least @p cols entries.
  *
  * Allocation failure leaves the previous buffer in place: @ref flush_batch
- * tolerates @c s_flush_ci being NULL but not smaller than the current grid,
- * so retaining the larger old buffer is preferable to shrinking on failure.
+ * tolerates @c s_flush_ci being NULL but not smaller than the current grid.
  *
  * @param cols  Minimum capacity in cells.
  */
@@ -81,9 +71,7 @@ void flush_ci_ensure(int cols)
 /**
  * @brief Slow-path repaint used when the framebuffer is not 32-bpp.
  *
- * Falls back to @ref blit_cell per dirty cell because the row-cache fast path
- * assumes 32-bpp fill/blend primitives. Linear in the row range — neither
- * 24/16-bpp nor the no-atlas state is performance critical, so this is fine.
+ * Falls back to @ref blit_cell per dirty cell.
  *
  * @param r0  First row in the dirty range (clamped).
  * @param r1  Last row in the dirty range (clamped).
@@ -104,9 +92,8 @@ static void flush_batch_slow(int r0, int r1)
 /**
  * @brief Populate a single @ref flush_cell_cache entry from its source cell.
  *
- * Splits the per-cell prep out of the row loop so the scratch population
- * fits in 25 LOC and is independently followable. Blink-off and atlas-miss
- * cells collapse to @c bg_only by clearing @c glyph_base.
+ * Blink-off and atlas-miss cells collapse to @c bg_only by clearing @c
+ * glyph_base.
  *
  * @param dst  Scratch entry to fill (caller indexes per column).
  * @param c    Source cell.
@@ -150,7 +137,7 @@ static void flush_prep_cell(struct flush_cell_cache *dst, const fb_cell_t *c)
  * @brief Paint one scanline of one dirty cell using its prepared scratch.
  *
  * Three sub-cases, in order: underline bar overlay, bg-only fill, glyph-row
- * blend. The early returns keep the inner loop branch-light.
+ * blend.
  *
  * @param ci_cc       Scratch entry for this column.
  * @param dst         Destination row pointer at this cell's left edge.
@@ -182,9 +169,8 @@ static void flush_paint_scanline(
  * @brief Walk the scratch across one cell-row's scanlines and clear the
  * dirty bits when done.
  *
- * Iterates scanlines outermost, columns innermost — same cache walk as the
- * monolithic loop, so the per-cell scratch payload stays hot in L1 across the
- * @c cell_h iterations.
+ * Iterates scanlines outermost, columns innermost, which keeps the scratch in
+ * L1.
  *
  * @param ci          Per-column scratch, prepped by @ref flush_prep_cell.
  * @param row         First cell of the row in @c fb_ctx.cells.
@@ -219,10 +205,8 @@ static void flush_paint_row(
  * in one VRAM pass.
  *
  * Fast path resolves each cell's atlas glyph into the per-row scratch once,
- * then walks scanline-by-scanline so the inner loop is a tight 4-byte fill
- * or alpha-blend. The slow path falls back to @ref blit_cell per cell — that
- * covers 24/16-bpp and the no-atlas state, neither of which is performance
- * critical.
+ * then walks scanline-by-scanline so the inner loop is a tight 4-byte fill or
+ * alpha-blend. The slow path falls back to @ref blit_cell per cell.
  */
 void flush_batch(void)
 {
@@ -259,7 +243,7 @@ void flush_batch(void)
  *        bottom.
  *
  * Called from @ref put_cp_at_cursor when the cursor sat past the right
- * margin from the previous emit — we wait until the next emit to wrap so a
+ * margin from the previous emit - we wait until the next emit to wrap so a
  * write that ends on the last column doesn't add a phantom newline.
  */
 static void wrap_cursor(void)
@@ -276,9 +260,7 @@ static void wrap_cursor(void)
  * @brief Commit @p cp with the live SGR state into @p c and either mark dirty
  *        (batch mode) or blit immediately.
  *
- * Splits out so the equality check is a single early-return rather than the
- * top of a deeply nested block. Skips identical-content writes so line editors
- * that repaint unchanged regions don't hammer VRAM.
+ * Identical content is skipped: editors often repaint unchanged lines.
  *
  * @param c   Target cell.
  * @param cp  Codepoint to store.

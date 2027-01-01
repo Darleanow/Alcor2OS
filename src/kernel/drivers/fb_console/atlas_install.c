@@ -2,11 +2,9 @@
  * @file src/kernel/drivers/fb_console/atlas_install.c
  * @brief Userspace atlas submission pipeline for the framebuffer console.
  *
- * Implements @ref fb_console_set_atlas and its phases: validate descriptor →
- * mirror user buffers into kernel copies → reflow the cell grid when cell
- * geometry changes → repaint + broadcast @c SIGWINCH. Lives in its own file
- * because each phase has its own failure mode that needs an unambiguous
- * return path, which crowded @c api.c when inlined.
+ * Implements @ref fb_console_set_atlas and its phases: validate descriptor ->
+ * mirror user buffers into kernel copies -> reflow the cell grid when cell
+ * geometry changes -> repaint + broadcast @c SIGWINCH.
  */
 
 #include <alcor2/drivers/fb_console.h>
@@ -16,8 +14,7 @@
 #include <alcor2/types.h>
 #include <kernel/drivers/fb_console/internal.h>
 
-/** @brief Linux SIGWINCH number. Forward-declared so we don't pull in
- * @c <proc/signal.h> for a single broadcast call. */
+/** @brief Linux SIGWINCH number. */
 #define SIGWINCH 28
 
 /** @brief Wake every process so TUIs re-query @c TIOCGWINSZ after a reflow.
@@ -27,9 +24,8 @@ void proc_signal_broadcast(int signum);
 /**
  * @brief Validate @p meta and the user buffers it points at.
  *
- * Kept separate from the install step so a bad submission fails fast without
- * any allocation churn. Both halves of validation (logical caps via
- * @ref atlas_meta_is_sane, and address-range checks via vmm) must pass.
+ * Nothing is allocated before both the sizes and the user addresses are
+ * checked.
  *
  * @param meta      Atlas descriptor copied from userspace.
  * @param cp_bytes  Out: size of the codepoint map in bytes, for the install
@@ -52,10 +48,8 @@ static bool validate_atlas_meta(const fb_console_atlas_t *meta, u64 *cp_bytes)
  * @brief Mirror the user-side atlas into kernel-owned buffers and publish
  *        every field of @p meta into @c fb_ctx.atlas_*.
  *
- * The copy is what lets the kernel keep rendering after the submitting
- * process @c munmap's its source — without it, every cell blit would race
- * the unmap. Previous atlas storage is kfree'd here so a reload doesn't
- * leak memory across submissions.
+ * The copy is what lets the kernel keep rendering after the submitting process
+ * @c munmap's its source. The previous atlas is freed.
  *
  * @param meta      Validated descriptor.
  * @param cp_bytes  Size of the codepoint map (from @ref validate_atlas_meta).
@@ -101,8 +95,7 @@ static int install_atlas_payload(const fb_console_atlas_t *meta, u64 cp_bytes)
  * @brief Compute the new column/row counts that fit @p new_cell_w/h pixels
  * inside the framebuffer with @ref FB_CONSOLE_MARGIN on each side.
  *
- * Clamped to at least 1x1 so a comically large atlas doesn't produce a
- * degenerate empty grid that breaks the renderer's bounds assumptions.
+ * At least 1x1.
  *
  * @param new_cell_w  Cell width in pixels.
  * @param new_cell_h  Cell height in pixels.
@@ -126,10 +119,7 @@ static void compute_grid_dims(
  * @brief Allocate a fresh empty grid sized @p cols x @p rows and replace
  *        @c fb_ctx.cells with it.
  *
- * Pre-existing cells are dropped — cell coordinates have no meaning across a
- * column reflow. On kmalloc failure the existing grid stays in place; the
- * caller (still inside the atlas install path) keeps rendering with the old
- * geometry rather than crashing.
+ * The old cells are dropped. On kmalloc failure, the old grid stays in place.
  *
  * @param cols  New column count.
  * @param rows  New row count.
@@ -157,9 +147,8 @@ static bool swap_grid_for_dims(int cols, int rows)
  * @brief Bg-fill the whole framebuffer (margins included) at the current
  *        default bg colour.
  *
- * Used by @ref reflow_grid_for_atlas after a cell-size change so margin
- * pixels that fell outside the new grid get cleared — without it, residue
- * from the previous geometry would survive at the edges.
+ * Used by @ref reflow_grid_for_atlas after a cell-size change so margin pixels
+ * that fell outside the new grid get cleared.
  */
 static void clear_framebuffer_to_default_bg(void)
 {
@@ -173,8 +162,7 @@ static void clear_framebuffer_to_default_bg(void)
  *        the live one.
  *
  * No-op when the cell geometry matches what's already on screen (atlas reload
- * with same metrics). On grid resize, the previous cell content is discarded —
- * cell coordinates don't survive a cols/rows change in any well-defined way.
+ * with same metrics). On grid resize, the previous cell content is discarded.
  * On kmalloc failure the existing grid is left in place and the atlas blit
  * clips to the old @c cell_w/cell_h instead.
  *
@@ -211,8 +199,7 @@ static void reflow_grid_for_atlas(const fb_console_atlas_t *meta)
 /**
  * @brief Repaint the whole grid and wake every TUI when the geometry changed.
  *
- * @c SIGWINCH is sent only when the grid dimensions actually changed; a same-
- * size reload doesn't need to disturb any TUI's redraw state.
+ * @c SIGWINCH is sent only when the grid dimensions actually changed.
  *
  * @param old_cols  Column count captured before @ref reflow_grid_for_atlas.
  * @param old_rows  Row count captured before @ref reflow_grid_for_atlas.
@@ -233,10 +220,9 @@ static void repaint_and_notify_winsize(int old_cols, int old_rows)
  * @brief Register a userspace glyph atlas and reflow the cell grid to its
  *        cell size.
  *
- * Pipeline: validate descriptor → mirror user buffers into kernel copies →
- * reflow the grid if cell geometry changed → repaint + broadcast
- * @c SIGWINCH. Each phase is its own helper so the failure cases (validation
- * fails, copy OOM, reflow OOM) have unambiguous return paths.
+ * Pipeline: validate descriptor -> mirror user buffers into kernel copies ->
+ * reflow the grid if cell geometry changed -> repaint + broadcast
+ * @c SIGWINCH.
  *
  * @param meta  Atlas descriptor.
  * @return 0 on success, -1 on any validation or installation failure.

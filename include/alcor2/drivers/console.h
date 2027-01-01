@@ -4,12 +4,11 @@
  *
  * Plain 8x16 ISO Latin-1 bitmap text with cursor advance, scroll, and the
  * @c \\n / @c \\r / @c \\b / @c \\t controls. No escape sequences, no SGR,
- * no charset switching, no UTF-8 multibyte — strictly for kernel messages
- * before the user-space terminal takes over.
+ * no charset switching, no UTF-8 multibyte - strictly for kernel messages
+ * before that terminal takes over.
  *
- * The user-facing terminal emulator (Fira via FreeType + HarfBuzz, full
- * ANSI/CSI, DEC line drawing, 256-color SGR) lives in
- * @c user/shell/platform/fb_tty.c.
+ * The user-facing terminal emulator (ANSI/CSI, DEC line drawing, 256-color
+ * SGR) lives in @c src/kernel/drivers/fb_console.
  */
 
 #ifndef ALCOR2_CONSOLE_H

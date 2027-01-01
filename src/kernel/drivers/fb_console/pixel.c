@@ -2,9 +2,7 @@
  * @file src/kernel/drivers/fb_console/pixel.c
  * @brief Raw framebuffer pixel primitives for the fb_console module.
  *
- * Pure pixel-level access: no awareness of cells, glyphs, or grid. Every
- * higher layer (cell, flush, mouse cursor) routes through these so the
- * per-bpp marshalling lives in exactly one place.
+ * Every higher layer (cell, flush, mouse cursor) goes through these.
  */
 
 #include <alcor2/types.h>
@@ -30,9 +28,8 @@
  * the 5-bit slot inside RGB565. */
 #define RGB565_B_LOSS 3
 
-/** @brief Byte index of the blue channel in a little-endian 24-bit RGB
- * triplet (B is first byte, then G, then R). Named because the bare @c [0]
- * subscript reads as positional even when it's intentional. */
+/** @brief Byte index of the blue channel in a little-endian 24-bit RGB triplet
+ * (B is first byte, then G, then R). */
 #define BGR24_B 0u
 
 /** @brief Byte index of the green channel in a little-endian 24-bit RGB
@@ -54,10 +51,7 @@
 /**
  * @brief Translate the framebuffer's bits-per-pixel into bytes-per-pixel.
  *
- * Centralised so every code path that strides through a scanline agrees on
- * the same value; the @c default falls back to 4 because Limine's preferred
- * format is 32 bpp and assuming it keeps the renderer alive if the bootloader
- * ever reports an unfamiliar mode.
+ * Unknown depths count as 32 bpp, the usual Limine format.
  *
  * @param bpp  Bits per pixel reported by the framebuffer request.
  * @return Bytes per pixel (1..4 in practice).
@@ -79,11 +73,7 @@ u8 bytes_pp_from_bpp(u16 bpp)
 /**
  * @brief Plot one pixel honouring the current framebuffer depth.
  *
- * Clips silently against (@c width, @c height) at the only place where a
- * pixel actually lands so the dozens of callers (atlas glyphs, mouse halo,
- * cell underline) need not each defend against out-of-bounds coordinates.
- * The 32-bpp path forces the alpha byte to opaque so an alpha-aware
- * compositor downstream doesn't see ghost pixels from previous frames.
+ * Pixels outside of the screen are ignored.
  *
  * @param x      Pixel column.
  * @param y      Pixel row.
@@ -181,8 +171,6 @@ void fb_draw_glyph(u32 x, u32 y, const u8 *glyph, u32 fg, u32 bg)
 
 /**
  * @brief Draws a fallback character using the built-in VGA font.
- *
- * Looks up the character in the Latin-1 atlas. If not found, falls back to '?'.
  *
  * @param x  Top-left X coordinate.
  * @param y  Top-left Y coordinate.

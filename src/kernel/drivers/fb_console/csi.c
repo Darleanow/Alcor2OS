@@ -17,7 +17,7 @@
  * @brief Parse up to @p maxn decimal parameters from @c esc_buf into @p pv.
  *
  * Empty fields default to 0 so a sequence like @c CSI@c ;5@c m parses as
- * (0, 5) — matches xterm so SGR's "reset" semantics survive an empty first
+ * (0, 5) - matches xterm so SGR's "reset" semantics survive an empty first
  * param. Stops before the final byte; @ref handle_csi consumes it after.
  *
  * @param pv    Destination buffer for parsed params.
@@ -45,12 +45,7 @@ int csi_params(int *pv, int maxn)
 }
 
 /**
- * @brief Convenience for cursor-movement sequences: parse first param,
- * default to 1 when missing or zero.
- *
- * Matches CSI semantics for @c CUU/@c CUD/@c CUF/@c CUB and friends — a
- * missing or zero count means "move by 1", not "move by 0". Returning 1
- * directly here keeps the @ref handle_csi switch arms tiny.
+ * @brief First parameter of a sequence, 1 when missing or zero.
  *
  * @return First parameter or 1.
  */
@@ -67,10 +62,7 @@ static int csi_param1(void)
  * @brief Blank the inclusive rectangle [(y0, x0), (y1, x1)] using the current
  * SGR fg/bg.
  *
- * Skips cells that already match the target state — every CSI @c K (erase
- * line) on a clean line would otherwise mark hundreds of unchanged cells
- * dirty and waste VRAM bandwidth. Bounds-clamp per cell rather than per call
- * so partially-off-screen rectangles still erase the visible region.
+ * The part of the rectangle outside of the screen is ignored.
  *
  * @param y0  Top row (inclusive).
  * @param x0  Left column (inclusive).
@@ -104,7 +96,7 @@ static void erase_rect(int y0, int x0, int y1, int x1)
 }
 
 /**
- * @brief @c CSI @c H / @c f — cursor position. Row and column are 1-based on
+ * @brief @c CSI @c H / @c f - cursor position. Row and column are 1-based on
  * the wire; the cell grid is 0-based, so each gets a @c -1.
  */
 static void csi_cup(void)
@@ -121,9 +113,7 @@ static void csi_cup(void)
   fb_ctx.cx = col - 1;
 }
 
-/** @brief Capacity of the DEC private-mode param vector. xterm only ever
- * sends a handful of modes in one sequence; 4 covers every real-world case
- * without growing the kernel stack. */
+/** @brief Capacity of the DEC private-mode param vector. */
 #define DEC_PM_MAX_PARAMS 4
 
 /** @brief @c esc_buf length minimum for a valid private-mode sequence:
@@ -167,9 +157,8 @@ static int dec_pm_parse_params(int *pv)
  * @brief Apply one parsed DEC private-mode number with set/reset polarity.
  *
  * Only the modes the renderer honours are tracked: cursor visibility (25) and
- * application cursor keys (1). Mode @c ?1049 (alt screen) is intentionally
- * ignored — we draw into the live grid and accept the cosmetic mismatch in
- * exchange for simpler state.
+ * application cursor keys (1). Mode @c ?1049 (alt screen) is ignored, there is
+ * only one grid.
  *
  * @param mode  DEC private-mode number.
  * @param on    @c true for @c h (set), @c false for @c l (reset).
@@ -183,12 +172,7 @@ static void dec_pm_apply(int mode, bool on)
 }
 
 /**
- * @brief @c CSI @c ?N @c h / @c CSI @c ?N @c l — DEC private mode set/reset.
- *
- * Parse-then-apply split: @ref dec_pm_parse_params extracts the param list,
- * @ref dec_pm_apply consumes one entry. Done this way so the parser does not
- * need to know which modes the renderer cares about, and the apply step does
- * not need to know how the param list was buffered.
+ * @brief @c CSI @c ?N @c h / @c CSI @c ?N @c l - DEC private mode set/reset.
  *
  * @param cmd  @c 'h' for set, @c 'l' for reset.
  */
@@ -203,11 +187,8 @@ static void csi_dec_private(char cmd)
 }
 
 /**
- * @brief @c CSI @c A/@c B/@c C/@c D — relative cursor motion, clamped to the
+ * @brief @c CSI @c A/@c B/@c C/@c D - relative cursor motion, clamped to the
  *        grid edge.
- *
- * One function for all four because they only differ in axis and sign; the
- * clamp logic is identical and easy to get wrong if duplicated.
  *
  * @param cmd  Final byte, one of @c A / @c B / @c C / @c D.
  */
@@ -243,7 +224,7 @@ static void csi_cursor_move(char cmd)
 }
 
 /**
- * @brief @c CSI @c G (CHA) / @c CSI @c d (VPA) — absolute column or row
+ * @brief @c CSI @c G (CHA) / @c CSI @c d (VPA) - absolute column or row
  *        positioning. Both are 1-based on the wire and clamped to the grid.
  *
  * @param cmd  Final byte: @c G for column, @c d for row.
@@ -263,10 +244,10 @@ static void csi_absolute_axis(char cmd)
 }
 
 /**
- * @brief @c CSI @c J (ED) — erase in display (mode 0/1/2).
+ * @brief @c CSI @c J (ED) - erase in display (mode 0/1/2).
  *
- * Empty param defaults to mode 0 (cursor → end of display). Unknown modes
- * drop silently so an obscure mode 3 (scrollback clear) doesn't burn output.
+ * Empty param defaults to mode 0 (cursor -> end of display). Unknown modes are
+ * ignored.
  */
 static void csi_erase_display(void)
 {
@@ -287,7 +268,7 @@ static void csi_erase_display(void)
 }
 
 /**
- * @brief @c CSI @c K (EL) — erase in line (mode 0/1/2).
+ * @brief @c CSI @c K (EL) - erase in line (mode 0/1/2).
  *
  * Same default + drop-unknown rule as @ref csi_erase_display.
  */
@@ -305,7 +286,7 @@ static void csi_erase_line(void)
 }
 
 /**
- * @brief @c CSI @c X (ECH) — erase Pn chars at the cursor, no cursor move.
+ * @brief @c CSI @c X (ECH) - erase Pn chars at the cursor, no cursor move.
  */
 static void csi_erase_chars(void)
 {
@@ -374,9 +355,8 @@ static void mark_rows_dirty(int r0, int r1)
 /**
  * @brief Scroll the DECSTBM region down by one row.
  *
- * Shared by @c ESC@c M (RI) and any future scroll-on-RI logic. The shift is
- * bottom-up so source rows are read before overwrite. Cells outside the
- * region are untouched.
+ * Used by @c ESC@c M (RI). The shift is bottom-up so source rows are read
+ * before overwrite. Cells outside the region are untouched.
  */
 void scroll_region_down(void)
 {
@@ -483,9 +463,9 @@ static void csi_delete_lines(void)
 }
 
 /**
- * @brief @c CSI @c b (REP) — repeat the last emitted codepoint Pn times.
+ * @brief @c CSI @c b (REP) - repeat the last emitted codepoint Pn times.
  *
- * No-op when no codepoint has been emitted yet — there is nothing to repeat.
+ * No-op when no codepoint has been emitted yet - there is nothing to repeat.
  */
 static void csi_repeat(void)
 {
@@ -496,14 +476,14 @@ static void csi_repeat(void)
     put_cp_at_cursor(fb_ctx.last_cp);
 }
 
-/** @brief @c CSI @c s — save cursor (paired with @c CSI @c u). */
+/** @brief @c CSI @c s - save cursor (paired with @c CSI @c u). */
 static void csi_save_cursor(void)
 {
   fb_ctx.saved_cx = fb_ctx.cx;
   fb_ctx.saved_cy = fb_ctx.cy;
 }
 
-/** @brief @c CSI @c u — restore cursor saved by @c CSI @c s. */
+/** @brief @c CSI @c u - restore cursor saved by @c CSI @c s. */
 static void csi_restore_cursor(void)
 {
   fb_ctx.cx = fb_ctx.saved_cx;
@@ -514,10 +494,7 @@ static void csi_restore_cursor(void)
  * @brief Final-byte dispatcher for the assembled CSI sequence.
  *
  * The DEC private-mode prefix (@c ?) is detected up-front and routed to
- * @ref csi_dec_private. Each remaining final byte hands off to a small
- * per-command helper. Unknown final bytes are dropped silently — the modern
- * terminal protocol is full of obscure sequences and erroring out would
- * burn legitimate output to the screen.
+ * @ref csi_dec_private. Unknown final bytes are ignored.
  */
 void handle_csi(void)
 {

@@ -1,13 +1,11 @@
 /**
  * @file src/kernel/drivers/fb_console/ansi.c
- * @brief ANSI/CSI escape parser, UTF-8 decoder, and SGR/colour resolution for
- * the framebuffer console.
+ * @brief ANSI/CSI escape parser and UTF-8 decoder of the framebuffer console.
  *
  * The entry point @ref feed_byte is the state machine: bytes coming from
  * @ref fb_console_write_raw pass through the ANSI ESC/CSI / G0-charset
  * states before falling through to UTF-8 decoding and finally
- * @ref put_cp_at_cursor. SGR colour handling lives next to the parser
- * because @c ansi16_fg / @c ansi256_to_rgb are referenced only here.
+ * @ref put_cp_at_cursor.
  */
 
 #include <alcor2/types.h>
@@ -74,9 +72,7 @@ static u32 acs_to_unicode(u8 b)
 /**
  * @brief Apply one C0 control character to the cursor/grid state.
  *
- * Only the four characters userspace actually emits in normal output
- * (LF/CR/BS/HT) are honoured. Everything else (BEL, etc.) is dropped — no
- * audible terminal, no in-band signalling we care about.
+ * LF, CR, BS and HT are honoured, the others (BEL...) are dropped.
  *
  * @param b  Control byte (< 0x20 or 0x7F).
  */
@@ -109,17 +105,14 @@ static void handle_control(u8 b)
 }
 
 /** @brief First lower-case ASCII codepoint. The DEC Special Graphics set only
- * remaps the lower-case range, so the translation gate is "is this in the ACS
- * mapping range?" — anything below stays untouched. */
+ * remaps from there. */
 #define ASCII_LOWER_A 0x60u
 
 /** @brief First printable ASCII codepoint (space). Everything below is C0
  * control which feeds @ref handle_control. */
 #define ASCII_SPACE 0x20u
 
-/** @brief ASCII DEL (0x7F). Outside the printable range but also not a
- * standard C0 control; routed through @ref handle_control with the other
- * controls so the UTF-8 lead-byte check skips it. */
+/** @brief ASCII DEL (0x7F). Handled as a control character. */
 #define ASCII_DEL 0x7Fu
 
 /** @brief First non-ASCII byte. Anything @c >= this is either a UTF-8
@@ -179,7 +172,7 @@ static void handle_control(u8 b)
 #define UTF8_CONT_PAYLOAD_BITS 6u
 
 /** @brief Highest valid Unicode codepoint (Plane 16's last slot). Anything
- * above gets replaced with @c '?' rather than rendered as a phantom glyph. */
+ * above gets replaced with @c '?'. */
 #define UNICODE_MAX 0x10FFFFu
 
 /**
@@ -214,7 +207,7 @@ static void utf8_begin(u32 lead_bits, u8 remaining)
  * @brief Try to start a UTF-8 multi-byte sequence based on the high bits of
  *        @p b.
  *
- * @param b  Lead byte (≥ 0x80).
+ * @param b  Lead byte (>= 0x80).
  * @return @c true if @p b is a valid 2/3/4-byte lead and the decoder is now
  *         armed; @c false if @p b is a stray continuation or invalid lead.
  */
@@ -239,10 +232,9 @@ static bool utf8_try_start(u8 b)
  * @brief Stream one byte through the UTF-8 decoder; emit a codepoint when a
  *        sequence completes.
  *
- * Self-restarting on broken sequences (stray continuation, invalid lead):
- * emits a @c ? and replays the offending byte fresh. This keeps a corrupt
- * input stream from desyncing the parser forever, at the cost of one
- * placeholder glyph. ANSI/CSI sequences are stripped upstream by
+ * Self-restarting on broken sequences (stray continuation, invalid lead): emits
+ * a @c ? and replays the offending byte fresh. ANSI/CSI sequences are stripped
+ * upstream by
  * @ref feed_byte so this only ever sees printable / control bytes.
  *
  * @param b  Input byte.
@@ -278,7 +270,7 @@ static void feed_utf8(u8 b)
   }
 }
 
-/** @brief ASCII ESC byte, 0x1B — opens the ANSI ESC/CSI state machine. */
+/** @brief ASCII ESC byte, 0x1B - opens the ANSI ESC/CSI state machine. */
 #define ASCII_ESC 0x1Bu
 
 /**
@@ -328,10 +320,9 @@ static void feed_byte_esc(u8 b)
 /**
  * @brief Handle one byte while the parser is accumulating a CSI sequence.
  *
- * Parameter bytes (digits, @c ;, @c ?) append to @c esc_buf; anything else is
- * the final byte, which gets appended too and triggers @ref handle_csi. The
- * @c esc_buf overflow guard silently truncates — overlong sequences would
- * have to be hostile, not real terminal output.
+ * Parameter bytes (digits, @c;, @c ?) append to @c esc_buf; anything else is
+ * the final byte, which gets appended too and triggers @ref handle_csi.
+ * Overlong sequences are truncated.
  *
  * @param b  Byte received inside the CSI sequence.
  */
@@ -350,9 +341,8 @@ static void feed_byte_csi(u8 b)
  * @brief Handle one byte while the parser is waiting for a G0 charset
  *        designator after @c ESC@c (/@c ).
  *
- * Only @c 0 (DEC Special Graphics) and the @c B/A/U/1/2 family (US ASCII /
- * UK / line-drawing reset) are recognised; any other byte still exits the
- * state to avoid wedging the parser on an unknown designator.
+ * Only @c 0 (DEC Special Graphics) and the @c B/A/U/1/2 family (US ASCII / UK /
+ * line-drawing reset) are recognised; any other byte still exits the state.
  *
  * @param b  Designator byte.
  */
@@ -369,9 +359,8 @@ static void feed_byte_charset(u8 b)
  * @brief Top-level byte sink: drive the ESC/CSI state machine, fall through
  * to UTF-8 on plain bytes.
  *
- * Four-state machine — 0 normal, 1 saw @c ESC, 2 inside CSI, 3 inside
- * charset designator — implemented as a switch + per-state helper so each
- * branch fits in one screen.
+ * Four-state machine - 0 normal, 1 saw @c ESC, 2 inside CSI, 3 inside charset
+ * designator.
  *
  * @param b  Input byte.
  */

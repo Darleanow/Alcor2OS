@@ -3,11 +3,7 @@
  * @brief Text caret (blinking block cursor) tracker for the framebuffer
  * console.
  *
- * Named @c caret_* (not @c cursor_*) to keep it unambiguously distinct from
- * the software mouse cursor that lives in @ref fb_console_mouse.c. Owns the
- * "last drawn at (x, y)" tracker so its statics never leak out via headers —
- * the few cross-file consumers that need to invalidate or query it go through
- * the exported helpers below.
+ * "Caret" is the text cursor, "cursor" the mouse one (mouse.c).
  */
 
 #include <alcor2/types.h>
@@ -16,19 +12,17 @@
 /**
  * @brief Cell currently displaying the inverted-block cursor.
  *
- * @c -1 means "no cursor on screen right now" — @ref caret_erase short-circuits
- * on that sentinel. Tracked separately from the logical cursor (@c fb_ctx.cx /
- * @c fb_ctx.cy) so a single moved-cursor frame only re-blits the previous and
- * new cells instead of redrawing the row.
+ * @c -1 means "no cursor on screen right now" - @ref caret_erase short-circuits
+ * on that sentinel. May lag behind @c fb_ctx.cx / @c fb_ctx.cy.
  */
 static int s_drawn_x = -1;
 static int s_drawn_y =
     -1; /**< @brief Companion of @ref s_drawn_x; see there. */
 
 /**
- * @brief Re-blit the cell currently showing the inverted caret block,
- * restoring the glyph beneath. Idempotent: the @c -1 sentinel makes it a
- * no-op when nothing is painted, so callers do not need to guard themselves.
+ * @brief Re-blit the cell currently showing the inverted caret block, restoring
+ * the glyph beneath. Idempotent: the @c -1 sentinel makes it a no-op when
+ * nothing is painted.
  */
 void caret_erase(void)
 {
@@ -44,10 +38,7 @@ void caret_erase(void)
  * @brief Paint the caret at @c fb_ctx.cx/cy by drawing the cell with fg/bg
  * swapped.
  *
- * Saves/restores the cell's attributes around the inverted blit so the cell
- * grid keeps the "real" glyph state — that way the next blit of the same
- * cell from any path (scroll, atlas reload, scrollback exit) does the right
- * thing without a separate "is this the caret" branch.
+ * The cell itself keeps its real colours, only the pixels are inverted.
  */
 void caret_paint(void)
 {
@@ -84,10 +75,7 @@ void caret_paint(void)
 /**
  * @brief @ref caret_erase followed by @ref caret_paint.
  *
- * Cheap when the cursor has not moved (erase is idempotent on the same cell
- * and paint just re-applies the inversion). Used by the PIT tick path to
- * make the caret blink — flipping @c fb_ctx.blink_on plus a refresh is the
- * whole animation.
+ * The PIT tick calls it to blink the caret.
  */
 void caret_refresh(void)
 {
@@ -99,9 +87,7 @@ void caret_refresh(void)
  * @brief Forget the tracker without repainting.
  *
  * For paths that overwrite the cell themselves (scroll, atlas reflow, fb
- * yield/reclaim): they need the caret machinery to drop its memory of the
- * old position so the next @ref caret_paint records a fresh one rather than
- * trying to erase a cell that no longer holds the inverted glyph.
+ * yield/reclaim): the inverted block is already gone from the screen.
  */
 void caret_clear_drawn(void)
 {
@@ -114,9 +100,7 @@ void caret_clear_drawn(void)
  * forget the tracker.
  *
  * Used by @ref fb_console_write_begin so the batched repaint also wipes the
- * inverted block. Without this, the post-batch flush would leave the old
- * caret visible until the next blink tick — visible flicker during fast
- * output.
+ * inverted block.
  */
 void caret_invalidate_in_batch(void)
 {

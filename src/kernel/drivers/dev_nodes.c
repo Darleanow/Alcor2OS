@@ -26,7 +26,7 @@
 #include <alcor2/types.h>
 
 /**
- * @brief Read from /dev/null — always returns 0 (EOF).
+ * @brief Read from /dev/null - always returns 0 (EOF).
  *
  * @param ctx     Unused.
  * @param buf     Destination buffer (untouched).
@@ -44,7 +44,7 @@ static i64 null_read(void *ctx, void *buf, u64 count, u64 offset)
 }
 
 /**
- * @brief Write to /dev/null — silently discards all data.
+ * @brief Write to /dev/null - silently discards all data.
  *
  * @param ctx     Unused.
  * @param buf     Source buffer (ignored).
@@ -61,7 +61,7 @@ static i64 null_write(void *ctx, const void *buf, u64 count, u64 offset)
 }
 
 /**
- * @brief Read from /dev/zero — fills the buffer with zero bytes.
+ * @brief Read from /dev/zero - fills the buffer with zero bytes.
  *
  * @param ctx     Unused.
  * @param buf     Destination buffer; filled with 0x00.
@@ -78,7 +78,7 @@ static i64 zero_read(void *ctx, void *buf, u64 count, u64 offset)
 }
 
 /**
- * @brief Read from /dev/tty — delegates to the keyboard line discipline.
+ * @brief Read from /dev/tty - delegates to the keyboard line discipline.
  *
  * @param ctx     Unused.
  * @param buf     Destination buffer.
@@ -97,7 +97,7 @@ static i64 tty_read(void *ctx, void *buf, u64 count, u64 offset)
 }
 
 /**
- * @brief Write to /dev/tty — delegates to fb_console.
+ * @brief Write to /dev/tty - delegates to fb_console.
  *
  * @param ctx     Unused.
  * @param buf     Source buffer.
@@ -178,7 +178,7 @@ static i64 fb_console_ioctl_forward(u64 request, u64 arg)
 }
 
 /**
- * @brief ioctl on /dev/tty — handles termios, winsize, keyboard layout, and
+ * @brief ioctl on /dev/tty - handles termios, winsize, keyboard layout, and
  * fb_console controls.
  *
  * @param ctx      Unused.
@@ -245,7 +245,7 @@ static i64 tty_ioctl(void *ctx, u64 request, u64 arg)
 }
 
 /**
- * @brief Read from /dev/fb — returns an alcor_fb_info_t with the framebuffer
+ * @brief Read from /dev/fb - returns an alcor_fb_info_t with the framebuffer
  * geometry.
  *
  * The first @c sizeof(alcor_fb_info_t) bytes yield the geometry struct.
@@ -273,7 +273,7 @@ static i64 fb_read(void *ctx, void *buf, u64 count, u64 offset)
 }
 
 /**
- * @brief ioctl on /dev/fb — forwards FB_CONSOLE_YIELD, FB_CONSOLE_RECLAIM,
+ * @brief ioctl on /dev/fb - forwards FB_CONSOLE_YIELD, FB_CONSOLE_RECLAIM,
  * and FB_CONSOLE_SET_ATLAS.
  *
  * @param ctx      Unused.
@@ -302,7 +302,7 @@ static const ramfs_chardev_ops_t zero_ops = {
  *
  * POLL_IN consults the keyboard line discipline against the calling process's
  * termios (canonical mode reports ready only once a full line is buffered).
- * POLL_OUT is always available — fb_console writes never block.
+ * POLL_OUT is always available - fb_console writes never block.
  *
  * @param ctx     Unused.
  * @param events  Requested events.

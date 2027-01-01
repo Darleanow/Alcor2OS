@@ -1,11 +1,9 @@
 /**
  * @file src/kernel/drivers/fb_console/sgr.c
- * @brief Select Graphic Rendition (SGR) handling — @c CSI @c m parsing.
+ * @brief Select Graphic Rendition (SGR) handling - @c CSI @c m parsing.
  *
  * SGR is the largest @c CSI subset by parameter count: bold/italic/underline
- * attrs, 8/16/256/truecolour fg+bg, and their resets. Lives in its own file
- * because @ref csi_sgr fans out to four kinds of param consumer (reset, attr,
- * basic colour, extended colour) and each is non-trivial on its own.
+ * attrs, 8/16/256/truecolour fg+bg, and their resets.
  */
 
 #include <alcor2/types.h>
@@ -26,7 +24,7 @@ static void sgr_reset(void)
 
 /**
  * @brief Update @c cur_attr from a single-param attribute code (bold,
- *        italic, …, or the corresponding @c 21/22/23/… reset).
+ *        italic, ..., or the corresponding @c 21/22/23/... reset).
  *
  * @param p  SGR code already known to be in the attribute range.
  * @return @c true if @p p matched an attribute code; @c false if the caller
@@ -148,8 +146,7 @@ static bool sgr_apply_extended_color(const int *pv, int np, int *pi)
 }
 
 /** @brief Maximum SGR params consumed in one @c CSI @c m sequence. xterm caps
- * at 16; 32 gives headroom for pathological RGB stacks without growing the
- * kernel stack noticeably. */
+ * at 16. */
 #define SGR_MAX_PARAMS 32
 
 void csi_sgr(void)

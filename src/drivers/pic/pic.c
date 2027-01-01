@@ -31,7 +31,7 @@ void pic_init(void)
   outb(PIC2_CMD, ICW1_INIT | ICW1_ICW4);
   io_wait();
 
-  /* ICW2: remap to vectors 0x20–0x2F (avoid CPU exception range). */
+  /* ICW2: remap to vectors 0x20-0x2F (avoid CPU exception range). */
   outb(PIC1_DATA, 0x20);
   io_wait();
   outb(PIC2_DATA, 0x28);

@@ -37,7 +37,7 @@ bool fb_console_init(void *fb, u64 width, u64 height, u64 pitch, u16 bpp);
 /**
  * @brief Feed @p len bytes into the terminal. Parses UTF-8 + ANSI/CSI; renders
  * to the framebuffer. Safe to call from interrupt context only if the caller
- * has serialised access — there is no internal locking for now.
+ * has serialised access - there is no internal locking for now.
  */
 void fb_console_write(const void *buf, size_t len);
 
@@ -61,7 +61,7 @@ void fb_console_write_end(void);
 
 /**
  * @brief Read one input byte from the keyboard layer into the console's
- * input ring. Called from the keyboard IRQ. Plain pass-through queueing — the
+ * input ring. Called from the keyboard IRQ. Plain pass-through queueing - the
  * kernel keyboard already handles line discipline + layout translation.
  */
 void fb_console_push_input(u8 byte);
@@ -76,7 +76,7 @@ size_t fb_console_read(void *buf, size_t max);
 /**
  * @brief Tick the cursor blink phase. Called from the PIT IRQ (100 Hz).
  *
- * Internally divides by ~50 → ~2 Hz blink. Any write or input keystroke resets
+ * Internally divides by ~50 -> ~2 Hz blink. Any write or input keystroke resets
  * the phase to "on" so the cursor stays visible while the user is interacting.
  */
 void fb_console_tick(void);
@@ -104,10 +104,6 @@ void fb_console_get_size(int *cols, int *rows);
 /**
  * @brief Fill @p out with the live grid dimensions, packaged as a Linux
  * winsize struct ready to be copied to userspace by a TIOCGWINSZ handler.
- *
- * Centralised here (rather than re-derived in every TTY chardev) so the
- * fallback policy and clamp lives next to the console that produces the
- * numbers — single source of truth for TIOCGWINSZ payloads.
  *
  * @param out  Destination winsize; must be non-NULL.
  */

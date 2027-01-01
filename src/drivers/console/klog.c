@@ -8,7 +8,7 @@
 #include <alcor2/types.h>
 #include <stdarg.h>
 
-/** @brief Sideband debug-console port — sinks bytes to the host backend
+/** @brief Sideband debug-console port - sinks bytes to the host backend
  * when one is attached, discards them otherwise. */
 #define DEBUGCON_PORT 0xE9
 
@@ -83,7 +83,7 @@ void klogf(const char *fmt, ...)
       continue;
     }
     fmt++;
-    /* Skip the 'l' length modifier — every integer arg is promoted to
+    /* Skip the 'l' length modifier - every integer arg is promoted to
      * 64-bit through va_arg anyway. */
     if(*fmt == 'l')
       fmt++;
@@ -107,11 +107,11 @@ void klogf(const char *fmt, ...)
       klog_putc('%');
       break;
     case '\0':
-      /* dangling '%' at end of format — stop cleanly */
+      /* dangling '%' at end of format - stop cleanly */
       va_end(ap);
       return;
     default:
-      /* Unknown specifier — echo verbatim so callers see the typo. */
+      /* Unknown specifier - echo verbatim so callers see the typo. */
       klog_putc('%');
       klog_putc(*fmt);
       break;

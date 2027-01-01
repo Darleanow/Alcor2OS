@@ -1,11 +1,6 @@
 /**
  * @file src/kernel/drivers/fb_console/atlas.c
  * @brief Glyph atlas lookup + meta validation.
- *
- * Hot side: codepoint → glyph index resolution called per dirty cell during
- * @ref blit_cell_data and @ref flush_batch. Cold side: @ref atlas_meta_is_sane
- * gates a userspace-submitted descriptor before the rest of the kernel trusts
- * its sizes and indices.
  */
 
 #include <alcor2/drivers/fb_console.h>
@@ -15,11 +10,9 @@
 /**
  * @brief Resolve a Unicode codepoint to its slot in the userspace atlas.
  *
- * Goes through @c atlas_fallback when the codepoint is out of range or maps
- * to no glyph, so renderers can always assume "something will be drawn" and
- * never have to special-case a missing glyph in the hot path. The @c idx
- * sanity check (@c < @c atlas_n_glyphs) guards against a corrupt cp_map
- * leaking through the @ref atlas_meta_is_sane gate.
+ * Goes through @c atlas_fallback when the codepoint is out of range or maps to
+ * no glyph. The @c idx sanity check (@c < @c atlas_n_glyphs) guards against a
+ * corrupt cp_map leaking through the @ref atlas_meta_is_sane gate.
  *
  * @param cp  Unicode codepoint.
  * @return Atlas glyph slot, or @ref ATLAS_NO_GLYPH when no atlas is active.
@@ -39,10 +32,7 @@ u32 atlas_lookup(u32 cp)
 /**
  * @brief Resolve to the bold or italic sub-atlas slot when SGR asks for one.
  *
- * Centralises the offset-add arithmetic so each blit path doesn't reinvent it
- * (or forget the bounds check). Bold wins over italic when both bits are set:
- * the bold variants are typically more readable, and the parser already
- * accepts that combination silently rather than erroring out.
+ * Bold wins over italic when both are set.
  *
  * @param cp    Unicode codepoint.
  * @param attr  Cell SGR bits; only @ref FB_ATTR_BOLD and @ref FB_ATTR_ITALIC
@@ -72,10 +62,7 @@ u32 atlas_lookup_attr(u32 cp, u16 attr)
  * inside the renderer.
  *
  * The @c kmalloc and per-codepoint walks in @ref fb_console_set_atlas trust
- * every field of @p meta verbatim once this returns @c true, so this is the
- * one and only place where an attacker-controlled value gets bounded. Caps
- * are generous (no real font needs anything near them) — the goal is to
- * stop a runaway allocation, not enforce font policy.
+ * every field of @p meta verbatim once this returns @c true.
  *
  * @param meta  Descriptor copied from userspace.
  * @return @c true if every field fits the @c ATLAS_*_MAX caps and stride is

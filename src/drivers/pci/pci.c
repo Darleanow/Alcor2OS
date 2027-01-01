@@ -76,7 +76,7 @@ bool pci_for_each(
       for(u8 func = 0; func < 8; func++) {
         u16 vendor = pci_read16(bus, slot, func, PCI_VENDOR_ID);
         if(vendor == 0xFFFF) {
-          /* No function 0 → empty slot; otherwise just gap, keep scanning. */
+          /* No function 0 -> empty slot; otherwise just gap, keep scanning. */
           if(func == 0)
             break;
           continue;

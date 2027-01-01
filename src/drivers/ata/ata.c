@@ -520,7 +520,7 @@ static i64 pio_write(ata_drive_t *d, u64 lba, u32 count, const void *buf)
  *
  * 4 KB blocks (8 sectors), 1024 entries = 4 MB total. LRU eviction by
  * monotonic counter. Hits (the common case after warm-up) skip DMA/PIO
- * entirely — clang's repeated ELF page reads now cost a memcpy. Misses
+ * entirely - clang's repeated ELF page reads now cost a memcpy. Misses
  * fetch a full 4 KB block so adjacent reads land hot.
  */
 
@@ -694,7 +694,7 @@ i64 ata_write(u8 drive, u64 lba, u32 count, const void *buf)
 }
 
 /**
- * @brief ATA IRQ handler — reading status clears the device's IRQ line.
+ * @brief ATA IRQ handler - reading status clears the device's IRQ line.
  * @param channel Channel index (0 = primary, 1 = secondary).
  */
 void ata_irq(u8 channel)

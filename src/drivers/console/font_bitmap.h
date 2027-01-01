@@ -1,12 +1,7 @@
 /**
  * @file src/drivers/console/font_bitmap.h
- * @brief 8x16 monospace bitmap atlases used by the kernel boot logger.
- *
- * @c font_latin1 is the ISO Latin-1 atlas (kbd @c lat1-16.psfu, code points
- * U+0000-U+00FF) and drives @c console.c. @c font_cp437 is the legacy VGA
- * box-drawing atlas, kept around as a fallback option but unused now that
- * the user-facing terminal (shell fb_tty) renders box drawing through Fira
- * + Unicode.
+ * @brief 8x16 monospace ISO Latin-1 font (kbd @c lat1-16.psfu), indexed by
+ * code point U+0000-U+00FF.
  */
 #ifndef ALCOR2_CONSOLE_FONT_BITMAP_H
 #define ALCOR2_CONSOLE_FONT_BITMAP_H

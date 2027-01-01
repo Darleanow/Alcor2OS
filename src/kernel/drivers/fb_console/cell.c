@@ -4,23 +4,18 @@
  *
  * Turns one @ref fb_cell_t into a rectangle of framebuffer pixels via the
  * userspace atlas (32-bpp fast path or per-pixel for other depths) or the
- * compiled-in CP437 bitmap fallback. Underline drawing piggybacks on the
- * same routine — it is part of the cell's visual contract, not a separate
- * pass.
+ * compiled-in CP437 bitmap fallback.
  */
 
 #include <alcor2/types.h>
 #include <drivers/console/font.h>
 #include <kernel/drivers/fb_console/internal.h>
 
-/** @brief MSB-set seed mask for the left-to-right column scan over a CP437
- * glyph row. Each row is 8 bits; the scan shifts this right one bit per column
- * so the bitmap fallback reads as a sweep, not a magic constant. */
+/** @brief Leftmost pixel of a CP437 glyph row. */
 #define BIT_MSB_8 0x80u
 
 /**
- * @brief Unpacked 0xRRGGBB channels — kept as a struct so the per-pixel slow
- * path can pass them by pointer and avoid re-extracting per loop iteration.
+ * @brief Unpacked 0xRRGGBB channels.
  */
 typedef struct
 {
@@ -31,10 +26,6 @@ typedef struct
 
 /**
  * @brief Split a packed 0xRRGGBB word into its three 8-bit channels.
- *
- * One call site so every blit helper agrees on the channel layout — a
- * renderer that re-implemented the unpack inline could accumulate drift
- * across the atlas and bitmap paths.
  *
  * @param packed  0xRRGGBB.
  * @return Unpacked channels.
@@ -49,15 +40,11 @@ static rgb_channels_t rgb_unpack(u32 packed)
 }
 
 /**
- * @brief Pointer to the start of pixel-x @p px_x on framebuffer row @p y in
- * the 32-bpp fast path.
+ * @brief Framebuffer address of pixel (@p px_x, @p y), 32 bpp only.
  *
- * The row stride is @c fb_ctx.pitch (not @c width * 4) — easy to miscalc if
- * inlined at every call site.
- *
- * @param px_x  Pixel-x of the cell's left edge.
- * @param y     Framebuffer row in pixels.
- * @return Volatile u32 pointer to the row start, 4-byte aligned.
+ * @param px_x  Pixel column.
+ * @param y     Pixel row.
+ * @return Address of the pixel, 4-byte aligned.
  */
 static inline volatile u32 *fb_row_at(u32 px_x, u32 y)
 {
@@ -68,10 +55,6 @@ static inline volatile u32 *fb_row_at(u32 px_x, u32 y)
 /**
  * @brief Bytes per atlas pixel, rounded up from @c atlas_bpp.
  *
- * The @c (bpp + 7) / 8 round-up math reads as "bytes per pixel" only when the
- * @ref BITS_PER_BYTE constant is in the expression — that's why this helper
- * exists rather than the raw division at every call site.
- *
  * @return Bytes per atlas pixel (1..4).
  */
 static inline u32 atlas_pixel_stride(void)
@@ -81,9 +64,6 @@ static inline u32 atlas_pixel_stride(void)
 
 /**
  * @brief Atlas cell width clamped to the live cell width.
- *
- * Atlases with cells smaller than @c fb_ctx.cell_w paint only @c atlas_cell_w
- * pixels per row; clamping here keeps the caller's loop bound symmetric.
  *
  * @return Effective glyph width in pixels.
  */
@@ -108,8 +88,7 @@ static inline u32 atlas_blit_height(void)
  * @brief Bg-fill every framebuffer row inside the cell at (@p px_x, @p px_y).
  *
  * Shared by the space fast path and the smaller-than-cell atlas pre-pass.
- * Without the pre-pass, the uncovered margin keeps stale pixels — the
- * inverted cursor block was observed to leak through.
+ * Without the pre-pass, the uncovered margin would keep stale pixels.
  *
  * @param px_x   Cell left-edge in framebuffer pixels.
  * @param px_y   Cell top-edge in framebuffer pixels.
@@ -125,9 +104,6 @@ static void fill_cell_bg_32bpp(u32 px_x, u32 px_y, u32 bg_pk)
  * @brief Resolve @p cp / @p attr to an atlas glyph base pointer, or NULL when
  * no glyph is registered.
  *
- * Centralises the @ref ATLAS_NO_GLYPH and out-of-bounds checks so both atlas
- * blit paths get the same fallback behaviour without duplicating the guard.
- *
  * @param cp    Cell codepoint.
  * @param attr  SGR attribute bits.
  * @return First byte of the glyph's pixel data, or NULL.
@@ -142,11 +118,10 @@ static const u8 *atlas_glyph_base(u32 cp, u16 attr)
 }
 
 /**
- * @brief 32-bpp atlas blit — row-by-row alpha-blend with at most one bg fill.
+ * @brief 32-bpp atlas blit - row-by-row alpha-blend with at most one bg fill.
  *
  * Pre-fills the cell with bg when the atlas glyph is smaller than the cell so
- * the uncovered margin doesn't keep stale pixels; otherwise every pixel is
- * overwritten as part of the blend so the pre-fill would be wasted work.
+ * the uncovered margin doesn't keep stale pixels.
  *
  * @param c      Cell content.
  * @param px_x   Cell left-edge in framebuffer pixels.
@@ -193,10 +168,6 @@ static bool blit_atlas_32bpp(
 /**
  * @brief Blend one atlas pixel onto the framebuffer at (@p x, @p y).
  *
- * Used by @ref blit_atlas_slow's tight per-pixel loop. The two ATLAS_*_ALPHA
- * indices match the two @c bypp values the renderer supports, so picking
- * between them is a one-bit choice rather than a switch.
- *
  * @param px      Atlas pixel source.
  * @param x       Framebuffer x.
  * @param y       Framebuffer y.
@@ -229,12 +200,8 @@ static void blend_atlas_pixel(
 }
 
 /**
- * @brief Atlas blit for non-32-bpp framebuffers — per-pixel marshalling via
+ * @brief Atlas blit for non-32-bpp framebuffers - per-pixel marshalling via
  * @ref fb_put_pixel.
- *
- * Format-conversion cost dominates here, so the row-cache fast path used by
- * the 32-bpp variant is not worth it — per-pixel through the one marshalling
- * chokepoint keeps the format logic in exactly one place.
  *
  * @return @c true when the glyph was drawn; @c false on atlas miss.
  */
@@ -264,12 +231,11 @@ static bool blit_atlas_slow(
 }
 
 /**
- * @brief CP437 bitmap fallback — bg-fill the cell, then plot the set bits of
+ * @brief CP437 bitmap fallback - bg-fill the cell, then plot the set bits of
  * the 8x16 font glyph centred inside the cell.
  *
- * Used when no atlas is registered or the codepoint has no atlas glyph. Falls
- * back to @c '?' when the codepoint itself has no CP437 mapping (codepoints
- * past 0xff or holes in the table).
+ * Used when no atlas is registered or the codepoint has no atlas glyph.
+ * Codepoints past 0xff are drawn as @c '?'.
  *
  * @param cp      Codepoint to render.
  * @param px_x    Cell left-edge in framebuffer pixels.
@@ -298,11 +264,9 @@ static void
 }
 
 /**
- * @brief Paint the SGR underline bar at the bottom of the cell — 32-bpp only.
+ * @brief Paint the SGR underline bar at the bottom of the cell - 32-bpp only.
  *
- * The slow per-pixel path does not implement underline because no shipped
- * configuration uses a non-32-bpp framebuffer; gating here keeps the
- * underline math out of @ref blit_atlas_slow entirely.
+ * @ref blit_atlas_slow does not draw underlines.
  *
  * @param px_x    Cell left-edge.
  * @param px_y    Cell top-edge.
@@ -319,8 +283,8 @@ static void blit_underline_32bpp(u32 px_x, u32 px_y, u32 eff_fg)
 /**
  * @brief Render @p c at grid (col, row).
  *
- * Tries the first applicable rendering path — 32-bpp atlas, non-32-bpp atlas,
- * or the CP437 bitmap fallback — then overlays the underline bar when SGR
+ * Tries the first applicable rendering path - 32-bpp atlas, non-32-bpp atlas,
+ * or the CP437 bitmap fallback - then overlays the underline bar when SGR
  * underline is on.
  *
  * @param c    Cell content.
@@ -351,9 +315,6 @@ void blit_cell_data(const fb_cell_t *c, int col, int row)
 
 /**
  * @brief Render the cell at the live grid position (col, row).
- *
- * Thin wrapper over @ref blit_cell_data — exists so callers that already own
- * grid coordinates don't repeat the @c row * @c cols + @c col index math.
  *
  * @param col  Grid column.
  * @param row  Grid row.

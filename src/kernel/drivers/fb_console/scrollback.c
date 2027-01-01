@@ -2,14 +2,9 @@
  * @file src/kernel/drivers/fb_console/scrollback.c
  * @brief Scrollback ring + deferred pixel-scroll for the framebuffer console.
  *
- * Two responsibilities, kept together because they share a state machine:
- *   - A ring buffer of recent rows that the keyboard layer can scroll into
- *     view (Shift-PgUp/PgDn). Lines flow into the ring as rows scroll off
- *     the top of the live grid.
- *   - A counter of "rows that need to be scrolled out at the next flush"
- *     so a write that emits N newlines collapses to one VRAM blit instead
- *     of N. Pixel writes are MMIO and bandwidth-bound; this is the single
- *     biggest win for `ls`-style bursts.
+ * Rows that leave the top of the grid go to a ring that Shift-PgUp/PgDn can
+ * bring back into view. Pixels only move at the end of a write, so N newlines
+ * cost one VRAM copy instead of N.
  */
 
 #include <alcor2/kstdlib.h>
@@ -21,9 +16,7 @@
  * @brief Rows whose pixels still need to be scrolled out at the next flush.
  *
  * Updated by @ref scroll_one during a write and consumed by
- * @ref flush_pending_scroll at end-of-write. Deferring collapses a write that
- * emits N newlines into a single VRAM blit instead of N — the biggest win for
- * @c ls -style bursts where MMIO bandwidth dominates.
+ * @ref flush_pending_scroll at end-of-write.
  */
 static int s_pending_scroll = 0;
 
@@ -31,23 +24,20 @@ static int s_pending_scroll = 0;
  * @brief Scrollback ring storage: @c SCROLLBACK_ROWS rows of @ref s_sb_cols
  * cells each, kmalloc'd on first need.
  *
- * NULL until the first @ref scrollback_alloc_for; reflowing to a different
- * column count discards the buffer entirely because cell coordinates have no
- * defined meaning across a column reshape.
+ * NULL until the first @ref scrollback_alloc_for. Dropped when the column count
+ * changes.
  */
 static fb_cell_t *s_sb_buf = NULL;
 
 /**
  * @brief Column count captured when @ref s_sb_buf was allocated.
  *
- * Tracked separately so the write paths can detect a stale buffer (after a
- * reflow without a re-alloc) and skip the push instead of striding into
- * mis-shaped storage.
+ * A mismatch with @c fb_ctx.cols means that the buffer is stale.
  */
 static int s_sb_cols = 0;
 
 /**
- * @brief Ring head index in rows — slot of the oldest stored row.
+ * @brief Ring head index in rows - slot of the oldest stored row.
  *
  * Wraps via modulo @c SCROLLBACK_ROWS; combined with @ref s_sb_used to derive
  * the write slot when the ring is not yet full.
@@ -126,13 +116,9 @@ static void scrollback_shift_grid_up(void)
  * @brief Drop the top row off the grid, shift the rest up, blank the bottom,
  * and queue one pixel-move for flush time.
  *
- * Pushes the scrolled-off row into the ring so it stays accessible via
- * Shift-PgUp. The pixel side is deferred to @ref flush_pending_scroll so a
- * write that emits N newlines collapses to one VRAM blit instead of N — by
- * far the biggest win for @c ls -style bursts where MMIO bandwidth dominates.
+ * The row goes to the ring, the pixels move in @ref flush_pending_scroll.
  *
- * Expands the in-batch dirty range to the full grid because cells have
- * shifted rows; without that, @ref flush_batch would miss the moved cells.
+ * Every row has moved, so the whole grid joins the batch.
  */
 void scroll_one(void)
 {
@@ -150,10 +136,8 @@ void scroll_one(void)
  * @brief Repaint the visible grid blending scrollback history with live cells.
  *
  * Rows above @c s_sb_view come from the ring; the rest come from @c fb_ctx
- * shifted by the offset. Routed through @ref blit_cell_data (not blit_cell)
- * because the ring's cells are private — they must not get written back into
- * @c fb_ctx.cells, only displayed. Caret is erased first so the inverted
- * block doesn't end up duplicated when the live view comes back.
+ * shifted by the offset. The caret is erased first, its inverted block would
+ * move with the view.
  */
 void scrollback_repaint(void)
 {
@@ -188,9 +172,7 @@ void scrollback_repaint(void)
 /**
  * @brief Snap back to the live view (offset = 0) and force a full repaint.
  *
- * Marks every live cell dirty so the next @ref flush_batch picks them up —
- * pixels currently show scrollback rows, so a cheaper "draw the cells under
- * the previous view" would leave the rest unchanged. No-op when already live.
+ * No-op when already live.
  */
 void scrollback_exit(void)
 {
@@ -205,9 +187,8 @@ void scrollback_exit(void)
 /**
  * @brief Scroll the view @p lines rows back into history.
  *
- * Public API called by the keyboard layer on Shift-PgUp. Clamps to the
- * number of rows actually stored so a power-user holding the key down
- * doesn't run past the ring.
+ * Public API called by the keyboard layer on Shift-PgUp. Stops at the oldest
+ * row stored.
  *
  * @param lines  Positive number of rows to reveal from history.
  */
@@ -223,10 +204,6 @@ void fb_console_scrollback_up(int lines)
 
 /**
  * @brief Scroll the view @p lines rows toward the live tail.
- *
- * Symmetric counterpart to @ref fb_console_scrollback_up. Reaching offset 0
- * routes through @ref scrollback_exit to mark everything dirty for a clean
- * resume; intermediate positions just repaint the blended view.
  *
  * @param lines  Positive number of rows to advance toward live.
  */
@@ -244,19 +221,8 @@ void fb_console_scrollback_down(int lines)
 }
 
 /**
- * @brief Drain the pending-scroll counter in one VRAM copy plus dirty marks.
- *
- * 32-bpp fast path does a single in-place kmemcpy of the scrolled-up region
- * (saves N MMIO write passes). Other depths fall back to "mark every cell
- * dirty" and let @ref flush_batch re-blit them. Mouse cursor is invalidated
- * first so the kmemcpy doesn't drag a stale arrow to a new row.
- */
-/**
  * @brief 32-bpp fast path: kmemcpy the surviving rows up by @p n cells, then
  *        mark the freshly exposed bottom rows dirty for the next flush.
- *
- * One MMIO copy beats N per-row blits when bandwidth is the bottleneck —
- * that's the whole reason scrolling is deferred.
  *
  * @param n  Number of cell-rows to scroll out (clamped to @c fb_ctx.rows).
  */
@@ -283,10 +249,6 @@ static void flush_scroll_32bpp(int n)
 /**
  * @brief Slow-path scroll for non-32-bpp framebuffers: mark every cell dirty
  *        and let @ref flush_batch re-blit them.
- *
- * No MMIO kmemcpy here because the row stride math depends on bytes-per-pixel
- * the slow path can't assume; full repaint is simpler and 24/16-bpp is not
- * shipped today.
  */
 static void flush_scroll_slow(void)
 {
@@ -324,9 +286,8 @@ void flush_pending_scroll(void)
 /**
  * @brief (Re)allocate the scrollback ring for @p cols columns.
  *
- * Existing contents are dropped because cell coordinates do not survive a
- * column-count change in any well-defined way. Called on initial bring-up
- * and on every @ref fb_console_set_atlas reflow.
+ * Existing contents are dropped. Called on initial bring-up and on every @ref
+ * fb_console_set_atlas reflow.
  *
  * @param cols  New column count.
  */
@@ -344,7 +305,7 @@ void scrollback_alloc_for(int cols)
  * @brief Forget pending scrolls without flushing them.
  *
  * For paths that are about to repaint the whole grid anyway (reclaim,
- * set_atlas) — flushing first would just waste a VRAM copy.
+ * set_atlas) - flushing first would just waste a VRAM copy.
  */
 void scrollback_drop_pending(void)
 {

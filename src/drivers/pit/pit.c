@@ -43,7 +43,7 @@ static void         pit_irq_handler(u8 irq)
 static void pit_program(u32 frequency)
 {
   if(frequency < 19u)
-    frequency = 19u; /* divisor must fit in 16 bits: PIT_FREQ/65535 ≈ 18.2 */
+    frequency = 19u; /* divisor must fit in 16 bits: PIT_FREQ/65535 ~ 18.2 */
   if(frequency > PIT_FREQ)
     frequency = PIT_FREQ;
 

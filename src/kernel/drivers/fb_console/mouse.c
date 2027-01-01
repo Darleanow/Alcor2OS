@@ -2,7 +2,7 @@
  * @file src/kernel/drivers/fb_console/mouse.c
  * @brief Software mouse cursor overlay for the framebuffer console.
  *
- * 12×19 white arrow with a one-pixel black halo so the pointer stays
+ * 12x19 white arrow with a one-pixel black halo so the pointer stays
  * legible on any background. Erase is destructive: it paints the framebuffer
  * default-bg over the cursor footprint and re-blits the cells underneath,
  * which is correct as long as the underlying cells are still valid (the
@@ -20,9 +20,9 @@
  *
  * Each @c u16 is one row of the cursor; bit @c (BIT_MSB_16 @c >> @c col) is
  * set when that pixel is part of the white body. The halo pass in
- * @ref mouse_cursor_paint walks one cell past every edge so an unset cell
- * with a set neighbour gets painted black first, then the body pass overpaints
- * the set cells white. Two-pass to keep both inner loops branch-light.
+ * @ref mouse_cursor_paint walks one cell past every edge so an unset cell with
+ * a set neighbour gets painted black first, then the body pass overpaints the
+ * set cells white.
  */
 static const u16 cursor_bitmap[19] = {
     0x8000, /* 1............... */
@@ -58,18 +58,15 @@ static const u16 cursor_bitmap[19] = {
 /** @brief Halo (black) colour painted around the body for contrast. */
 #define MOUSE_CURSOR_HALO 0x000000u
 
-/** @brief MSB of a 16-bit bitmap row — used as the seed for the left-to-right
- * column scan via @c (BIT_MSB_16 >> col). Named so the shift in @ref
- * cursor_bit reads as a sweep, not a magic constant. */
+/** @brief Leftmost pixel of a @ref cursor_bitmap row. */
 #define BIT_MSB_16 0x8000u
 
 /**
  * @brief Position and paint-state of the software mouse cursor.
  *
- * @c drawn defaults to @c false so a fresh boot does not show a stray cursor
- * at (0,0) before the user moves the mouse for the first time. Stored
- * separately from the PS/2 driver's position because the renderer also needs
- * "where was the cursor last painted" to erase before repainting.
+ * @c drawn defaults to @c false so a fresh boot does not show a stray cursor at
+ * (0,0) before the user moves the mouse for the first time. The position is
+ * where the cursor was last painted, to erase it.
  */
 struct mouse_cur_state
 {
@@ -84,8 +81,7 @@ static struct mouse_cur_state mouse_cur;
  * @brief Test whether the (row, col) of the arrow bitmap is set.
  *
  * Out-of-range coordinates return false so the halo loop can probe one cell
- * past every edge without bounds-checking the bitmap itself — that one
- * negative result is what gives the cursor its one-pixel outline.
+ * past every edge without bounds-checking the bitmap itself.
  *
  * @param row  Row index (may be negative for halo probing).
  * @param col  Column index (may be negative for halo probing).
@@ -103,9 +99,6 @@ static inline bool cursor_bit(int row, int col)
  *
  * The halo pass paints each unset cell that has at least one set neighbour,
  * giving a one-pixel black outline; the fill pass paints the set cells white.
- * Doing it as two passes (rather than one with branch-per-pixel) keeps both
- * loops branch-light and lets the inner halo loop bail early once a single
- * neighbour is found.
  *
  * @param cx  Cursor x in framebuffer coordinates (top-left of the arrow).
  * @param cy  Cursor y in framebuffer coordinates.
@@ -136,7 +129,7 @@ static void mouse_cursor_paint(i32 cx, i32 cy)
 /**
  * @brief Wipe the arrow's footprint and restore the cells beneath.
  *
- * bg-fills first so margin pixels (outside the cell grid) get cleaned —
+ * bg-fills first so margin pixels (outside the cell grid) get cleaned -
  * @ref blit_cell only repaints whole cells, so an arrow that overhangs the
  * margin would otherwise leave a residual rectangle there.
  *
@@ -167,9 +160,9 @@ static void fill_cursor_footprint_bg(int x0, int y0, int x1, int y1)
  * @brief Re-blit every cell that the cursor footprint touched, restoring the
  *        characters under it.
  *
- * The bg-fill before this would otherwise leave a default-bg rectangle behind
- * — the cell repaint puts the underlying text back. @c cell_w / @c cell_h
- * fall back to 1 so a degenerate boot-time state doesn't divide by zero.
+ * The bg-fill before this would otherwise leave a default-bg rectangle behind -
+ * the cell repaint puts the underlying text back. @c cell_w / @c cell_h fall
+ * back to 1 before the console is set up.
  *
  * @param x0  Inclusive left-edge of the footprint, post-clamp.
  * @param y0  Inclusive top-edge of the footprint, post-clamp.
@@ -218,11 +211,7 @@ static void mouse_cursor_erase(i32 cx, i32 cy)
 /**
  * @brief Paint or move the software mouse cursor to the current PS/2 position.
  *
- * Early-outs in two stages so the PIT tick path stays cheap at rest: first
- * before any work when the user has never moved the mouse (avoids a stray
- * cursor at boot), then after fetching the position when it matches the
- * already-painted location. Erases both the old AND new positions before
- * painting so a fast move past a scroll race can't leave a stale halo.
+ * Does nothing until the mouse has moved. Called at every PIT tick.
  */
 void mouse_cursor_render(void)
 {
@@ -264,10 +253,8 @@ void mouse_cursor_invalidate_for_scroll(void)
 /**
  * @brief Forget the painted-at position without touching pixels.
  *
- * For paths that are about to overwrite the framebuffer themselves
- * (yield, reclaim, blink-driven full re-blit): erasing first would just be
- * extra work, but the next @ref mouse_cursor_render still needs to redraw
- * rather than skip-as-unchanged.
+ * For paths that are about to overwrite the framebuffer themselves (yield,
+ * reclaim, blink-driven full re-blit).
  */
 void mouse_cursor_drop(void)
 {
