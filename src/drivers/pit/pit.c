@@ -64,11 +64,6 @@ void pit_init(u32 frequency)
   irq_register(IRQ_TIMER, pit_irq_handler);
 }
 
-void pit_set_frequency(u32 frequency)
-{
-  pit_program(frequency);
-}
-
 u32 pit_get_frequency(void)
 {
   return current_hz;

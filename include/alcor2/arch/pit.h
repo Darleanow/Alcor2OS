@@ -29,15 +29,6 @@
  */
 void pit_init(u32 frequency);
 
-/**
- * @brief Change the tick rate at runtime.
- *
- * Timekeeping is unaffected: ::pit_get_ns advances by the per-tick interval in
- * effect, so the rate may change freely.
- * @param frequency New tick rate in Hz.
- */
-void pit_set_frequency(u32 frequency);
-
 /** @brief Current tick rate in Hz. */
 u32 pit_get_frequency(void);
 
