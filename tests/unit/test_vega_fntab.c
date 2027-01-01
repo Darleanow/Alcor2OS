@@ -43,7 +43,7 @@ static void test_fntab_overwrite_with_arg_names(void **state)
   names1[1]     = strdup("y");
   char *n1      = strdup("withargs");
 
-  int rc = fntab_set(n1, names1, 2, NULL);
+  int   rc = fntab_set(n1, names1, 2, NULL);
   assert_int_equal(rc, 0);
 
   /* Overwrite with a simpler registration */

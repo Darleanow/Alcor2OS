@@ -14,8 +14,8 @@
 #include <string.h>
 
 /* Link-only stubs — pulled in by code paths we never execute here. */
-void *isr_stub_table[256];
-void *irq_stub_table[16];
+void       *isr_stub_table[256];
+void       *irq_stub_table[16];
 
 static char g_print_buf[4096];
 static int  g_print_pos;
@@ -69,10 +69,10 @@ static int setup(void **state)
   (void)state;
   eoi_count = handler_count = 0;
   eoi_last_irq = handler_last_irq = 0;
-  g_halt_called = 0;
-  g_print_pos   = 0;
-  g_print_buf[0] = '\0';
-  idt_set_proc_hooks((idt_proc_hooks_t){0});
+  g_halt_called                   = 0;
+  g_print_pos                     = 0;
+  g_print_buf[0]                  = '\0';
+  idt_set_proc_hooks((idt_proc_hooks_t) {0});
   for(unsigned i = 0; i < PIC_IRQ_LINE_COUNT; i++)
     irq_register((u8)i, NULL);
   return 0;
@@ -207,7 +207,7 @@ static void exception_handler_kernel_fault_panics(void **state)
 {
   (void)state;
   interrupt_frame_t frame = {0};
-  frame.vector            = 13; /* General Protection Fault */
+  frame.vector            = 13;   /* General Protection Fault */
   frame.cs                = 0x08; /* kernel CS, RPL=0 */
   frame.rip               = 0xDEAD;
   frame.rsp               = 0xBEEF;
@@ -253,7 +253,7 @@ static void exception_handler_user_fault_no_hook_halts(void **state)
 {
   (void)state;
   interrupt_frame_t frame = {0};
-  frame.vector            = 0; /* Division Error */
+  frame.vector            = 0;    /* Division Error */
   frame.cs                = 0x1B; /* user CS, RPL=3 */
 
   if(setjmp(g_halt_jmp) == 0)
@@ -271,7 +271,7 @@ static const char *hook_proc_name(void)
 static void exception_handler_prints_proc_name(void **state)
 {
   (void)state;
-  idt_set_proc_hooks((idt_proc_hooks_t){.current_name = hook_proc_name});
+  idt_set_proc_hooks((idt_proc_hooks_t) {.current_name = hook_proc_name});
   interrupt_frame_t frame = {0};
   frame.vector            = 8; /* Double Fault */
   frame.cs                = 0x08;
@@ -290,7 +290,7 @@ static const char *hook_proc_name_null(void)
 static void exception_handler_null_proc_name_skipped(void **state)
 {
   (void)state;
-  idt_set_proc_hooks((idt_proc_hooks_t){.current_name = hook_proc_name_null});
+  idt_set_proc_hooks((idt_proc_hooks_t) {.current_name = hook_proc_name_null});
   interrupt_frame_t frame = {0};
   frame.vector            = 1;
   frame.cs                = 0x08;
@@ -312,9 +312,9 @@ static void exception_handler_user_fault_calls_exit_hook(void **state)
 {
   (void)state;
   g_exit_code = 0;
-  idt_set_proc_hooks((idt_proc_hooks_t){.exit = hook_exit});
+  idt_set_proc_hooks((idt_proc_hooks_t) {.exit = hook_exit});
   interrupt_frame_t frame = {0};
-  frame.vector            = 6; /* Invalid Opcode */
+  frame.vector            = 6;    /* Invalid Opcode */
   frame.cs                = 0x1B; /* user RPL=3 */
 
   if(setjmp(g_halt_jmp) == 0)

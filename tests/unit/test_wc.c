@@ -265,7 +265,8 @@ static void test_wc_multi_file_total(void **state)
   expect_string(mock_open, pathname, "a.txt");
   will_return(mock_open, 3);
   expect_value(mock_read, fd, 3);
-  will_return(mock_read, 2); will_return(mock_read, "a\n");
+  will_return(mock_read, 2);
+  will_return(mock_read, "a\n");
   expect_value(mock_read, fd, 3);
   will_return(mock_read, 0);
   expect_value(mock_close, fd, 3);
@@ -275,7 +276,8 @@ static void test_wc_multi_file_total(void **state)
   expect_string(mock_open, pathname, "b.txt");
   will_return(mock_open, 4);
   expect_value(mock_read, fd, 4);
-  will_return(mock_read, 4); will_return(mock_read, "b\nb\n");
+  will_return(mock_read, 4);
+  will_return(mock_read, "b\nb\n");
   expect_value(mock_read, fd, 4);
   will_return(mock_read, 0);
   expect_value(mock_close, fd, 4);

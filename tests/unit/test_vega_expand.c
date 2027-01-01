@@ -1,8 +1,8 @@
 #include "vega_mocks.h"
 #include <stdio.h>
 
-#include "../../user/sdk/vega/fntab.c"
 #include "../../user/sdk/vega/expand.c"
+#include "../../user/sdk/vega/fntab.c"
 
 static void test_expand_plain_word(void **state)
 {
@@ -30,8 +30,8 @@ static void test_expand_null(void **state)
 static void test_expand_literal_sentinel(void **state)
 {
   (void)state;
-  char src[8] = {VEGA_LITERAL_SENTINEL, '$', 'F', 'O', 'O', '\0'};
-  char *r = expand_word(src);
+  char  src[8] = {VEGA_LITERAL_SENTINEL, '$', 'F', 'O', 'O', '\0'};
+  char *r      = expand_word(src);
   assert_string_equal(r, "$FOO");
   free(r);
 }
@@ -387,11 +387,13 @@ static void test_expand_pid_buf_lazy_second_call(void **state)
 }
 
 /* buf_append: value large enough to trigger capacity doubling (line 109) */
-static void test_expand_var_long_value_triggers_realloc(void **state) {
+static void test_expand_var_long_value_triggers_realloc(void **state)
+{
   (void)state;
   /* Reset global var state to ensure we can add a variable */
   var_count = 0;
-  /* Set a variable with a very long value (>64 chars to force multiple doublings) */
+  /* Set a variable with a very long value (>64 chars to force multiple
+   * doublings) */
   char long_value[256];
   memset(long_value, 'A', sizeof(long_value) - 1);
   long_value[255] = '\0';

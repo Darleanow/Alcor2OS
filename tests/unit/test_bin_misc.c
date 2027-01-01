@@ -5,21 +5,21 @@
 #include <sys/stat.h>
 #include <unistd.h>
 
-int  mock_fprintf(FILE *stream, const char *format, ...);
-int  mock_printf(const char *format, ...);
-int  mock_open(const char *pathname, int flags, ...);
-int  mock_close(int fd);
-int  mock_unlink(const char *pathname);
-int  mock_mkdir(const char *pathname, mode_t mode);
+int   mock_fprintf(FILE *stream, const char *format, ...);
+int   mock_printf(const char *format, ...);
+int   mock_open(const char *pathname, int flags, ...);
+int   mock_close(int fd);
+int   mock_unlink(const char *pathname);
+int   mock_mkdir(const char *pathname, mode_t mode);
 char *mock_getcwd(char *buf, size_t size);
 
-#define fprintf  mock_fprintf
-#define printf   mock_printf
-#define open     mock_open
-#define close    mock_close
-#define unlink   mock_unlink
-#define mkdir    mock_mkdir
-#define getcwd   mock_getcwd
+#define fprintf mock_fprintf
+#define printf  mock_printf
+#define open    mock_open
+#define close   mock_close
+#define unlink  mock_unlink
+#define mkdir   mock_mkdir
+#define getcwd  mock_getcwd
 
 #include "../../user/lib/grendizer.c"
 
@@ -79,7 +79,8 @@ int mock_mkdir(const char *pathname, mode_t mode)
 char *mock_getcwd(char *buf, size_t size)
 {
   const char *val = mock_ptr_type(const char *);
-  if(!val) return NULL;
+  if(!val)
+    return NULL;
   strncpy(buf, val, size - 1);
   buf[size - 1] = '\0';
   return buf;
@@ -180,8 +181,10 @@ static void test_mkdir_multi(void **state)
 {
   (void)state;
   char *argv[] = {"mkdir", "a", "b"};
-  expect_string(mock_mkdir, pathname, "a"); will_return(mock_mkdir, 0);
-  expect_string(mock_mkdir, pathname, "b"); will_return(mock_mkdir, 0);
+  expect_string(mock_mkdir, pathname, "a");
+  will_return(mock_mkdir, 0);
+  expect_string(mock_mkdir, pathname, "b");
+  will_return(mock_mkdir, 0);
   assert_int_equal(mkdir_main(3, argv), 0);
 }
 

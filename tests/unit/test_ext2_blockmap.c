@@ -19,13 +19,16 @@
 #define BLOCK_SZ     1024u
 #define PPB          (BLOCK_SZ / sizeof(u32)) /* 256 */
 
-static u8 g_store[STORE_BLOCKS][BLOCK_SZ];
+static u8  g_store[STORE_BLOCKS][BLOCK_SZ];
 
 static int g_kmalloc_fail_next = 0;
 
-void     *kmalloc(u64 n)
+void      *kmalloc(u64 n)
 {
-  if(g_kmalloc_fail_next) { g_kmalloc_fail_next = 0; return NULL; }
+  if(g_kmalloc_fail_next) {
+    g_kmalloc_fail_next = 0;
+    return NULL;
+  }
   return malloc((size_t)n);
 }
 void kfree(void *p)
@@ -66,7 +69,7 @@ i64 ata_write(u8 d, u64 l, u32 c, const void *b)
   return -1;
 }
 static bool g_read_fail = false;
-i64 vol_read_block(const ext2_volume_t *v, u32 blk, void *buf)
+i64         vol_read_block(const ext2_volume_t *v, u32 blk, void *buf)
 {
   (void)v;
   if(g_read_fail || blk >= STORE_BLOCKS)
@@ -252,7 +255,7 @@ static void double_indirect_slot_arithmetic(void **state)
   /* Target: dind slot 1 → ind block 11 → slot 3 = 0x1234 */
   inode.i_block[EXT2_DIND_BLOCK] = 10;
   u32 *dind                      = (u32 *)g_store[10];
-  dind[0] = 12; /* slot 0 — wrong slot for our target */
+  dind[0]                        = 12; /* slot 0 — wrong slot for our target */
   dind[1] = 11; /* slot 1 — correct for i=1               */
 
   u32 *ind0 = (u32 *)g_store[12]; /* decoy */
@@ -421,7 +424,7 @@ static void free_inode_blocks_with_indirect(void **state)
 
   ext2_inode_t inode;
   memset(&inode, 0, sizeof(inode));
-  inode.i_block[0]             = 2;  /* direct */
+  inode.i_block[0]              = 2; /* direct */
   inode.i_block[EXT2_IND_BLOCK] = 3; /* single indirect pointing to nothing */
 
   assert_int_equal(free_inode_blocks(&v, &inode), 0);
@@ -471,15 +474,15 @@ static void alloc_zeroed_block_write_fails(void **state)
   ext2_volume_t     v = make_vol();
   ext2_group_desc_t gd;
   memset(&gd, 0, sizeof(gd));
-  v.groups     = &gd;
-  v.block_size = 1024;
+  v.groups                = &gd;
+  v.block_size            = 1024;
   gd.bg_free_blocks_count = 10;
   gd.bg_block_bitmap      = 0;
 
   /* alloc_block will fail because g_store[bg_block_bitmap=0] read fails
-     since vol_read_block returns -EIO for blocks >= STORE_BLOCKS (which 0 is not).
-     Actually block 0 is in range — alloc_block will succeed since it reads bitmap
-     from g_store[0] which is zeroed. */
+     since vol_read_block returns -EIO for blocks >= STORE_BLOCKS (which 0 is
+     not). Actually block 0 is in range — alloc_block will succeed since it
+     reads bitmap from g_store[0] which is zeroed. */
   gd.bg_free_blocks_count = 1;
   g_next_block            = 7;
 
@@ -500,7 +503,7 @@ static void ensure_indirect_slot_kmalloc_fail(void **state)
   ext2_inode_t  inode;
   memset(&inode, 0, sizeof(inode));
   g_kmalloc_fail_next = 1;
-  u32 result = ensure_indirect_slot(&v, &inode, 2, 0, 0);
+  u32 result          = ensure_indirect_slot(&v, &inode, 2, 0, 0);
   assert_int_equal(result, 0);
   v.block_size = BLOCK_SZ; /* restore */
 }
@@ -578,17 +581,17 @@ static void read_indirect_slot_oom(void **state)
   (void)state;
   /* vol_read_block fail path → lines 90-92 */
   ext2_volume_t v = make_vol();
-  g_read_fail = true;
-  u32 result = read_indirect_slot(&v, 1, 0);
+  g_read_fail     = true;
+  u32 result      = read_indirect_slot(&v, 1, 0);
   assert_int_equal(result, 0);
 }
 
 static void read_indirect_slot_kmalloc_fail(void **state)
 {
   (void)state;
-  ext2_volume_t v = make_vol();
+  ext2_volume_t v     = make_vol();
   g_kmalloc_fail_next = 1;
-  u32 result = read_indirect_slot(&v, 1, 0);
+  u32 result          = read_indirect_slot(&v, 1, 0);
   assert_int_equal(result, 0);
 }
 
@@ -596,8 +599,8 @@ static void read_indirect_slot_kmalloc_fail(void **state)
 static void read_indirect_slot_hole(void **state)
 {
   (void)state;
-  ext2_volume_t v = make_vol();
-  u32 result = read_indirect_slot(&v, 0, 0);
+  ext2_volume_t v      = make_vol();
+  u32           result = read_indirect_slot(&v, 0, 0);
   assert_int_equal(result, 0);
 }
 
@@ -605,9 +608,9 @@ static void read_indirect_slot_hole(void **state)
 static void read_indirect_slot_success(void **state)
 {
   (void)state;
-  ext2_volume_t v = make_vol();
+  ext2_volume_t v        = make_vol();
   ((u32 *)g_store[3])[5] = 99;
-  u32 result = read_indirect_slot(&v, 3, 5);
+  u32 result             = read_indirect_slot(&v, 3, 5);
   assert_int_equal(result, 99);
 }
 
@@ -622,7 +625,7 @@ static void ensure_indirect_slot_read_fail(void **state)
   ext2_inode_t inode;
   memset(&inode, 0, sizeof(inode));
   g_read_fail = true;
-  u32 result = ensure_indirect_slot(&v, &inode, 1, 0, 0);
+  u32 result  = ensure_indirect_slot(&v, &inode, 1, 0, 0);
   assert_int_equal(result, 0);
 }
 
@@ -635,10 +638,11 @@ static void ensure_indirect_slot_alloc_zeroed_fails(void **state)
   v.groups = &gd;
   ext2_inode_t inode;
   memset(&inode, 0, sizeof(inode));
-  /* slot 0 in block 1 is 0 (hole); alloc_block returns 0 → alloc_zeroed_block=0 → lines 131-133 */
+  /* slot 0 in block 1 is 0 (hole); alloc_block returns 0 → alloc_zeroed_block=0
+   * → lines 131-133 */
   memset(g_store[1], 0, BLOCK_SZ); /* ensure slot is 0 */
-  g_next_block = 0; /* make alloc_block fail */
-  u32 result = ensure_indirect_slot(&v, &inode, 1, 0, 0);
+  g_next_block = 0;                /* make alloc_block fail */
+  u32 result   = ensure_indirect_slot(&v, &inode, 1, 0, 0);
   assert_int_equal(result, 0);
 }
 
@@ -683,29 +687,32 @@ static void alloc_file_block_dind_alloc_fails(void **state)
   ext2_volume_t     v = make_vol();
   ext2_group_desc_t gd;
   memset(&gd, 0, sizeof(gd));
-  v.groups    = &gd;
+  v.groups     = &gd;
   g_next_block = 0; /* alloc always fails */
   ext2_inode_t inode;
   memset(&inode, 0, sizeof(inode));
   /* file_block in double-indirect range */
-  u32 fb = EXT2_NDIR_BLOCKS + PPB; /* first double-indirect block */
+  u32 fb     = EXT2_NDIR_BLOCKS + PPB; /* first double-indirect block */
   u32 result = alloc_file_block(&v, &inode, fb, 0);
   assert_int_equal(result, 0);
 }
 
-/* alloc_file_block: triple-indirect dind slot (2nd level) fails → returns 0 (line 254) */
+/* alloc_file_block: triple-indirect dind slot (2nd level) fails → returns 0
+ * (line 254) */
 static void alloc_file_block_tind_dind_slot_fails(void **state)
 {
   (void)state;
   ext2_volume_t     v = make_vol();
   ext2_group_desc_t gd;
   memset(&gd, 0, sizeof(gd));
-  v.groups     = &gd;
-  g_next_block = 1; /* tind alloc succeeds (returns 1), then dind slot read fails */
-  g_read_fail  = true; /* ensure_indirect_slot's vol_read_block fails → returns 0 */
+  v.groups = &gd;
+  g_next_block =
+      1; /* tind alloc succeeds (returns 1), then dind slot read fails */
+  g_read_fail =
+      true; /* ensure_indirect_slot's vol_read_block fails → returns 0 */
   ext2_inode_t inode;
   memset(&inode, 0, sizeof(inode));
-  u32 fb = EXT2_NDIR_BLOCKS + PPB + PPB * PPB; /* triple-indirect range */
+  u32 fb     = EXT2_NDIR_BLOCKS + PPB + PPB * PPB; /* triple-indirect range */
   u32 result = alloc_file_block(&v, &inode, fb, 0);
   assert_int_equal(result, 0);
   g_read_fail = false;
@@ -718,7 +725,7 @@ static void alloc_file_block_tind_alloc_fails(void **state)
   ext2_volume_t     v = make_vol();
   ext2_group_desc_t gd;
   memset(&gd, 0, sizeof(gd));
-  v.groups    = &gd;
+  v.groups     = &gd;
   g_next_block = 0;
   ext2_inode_t inode;
   memset(&inode, 0, sizeof(inode));

@@ -7,15 +7,36 @@
 
 #include <string.h>
 
-void *kmemcpy(void *d, const void *s, u64 n) { return memcpy(d, s, n); }
-void  kzero(void *d, u64 n)                  { memset(d, 0, n); }
-void  console_print(const char *s)            { (void)s; }
-void  console_printf(const char *fmt, ...)    { (void)fmt; }
+void *kmemcpy(void *d, const void *s, u64 n)
+{
+  return memcpy(d, s, n);
+}
+void kzero(void *d, u64 n)
+{
+  memset(d, 0, n);
+}
+void console_print(const char *s)
+{
+  (void)s;
+}
+void console_printf(const char *fmt, ...)
+{
+  (void)fmt;
+}
 
 /* vmm stubs */
 static bool g_user_range_ok = true;
-bool vmm_is_user_range(const void *p, u64 n)  { (void)p; (void)n; return g_user_range_ok; }
-bool vmm_is_user_ptr(const void *p)            { (void)p; return g_user_range_ok; }
+bool        vmm_is_user_range(const void *p, u64 n)
+{
+  (void)p;
+  (void)n;
+  return g_user_range_ok;
+}
+bool vmm_is_user_ptr(const void *p)
+{
+  (void)p;
+  return g_user_range_ok;
+}
 
 /* vfs stubs */
 static i64 g_vfs_read_ret  = 5;
@@ -24,31 +45,82 @@ static i64 g_vfs_seek_ret  = 0;
 static i64 g_vfs_ioctl_ret = 0;
 static i64 g_vfs_sel_read  = 1;
 static i64 g_vfs_sel_write = 1;
-i64 vfs_read(i64 fd, void *buf, u64 n)           { (void)fd; (void)buf; (void)n; return g_vfs_read_ret; }
-i64 vfs_write(i64 fd, const void *buf, u64 n)    { (void)fd; (void)buf; (void)n; return g_vfs_write_ret; }
-i64 vfs_seek(i64 fd, i64 off, i32 w)             { (void)fd; (void)off; (void)w; return g_vfs_seek_ret; }
-i64 vfs_ioctl(i64 fd, u64 req, u64 arg)          { (void)fd; (void)req; (void)arg; return g_vfs_ioctl_ret; }
-i32 vfs_select_read_ready(i64 fd)                { (void)fd; return (i32)g_vfs_sel_read; }
-i32 vfs_select_write_ready(i64 fd)               { (void)fd; return (i32)g_vfs_sel_write; }
+i64        vfs_read(i64 fd, void *buf, u64 n)
+{
+  (void)fd;
+  (void)buf;
+  (void)n;
+  return g_vfs_read_ret;
+}
+i64 vfs_write(i64 fd, const void *buf, u64 n)
+{
+  (void)fd;
+  (void)buf;
+  (void)n;
+  return g_vfs_write_ret;
+}
+i64 vfs_seek(i64 fd, i64 off, i32 w)
+{
+  (void)fd;
+  (void)off;
+  (void)w;
+  return g_vfs_seek_ret;
+}
+i64 vfs_ioctl(i64 fd, u64 req, u64 arg)
+{
+  (void)fd;
+  (void)req;
+  (void)arg;
+  return g_vfs_ioctl_ret;
+}
+i32 vfs_select_read_ready(i64 fd)
+{
+  (void)fd;
+  return (i32)g_vfs_sel_read;
+}
+i32 vfs_select_write_ready(i64 fd)
+{
+  (void)fd;
+  return (i32)g_vfs_sel_write;
+}
 static bool g_vfs_fd_valid = true;
-bool vfs_fd_is_valid(i64 fd)                     { (void)fd; return g_vfs_fd_valid; }
+bool        vfs_fd_is_valid(i64 fd)
+{
+  (void)fd;
+  return g_vfs_fd_valid;
+}
 
 /* proc stubs */
 static proc_t g_proc;
-proc_t *proc_current(void) { return &g_proc; }
+proc_t       *proc_current(void)
+{
+  return &g_proc;
+}
 void proc_schedule(void) {}
-void proc_block(proc_t *p) { (void)p; }
-void proc_wake(proc_t *p)  { (void)p; }
+void proc_block(proc_t *p)
+{
+  (void)p;
+}
+void proc_wake(proc_t *p)
+{
+  (void)p;
+}
 
 /* cpu stubs */
-void cpu_enable_interrupts(void)  {}
+void cpu_enable_interrupts(void) {}
 void cpu_disable_interrupts(void) {}
 
 /* pit stubs */
 static u64 g_pit_ns   = 0;
 static u32 g_pit_freq = 100;
-u64 pit_get_ns(void)        { return g_pit_ns; }
-u32 pit_get_frequency(void) { return g_pit_freq; }
+u64        pit_get_ns(void)
+{
+  return g_pit_ns;
+}
+u32 pit_get_frequency(void)
+{
+  return g_pit_freq;
+}
 
 #include "../../src/kernel/sys/sys_io.c"
 
@@ -95,7 +167,7 @@ static void write_efault_on_bad_ptr(void **state)
 {
   (void)state;
   g_user_range_ok = false;
-  char buf[8] = "hello";
+  char buf[8]     = "hello";
   assert_int_equal((i64)sys_write(1, (u64)buf, 5, 0, 0, 0), -EFAULT);
 }
 
@@ -139,7 +211,11 @@ static void nanosleep_efault_on_bad_ptr(void **state)
 static void nanosleep_zero_sleeps_immediately(void **state)
 {
   (void)state;
-  struct { i64 sec; i64 nsec; } ts = {0, 0};
+  struct
+  {
+    i64 sec;
+    i64 nsec;
+  } ts = {0, 0};
   /* pit_get_ns returns 0; deadline = 0; loop body never executes */
   assert_int_equal(sys_nanosleep((u64)&ts, 0, 0, 0, 0, 0), 0);
 }
@@ -147,19 +223,31 @@ static void nanosleep_zero_sleeps_immediately(void **state)
 static void nanosleep_negative_sec_einval(void **state)
 {
   (void)state;
-  struct { i64 sec; i64 nsec; } ts = {-1, 0};
+  struct
+  {
+    i64 sec;
+    i64 nsec;
+  } ts = {-1, 0};
   assert_int_equal((i64)sys_nanosleep((u64)&ts, 0, 0, 0, 0, 0), -EINVAL);
 }
 
 static void nanosleep_bad_nsec_einval(void **state)
 {
   (void)state;
-  struct { i64 sec; i64 nsec; } ts = {0, 2000000000LL};
+  struct
+  {
+    i64 sec;
+    i64 nsec;
+  } ts = {0, 2000000000LL};
   assert_int_equal((i64)sys_nanosleep((u64)&ts, 0, 0, 0, 0, 0), -EINVAL);
 }
 
 /* sys_readv */
-struct test_iovec { void *base; u64 len; };
+struct test_iovec
+{
+  void *base;
+  u64   len;
+};
 
 static void readv_zero_iovcnt_einval(void **state)
 {
@@ -177,8 +265,10 @@ static void readv_null_ptr_efault(void **state)
 static void readv_reads_single_iov(void **state)
 {
   (void)state;
-  char buf[8];
-  struct test_iovec v[1] = {{buf, 8}};
+  char              buf[8];
+  struct test_iovec v[1] = {
+      {buf, 8}
+  };
   g_vfs_read_ret = 5;
   assert_int_equal(sys_readv(3, (u64)v, 1, 0, 0, 0), 5);
 }
@@ -186,7 +276,10 @@ static void readv_reads_single_iov(void **state)
 static void readv_skips_null_base(void **state)
 {
   (void)state;
-  struct test_iovec v[2] = {{NULL, 4}, {NULL, 0}};
+  struct test_iovec v[2] = {
+      {NULL, 4},
+      {NULL, 0}
+  };
   assert_int_equal(sys_readv(3, (u64)v, 2, 0, 0, 0), 0);
 }
 
@@ -200,8 +293,10 @@ static void writev_null_iov_efault(void **state)
 static void writev_writes_single_iov(void **state)
 {
   (void)state;
-  char buf[8] = "hello";
-  struct test_iovec v[1] = {{buf, 5}};
+  char              buf[8] = "hello";
+  struct test_iovec v[1]   = {
+      {buf, 5}
+  };
   g_vfs_write_ret = 5;
   assert_int_equal(sys_writev(1, (u64)v, 1, 0, 0, 0), 5);
 }
@@ -209,7 +304,10 @@ static void writev_writes_single_iov(void **state)
 static void writev_skips_null_base(void **state)
 {
   (void)state;
-  struct test_iovec v[2] = {{NULL, 4}, {NULL, 0}};
+  struct test_iovec v[2] = {
+      {NULL, 4},
+      {NULL, 0}
+  };
   assert_int_equal(sys_writev(1, (u64)v, 2, 0, 0, 0), 0);
 }
 
@@ -218,7 +316,7 @@ static void ms_to_ticks_basic(void **state)
 {
   (void)state;
   g_pit_freq = 100; /* 100 Hz = 10ms per tick */
-  u64 t = io__ms_to_hlt_ticks(10);
+  u64 t      = io__ms_to_hlt_ticks(10);
   assert_true(t >= 1);
 }
 
@@ -226,7 +324,7 @@ static void ms_to_ticks_zero_ms_tick_fallback(void **state)
 {
   (void)state;
   g_pit_freq = 2000; /* 2000 Hz: ms_tick = 1000/2000 = 0 → forced to 1 */
-  u64 t = io__ms_to_hlt_ticks(1);
+  u64 t      = io__ms_to_hlt_ticks(1);
   assert_true(t >= 1);
 }
 
@@ -235,7 +333,7 @@ static void timeout_calc_negative_is_infinite(void **state)
 {
   (void)state;
   bool immediate, infinite;
-  u64 ticks;
+  u64  ticks;
   io__timeout_calc(-1, &immediate, &infinite, &ticks);
   assert_false(immediate);
   assert_true(infinite);
@@ -245,7 +343,7 @@ static void timeout_calc_zero_is_immediate(void **state)
 {
   (void)state;
   bool immediate, infinite;
-  u64 ticks;
+  u64  ticks;
   io__timeout_calc(0, &immediate, &infinite, &ticks);
   assert_true(immediate);
   assert_false(infinite);
@@ -256,7 +354,7 @@ static void timeout_calc_positive(void **state)
   (void)state;
   g_pit_freq = 100;
   bool immediate, infinite;
-  u64 ticks;
+  u64  ticks;
   io__timeout_calc(100, &immediate, &infinite, &ticks);
   assert_false(immediate);
   assert_false(infinite);
@@ -278,7 +376,12 @@ static void poll_fd_valid_is_open(void **state)
 }
 
 /* poll__fill_one */
-typedef struct { i32 fd; i16 events; i16 revents; } poll_entry_t;
+typedef struct
+{
+  i32 fd;
+  i16 events;
+  i16 revents;
+} poll_entry_t;
 
 static void poll_fill_negative_fd_zero(void **state)
 {
@@ -301,7 +404,7 @@ static void poll_fill_write_ready(void **state)
 {
   (void)state;
   g_vfs_sel_write = 1;
-  poll_entry_t e = {.fd = 3, .events = 0x004 /* POLL__OUT */};
+  poll_entry_t e  = {.fd = 3, .events = 0x004 /* POLL__OUT */};
   assert_true(poll__fill_one((void *)&e));
   assert_true(e.revents & 0x004);
 }
@@ -321,16 +424,20 @@ static void parse_timeval_efault_on_bad_ptr(void **state)
   (void)state;
   g_user_range_ok = false;
   bool imm;
-  u64 ticks;
+  u64  ticks;
   assert_int_equal(parse_timeval(0x1000, &imm, &ticks), -EFAULT);
 }
 
 static void parse_timeval_zero_is_immediate(void **state)
 {
   (void)state;
-  struct { i64 sec; i64 usec; } tv = {0, 0};
+  struct
+  {
+    i64 sec;
+    i64 usec;
+  } tv = {0, 0};
   bool imm;
-  u64 ticks;
+  u64  ticks;
   assert_int_equal(parse_timeval((u64)&tv, &imm, &ticks), 0);
   assert_true(imm);
 }
@@ -338,18 +445,26 @@ static void parse_timeval_zero_is_immediate(void **state)
 static void parse_timeval_negative_sec_einval(void **state)
 {
   (void)state;
-  struct { i64 sec; i64 usec; } tv = {-1, 0};
+  struct
+  {
+    i64 sec;
+    i64 usec;
+  } tv = {-1, 0};
   bool imm;
-  u64 ticks;
+  u64  ticks;
   assert_int_equal(parse_timeval((u64)&tv, &imm, &ticks), -EINVAL);
 }
 
 static void parse_timeval_bad_usec_einval(void **state)
 {
   (void)state;
-  struct { i64 sec; i64 usec; } tv = {0, 2000000LL};
+  struct
+  {
+    i64 sec;
+    i64 usec;
+  } tv = {0, 2000000LL};
   bool imm;
-  u64 ticks;
+  u64  ticks;
   assert_int_equal(parse_timeval((u64)&tv, &imm, &ticks), -EINVAL);
 }
 
@@ -359,8 +474,9 @@ static void select_scan_read_ready(void **state)
   (void)state;
   g_vfs_sel_read = 1;
   unsigned long rin[16], win[16], rout[16], wout[16], eout[16];
-  kzero(rin, sizeof(rin)); kzero(win, sizeof(win));
-  rin[0] = 1UL; /* fd 0 in read set */
+  kzero(rin, sizeof(rin));
+  kzero(win, sizeof(win));
+  rin[0]    = 1UL; /* fd 0 in read set */
   int total = 0;
   assert_int_equal(select_scan(1, rin, win, rout, wout, eout, &total), 0);
   assert_int_equal(total, 1);
@@ -371,8 +487,9 @@ static void select_scan_not_ready_clears_bit(void **state)
   (void)state;
   g_vfs_sel_read = 0;
   unsigned long rin[16], win[16], rout[16], wout[16], eout[16];
-  kzero(rin, sizeof(rin)); kzero(win, sizeof(win));
-  rin[0] = 1UL;
+  kzero(rin, sizeof(rin));
+  kzero(win, sizeof(win));
+  rin[0]    = 1UL;
   int total = 0;
   select_scan(1, rin, win, rout, wout, eout, &total);
   assert_int_equal(total, 0);
@@ -408,7 +525,11 @@ static void select_poll_read_ready(void **state)
   unsigned long rset[16];
   kzero(rset, sizeof(rset));
   rset[0] = 1UL; /* fd 0 in read set */
-  struct { i64 sec; i64 usec; } tv = {0, 0}; /* immediate */
+  struct
+  {
+    i64 sec;
+    i64 usec;
+  } tv    = {0, 0}; /* immediate */
   u64 ret = sys_select(1, (u64)rset, 0, 0, (u64)&tv, 0);
   assert_int_equal(ret, 1);
 }
@@ -417,7 +538,11 @@ static void select_poll_read_ready(void **state)
 static void select_nfds_zero_immediate_returns_zero(void **state)
 {
   (void)state;
-  struct { i64 sec; i64 usec; } tv = {0, 0};
+  struct
+  {
+    i64 sec;
+    i64 usec;
+  } tv = {0, 0};
   assert_int_equal(sys_select(0, 0, 0, 0, (u64)&tv, 0), 0);
 }
 
@@ -431,7 +556,11 @@ static void select_timeout_no_ready(void **state)
   kzero(rset, sizeof(rset));
   rset[0] = 1UL;
   /* timeout = 0ms = immediate → poll_mode=true → returns total (0) */
-  struct { i64 sec; i64 usec; } tv = {0, 0};
+  struct
+  {
+    i64 sec;
+    i64 usec;
+  } tv    = {0, 0};
   u64 ret = sys_select(1, (u64)rset, 0, 0, (u64)&tv, 0);
   assert_int_equal(ret, 0);
 }
@@ -446,8 +575,10 @@ static void poll_nfds_too_large(void **state)
 static void poll_efault_on_bad_fds(void **state)
 {
   (void)state;
-  g_user_range_ok = false;
-  poll_entry_t p[1] = {{3, 0x001, 0}};
+  g_user_range_ok   = false;
+  poll_entry_t p[1] = {
+      {3, 0x001, 0}
+  };
   assert_int_equal((i64)sys_poll((u64)p, 1, 0, 0, 0, 0), -EFAULT);
 }
 
@@ -462,8 +593,10 @@ static void poll_nfds_zero_immediate(void **state)
 static void poll_fd_ready_returns_count(void **state)
 {
   (void)state;
-  g_vfs_sel_read = 1;
-  poll_entry_t p[1] = {{3, 0x001 /* POLL__IN */, 0}};
+  g_vfs_sel_read    = 1;
+  poll_entry_t p[1] = {
+      {3, 0x001 /* POLL__IN */, 0}
+  };
   u64 ret = sys_poll((u64)p, 1, 0 /* immediate */, 0, 0, 0);
   assert_int_equal(ret, 1);
   assert_true(p[0].revents & 0x001);
@@ -473,8 +606,10 @@ static void poll_fd_ready_returns_count(void **state)
 static void poll_timeout_no_ready(void **state)
 {
   (void)state;
-  g_vfs_sel_read = 0;
-  poll_entry_t p[1] = {{3, 0x001, 0}};
+  g_vfs_sel_read    = 0;
+  poll_entry_t p[1] = {
+      {3, 0x001, 0}
+  };
   /* timeout=0 = immediate poll */
   u64 ret = sys_poll((u64)p, 1, 0, 0, 0, 0);
   assert_int_equal(ret, 0);
@@ -485,10 +620,13 @@ static void poll_timeout_no_ready(void **state)
 static void readv_partial_read_stops_early(void **state)
 {
   (void)state;
-  char b1[8], b2[8];
-  struct test_iovec v[2] = {{b1, 8}, {b2, 8}};
+  char              b1[8], b2[8];
+  struct test_iovec v[2] = {
+      {b1, 8},
+      {b2, 8}
+  };
   g_vfs_read_ret = 4; /* read returns less than iov_len → stops */
-  u64 ret = sys_readv(3, (u64)v, 2, 0, 0, 0);
+  u64 ret        = sys_readv(3, (u64)v, 2, 0, 0, 0);
   /* First iov: 4 of 8 read → break. Total = 4. */
   assert_int_equal(ret, 4);
 }
@@ -497,8 +635,11 @@ static void readv_partial_read_stops_early(void **state)
 static void readv_iov_len_zero_skipped(void **state)
 {
   (void)state;
-  char b[8];
-  struct test_iovec v[2] = {{b, 0} /* len=0, skipped */, {b, 4}};
+  char              b[8];
+  struct test_iovec v[2] = {
+      {b, 0}  /* len=0, skipped */,
+      {b, 4}
+  };
   g_vfs_read_ret = 4;
   assert_int_equal(sys_readv(3, (u64)v, 2, 0, 0, 0), 4);
 }
@@ -507,8 +648,10 @@ static void readv_iov_len_zero_skipped(void **state)
 static void readv_read_error_propagated(void **state)
 {
   (void)state;
-  char b[8];
-  struct test_iovec v[1] = {{b, 8}};
+  char              b[8];
+  struct test_iovec v[1] = {
+      {b, 8}
+  };
   g_vfs_read_ret = -EBADF;
   assert_int_equal((i64)sys_readv(3, (u64)v, 1, 0, 0, 0), -EBADF);
 }
@@ -517,8 +660,10 @@ static void readv_read_error_propagated(void **state)
 static void writev_write_error_propagated(void **state)
 {
   (void)state;
-  char b[8] = "hello";
-  struct test_iovec v[1] = {{b, 5}};
+  char              b[8] = "hello";
+  struct test_iovec v[1] = {
+      {b, 5}
+  };
   g_vfs_write_ret = -EIO;
   assert_int_equal((i64)sys_writev(1, (u64)v, 1, 0, 0, 0), -EIO);
 }
@@ -558,8 +703,9 @@ static void select_scan_write_ready(void **state)
   (void)state;
   g_vfs_sel_write = 1;
   unsigned long rin[16], win[16], rout[16], wout[16], eout[16];
-  kzero(rin, sizeof(rin)); kzero(win, sizeof(win));
-  win[0] = 1UL; /* fd 0 in write set */
+  kzero(rin, sizeof(rin));
+  kzero(win, sizeof(win));
+  win[0]    = 1UL; /* fd 0 in write set */
   int total = 0;
   assert_int_equal(select_scan(1, rin, win, rout, wout, eout, &total), 0);
   assert_int_equal(total, 1);
@@ -571,8 +717,9 @@ static void select_scan_write_not_ready(void **state)
   (void)state;
   g_vfs_sel_write = 0;
   unsigned long rin[16], win[16], rout[16], wout[16], eout[16];
-  kzero(rin, sizeof(rin)); kzero(win, sizeof(win));
-  win[0] = 1UL;
+  kzero(rin, sizeof(rin));
+  kzero(win, sizeof(win));
+  win[0]    = 1UL;
   int total = 0;
   select_scan(1, rin, win, rout, wout, eout, &total);
   assert_int_equal(wout[0], 0); /* bit cleared */
@@ -586,7 +733,11 @@ static void select_with_writefds(void **state)
   unsigned long wset[16];
   kzero(wset, sizeof(wset));
   wset[0] = 1UL;
-  struct { i64 sec; i64 usec; } tv = {0, 0}; /* immediate */
+  struct
+  {
+    i64 sec;
+    i64 usec;
+  } tv    = {0, 0}; /* immediate */
   u64 ret = sys_select(1, 0, (u64)wset, 0, (u64)&tv, 0);
   assert_int_equal(ret, 1);
 }
@@ -598,7 +749,8 @@ static void select_with_exceptfds_efault(void **state)
   g_user_range_ok = false;
   unsigned long eset[16];
   unsigned long rset[16];
-  kzero(rset, sizeof(rset)); rset[0] = 1UL;
+  kzero(rset, sizeof(rset));
+  rset[0]         = 1UL;
   g_user_range_ok = false;
   /* exceptfds pointer is bad */
   assert_int_equal((i64)sys_select(1, 0, 0, (u64)eset, 0, 0), -EFAULT);
@@ -626,10 +778,13 @@ static void poll_nfds_zero_with_ticks(void **state)
 static void readv_partial_first_iov_breaks(void **state)
 {
   (void)state;
-  char buf1[4], buf2[4];
-  struct test_iovec v[2] = {{buf1, 4}, {buf2, 4}};
+  char              buf1[4], buf2[4];
+  struct test_iovec v[2] = {
+      {buf1, 4},
+      {buf2, 4}
+  };
   g_vfs_read_ret = 2; /* returns 2 < 4 → break early (partial) */
-  i64 ret = (i64)sys_readv(3, (u64)v, 2, 0, 0, 0);
+  i64 ret        = (i64)sys_readv(3, (u64)v, 2, 0, 0, 0);
   assert_int_equal(ret, 2); /* only first iov partial result */
 }
 
@@ -639,10 +794,11 @@ static void select_scan_read_error(void **state)
   (void)state;
   g_vfs_sel_read = -EBADF;
   unsigned long rin[16], win[16], rout[16], wout[16], eout[16];
-  kzero(rin, sizeof(rin)); kzero(win, sizeof(win));
-  rin[0] = 1UL; /* fd 0 in read set */
+  kzero(rin, sizeof(rin));
+  kzero(win, sizeof(win));
+  rin[0]    = 1UL; /* fd 0 in read set */
   int total = 0;
-  i32 ret = select_scan(1, rin, win, rout, wout, eout, &total);
+  i32 ret   = select_scan(1, rin, win, rout, wout, eout, &total);
   assert_int_equal(ret, -EBADF);
 }
 
@@ -652,10 +808,11 @@ static void select_scan_write_error(void **state)
   (void)state;
   g_vfs_sel_write = -EBADF;
   unsigned long rin[16], win[16], rout[16], wout[16], eout[16];
-  kzero(rin, sizeof(rin)); kzero(win, sizeof(win));
-  win[0] = 1UL; /* fd 0 in write set */
+  kzero(rin, sizeof(rin));
+  kzero(win, sizeof(win));
+  win[0]    = 1UL; /* fd 0 in write set */
   int total = 0;
-  i32 ret = select_scan(1, rin, win, rout, wout, eout, &total);
+  i32 ret   = select_scan(1, rin, win, rout, wout, eout, &total);
   assert_int_equal(ret, -EBADF);
 }
 
@@ -670,7 +827,11 @@ static void select_timeout_exhausted_returns_zero(void **state)
   rset[0] = 1UL; /* fd 0 in read set */
   /* timeout: sec=0, usec=0 → poll_mode=true → scans once, no ready → total=0
    * → copies rout (cleared) back and returns 0 */
-  struct { i64 sec; i64 usec; } tv = {0, 0};
+  struct
+  {
+    i64 sec;
+    i64 usec;
+  } tv    = {0, 0};
   u64 ret = sys_select(1, (u64)rset, 0, 0, (u64)&tv, 0);
   assert_int_equal(ret, 0);
   assert_int_equal(rset[0], 0); /* cleared because fd 0 not ready */
@@ -684,7 +845,11 @@ static void select_writefds_efault(void **state)
   unsigned long wset[16];
   kzero(wset, sizeof(wset));
   wset[0] = 1UL;
-  struct { i64 sec; i64 usec; } tv = {0, 0};
+  struct
+  {
+    i64 sec;
+    i64 usec;
+  } tv = {0, 0};
   /* writefds pointer fails vmm check */
   assert_int_equal((i64)sys_select(1, 0, (u64)wset, 0, (u64)&tv, 0), -EFAULT);
 }
@@ -706,7 +871,7 @@ static void poll_timeout_exhausted_returns_zero(void **state)
   (void)state;
   g_vfs_sel_read  = 0;
   g_vfs_sel_write = 0;
-  poll_entry_t e = {.fd = 3, .events = 0x001, .revents = 0xFF};
+  poll_entry_t e  = {.fd = 3, .events = 0x001, .revents = 0xFF};
   /* timeout=0 → immediate → scans once, no ready → copies back revents=0 */
   u64 ret = sys_poll((u64)&e, 1, 0, 0, 0, 0);
   assert_int_equal(ret, 0);
@@ -720,9 +885,15 @@ static void select_nlongs_too_large_einval(void **state)
   unsigned long rset[16];
   kzero(rset, sizeof(rset));
   rset[0] = 1UL;
-  struct { i64 sec; i64 usec; } tv = {0, 0};
+  struct
+  {
+    i64 sec;
+    i64 usec;
+  } tv = {0, 0};
   /* nfds = 1025 → nlongs = ceil(1025/64) = 17 > SEL_FDSET_LONG=16 */
-  assert_int_equal((i64)sys_select(1025, (u64)rset, 0, 0, (u64)&tv, 0), -EINVAL);
+  assert_int_equal(
+      (i64)sys_select(1025, (u64)rset, 0, 0, (u64)&tv, 0), -EINVAL
+  );
 }
 
 int main(void)

@@ -162,12 +162,12 @@ static void mixed_format(void **state)
 
 /* ---- framebuffer-backed tests ---- */
 
-#define FB_COLS  16
-#define FB_ROWS  4
-#define FB_W     (FB_COLS * FONT_W)
-#define FB_H     (FB_ROWS * FONT_H)
+#define FB_COLS 16
+#define FB_ROWS 4
+#define FB_W    (FB_COLS * FONT_W)
+#define FB_H    (FB_ROWS * FONT_H)
 
-static u32 g_fb32[FB_H * FB_W];
+static u32  g_fb32[FB_H * FB_W];
 
 static void setup_fb32(void)
 {
@@ -358,8 +358,10 @@ static void scroll_non32bpp(void **state)
   assert_true(ctx.cursor_y < (u32)FB_H);
 }
 
-/* fb_put_pixel: 16bpp path — exercises fb_store16 (lines 67-74) and case 2 (90-92) */
-static void fb_put_pixel_16bpp_writes(void **state) {
+/* fb_put_pixel: 16bpp path — exercises fb_store16 (lines 67-74) and case 2
+ * (90-92) */
+static void fb_put_pixel_16bpp_writes(void **state)
+{
   (void)state;
   static u8 fb16[FB_H * FB_W * 2];
   memset(fb16, 0, sizeof(fb16));
@@ -369,14 +371,16 @@ static void fb_put_pixel_16bpp_writes(void **state) {
 }
 
 /* bytes_pp_from_bpp: default case (lines 108-113) */
-static void bytes_pp_from_bpp_default_case(void **state) {
+static void bytes_pp_from_bpp_default_case(void **state)
+{
   (void)state;
   assert_int_equal(bytes_pp_from_bpp(15), 2); /* guess=2 */
   assert_int_equal(bytes_pp_from_bpp(1), 4);  /* guess=0 → fallback 4 */
 }
 
 /* fb_clear_rectangle: odd width 32bpp → last-pixel write (line 150) */
-static void fb_clear_odd_width_32bpp(void **state) {
+static void fb_clear_odd_width_32bpp(void **state)
+{
   (void)state;
   static u8 fb32[FB_H * 9 * 4];
   memset(fb32, 0xFF, sizeof(fb32));
@@ -386,7 +390,8 @@ static void fb_clear_odd_width_32bpp(void **state) {
 }
 
 /* draw_glyph: unmapped char falls back to '?' (line 175) */
-static void draw_glyph_unmapped_char(void **state) {
+static void draw_glyph_unmapped_char(void **state)
+{
   (void)state;
   static u8 fb32[FB_H * FB_W * 4];
   memset(fb32, 0, sizeof(fb32));

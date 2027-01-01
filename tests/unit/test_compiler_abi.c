@@ -7,7 +7,8 @@
  *
  * The critical bug class: a memmove that always copies forward corrupts data
  * when dst > src and regions overlap (right-shift case).  Every test puts
- * a distinct expected value at every byte so even 1 byte of corruption fails. */
+ * a distinct expected value at every byte so even 1 byte of corruption fails.
+ */
 
 #include "test_common.h"
 
@@ -15,9 +16,18 @@
 #include <string.h>
 
 /* Host stubs for the kmem* symbols that compiler_abi.c calls. */
-void *kmemcpy(void *dst, const void *src, u64 n) { return memcpy(dst, src, n); }
-void *kmemset(void *dst, int c, u64 n)           { return memset(dst, c, n); }
-void  kzero(void *dst, u64 n)                    { memset(dst, 0, n); }
+void *kmemcpy(void *dst, const void *src, u64 n)
+{
+  return memcpy(dst, src, n);
+}
+void *kmemset(void *dst, int c, u64 n)
+{
+  return memset(dst, c, n);
+}
+void kzero(void *dst, u64 n)
+{
+  memset(dst, 0, n);
+}
 
 /* Rename the ABI symbols before including so they don't clash with libc.
  * cmocka internaly calls the real memcpy/memset; we test our abi_memmove. */
@@ -53,8 +63,10 @@ static void memmove_right_shift_by_4_full_corruption_probe(void **state)
    * A naive forward copy would duplicate the first 4 bytes into every
    * subsequent position once they overwrite the source window. */
   unsigned char buf[16];
-  for(int i = 0; i < 12; i++) buf[i] = (unsigned char)(i + 1); /* 1..12 */
-  for(int i = 12; i < 16; i++) buf[i] = 0xFF; /* sentinel, must be untouched */
+  for(int i = 0; i < 12; i++)
+    buf[i] = (unsigned char)(i + 1); /* 1..12 */
+  for(int i = 12; i < 16; i++)
+    buf[i] = 0xFF; /* sentinel, must be untouched */
 
   abi_memmove(buf + 4, buf, 12);
 
@@ -104,7 +116,7 @@ static void memmove_adjacent_dst_after_src(void **state)
   char buf[16];
   memcpy(buf, "12345678XXXXXXXX", 16);
   abi_memmove(buf + 8, buf, 8);
-  assert_memory_equal(buf,     "12345678", 8);
+  assert_memory_equal(buf, "12345678", 8);
   assert_memory_equal(buf + 8, "12345678", 8);
 }
 
@@ -120,8 +132,8 @@ static void memmove_zero_length_is_noop(void **state)
 static void memmove_returns_dst(void **state)
 {
   (void)state;
-  char buf[8] = "ABCDEFG";
-  void *ret = abi_memmove(buf + 2, buf, 4);
+  char  buf[8] = "ABCDEFG";
+  void *ret    = abi_memmove(buf + 2, buf, 4);
   assert_ptr_equal(ret, buf + 2);
 }
 
@@ -140,7 +152,7 @@ static void abi_memset_fills_buffer(void **state)
 {
   (void)state;
   unsigned char buf[8];
-  void *ret = abi_memset(buf, 0x5A, sizeof(buf));
+  void         *ret = abi_memset(buf, 0x5A, sizeof(buf));
   assert_ptr_equal(ret, buf);
   for(size_t i = 0; i < sizeof(buf); i++)
     assert_int_equal(buf[i], 0x5A);

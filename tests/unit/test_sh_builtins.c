@@ -4,21 +4,24 @@
 #include <string.h>
 
 /* Mock the sh_* primitives used by builtins.c */
-void mock_sh_puts(const char *s);
-void mock_sh_putchar(char c);
-int  mock_sh_chdir(const char *path);
-char *mock_sh_getcwd(char *buf, size_t size);
-void mock_sh_clear(void);
+void    mock_sh_puts(const char *s);
+void    mock_sh_putchar(char c);
+int     mock_sh_chdir(const char *path);
+char   *mock_sh_getcwd(char *buf, size_t size);
+void    mock_sh_clear(void);
 
 jmp_buf exit_jmp;
-void mock_exit(int code) { longjmp(exit_jmp, code + 1); }
+void    mock_exit(int code)
+{
+  longjmp(exit_jmp, code + 1);
+}
 
-#define sh_puts     mock_sh_puts
-#define sh_putchar  mock_sh_putchar
-#define sh_chdir    mock_sh_chdir
-#define sh_getcwd   mock_sh_getcwd
-#define sh_clear    mock_sh_clear
-#define exit        mock_exit
+#define sh_puts    mock_sh_puts
+#define sh_putchar mock_sh_putchar
+#define sh_chdir   mock_sh_chdir
+#define sh_getcwd  mock_sh_getcwd
+#define sh_clear   mock_sh_clear
+#define exit       mock_exit
 
 #include "../../user/apps/shell/platform/builtins.c"
 
@@ -41,13 +44,14 @@ int mock_sh_chdir(const char *path)
 char *mock_sh_getcwd(char *buf, size_t size)
 {
   const char *val = mock_ptr_type(const char *);
-  if(!val) return NULL;
+  if(!val)
+    return NULL;
   strncpy(buf, val, size - 1);
   buf[size - 1] = '\0';
   return buf;
 }
 
-void mock_sh_clear(void) {}
+void        mock_sh_clear(void) {}
 
 static void test_is_builtin_known(void **state)
 {
@@ -154,7 +158,7 @@ static void test_cmd_exit(void **state)
 {
   (void)state;
   char *argv[] = {"exit"};
-  int jumped = setjmp(exit_jmp);
+  int   jumped = setjmp(exit_jmp);
   if(jumped == 0)
     sh_run_builtin(1, argv);
   /* longjmp value = code + 1 = 0 + 1 = 1 */

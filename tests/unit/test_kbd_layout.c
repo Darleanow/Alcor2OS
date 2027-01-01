@@ -18,7 +18,6 @@
 #include <stddef.h>
 #include <string.h>
 
-
 void *kmemcpy(void *d, const void *s, u64 n)
 {
   return memcpy(d, s, n);
@@ -27,31 +26,50 @@ void kzero(void *d, u64 n)
 {
   memset(d, 0, n);
 }
-void console_print(const char *s)  { (void)s; }
-void console_printf(const char *fmt, ...) { (void)fmt; }
+void console_print(const char *s)
+{
+  (void)s;
+}
+void console_printf(const char *fmt, ...)
+{
+  (void)fmt;
+}
 
 /* fb_console stubs */
-static bool g_app_cursor = false;
+static bool g_app_cursor            = false;
 static int  g_scrollback_up_count   = 0;
 static int  g_scrollback_down_count = 0;
-bool fb_console_app_cursor_keys(void) { return g_app_cursor; }
-void fb_console_write(const void *buf, size_t len) { (void)buf; (void)len; }
-void fb_console_scrollback_up(int n)   { g_scrollback_up_count   += n; }
-void fb_console_scrollback_down(int n) { g_scrollback_down_count += n; }
+bool        fb_console_app_cursor_keys(void)
+{
+  return g_app_cursor;
+}
+void fb_console_write(const void *buf, size_t len)
+{
+  (void)buf;
+  (void)len;
+}
+void fb_console_scrollback_up(int n)
+{
+  g_scrollback_up_count += n;
+}
+void fb_console_scrollback_down(int n)
+{
+  g_scrollback_down_count += n;
+}
 
 /* keyboard driver stubs */
-static u8    g_raw_buf[256];
-static u32   g_raw_head = 0;
-static u32   g_raw_tail = 0;
+static u8  g_raw_buf[256];
+static u32 g_raw_head = 0;
+static u32 g_raw_tail = 0;
 
-bool keyboard_raw_available(void)
+bool       keyboard_raw_available(void)
 {
   return g_raw_head != g_raw_tail;
 }
 u8 keyboard_raw_pop(void)
 {
-  u8 b        = g_raw_buf[g_raw_head];
-  g_raw_head  = (g_raw_head + 1) % 256u;
+  u8 b       = g_raw_buf[g_raw_head];
+  g_raw_head = (g_raw_head + 1) % 256u;
   return b;
 }
 u32 keyboard_raw_peek(u8 *buf, u32 n)
@@ -66,18 +84,21 @@ u32 keyboard_raw_peek(u8 *buf, u32 n)
 }
 
 /* cpu/process stubs */
-void cpu_enable_interrupts(void)  {}
-void cpu_disable_interrupts(void) {}
+void          cpu_enable_interrupts(void) {}
+void          cpu_disable_interrupts(void) {}
 
 static proc_t g_test_proc;
-proc_t *proc_current(void)    { return &g_test_proc; }
-void         proc_schedule(void)   {}
+proc_t       *proc_current(void)
+{
+  return &g_test_proc;
+}
+void proc_schedule(void) {}
 
 /* termios stub */
 void ktermios_init_default(k_termios_t *t)
 {
   memset(t, 0, sizeof(*t));
-  t->c_lflag    = KTERM_ICANON | KTERM_ECHO;
+  t->c_lflag            = KTERM_ICANON | KTERM_ECHO;
   t->c_cc[KTERM_VERASE] = '\b';
   t->c_cc[KTERM_VKILL]  = 21;
   t->c_cc[KTERM_VEOF]   = 4;
@@ -86,7 +107,6 @@ void ktermios_init_default(k_termios_t *t)
 }
 
 #include "../../src/kernel/input/kbd_layout.c"
-
 
 static void raw_push(u8 b)
 {
@@ -102,15 +122,14 @@ static int setup(void **state)
   kbd_set_release_events(false);
   out_pend_w = out_pend_r = 0;
   memset(&g_kbd, 0, sizeof(g_kbd));
-  
+
   memset(&g_test_proc, 0, sizeof(g_test_proc));
   ktermios_init_default(&g_test_proc.termios);
-  g_app_cursor          = false;
+  g_app_cursor            = false;
   g_scrollback_up_count   = 0;
   g_scrollback_down_count = 0;
   return 0;
 }
-
 
 static void kbd_default_layout_is_us(void **state)
 {
@@ -132,7 +151,6 @@ static void kbd_set_layout_out_of_range_falls_back_to_us(void **state)
   assert_int_equal(kbd_get_layout(), KBD_LAYOUT_US);
 }
 
-
 static void kbd_release_events_default_off(void **state)
 {
   (void)state;
@@ -147,7 +165,6 @@ static void kbd_release_events_toggle(void **state)
   kbd_set_release_events(false);
   assert_false(kbd_get_release_events());
 }
-
 
 static void us_plain_table_a_key(void **state)
 {
@@ -174,7 +191,6 @@ static void us_shift_table_1_is_exclaim(void **state)
   /* scancode 0x02 = '1' plain, '!' shifted */
   assert_int_equal(us_sh[0x02], '!');
 }
-
 
 static void fr_tables_init_on_demand(void **state)
 {
@@ -215,7 +231,6 @@ static void fr_shift_digit_is_1(void **state)
   assert_int_equal(fr_sh[0x02], '1');
 }
 
-
 static void out_pend_push_and_take(void **state)
 {
   (void)state;
@@ -239,21 +254,26 @@ static void out_pend_multiple_bytes_fifo(void **state)
   out_pend_push('B');
   out_pend_push('C');
   unsigned char c;
-  out_pend_take(&c); assert_int_equal(c, 'A');
-  out_pend_take(&c); assert_int_equal(c, 'B');
-  out_pend_take(&c); assert_int_equal(c, 'C');
+  out_pend_take(&c);
+  assert_int_equal(c, 'A');
+  out_pend_take(&c);
+  assert_int_equal(c, 'B');
+  out_pend_take(&c);
+  assert_int_equal(c, 'C');
   assert_false(out_pend_take(&c));
 }
-
 
 static void pend_csi_emits_three_bytes(void **state)
 {
   (void)state;
   pend_csi('A');
   unsigned char c;
-  out_pend_take(&c); assert_int_equal(c, 0x1b);
-  out_pend_take(&c); assert_int_equal(c, '[');
-  out_pend_take(&c); assert_int_equal(c, 'A');
+  out_pend_take(&c);
+  assert_int_equal(c, 0x1b);
+  out_pend_take(&c);
+  assert_int_equal(c, '[');
+  out_pend_take(&c);
+  assert_int_equal(c, 'A');
   assert_false(out_pend_take(&c));
 }
 
@@ -262,9 +282,12 @@ static void pend_ss3_emits_three_bytes(void **state)
   (void)state;
   pend_ss3('P');
   unsigned char c;
-  out_pend_take(&c); assert_int_equal(c, 0x1b);
-  out_pend_take(&c); assert_int_equal(c, 'O');
-  out_pend_take(&c); assert_int_equal(c, 'P');
+  out_pend_take(&c);
+  assert_int_equal(c, 0x1b);
+  out_pend_take(&c);
+  assert_int_equal(c, 'O');
+  out_pend_take(&c);
+  assert_int_equal(c, 'P');
 }
 
 static void pend_csi_tilde_single_digit(void **state)
@@ -272,10 +295,14 @@ static void pend_csi_tilde_single_digit(void **state)
   (void)state;
   pend_csi_tilde(2u); /* Insert */
   unsigned char c;
-  out_pend_take(&c); assert_int_equal(c, 0x1b);
-  out_pend_take(&c); assert_int_equal(c, '[');
-  out_pend_take(&c); assert_int_equal(c, '2');
-  out_pend_take(&c); assert_int_equal(c, '~');
+  out_pend_take(&c);
+  assert_int_equal(c, 0x1b);
+  out_pend_take(&c);
+  assert_int_equal(c, '[');
+  out_pend_take(&c);
+  assert_int_equal(c, '2');
+  out_pend_take(&c);
+  assert_int_equal(c, '~');
 }
 
 static void pend_csi_tilde_two_digits(void **state)
@@ -283,19 +310,23 @@ static void pend_csi_tilde_two_digits(void **state)
   (void)state;
   pend_csi_tilde(15u); /* F5 */
   unsigned char c;
-  out_pend_take(&c); assert_int_equal(c, 0x1b);
-  out_pend_take(&c); assert_int_equal(c, '[');
-  out_pend_take(&c); assert_int_equal(c, '1');
-  out_pend_take(&c); assert_int_equal(c, '5');
-  out_pend_take(&c); assert_int_equal(c, '~');
+  out_pend_take(&c);
+  assert_int_equal(c, 0x1b);
+  out_pend_take(&c);
+  assert_int_equal(c, '[');
+  out_pend_take(&c);
+  assert_int_equal(c, '1');
+  out_pend_take(&c);
+  assert_int_equal(c, '5');
+  out_pend_take(&c);
+  assert_int_equal(c, '~');
 }
-
 
 static void emit_user_cp_ascii_dry_returns_true(void **state)
 {
   (void)state;
-  unsigned char out = 0;
-  bool result = emit_user_cp('a', &out, true);
+  unsigned char out    = 0;
+  bool          result = emit_user_cp('a', &out, true);
   assert_true(result);
   assert_int_equal(out, 0); /* dry mode must not write */
 }
@@ -303,8 +334,8 @@ static void emit_user_cp_ascii_dry_returns_true(void **state)
 static void emit_user_cp_ascii_writes_byte(void **state)
 {
   (void)state;
-  unsigned char out = 0;
-  bool result = emit_user_cp('Z', &out, false);
+  unsigned char out    = 0;
+  bool          result = emit_user_cp('Z', &out, false);
   assert_true(result);
   assert_int_equal(out, 'Z');
 }
@@ -317,10 +348,11 @@ static void emit_user_cp_latin1_pushes_utf8(void **state)
   bool result = emit_user_cp(0xE9, &out, false);
   assert_false(result); /* returns false: byte queued, not direct */
   unsigned char c;
-  out_pend_take(&c); assert_int_equal(c, 0xC3);
-  out_pend_take(&c); assert_int_equal(c, 0xA9);
+  out_pend_take(&c);
+  assert_int_equal(c, 0xC3);
+  out_pend_take(&c);
+  assert_int_equal(c, 0xA9);
 }
-
 
 static void us_caps_scan_letter_returns_true(void **state)
 {
@@ -336,11 +368,10 @@ static void us_caps_scan_non_letter_returns_false(void **state)
   assert_false(us_caps_scan(0x02));
 }
 
-
 static void process_raw_us_key_a(void **state)
 {
   (void)state;
-  kbd_ev_ctx_t ctx  = {0};
+  kbd_ev_ctx_t  ctx = {0};
   unsigned char out = 0;
   /* scancode 0x1E = 'a' press */
   bool r = process_raw_ctx(0x1E, &ctx, &out, false);
@@ -351,10 +382,10 @@ static void process_raw_us_key_a(void **state)
 static void process_raw_us_shift_a(void **state)
 {
   (void)state;
-  kbd_ev_ctx_t ctx = {0};
-  ctx.mod.shift    = true;
+  kbd_ev_ctx_t ctx  = {0};
+  ctx.mod.shift     = true;
   unsigned char out = 0;
-  bool r = process_raw_ctx(0x1E, &ctx, &out, false);
+  bool          r   = process_raw_ctx(0x1E, &ctx, &out, false);
   assert_true(r);
   assert_int_equal(out, 'A');
 }
@@ -364,7 +395,7 @@ static void process_raw_e0_sets_pend_flag(void **state)
   (void)state;
   kbd_ev_ctx_t  ctx = {0};
   unsigned char out = 0;
-  bool r = process_raw_ctx(0xE0, &ctx, &out, false);
+  bool          r   = process_raw_ctx(0xE0, &ctx, &out, false);
   assert_false(r);
   assert_true(ctx.pend_e0);
 }
@@ -378,7 +409,6 @@ static void process_raw_key_release_no_output(void **state)
   bool r = process_raw_ctx(0x1E | 0x80, &ctx, &out, false);
   assert_false(r);
 }
-
 
 static void kbd_raw_pending_empty_returns_false(void **state)
 {
@@ -408,19 +438,20 @@ static void kbd_raw_pending_printable_press_returns_true(void **state)
   assert_true(kbd_raw_pending());
 }
 
-static void kbd_read_translated_canon_echoes_and_blocks_until_newline(void **state)
+static void
+    kbd_read_translated_canon_echoes_and_blocks_until_newline(void **state)
 {
   (void)state;
   char buf[32] = {0};
-  
+
   /* Type 'h', 'i', '\n' */
-  raw_push(0x23); /* 'h' press */
+  raw_push(0x23);        /* 'h' press */
   raw_push(0x23 | 0x80); /* 'h' release */
-  raw_push(0x17); /* 'i' press */
+  raw_push(0x17);        /* 'i' press */
   raw_push(0x17 | 0x80); /* 'i' release */
-  raw_push(0x1C); /* 'Enter' press */
+  raw_push(0x1C);        /* 'Enter' press */
   raw_push(0x1C | 0x80); /* 'Enter' release */
-  
+
   u64 n = kbd_read_translated(buf, sizeof(buf));
   assert_int_equal(n, 3);
   assert_int_equal(buf[0], 'h');
@@ -432,14 +463,14 @@ static void kbd_read_translated_canon_handles_backspace(void **state)
 {
   (void)state;
   char buf[32] = {0};
-  
+
   /* Type 'h', 'o', backspace, 'i', '\n' */
   raw_push(0x23); /* 'h' */
   raw_push(0x18); /* 'o' */
   raw_push(0x0E); /* backspace */
   raw_push(0x17); /* 'i' */
   raw_push(0x1C); /* enter */
-  
+
   u64 n = kbd_read_translated(buf, sizeof(buf));
   assert_int_equal(n, 3);
   assert_string_equal(buf, "hi\n");
@@ -454,7 +485,7 @@ static void push_e0(u8 ext)
 
 static int get_pend_bytes(unsigned char *out, int max)
 {
-  int n = 0;
+  int           n = 0;
   unsigned char c;
   while(n < max && out_pend_take(&c))
     out[n++] = c;
@@ -467,11 +498,11 @@ static void arrow_up_emits_csi_A(void **state)
   (void)state;
   push_e0(0x48);
   unsigned char out[4];
-  int r = process_raw_ctx(0xE0, &g_kbd, out, false);
+  int           r = process_raw_ctx(0xE0, &g_kbd, out, false);
   (void)r;
   r = process_raw_ctx(0x48, &g_kbd, out, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 3);
   assert_int_equal(buf[0], '\x1b');
   assert_int_equal(buf[1], '[');
@@ -484,7 +515,7 @@ static void arrow_down_emits_csi_B(void **state)
   process_raw_ctx(0xE0, &g_kbd, NULL, false);
   process_raw_ctx(0x50, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 3);
   assert_int_equal(buf[2], 'B');
 }
@@ -495,7 +526,7 @@ static void arrow_left_emits_csi_D(void **state)
   process_raw_ctx(0xE0, &g_kbd, NULL, false);
   process_raw_ctx(0x4b, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 3);
   assert_int_equal(buf[2], 'D');
 }
@@ -506,7 +537,7 @@ static void arrow_right_emits_csi_C(void **state)
   process_raw_ctx(0xE0, &g_kbd, NULL, false);
   process_raw_ctx(0x4d, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 3);
   assert_int_equal(buf[2], 'C');
 }
@@ -518,7 +549,7 @@ static void home_emits_ss3_H(void **state)
   process_raw_ctx(0xE0, &g_kbd, NULL, false);
   process_raw_ctx(0x47, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 3);
   assert_int_equal(buf[2], 'H');
 }
@@ -529,7 +560,7 @@ static void end_emits_ss3_F(void **state)
   process_raw_ctx(0xE0, &g_kbd, NULL, false);
   process_raw_ctx(0x4f, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 3);
   assert_int_equal(buf[2], 'F');
 }
@@ -541,7 +572,7 @@ static void page_up_emits_csi_tilde_5(void **state)
   process_raw_ctx(0xE0, &g_kbd, NULL, false);
   process_raw_ctx(0x49, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 4);
   assert_int_equal(buf[0], '\x1b');
   assert_int_equal(buf[1], '[');
@@ -555,7 +586,7 @@ static void page_down_emits_csi_tilde_6(void **state)
   process_raw_ctx(0xE0, &g_kbd, NULL, false);
   process_raw_ctx(0x51, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 4);
   assert_int_equal(buf[2], '6');
 }
@@ -567,7 +598,7 @@ static void insert_emits_csi_tilde_2(void **state)
   process_raw_ctx(0xE0, &g_kbd, NULL, false);
   process_raw_ctx(0x52, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 4);
   assert_int_equal(buf[2], '2');
 }
@@ -578,7 +609,7 @@ static void delete_emits_csi_tilde_3(void **state)
   process_raw_ctx(0xE0, &g_kbd, NULL, false);
   process_raw_ctx(0x53, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 4);
   assert_int_equal(buf[2], '3');
 }
@@ -611,7 +642,7 @@ static void f1_emits_ss3_P(void **state)
   (void)state;
   process_raw_ctx(0x3b, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 3);
   assert_int_equal(buf[0], '\x1b');
   assert_int_equal(buf[1], 'O');
@@ -650,7 +681,7 @@ static void f5_emits_csi_tilde_15(void **state)
   (void)state;
   process_raw_ctx(0x3f, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   /* ESC [ 1 5 ~ */
   assert_true(n >= 5);
   assert_int_equal(buf[2], '1');
@@ -662,7 +693,7 @@ static void f12_emits_csi_tilde_24(void **state)
   (void)state;
   process_raw_ctx(0x58, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 5);
   assert_int_equal(buf[2], '2');
   assert_int_equal(buf[3], '4');
@@ -696,7 +727,7 @@ static void capslock_release_no_toggle(void **state)
   process_raw_ctx(0x3a, &g_kbd, NULL, false);
   assert_true(g_kbd.mod.capslock);
   process_raw_ctx(0x3a | 0x80, &g_kbd, NULL, false); /* release */
-  assert_true(g_kbd.mod.capslock); /* unchanged */
+  assert_true(g_kbd.mod.capslock);                   /* unchanged */
 }
 
 /* Release events: key-up emits \x00+char */
@@ -706,11 +737,11 @@ static void release_events_emits_sentinel(void **state)
   kbd_set_release_events(true);
   /* Press 'a' (scancode 0x1e) then release */
   unsigned char dummy[4] = {0};
-  process_raw_ctx(0x1e, &g_kbd, dummy, false); /* press */
-  out_pend_w = out_pend_r = 0;   /* discard press output */
+  process_raw_ctx(0x1e, &g_kbd, dummy, false);        /* press */
+  out_pend_w = out_pend_r = 0;                        /* discard press output */
   process_raw_ctx(0x1e | 0x80, &g_kbd, dummy, false); /* release */
   unsigned char buf[4];
-  int n = get_pend_bytes(buf, 4);
+  int           n = get_pend_bytes(buf, 4);
   assert_true(n >= 2);
   assert_int_equal(buf[0], 0x00); /* sentinel */
   assert_int_equal(buf[1], 'a');  /* unshifted char */
@@ -745,7 +776,9 @@ static void fr_process_raw_q_scan_gives_a(void **state)
   (void)state;
   kbd_set_layout(KBD_LAYOUT_FR);
   unsigned char out[4] = {0};
-  bool r = process_raw_ctx(0x10, &g_kbd, out, false); /* 0x10 = 'q' scan in US = 'a' in FR */
+  bool          r      = process_raw_ctx(
+      0x10, &g_kbd, out, false
+  ); /* 0x10 = 'q' scan in US = 'a' in FR */
   (void)r;
   unsigned char buf[4];
   get_pend_bytes(buf, 4);
@@ -781,7 +814,7 @@ static void kbd_set_layout_resets_state(void **state)
 static void process_raw_dry_no_side_effect(void **state)
 {
   (void)state;
-  u32 w_before = out_pend_w;
+  u32           w_before = out_pend_w;
   unsigned char out[4];
   process_raw_ctx(0xE0, &g_kbd, out, true);
   process_raw_ctx(0x48, &g_kbd, out, true); /* arrow up in dry mode */
@@ -798,7 +831,7 @@ static void arrow_up_app_mode_emits_ss3_A(void **state)
   unsigned char dummy[4] = {0};
   process_raw_ctx(0x48, &g_kbd, dummy, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 3);
   assert_int_equal(buf[0], '\x1b');
   assert_int_equal(buf[1], 'O'); /* SS3 = ESC O */
@@ -898,13 +931,13 @@ static void kbd_select_read_ready_no_proc(void **state)
 static void kbd_read_noncanon_vmin0_vtime0(void **state)
 {
   (void)state;
-  g_test_proc.termios.c_lflag       = 0; /* no ICANON */
+  g_test_proc.termios.c_lflag           = 0; /* no ICANON */
   g_test_proc.termios.c_cc[KTERM_VMIN]  = 0;
   g_test_proc.termios.c_cc[KTERM_VTIME] = 0;
   /* Push a printable key press */
   raw_push(0x1e); /* 'a' */
   char buf[8] = {0};
-  i64 ret = kbd_read_for_process(&g_test_proc, buf, sizeof(buf));
+  i64  ret    = kbd_read_for_process(&g_test_proc, buf, sizeof(buf));
   /* Should return immediately with the translated character */
   assert_true(ret >= 0);
 }
@@ -915,7 +948,7 @@ static void f6_emits_csi_tilde_17(void **state)
   (void)state;
   process_raw_ctx(0x40, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 5);
   assert_int_equal(buf[2], '1');
   assert_int_equal(buf[3], '7');
@@ -927,143 +960,158 @@ static void f11_emits_csi_tilde_23(void **state)
   (void)state;
   process_raw_ctx(0x57, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 5);
   assert_int_equal(buf[2], '2');
   assert_int_equal(buf[3], '3');
 }
 
 /* Arrow down/left/right in app-cursor mode → SS3 B/D/C */
-static void arrow_down_app_mode_emits_ss3_B(void **state) {
+static void arrow_down_app_mode_emits_ss3_B(void **state)
+{
   (void)state;
   g_app_cursor = true;
   process_raw_ctx(0xE0, &g_kbd, NULL, false);
   process_raw_ctx(0x50, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 3);
   assert_int_equal(buf[1], 'O'); /* SS3 = ESC O */
   assert_int_equal(buf[2], 'B');
 }
 
-static void arrow_left_app_mode_emits_ss3_D(void **state) {
+static void arrow_left_app_mode_emits_ss3_D(void **state)
+{
   (void)state;
   g_app_cursor = true;
   process_raw_ctx(0xE0, &g_kbd, NULL, false);
   process_raw_ctx(0x4b, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 3);
   assert_int_equal(buf[2], 'D');
 }
 
-static void arrow_right_app_mode_emits_ss3_C(void **state) {
+static void arrow_right_app_mode_emits_ss3_C(void **state)
+{
   (void)state;
   g_app_cursor = true;
   process_raw_ctx(0xE0, &g_kbd, NULL, false);
   process_raw_ctx(0x4d, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 3);
   assert_int_equal(buf[2], 'C');
 }
 
 /* dry=true on extended key returns true without emitting */
-static void arrow_down_dry_returns_true(void **state) {
+static void arrow_down_dry_returns_true(void **state)
+{
   (void)state;
   process_raw_ctx(0xE0, &g_kbd, NULL, false);
   bool r = process_raw_ctx(0x50, &g_kbd, NULL, true); /* dry=true */
   assert_true(r);
   /* No bytes should be pending */
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_int_equal(n, 0);
 }
 
 /* key >= 128 (non-E0 high scancode) → returns false */
-static void high_scancode_returns_false(void **state) {
+static void high_scancode_returns_false(void **state)
+{
   (void)state;
   unsigned char out = 0;
-  kbd_ev_ctx_t ctx = {0};
-  bool r = process_raw_ctx(0xFE, &ctx, &out, false); /* no E0 prefix, key=0xFE≥128 */
+  kbd_ev_ctx_t  ctx = {0};
+  bool          r =
+      process_raw_ctx(0xFE, &ctx, &out, false); /* no E0 prefix, key=0xFE≥128 */
   assert_false(r);
 }
 
 /* F7-F10 function keys emit CSI tilde sequences */
-static void f7_emits_csi_tilde_18(void **state) {
+static void f7_emits_csi_tilde_18(void **state)
+{
   (void)state;
   process_raw_ctx(0x41, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 5);
   assert_int_equal(buf[2], '1');
   assert_int_equal(buf[3], '8');
 }
 
-static void f8_emits_csi_tilde_19(void **state) {
+static void f8_emits_csi_tilde_19(void **state)
+{
   (void)state;
   process_raw_ctx(0x42, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 5);
   assert_int_equal(buf[2], '1');
   assert_int_equal(buf[3], '9');
 }
 
-static void f9_emits_csi_tilde_20(void **state) {
+static void f9_emits_csi_tilde_20(void **state)
+{
   (void)state;
   process_raw_ctx(0x43, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 5);
   assert_int_equal(buf[2], '2');
   assert_int_equal(buf[3], '0');
 }
 
-static void f10_emits_csi_tilde_21(void **state) {
+static void f10_emits_csi_tilde_21(void **state)
+{
   (void)state;
   process_raw_ctx(0x44, &g_kbd, NULL, false);
   unsigned char buf[8];
-  int n = get_pend_bytes(buf, 8);
+  int           n = get_pend_bytes(buf, 8);
   assert_true(n >= 5);
   assert_int_equal(buf[2], '2');
   assert_int_equal(buf[3], '1');
 }
 
 /* Ctrl+A → control code 0x01 */
-static void ctrl_a_emits_control_code(void **state) {
+static void ctrl_a_emits_control_code(void **state)
+{
   (void)state;
-  g_kbd.mod.ctrl = true;
+  g_kbd.mod.ctrl    = true;
   unsigned char out = 0;
-  bool r = process_raw_ctx(0x1E, &g_kbd, &out, false); /* 'a' key */
+  bool          r   = process_raw_ctx(0x1E, &g_kbd, &out, false); /* 'a' key */
   assert_true(r);
   assert_int_equal(out, 1); /* Ctrl+A = 0x01 */
 }
 
 /* Ctrl+A dry → returns true without writing out */
-static void ctrl_a_dry_returns_true(void **state) {
+static void ctrl_a_dry_returns_true(void **state)
+{
   (void)state;
-  g_kbd.mod.ctrl = true;
+  g_kbd.mod.ctrl    = true;
   unsigned char out = 0xFF;
-  bool r = process_raw_ctx(0x1E, &g_kbd, &out, true); /* dry */
+  bool          r   = process_raw_ctx(0x1E, &g_kbd, &out, true); /* dry */
   assert_true(r);
   assert_int_equal(out, 0xFF); /* unchanged */
 }
 
 /* Ctrl+non-letter → returns false */
-static void ctrl_nonletter_returns_false(void **state) {
+static void ctrl_nonletter_returns_false(void **state)
+{
   (void)state;
-  g_kbd.mod.ctrl = true;
+  g_kbd.mod.ctrl    = true;
   unsigned char out = 0;
-  bool r = process_raw_ctx(0x0B, &g_kbd, &out, false); /* '0' key, not a letter */
+  bool          r =
+      process_raw_ctx(0x0B, &g_kbd, &out, false); /* '0' key, not a letter */
   assert_false(r);
 }
 
 /* FR layout AltGr → emits alternate glyph */
-static void fr_altgr_emits_alt_char(void **state) {
+static void fr_altgr_emits_alt_char(void **state)
+{
   (void)state;
   kbd_set_layout(KBD_LAYOUT_FR);
-  g_kbd.ralt_dn = true;
+  g_kbd.ralt_dn     = true;
   unsigned char out = 0;
   /* key 0x1A = '[' in fr_alt — find a key with fr_alt[key] != 0 */
   /* scancode 0x1A → check fr_alt table; try 0x05 = '4' → fr_alt might be '{' */
@@ -1075,37 +1123,40 @@ static void fr_altgr_emits_alt_char(void **state) {
 /* Canonical: vkill (Ctrl+U = 0x15 in c_cc) clears edit buffer.
  * We inject the vkill byte directly into the out_pend ring so it reaches
  * kbd_pop_byte without going through the scancode translator. */
-static void canon_vkill_clears_buffer(void **state) {
+static void canon_vkill_clears_buffer(void **state)
+{
   (void)state;
   /* Manually put 'a' then vkill then newline into the out_pend ring */
   out_pend_push('a');
   out_pend_push(21); /* Ctrl+U = vkill */
   out_pend_push('\n');
   char buf[16];
-  u64 ret = kbd_read_for_process(&g_test_proc, buf, sizeof(buf));
+  u64  ret = kbd_read_for_process(&g_test_proc, buf, sizeof(buf));
   assert_true(ret >= 1);
   assert_int_equal(buf[0], '\n');
 }
 
 /* Canonical: veof with non-empty buffer → delivers buffer contents */
-static void canon_veof_nonempty_delivers(void **state) {
+static void canon_veof_nonempty_delivers(void **state)
+{
   (void)state;
   out_pend_push('a');
   out_pend_push(4); /* Ctrl+D = veof */
   char buf[16];
-  u64 ret = kbd_read_for_process(&g_test_proc, buf, sizeof(buf));
+  u64  ret = kbd_read_for_process(&g_test_proc, buf, sizeof(buf));
   assert_true(ret >= 1);
   assert_int_equal(buf[0], 'a');
 }
 
 /* Canonical: deliver_ready with partial read (count < ready_len) */
-static void canon_deliver_partial_read(void **state) {
+static void canon_deliver_partial_read(void **state)
+{
   (void)state;
   /* Fill ready buffer with "hello\n" manually */
   memcpy(g_test_proc.kbd_ready, "hello\n", 6);
   g_test_proc.kbd_ready_len = 6;
   char buf[3];
-  u64 ret = kbd_read_for_process(&g_test_proc, buf, 3);
+  u64  ret = kbd_read_for_process(&g_test_proc, buf, 3);
   assert_int_equal(ret, 3);
   assert_int_equal(buf[0], 'h');
   /* Remaining should be shifted: "lo\n" */
@@ -1113,41 +1164,44 @@ static void canon_deliver_partial_read(void **state) {
 }
 
 /* Non-canonical: vmin=0, vtime≠0 → blocks on one byte */
-static void noncanon_vmin0_vtime_nonzero(void **state) {
+static void noncanon_vmin0_vtime_nonzero(void **state)
+{
   (void)state;
-  g_test_proc.termios.c_lflag       = 0;
+  g_test_proc.termios.c_lflag           = 0;
   g_test_proc.termios.c_cc[KTERM_VMIN]  = 0;
   g_test_proc.termios.c_cc[KTERM_VTIME] = 1; /* non-zero */
-  raw_push(0x1E); /* 'a' */
+  raw_push(0x1E);                            /* 'a' */
   char buf[8];
-  u64 ret = kbd_read_for_process(&g_test_proc, buf, sizeof(buf));
+  u64  ret = kbd_read_for_process(&g_test_proc, buf, sizeof(buf));
   assert_true(ret == 1);
 }
 
 /* Non-canonical: vmin=2 → reads exactly vmin bytes */
-static void noncanon_vmin2_reads_vmin_bytes(void **state) {
+static void noncanon_vmin2_reads_vmin_bytes(void **state)
+{
   (void)state;
-  g_test_proc.termios.c_lflag       = 0;
+  g_test_proc.termios.c_lflag           = 0;
   g_test_proc.termios.c_cc[KTERM_VMIN]  = 2;
   g_test_proc.termios.c_cc[KTERM_VTIME] = 0;
   raw_push(0x1E); /* 'a' */
   raw_push(0x30); /* 'b' */
   char buf[8];
-  u64 ret = kbd_read_for_process(&g_test_proc, buf, sizeof(buf));
+  u64  ret = kbd_read_for_process(&g_test_proc, buf, sizeof(buf));
   assert_true(ret >= 2);
 }
 
 /* kbd_read_translated: no proc → uses boot_stub */
-static void kbd_read_translated_no_proc_uses_boot_stub(void **state) {
+static void kbd_read_translated_no_proc_uses_boot_stub(void **state)
+{
   (void)state;
   /* We can't make proc_current return NULL (stub always returns &g_test_proc).
    * Instead, test that kbd_read_translated with current proc works */
   g_test_proc.termios.c_cc[KTERM_VMIN]  = 0;
   g_test_proc.termios.c_cc[KTERM_VTIME] = 0;
-  g_test_proc.termios.c_lflag = 0;
+  g_test_proc.termios.c_lflag           = 0;
   raw_push(0x1E); /* 'a' */
   char buf[4];
-  u64 ret = kbd_read_translated(buf, sizeof(buf));
+  u64  ret = kbd_read_translated(buf, sizeof(buf));
   assert_true(ret >= 0);
 }
 
@@ -1157,7 +1211,9 @@ int main(void)
       /* layout get/set */
       cmocka_unit_test_setup(kbd_default_layout_is_us, setup),
       cmocka_unit_test_setup(kbd_set_layout_fr_works, setup),
-      cmocka_unit_test_setup(kbd_set_layout_out_of_range_falls_back_to_us, setup),
+      cmocka_unit_test_setup(
+          kbd_set_layout_out_of_range_falls_back_to_us, setup
+      ),
       /* release events */
       cmocka_unit_test_setup(kbd_release_events_default_off, setup),
       cmocka_unit_test_setup(kbd_release_events_toggle, setup),
@@ -1194,12 +1250,20 @@ int main(void)
       cmocka_unit_test_setup(process_raw_key_release_no_output, setup),
       /* kbd_raw_pending */
       cmocka_unit_test_setup(kbd_raw_pending_empty_returns_false, setup),
-      cmocka_unit_test_setup(kbd_raw_pending_with_pend_byte_returns_true, setup),
+      cmocka_unit_test_setup(
+          kbd_raw_pending_with_pend_byte_returns_true, setup
+      ),
       cmocka_unit_test_setup(kbd_raw_pending_key_up_only_returns_false, setup),
-      cmocka_unit_test_setup(kbd_raw_pending_printable_press_returns_true, setup),
+      cmocka_unit_test_setup(
+          kbd_raw_pending_printable_press_returns_true, setup
+      ),
       /* TTY Queue */
-      cmocka_unit_test_setup(kbd_read_translated_canon_echoes_and_blocks_until_newline, setup),
-      cmocka_unit_test_setup(kbd_read_translated_canon_handles_backspace, setup),
+      cmocka_unit_test_setup(
+          kbd_read_translated_canon_echoes_and_blocks_until_newline, setup
+      ),
+      cmocka_unit_test_setup(
+          kbd_read_translated_canon_handles_backspace, setup
+      ),
       /* E0 extended keys */
       cmocka_unit_test_setup(arrow_up_emits_csi_A, setup),
       cmocka_unit_test_setup(arrow_down_emits_csi_B, setup),

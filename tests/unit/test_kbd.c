@@ -4,9 +4,9 @@
 #include <string.h>
 #include <sys/ioctl.h>
 
-int mock_fprintf(FILE *stream, const char *format, ...);
-int mock_printf(const char *format, ...);
-int mock_ioctl(int fd, unsigned long request, ...);
+int  mock_fprintf(FILE *stream, const char *format, ...);
+int  mock_printf(const char *format, ...);
+int  mock_ioctl(int fd, unsigned long request, ...);
 void mock_perror(const char *s);
 
 #define fprintf mock_fprintf
@@ -69,7 +69,9 @@ static void test_kbd_unknown_layout(void **state)
   (void)state;
   char *argv[] = {"kbd", "de"};
   expect_value(mock_fprintf, stream, stderr);
-  expect_string(mock_fprintf, format, "kbd: unknown layout '%s' (expected us|fr)\n");
+  expect_string(
+      mock_fprintf, format, "kbd: unknown layout '%s' (expected us|fr)\n"
+  );
   assert_int_equal(kbd_main(2, argv), 1);
 }
 

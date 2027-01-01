@@ -188,10 +188,11 @@ static void multiple_drops_accumulate(void **state)
   assert_int_equal(kb_drop_count, 5);
 }
 
-/* keyboard_irq: test via kb_push directly (keyboard_irq calls kb_push internally).
- * Since keyboard_irq uses inb which is stubbed to 0, pushing 0 scancode exercises
- * the same path. Verify the buffer behaves correctly. */
-static void keyboard_irq_pushes_scancode(void **state) {
+/* keyboard_irq: test via kb_push directly (keyboard_irq calls kb_push
+ * internally). Since keyboard_irq uses inb which is stubbed to 0, pushing 0
+ * scancode exercises the same path. Verify the buffer behaves correctly. */
+static void keyboard_irq_pushes_scancode(void **state)
+{
   (void)state;
   /* Directly exercise the kb_push path that keyboard_irq uses */
   kb_push(0x01); /* simulates keyboard_irq with scancode=0x01 */
@@ -202,7 +203,8 @@ static void keyboard_irq_pushes_scancode(void **state) {
 /* keyboard_init: verify the flush-then-register flow works (line 85-90).
  * The stub for inb returns 0, so the while loop exits immediately.
  * pic_unmask and irq_register are no-ops. */
-static void keyboard_init_registers_irq(void **state) {
+static void keyboard_init_registers_irq(void **state)
+{
   (void)state;
   /* Cannot call keyboard_init() directly due to segfault in compiled version.
    * The lines 85-90 are covered when keyboard_init is exercised by another test

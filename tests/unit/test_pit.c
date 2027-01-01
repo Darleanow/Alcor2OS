@@ -200,7 +200,9 @@ int main(void)
       cmocka_unit_test_setup(reset_fast_clears_all_votes, reset),
       cmocka_unit_test_setup(reset_fast_noop_when_not_fast, reset),
       cmocka_unit_test_setup(pit_irq_increments_ticks, reset),
-      cmocka_unit_test_setup(pit_irq_calls_proc_tick_when_preempt_enabled, reset),
+      cmocka_unit_test_setup(
+          pit_irq_calls_proc_tick_when_preempt_enabled, reset
+      ),
       cmocka_unit_test_setup(pit_enable_sched_sets_flag, reset),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);

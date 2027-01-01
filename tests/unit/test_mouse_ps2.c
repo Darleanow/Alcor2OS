@@ -60,8 +60,6 @@ void pic_unmask(u8 irq)
  * Status needs OUTPUT_FULL (0x01) | AUX_DATA (0x20) = 0x21 to proceed. */
 #define STATUS_MOUSE_READY 0x21
 
-
-
 static int reset(void **state)
 {
   (void)state;
@@ -253,25 +251,34 @@ static void setup_init_seq(u8 defaults_ack, u8 enable_ack)
   /* ps2_cmd(READ_CONFIG): wait_input_clear */
   inb_seq[i++] = 0x00;
   /* ps2_read_data: wait_output_full + config byte */
-  inb_seq[i++] = 0x01; inb_seq[i++] = 0x00;
+  inb_seq[i++] = 0x01;
+  inb_seq[i++] = 0x00;
   /* ps2_cmd(WRITE_CONFIG): wait_input_clear */
   inb_seq[i++] = 0x00;
   /* ps2_write_data(cfg): wait_input_clear */
   inb_seq[i++] = 0x00;
   /* mouse_cmd(SET_DEFAULTS): 2x wait_input_clear + wait_output_full + ACK */
-  inb_seq[i++] = 0x00; inb_seq[i++] = 0x00;
-  inb_seq[i++] = 0x01; inb_seq[i++] = defaults_ack;
+  inb_seq[i++] = 0x00;
+  inb_seq[i++] = 0x00;
+  inb_seq[i++] = 0x01;
+  inb_seq[i++] = defaults_ack;
   /* mouse_cmd(SET_SAMPLE): same */
-  inb_seq[i++] = 0x00; inb_seq[i++] = 0x00;
-  inb_seq[i++] = 0x01; inb_seq[i++] = 0xFA; /* SET_SAMPLE always ACKs */
+  inb_seq[i++] = 0x00;
+  inb_seq[i++] = 0x00;
+  inb_seq[i++] = 0x01;
+  inb_seq[i++] = 0xFA; /* SET_SAMPLE always ACKs */
   /* mouse_cmd(200): same */
-  inb_seq[i++] = 0x00; inb_seq[i++] = 0x00;
-  inb_seq[i++] = 0x01; inb_seq[i++] = 0xFA;
+  inb_seq[i++] = 0x00;
+  inb_seq[i++] = 0x00;
+  inb_seq[i++] = 0x01;
+  inb_seq[i++] = 0xFA;
   /* mouse_cmd(ENABLE): same */
-  inb_seq[i++] = 0x00; inb_seq[i++] = 0x00;
-  inb_seq[i++] = 0x01; inb_seq[i++] = enable_ack;
-  inb_len = i;
-  inb_idx = 0;
+  inb_seq[i++] = 0x00;
+  inb_seq[i++] = 0x00;
+  inb_seq[i++] = 0x01;
+  inb_seq[i++] = enable_ack;
+  inb_len      = i;
+  inb_idx      = 0;
 }
 
 /* mouse_ps2_init: success path */

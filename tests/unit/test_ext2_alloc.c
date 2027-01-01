@@ -14,47 +14,89 @@
 #include <fs/ext2/internal.h>
 
 #include <stdlib.h>
-static bool g_io_ok        = false; /* default: I/O fails */
-static bool g_write_fail   = false; /* override: make write fail even when io_ok */
-static bool g_kmalloc_ok   = false; /* default: alloc fails */
-static u8   g_bitmap_buf[1024];     /* shared bitmap buffer for tests */
-void *kmalloc(u64 n) { return g_kmalloc_ok ? calloc(1, n) : NULL; }
-void  kfree(void *p) { free(p); }
-void *kmemcpy(void *d, const void *s, u64 n) { return memcpy(d, s, n); }
-void  kzero(void *d, u64 n) { memset(d, 0, n); }
-u64   kstrlen(const char *s) { u64 n=0; while(s[n]) n++; return n; }
-u8   *cache_get_block(u32 s) { (void)s; return NULL; }
-void  cache_put_block(u8 *p) { (void)p; }
-i64   ata_read(u8 d, u64 l, u32 c, void *b)
+static bool g_io_ok = false; /* default: I/O fails */
+static bool g_write_fail =
+    false; /* override: make write fail even when io_ok */
+static bool g_kmalloc_ok = false; /* default: alloc fails */
+static u8   g_bitmap_buf[1024];   /* shared bitmap buffer for tests */
+void       *kmalloc(u64 n)
 {
-  (void)d; (void)l; (void)c; (void)b; return -1;
+  return g_kmalloc_ok ? calloc(1, n) : NULL;
+}
+void kfree(void *p)
+{
+  free(p);
+}
+void *kmemcpy(void *d, const void *s, u64 n)
+{
+  return memcpy(d, s, n);
+}
+void kzero(void *d, u64 n)
+{
+  memset(d, 0, n);
+}
+u64 kstrlen(const char *s)
+{
+  u64 n = 0;
+  while(s[n])
+    n++;
+  return n;
+}
+u8 *cache_get_block(u32 s)
+{
+  (void)s;
+  return NULL;
+}
+void cache_put_block(u8 *p)
+{
+  (void)p;
+}
+i64 ata_read(u8 d, u64 l, u32 c, void *b)
+{
+  (void)d;
+  (void)l;
+  (void)c;
+  (void)b;
+  return -1;
 }
 i64 ata_write(u8 d, u64 l, u32 c, const void *b)
 {
-  (void)d; (void)l; (void)c; (void)b; return -1;
+  (void)d;
+  (void)l;
+  (void)c;
+  (void)b;
+  return -1;
 }
 i64 write_inode(const ext2_volume_t *v, u32 i, const ext2_inode_t *n)
 {
-  (void)v; (void)i; (void)n; return -1;
+  (void)v;
+  (void)i;
+  (void)n;
+  return -1;
 }
 /* vol_read_block / vol_write_block: controllable for alloc tests */
 i64 vol_read_block(const ext2_volume_t *v, u32 b, void *buf)
 {
-  (void)v; (void)b;
-  if(!g_io_ok) return -1;
+  (void)v;
+  (void)b;
+  if(!g_io_ok)
+    return -1;
   memcpy(buf, g_bitmap_buf, 1024);
   return 0;
 }
 i64 vol_write_block(const ext2_volume_t *v, u32 b, const void *buf)
 {
-  (void)v; (void)b;
-  if(!g_io_ok || g_write_fail) return -1;
+  (void)v;
+  (void)b;
+  if(!g_io_ok || g_write_fail)
+    return -1;
   memcpy(g_bitmap_buf, buf, 1024);
   return 0;
 }
 i64 flush_metadata(ext2_volume_t *v)
 {
-  (void)v; return -1;
+  (void)v;
+  return -1;
 }
 
 #include "../../src/fs/ext2/alloc.c"
@@ -173,13 +215,13 @@ static void find_clear_middle_of_byte(void **state)
 static void build_vol(ext2_volume_t *vol, u32 block_size)
 {
   memset(vol, 0, sizeof(*vol));
-  vol->block_size         = block_size;
-  vol->blocks_per_group   = block_size * 8; /* one bitmap byte per block */
-  vol->groups_count       = 1;
-  vol->first_data_block   = 1;
-  vol->blocks_count       = vol->first_data_block + vol->blocks_per_group;
-  vol->inodes_per_group   = block_size * 8;
-  vol->inodes_count       = vol->inodes_per_group; /* one group of inodes */
+  vol->block_size             = block_size;
+  vol->blocks_per_group       = block_size * 8; /* one bitmap byte per block */
+  vol->groups_count           = 1;
+  vol->first_data_block       = 1;
+  vol->blocks_count           = vol->first_data_block + vol->blocks_per_group;
+  vol->inodes_per_group       = block_size * 8;
+  vol->inodes_count           = vol->inodes_per_group; /* one group of inodes */
   vol->sb.s_free_blocks_count = vol->blocks_per_group;
   vol->sb.s_free_inodes_count = vol->inodes_per_group;
   /* Set up single group descriptor */
@@ -189,7 +231,7 @@ static void build_vol(ext2_volume_t *vol, u32 block_size)
   gd.bg_inode_bitmap      = 3;
   gd.bg_free_blocks_count = vol->blocks_per_group;
   gd.bg_free_inodes_count = vol->inodes_per_group;
-  vol->groups = &gd;
+  vol->groups             = &gd;
 }
 
 /* alloc_block_in_group: group out of range returns 0 */
@@ -248,8 +290,9 @@ static void alloc_block_in_group_success(void **state)
   /* group 0, bit 0: first_data_block + 0 */
   assert_int_equal(block, vol.first_data_block);
   /* free count decremented */
-  assert_int_equal(vol.groups[0].bg_free_blocks_count,
-                   vol.blocks_per_group - 1);
+  assert_int_equal(
+      vol.groups[0].bg_free_blocks_count, vol.blocks_per_group - 1
+  );
 }
 
 /* alloc_block: prefers preferred group, falls back on failure */
@@ -309,7 +352,7 @@ static void free_block_success(void **state)
   g_io_ok      = true;
   memset(g_bitmap_buf, 0xFF, sizeof(g_bitmap_buf)); /* all used */
   vol.groups[0].bg_free_blocks_count = 0;
-  vol.sb.s_free_blocks_count = 0;
+  vol.sb.s_free_blocks_count         = 0;
 
   assert_int_equal(free_block(&vol, vol.first_data_block), 0);
   assert_int_equal(vol.groups[0].bg_free_blocks_count, 1);
@@ -363,15 +406,16 @@ static void free_inode_dir_decrements_dir_count(void **state)
   g_kmalloc_ok = true;
   g_io_ok      = true;
   memset(g_bitmap_buf, 0xFF, sizeof(g_bitmap_buf));
-  vol.groups[0].bg_used_dirs_count = 2;
-  vol.sb.s_free_inodes_count       = 0;
+  vol.groups[0].bg_used_dirs_count   = 2;
+  vol.sb.s_free_inodes_count         = 0;
   vol.groups[0].bg_free_inodes_count = 0;
   /* inode 1 is in group 0 */
   assert_int_equal(free_inode(&vol, 1, true), 0);
   assert_int_equal(vol.groups[0].bg_used_dirs_count, 1);
 }
 
-/* alloc_block_in_group: bitmap full (all bits set) → bitmap_find_clear returns -1 */
+/* alloc_block_in_group: bitmap full (all bits set) → bitmap_find_clear returns
+ * -1 */
 static void alloc_block_bitmap_full(void **state)
 {
   (void)state;
@@ -404,13 +448,13 @@ static void alloc_block_fallback_group(void **state)
   /* Build a volume with 2 groups */
   ext2_volume_t vol;
   memset(&vol, 0, sizeof(vol));
-  vol.block_size       = 1024;
-  vol.blocks_per_group = 1024 * 8;
-  vol.groups_count     = 2;
-  vol.first_data_block = 1;
-  vol.blocks_count     = vol.first_data_block + 2 * vol.blocks_per_group;
-  vol.inodes_per_group = 1024;
-  vol.inodes_count     = 2048;
+  vol.block_size             = 1024;
+  vol.blocks_per_group       = 1024 * 8;
+  vol.groups_count           = 2;
+  vol.first_data_block       = 1;
+  vol.blocks_count           = vol.first_data_block + 2 * vol.blocks_per_group;
+  vol.inodes_per_group       = 1024;
+  vol.inodes_count           = 2048;
   vol.sb.s_free_blocks_count = vol.blocks_per_group;
 
   static ext2_group_desc_t gds[2];
@@ -419,7 +463,7 @@ static void alloc_block_fallback_group(void **state)
   gds[0].bg_free_blocks_count = 0; /* group 0 has no free blocks */
   gds[1].bg_block_bitmap      = 4; /* group 1: has free blocks */
   gds[1].bg_free_blocks_count = vol.blocks_per_group;
-  vol.groups = gds;
+  vol.groups                  = gds;
 
   g_kmalloc_ok = true;
   g_io_ok      = true;
@@ -460,7 +504,8 @@ static void free_block_write_io_fail(void **state)
 }
 
 /* alloc_inode_in_group: group out of range → 0 */
-static void alloc_inode_group_oob(void **state) {
+static void alloc_inode_group_oob(void **state)
+{
   (void)state;
   ext2_volume_t vol;
   build_vol(&vol, 1024);
@@ -468,7 +513,8 @@ static void alloc_inode_group_oob(void **state) {
 }
 
 /* alloc_inode_in_group: no free inodes → 0 */
-static void alloc_inode_no_free(void **state) {
+static void alloc_inode_no_free(void **state)
+{
   (void)state;
   ext2_volume_t vol;
   build_vol(&vol, 1024);
@@ -477,7 +523,8 @@ static void alloc_inode_no_free(void **state) {
 }
 
 /* alloc_inode_in_group: kmalloc fail → 0 */
-static void alloc_inode_kmalloc_fail(void **state) {
+static void alloc_inode_kmalloc_fail(void **state)
+{
   (void)state;
   ext2_volume_t vol;
   build_vol(&vol, 1024);
@@ -486,7 +533,8 @@ static void alloc_inode_kmalloc_fail(void **state) {
 }
 
 /* alloc_inode_in_group: read fail → 0 */
-static void alloc_inode_read_fail(void **state) {
+static void alloc_inode_read_fail(void **state)
+{
   (void)state;
   ext2_volume_t vol;
   build_vol(&vol, 1024);
@@ -496,7 +544,8 @@ static void alloc_inode_read_fail(void **state) {
 }
 
 /* alloc_inode_in_group: write fail → 0 */
-static void alloc_inode_write_fail(void **state) {
+static void alloc_inode_write_fail(void **state)
+{
   (void)state;
   ext2_volume_t vol;
   build_vol(&vol, 1024);
@@ -509,22 +558,23 @@ static void alloc_inode_write_fail(void **state) {
 }
 
 /* alloc_inode: preferred group full, fallback succeeds in group 1 */
-static void alloc_inode_fallback_group(void **state) {
+static void alloc_inode_fallback_group(void **state)
+{
   (void)state;
-  ext2_volume_t      vol;
+  ext2_volume_t            vol;
   static ext2_group_desc_t gds[2];
   memset(&vol, 0, sizeof(vol));
-  vol.block_size         = 1024;
-  vol.blocks_per_group   = 1024 * 8;
-  vol.inodes_per_group   = 1024;
-  vol.groups_count       = 2;
-  vol.inodes_count       = 2048;
+  vol.block_size       = 1024;
+  vol.blocks_per_group = 1024 * 8;
+  vol.inodes_per_group = 1024;
+  vol.groups_count     = 2;
+  vol.inodes_count     = 2048;
   memset(gds, 0, sizeof(gds));
   gds[0].bg_inode_bitmap      = 3;
   gds[0].bg_free_inodes_count = 0; /* preferred group empty */
   gds[1].bg_inode_bitmap      = 5;
   gds[1].bg_free_inodes_count = 1024;
-  vol.groups = gds;
+  vol.groups                  = gds;
 
   g_kmalloc_ok = true;
   g_io_ok      = true;
@@ -537,7 +587,8 @@ static void alloc_inode_fallback_group(void **state) {
 }
 
 /* free_inode: kmalloc fail → -ENOMEM */
-static void free_inode_kmalloc_fail(void **state) {
+static void free_inode_kmalloc_fail(void **state)
+{
   (void)state;
   ext2_volume_t vol;
   build_vol(&vol, 1024);
@@ -546,7 +597,8 @@ static void free_inode_kmalloc_fail(void **state) {
 }
 
 /* free_inode: read fail → -EIO */
-static void free_inode_read_fail(void **state) {
+static void free_inode_read_fail(void **state)
+{
   (void)state;
   ext2_volume_t vol;
   build_vol(&vol, 1024);
@@ -556,7 +608,8 @@ static void free_inode_read_fail(void **state) {
 }
 
 /* free_inode: write fail → -EIO */
-static void free_inode_write_fail(void **state) {
+static void free_inode_write_fail(void **state)
+{
   (void)state;
   ext2_volume_t vol;
   build_vol(&vol, 1024);
