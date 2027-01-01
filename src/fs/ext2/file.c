@@ -608,27 +608,3 @@ i64 ext2_truncate(ext2_file_t *file, u64 length)
 
   return flush_metadata(vol);
 }
-
-/**
- * @brief Flush a file's dirty inode and metadata to disk.
- *
- * @param file Open file handle.
- * @return 0 on success, negative errno on error.
- */
-i64 ext2_flush(ext2_file_t *file)
-{
-  if(!file || !file->in_use)
-    return -EINVAL;
-
-  if(!file->dirty)
-    return 0;
-
-  if(write_inode(file->vol, file->inode_num, &file->inode) < 0)
-    return -EIO;
-
-  if(flush_metadata(file->vol) < 0)
-    return -EIO;
-
-  file->dirty = false;
-  return 0;
-}

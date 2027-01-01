@@ -289,31 +289,6 @@ static void test_create_success(void **state)
   assert_int_equal(f->inode_num, 50);
 }
 
-static void test_flush_clean(void **state)
-{
-  (void)state;
-  ext2_volume_t vol = {0};
-  g_files[0].in_use = true;
-  g_files[0].vol    = &vol;
-  g_files[0].dirty  = false;
-  assert_int_equal(ext2_flush(&g_files[0]), 0);
-}
-
-static void test_flush_dirty(void **state)
-{
-  (void)state;
-  ext2_volume_t vol = {0};
-  g_files[0].in_use = true;
-  g_files[0].vol    = &vol;
-  g_files[0].dirty  = true;
-
-  will_return(write_inode, 0);
-  will_return(flush_metadata, 0);
-
-  assert_int_equal(ext2_flush(&g_files[0]), 0);
-  assert_false(g_files[0].dirty);
-}
-
 static void test_open_missing(void **state)
 {
   (void)state;
@@ -895,43 +870,6 @@ static void test_truncate_write_inode_fail(void **state)
   assert_int_equal((i64)ext2_truncate(&g_files[0], 50), -EIO);
 }
 
-/* ext2_flush: !in_use -> -EINVAL */
-static void test_flush_not_in_use(void **state)
-{
-  (void)state;
-  g_files[0].in_use = false;
-  assert_int_equal((i64)ext2_flush(&g_files[0]), -EINVAL);
-}
-
-/* ext2_flush: write_inode fails -> -EIO */
-static void test_flush_write_inode_fail(void **state)
-{
-  (void)state;
-  ext2_volume_t vol = {0};
-  g_files[0].in_use = true;
-  g_files[0].dirty  = true;
-  g_files[0].vol    = &vol;
-
-  will_return(write_inode, -1);
-
-  assert_int_equal((i64)ext2_flush(&g_files[0]), -EIO);
-}
-
-/* ext2_flush: flush_metadata fails -> -EIO */
-static void test_flush_metadata_fail(void **state)
-{
-  (void)state;
-  ext2_volume_t vol = {0};
-  g_files[0].in_use = true;
-  g_files[0].dirty  = true;
-  g_files[0].vol    = &vol;
-
-  will_return(write_inode, 0);
-  will_return(flush_metadata, -1);
-
-  assert_int_equal((i64)ext2_flush(&g_files[0]), -EIO);
-}
-
 /* Two blocks that do not follow each other on disk are read one by one */
 static void test_detect_run_non_contiguous_break(void **state)
 {
@@ -1029,13 +967,6 @@ static void test_write_count_zero(void **state)
   assert_int_equal(ext2_write(&g_files[0], "x", 0, 0), 0);
 }
 
-/* ext2_flush: !in_use -> -EINVAL */
-static void test_flush_null_file(void **state)
-{
-  (void)state;
-  assert_int_equal((i64)ext2_flush(NULL), -EINVAL);
-}
-
 /* ext2_read: run_buf kmalloc fails -> run_buf=NULL -> single-block path only */
 static void test_read_run_buf_null(void **state)
 {
@@ -1106,8 +1037,6 @@ int main(void)
       cmocka_unit_test_setup(test_create_already_exists, setup_test),
       cmocka_unit_test_setup(test_create_invalid_parent, setup_test),
       cmocka_unit_test_setup(test_create_success, setup_test),
-      cmocka_unit_test_setup(test_flush_clean, setup_test),
-      cmocka_unit_test_setup(test_flush_dirty, setup_test),
       cmocka_unit_test_setup(test_open_missing, setup_test),
       cmocka_unit_test_setup(test_open_success, setup_test),
       cmocka_unit_test_setup(test_open_too_many, setup_test),
@@ -1150,9 +1079,6 @@ int main(void)
       cmocka_unit_test_setup(test_create_all_slots_used, setup_test),
       cmocka_unit_test_setup(test_create_empty_filename, setup_test),
       cmocka_unit_test_setup(test_truncate_write_inode_fail, setup_test),
-      cmocka_unit_test_setup(test_flush_not_in_use, setup_test),
-      cmocka_unit_test_setup(test_flush_write_inode_fail, setup_test),
-      cmocka_unit_test_setup(test_flush_metadata_fail, setup_test),
       cmocka_unit_test_setup(test_detect_run_non_contiguous_break, setup_test),
       cmocka_unit_test_setup(
           test_read_run_chunk_vol_read_sectors_fail, setup_test
@@ -1163,7 +1089,6 @@ int main(void)
       cmocka_unit_test_setup(test_close_open_count_different_inode, setup_test),
       cmocka_unit_test_setup(test_write_is_dir, setup_test),
       cmocka_unit_test_setup(test_write_count_zero, setup_test),
-      cmocka_unit_test_setup(test_flush_null_file, setup_test),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

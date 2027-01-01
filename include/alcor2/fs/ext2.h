@@ -349,13 +349,6 @@ i64 ext2_mkdir(ext2_volume_t *vol, const char *path);
 i64 ext2_truncate(ext2_file_t *file, u64 length);
 
 /**
- * @brief Flush file changes to disk.
- * @param file File handle.
- * @return 0 on success, negative on error.
- */
-i64 ext2_flush(ext2_file_t *file);
-
-/**
  * @brief Delete a file from the filesystem.
  * @param vol Volume containing the file.
  * @param path Path to the file to delete.
