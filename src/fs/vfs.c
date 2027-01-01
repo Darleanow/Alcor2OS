@@ -6,8 +6,8 @@
  * tables, path normalisation, and dispatch to registered filesystem drivers.
  *
  * @par Mount resolution
- * Paths are made absolute with ::vfs_make_absolute — relative paths are
- * anchored to the calling process's CWD stored in @c proc_t::cwd — then
+ * Paths are made absolute with ::vfs_make_absolute - relative paths are
+ * anchored to the calling process's CWD stored in @c proc_t::cwd - then
  * normalised in-place by ::vfs_normalize.  ::vfs_find_mount performs
  * longest-prefix matching over the active mount table to select the
  * responsible driver.
@@ -258,8 +258,8 @@ void vfs_oft_release(i32 idx)
  * @brief Install a new fd in the calling process pointing at OFT slot @p
  * oft_idx.
  *
- * Searches for the lowest free fd ≥ 3 (slots 0–2 are reserved for stdio).
- * Does not increment the OFT refcount — the caller owns that responsibility.
+ * Searches for the lowest free fd >= 3 (slots 0-2 are reserved for stdio).
+ * Does not increment the OFT refcount - the caller owns that responsibility.
  *
  * @return New fd on success, @c -EMFILE if the process fd table is full.
  */
@@ -347,7 +347,7 @@ i64 vfs_mount(const char *source, const char *target, const char *fstype)
  * @brief Open or create a file and install a file descriptor.
  *
  * Resolves @p path to an absolute form, dispatches to the responsible driver,
- * allocates an OFT entry, and returns the lowest available fd ≥ 3.
+ * allocates an OFT entry, and returns the lowest available fd >= 3.
  */
 i64 vfs_open(const char *path, u32 flags)
 {
@@ -855,7 +855,7 @@ i64 vfs_set_flags(i64 fd, u32 flags)
   return 0;
 }
 
-/** @brief Duplicate @p oldfd into the lowest free fd ≥ 3 and retain the OFT
+/** @brief Duplicate @p oldfd into the lowest free fd >= 3 and retain the OFT
  * entry. */
 i64 vfs_dup(i64 oldfd)
 {
