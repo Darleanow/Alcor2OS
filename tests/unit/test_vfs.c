@@ -1229,14 +1229,15 @@ static void vfs_close_double_close_ebadf(void **state) {
   assert_int_equal((i64)vfs_close(fd), -EBADF);
 }
 
-/* vfs_getdents: buffer too small for next entry breaks */
+/* vfs_getdents: no room for a single entry -> -EINVAL, 0 would mean the end */
 static void vfs_getdents_small_buf_breaks(void **state) {
   (void)state;
-  g_readdir_ret = 1;
-  i64  fd  = vfs_open("/", O_RDONLY);
-  char buf[8]; /* smaller than the minimum 32-byte dirent */
-  i64  ret = vfs_getdents(fd, buf, sizeof(buf));
-  assert_int_equal(ret, 0); /* written == 0, so returns 0 */
+  g_readdir_ret  = 1;
+  g_readdir_name = "a_very_long_filename_that_exceeds_32_bytes_total";
+  i64  fd = vfs_open("/", O_RDONLY);
+  char buf[40];
+  assert_int_equal(vfs_getdents(fd, buf, 8), -EINVAL);
+  assert_int_equal(vfs_getdents(fd, buf, sizeof(buf)), -EINVAL);
 }
 
 /* vfs_rename: success path — VFS_FILE, small size, copy+unlink */
@@ -1433,11 +1434,10 @@ static void vfs_getdents_written_nonzero_break(void **state) {
   (void)state;
   g_readdir_ret        = 1;
   g_readdir_name       = "a_very_long_filename_that_exceeds_32_bytes_total";
-  g_readdir_fail_after = 1;
   i64 fd = vfs_open("/", O_RDONLY);
-  char buf[64];
+  char buf[100]; /* room for one entry of 72 bytes */
   i64 ret = vfs_getdents(fd, buf, sizeof(buf));
-  assert_true(ret >= 0);
+  assert_int_equal(ret, 72);
   g_readdir_ret        = 0;
   g_readdir_name       = "";
   g_readdir_fail_after = -1;

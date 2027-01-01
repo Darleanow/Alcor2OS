@@ -649,7 +649,8 @@ i64 vfs_seek(i64 fd, i64 offset, i32 whence)
  * @brief Fill @p buf with @c dirent64 entries from an open directory fd.
  *
  * Reads as many complete entries as fit within @p count bytes, advancing the
- * OFT directory position on each successful entry.  Returns 0 when exhausted.
+ * OFT directory position on each successful entry.  Returns 0 when exhausted
+ * and @c -EINVAL when not even one entry fits.
  */
 i64 vfs_getdents(i64 fd, void *buf, u64 count)
 {
@@ -661,7 +662,7 @@ i64 vfs_getdents(i64 fd, void *buf, u64 count)
   u8              *out     = (u8 *)buf;
   u64              written = 0;
 
-  while(written + 32 <= count) {
+  for(;;) {
     vfs_stat_t st;
     char       name[VFS_NAME_MAX + 1];
     i64        ret = e->ops->readdir(e->handle, e->offset, name, &st);
@@ -674,8 +675,11 @@ i64 vfs_getdents(i64 fd, void *buf, u64 count)
     u32 namelen = (u32)kstrlen(name);
     u32 reclen  = (u32)((19 + namelen + 1 + 7) & ~7ULL);
 
-    if(written + reclen > count)
+    if(written + reclen > count) {
+      if(written == 0)
+        return -EINVAL;
       break;
+    }
 
     dirent_t *d = (dirent_t *)(out + written);
     d->d_ino    = st.ino;

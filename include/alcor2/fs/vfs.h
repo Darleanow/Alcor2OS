@@ -456,8 +456,9 @@ i64 vfs_rmdir(const char *path);
  *
  * @param fd     File descriptor for an open directory.
  * @param buf    Output buffer aligned to 8 bytes.
- * @param count  Buffer size in bytes (must be at least 32).
- * @return Total bytes written, 0 at end-of-directory, or negative @c -errno.
+ * @param count  Buffer size in bytes.
+ * @return Total bytes written, 0 at end-of-directory, @c -EINVAL if @p buf
+ *         cannot hold the next entry, or another negative @c -errno.
  */
 i64 vfs_getdents(i64 fd, void *buf, u64 count);
 
