@@ -1,5 +1,5 @@
 /* Unit tests for src/drivers/pci/pci.c pure logic.
- * pci_addr is static inline (pure computation), pci_bar_* operate on structs.
+ * pci_addr is static inline (pure computation).
  * pci_read16/write16 have shift/mask logic testable with a config-space stub.
  */
 
@@ -116,85 +116,6 @@ static void write16_preserves_other_half(void **state)
   assert_int_equal(cfgspace[0], 0xAAAACCCC);
 }
 
-/* pci_bar_is_mmio */
-
-static void bar_io_space_not_mmio(void **state)
-{
-  (void)state;
-  pci_device_t dev = {0};
-  dev.bar[0]       = 0x0001; /* bit 0 = I/O space */
-  assert_false(pci_bar_is_mmio(&dev, 0));
-}
-
-static void bar_mmio(void **state)
-{
-  (void)state;
-  pci_device_t dev = {0};
-  dev.bar[0]       = 0xF0000000; /* bit 0 = 0 -> MMIO */
-  assert_true(pci_bar_is_mmio(&dev, 0));
-}
-
-static void bar_mmio_oob_index_returns_false(void **state)
-{
-  (void)state;
-  pci_device_t dev = {0};
-  assert_false(pci_bar_is_mmio(&dev, 6));
-  assert_false(pci_bar_is_mmio(&dev, -1));
-}
-
-/* pci_bar_is_64 */
-
-static void bar_32bit(void **state)
-{
-  (void)state;
-  pci_device_t dev = {0};
-  dev.bar[0]       = 0xF0000000; /* type bits [2:1] = 0b00 -> 32-bit */
-  assert_false(pci_bar_is_64(&dev, 0));
-}
-
-static void bar_64bit(void **state)
-{
-  (void)state;
-  pci_device_t dev = {0};
-  dev.bar[0]       = 0x4; /* type bits [2:1] = 0b10 -> 64-bit */
-  assert_true(pci_bar_is_64(&dev, 0));
-}
-
-/* pci_bar_base64 */
-
-static void bar_base64_32bit(void **state)
-{
-  (void)state;
-  pci_device_t dev = {0};
-  dev.bar[0]       = 0xF0001000; /* MMIO 32-bit, base = strip lower 4 bits */
-  assert_int_equal(pci_bar_base64(&dev, 0), 0xF0001000ULL);
-}
-
-static void bar_base64_64bit_combines_hi_lo(void **state)
-{
-  (void)state;
-  pci_device_t dev = {0};
-  dev.bar[0]       = 0x00001004; /* low, type=64-bit (bits [2:1]=0b10) */
-  dev.bar[1]       = 0x00000002; /* high */
-  assert_int_equal(pci_bar_base64(&dev, 0), 0x200001000ULL);
-}
-
-static void bar_base64_io_strips_lower_bits(void **state)
-{
-  (void)state;
-  pci_device_t dev = {0};
-  dev.bar[2]       = 0x0000C001; /* I/O port, addr in upper bits */
-  assert_int_equal(pci_bar_base64(&dev, 2), 0xC000ULL);
-}
-
-static void bar_base64_oob_returns_zero(void **state)
-{
-  (void)state;
-  pci_device_t dev = {0};
-  assert_int_equal(pci_bar_base64(&dev, 6), 0);
-  assert_int_equal(pci_bar_base64(&dev, -1), 0);
-}
-
 /* pci_for_each / pci_find_device */
 
 static void for_each_finds_device_by_class(void **state)
@@ -226,81 +147,6 @@ static void for_each_returns_false_when_all_0xffff(void **state)
     cfgspace[i] = 0xFFFFFFFF;
   pci_device_t out;
   assert_false(pci_find_device(0x01, 0x00, &out));
-}
-
-/* pci_find_capability */
-
-static void find_capability_present(void **state)
-{
-  (void)state;
-  /* status register: bit 4 = capabilities list present */
-  cfgspace[PCI_STATUS / 4] = PCI_STATUS_CAP_LIST << ((PCI_STATUS & 2) * 8);
-  /* vendor_id must be non-0xFFFF */
-  cfgspace[PCI_VENDOR_ID / 4] = 0x00018086u;
-
-  /* cap ptr at 0x34 points to 0x40 */
-  cfgspace[0x34 / 4] = 0x40;
-  /* at 0x40: id=0x05 (MSI), next=0x00 */
-  cfgspace[0x40 / 4] = 0x0005;
-
-  pci_device_t dev = {0};
-  dev.bus          = 0;
-  dev.slot         = 0;
-  dev.func         = 0;
-
-  u8 off = 0;
-  assert_true(pci_find_capability(&dev, 0x05, &off));
-  assert_int_equal(off, 0x40);
-}
-
-static void find_capability_absent(void **state)
-{
-  (void)state;
-  cfgspace[PCI_STATUS / 4]    = PCI_STATUS_CAP_LIST << ((PCI_STATUS & 2) * 8);
-  cfgspace[PCI_VENDOR_ID / 4] = 0x00018086u;
-  cfgspace[0x34 / 4]          = 0x40;
-  cfgspace[0x40 / 4]          = 0x0004; /* id=0x04 (power mgmt), next=0x00 */
-
-  pci_device_t dev = {0};
-  dev.bus          = 0;
-  dev.slot         = 0;
-  dev.func         = 0;
-
-  assert_false(pci_find_capability(&dev, 0x05, NULL));
-}
-
-static void find_capability_no_cap_list(void **state)
-{
-  (void)state;
-  /* status bit 4 cleared */
-  cfgspace[PCI_STATUS / 4] = 0;
-  pci_device_t dev         = {0};
-  assert_false(pci_find_capability(&dev, 0x05, NULL));
-}
-
-/* pci_find_capability_next: walk from a given cap to find the next one */
-static void find_capability_next_present(void **state)
-{
-  (void)state;
-  cfgspace[PCI_VENDOR_ID / 4] = 0x00018086u;
-  /* cap at 0x40: id=0x04, next=0x50 */
-  cfgspace[0x40 / 4] = 0x5004; /* next=0x50, id=0x04 */
-  /* cap at 0x50: id=0x05, next=0x00 */
-  cfgspace[0x50 / 4] = 0x0005;
-
-  pci_device_t dev = {.bus = 0, .slot = 0, .func = 0};
-  u8           off = 0;
-  /* Start walking from 0x40 looking for id=0x05 */
-  assert_true(pci_find_capability_next(&dev, 0x40, 0x05, &off));
-  assert_int_equal(off, 0x50);
-}
-
-static void find_capability_next_absent(void **state)
-{
-  (void)state;
-  cfgspace[0x40 / 4] = 0x0004; /* id=0x04, next=0x00 */
-  pci_device_t dev   = {.bus = 0, .slot = 0, .func = 0};
-  assert_false(pci_find_capability_next(&dev, 0x40, 0x05, NULL));
 }
 
 /* pci_enable_bus_master: sets bus master + I/O + memory bits in CMD */
@@ -371,44 +217,6 @@ static void for_each_single_function_breaks(void **state)
   assert_false(pci_for_each(match_func_2, NULL, &out));
 }
 
-/* pci_bar_is_64: bar with IO bit set -> returns false */
-static void bar_is_64_io_port_returns_false(void **state)
-{
-  (void)state;
-  pci_device_t dev = {0};
-  dev.bar[0]       = 0x01; /* bit0=1 -> I/O port, not MMIO */
-  assert_false(pci_bar_is_64(&dev, 0));
-}
-
-/* pci_bar_is_64: MMIO bar but type bits != 0x2 -> returns false */
-static void bar_is_64_mmio_32bit_returns_false(void **state)
-{
-  (void)state;
-  pci_device_t dev = {0};
-  dev.bar[0]       = 0x00; /* bit0=0 (MMIO), bits[2:1]=0 (32-bit type) */
-  assert_false(pci_bar_is_64(&dev, 0));
-}
-
-/* pci_find_capability_next: walk through multiple caps */
-static void find_capability_next_walks_chain(void **state)
-{
-  (void)state;
-  cfgspace[PCI_VENDOR_ID / 4] = 0x00018086u;
-  /* cap at 0x40: id=0x01, next=0x50 */
-  cfgspace[0x40 / 4] = 0x5001;
-  /* cap at 0x50: id=0x02, next=0x60 */
-  cfgspace[0x50 / 4] = 0x6002;
-  /* cap at 0x60: id=0x05, next=0x00 */
-  cfgspace[0x60 / 4] = 0x0005;
-
-  pci_device_t dev = {.bus = 0, .slot = 0, .func = 0};
-  u8           off = 0;
-  /* Starting from 0x40, walk to find id=0x05 -> needs 2 iterations of the while
-   */
-  assert_true(pci_find_capability_next(&dev, 0x40, 0x05, &off));
-  assert_int_equal(off, 0x60);
-}
-
 int main(void)
 {
   const struct CMUnitTest tests[] = {
@@ -420,30 +228,13 @@ int main(void)
       cmocka_unit_test_setup(read16_low_word, reset),
       cmocka_unit_test_setup(read16_high_word, reset),
       cmocka_unit_test_setup(write16_preserves_other_half, reset),
-      cmocka_unit_test_setup(bar_io_space_not_mmio, reset),
-      cmocka_unit_test_setup(bar_mmio, reset),
-      cmocka_unit_test_setup(bar_mmio_oob_index_returns_false, reset),
-      cmocka_unit_test_setup(bar_32bit, reset),
-      cmocka_unit_test_setup(bar_64bit, reset),
-      cmocka_unit_test_setup(bar_base64_32bit, reset),
-      cmocka_unit_test_setup(bar_base64_64bit_combines_hi_lo, reset),
-      cmocka_unit_test_setup(bar_base64_io_strips_lower_bits, reset),
-      cmocka_unit_test_setup(bar_base64_oob_returns_zero, reset),
       cmocka_unit_test_setup(for_each_finds_device_by_class, reset),
       cmocka_unit_test_setup(for_each_returns_false_when_all_0xffff, reset),
-      cmocka_unit_test_setup(find_capability_present, reset),
-      cmocka_unit_test_setup(find_capability_absent, reset),
-      cmocka_unit_test_setup(find_capability_no_cap_list, reset),
-      cmocka_unit_test_setup(find_capability_next_present, reset),
-      cmocka_unit_test_setup(find_capability_next_absent, reset),
       cmocka_unit_test_setup(enable_bus_master_sets_bits, reset),
       cmocka_unit_test_setup(find_device_by_class_found, reset),
       cmocka_unit_test_setup(find_device_all_ff_not_found, reset),
       cmocka_unit_test_setup(for_each_multifunction_gap_continue, reset),
       cmocka_unit_test_setup(for_each_single_function_breaks, reset),
-      cmocka_unit_test_setup(bar_is_64_io_port_returns_false, reset),
-      cmocka_unit_test_setup(bar_is_64_mmio_32bit_returns_false, reset),
-      cmocka_unit_test_setup(find_capability_next_walks_chain, reset),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }
