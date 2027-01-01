@@ -243,7 +243,7 @@ static void test_wc_dash_reads_stdin(void **state)
   (void)state;
   char *argv[] = {"wc", "-l", "-"};
 
-  /* "-" as filename → STDIN_FILENO, no open/close */
+  /* "-" as filename -> STDIN_FILENO, no open/close */
   expect_value(mock_read, fd, STDIN_FILENO);
   will_return(mock_read, 2);
   will_return(mock_read, "a\n");

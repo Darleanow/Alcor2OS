@@ -345,7 +345,7 @@ static void test_ls_columns_from_env(void **state)
   expect_value(mock_closedir, dirp, fake);
   will_return(mock_closedir, 0);
 
-  /* ioctl fails → falls through to COLUMNS env var */
+  /* ioctl fails -> falls through to COLUMNS env var */
   expect_value(mock_ioctl, fd, STDOUT_FILENO);
   will_return(mock_ioctl, -1);
 
@@ -358,7 +358,7 @@ static void test_ls_columns_from_env(void **state)
 static void test_ls_name_wider_than_terminal(void **state)
 {
   (void)state;
-  /* entry name is wider than terminal → n_cols forced to 1 */
+  /* entry name is wider than terminal -> n_cols forced to 1 */
   char *argv[] = {"ls", "mydir"};
   DIR  *fake   = (DIR *)0x4444;
 
@@ -366,7 +366,7 @@ static void test_ls_name_wider_than_terminal(void **state)
   will_return(mock_opendir, fake);
 
   static struct dirent de;
-  /* 90-char name, terminal = 80 → col_w > cols_avail → n_cols = 1 */
+  /* 90-char name, terminal = 80 -> col_w > cols_avail -> n_cols = 1 */
   memset(de.d_name, 'a', 90);
   de.d_name[90] = '\0';
   de.d_type     = DT_REG;
@@ -388,7 +388,7 @@ static void test_ls_name_wider_than_terminal(void **state)
   assert_int_equal(ls_main(2, argv), 0);
 }
 
-/* buf_add: string > 4096 chars → triggers nc *= 2 inner loop (line 64) */
+/* buf_add: string > 4096 chars -> triggers nc *= 2 inner loop */
 static void test_ls_very_long_name_triggers_realloc(void **state)
 {
   (void)state;
@@ -405,7 +405,7 @@ static void test_ls_very_long_name_triggers_realloc(void **state)
   de.d_name[250] = '\0';
   de.d_type      = DT_REG;
 
-  /* Add 20 such entries to force total buffer > 4096 → nc *= 2 needed */
+  /* Add 20 such entries to force total buffer > 4096 -> nc *= 2 needed */
   for(int i = 0; i < 20; i++) {
     expect_value(mock_readdir, dirp, fake);
     will_return(mock_readdir, &de);
@@ -440,7 +440,6 @@ int main(void)
       cmocka_unit_test(test_ls_help),
       cmocka_unit_test(test_ls_columns_from_env),
       cmocka_unit_test(test_ls_name_wider_than_terminal),
-      /* new coverage */
       cmocka_unit_test(test_ls_very_long_name_triggers_realloc),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
