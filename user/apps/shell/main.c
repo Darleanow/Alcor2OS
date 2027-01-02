@@ -103,6 +103,7 @@ int                   main(int argc, char *argv[])
   BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H   \
       BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H BD_H    \
           BD_H BD_H BD_H BD_H BD_H
+  sh_puts("\033[H\033[2J"); /* the last shell can have left its text */
   sh_puts(
       "\n"
       "  " THEME_ANSI_DIM BD_TL_R BNR_H34 BD_TR_R THEME_ANSI_RESET "\n"
