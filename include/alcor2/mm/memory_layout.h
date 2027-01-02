@@ -25,7 +25,6 @@
 
 /** @name User Virtual Address Space
  * User space occupies 0x0000000000000000 to 0x00007FFFFFFFFFFF.
- * Per-process user stack size lives in @c proc.h as @c PROC_USER_STACK.
  * @{ */
 
 /** @brief User space end (canonical address limit) */
@@ -34,7 +33,7 @@
 /** @brief User stack top (grows downward) */
 #define USER_STACK_TOP 0x00007FFF00000000ULL
 
-/** @brief User stack base (matches @c PROC_USER_STACK = 8 MiB). */
+/** @brief Lowest address of the user stack, 8 MiB. */
 #define USER_STACK_BASE (USER_STACK_TOP - (8ULL * 1024 * 1024))
 
 /* 16 GiB, must stay below USER_SPACE_END */
