@@ -135,7 +135,16 @@ static void release_events_send_the_plain_character(void **state)
   (void)state;
   kbd_set_release_events(true);
   EXPECT("\x2a\x1e\x9e\xaa", "A\0a");
-  EXPECT("\xbb", ""); /* F1 has no character */
+}
+
+static void release_events_send_the_sequences(void **state)
+{
+  (void)state;
+  EXPECT("\xe0\xcb\xbb", "");
+  kbd_set_release_events(true);
+  EXPECT("\xe0\x4b\xe0\xcb", "\x1b[D\0\x1b[D"); /* left */
+  EXPECT("\x3b\xbb", "\x1bOP\0\x1bOP");          /* F1 */
+  EXPECT("\xe0\x38\xe0\xb8", "");                /* right Alt */
 }
 
 int main(void)
@@ -150,6 +159,7 @@ int main(void)
       cmocka_unit_test_setup(other_sequences, setup),
       cmocka_unit_test_setup(shift_page_scrolls, setup),
       cmocka_unit_test_setup(release_events_send_the_plain_character, setup),
+      cmocka_unit_test_setup(release_events_send_the_sequences, setup),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

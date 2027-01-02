@@ -32,10 +32,10 @@
 /**
  * ioctl(request) for stdin (fd 0): toggle key-release events.
  *
- * When enabled, releasing a printable key emits a \x00<char> sentinel so apps
- * can track key-up precisely. Needed for simultaneous keys: PS/2 typematic
- * only repeats the last key pressed, so without this Z+D diagonal movement
- * breaks. Mirrors musl `_IOW('K', 2, uint32_t)`.
+ * When enabled, releasing a key sends \x00 then the bytes of the key (without
+ * the modifiers), so apps can track key-up precisely. Needed for simultaneous
+ * keys: PS/2 typematic only repeats the last key pressed, so without this Z+D
+ * diagonal movement breaks. Mirrors musl `_IOW('K', 2, uint32_t)`.
  *
  * Usage (user): uint32_t on = 1; ioctl(0, ALCOR2_IOC_KBD_RELEASE_EVENTS, &on);
  */

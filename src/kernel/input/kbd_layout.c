@@ -152,10 +152,12 @@ void kbd_set_release_events(bool enabled)
   release_events = enabled;
 }
 
-static void send_sequence(const key_sequence_t *seq)
+static void send_sequence(const key_sequence_t *seq, bool released)
 {
-  if(seq->kind == SEQ_NONE)
+  if(seq->kind == SEQ_NONE || (released && !release_events))
     return;
+  if(released)
+    tty_input(0);
   bool ss3 = seq->kind == SEQ_SS3 ||
              (seq->kind == SEQ_CURSOR && fb_console_app_cursor_keys());
   tty_input(0x1b);
@@ -174,14 +176,12 @@ static void extended_key(u8 key, bool released)
 {
   if(key == KEY_ALT)
     keys.right_alt = !released;
-  else if(released)
-    return;
-  else if(keys.shift && key == KEY_PAGE_UP)
+  else if(!released && keys.shift && key == KEY_PAGE_UP)
     fb_console_scrollback_up(SCROLL_ROWS);
-  else if(keys.shift && key == KEY_PAGE_DOWN)
+  else if(!released && keys.shift && key == KEY_PAGE_DOWN)
     fb_console_scrollback_down(SCROLL_ROWS);
   else
-    send_sequence(&extended_keys[key]);
+    send_sequence(&extended_keys[key], released);
 }
 
 /** @brief Track a modifier key. @return @c false if @p key is not one. */
@@ -251,14 +251,14 @@ void kbd_scancode(u8 code)
     extended_key(key, released);
   } else if(modifier_key(key, released)) {
     return;
+  } else if(function_keys[key].kind != SEQ_NONE) {
+    send_sequence(&function_keys[key], released);
   } else if(released) {
     u8 c = layouts[current_layout].plain[key];
     if(release_events && c) {
       tty_input(0);
       tty_input(c);
     }
-  } else if(function_keys[key].kind != SEQ_NONE) {
-    send_sequence(&function_keys[key]);
   } else {
     character_key(key);
   }
