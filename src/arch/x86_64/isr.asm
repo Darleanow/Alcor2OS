@@ -2,8 +2,7 @@ bits 64
 
 extern exception_handler
 extern irq_handler
-extern proc_check_resched
-extern proc_check_killed
+extern proc_irq_return
 
 section .text
 
@@ -106,15 +105,12 @@ irq_stub_%1:
     push_regs
     mov rdi, %1
     call irq_handler
-%if %1 = 0
     ; After EOI, preempt only ring 3. Saved CS follows 15 GPRs, vector, error and RIP.
     test byte [rsp + 18*8], 3
     jz %%resume
-    call proc_check_resched
-    call proc_check_killed
+    call proc_irq_return
     cli
 %%resume:
-%endif
     pop_regs
     add rsp, 16
     iretq

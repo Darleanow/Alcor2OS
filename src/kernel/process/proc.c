@@ -56,6 +56,8 @@ static proc_t *current_proc = NULL;
 static u64     next_pid     = 1;
 /** @brief Set by proc_tick; syscall exit runs proc_schedule when true. */
 static volatile bool need_resched = false;
+/** @brief A process was woken since the last interrupt. */
+static volatile bool woken = false;
 
 /** @brief Current kernel stack for syscall entry. */
 u64  current_kernel_rsp = 0;
@@ -825,8 +827,10 @@ void proc_wakeup(const void *channel)
 {
   for(int i = 0; i < PROC_MAX; i++) {
     proc_t *p = &proc_table[i];
-    if(p->state == PROC_STATE_BLOCKED && p->wait_channel == channel)
+    if(p->state == PROC_STATE_BLOCKED && p->wait_channel == channel) {
       p->state = PROC_STATE_READY;
+      woken    = true;
+    }
   }
 }
 
@@ -872,8 +876,13 @@ bool proc_interrupt(u8 byte)
   return sent;
 }
 
-void proc_check_killed(void)
+void proc_irq_return(void)
 {
+  if(woken)
+    need_resched = true; /* do not keep a device waiting until the next tick */
+  woken = false;
+  proc_check_resched();
+
   int signum = current_proc ? proc_fatal_signal(current_proc) : 0;
   if(signum)
     proc_exit_group(-signum);

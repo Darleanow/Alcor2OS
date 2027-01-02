@@ -277,9 +277,9 @@ void proc_schedule(void);
  */
 bool proc_interrupt(u8 byte);
 
-/** @brief End the current process if a pending signal kills it. Called before a
- * return to user code from the timer interrupt. */
-void proc_check_killed(void);
+/** @brief Before an interrupt returns to user code: run another process if one
+ * was woken or if the time is over, and obey a signal that kills. */
+void proc_irq_return(void);
 
 /**
  * @brief Get process by PID.
