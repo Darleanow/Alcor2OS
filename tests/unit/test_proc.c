@@ -214,10 +214,6 @@ i64 vfs_close(i64 fd)
   return 0;
 }
 
-void ktermios_init_default(k_termios_t *t)
-{
-  (void)t;
-}
 static u64 g_signalled[PROC_MAX];
 static int g_signal_count = 0;
 static int g_last_signal;
@@ -450,30 +446,6 @@ static void test_tick_ends_timed_waits(void **state)
   proc_tick();
   assert_int_equal(p->state, PROC_STATE_READY);
   g_now = 0;
-}
-
-static void test_interrupt_keys(void **state)
-{
-  (void)state;
-  new_process("shell");
-  new_process("child");
-  for(int i = 0; i < 2; i++) {
-    proc_table[i].termios.c_lflag            = KTERM_ISIG;
-    proc_table[i].termios.c_cc[KTERM_VINTR]  = 3;
-    proc_table[i].termios.c_cc[KTERM_VQUIT]  = 0x1c;
-  }
-  proc_table[0].termios.c_lflag = 0;
-  g_last_signal                 = 0;
-  assert_false(proc_interrupt('a'));
-  assert_false(proc_interrupt(0));
-  assert_int_equal(g_last_signal, 0);
-  assert_true(proc_interrupt(3));
-  assert_int_equal(g_last_signal, SIGINT);
-  assert_int_equal(g_last_signal_pid, proc_table[1].pid);
-  assert_true(proc_interrupt(0x1c));
-  assert_int_equal(g_last_signal, SIGQUIT);
-  proc_table[1].termios.c_lflag = 0;
-  assert_false(proc_interrupt(3));
 }
 
 static void test_waitpid_edge_cases(void **state)
@@ -1359,7 +1331,6 @@ int main(void)
       cmocka_unit_test_setup_teardown(test_kernel_thread_starts_in_its_body, setup, teardown),
       cmocka_unit_test_setup_teardown(test_wakeup_only_its_channel, setup, teardown),
       cmocka_unit_test_setup_teardown(test_tick_ends_timed_waits, setup, teardown),
-      cmocka_unit_test_setup_teardown(test_interrupt_keys, setup, teardown),
       cmocka_unit_test_setup_teardown(test_waitpid_edge_cases, setup, teardown),
       cmocka_unit_test_setup_teardown(
           test_proc_init_clears_table, setup, teardown

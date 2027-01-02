@@ -17,7 +17,6 @@
 #include <alcor2/fs/vfs.h>
 #include <alcor2/kbd.h>
 #include <alcor2/kstdlib.h>
-#include <alcor2/ktermios.h>
 #include <alcor2/mm/heap.h>
 #include <alcor2/mm/memory_layout.h>
 #include <alcor2/mm/pmm.h>
@@ -299,10 +298,9 @@ static proc_t *proc_alloc(void)
 
     /* Re-establish the few fields that are not zero-valued in their fresh
      * state. Everything else (signal actions / mask / pending, exit_code,
-     * fs_base, fd_cloexec, kbd_*_len, ...) is correctly zero from kzero. */
+     * fs_base, fd_cloexec, ...) is correctly zero from kzero. */
     vfs_proc_init_fds(p->fds);
     kstrncpy(p->cwd, "/", 2);
-    ktermios_init_default(&p->termios);
 
     return p;
   }
@@ -431,7 +429,6 @@ bool proc_kernel_thread(const char *name, void (*body)(void))
   p->kernel_stack_top = (void *)((u64)p->kernel_stack + PROC_KERNEL_STACK);
   p->pid              = next_pid++;
   kstrncpy(p->name, name, PROC_NAME_MAX);
-  kzero(&p->termios, sizeof(p->termios)); /* not concerned by Ctrl-C */
 
   /* context_switch pops six registers, then returns to the body. */
   u64 *ksp = (u64 *)p->kernel_stack_top - 8;
@@ -462,8 +459,6 @@ i64 proc_exec(const char *path, i64 fd, char *const argv[], char *const envp[])
   for(int i = 1; i < NSIG; i++)
     if(p->sig_actions[i].sa_handler != SIG_IGN)
       p->sig_actions[i] = (k_sigaction_t) {.sa_handler = SIG_DFL};
-  p->kbd_edit_len  = 0;
-  p->kbd_ready_len = 0;
 
   vfs_proc_close_cloexec_fds();
   proc_vfork_wake_parent(p);
@@ -668,25 +663,6 @@ i64 proc_wait_io(u32 seen, u64 deadline)
     ret = proc_wait((const void *)&io_events, deadline);
   cpu_enable_interrupts();
   return ret;
-}
-
-bool proc_interrupt(u8 byte)
-{
-  bool sent = false;
-  for(int i = 0; i < PROC_MAX; i++) {
-    const proc_t *p = &proc_table[i];
-    if(p->state == PROC_STATE_FREE || p->state == PROC_STATE_ZOMBIE ||
-       p->leader || !(p->termios.c_lflag & KTERM_ISIG) || byte == 0)
-      continue;
-    int signum = byte == p->termios.c_cc[KTERM_VINTR]   ? SIGINT
-                 : byte == p->termios.c_cc[KTERM_VQUIT] ? SIGQUIT
-                                                        : 0;
-    if(signum) {
-      proc_signal(p->pid, signum);
-      sent = true;
-    }
-  }
-  return sent;
 }
 
 void proc_irq_return(void)
@@ -982,8 +958,6 @@ i64 proc_clone(
   }
   kstrncpy(child->exe_path, parent->exe_path, PROC_EXE_PATH_MAX);
   child->exe_path[PROC_EXE_PATH_MAX - 1] = '\0';
-
-  kmemcpy(&child->termios, &parent->termios, sizeof(child->termios));
 
   child->sig_mask = parent->sig_mask;
 

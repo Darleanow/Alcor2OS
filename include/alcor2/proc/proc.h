@@ -11,7 +11,6 @@
 
 #include <alcor2/arch/fpu.h>
 #include <alcor2/fs/limits.h>
-#include <alcor2/ktermios.h>
 #include <alcor2/proc/sched.h>
 #include <alcor2/proc/signal.h>
 #include <alcor2/types.h>
@@ -33,9 +32,6 @@ typedef struct elf_image     elf_image_t;
 
 /** @brief Maximum process name length. */
 #define PROC_NAME_MAX 32
-
-/** @brief Canonical kbd line edit + ready buffers (stdin discipline). */
-#define PROC_KBD_LINE_CAP 256
 
 /** @brief Stored path for @c /proc/self/exe (LLVM, musl @c realpath). */
 #define PROC_EXE_PATH_MAX 256
@@ -125,15 +121,6 @@ typedef struct proc
   u64           sig_pending;       /**< Bitmask of pending signals */
   u64           sig_mask;          /**< Bitmask of blocked signals */
   k_sigaction_t sig_actions[NSIG]; /**< Per-signal action table */
-
-  /** Emulated TTY attributes (TCGETS/TCSETS on fd 0/1/2 and pipe ends). */
-  k_termios_t termios;
-  /** @name Keyboard line discipline (ICANON) */
-  u32  kbd_edit_len;
-  u32  kbd_ready_len;
-  char kbd_edit[PROC_KBD_LINE_CAP];
-  char kbd_ready[PROC_KBD_LINE_CAP];
-  bool kbd_eof; /**< Ctrl-D was typed, the next read returns 0. */
 
   /** @brief Pointer to the saved registers of the currently executing syscall.
    * Required for rt_sigreturn and clone/fork to access user registers. */
@@ -238,16 +225,6 @@ void proc_switch(proc_t *next);
  * @brief Schedule the next process to run.
  */
 void proc_schedule(void);
-
-/**
- * @brief Send the signal of an interrupt key (Ctrl-C, Ctrl-\\).
- *
- * There are no process groups: every process whose terminal settings ask for
- * signals receives it.
- *
- * @return @c false if @p byte is ordinary input. Safe from IRQ.
- */
-bool proc_interrupt(u8 byte);
 
 /** @brief Before an interrupt returns to user code: run another process if one
  * was woken or if the time is over, and obey a signal that kills. */

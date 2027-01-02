@@ -8,18 +8,21 @@
 
 #include <alcor2/types.h>
 
-struct proc;
+void tty_init(void);
 
 /** @brief Queue one input byte. Called from the keyboard interrupt. */
 void tty_input(u8 byte);
 
 /**
- * @brief read(2) on the terminal, following the termios of @p p.
+ * @brief read(2) on the terminal.
  * @return Bytes read, 0 at the end of the input, or negative errno.
  */
-i64 tty_read(struct proc *p, char *buf, u64 count);
+i64 tty_read(char *buf, u64 count);
 
 /** @brief Whether @ref tty_read would return at once. */
-bool tty_readable(struct proc *p);
+bool tty_readable(void);
+
+/** @brief Settings and foreground group. @return -ENOTTY for the others. */
+i64 tty_ioctl(u64 request, u64 arg);
 
 #endif

@@ -1,6 +1,6 @@
 /**
  * @file src/kernel/ktermios.c
- * @brief Default termios (canonical + echo) for new processes.
+ * @brief Default termios (canonical + echo).
  */
 
 #include <alcor2/kstdlib.h>
