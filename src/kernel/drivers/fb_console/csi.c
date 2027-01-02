@@ -50,35 +50,6 @@ static int csi_param1(void)
 }
 
 /**
- * @brief Blank the inclusive rectangle [(y0, x0), (y1, x1)] using the current
- * SGR fg/bg.
- *
- * The part of the rectangle outside of the screen is ignored.
- *
- * @param y0  Top row (inclusive).
- * @param x0  Left column (inclusive).
- * @param y1  Bottom row (inclusive).
- * @param x1  Right column (inclusive).
- */
-static void erase_rect(int y0, int x0, int y1, int x1)
-{
-  y0 = y0 < 0 ? 0 : y0;
-  x0 = x0 < 0 ? 0 : x0;
-  y1 = y1 >= fb_ctx.rows ? fb_ctx.rows - 1 : y1;
-  x1 = x1 >= fb_ctx.cols ? fb_ctx.cols - 1 : x1;
-  for(int y = y0; y <= y1; y++)
-    for(int x = x0; x <= x1; x++) {
-      fb_cell_t *c = cell_at(x, y);
-      c->cp        = ' ';
-      c->fg        = fb_ctx.cur_fg;
-      c->bg        = fb_ctx.cur_bg;
-      c->attr      = 0;
-      c->dirty     = 1;
-    }
-  batch_add_rows(y0, y1);
-}
-
-/**
  * @brief @c CSI @c H / @c f - cursor position. Row and column are 1-based on
  * the wire; the cell grid is 0-based, so each gets a @c -1.
  */
@@ -112,7 +83,7 @@ static void csi_cup(void)
 static void dec_pm_apply(int mode, bool on)
 {
   if(mode == DEC_PM_CURSOR_VISIBLE)
-    fb_ctx.cursor_visible = (u8)(on ? 1u : 0u);
+    fb_ctx.cursor_visible = on;
   else if(mode == DEC_PM_APP_CURSOR_KEYS)
     fb_ctx.app_cursor_keys = on;
 }
@@ -268,33 +239,6 @@ static void csi_set_scroll_region(void)
   fb_ctx.scroll_bot = bot;
   fb_ctx.cx         = 0;
   fb_ctx.cy         = 0;
-}
-
-void move_rows(int top, int bot, int n)
-{
-  int height = bot - top + 1;
-  int shift  = n < 0 ? -n : n;
-  if(top < 0 || bot >= fb_ctx.rows || height <= 0 || shift == 0)
-    return;
-  if(shift > height)
-    shift = height;
-
-  for(int i = 0; i < height - shift; i++) {
-    /* Start from the side that is overwritten last. */
-    int        row = n > 0 ? bot - i : top + i;
-    fb_cell_t *dst = cell_at(0, row);
-    kmemcpy(
-        dst, cell_at(0, n > 0 ? row - shift : row + shift),
-        (size_t)fb_ctx.cols * sizeof(fb_cell_t)
-    );
-    for(int col = 0; col < fb_ctx.cols; col++)
-      dst[col].dirty = 1;
-  }
-  if(n > 0)
-    erase_rect(top, 0, top + shift - 1, fb_ctx.cols - 1);
-  else
-    erase_rect(bot - shift + 1, 0, bot, fb_ctx.cols - 1);
-  batch_add_rows(top, bot);
 }
 
 /**

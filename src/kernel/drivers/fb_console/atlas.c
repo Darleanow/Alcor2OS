@@ -19,7 +19,7 @@ u32 atlas_lookup(u32 cp)
   return fb_ctx.atlas_fallback;
 }
 
-u32 atlas_lookup_attr(u32 cp, u16 attr)
+u32 atlas_lookup_attr(u32 cp, u32 attr)
 {
   u32 idx = atlas_lookup(cp);
   if(idx == ATLAS_NO_GLYPH)

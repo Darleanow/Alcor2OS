@@ -1,7 +1,8 @@
-/* Escape sequences seen from the cell grid: parser, cursor and scrolling. */
+/* Escape sequences seen from the cell grid, and what is drawn for them. */
 
 #include "test_common.h"
 
+#include <alcor2/drivers/fb_console.h>
 #include <alcor2/types.h>
 #include <stdlib.h>
 #include <string.h>
@@ -23,21 +24,40 @@ void kfree(void *ptr)
   free(ptr);
 }
 
-void blit_cell_data(const fb_cell_t *c, int col, int row)
+static int       drawn;
+static fb_cell_t last_drawn;
+void             draw_cell(const fb_cell_t *c, int col, int row)
 {
-  (void)c;
   assert_in_range(col, 0, COLS - 1);
   assert_in_range(row, 0, ROWS - 1);
+  drawn++;
+  last_drawn = *c;
 }
 
-void blit_cell(int col, int row)
+void clear_framebuffer(void) {}
+
+static bool arrow_over; /* covers cell (1, 1) */
+static int  arrow_draws;
+bool        arrow_begin(void)
 {
-  blit_cell_data(NULL, col, row);
+  return false;
 }
+bool arrow_covers(int col, int row)
+{
+  return arrow_over && col == 1 && row == 1;
+}
+void arrow_draw(void)
+{
+  arrow_draws++;
+}
+void arrow_forget(void) {}
 
-void caret_erase(void) {}
-void caret_clear_drawn(void) {}
-void mouse_cursor_invalidate_for_scroll(void) {}
+static int cells_drawn(void)
+{
+  drawn = 0;
+  render();
+  return drawn;
+}
 
 static void print(const char *s)
 {
@@ -61,15 +81,17 @@ static void assert_rows(const char *const expected[ROWS])
 
 static int setup(void **state)
 {
-  static fb_cell_t cells[ROWS * COLS];
   (void)state;
+  kfree(fb_ctx.cells);
+  kfree(fb_ctx.shown);
   memset(&fb_ctx, 0, sizeof(fb_ctx));
-  for(int i = 0; i < ROWS * COLS; i++)
-    cells[i] = (fb_cell_t) {.cp = ' '};
-  fb_ctx.cells      = cells;
-  fb_ctx.cols       = COLS;
-  fb_ctx.rows       = ROWS;
-  fb_ctx.scroll_bot = ROWS - 1;
+  fb_ctx.cur_fg         = 0xFFFFFF;
+  fb_ctx.blink_on       = true;
+  fb_ctx.cursor_visible = true;
+  assert_true(grid_resize(COLS, ROWS));
+  forget_screen();
+  arrow_over  = false;
+  arrow_draws = 0;
   return 0;
 }
 
@@ -139,6 +161,88 @@ static void private_modes(void **state)
   assert_false(fb_ctx.cursor_visible);
 }
 
+static void draws_only_what_changed(void **state)
+{
+  (void)state;
+  assert_int_equal(cells_drawn(), ROWS * COLS);
+  assert_int_equal(cells_drawn(), 0);
+  print("ab");
+  assert_int_equal(cells_drawn(), 3); /* and the caret */
+  print("\rab");
+  assert_int_equal(cells_drawn(), 0);
+  print("\033[7m\033[2;1Hc");
+  assert_int_equal(cells_drawn(), 3); /* the caret was on the first row */
+  print("\033[?25l");
+  assert_int_equal(cells_drawn(), 1);
+  assert_int_equal(last_drawn.cp, ' ');
+
+  /* Scrolled lines: a blank cell stays as it is */
+  print("\033[m\033[5;1H\n");
+  assert_int_equal(cells_drawn(), 3); /* ab and c, then c has left */
+}
+
+static void reverse_blink_and_caret(void **state)
+{
+  (void)state;
+  print("\033[?25l");
+  cells_drawn();
+  print("\033[5;7mx");
+  assert_int_equal(cells_drawn(), 1);
+  assert_int_equal(last_drawn.fg, 0);
+  assert_int_equal(last_drawn.bg, 0xFFFFFF);
+  assert_int_equal(last_drawn.attr, 0);
+  fb_ctx.blink_on = false;
+  assert_int_equal(cells_drawn(), 1);
+  assert_int_equal(last_drawn.cp, ' ');
+
+  /* The caret stays visible on a reversed cell */
+  fb_ctx.blink_on = true;
+  cells_drawn();
+  print("\033[?25h\r");
+  assert_int_equal(cells_drawn(), 1);
+  assert_int_equal(last_drawn.fg, 0xFFFFFF);
+}
+
+static void history_comes_back(void **state)
+{
+  (void)state;
+  print("0\n1\n2\n3\n4\n5\n6");
+  assert_rows((const char *const[]) {"2", "3", "4", "5", "6"});
+  cells_drawn();
+  fb_console_scrollback_up(1);
+  assert_true(apply_scroll_request());
+  assert_int_equal(cells_drawn(), ROWS + 1); /* the caret is hidden */
+  assert_int_equal(fb_ctx.shown[0].cp, '1');
+  fb_console_scrollback_up(50);
+  assert_true(apply_scroll_request());
+  assert_int_equal(fb_ctx.view, 2);
+  fb_console_scrollback_up(1);
+  assert_false(apply_scroll_request());
+  fb_console_scrollback_down(9);
+  assert_true(apply_scroll_request());
+  assert_int_equal(fb_ctx.view, 0);
+
+  for(int i = 0; i < 2 * HISTORY_ROWS; i++)
+    print("x\n");
+  print("\033[2J\033[HY");
+  assert_int_equal(fb_ctx.history, HISTORY_ROWS);
+  assert_int_equal(cell_at(0, 0)->cp, 'Y');
+  assert_int_equal(cell_at(0, -HISTORY_ROWS)->cp, 'x');
+}
+
+static void arrow_stays_above_the_cells(void **state)
+{
+  (void)state;
+  cells_drawn();
+  arrow_over = true;
+  print("\033[1;2Ha");
+  cells_drawn();
+  assert_int_equal(arrow_draws, 0);
+  print("\033[2;2Hb");
+  cells_drawn();
+  assert_int_equal(arrow_draws, 1);
+}
+
 static void atlas_must_hold_every_glyph(void **state)
 {
   (void)state;
@@ -172,6 +276,10 @@ int main(void)
       cmocka_unit_test_setup(reverse_line_feed_stays_in_the_region, setup),
       cmocka_unit_test_setup(insert_and_delete_lines, setup),
       cmocka_unit_test_setup(private_modes, setup),
+      cmocka_unit_test_setup(draws_only_what_changed, setup),
+      cmocka_unit_test_setup(reverse_blink_and_caret, setup),
+      cmocka_unit_test_setup(history_comes_back, setup),
+      cmocka_unit_test_setup(arrow_stays_above_the_cells, setup),
       cmocka_unit_test_setup(atlas_must_hold_every_glyph, setup),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);

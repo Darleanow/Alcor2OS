@@ -65,34 +65,34 @@ static bool sgr_apply_attr(int p)
 {
   switch(p) {
   case SGR_BOLD:
-    fb_ctx.cur_attr |= (u8)FB_ATTR_BOLD;
+    fb_ctx.cur_attr |= FB_ATTR_BOLD;
     return true;
   case SGR_ITALIC:
-    fb_ctx.cur_attr |= (u8)FB_ATTR_ITALIC;
+    fb_ctx.cur_attr |= FB_ATTR_ITALIC;
     return true;
   case SGR_UNDERLINE:
-    fb_ctx.cur_attr |= (u8)FB_ATTR_UNDERLINE;
+    fb_ctx.cur_attr |= FB_ATTR_UNDERLINE;
     return true;
   case SGR_BLINK:
-    fb_ctx.cur_attr |= (u8)FB_ATTR_BLINK;
+    fb_ctx.cur_attr |= FB_ATTR_BLINK;
     return true;
   case SGR_REVERSE:
-    fb_ctx.cur_attr |= (u8)FB_ATTR_REVERSE;
+    fb_ctx.cur_attr |= FB_ATTR_REVERSE;
     return true;
   case SGR_NO_BOLD:
-    fb_ctx.cur_attr &= (u8) ~(u8)FB_ATTR_BOLD;
+    fb_ctx.cur_attr &= ~FB_ATTR_BOLD;
     return true;
   case SGR_NO_ITALIC:
-    fb_ctx.cur_attr &= (u8) ~(u8)FB_ATTR_ITALIC;
+    fb_ctx.cur_attr &= ~FB_ATTR_ITALIC;
     return true;
   case SGR_NO_UNDERLINE:
-    fb_ctx.cur_attr &= (u8) ~(u8)FB_ATTR_UNDERLINE;
+    fb_ctx.cur_attr &= ~FB_ATTR_UNDERLINE;
     return true;
   case SGR_NO_BLINK:
-    fb_ctx.cur_attr &= (u8) ~(u8)FB_ATTR_BLINK;
+    fb_ctx.cur_attr &= ~FB_ATTR_BLINK;
     return true;
   case SGR_NO_REVERSE:
-    fb_ctx.cur_attr &= (u8) ~(u8)FB_ATTR_REVERSE;
+    fb_ctx.cur_attr &= ~FB_ATTR_REVERSE;
     return true;
   default:
     return false;
