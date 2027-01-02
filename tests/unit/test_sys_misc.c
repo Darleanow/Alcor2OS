@@ -79,11 +79,10 @@ void proc_wake(proc_t *p)
     p->state = PROC_STATE_READY;
 }
 
-/* Identity mapping, so that phys_to_virt(vmm_get_phys(p)) == p */
-static bool g_phys_ok = true;
-u64         vmm_get_phys(u64 v)
+static u64 g_space = 0x1000;
+u64        vmm_get_current_pml4(void)
 {
-  return g_phys_ok ? v : 0;
+  return g_space;
 }
 u64 vmm_get_hhdm(void)
 {
@@ -120,6 +119,12 @@ void pmm_free(void *p)
 #endif
 #include "../../src/kernel/sys/sys_misc.c"
 
+/* Operations that the kernel refuses */
+#define FUTEX_FD         2
+#define FUTEX_LOCK_PI    6
+#define FUTEX_UNLOCK_PI  7
+#define FUTEX_TRYLOCK_PI 8
+
 static void wake_every_futex(void)
 {
   memset(g_futex_q, 0, sizeof(g_futex_q));
@@ -129,7 +134,7 @@ static int setup(void **state)
 {
   (void)state;
   g_mono_ns  = 0;
-  g_phys_ok  = true;
+  g_space = 0;
   g_cur_proc = NULL;
   /* reset the futex queue between tests */
   memset(g_futex_q, 0, sizeof(g_futex_q));
@@ -220,91 +225,57 @@ static void clock_gettime_null_returns_efault(void **state)
   assert_int_equal((i64)ret, -EFAULT);
 }
 
-static void futex_key_pa_null_returns_zero(void **state)
-{
-  (void)state;
-  /* uaddr=0 -> invalid */
-  assert_int_equal(futex_key_pa(0), 0);
-}
-
-static void futex_key_pa_unaligned_returns_zero(void **state)
-{
-  (void)state;
-  /* unaligned (not 4-byte) */
-  assert_int_equal(futex_key_pa(0x1001), 0);
-  assert_int_equal(futex_key_pa(0x1002), 0);
-  assert_int_equal(futex_key_pa(0x1003), 0);
-}
-
-static void futex_key_pa_aligned_returns_nonzero(void **state)
-{
-  (void)state;
-  /* 4-byte aligned -> vmm_get_phys succeeds -> non-zero PA */
-  u64 pa = futex_key_pa(0x2000);
-  assert_true(pa != 0);
-}
-
-static void futex_key_pa_no_phys_returns_zero(void **state)
-{
-  (void)state;
-  g_phys_ok = false;
-  u64 pa    = futex_key_pa(0x2000);
-  assert_int_equal(pa, 0);
-}
-
-static void futex_wake_pa_zero_key_nop(void **state)
-{
-  (void)state;
-  u64 woke = futex_wake_pa(0, 10);
-  assert_int_equal(woke, 0);
-}
-
-static void futex_wake_pa_zero_max_nop(void **state)
-{
-  (void)state;
-  u64 woke = futex_wake_pa(0xDEAD, 0);
-  assert_int_equal(woke, 0);
-}
-
-static void futex_wake_pa_wakes_matching_slot(void **state)
+static void futex_wake_wakes_matching_slot(void **state)
 {
   (void)state;
   /* Manually stuff one waiter into the queue */
   static proc_t p     = {.state = PROC_STATE_BLOCKED};
-  g_futex_q[0].key_pa = 0xCAFEBEEF;
+  g_futex_q[0].address = 0xCAFEBEEF;
   g_futex_q[0].waiter = &p;
 
-  u64 woke = futex_wake_pa(0xCAFEBEEF, 1);
+  u64 woke = futex_wake(0xCAFEBEEF, 1);
   assert_int_equal(woke, 1);
   assert_int_equal(p.state, PROC_STATE_READY);
-  assert_int_equal(g_futex_q[0].key_pa, 0);
   assert_null(g_futex_q[0].waiter);
 }
 
-static void futex_wake_pa_respects_max(void **state)
+static void futex_wake_respects_max(void **state)
 {
   (void)state;
   static proc_t p0    = {.state = PROC_STATE_BLOCKED};
   static proc_t p1    = {.state = PROC_STATE_BLOCKED};
-  g_futex_q[0].key_pa = 0xABCD;
+  g_futex_q[0].address = 0xABCD;
   g_futex_q[0].waiter = &p0;
-  g_futex_q[1].key_pa = 0xABCD;
+  g_futex_q[1].address = 0xABCD;
   g_futex_q[1].waiter = &p1;
 
-  u64 woke = futex_wake_pa(0xABCD, 1); /* wake at most 1 */
+  u64 woke = futex_wake(0xABCD, 1); /* wake at most 1 */
   assert_int_equal(woke, 1);
   /* second waiter must still be there */
   assert_non_null(g_futex_q[1].waiter);
 }
 
-static void futex_wake_pa_skips_wrong_key(void **state)
+/* After a fork, the same address is another futex */
+static void futex_wake_skips_other_spaces(void **state)
+{
+  (void)state;
+  static proc_t p      = {.state = PROC_STATE_BLOCKED, .cr3 = 0x9000};
+  g_futex_q[0].address = 0x1000;
+  g_futex_q[0].waiter  = &p;
+  assert_int_equal(futex_wake(0x1000, 1), 0);
+  g_space = 0x9000;
+  assert_int_equal(futex_wake(0x1000, 1), 1);
+  assert_null(g_futex_q[0].waiter);
+}
+
+static void futex_wake_skips_wrong_key(void **state)
 {
   (void)state;
   static proc_t p     = {.state = PROC_STATE_BLOCKED};
-  g_futex_q[0].key_pa = 0x1111;
+  g_futex_q[0].address = 0x1111;
   g_futex_q[0].waiter = &p;
 
-  u64 woke = futex_wake_pa(0x2222, 10);
+  u64 woke = futex_wake(0x2222, 10);
   assert_int_equal(woke, 0);
   assert_non_null(g_futex_q[0].waiter);
 }
@@ -416,33 +387,6 @@ static void sched_yield_returns_zero(void **state)
   assert_int_equal((i64)ret, 0);
 }
 
-/* futex_requeue_pa helpers */
-static void futex_requeue_pa_same_key_nop(void **state)
-{
-  (void)state;
-  u64 moved = futex_requeue_pa(0xABCD, 0xABCD, 10);
-  assert_int_equal(moved, 0);
-}
-
-static void futex_requeue_pa_zero_key_nop(void **state)
-{
-  (void)state;
-  u64 moved = futex_requeue_pa(0, 0xABCD, 10);
-  assert_int_equal(moved, 0);
-}
-
-static void futex_requeue_pa_moves_waiters(void **state)
-{
-  (void)state;
-  static proc_t p     = {.state = PROC_STATE_BLOCKED};
-  g_futex_q[0].key_pa = 0x1111;
-  g_futex_q[0].waiter = &p;
-
-  u64 moved = futex_requeue_pa(0x1111, 0x2222, 10);
-  assert_int_equal(moved, 1);
-  assert_int_equal(g_futex_q[0].key_pa, 0x2222);
-}
-
 /* sys_futex WAIT path */
 static void sys_futex_wait_eagain_when_val_mismatch(void **state)
 {
@@ -464,10 +408,10 @@ static void sys_futex_wait_no_proc_esrch(void **state)
   assert_int_equal((i64)ret, -ESRCH);
 }
 
-static void sys_futex_wait_no_phys_efault(void **state)
+static void sys_futex_wait_bad_address_efault(void **state)
 {
   (void)state;
-  g_phys_ok = false;
+  g_vmm_user_range_ok = false;
   u32 word  = 5;
   u64 ret   = sys_futex((u64)&word, FUTEX_WAIT, 5, 0, 0, 0);
   assert_int_equal((i64)ret, -EFAULT);
@@ -521,9 +465,8 @@ static void sys_futex_wake_returns_count(void **state)
   (void)state;
   static proc_t p    = {.state = PROC_STATE_BLOCKED};
   u32           word = 0;
-  /* pre-stuff a waiter for the PA of &word */
-  u64 key             = futex_key_pa((u64)&word);
-  g_futex_q[0].key_pa = key;
+  /* pre-stuff a waiter for &word */
+  g_futex_q[0].address = (u64)&word;
   g_futex_q[0].waiter = &p;
 
   u64 ret = sys_futex((u64)&word, FUTEX_WAKE, 1, 0, 0, 0);
@@ -531,10 +474,10 @@ static void sys_futex_wake_returns_count(void **state)
   assert_int_equal(p.state, PROC_STATE_READY);
 }
 
-static void sys_futex_wake_no_phys_efault(void **state)
+static void sys_futex_wake_bad_address_efault(void **state)
 {
   (void)state;
-  g_phys_ok = false;
+  g_vmm_user_range_ok = false;
   u32 word  = 0;
   u64 ret   = sys_futex((u64)&word, FUTEX_WAKE, 1, 0, 0, 0);
   assert_int_equal((i64)ret, -EFAULT);
@@ -549,10 +492,10 @@ static void sys_futex_wake_bitset_same_as_wake(void **state)
 }
 
 /* sys_futex WAKE_OP path */
-static void sys_futex_wake_op_no_phys_efault(void **state)
+static void sys_futex_wake_op_bad_address_efault(void **state)
 {
   (void)state;
-  g_phys_ok = false;
+  g_vmm_user_range_ok = false;
   u32 word  = 0;
   u64 ret   = sys_futex((u64)&word, FUTEX_WAKE_OP, 1, 0, (u64)&word, 0);
   assert_int_equal((i64)ret, -EFAULT);
@@ -610,20 +553,12 @@ static void sys_futex_wait_requeue_pi_treated_as_wait(void **state)
 }
 
 /* sys_futex REQUEUE path */
-static void sys_futex_requeue_no_phys_efault(void **state)
+static void sys_futex_requeue_bad_address_efault(void **state)
 {
   (void)state;
-  g_phys_ok = false;
+  g_vmm_user_range_ok = false;
   u32 w1 = 0, w2 = 0;
   u64 ret = sys_futex((u64)&w1, FUTEX_REQUEUE, 0, 0, (u64)&w2, 0);
-  assert_int_equal((i64)ret, -EFAULT);
-}
-
-static void sys_futex_requeue_no_uaddr2_efault(void **state)
-{
-  (void)state;
-  u32 w1  = 0;
-  u64 ret = sys_futex((u64)&w1, FUTEX_REQUEUE, 0, 0, 0 /* NULL */, 0);
   assert_int_equal((i64)ret, -EFAULT);
 }
 
@@ -632,7 +567,7 @@ static void sys_futex_cmp_requeue_val_mismatch_eagain(void **state)
   (void)state;
   u32 w1 = 10, w2 = 0;
   u64 ret = sys_futex(
-      (u64)&w1, FUTEX_CMP_REQUEUE, 99 /* val */, 0, (u64)&w2, 10 /* val3 */
+      (u64)&w1, FUTEX_CMP_REQUEUE, 10 /* val */, 0, (u64)&w2, 99 /* val3 */
   );
   assert_int_equal((i64)ret, -EAGAIN);
 }
@@ -642,7 +577,7 @@ static void sys_futex_cmp_requeue_pi_treated_as_cmp_requeue(void **state)
   (void)state;
   u32 w1 = 7, w2 = 0;
   /* val mismatch -> EAGAIN via CMP_REQUEUE path */
-  u64 ret = sys_futex((u64)&w1, FUTEX_CMP_REQUEUE_PI, 99, 0, (u64)&w2, 0);
+  u64 ret = sys_futex((u64)&w1, FUTEX_CMP_REQUEUE_PI, 7, 0, (u64)&w2, 99);
   assert_int_equal((i64)ret, -EAGAIN);
 }
 
@@ -673,21 +608,13 @@ static void sys_futex_wait_queue_full_enomem(void **state)
   u32 word        = 1;
   /* Fill every slot with a dummy key so no free slot exists */
   for(int i = 0; i < FUTEX_QUEUE_LEN; i++) {
-    g_futex_q[i].key_pa = 0xDEAD0000 + (u64)i;
+    g_futex_q[i].address = 0xDEAD0000 + (u64)i;
     g_futex_q[i].waiter = &p;
   }
   u64 ret = sys_futex((u64)&word, FUTEX_WAIT, 1, 0, 0, 0);
   assert_int_equal((i64)ret, -ENOMEM);
 }
 
-/* futex_read_u32: bad pointer -> returns false */
-static void futex_read_u32_bad_ptr_returns_false(void **state)
-{
-  (void)state;
-  u32  val;
-  bool r = futex_read_u32(0, &val); /* NULL addr -> user_buf_ok fails */
-  assert_false(r);
-}
 
 static void sys_futex_wait_misaligned_efault(void **state)
 {
@@ -707,7 +634,7 @@ static void sys_futex_requeue_success(void **state)
   (void)state;
   static proc_t p     = {.state = PROC_STATE_BLOCKED};
   u32           word1 = 0, word2 = 0;
-  g_futex_q[0].key_pa = futex_key_pa((u64)&word1);
+  g_futex_q[0].address = (u64)&word1;
   g_futex_q[0].waiter = &p;
   assert_int_equal(
       sys_futex((u64)&word1, FUTEX_REQUEUE, 0, 0, (u64)&word2, 0), 1
@@ -740,30 +667,15 @@ static void sys_prlimit64_fills_old_limit(void **state)
   assert_memory_equal(&limit, &expected, sizeof(limit));
 }
 
-/* sys_futex FUTEX_WAIT: futex_read_u32 fails -> EFAULT */
-static void sys_futex_wait_read_u32_fails_efault(void **state)
-{
-  (void)state;
-  /* Make futex_read_u32 fail by making vmm_get_phys return 0 */
-  g_phys_ok          = false;
-  u32           word = 1;
-  static proc_t p    = {.state = PROC_STATE_RUNNING};
-  g_cur_proc         = &p;
-  u64 ret            = sys_futex((u64)&word, FUTEX_WAIT, 1, 0, 0, 0);
-  assert_int_equal((i64)ret, -EFAULT);
-  g_phys_ok  = true;
-  g_cur_proc = NULL;
-}
 
 /* sys_futex FUTEX_CMP_REQUEUE: futex_read_u32 fails -> EFAULT */
 static void sys_futex_cmp_requeue_read_fails_efault(void **state)
 {
   (void)state;
-  g_phys_ok = false;
+  g_vmm_user_range_ok = false;
   u32 word1 = 1, word2 = 0;
   u64 ret = sys_futex((u64)&word1, FUTEX_CMP_REQUEUE, 0, 0, (u64)&word2, 1);
   assert_int_equal((i64)ret, -EFAULT);
-  g_phys_ok = true;
 }
 
 /* sys_sched_getaffinity: vmm_is_user_range fails -> EFAULT */
@@ -802,15 +714,10 @@ int main(void)
       cmocka_unit_test_setup(clock_gettime_fills_timespec, setup),
       cmocka_unit_test_setup(clock_gettime_null_returns_efault, setup),
       /* futex pure math */
-      cmocka_unit_test_setup(futex_key_pa_null_returns_zero, setup),
-      cmocka_unit_test_setup(futex_key_pa_unaligned_returns_zero, setup),
-      cmocka_unit_test_setup(futex_key_pa_aligned_returns_nonzero, setup),
-      cmocka_unit_test_setup(futex_key_pa_no_phys_returns_zero, setup),
-      cmocka_unit_test_setup(futex_wake_pa_zero_key_nop, setup),
-      cmocka_unit_test_setup(futex_wake_pa_zero_max_nop, setup),
-      cmocka_unit_test_setup(futex_wake_pa_wakes_matching_slot, setup),
-      cmocka_unit_test_setup(futex_wake_pa_respects_max, setup),
-      cmocka_unit_test_setup(futex_wake_pa_skips_wrong_key, setup),
+      cmocka_unit_test_setup(futex_wake_wakes_matching_slot, setup),
+      cmocka_unit_test_setup(futex_wake_respects_max, setup),
+      cmocka_unit_test_setup(futex_wake_skips_other_spaces, setup),
+      cmocka_unit_test_setup(futex_wake_skips_wrong_key, setup),
       /* sched_getaffinity */
       cmocka_unit_test_setup(sched_getaffinity_returns_cpu0, setup),
       cmocka_unit_test_setup(sched_getaffinity_zero_size_einval, setup),
@@ -826,23 +733,20 @@ int main(void)
       /* sched_yield */
       cmocka_unit_test_setup(sched_yield_returns_zero, setup),
       /* futex_requeue_pa helpers */
-      cmocka_unit_test_setup(futex_requeue_pa_same_key_nop, setup),
-      cmocka_unit_test_setup(futex_requeue_pa_zero_key_nop, setup),
-      cmocka_unit_test_setup(futex_requeue_pa_moves_waiters, setup),
       /* sys_futex WAIT */
       cmocka_unit_test_setup(sys_futex_wait_eagain_when_val_mismatch, setup),
       cmocka_unit_test_setup(sys_futex_wait_no_proc_esrch, setup),
-      cmocka_unit_test_setup(sys_futex_wait_no_phys_efault, setup),
+      cmocka_unit_test_setup(sys_futex_wait_bad_address_efault, setup),
       cmocka_unit_test_setup(sys_futex_wait_blocks_then_wakes, setup),
       cmocka_unit_test_setup(sys_futex_wait_gives_up, setup),
       cmocka_unit_test_setup(sys_futex_wait_bitset_same_as_wait, setup),
       cmocka_unit_test_setup(sys_futex_wait_queue_full_enomem, setup),
       /* sys_futex WAKE */
       cmocka_unit_test_setup(sys_futex_wake_returns_count, setup),
-      cmocka_unit_test_setup(sys_futex_wake_no_phys_efault, setup),
+      cmocka_unit_test_setup(sys_futex_wake_bad_address_efault, setup),
       cmocka_unit_test_setup(sys_futex_wake_bitset_same_as_wake, setup),
       /* sys_futex WAKE_OP */
-      cmocka_unit_test_setup(sys_futex_wake_op_no_phys_efault, setup),
+      cmocka_unit_test_setup(sys_futex_wake_op_bad_address_efault, setup),
       cmocka_unit_test_setup(sys_futex_wake_op_succeeds, setup),
       /* sys_futex FD */
       cmocka_unit_test_setup(sys_futex_fd_returns_enosys, setup),
@@ -852,8 +756,7 @@ int main(void)
       cmocka_unit_test_setup(sys_futex_trylock_pi_is_refused, setup),
       cmocka_unit_test_setup(sys_futex_wait_requeue_pi_treated_as_wait, setup),
       /* sys_futex REQUEUE */
-      cmocka_unit_test_setup(sys_futex_requeue_no_phys_efault, setup),
-      cmocka_unit_test_setup(sys_futex_requeue_no_uaddr2_efault, setup),
+      cmocka_unit_test_setup(sys_futex_requeue_bad_address_efault, setup),
       cmocka_unit_test_setup(sys_futex_cmp_requeue_val_mismatch_eagain, setup),
       cmocka_unit_test_setup(
           sys_futex_cmp_requeue_pi_treated_as_cmp_requeue, setup
@@ -861,12 +764,10 @@ int main(void)
       /* sys_futex unknown / flags */
       cmocka_unit_test_setup(sys_futex_unknown_op_enosys, setup),
       cmocka_unit_test_setup(sys_futex_private_flag_stripped, setup),
-      cmocka_unit_test_setup(futex_read_u32_bad_ptr_returns_false, setup),
       cmocka_unit_test_setup(sys_futex_wait_misaligned_efault, setup),
       cmocka_unit_test_setup(sys_futex_requeue_success, setup),
       cmocka_unit_test_setup(sys_sched_getaffinity_bad_mask_efault, setup),
       cmocka_unit_test_setup(sys_prlimit64_fills_old_limit, setup),
-      cmocka_unit_test_setup(sys_futex_wait_read_u32_fails_efault, setup),
       cmocka_unit_test_setup(sys_futex_cmp_requeue_read_fails_efault, setup),
       cmocka_unit_test_setup(sys_sched_getaffinity_vmm_fails_efault, setup),
       cmocka_unit_test_setup(sys_prlimit64_vmm_fails_efault, setup),

@@ -62,18 +62,14 @@ kern_err_t sys_gettimeofday(u64 tv, u64 tz, u64 a3, u64 a4, u64 a5, u64 a6)
   return 0;
 }
 
-/* Blocking futex. Keys map to the CPU physical backing of each 4-byte futex
- * word - safe with CLONE_THREAD (shared PTEs) unlike raw user VAs alone. */
+/* A futex is known by its address and its address space. The page behind it is
+ * not: a write after fork() changes it. */
 
 #define FUTEX_WAIT            0
 #define FUTEX_WAKE            1
-#define FUTEX_FD              2
 #define FUTEX_REQUEUE         3
 #define FUTEX_CMP_REQUEUE     4
 #define FUTEX_WAKE_OP         5
-#define FUTEX_LOCK_PI         6
-#define FUTEX_UNLOCK_PI       7
-#define FUTEX_TRYLOCK_PI      8
 #define FUTEX_WAIT_BITSET     9
 #define FUTEX_WAKE_BITSET     10
 #define FUTEX_WAIT_REQUEUE_PI 11
@@ -85,28 +81,13 @@ kern_err_t sys_gettimeofday(u64 tv, u64 tz, u64 a3, u64 a4, u64 a5, u64 a6)
 
 static struct
 {
-  u64     key_pa; /**< Full physical addr of backing u32 word */
-  proc_t *waiter;
+  u64     address;
+  proc_t *waiter; /**< NULL if the slot is free. */
 } g_futex_q[FUTEX_QUEUE_LEN];
 
-static u64 futex_key_pa(u64 uaddr)
+static bool futex_address_ok(u64 uaddr)
 {
-  if(!uaddr || (uaddr & 3ULL) != 0)
-    return 0;
-  u64 pa = vmm_get_phys(uaddr);
-  return pa;
-}
-
-static bool futex_read_u32(u64 uaddr, u32 *out)
-{
-  if(!user_range_ok(uaddr, sizeof(u32)))
-    return false;
-  u64 pa = vmm_get_phys(uaddr);
-  if(!pa)
-    return false;
-  const volatile u32 *kv = (const volatile u32 *)phys_to_virt(pa);
-  *out                   = *kv;
-  return true;
+  return uaddr % sizeof(u32) == 0 && user_range_ok(uaddr, sizeof(u32));
 }
 
 static i64 copy_user_timespec(u64 ptr, u64 *ns)
@@ -118,166 +99,100 @@ static i64 copy_user_timespec(u64 ptr, u64 *ns)
   return 0;
 }
 
-static u64 futex_wake_pa(u64 key_pa, u64 max_wake)
+/** @brief Wake up to @p max threads of this address space. @return How many. */
+static u64 futex_wake(u64 address, u64 max)
 {
-  u64 woke = 0;
-  if(!key_pa || max_wake == 0)
-    return 0;
-
-  for(int i = 0; i < FUTEX_QUEUE_LEN && woke < max_wake; i++) {
-    if(g_futex_q[i].key_pa != key_pa || !g_futex_q[i].waiter)
+  u64 space = vmm_get_current_pml4();
+  u64 woken = 0;
+  for(int i = 0; i < FUTEX_QUEUE_LEN && woken < max; i++) {
+    const proc_t *waiter = g_futex_q[i].waiter;
+    if(!waiter || waiter->cr3 != space || g_futex_q[i].address != address)
       continue;
-
-    const proc_t *w     = g_futex_q[i].waiter;
-    g_futex_q[i].key_pa = 0;
     g_futex_q[i].waiter = NULL;
-    proc_wakeup(w);
-    woke++;
+    proc_wakeup(waiter);
+    woken++;
   }
-
-  return woke;
+  return woken;
 }
 
 void sys_futex_wake_address(u64 uaddr, u32 count)
 {
-  futex_wake_pa(futex_key_pa(uaddr), count);
+  futex_wake(uaddr, count);
 }
 
 void sys_futex_cancel_waiter(u64 tid)
 {
-  for(int i = 0; i < FUTEX_QUEUE_LEN; i++) {
-    if(g_futex_q[i].waiter && g_futex_q[i].waiter->pid == tid) {
+  for(int i = 0; i < FUTEX_QUEUE_LEN; i++)
+    if(g_futex_q[i].waiter && g_futex_q[i].waiter->pid == tid)
       g_futex_q[i].waiter = NULL;
-      g_futex_q[i].key_pa = 0;
-    }
-  }
 }
 
-static u64 futex_requeue_pa(u64 from_pa, u64 to_pa, u64 max_mv)
+static kern_err_t futex_wait(u64 uaddr, u32 value, u64 timeout, bool absolute)
 {
-  u64 mv = 0;
-  if(!from_pa || !to_pa || from_pa == to_pa || max_mv == 0)
-    return 0;
+  if(*(const volatile u32 *)uaddr != value)
+    return -EAGAIN;
+  proc_t *cur = proc_current();
+  if(!cur)
+    return -ESRCH;
 
-  for(int i = 0; i < FUTEX_QUEUE_LEN && mv < max_mv; i++) {
-    if(g_futex_q[i].key_pa != from_pa || !g_futex_q[i].waiter)
-      continue;
-    g_futex_q[i].key_pa = to_pa;
-    mv++;
+  int slot = 0;
+  while(slot < FUTEX_QUEUE_LEN && g_futex_q[slot].waiter)
+    slot++;
+  if(slot == FUTEX_QUEUE_LEN)
+    return -ENOMEM;
+
+  u64 deadline = 0;
+  if(timeout) {
+    if(copy_user_timespec(timeout, &deadline) < 0)
+      return -EFAULT;
+    if(!absolute)
+      deadline += pit_get_ns();
+    if(deadline == 0)
+      return -ETIMEDOUT;
   }
-  return mv;
+
+  g_futex_q[slot].address = uaddr;
+  g_futex_q[slot].waiter  = cur;
+  i64 ret                 = 0;
+  while(g_futex_q[slot].waiter == cur && ret == 0)
+    ret = proc_wait(cur, deadline);
+
+  if(g_futex_q[slot].waiter != cur)
+    return 0;
+  g_futex_q[slot].waiter = NULL;
+  return ret;
 }
 
 kern_err_t
     sys_futex(u64 uaddr, u64 op, u64 val, u64 timeout, u64 uaddr2, u64 val3)
 {
+  (void)uaddr2;
   u32 cmd = (u32)op & ~(FUTEX_PRIVATE_FLAG | FUTEX_CLOCK_REALTIME);
 
-  /* Success here would let two threads hold the same lock. */
-  if(cmd == FUTEX_LOCK_PI || cmd == FUTEX_TRYLOCK_PI || cmd == FUTEX_UNLOCK_PI)
-    return -ENOSYS;
-  if(cmd == FUTEX_WAIT_REQUEUE_PI)
-    cmd = FUTEX_WAIT;
-  if(cmd == FUTEX_CMP_REQUEUE_PI)
-    cmd = FUTEX_CMP_REQUEUE;
+  if(!futex_address_ok(uaddr))
+    return -EFAULT;
 
-  if(cmd == FUTEX_WAKE_OP) {
-    /* The operation is not decoded: wake everyone, they check again. */
-    u64 k = futex_key_pa(uaddr);
-    if(!k)
-      return -EFAULT;
-    return (kern_err_t)futex_wake_pa(k, 256);
-  }
-
-  if(cmd == FUTEX_FD)
-    return -ENOSYS;
-
-  if(cmd == FUTEX_WAIT || cmd == FUTEX_WAIT_BITSET) {
-    u32 curv;
-    if(!futex_read_u32(uaddr, &curv))
-      return -EFAULT;
-    if(curv != (u32)val)
+  switch(cmd) {
+  case FUTEX_WAIT:
+    return futex_wait(uaddr, (u32)val, timeout, false);
+  case FUTEX_WAIT_BITSET:
+  case FUTEX_WAIT_REQUEUE_PI:
+    return futex_wait(uaddr, (u32)val, timeout, true);
+  case FUTEX_WAKE:
+  case FUTEX_WAKE_BITSET:
+    return (kern_err_t)futex_wake(uaddr, val);
+  /* These only save wake-ups. Wake everyone, they check their value again. */
+  case FUTEX_CMP_REQUEUE:
+  case FUTEX_CMP_REQUEUE_PI:
+    if(*(const volatile u32 *)uaddr != (u32)val3)
       return -EAGAIN;
-
-    u64 key = futex_key_pa(uaddr);
-    if(!key)
-      return -EFAULT;
-
-    proc_t *cur = proc_current();
-    if(!cur)
-      return -ESRCH;
-
-    int slot = -1;
-    for(int i = 0; i < FUTEX_QUEUE_LEN; i++) {
-      if(g_futex_q[i].key_pa == 0) {
-        slot = i;
-        break;
-      }
-    }
-    if(slot < 0)
-      return -ENOMEM;
-
-    /* FUTEX_WAIT_BITSET gives the end of the wait, FUTEX_WAIT its length. */
-    u64 deadline = 0;
-    if(timeout) {
-      if(copy_user_timespec(timeout, &deadline) < 0)
-        return -EFAULT;
-      if(cmd == FUTEX_WAIT)
-        deadline += pit_get_ns();
-      if(deadline == 0)
-        return -ETIMEDOUT;
-    }
-
-    g_futex_q[slot].key_pa = key;
-    g_futex_q[slot].waiter = cur;
-    i64 ret                = 0;
-    while(g_futex_q[slot].waiter == cur && ret == 0)
-      ret = proc_wait(cur, deadline);
-
-    bool woken = g_futex_q[slot].waiter != cur;
-    if(!woken) {
-      g_futex_q[slot].key_pa = 0;
-      g_futex_q[slot].waiter = NULL;
-    }
-    return woken ? 0 : (kern_err_t)ret;
+    return (kern_err_t)futex_wake(uaddr, FUTEX_QUEUE_LEN);
+  case FUTEX_REQUEUE:
+  case FUTEX_WAKE_OP:
+    return (kern_err_t)futex_wake(uaddr, FUTEX_QUEUE_LEN);
+  default: /* success for a PI lock would let two threads hold it */
+    return -ENOSYS;
   }
-
-  if(cmd == FUTEX_WAKE || cmd == FUTEX_WAKE_BITSET) {
-    u64 k = futex_key_pa(uaddr);
-    if(!k)
-      return -EFAULT;
-    return (kern_err_t)futex_wake_pa(k, val);
-  }
-
-  /* REQUEUE variants (musl pthread_cond). Keep semantics loose: wake every
-   * waiter on @p uaddr, then requeue every remaining waiter onto @p uaddr2.
-   * (Linux passes wake/requeue counts in r10/r9 - we ignore them so we never
-   * leave waiters stuck if those args are mis-parsed.) */
-  if(cmd == FUTEX_REQUEUE || cmd == FUTEX_CMP_REQUEUE) {
-    (void)val3;
-
-    if(cmd == FUTEX_CMP_REQUEUE) {
-      u32 curv;
-      if(!futex_read_u32(uaddr, &curv))
-        return -EFAULT;
-      if(curv != (u32)val)
-        return -EAGAIN;
-    }
-
-    if(!user_range_ok(uaddr2, sizeof(u32)))
-      return -EFAULT;
-
-    u64 k1 = futex_key_pa(uaddr);
-    u64 k2 = futex_key_pa(uaddr2);
-    if(!k1 || !k2)
-      return -EFAULT;
-
-    u64 wk = futex_wake_pa(k1, ~(u64)0);
-    u64 rq = futex_requeue_pa(k1, k2, ~(u64)0);
-    return (kern_err_t)(wk + rq);
-  }
-
-  return -ENOSYS;
 }
 
 kern_err_t sys_clock_gettime(u64 clk, u64 tp, u64 a3, u64 a4, u64 a5, u64 a6)
