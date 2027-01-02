@@ -15,11 +15,15 @@
  * Higher-half kernel mapping (0xFFFF800000000000 and above)
  * @{ */
 
-/** @brief Kernel heap base address */
-#define KERNEL_HEAP_BASE 0xFFFFFFFF90000000ULL
+/* Limine loads the kernel anywhere in the last 2 GiB, and maps the physical
+ * memory from a random address of the first 16 TiB. The heap is between them,
+ * in one entry of the top page table. */
 
-/** @brief Kernel MMIO arena base (PCI BAR remap targets live here). */
-#define KERNEL_MMIO_BASE 0xFFFFFFFFB0000000ULL
+/** @brief First address of the kernel heap. */
+#define KERNEL_HEAP_BASE 0xFFFFE00000000000ULL
+
+/** @brief End of the kernel heap, 512 GiB later. */
+#define KERNEL_HEAP_END 0xFFFFE08000000000ULL
 
 /** @} */
 

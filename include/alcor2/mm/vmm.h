@@ -27,9 +27,6 @@
 #define VMM_LAZY (1ULL << 11) /**< Not present, zeroed at the first access. */
 /** @} */
 
-/** @brief Kernel higher-half base address. */
-#define KERNEL_BASE 0xFFFFFFFF80000000ULL
-
 /** @brief Initialize the virtual memory manager. */
 void vmm_init(u64 hhdm_offset);
 
