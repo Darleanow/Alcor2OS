@@ -476,6 +476,16 @@ void proc_exit_group(i64 code)
   proc_exit(code);
 }
 
+/** @brief Wake a process that can be in waitpid. */
+static void notify_parent(u64 pid)
+{
+  const proc_t *parent = proc_get(pid);
+  if(!parent)
+    return;
+  proc_signal(pid, SIGCHLD);
+  proc_wakeup(parent);
+}
+
 static bool user_word_ok(u64 address)
 {
   return address % sizeof(u32) == 0 &&
@@ -516,6 +526,10 @@ void proc_exit(i64 code)
       cpu_halt();
   }
   p = leader;
+  if(p->pid == INIT_PID) {
+    console_print("[PROC] init ended, the system stops\n");
+    cpu_halt();
+  }
   detach_vfork_mm(p);
   proc_vfork_wake_parent(p);
   p->exit_code = code;
@@ -530,20 +544,12 @@ void proc_exit(i64 code)
   proc_release_image(p);
   p->state = PROC_STATE_ZOMBIE;
 
-  /* Reparent children to init (PID 1) */
-  for(int i = 0; i < PROC_MAX; i++) {
-    if(proc_table[i].state != PROC_STATE_FREE &&
-       proc_table[i].parent_pid == p->pid) {
-      proc_table[i].parent_pid = 1;
-    }
-  }
-
-  /* Notify the parent, which can be in waitpid. */
-  const proc_t *parent = proc_get(p->parent_pid);
-  if(parent) {
-    proc_signal(p->parent_pid, SIGCHLD);
-    proc_wakeup(parent);
-  }
+  /* Init reaps the children, some can have ended already. */
+  for(int i = 0; i < PROC_MAX; i++)
+    if(proc_table[i].parent_pid == p->pid)
+      proc_table[i].parent_pid = INIT_PID;
+  notify_parent(INIT_PID);
+  notify_parent(p->parent_pid);
 
   /* Schedule another process */
   proc_schedule();

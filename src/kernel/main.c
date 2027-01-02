@@ -298,7 +298,7 @@ void kmain(void)
       console_printf("[INIT] %s initialized.\n", p->name);
   }
 
-  static const char first[] = "/init/shell";
+  static const char first[] = "/init/init";
   console_printf("[INIT] Starting %s\n", first);
   console_printf(
       "[INIT] Cannot start it: error %d\n", (int)proc_start_first(first)

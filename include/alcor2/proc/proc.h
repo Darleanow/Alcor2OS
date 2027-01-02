@@ -39,6 +39,9 @@ typedef struct elf_image     elf_image_t;
 /** @brief Stored path for @c /proc/self/exe (LLVM, musl @c realpath). */
 #define PROC_EXE_PATH_MAX 256
 
+/** @brief First process. It gets the processes that lose their parent. */
+#define INIT_PID 1
+
 /** @brief Kernel stack size per process. */
 #define PROC_KERNEL_STACK (8ULL * 1024)
 

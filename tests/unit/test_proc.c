@@ -915,18 +915,36 @@ static void test_waitpid_wnohang_no_zombie(void **state)
   assert_int_equal(proc_waitpid(child_pid, &status, WNOHANG), 0);
 }
 
-static void test_reparenting_on_exit(void **state)
+static void test_init_reaps_the_orphans(void **state)
 {
   (void)state;
   new_process("init");
-  u64 parent_pid            = new_process("parent");
-  current_proc              = proc_get(parent_pid);
-  syscall_frame_t frame     = {0};
-  i64             child_pid = proc_fork(&frame);
-  proc_t         *child     = proc_get(child_pid);
+  proc_t *parent        = proc_get(new_process("parent"));
+  current_proc          = parent;
+  syscall_frame_t frame = {0};
+  proc_t         *child = proc_get(proc_fork(&frame));
+  child->state          = PROC_STATE_ZOMBIE;
+  parent->parent_pid    = 99;
+
+  proc_t *init       = &proc_table[0];
+  init->state        = PROC_STATE_BLOCKED;
+  init->wait_channel = init;
   if(setjmp(halt_jmp) == 0)
     proc_exit(0);
-  assert_int_equal(child->parent_pid, 1);
+  assert_int_equal(child->parent_pid, INIT_PID);
+  assert_ptr_equal(current_proc, init);
+  assert_int_equal(proc_waitpid(-1, NULL, 0), child->pid);
+}
+
+static void test_system_stops_without_init(void **state)
+{
+  (void)state;
+  new_process("init");
+  new_process("other");
+  current_proc = &proc_table[0];
+  if(setjmp(halt_jmp) == 0)
+    proc_exit(0);
+  assert_ptr_equal(current_proc, &proc_table[0]);
 }
 
 static void test_proc_signal_broadcast_signals_running(void **state)
@@ -1360,9 +1378,8 @@ int main(void)
       cmocka_unit_test_setup_teardown(
           test_waitpid_wnohang_no_zombie, setup, teardown
       ),
-      cmocka_unit_test_setup_teardown(
-          test_reparenting_on_exit, setup, teardown
-      ),
+      cmocka_unit_test_setup_teardown(test_init_reaps_the_orphans, setup, teardown),
+      cmocka_unit_test_setup_teardown(test_system_stops_without_init, setup, teardown),
       cmocka_unit_test_setup_teardown(
           test_proc_signal_broadcast_signals_running, setup, teardown
       ),

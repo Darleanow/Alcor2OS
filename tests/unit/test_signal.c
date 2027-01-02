@@ -76,7 +76,7 @@ static int setup(void **state)
 {
   (void)state;
   memset(&g_proc, 0, sizeof(g_proc));
-  g_proc.pid            = 1;
+  g_proc.pid            = 2;
   g_proc.state          = PROC_STATE_RUNNING;
   g_proc.sig_mask       = 0;
   g_no_proc             = false;
@@ -88,19 +88,29 @@ static int setup(void **state)
 static void sig_default_ignore_known_signals(void **state)
 {
   (void)state;
-  assert_int_equal(sig_default_ignore(SIGCHLD), 1);
-  assert_int_equal(sig_default_ignore(SIGWINCH), 1);
-  assert_int_equal(sig_default_ignore(SIGCONT), 1);
-  assert_int_equal(sig_default_ignore(SIGURG), 1);
+  assert_true(default_is_ignore(2, SIGCHLD));
+  assert_true(default_is_ignore(2, SIGWINCH));
+  assert_true(default_is_ignore(2, SIGCONT));
+  assert_true(default_is_ignore(2, SIGURG));
+}
+
+static void init_only_gets_what_it_handles(void **state)
+{
+  (void)state;
+  g_proc.pid = INIT_PID;
+  g_proc.sig_actions[SIGUSR1].sa_handler = 0x1234;
+  g_proc.sig_pending = sig_bit(SIGKILL) | sig_bit(SIGINT) | sig_bit(SIGUSR1);
+  assert_int_equal(next_signal(&g_proc), SIGUSR1);
+  assert_int_equal(g_proc.sig_pending, sig_bit(SIGUSR1));
 }
 
 static void sig_default_ignore_fatal_signals(void **state)
 {
   (void)state;
-  assert_int_equal(sig_default_ignore(SIGKILL), 0);
-  assert_int_equal(sig_default_ignore(SIGSEGV), 0);
-  assert_int_equal(sig_default_ignore(SIGTERM), 0);
-  assert_int_equal(sig_default_ignore(1), 0);
+  assert_false(default_is_ignore(2, SIGKILL));
+  assert_false(default_is_ignore(2, SIGSEGV));
+  assert_false(default_is_ignore(2, SIGTERM));
+  assert_false(default_is_ignore(2, 1));
 }
 
 static void proc_signal_sets_pending_bit(void **state)
@@ -580,6 +590,7 @@ int main(void)
       /* sig_default_ignore */
       cmocka_unit_test_setup(sig_default_ignore_known_signals, setup),
       cmocka_unit_test_setup(sig_default_ignore_fatal_signals, setup),
+      cmocka_unit_test_setup(init_only_gets_what_it_handles, setup),
       /* proc_signal */
       cmocka_unit_test_setup(proc_signal_sets_pending_bit, setup),
       cmocka_unit_test_setup(proc_signal_wakes_blocked_proc, setup),

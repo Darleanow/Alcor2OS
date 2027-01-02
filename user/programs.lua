@@ -15,6 +15,7 @@ target("shell")
     add_defines('ALCOR2_VERSION="$(shell git describe --tags --match v* --always --dirty)"')
 
 target("init")
+    set_targetdir("$(builddir)/user/bin")
     add_files("init/main.c")
 
 target("vega")

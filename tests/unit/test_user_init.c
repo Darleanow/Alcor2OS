@@ -1,79 +1,80 @@
 #include "test_common.h"
 
-int open(const char *pathname, int flags)
+#include <errno.h>
+#include <stdlib.h>
+#include <sys/types.h>
+
+/* The shell fails to start, then ends, then the test stops the loop. */
+static int         g_forks;
+static int         g_waits;
+static int         g_sleeps;
+static jmp_buf     g_end;
+static const int   g_waited[] = {-1, 50, 7};
+static const char *g_executed;
+static bool        g_is_child;
+
+pid_t              fork(void)
 {
-  check_expected(pathname);
-  check_expected(flags);
-  return mock_type(int);
+  if(g_is_child)
+    return 0;
+  if(g_forks == 2)
+    longjmp(g_end, 1);
+  return g_forks++ == 0 ? -1 : 7;
 }
 
-int dup2(int oldfd, int newfd)
+pid_t wait(int *status)
 {
-  check_expected(oldfd);
-  check_expected(newfd);
-  return mock_type(int);
+  *status = 0;
+  return g_waited[g_waits++];
 }
 
-int close(int fd)
+unsigned sleep(unsigned)
 {
-  check_expected(fd);
-  return mock_type(int);
+  g_sleeps++;
+  return 0;
 }
 
-int fork(void)
+int execl(const char *path, const char *, ...)
 {
-  return mock_type(int);
+  g_executed = path;
+  return -1;
 }
 
-int execve(const char *pathname, char *const argv[], char *const envp[])
+void _exit(int status)
 {
-  check_expected(pathname);
-  (void)argv;
-  (void)envp;
-  return mock_type(int);
+  longjmp(g_end, status);
 }
 
-int waitpid(int pid, int *wstatus, int options)
-{
-  check_expected(pid);
-  (void)wstatus;
-  (void)options;
-  return mock_type(int);
-}
-
-int printf(const char *format, ...)
-{
-  check_expected(format);
-  return mock_type(int);
-}
-
-void perror(const char *s)
-{
-  check_expected(s);
-}
+void perror(const char *) {}
 
 #define main init_main
 #include "../../user/init/main.c"
 #undef main
 
-static void test_init_main(void **state)
+static void restarts_the_shell_and_reaps_the_others(void **)
 {
-  (void)state;
+  if(setjmp(g_end) == 0)
+    init_main();
+  assert_int_equal(g_forks, 2);
+  assert_int_equal(g_waits, 3);
+  assert_int_equal(g_sleeps, 1); /* only after the failure */
+}
 
-  expect_string(printf, format, "Hello from userspace!\n");
-  will_return(printf, 22);
-
-  expect_string(printf, format, "Alcor2 init process running in Ring 3.\n");
-  will_return(printf, 39);
-
-  int ret = init_main(0, NULL);
-  assert_int_equal(ret, 0);
+static void child_ends_without_a_shell(void **)
+{
+  g_is_child = true;
+  int status = setjmp(g_end);
+  if(status == 0)
+    init_main();
+  assert_int_equal(status, 127);
+  assert_string_equal(g_executed, "/init/shell");
 }
 
 int main(void)
 {
   const struct CMUnitTest tests[] = {
-      cmocka_unit_test(test_init_main),
+      cmocka_unit_test(restarts_the_shell_and_reaps_the_others),
+      cmocka_unit_test(child_ends_without_a_shell),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

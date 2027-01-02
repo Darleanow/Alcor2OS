@@ -39,19 +39,19 @@ static u64 sig_bit(int signum)
   return 1ULL << (signum - 1);
 }
 
-/**
- * @brief Return true if the default action for a signal is to ignore it.
- */
-static int sig_default_ignore(int signum)
+/** @brief Whether a process ignores a signal that it has no handler for. */
+static bool default_is_ignore(u64 pid, int signum)
 {
+  if(pid == INIT_PID)
+    return true;
   switch(signum) {
   case SIGCHLD:
   case SIGURG:
   case SIGWINCH:
   case SIGCONT:
-    return 1;
+    return true;
   default:
-    return 0;
+    return false;
   }
 }
 
@@ -272,11 +272,13 @@ void proc_signal(u64 pid, int signum)
  */
 static int next_signal(proc_t *p)
 {
+  const proc_t *leader = proc_leader(p);
   for(int i = 1; i < NSIG; i++) {
     if(!(p->sig_pending & ~p->sig_mask & sig_bit(i)))
       continue;
-    u64 handler = proc_leader(p)->sig_actions[i].sa_handler;
-    if(handler != SIG_IGN && (handler != SIG_DFL || !sig_default_ignore(i)))
+    u64 handler = leader->sig_actions[i].sa_handler;
+    if(handler != SIG_IGN &&
+       (handler != SIG_DFL || !default_is_ignore(leader->pid, i)))
       return i;
     p->sig_pending &= ~sig_bit(i);
   }
