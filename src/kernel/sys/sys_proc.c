@@ -130,11 +130,11 @@ kern_err_t
       return -EINVAL;
 
     if((clone_flags & ALCOR_CLONE_PARENT_SETTID) &&
-       !user_range_ok(ptid, sizeof(u32)))
+       !user_range_writable(ptid, sizeof(u32)))
       return -EFAULT;
     if((clone_flags &
         (ALCOR_CLONE_CHILD_SETTID | ALCOR_CLONE_CHILD_CLEARTID)) &&
-       !user_range_ok(ctid, sizeof(u32)))
+       !user_range_writable(ctid, sizeof(u32)))
       return -EFAULT;
   } else if(clone_flags &
             ~(ALCOR_CLONE_VM | ALCOR_CLONE_VFORK | ALCOR_CSIGNAL)) {

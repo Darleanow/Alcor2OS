@@ -27,7 +27,7 @@ kern_err_t sys_uname(u64 buf, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
     char version[65];
     char machine[65];
   } *u = (void *)buf;
-  if(!user_range_ok(buf, sizeof(*u)))
+  if(!user_range_writable(buf, sizeof(*u)))
     return -EFAULT;
 
   kzero(u, sizeof(*u));
@@ -47,7 +47,7 @@ kern_err_t sys_gettimeofday(u64 tv, u64 tz, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_range_ok(tv, 16))
+  if(!user_range_writable(tv, 16))
     return -EFAULT;
 
   struct
@@ -208,7 +208,7 @@ kern_err_t sys_clock_gettime(u64 clk, u64 tp, u64 a3, u64 a4, u64 a5, u64 a6)
     i64 s;
     i64 ns;
   } *ts = (void *)tp;
-  if(!user_range_ok(tp, sizeof(*ts)))
+  if(!user_range_writable(tp, sizeof(*ts)))
     return -EFAULT;
 
   u64 ns = pit_get_ns();
@@ -250,7 +250,7 @@ kern_err_t sys_sched_getaffinity(
   if(cpusetsize == 0 || !mask)
     return -EINVAL;
 
-  if(!user_range_ok(mask, cpusetsize))
+  if(!user_range_writable(mask, cpusetsize))
     return -EFAULT;
 
   u8 *m = (u8 *)mask;
@@ -309,7 +309,7 @@ kern_err_t sys_getrlimit(u64 resource, u64 rlim, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_range_ok(rlim, sizeof(struct k_rlimit)))
+  if(!user_range_writable(rlim, sizeof(struct k_rlimit)))
     return -EFAULT;
 
   fill_default_rlimit(resource, (struct k_rlimit *)rlim);
@@ -326,7 +326,7 @@ kern_err_t sys_prlimit64(
   (void)a6;
 
   if(old_limit) {
-    if(!user_range_ok(old_limit, sizeof(struct k_rlimit)))
+    if(!user_range_writable(old_limit, sizeof(struct k_rlimit)))
       return -EFAULT;
     fill_default_rlimit(resource, (struct k_rlimit *)old_limit);
   }

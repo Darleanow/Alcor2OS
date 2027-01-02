@@ -26,13 +26,6 @@ bool fb_user_ready(void);
 /** @brief Fill @p out for @ref SYS_ALCOR_FB_INFO. */
 void fb_user_fill_info(alcor_fb_info_t *out);
 
-/**
- * @brief True if @p phys_page is a 4 KiB frame inside the framebuffer region.
- *
- * Used by @c sys_munmap so device RAM is never passed to @c pmm_free.
- */
-bool fb_user_phys_page_is_framebuffer(u64 phys_page);
-
 /** @brief Page-aligned physical base of the mappable span. */
 u64 fb_user_phys_base(void);
 

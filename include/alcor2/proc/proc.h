@@ -196,7 +196,16 @@ void proc_check_resched(void);
 void proc_exit(i64 code) __attribute__((noreturn));
 void proc_exit_group(i64 code) __attribute__((noreturn));
 
-/** @brief Resolve a fault in a demand-paged ELF segment or user stack. */
+/** @name Page fault error code
+ * @{ */
+#define PF_ERROR_PRESENT  (1u << 0)
+#define PF_ERROR_WRITE    (1u << 1)
+#define PF_ERROR_RESERVED (1u << 3)
+/** @} */
+
+/** @brief Give the page that a user address lacks: executable, stack, lazy
+ * mapping, or copy of a page shared by fork().
+ * @return false if the access is an error. */
 bool proc_handle_page_fault(u64 address, u64 error_code);
 
 /**

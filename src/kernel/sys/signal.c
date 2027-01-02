@@ -87,7 +87,7 @@ kern_err_t sys_rt_sigaction(
     return -ESRCH;
 
   if(oldact) {
-    if(!user_range_ok(oldact, sizeof(k_sigaction_t)))
+    if(!user_range_writable(oldact, sizeof(k_sigaction_t)))
       return -EFAULT;
     kmemcpy(
         (void *)oldact, &proc_leader(p)->sig_actions[signum],
@@ -133,7 +133,7 @@ kern_err_t sys_rt_sigprocmask(
     return -ESRCH;
 
   if(oldset) {
-    if(!user_range_ok(oldset, sizeof(u64)))
+    if(!user_range_writable(oldset, sizeof(u64)))
       return -EFAULT;
     *(u64 *)oldset = p->sig_mask;
   }
@@ -394,7 +394,7 @@ void proc_check_signals(void *frame)
   sig_ucontext_t *ctx = (sig_ucontext_t *)user_rsp;
 
   /* Need space for the context plus the 8-byte return address below it */
-  if(!user_range_ok((user_rsp - 8), sizeof(sig_ucontext_t) + 8))
+  if(!user_range_writable((user_rsp - 8), sizeof(sig_ucontext_t) + 8))
     return;
 
   /* Save all current registers into the user-space context */

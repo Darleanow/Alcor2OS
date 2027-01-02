@@ -23,7 +23,7 @@ kern_err_t
   (void)a5;
   (void)a6;
 
-  if(!user_range_ok(user_info, sizeof(alcor_fb_info_t)))
+  if(!user_range_writable(user_info, sizeof(alcor_fb_info_t)))
     return -EFAULT;
   if(!fb_user_ready())
     return -ENODEV;
@@ -68,10 +68,11 @@ kern_err_t
 
   /* Write-Combining coalesces adjacent stores into burst writes (see VMM_WC,
    * set up by cpu_init_pat()). */
-  u64 flags = VMM_PRESENT | VMM_WRITE | VMM_USER | VMM_WC;
+  u64 flags = VMM_PRESENT | VMM_WRITE | VMM_USER | VMM_WC | VMM_MMIO;
 
   for(u64 i = 0; i < n_pages; i++) {
-    vmm_map_in(p->cr3, base + i * PAGE_SIZE, phys0 + i * PAGE_SIZE, flags);
+    if(!vmm_map_in(p->cr3, base + i * PAGE_SIZE, phys0 + i * PAGE_SIZE, flags))
+      return -ENOMEM;
   }
 
   return (kern_err_t)(base + px_off);

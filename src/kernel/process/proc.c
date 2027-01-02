@@ -27,15 +27,13 @@
 #include <alcor2/proc/signal.h>
 
 #include <alcor2/sys/internal.h>
+#include <alcor2/sys/user.h>
 
 /* Single CPU: retire the outgoing thread's stack after switching away. */
 static void *retired_stack;
 
 enum
 {
-  PF_ERROR_PRESENT  = 1 << 0,
-  PF_ERROR_RESERVED = 1 << 3,
-
   AUXV_AT_NULL   = 0,
   AUXV_AT_PHDR   = 3,
   AUXV_AT_PHENT  = 4,
@@ -123,10 +121,24 @@ static bool
   return true;
 }
 
-static void *load_image_page(const elf_image_t *image, u64 page)
+/** @brief Whether a page of memory only holds aligned content of the file. */
+static bool is_file_page(const elf_load_segment_t *seg, u64 page)
+{
+  return page >= seg->vaddr && page + PAGE_SIZE <= seg->vaddr + seg->filesz &&
+         (seg->file_offset + (page - seg->vaddr)) % PAGE_SIZE == 0;
+}
+
+/**
+ * @brief Get the page of an executable at address @p page.
+ *
+ * @param flags Set to the access that the segment allows.
+ * @return Physical address, NULL if there is no segment there or on error.
+ */
+static void *load_image_page(const elf_image_t *image, u64 page, u64 *flags)
 {
   void *phys = NULL;
   u64   end  = page + PAGE_SIZE;
+  *flags     = VMM_USER;
 
   /* Adjacent segments can share a page. Leave gaps and BSS zeroed. */
   for(u16 i = 0; i < image->segment_count; i++) {
@@ -134,11 +146,25 @@ static void *load_image_page(const elf_image_t *image, u64 page)
     if(end <= seg->vaddr || page >= seg->vaddr + seg->memsz)
       continue;
 
+    u64 cached;
+    if(is_file_page(seg, page) &&
+       file_cache_get_page(
+           image->file, image->mount_id, image->ino,
+           seg->file_offset + (page - seg->vaddr), image->file_size, &cached
+       ) == 0) {
+      pmm_share((void *)cached);
+      if(seg->flags & PF_W)
+        *flags |= VMM_COW;
+      return (void *)cached;
+    }
+
     if(!phys) {
       phys = proc_alloc_zeroed_page();
       if(!phys)
         return NULL;
     }
+    if(seg->flags & PF_W)
+      *flags |= VMM_WRITE;
 
     u64 start = page > seg->vaddr ? page : seg->vaddr;
     u64 stop  = seg->vaddr + seg->filesz;
@@ -159,24 +185,31 @@ static void *load_image_page(const elf_image_t *image, u64 page)
 
 bool proc_handle_page_fault(u64 address, u64 error_code)
 {
-  if(!current_proc || (error_code & (PF_ERROR_PRESENT | PF_ERROR_RESERVED)))
+  if(!current_proc || (error_code & PF_ERROR_RESERVED))
+    return false;
+  if(vmm_handle_fault(address, error_code & PF_ERROR_WRITE))
+    return true;
+  if(error_code & PF_ERROR_PRESENT)
     return false;
 
   const proc_t *owner = proc_leader(current_proc);
   u64           page  = address & ~(PAGE_SIZE - 1ULL);
+  u64           flags = VMM_USER | VMM_WRITE;
   void         *phys  = NULL;
   if(address >= USER_STACK_BASE && address < USER_STACK_TOP)
     phys = proc_alloc_zeroed_page();
   else if(owner->elf_image)
-    phys = load_image_page(owner->elf_image, page);
+    phys = load_image_page(owner->elf_image, page, &flags);
 
   if(!phys)
     return false;
-  if(vmm_map_in(owner->cr3, page, (u64)phys, VMM_WRITE | VMM_USER))
+  /* Another thread can have loaded the page during a disk read. */
+  bool mapped = vmm_get_phys(page) != 0;
+  if(!mapped && vmm_map_in(owner->cr3, page, (u64)phys, flags))
     return true;
 
   pmm_free(phys);
-  return false;
+  return mapped;
 }
 
 static void save_fpu(u8 *state)
@@ -699,6 +732,12 @@ void proc_exit_group(i64 code)
   proc_exit(code);
 }
 
+static bool user_word_ok(u64 address)
+{
+  return address % sizeof(u32) == 0 &&
+         user_range_writable(address, sizeof(u32));
+}
+
 void proc_exit(i64 code)
 {
   proc_t *p = current_proc;
@@ -710,7 +749,7 @@ void proc_exit(i64 code)
 
   proc_t *leader = proc_leader(p);
   sys_futex_cancel_waiter(p->pid);
-  if(vmm_user_word_writable(p->clear_child_tid)) {
+  if(user_word_ok(p->clear_child_tid)) {
     *(volatile u32 *)p->clear_child_tid = 0;
     sys_futex_wake_address(p->clear_child_tid, 1);
   }
@@ -1103,10 +1142,10 @@ static i64 validate_thread(
     return -EBUSY;
   if((clone_flags & ALCOR_CLONE_SETTLS) && !vmm_is_user_ptr((void *)tls))
     return -EINVAL;
-  if((clone_flags & ALCOR_CLONE_PARENT_SETTID) && !vmm_user_word_writable(ptid))
+  if((clone_flags & ALCOR_CLONE_PARENT_SETTID) && !user_word_ok(ptid))
     return -EFAULT;
   if((clone_flags & (ALCOR_CLONE_CHILD_SETTID | ALCOR_CLONE_CHILD_CLEARTID)) &&
-     !vmm_user_word_writable(ctid))
+     !user_word_ok(ctid))
     return -EFAULT;
   return 0;
 }
