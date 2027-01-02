@@ -8,9 +8,12 @@
  * list for double-tab display.
  */
 
+#include <dirent.h>
 #include <shell/shell.h>
 #include <stdio.h>
 #include <string.h>
+#include <sys/stat.h>
+#include <unistd.h>
 
 /**
  * @brief Add a candidate to @p out if it matches @p prefix and isn't a
@@ -52,16 +55,16 @@ static void scan_cmd_dir(
     comp_result_t *out, const char *dir, const char *prefix, size_t plen
 )
 {
-  DIR *d = sh_opendir(dir);
+  DIR *d = opendir(dir);
   if(!d)
     return;
   const struct dirent *ent;
-  while((ent = sh_readdir(d)) != NULL) {
+  while((ent = readdir(d)) != NULL) {
     if(ent->d_name[0] == '.' && prefix[0] != '.')
       continue;
     try_add(out, ent->d_name, prefix, plen);
   }
-  sh_closedir(d);
+  closedir(d);
 }
 
 /**
@@ -84,11 +87,11 @@ static void scan_path_dir(
     const char *name_prefix, size_t nplen, const char *full_prefix, size_t fplen
 )
 {
-  DIR *d = sh_opendir(dir);
+  DIR *d = opendir(dir);
   if(!d)
     return;
   const struct dirent *ent;
-  while((ent = sh_readdir(d)) != NULL) {
+  while((ent = readdir(d)) != NULL) {
     if(ent->d_name[0] == '.' && name_prefix[0] != '.')
       continue;
     if(strncmp(ent->d_name, name_prefix, nplen) != 0)
@@ -101,14 +104,14 @@ static void scan_path_dir(
 
     char        entry[COMP_NAME_MAX];
     struct stat st;
-    if(sh_stat(stat_path, &st) == 0 && S_ISDIR(st.st_mode))
+    if(stat(stat_path, &st) == 0 && S_ISDIR(st.st_mode))
       (void)snprintf(entry, sizeof(entry), "%s%s/", entry_prefix, ent->d_name);
     else
       (void)snprintf(entry, sizeof(entry), "%s%s", entry_prefix, ent->d_name);
 
     try_add(out, entry, full_prefix, fplen);
   }
-  sh_closedir(d);
+  closedir(d);
 }
 
 /**
@@ -131,20 +134,6 @@ static void compute_common(comp_result_t *out)
   }
 }
 
-/**
- * @brief Compute tab-completion candidates for @p prefix.
- *
- * When @p is_command is true, matches against shell builtins and executables
- * in @c /init, @c /bin, @c /usr/bin. Otherwise matches filesystem entries
- * under the directory implied by @p prefix (or CWD when @p prefix has no
- * slash). Directories get a trailing @c / in their entry name.
- *
- * @param prefix      Partial word typed so far.
- * @param is_command  true for command-position completion (first word on
- *                    the line), false for path completion.
- * @param out         Result accumulator; zeroed on entry, filled with
- *                    candidates and the longest common prefix on return.
- */
 void sh_complete(const char *prefix, bool is_command, comp_result_t *out)
 {
   memset(out, 0, sizeof(*out));
@@ -181,7 +170,7 @@ void sh_complete(const char *prefix, bool is_command, comp_result_t *out)
       );
     } else {
       char cwd[MAX_PATH];
-      if(!sh_getcwd(cwd, sizeof(cwd)))
+      if(!getcwd(cwd, sizeof(cwd)))
         return;
       scan_path_dir(out, cwd, "", prefix, plen, prefix, plen);
     }

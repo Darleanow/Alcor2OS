@@ -8,6 +8,7 @@
 #include <shell/shell.h>
 #include <stdio.h>
 #include <theme.h>
+#include <unistd.h>
 
 /* Semantic colour roles. */
 #define PC_LINE THEME_ANSI_DIM
@@ -21,15 +22,10 @@
 #define PC_BL BD_BL_R /* ╰ */
 #define PC_H  BD_H    /* ─ */
 
-/**
- * @brief Paint the decorative header line: `╭─ alcor2 ─ <cwd>`.
- *
- * Written via ::sh_puts; fits on one row and ends with @c \\n.
- */
 void sh_write_prompt_header(void)
 {
   char        cwd[MAX_PATH];
-  const char *path = sh_getcwd(cwd, sizeof cwd) ? cwd : "/";
+  const char *path = getcwd(cwd, sizeof cwd) ? cwd : "/";
   sh_puts(PC_LINE PC_TL PC_H " " PC_RS); /* ╭─ space */
   sh_puts(PC_HOST "alcor2" PC_RS);
   sh_puts(PC_LINE " " PC_H " " PC_RS); /* space ─ space */
@@ -38,14 +34,6 @@ void sh_write_prompt_header(void)
   sh_puts(PC_RS "\n");
 }
 
-/**
- * @brief Format the bottom-line prompt `╰─ $ ` into @p out.
- *
- * Includes ANSI colour escapes; visible column width is 4.
- *
- * @param out  Destination buffer.
- * @param cap  Capacity of @p out (must be >= ~32 bytes for the full prompt).
- */
 void sh_format_prompt(char *out, size_t cap)
 {
   (void)snprintf(

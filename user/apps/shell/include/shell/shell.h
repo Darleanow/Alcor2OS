@@ -8,39 +8,16 @@
 #ifndef SHELL_H
 #define SHELL_H
 
-#include <dirent.h>
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
-#include <sys/stat.h>
 
 #define MAX_CMD_LEN 256
 #define MAX_PATH    256
 
-/* I/O */
-void sh_putchar(char c);
+/** @brief Write a string to the terminal. */
 void sh_puts(const char *s);
-void sh_putnum(long n);
-void sh_stdout_bytes(const void *buf, size_t len);
-
-/* Process / terminal */
-void sh_exit(int code);
-long sh_read(int fd, void *buf, size_t len);
-long sh_write(int fd, const void *buf, size_t len);
-int  sh_ioctl(int fd, unsigned long request, void *arg);
+/** @brief Clear the terminal and move the cursor to the top left. */
 void sh_clear(void);
-
-/* Filesystem */
-int            sh_open(const char *path, int flags);
-int            sh_close(int fd);
-DIR           *sh_opendir(const char *path);
-struct dirent *sh_readdir(DIR *dir);
-int            sh_closedir(DIR *dir);
-int            sh_stat(const char *path, struct stat *st);
-int            sh_mkdir(const char *path);
-int            sh_chdir(const char *path);
-char          *sh_getcwd(char *buf, size_t size);
-int            sh_unlink(const char *path);
 
 /**
  * @brief Check whether @p name is a shell builtin command.
