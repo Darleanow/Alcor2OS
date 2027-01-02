@@ -68,6 +68,7 @@ int mock_close(int fd)
 static int reset_output(void **state)
 {
   (void)state;
+  show_lines = show_words = show_bytes = show_chars = show_longest = 0;
   output[0] = '\0';
   return 0;
 }
@@ -235,7 +236,7 @@ static void test_wc_stdin_read_error(void **state)
   will_return(mock_read, -1);
 
   expect_value(mock_fprintf, stream, stderr);
-  expect_string(mock_fprintf, format, "wc: read error\n");
+  expect_string(mock_fprintf, format, "wc: read error on '%s'\n");
 
   assert_int_equal(wc_main(1, argv), 1);
 }

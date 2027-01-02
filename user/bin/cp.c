@@ -19,7 +19,7 @@
 
 static int copy_data(int src, int dst)
 {
-  char    buf[4096];
+  char    buf[64 * 1024];
   ssize_t n;
   while((n = read(src, buf, sizeof buf)) > 0) {
     ssize_t done = 0;
