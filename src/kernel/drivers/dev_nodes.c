@@ -1,12 +1,6 @@
 /**
  * @file src/kernel/drivers/dev_nodes.c
- * @brief /dev/null, /dev/zero, and /dev/tty character devices.
- *
- * Registered as ramfs chardevs during kernel init.
- * /dev/null:  reads return EOF, writes are silently discarded.
- * /dev/zero:  reads fill the buffer with zeroes, writes are silently discarded.
- * /dev/tty:   reads delegate to the keyboard line discipline, writes delegate
- *             to fb_console, ioctls handle termios and FB_CONSOLE controls.
+ * @brief The files of /dev: null, zero, tty and fb.
  */
 
 #include <alcor2/alcor_fb.h>

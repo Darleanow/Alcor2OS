@@ -1,9 +1,6 @@
 /**
  * @file include/alcor2/proc/sched.h
- * @brief Minimal scheduler API for drivers and low-level kernel code.
- *
- * Drivers must not include proc.h (which pulls in VFS, termios, etc.).
- * This header exposes only what hardware interrupt handlers need.
+ * @brief What the drivers can ask to the processes, without proc.h.
  */
 
 #ifndef ALCOR2_PROC_SCHED_H
@@ -11,7 +8,6 @@
 
 #include <alcor2/types.h>
 
-/* Forward declaration only - drivers must not dereference proc_t fields. */
 typedef struct proc proc_t;
 
 /** @brief Timer tick: end the waits that are over, request a reschedule. */
