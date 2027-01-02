@@ -12,28 +12,12 @@
 /* Mock PMM and VMM */
 static bool pmm_fail = false;
 
-void       *pmm_alloc_pages(u64 count)
-{
-  if(pmm_fail)
-    return NULL;
-  void *ptr = aligned_alloc(4096, count * 4096);
-  memset(ptr, 0, count * 4096);
-  return ptr;
-}
-
-bool vmm_map_range_alloc(u64 virt_start, u64 count, u64 flags)
+bool        vmm_map_range_alloc(u64 virt_start, u64 count, u64 flags)
 {
   (void)virt_start;
   (void)count;
   (void)flags;
-  return true; // pretend it always succeeds
-}
-
-void vmm_map(u64 virt, u64 phys, u64 flags)
-{
-  (void)virt;
-  (void)phys;
-  (void)flags;
+  return !pmm_fail;
 }
 
 void console_print(const char *msg)
@@ -61,6 +45,7 @@ static int   setup_empty(void **state)
 
   heap_start   = NULL;
   heap_end     = NULL;
+  free_blocks  = NULL;
   heap_size    = 0;
   heap_used    = 0;
   heap_next_va = (u64)fake_heap_memory;
@@ -200,13 +185,32 @@ static void test_heap_merge_free_blocks(void **state)
   kfree(ptr4);
 }
 
-static void test_heap_expand_zero_pages(void **state)
+/* The search of a block only sees the free ones */
+static void test_free_list_follows_the_blocks(void **state)
 {
   (void)state;
-  /* heap_expand(0) must clamp to 1 and succeed */
-  int rc = heap_expand(0);
-  assert_int_equal(rc, 0);
-  assert_non_null(heap_start);
+  void *p[4];
+  for(int i = 0; i < 4; i++)
+    p[i] = kmalloc(1000);
+  kfree(p[0]);
+  kfree(p[2]);
+  assert_ptr_equal(kmalloc(1000), p[2]);
+  kfree(p[1]); /* merged with p[0] */
+  assert_ptr_equal(kmalloc(2000), p[0]);
+  kfree(p[3]);
+  kfree(p[2]);
+  kfree(p[0]);
+  assert_ptr_equal(free_blocks, heap_start);
+  assert_null(free_links(free_blocks)->next);
+  assert_null(heap_start->next);
+  assert_int_equal(heap_used, 0);
+}
+
+static void test_kmalloc_refuses_huge_sizes(void **state)
+{
+  (void)state;
+  assert_null(kmalloc((u64)-1));
+  assert_null(kmalloc(HEAP_MAX_ALLOC + 1));
 }
 
 static void test_heap_expand_pmm_fail(void **state)
@@ -399,8 +403,9 @@ int main(void)
       cmocka_unit_test_setup_teardown(
           test_heap_merge_free_blocks, setup_empty, teardown
       ),
-      cmocka_unit_test_setup_teardown(
-          test_heap_expand_zero_pages, setup_empty, teardown
+      cmocka_unit_test_setup_teardown(test_free_list_follows_the_blocks, setup_empty, teardown
+      ),
+      cmocka_unit_test_setup_teardown(test_kmalloc_refuses_huge_sizes, setup_empty, teardown
       ),
       cmocka_unit_test_setup_teardown(
           test_heap_expand_pmm_fail, setup_empty, teardown

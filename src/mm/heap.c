@@ -2,7 +2,8 @@
  * @file src/mm/heap.c
  * @brief Kernel heap allocator implementation.
  *
- * First-fit allocator with block coalescing, backed by PMM pages.
+ * First-fit allocator with block coalescing. All the blocks are in a list
+ * ordered by address, the free ones are also in a second list.
  */
 
 #include <alcor2/drivers/console.h>
@@ -12,79 +13,88 @@
 #include <alcor2/mm/pmm.h>
 #include <alcor2/mm/vmm.h>
 
+/** @brief Fewest pages added at once. */
+#define HEAP_EXPAND_PAGES 16
+
+/** @brief Largest allocation, so that the size fits in the header. */
+#define HEAP_MAX_ALLOC (1ULL << 30)
+
+/** @brief Content of a free block. */
+typedef struct
+{
+  heap_block_t *next;
+  heap_block_t *prev;
+} free_links_t;
+
 static heap_block_t *heap_start   = NULL;
 static heap_block_t *heap_end     = NULL;
+static heap_block_t *free_blocks  = NULL;
 static u64           heap_size    = 0;
 static u64           heap_used    = 0;
 static u64           heap_next_va = KERNEL_HEAP_BASE;
 
+static free_links_t *free_links(heap_block_t *block)
+{
+  return (free_links_t *)((u8 *)block + HEAP_HEADER_SIZE);
+}
+
+static void add_free(heap_block_t *block)
+{
+  *free_links(block) = (free_links_t) {.next = free_blocks, .prev = NULL};
+  if(free_blocks)
+    free_links(free_blocks)->prev = block;
+  free_blocks = block;
+  block->free = 1;
+}
+
+static void remove_free(heap_block_t *block)
+{
+  free_links_t links = *free_links(block);
+  if(links.prev)
+    free_links(links.prev)->next = links.next;
+  else
+    free_blocks = links.next;
+  if(links.next)
+    free_links(links.next)->prev = links.prev;
+  block->free = 0;
+}
+
 /**
- * @brief Expand heap by allocating and mapping new physical pages.
- * @param pages Number of 4KB pages to add.
+ * @brief Add @p pages pages to the heap, as one free block.
  * @return 0 on success, negative on failure.
  */
 static int heap_expand(u64 pages)
 {
-  if(pages == 0) {
-    pages = 1;
-  }
-
   u64 size = pages * PAGE_SIZE;
 
-  /* Allocate physical pages (PMM returns physical address as void*) */
-  void *phys_ptr = pmm_alloc_pages(pages);
-  if(phys_ptr == NULL) {
+  /* After a failure, the pages already mapped serve the next call. */
+  if(heap_next_va + size > KERNEL_MMIO_BASE ||
+     !vmm_map_range_alloc(heap_next_va, pages, VMM_WRITE))
     return -1;
-  }
 
-  u64 phys = (u64)phys_ptr;
-  u64 virt = heap_next_va;
-
-  /* Map each page into the heap virtual address space */
-  for(u64 i = 0; i < pages; i++) {
-    vmm_map(
-        virt + (i * PAGE_SIZE), phys + (i * PAGE_SIZE), VMM_PRESENT | VMM_WRITE
-    );
-  }
-
-  /* Update next available virtual address */
+  heap_block_t *block = (heap_block_t *)heap_next_va;
   heap_next_va += size;
-
-  /* Initialize the new block */
-  heap_block_t *block = (heap_block_t *)virt;
-  block->magic        = HEAP_BLOCK_MAGIC;
-  block->size         = size - HEAP_HEADER_SIZE;
-  block->free         = 1;
-  block->next         = NULL;
-  block->prev         = heap_end;
-
-  /* Link into the block list */
-  if(heap_end != NULL) {
+  block->magic = HEAP_BLOCK_MAGIC;
+  block->size  = (u32)(size - HEAP_HEADER_SIZE);
+  block->next  = NULL;
+  block->prev  = heap_end;
+  if(heap_end != NULL)
     heap_end->next = block;
-  }
-  if(heap_start == NULL) {
+  else
     heap_start = block;
-  }
   heap_end = block;
+  add_free(block);
 
   heap_size += size;
-
   return 0;
 }
 
-/**
- * @brief Find first free block that fits requested size.
- * @param size Minimum size needed.
- * @return Pointer to block or NULL.
- */
 static heap_block_t *find_free_block(u64 size)
 {
-  for(heap_block_t *b = heap_start; b != NULL; b = b->next) {
-    if(b->free && b->size >= size) {
-      return b;
-    }
-  }
-  return NULL;
+  heap_block_t *b = free_blocks;
+  while(b && b->size < size)
+    b = free_links(b)->next;
+  return b;
 }
 
 /**
@@ -103,8 +113,7 @@ static void split_block(heap_block_t *block, u64 size)
   heap_block_t *new_block =
       (heap_block_t *)((u8 *)block + HEAP_HEADER_SIZE + size);
   new_block->magic = HEAP_BLOCK_MAGIC;
-  new_block->size  = remaining - HEAP_HEADER_SIZE;
-  new_block->free  = 1;
+  new_block->size  = (u32)(remaining - HEAP_HEADER_SIZE);
   new_block->prev  = block;
   new_block->next  = block->next;
 
@@ -115,44 +124,35 @@ static void split_block(heap_block_t *block, u64 size)
     heap_end = new_block;
   }
 
-  block->size = size;
+  block->size = (u32)size;
   block->next = new_block;
+  add_free(new_block);
 }
 
-/**
- * @brief Merge block with adjacent free blocks.
- * @param block Block to coalesce.
- */
-static void coalesce(heap_block_t *block)
+/** @brief Add the block that follows @p block to it. */
+static void absorb_next(heap_block_t *block)
 {
-  /* Merge with next block if free */
-  while(block->next != NULL && block->next->free) {
-    heap_block_t *next = block->next;
+  const heap_block_t *next = block->next;
+  block->size += HEAP_HEADER_SIZE + next->size;
+  block->next = next->next;
+  if(block->next != NULL)
+    block->next->prev = block;
+  else
+    heap_end = block;
+}
 
-    block->size += HEAP_HEADER_SIZE + next->size;
-    block->next = next->next;
-
-    if(next->next != NULL) {
-      next->next->prev = block;
-    }
-    if(next == heap_end) {
-      heap_end = block;
-    }
+/** @brief Free a block, merged with the free blocks around it. */
+static void release(heap_block_t *block)
+{
+  if(block->next != NULL && block->next->free) {
+    remove_free(block->next);
+    absorb_next(block);
   }
-
-  /* Merge with previous block if free */
   if(block->prev != NULL && block->prev->free) {
-    heap_block_t *prev = block->prev;
-
-    prev->size += HEAP_HEADER_SIZE + block->size;
-    prev->next = block->next;
-
-    if(block->next != NULL) {
-      block->next->prev = prev;
-    }
-    if(block == heap_end) {
-      heap_end = prev;
-    }
+    block->free = 1; /* a second kfree() finds it */
+    absorb_next(block->prev);
+  } else {
+    add_free(block);
   }
 }
 
@@ -170,40 +170,24 @@ void heap_init(void)
 
 void *kmalloc(u64 size)
 {
-  if(size == 0) {
+  if(size == 0 || size > HEAP_MAX_ALLOC)
     return NULL;
-  }
 
-  /* Align to 16 bytes */
   size = (size + 15) & ~15ULL;
-  if(size < HEAP_MIN_ALLOC) {
+  if(size < HEAP_MIN_ALLOC)
     size = HEAP_MIN_ALLOC;
-  }
 
-  /* Find a suitable block */
   heap_block_t *block = find_free_block(size);
 
-  /* Expand heap if needed */
   if(block == NULL) {
     u64 pages = (size + HEAP_HEADER_SIZE + PAGE_SIZE - 1) / PAGE_SIZE;
-    if(pages < 4) {
-      pages = 4;
-    }
-
-    if(heap_expand(pages) != 0) {
+    if(heap_expand(pages > HEAP_EXPAND_PAGES ? pages : HEAP_EXPAND_PAGES) != 0)
       return NULL;
-    }
-
-    block = find_free_block(size);
-    if(block == NULL) {
-      return NULL;
-    }
+    block = heap_end;
   }
 
-  /* Split if too large */
+  remove_free(block);
   split_block(block, size);
-
-  block->free = 0;
   heap_used += block->size;
 
   return (void *)((u8 *)block + HEAP_HEADER_SIZE);
@@ -237,10 +221,8 @@ void kfree(void *ptr)
     return;
   }
 
-  block->free = 1;
   heap_used -= block->size;
-
-  coalesce(block);
+  release(block);
 }
 
 void *krealloc(void *ptr, u64 new_size)
