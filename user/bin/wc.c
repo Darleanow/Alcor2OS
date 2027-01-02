@@ -68,7 +68,7 @@ static void print_counts(
  */
 static int count_fd(int fd, wc_counts_t *out)
 {
-  unsigned char      buf[512];
+  unsigned char      buf[64 * 1024];
   ssize_t            n;
   int                in_word  = 0;
   unsigned long long cur_line = 0;

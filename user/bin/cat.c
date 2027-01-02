@@ -11,7 +11,7 @@
 
 static int copy_to_stdout(int fd)
 {
-  char    buf[512];
+  char    buf[64 * 1024];
   ssize_t n;
   while((n = read(fd, buf, sizeof(buf))) > 0)
     (void)write(STDOUT_FILENO, buf, (size_t)n);
