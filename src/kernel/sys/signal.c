@@ -22,12 +22,22 @@
 #include <alcor2/drivers/console.h>
 #include <alcor2/errno.h>
 #include <alcor2/kstdlib.h>
+#include <alcor2/mm/memory_layout.h>
 #include <alcor2/mm/vmm.h>
 #include <alcor2/proc/proc.h>
 #include <alcor2/proc/signal.h>
 #include <alcor2/sys/syscall.h>
+#include <alcor2/sys/user.h>
 
-/* Helper: default signal disposition. */
+/* Flags that a handler may change, the others stay under kernel control. */
+#define RFLAGS_USER 0xDD5u
+#define RFLAGS_IF   0x202u /* and the bit that is always set */
+
+/* A mask holds signal N in bit N - 1, as in the C library. */
+static u64 sig_bit(int signum)
+{
+  return 1ULL << (signum - 1);
+}
 
 /**
  * @brief Return true if the default action for a signal is to ignore it.
@@ -77,7 +87,7 @@ kern_err_t sys_rt_sigaction(
     return -ESRCH;
 
   if(oldact) {
-    if(!vmm_is_user_range((void *)oldact, sizeof(k_sigaction_t)))
+    if(!user_range_ok(oldact, sizeof(k_sigaction_t)))
       return -EFAULT;
     kmemcpy(
         (void *)oldact, &proc_leader(p)->sig_actions[signum],
@@ -86,7 +96,7 @@ kern_err_t sys_rt_sigaction(
   }
 
   if(act) {
-    if(!vmm_is_user_range((void *)act, sizeof(k_sigaction_t)))
+    if(!user_range_ok(act, sizeof(k_sigaction_t)))
       return -EFAULT;
     kmemcpy(
         &proc_leader(p)->sig_actions[signum], (const void *)act,
@@ -123,18 +133,18 @@ kern_err_t sys_rt_sigprocmask(
     return -ESRCH;
 
   if(oldset) {
-    if(!vmm_is_user_range((void *)oldset, sizeof(u64)))
+    if(!user_range_ok(oldset, sizeof(u64)))
       return -EFAULT;
     *(u64 *)oldset = p->sig_mask;
   }
 
   if(set) {
-    if(!vmm_is_user_range((void *)set, sizeof(u64)))
+    if(!user_range_ok(set, sizeof(u64)))
       return -EFAULT;
 
     u64 new_mask = *(u64 *)set;
     /* SIGKILL and SIGSTOP cannot be blocked */
-    new_mask &= ~((1ULL << SIGKILL) | (1ULL << SIGSTOP));
+    new_mask &= ~(sig_bit(SIGKILL) | sig_bit(SIGSTOP));
 
     switch((int)how) {
     case SIG_BLOCK:
@@ -180,7 +190,11 @@ kern_err_t sys_rt_sigreturn(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
 
   /* frame->rsp is user RSP at sigreturn call time = &sig_ucontext_t */
   const sig_ucontext_t *ctx = (const sig_ucontext_t *)frame->rsp;
-  if(!vmm_is_user_range(ctx, sizeof(sig_ucontext_t)))
+  if(!user_range_ok((u64)ctx, sizeof(sig_ucontext_t)))
+    return -EFAULT;
+
+  /* SYSRET would fault in the kernel on a non-canonical address. */
+  if(ctx->rip >= USER_SPACE_END)
     return -EFAULT;
 
   /* Restore all general-purpose registers */
@@ -200,7 +214,7 @@ kern_err_t sys_rt_sigreturn(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   frame->rbx    = ctx->rbx;
   frame->rax    = ctx->rax;
   frame->rip    = ctx->rip;
-  frame->rflags = ctx->rflags;
+  frame->rflags = (ctx->rflags & RFLAGS_USER) | RFLAGS_IF;
   frame->rsp    = ctx->rsp;
 
   /* Restore signal mask */
@@ -262,8 +276,7 @@ kern_err_t sys_tgkill(u64 tgid, u64 tid, u64 sig, u64 a4, u64 a5, u64 a6)
   return sys_kill(tid, sig, 0, a4, a5, a6);
 }
 
-/* sigaltstack(const stack_t *ss, stack_t *old_ss) - alternate signal stack.
- * No real altstack support: zero out old_ss if requested, ignore ss. */
+/* There is no alternate stack: @p ss is ignored and reported as disabled. */
 kern_err_t sys_sigaltstack(u64 ss, u64 old_ss, u64 a3, u64 a4, u64 a5, u64 a6)
 {
   (void)ss;
@@ -271,15 +284,13 @@ kern_err_t sys_sigaltstack(u64 ss, u64 old_ss, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a4;
   (void)a5;
   (void)a6;
-  if(old_ss) {
-    /* stack_t = { void *ss_sp; int ss_flags; size_t ss_size; } = 24 bytes */
-    u8 *p = (u8 *)old_ss;
-    for(unsigned i = 0; i < 24; i++)
-      p[i] = 0;
-    /* mark SS_DISABLE = 2 in ss_flags */
-    *(int *)(p + 8) = 2;
-  }
-  return 0;
+  struct
+  {
+    u64 sp;
+    i32 flags;
+    u64 size;
+  } disabled = {.flags = 2 /* SS_DISABLE */};
+  return old_ss ? copy_to_user(old_ss, &disabled, sizeof(disabled)) : 0;
 }
 
 /* Signal delivery helpers. */
@@ -293,7 +304,7 @@ void proc_signal(u64 pid, int signum)
   if(!p || p->state == PROC_STATE_FREE || p->state == PROC_STATE_ZOMBIE)
     return;
 
-  p->sig_pending |= (1ULL << signum);
+  p->sig_pending |= sig_bit(signum);
 
   /* Unblock a sleeping process so it can handle the signal */
   if(p->state == PROC_STATE_BLOCKED)
@@ -316,7 +327,7 @@ void proc_check_signals(void *frame)
   /* Find the lowest-numbered pending signal */
   int signum = 0;
   for(int i = 1; i < NSIG; i++) {
-    if(deliverable & (1ULL << i)) {
+    if(deliverable & sig_bit(i)) {
       signum = i;
       break;
     }
@@ -325,7 +336,7 @@ void proc_check_signals(void *frame)
     return;
 
   /* Clear it from pending */
-  p->sig_pending &= ~(1ULL << signum);
+  p->sig_pending &= ~sig_bit(signum);
 
   k_sigaction_t *act = &proc_leader(p)->sig_actions[signum];
 
@@ -363,7 +374,7 @@ void proc_check_signals(void *frame)
   sig_ucontext_t *ctx = (sig_ucontext_t *)user_rsp;
 
   /* Need space for the context plus the 8-byte return address below it */
-  if(!vmm_is_user_range((void *)(user_rsp - 8), sizeof(sig_ucontext_t) + 8))
+  if(!user_range_ok((user_rsp - 8), sizeof(sig_ucontext_t) + 8))
     return;
 
   /* Save all current registers into the user-space context */
@@ -395,7 +406,7 @@ void proc_check_signals(void *frame)
 
   /* Update signal mask for handler execution */
   if(!(act->sa_flags & SA_NODEFER))
-    p->sig_mask |= (1ULL << signum);
+    p->sig_mask |= sig_bit(signum);
   p->sig_mask |= act->sa_mask;
 
   /* SA_RESETHAND: revert to SIG_DFL after one delivery */
