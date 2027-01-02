@@ -354,6 +354,21 @@ static void vfs_dup_allocates_lowest_fd(void **state) {
   assert_int_equal(g_proc.fds[fd1], g_proc.fds[fd2]);
 }
 
+static void vfs_pread_keeps_the_position(void **state) {
+  (void)state;
+  i64 fd = vfs_open("/f.txt", O_RDWR);
+  char buf[4] = "abc";
+  vfs_seek(fd, 7, SEEK_SET);
+  assert_true(vfs_pread(fd, buf, 4, 100) >= 0);
+  assert_true(vfs_pwrite(fd, buf, 4, 100) >= 0);
+  assert_int_equal(vfs_seek(fd, 0, SEEK_CUR), 7);
+  assert_int_equal(vfs_pread(fd, buf, 4, -1), -EINVAL);
+  assert_int_equal(vfs_pread(99, buf, 4, 0), -EBADF);
+
+  i64 pipe = vfs_install_fd(vfs_oft_alloc_pipe(VFS_KIND_PIPE_RD, (void *)1));
+  assert_int_equal(vfs_pread(pipe, buf, 4, 0), -ESPIPE);
+}
+
 static void vfs_dup_from_a_minimum(void **state) {
   (void)state;
   vfs_mount("dev", "/", "dummy");
@@ -1368,6 +1383,7 @@ int main(void) {
       cmocka_unit_test_setup(vfs_dup2_same_fd_noop, setup_vfs),
       cmocka_unit_test_setup(vfs_dup_allocates_lowest_fd, setup_vfs),
       cmocka_unit_test_setup(vfs_dup_from_a_minimum, setup_vfs),
+      cmocka_unit_test_setup(vfs_pread_keeps_the_position, setup_vfs),
       cmocka_unit_test_setup(vfs_dup_retains_oft, setup_vfs),
       cmocka_unit_test_setup(vfs_fd_is_valid_false_for_closed, setup_vfs),
       cmocka_unit_test_setup(vfs_fd_is_valid_true_for_open, setup_vfs),

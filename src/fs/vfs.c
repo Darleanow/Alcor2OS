@@ -412,6 +412,15 @@ i64 vfs_read(i64 fd, void *buf, u64 count)
   return bytes;
 }
 
+static i64
+    write_file(vfs_oft_entry_t *e, const void *buf, u64 count, u64 offset)
+{
+  i64 bytes = e->ops->write(e->handle, buf, count, offset);
+  if(bytes > 0 && file_cache_invalidator)
+    file_cache_invalidator(e->mount_id, e->ino);
+  return bytes;
+}
+
 i64 vfs_write(i64 fd, const void *buf, u64 count)
 {
   i32 oft_idx = fd_to_oft(fd);
@@ -430,13 +439,36 @@ i64 vfs_write(i64 fd, const void *buf, u64 count)
       e->offset = st.size;
   }
 
-  i64 bytes = e->ops->write(e->handle, buf, count, e->offset);
-  if(bytes > 0) {
+  i64 bytes = write_file(e, buf, count, e->offset);
+  if(bytes > 0)
     e->offset += (u64)bytes;
-    if(file_cache_invalidator)
-      file_cache_invalidator(e->mount_id, e->ino);
-  }
   return bytes;
+}
+
+/** @brief Get the file of @p fd for an access at @p offset. */
+static i64 seekable_file(i64 fd, i64 offset, vfs_oft_entry_t **entry)
+{
+  i32 idx = fd_to_oft(fd);
+  if(idx < 0)
+    return -EBADF;
+  if(oft[idx].kind != VFS_KIND_FILE)
+    return -ESPIPE;
+  *entry = &oft[idx];
+  return offset < 0 ? -EINVAL : 0;
+}
+
+i64 vfs_pread(i64 fd, void *buf, u64 count, i64 offset)
+{
+  vfs_oft_entry_t *e;
+  i64              ret = seekable_file(fd, offset, &e);
+  return ret < 0 ? ret : e->ops->read(e->handle, buf, count, (u64)offset);
+}
+
+i64 vfs_pwrite(i64 fd, const void *buf, u64 count, i64 offset)
+{
+  vfs_oft_entry_t *e;
+  i64              ret = seekable_file(fd, offset, &e);
+  return ret < 0 ? ret : write_file(e, buf, count, (u64)offset);
 }
 
 i64 vfs_close(i64 fd)
@@ -648,7 +680,9 @@ i64 vfs_getdents(i64 fd, void *buf, u64 count)
     d->d_ino    = st.ino;
     d->d_off    = (i64)(e->offset + 1);
     d->d_reclen = (u16)reclen;
-    d->d_type   = (st.type == VFS_DIRECTORY) ? DT_DIR : DT_REG;
+    d->d_type   = st.type == VFS_DIRECTORY ? DT_DIR
+                  : st.type == VFS_CHARDEV ? DT_CHR
+                                           : DT_REG;
     kstrncpy(d->d_name, name, namelen + 1);
 
     written += reclen;

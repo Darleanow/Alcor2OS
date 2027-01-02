@@ -337,7 +337,7 @@ static i64 ram_unlink(void *fs_data, const char *path)
   ram_node_t *node = ram__resolve(path);
   if(!node)
     return -ENOENT;
-  if(node->open_count && node->type == VFS_FILE && !node->cops) {
+  if(node->open_count && node->type == VFS_FILE) {
     ram__detach(node);
     node->removed = true;
     return 0;
@@ -385,7 +385,7 @@ static i64 ram_truncate(fs_handle_t fh, u64 length)
 {
   ram_node_t *node = (ram_node_t *)fh;
   if(node->type != VFS_FILE)
-    return -EISDIR;
+    return node->cops ? -EINVAL : -EISDIR;
 
   if(length == 0) {
     if(node->data)
@@ -476,7 +476,7 @@ i64 ramfs_chardev_register(
   if(parent->type != VFS_DIRECTORY)
     return -ENOTDIR;
 
-  ram_node_t *node = ram__create_node(name, VFS_FILE);
+  ram_node_t *node = ram__create_node(name, VFS_CHARDEV);
   if(!node)
     return -ENOMEM;
   node->cops = ops;

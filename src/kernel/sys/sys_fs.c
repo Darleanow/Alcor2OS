@@ -48,6 +48,7 @@ struct stat_buf
 #define AT_FDCWD (-100)
 
 #define S_IFIFO  0010000
+#define S_IFCHR  0020000
 #define S_IFDIR  0040000
 #define S_IFREG  0100000
 #define S_IFLNK  0120000
@@ -89,6 +90,7 @@ static void fill_stat_buf(struct stat_buf *st, const vfs_stat_t *vst)
   st->st_nlink   = 1;
   st->st_mode    = (vst->type == VFS_DIRECTORY) ? (S_IFDIR | 0755)
                    : (vst->type == VFS_FIFO)    ? (S_IFIFO | 0666)
+                   : (vst->type == VFS_CHARDEV) ? (S_IFCHR | 0666)
                                                 : (S_IFREG | 0755);
   st->st_size    = (i64)vst->size;
   st->st_blksize = 4096;
@@ -147,12 +149,7 @@ kern_err_t sys_stat(u64 path, u64 statbuf, u64 a3, u64 a4, u64 a5, u64 a6)
   return 0;
 }
 
-/**
- * @brief Stat the open file descriptor @p fd into a POSIX @c stat buffer.
- *
- * FDs 0-2 (stdio) return synthetic character-device metadata since they have
- * no OFT entry in the default configuration.
- */
+/** @brief Stat the open file descriptor @p fd into a POSIX @c stat buffer. */
 kern_err_t sys_fstat(u64 fd, u64 statbuf, u64 a3, u64 a4, u64 a5, u64 a6)
 {
   (void)a3;
@@ -163,23 +160,12 @@ kern_err_t sys_fstat(u64 fd, u64 statbuf, u64 a3, u64 a4, u64 a5, u64 a6)
   if(!user_range_writable(statbuf, sizeof(struct stat_buf)))
     return -EFAULT;
 
-  struct stat_buf *st = (struct stat_buf *)statbuf;
-  if(fd <= 2) {
-    kzero(st, sizeof(*st));
-    st->st_dev     = 0x1000000000000000ULL | (u64)fd;
-    st->st_ino     = (u64)fd;
-    st->st_mode    = 0020000 | 0666;
-    st->st_blksize = 4096;
-    st->st_nlink   = 1;
-    return 0;
-  }
-
   vfs_stat_t vst;
   kern_err_t rc = vfs_fstat((i64)fd, &vst);
   if(rc < 0)
     return rc;
 
-  fill_stat_buf(st, &vst);
+  fill_stat_buf((struct stat_buf *)statbuf, &vst);
   return 0;
 }
 
@@ -495,20 +481,12 @@ kern_err_t sys_ftruncate(u64 fd, u64 length, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(fd <= 2)
-    return -EBADF;
-
-  i64 result = vfs_ftruncate((i64)fd, (i64)length);
-  return (result < 0) ? result : 0;
+  if((i64)length < 0)
+    return -EINVAL;
+  return vfs_ftruncate((i64)fd, length);
 }
 
-/**
- * @brief Read @p count bytes from @p fd at absolute @p offset without moving
- * the seek position.
- *
- * Saves and restores the OFT offset around the read; returns @c -ESPIPE if
- * the offset cannot be saved (e.g. pipe).
- */
+/** @brief Read at @p offset, the position of @p fd does not move. */
 kern_err_t sys_pread64(u64 fd, u64 buf, u64 count, u64 offset, u64 a5, u64 a6)
 {
   (void)a5;
@@ -516,22 +494,10 @@ kern_err_t sys_pread64(u64 fd, u64 buf, u64 count, u64 offset, u64 a5, u64 a6)
 
   if(!user_range_writable(buf, count))
     return -EFAULT;
-  i64 saved = vfs_seek((i64)fd, 0, SEEK_CUR);
-  if(saved < 0)
-    return saved;
-  vfs_seek((i64)fd, (i64)offset, SEEK_SET);
-  i64 result = vfs_read((i64)fd, (void *)buf, count);
-  vfs_seek((i64)fd, saved, SEEK_SET);
-  return result;
+  return vfs_pread((i64)fd, (void *)buf, count, (i64)offset);
 }
 
-/**
- * @brief Write @p count bytes to @p fd at absolute @p offset without moving the
- * seek position.
- *
- * Stdio fds (0-2) delegate to ::sys_write since they have no seekable OFT
- * entry.  For regular files, the OFT offset is saved and restored.
- */
+/** @brief Write at @p offset, the position of @p fd does not move. */
 kern_err_t sys_pwrite64(u64 fd, u64 buf, u64 count, u64 offset, u64 a5, u64 a6)
 {
   (void)a5;
@@ -539,16 +505,7 @@ kern_err_t sys_pwrite64(u64 fd, u64 buf, u64 count, u64 offset, u64 a5, u64 a6)
 
   if(!user_range_ok(buf, count))
     return -EFAULT;
-  if(fd <= 2)
-    return sys_write(fd, buf, count, 0, 0, 0);
-
-  i64 saved = vfs_seek((i64)fd, 0, SEEK_CUR);
-  if(saved < 0)
-    return saved;
-  vfs_seek((i64)fd, (i64)offset, SEEK_SET);
-  i64 result = vfs_write((i64)fd, (const void *)buf, count);
-  vfs_seek((i64)fd, saved, SEEK_SET);
-  return result;
+  return vfs_pwrite((i64)fd, (const void *)buf, count, (i64)offset);
 }
 
 /** @brief @c symlink - not implemented; returns @c -ENOSYS. */

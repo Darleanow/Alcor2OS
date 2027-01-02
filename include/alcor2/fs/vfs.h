@@ -42,6 +42,7 @@
 #define VFS_FILE      1 /**< Regular file. */
 #define VFS_DIRECTORY 2 /**< Directory. */
 #define VFS_FIFO      3 /**< Pipe / FIFO - returned by ::vfs_fstat on pipe fds. */
+#define VFS_CHARDEV   4 /**< Character device. */
 /** @} */
 
 /**
@@ -67,7 +68,7 @@ typedef struct vfs_file_ref vfs_file_ref_t;
 typedef struct
 {
   u64 size;     /**< File size in bytes; 0 for directories. */
-  u8  type;     /**< Node type: ::VFS_FILE, ::VFS_DIRECTORY, or ::VFS_FIFO. */
+  u8  type;     /**< Node type: ::VFS_FILE, ::VFS_DIRECTORY, ... */
   u64 created;  /**< Creation timestamp (driver-defined units). */
   u64 modified; /**< Last-modified timestamp (driver-defined units). */
   u64 dev;      /**< Device ID - mount index or a per-driver magic value. */
@@ -245,6 +246,7 @@ typedef struct
 /** @name Directory entry type codes (@c d_type field)
  * @{ */
 #define DT_UNKNOWN 0 /**< File type could not be determined. */
+#define DT_CHR     2 /**< Character device. */
 #define DT_DIR     4 /**< Directory. */
 #define DT_REG     8 /**< Regular file. */
 /** @} */
@@ -395,6 +397,14 @@ i64 vfs_read(i64 fd, void *buf, u64 count);
  *         end is closed returns @c -EPIPE.
  */
 i64 vfs_write(i64 fd, const void *buf, u64 count);
+
+/** @name Access at an offset
+ *
+ * The position of the file does not move. @c -ESPIPE on a pipe.
+ * @{ */
+i64 vfs_pread(i64 fd, void *buf, u64 count, i64 offset);
+i64 vfs_pwrite(i64 fd, const void *buf, u64 count, i64 offset);
+/** @} */
 
 /**
  * @brief Reposition the file offset of @p fd.

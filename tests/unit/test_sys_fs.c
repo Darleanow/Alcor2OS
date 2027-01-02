@@ -164,19 +164,21 @@ i64 vfs_dup2(i64 o, i64 n)
   (void)n;
   return g_vfs_dup2_ret;
 }
-i64 vfs_read(i64 fd, void *b, u64 n)
+static i64 g_offset;
+i64        vfs_pread(i64 fd, void *b, u64 n, i64 offset)
 {
   (void)fd;
   (void)b;
   (void)n;
-  return g_vfs_read_ret;
+  g_offset = offset;
+  return 4;
 }
-i64 vfs_write(i64 fd, const void *b, u64 n)
+i64 vfs_pwrite(i64 fd, const void *b, u64 n, i64 offset)
 {
   (void)fd;
   (void)b;
-  (void)n;
-  return g_vfs_write_ret;
+  g_offset = offset;
+  return (i64)n;
 }
 i64 vfs_seek(i64 fd, i64 off, i32 w)
 {
@@ -278,31 +280,6 @@ i64 vfs_install_fd(i32 idx)
   if(g_fd_fail_on > 0 && g_fd_install_count == g_fd_fail_on)
     return -ENFILE;
   return g_fd_seq++;
-}
-
-/* sys_io stubs referenced by sys_fs (pread64/pwrite64 via sys_read/sys_write)
- */
-kern_err_t sys_read(u64 fd, u64 buf, u64 count, u64 a4, u64 a5, u64 a6)
-{
-  (void)fd;
-  (void)buf;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-  if(!count)
-    return 0;
-  return (u64)g_vfs_read_ret;
-}
-kern_err_t sys_write(u64 fd, u64 buf, u64 count, u64 a4, u64 a5, u64 a6)
-{
-  (void)fd;
-  (void)buf;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-  if(!count)
-    return 0;
-  return (u64)g_vfs_write_ret;
 }
 
 #include "../../src/kernel/sys/sys_fs.c"
@@ -761,14 +738,6 @@ static void pread64_efault(void **state)
   assert_int_equal((i64)sys_pread64(3, (u64)buf, 8, 0, 0, 0), -EFAULT);
 }
 
-static void pread64_stdio_fd_reads_directly(void **state)
-{
-  (void)state;
-  char buf[8];
-  g_vfs_read_ret = 4;
-  assert_int_equal(sys_pread64(0, (u64)buf, 8, 0, 0, 0), 4);
-}
-
 /* sys_pwrite64 */
 static void pwrite64_efault(void **state)
 {
@@ -776,32 +745,6 @@ static void pwrite64_efault(void **state)
   g_user_range_ok = false;
   char buf[8];
   assert_int_equal((i64)sys_pwrite64(3, (u64)buf, 8, 0, 0, 0), -EFAULT);
-}
-
-static void pwrite64_stdio_fd_writes_directly(void **state)
-{
-  (void)state;
-  char buf[8]     = "hi";
-  g_vfs_write_ret = 2;
-  assert_int_equal(sys_pwrite64(1, (u64)buf, 2, 0, 0, 0), 2);
-}
-
-/* sys_pread64: regular fd saves/restores seek */
-static void pread64_regular_fd_saves_seek(void **state)
-{
-  (void)state;
-  char buf[8];
-  g_vfs_read_ret = 4;
-  assert_int_equal(sys_pread64(3, (u64)buf, 8, 100, 0, 0), 4);
-}
-
-/* sys_pwrite64: regular fd saves/restores seek */
-static void pwrite64_regular_fd_saves_seek(void **state)
-{
-  (void)state;
-  char buf[8]     = "hi";
-  g_vfs_write_ret = 2;
-  assert_int_equal(sys_pwrite64(3, (u64)buf, 2, 100, 0, 0), 2);
 }
 
 /* sys_stat: FIFO type in stat_buf */
@@ -994,24 +937,6 @@ static void pipe_no_pipe_obj_enomem(void **state)
   assert_int_equal((i64)sys_pipe((u64)fds, 0, 0, 0, 0, 0), -ENOMEM);
 }
 
-/* sys_pread64: seek fails -> propagated */
-static void pread64_seek_fail(void **state)
-{
-  (void)state;
-  char buf[8];
-  g_vfs_seek_ret = -EBADF; /* seek fails */
-  assert_int_equal((i64)sys_pread64(3, (u64)buf, 8, 100, 0, 0), -EBADF);
-}
-
-/* sys_pwrite64: seek fails -> propagated */
-static void pwrite64_seek_fail(void **state)
-{
-  (void)state;
-  char buf[8]    = "hi";
-  g_vfs_seek_ret = -EBADF;
-  assert_int_equal((i64)sys_pwrite64(3, (u64)buf, 2, 100, 0, 0), -EBADF);
-}
-
 #define SYS_AT_FDCWD (-100)
 
 /* sys_newfstatat: efault on bad pathname */
@@ -1036,13 +961,6 @@ static void newfstatat_relative_non_fdcwd_enosys2(void **state)
   assert_int_equal(
       (i64)sys_newfstatat(3, (u64)path, (u64)&st, 0, 0, 0), -ENOSYS
   );
-}
-
-/* sys_ftruncate: fd <= 2 -> EBADF */
-static void ftruncate_stdio_fd_ebadf(void **state)
-{
-  (void)state;
-  assert_int_equal((i64)sys_ftruncate(1, 0, 0, 0, 0, 0), -EBADF);
 }
 
 /* sys_readlink: bufsiz == 0 -> EINVAL */
@@ -1103,14 +1021,16 @@ static void sys_openat_efault_path(void **state)
   g_user_ptr_ok = true;
 }
 
-/* sys_fstat: fd <= 2 -> stdio stat (pipe-like) */
-static void fstat_stdio_fd_returns_chardev(void **state)
+static void fstat_reports_devices(void **state)
 {
   (void)state;
-  struct stat_buf st;
-  u64             ret = sys_fstat(1, (u64)&st, 0, 0, 0, 0);
-  assert_int_equal(ret, 0);
-  assert_int_equal(st.st_ino, 1);
+  struct stat_buf st  = {0};
+  g_vfs_stat_out.type = VFS_CHARDEV;
+  assert_int_equal(sys_fstat(1, (u64)&st, 0, 0, 0, 0), 0);
+  assert_int_equal(st.st_mode, S_IFCHR | 0666);
+  g_vfs_stat_out.type = VFS_FILE; /* redirected */
+  assert_int_equal(sys_fstat(1, (u64)&st, 0, 0, 0, 0), 0);
+  assert_int_equal(st.st_mode & 0170000, S_IFREG);
 }
 
 /* sys_fstat: vfs_fstat fails -> EBADF */
@@ -1176,6 +1096,17 @@ static void fcntl_errors(void **state)
   assert_int_equal(fcntl(-1ULL, F_GETFD, 0), -EBADF);
 }
 
+static void access_at_an_offset(void **state)
+{
+  (void)state;
+  char buf[8];
+  assert_int_equal(sys_pread64(0, (u64)buf, 8, 100, 0, 0), 4);
+  assert_int_equal(g_offset, 100);
+  assert_int_equal(sys_pwrite64(1, (u64)buf, 2, 50, 0, 0), 2);
+  assert_int_equal(g_offset, 50);
+  assert_int_equal(sys_ftruncate(3, -1ULL, 0, 0, 0, 0), -EINVAL);
+}
+
 int main(void)
 {
   const struct CMUnitTest tests[] = {
@@ -1230,11 +1161,7 @@ int main(void)
       cmocka_unit_test_setup(pipe_no_proc_returns_einval, setup),
       cmocka_unit_test_setup(pipe_success, setup),
       cmocka_unit_test_setup(pread64_efault, setup),
-      cmocka_unit_test_setup(pread64_stdio_fd_reads_directly, setup),
       cmocka_unit_test_setup(pwrite64_efault, setup),
-      cmocka_unit_test_setup(pwrite64_stdio_fd_writes_directly, setup),
-      cmocka_unit_test_setup(pread64_regular_fd_saves_seek, setup),
-      cmocka_unit_test_setup(pwrite64_regular_fd_saves_seek, setup),
       cmocka_unit_test_setup(stat_fifo_type_in_buf, setup),
       cmocka_unit_test_setup(stat_directory_mode_in_buf, setup),
       cmocka_unit_test_setup(access_proc_self_exe_no_path, setup),
@@ -1259,10 +1186,8 @@ int main(void)
       /* sys_pipe: pipe_alloc_obj fails -> ENOMEM */
       cmocka_unit_test_setup(pipe_no_pipe_obj_enomem, setup),
       /* sys_pread64: seek fails -> propagated */
-      cmocka_unit_test_setup(pread64_seek_fail, setup),
       /* sys_pwrite64: seek fails -> propagated */
-      cmocka_unit_test_setup(pwrite64_seek_fail, setup),
-      cmocka_unit_test_setup(fstat_stdio_fd_returns_chardev, setup),
+      cmocka_unit_test_setup(fstat_reports_devices, setup),
       cmocka_unit_test_setup(fstat_vfs_fail_ebadf, setup),
       cmocka_unit_test_setup(pipe_read_fd_fails_emfile, setup),
       cmocka_unit_test_setup(readlink_vfs_result_too_long, setup),
@@ -1270,7 +1195,6 @@ int main(void)
       cmocka_unit_test_setup(sys_openat_efault_path, setup),
       cmocka_unit_test_setup(newfstatat_efault_on_bad_pathname, setup),
       cmocka_unit_test_setup(newfstatat_relative_non_fdcwd_enosys2, setup),
-      cmocka_unit_test_setup(ftruncate_stdio_fd_ebadf, setup),
       cmocka_unit_test_setup(readlink_zero_bufsiz_einval, setup),
       cmocka_unit_test_setup(readlink_vfs_path_success_len, setup),
       cmocka_unit_test_setup(pipe_oft_alloc_fails_enfile, setup),
@@ -1278,6 +1202,7 @@ int main(void)
       cmocka_unit_test_setup(fcntl_duplicates, setup),
       cmocka_unit_test_setup(fcntl_flags, setup),
       cmocka_unit_test_setup(fcntl_errors, setup),
+      cmocka_unit_test_setup(access_at_an_offset, setup),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }
