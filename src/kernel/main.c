@@ -13,6 +13,7 @@
 #include <alcor2/arch/idt.h>
 #include <alcor2/arch/pic.h>
 #include <alcor2/arch/pit.h>
+#include <alcor2/arch/rtc.h>
 #include <alcor2/drivers/ata.h>
 #include <alcor2/drivers/console.h>
 #include <alcor2/drivers/dev_nodes.h>
@@ -167,6 +168,7 @@ static void init_interrupts(void)
 {
   pic_init();
   pit_init(PIT_TICK_HZ);
+  rtc_init();
   pit_enable_sched();
   console_print("PIC/PIT initialized.\n");
 

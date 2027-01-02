@@ -48,6 +48,12 @@ u64        pit_get_ns(void)
   return g_mono_ns;
 }
 
+static u64 g_boot_ns;
+u64        rtc_boot_ns(void)
+{
+  return g_boot_ns;
+}
+
 static proc_t *g_cur_proc = NULL;
 proc_t        *proc_current(void)
 {
@@ -135,6 +141,7 @@ static int setup(void **state)
 {
   (void)state;
   g_mono_ns  = 0;
+  g_boot_ns  = 0;
   g_space = 0;
   g_cur_proc = NULL;
   /* reset the futex queue between tests */
@@ -224,6 +231,35 @@ static void clock_gettime_null_returns_efault(void **state)
   (void)state;
   u64 ret = sys_clock_gettime(0, 0, 0, 0, 0, 0);
   assert_int_equal((i64)ret, -EFAULT);
+}
+
+static void only_the_realtime_clock_has_a_date(void **state)
+{
+  (void)state;
+  i64 ts[2];
+  g_boot_ns = 1000 * 1000000000ULL;
+  g_mono_ns = 2 * 1000000000ULL;
+  sys_clock_gettime(CLOCK_REALTIME, (u64)ts, 0, 0, 0, 0);
+  assert_int_equal(ts[0], 1002);
+  sys_clock_gettime(CLOCK_REALTIME_COARSE, (u64)ts, 0, 0, 0, 0);
+  assert_int_equal(ts[0], 1002);
+  sys_gettimeofday((u64)ts, 0, 0, 0, 0, 0);
+  assert_int_equal(ts[0], 1002);
+  sys_clock_gettime(1, (u64)ts, 0, 0, 0, 0);
+  assert_int_equal(ts[0], 2);
+  assert_int_equal(sys_clock_gettime(99, (u64)ts, 0, 0, 0, 0), -EINVAL);
+}
+
+static void futex_deadline_follows_its_clock(void **state)
+{
+  (void)state;
+  const u32 realtime = FUTEX_WAIT_BITSET | FUTEX_CLOCK_REALTIME;
+  g_boot_ns          = 1000;
+  g_mono_ns          = 50;
+  assert_int_equal(futex_deadline(FUTEX_WAIT | FUTEX_PRIVATE_FLAG, 7), 57);
+  assert_int_equal(futex_deadline(FUTEX_WAIT_BITSET, 1070), 1070);
+  assert_int_equal(futex_deadline(realtime, 1070), 70);
+  assert_int_equal(futex_deadline(realtime, 900), 0);
 }
 
 static void futex_wake_wakes_matching_slot(void **state)
@@ -714,6 +750,8 @@ int main(void)
       /* clock_gettime */
       cmocka_unit_test_setup(clock_gettime_fills_timespec, setup),
       cmocka_unit_test_setup(clock_gettime_null_returns_efault, setup),
+      cmocka_unit_test_setup(only_the_realtime_clock_has_a_date, setup),
+      cmocka_unit_test_setup(futex_deadline_follows_its_clock, setup),
       /* futex pure math */
       cmocka_unit_test_setup(futex_wake_wakes_matching_slot, setup),
       cmocka_unit_test_setup(futex_wake_respects_max, setup),

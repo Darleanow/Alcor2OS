@@ -4,6 +4,7 @@
  */
 
 #include <alcor2/arch/pit.h>
+#include <alcor2/arch/rtc.h>
 #include <alcor2/errno.h>
 #include <alcor2/kstdlib.h>
 #include <alcor2/mm/vmm.h>
@@ -44,7 +45,7 @@ kern_err_t sys_gettimeofday(u64 tv, u64, u64, u64, u64, u64)
     i64 tv_usec;
   }  *t = (void *)tv;
 
-  u64 ns     = pit_get_ns();
+  u64 ns     = rtc_boot_ns() + pit_get_ns();
   t->tv_sec  = (i64)(ns / 1000000000ULL);
   t->tv_usec = (i64)((ns % 1000000000ULL) / 1000ULL);
   return 0;
@@ -64,6 +65,7 @@ kern_err_t sys_gettimeofday(u64 tv, u64, u64, u64, u64, u64)
 #define FUTEX_CMP_REQUEUE_PI  12
 #define FUTEX_PRIVATE_FLAG    128
 #define FUTEX_CLOCK_REALTIME  256
+#define FUTEX_COMMAND(op)     ((op) & ~(FUTEX_PRIVATE_FLAG | FUTEX_CLOCK_REALTIME))
 
 #define FUTEX_QUEUE_LEN       256
 
@@ -115,7 +117,16 @@ void sys_futex_cancel_waiter(u64 tid)
       g_futex_q[i].waiter = NULL;
 }
 
-static kern_err_t futex_wait(u64 uaddr, u32 value, u64 timeout, bool absolute)
+/** @brief Date of pit_get_ns() when a wait ends, 0 if it is already over. */
+static u64 futex_deadline(u32 op, u64 timeout)
+{
+  if(FUTEX_COMMAND(op) == FUTEX_WAIT)
+    return pit_get_ns() + timeout;
+  u64 origin = op & FUTEX_CLOCK_REALTIME ? rtc_boot_ns() : 0;
+  return timeout > origin ? timeout - origin : 0;
+}
+
+static kern_err_t futex_wait(u64 uaddr, u32 value, u64 timeout, u32 op)
 {
   if(*(const volatile u32 *)uaddr != value)
     return -EAGAIN;
@@ -133,8 +144,7 @@ static kern_err_t futex_wait(u64 uaddr, u32 value, u64 timeout, bool absolute)
   if(timeout) {
     if(copy_user_timespec(timeout, &deadline) < 0)
       return -EFAULT;
-    if(!absolute)
-      deadline += pit_get_ns();
+    deadline = futex_deadline(op, deadline);
     if(deadline == 0)
       return -ETIMEDOUT;
   }
@@ -153,17 +163,14 @@ static kern_err_t futex_wait(u64 uaddr, u32 value, u64 timeout, bool absolute)
 
 kern_err_t sys_futex(u64 uaddr, u64 op, u64 val, u64 timeout, u64, u64 val3)
 {
-  u32 cmd = (u32)op & ~(FUTEX_PRIVATE_FLAG | FUTEX_CLOCK_REALTIME);
-
   if(!futex_address_ok(uaddr))
     return -EFAULT;
 
-  switch(cmd) {
+  switch(FUTEX_COMMAND((u32)op)) {
   case FUTEX_WAIT:
-    return futex_wait(uaddr, (u32)val, timeout, false);
   case FUTEX_WAIT_BITSET:
   case FUTEX_WAIT_REQUEUE_PI:
-    return futex_wait(uaddr, (u32)val, timeout, true);
+    return futex_wait(uaddr, (u32)val, timeout, (u32)op);
   case FUTEX_WAKE:
   case FUTEX_WAKE_BITSET:
     return (kern_err_t)futex_wake(uaddr, val);
@@ -181,17 +188,26 @@ kern_err_t sys_futex(u64 uaddr, u64 op, u64 val, u64 timeout, u64, u64 val3)
   }
 }
 
-kern_err_t sys_clock_gettime(u64, u64 tp, u64, u64, u64, u64)
+#define CLOCK_REALTIME        0
+#define CLOCK_REALTIME_COARSE 5
+#define CLOCK_BOOTTIME        7
+
+kern_err_t sys_clock_gettime(u64 clock, u64 tp, u64, u64, u64, u64)
 {
   struct
   {
     i64 s;
     i64 ns;
   } *ts = (void *)tp;
+  if(clock > CLOCK_BOOTTIME)
+    return -EINVAL;
   if(!user_range_writable(tp, sizeof(*ts)))
     return -EFAULT;
 
+  /* The other clocks count from the boot. */
   u64 ns = pit_get_ns();
+  if(clock == CLOCK_REALTIME || clock == CLOCK_REALTIME_COARSE)
+    ns += rtc_boot_ns();
   ts->s  = (i64)(ns / 1000000000ULL);
   ts->ns = (i64)(ns % 1000000000ULL);
   return 0;
