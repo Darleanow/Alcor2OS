@@ -37,14 +37,6 @@ const blockdev_t *g_default_dev;
  */
 #define EXT2_SB_SECTOR_COUNT 2u
 
-/**
- * @brief Default on-disk inode size for revision-0 ext2 volumes.
- *
- * Revision 0 has no @c s_inode_size field; the size is fixed at 128.
- * Revision >= 1 reads it from the superblock instead.
- */
-#define EXT2_REV0_INODE_SIZE 128u
-
 i64 vol_read_block(const ext2_volume_t *vol, u32 block, void *buf)
 {
   const u32 sectors_per_block = vol->block_size / EXT2_SECTOR_SIZE;
@@ -175,11 +167,31 @@ static i64 read_partition_superblock(
 }
 
 /**
+ * @brief Whether the driver can write this volume without damaging it.
+ *
+ * ext4 shares the magic number, its features tell it apart. An ext3 volume that
+ * was unmounted properly is also a valid ext2 one.
+ */
+static bool superblock_supported(const ext2_superblock_t *sb)
+{
+  if(sb->s_rev_level < 1 || sb->s_feature_incompat != EXT2_INCOMPAT_FILETYPE ||
+     (sb->s_feature_ro_compat & ~EXT2_RO_COMPAT_SUPPORTED))
+    return false;
+
+  u32 inode_size = sb->s_inode_size;
+  if(sb->s_log_block_size > 2)
+    return false;
+  u32 block_size = EXT2_MIN_BLOCK_SIZE << sb->s_log_block_size;
+  return inode_size >= sizeof(ext2_inode_t) && inode_size <= block_size &&
+         (inode_size & (inode_size - 1)) == 0 && sb->s_blocks_per_group > 0 &&
+         sb->s_blocks_per_group <= block_size * 8 &&
+         sb->s_inodes_per_group > 0 && sb->s_inodes_per_group <= block_size * 8;
+}
+
+/**
  * @brief Populate @p vol's cached fields from the on-disk superblock.
  *
- * Caches the derived counts (block size, inode size, group count). Revision 0
- * has no
- * @c s_inode_size, so the default @ref EXT2_REV0_INODE_SIZE is used.
+ * Caches the derived counts (block size, inode size, group count).
  *
  * @param vol            Volume to populate.
  * @param dev            Underlying block device.
@@ -196,8 +208,7 @@ static void populate_volume_from_sb(
   vol->block_size       = EXT2_MIN_BLOCK_SIZE << sb->s_log_block_size;
   vol->blocks_per_group = sb->s_blocks_per_group;
   vol->inodes_per_group = sb->s_inodes_per_group;
-  vol->inode_size =
-      (sb->s_rev_level >= 1) ? sb->s_inode_size : EXT2_REV0_INODE_SIZE;
+  vol->inode_size       = sb->s_inode_size;
   vol->inodes_count     = sb->s_inodes_count;
   vol->blocks_count     = sb->s_blocks_count;
   vol->first_data_block = sb->s_first_data_block;
@@ -263,6 +274,11 @@ ext2_volume_t *ext2_mount(const blockdev_t *dev, u32 partition_lba)
         ret == -EIO ? "[EXT2] Failed to read superblock\n"
                     : "[EXT2] Invalid magic number\n"
     );
+    return NULL;
+  }
+
+  if(!superblock_supported((const ext2_superblock_t *)sb_buf)) {
+    console_print("[EXT2] Unsupported features, is it ext4?\n");
     return NULL;
   }
 

@@ -11,7 +11,9 @@ set_policy("build.ccache", false) -- it breaks the paths of the coverage report
 -- unit/test_<name>.c. Most include the source they test, these link with it.
 local sources = {
     test_ext2_cache  = {"fs/ext2/cache.c"},
-    test_ext2_file   = {"lib/kstdlib.c"},
+    test_ext2_image  = {"fs/ext2/alloc.c", "fs/ext2/blockmap.c", "fs/ext2/cache.c", "fs/ext2/dir.c",
+                        "fs/ext2/dir_entry.c", "fs/ext2/file.c", "fs/ext2/inode.c", "fs/ext2/ops.c",
+                        "fs/ext2/path.c", "fs/ext2/super.c", "lib/kstdlib.c"},
     test_ext2_path   = {"lib/kstdlib.c"},
     test_ext2_super  = {"lib/kstdlib.c"},
     test_fb_console_terminal = {"kernel/drivers/fb_console/ansi.c", "kernel/drivers/fb_console/atlas.c",

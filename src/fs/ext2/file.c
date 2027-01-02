@@ -16,6 +16,9 @@
 #include <alcor2/types.h>
 #include <fs/ext2/internal.h>
 
+/** @brief Largest file: the upper half of the size is not handled. */
+#define EXT2_SIZE_MAX 0xFFFFFFFFu
+
 /** @brief Open-file pool. */
 ext2_file_t g_files[EXT2_MAX_FILES];
 
@@ -382,19 +385,6 @@ static i64 write_one_chunk(
 }
 
 /**
- * @brief Write @p count bytes to @p file at byte @p offset.
- *
- * Pwrite-style (see @ref ext2_read for the rationale). Allocates new
- * blocks lazily via @ref alloc_file_block as the write crosses block
- * boundaries; writes past EOF extend the file and update @c i_size.
- *
- * @param file    Open file handle.
- * @param buf     Source buffer.
- * @param count   Bytes to write.
- * @param offset  Byte offset within the file.
- * @return Bytes written, or negative errno on error.
- */
-/**
  * @brief Drive the write loop with a pre-allocated block buffer.
  *
  * Companion to @ref read_with_buffers; same partial-write-on-error rule.
@@ -432,6 +422,8 @@ i64 ext2_write(ext2_file_t *file, const void *buf, u64 count, u64 offset)
     return -EINVAL;
   if(count == 0)
     return 0;
+  if(count > EXT2_SIZE_MAX || offset > EXT2_SIZE_MAX - count)
+    return -EFBIG;
 
   ext2_volume_t *vol           = file->vol;
   u32            preferred_grp = (file->inode_num - 1) / vol->inodes_per_group;
@@ -443,8 +435,8 @@ i64 ext2_write(ext2_file_t *file, const void *buf, u64 count, u64 offset)
       write_with_buffer(file, buf, count, offset, block_buf, preferred_grp);
 
   cache_put_block(block_buf);
-  if(file->dirty)
-    write_inode(vol, file->inode_num, &file->inode);
+  if(file->dirty && write_inode(vol, file->inode_num, &file->inode) < 0)
+    return -EIO;
   return ret;
 }
 
@@ -512,8 +504,11 @@ ext2_file_t *ext2_create(ext2_volume_t *vol, const char *path)
     return NULL;
   u32          existing_ino;
   ext2_inode_t existing_inode;
-  if(resolve_path(vol, path, &existing_ino, &existing_inode) == 0)
+  i64          ret = resolve_path(vol, path, &existing_ino, &existing_inode);
+  if(ret == 0)
     return ext2_open(vol, path);
+  if(ret != -ENOENT)
+    return NULL;
 
   ext2_file_t *file = claim_free_file_slot();
   if(!file)
@@ -541,6 +536,27 @@ ext2_file_t *ext2_create(ext2_volume_t *vol, const char *path)
   return file;
 }
 
+/** @brief Clear the block that holds byte @p size, from there to its end. */
+static i64 zero_block_tail(const ext2_file_t *file, u32 size)
+{
+  const ext2_volume_t *vol    = file->vol;
+  u32                  offset = size % vol->block_size;
+  u32                  block =
+      offset ? get_block_num(vol, &file->inode, size / vol->block_size) : 0;
+  if(block == 0)
+    return 0;
+  u8 *buf = cache_get_block(vol->block_size);
+  if(!buf)
+    return -ENOMEM;
+  i64 ret = vol_read_block(vol, block, buf);
+  if(ret >= 0) {
+    kzero(buf + offset, vol->block_size - offset);
+    ret = vol_write_block(vol, block, buf);
+  }
+  cache_put_block(buf);
+  return ret < 0 ? -EIO : 0;
+}
+
 /* Growing leaves a hole, which ext2_read returns as zeros. */
 i64 ext2_truncate(ext2_file_t *file, u64 length)
 {
@@ -549,9 +565,16 @@ i64 ext2_truncate(ext2_file_t *file, u64 length)
 
   ext2_volume_t *vol = file->vol;
 
-  if(length == 0) {
-    /* Free all data blocks. */
-    free_inode_blocks(vol, &file->inode);
+  if(length > EXT2_SIZE_MAX)
+    return -EFBIG;
+  if(length < file->inode.i_size) {
+    i64 ret = zero_block_tail(file, (u32)length);
+    if(ret < 0)
+      return ret;
+    free_blocks_from(
+        vol, &file->inode,
+        (u32)((length + vol->block_size - 1) / vol->block_size)
+    );
   }
 
   file->inode.i_size = (u32)length;

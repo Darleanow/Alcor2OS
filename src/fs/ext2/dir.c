@@ -80,7 +80,7 @@ i64 ext2_readdir(ext2_file_t *dir, u64 index, ext2_entry_t *entry)
       return -EIO;
     }
     const ext2_dirent_t *de = (const ext2_dirent_t *)(block_buf + block_offset);
-    if(de->rec_len == 0) {
+    if(!dirent_valid(block_buf, block_size, block_offset)) {
       pos = (file_block + 1) * block_size;
       continue;
     }
@@ -206,8 +206,9 @@ static i64 mkdir_validate_target(
 {
   u32          existing_ino;
   ext2_inode_t existing_inode;
-  if(resolve_path(vol, path, &existing_ino, &existing_inode) == 0)
-    return -EEXIST;
+  i64          ret = resolve_link(vol, path, &existing_ino, &existing_inode);
+  if(ret != -ENOENT)
+    return ret < 0 ? ret : -EEXIST;
 
   char parent_path[VFS_PATH_MAX];
   path_split(path, parent_path, out_name);
@@ -290,6 +291,33 @@ i64 ext2_mkdir(ext2_volume_t *vol, const char *path)
 }
 
 /**
+ * @brief Drop one link, freeing the inode if it was the last.
+ *
+ * If a handle is still open, @ref ext2_close frees it instead.
+ */
+void drop_inode_link(ext2_volume_t *vol, u32 ino, ext2_inode_t *inode)
+{
+  inode->i_links_count--;
+
+  bool in_use = inode->i_links_count > 0;
+  for(int i = 0; i < EXT2_MAX_FILES && !in_use; i++) {
+    in_use = g_files[i].in_use && g_files[i].vol == vol &&
+             g_files[i].inode_num == ino;
+  }
+  if(in_use) {
+    write_inode(vol, ino, inode);
+    return;
+  }
+
+  /* Fast symlinks store their target in i_block[], not block numbers. */
+  bool fast_symlink =
+      (inode->i_mode & EXT2_S_IFMT) == EXT2_S_IFLNK && inode->i_blocks == 0;
+  if(!fast_symlink)
+    free_inode_blocks(vol, inode);
+  free_inode(vol, ino, false);
+}
+
+/**
  * @brief Remove a file from an ext2 volume.
  *
  * Decrements the link count; frees blocks/inode only when it reaches zero (hard
@@ -306,8 +334,9 @@ i64 ext2_unlink(ext2_volume_t *vol, const char *path)
 
   u32          file_ino;
   ext2_inode_t file_inode;
-  if(resolve_path(vol, path, &file_ino, &file_inode) < 0)
-    return -ENOENT;
+  i64          ret = resolve_link(vol, path, &file_ino, &file_inode);
+  if(ret < 0)
+    return ret;
   if((file_inode.i_mode & EXT2_S_IFMT) == EXT2_S_IFDIR)
     return -EISDIR;
 
@@ -322,25 +351,7 @@ i64 ext2_unlink(ext2_volume_t *vol, const char *path)
   if(dir_remove_entry(vol, &parent_inode, filename) < 0)
     return -EIO;
 
-  file_inode.i_links_count--;
-  if(file_inode.i_links_count == 0) {
-    bool is_open = false;
-    for(int i = 0; i < EXT2_MAX_FILES; i++) {
-      if(g_files[i].in_use && g_files[i].vol == vol &&
-         g_files[i].inode_num == file_ino) {
-        is_open = true;
-        break;
-      }
-    }
-    if(!is_open) {
-      free_inode_blocks(vol, &file_inode);
-      free_inode(vol, file_ino, false);
-    } else {
-      write_inode(vol, file_ino, &file_inode);
-    }
-  } else {
-    write_inode(vol, file_ino, &file_inode);
-  }
+  drop_inode_link(vol, file_ino, &file_inode);
   flush_metadata(vol);
   return 0;
 }
@@ -354,8 +365,9 @@ i64 ext2_rmdir(ext2_volume_t *vol, const char *path)
 
   u32          dir_ino;
   ext2_inode_t dir_inode;
-  if(resolve_path(vol, path, &dir_ino, &dir_inode) < 0)
-    return -ENOENT;
+  i64          ret = resolve_link(vol, path, &dir_ino, &dir_inode);
+  if(ret < 0)
+    return ret;
   if((dir_inode.i_mode & EXT2_S_IFMT) != EXT2_S_IFDIR)
     return -ENOTDIR;
   if(!dir_is_empty(vol, &dir_inode))

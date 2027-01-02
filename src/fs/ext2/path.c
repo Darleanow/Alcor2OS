@@ -26,15 +26,6 @@
 #define EXT2_FAST_SYMLINK_MAX 60u
 
 /**
- * @brief Spare bytes reserved when growing @c base_for_link in
- *        @ref follow_symlink_step.
- *
- * The dummy filename appended before @ref build_symlink_path is "/X\0" (3
- * bytes).
- */
-#define SYMLINK_BASE_RESERVE_BYTES 8u
-
-/**
  * @brief Read the target of a symlink inode into a buffer.
  *
  * Handles both fast symlinks (target <= @ref EXT2_FAST_SYMLINK_MAX bytes,
@@ -72,227 +63,108 @@ static i64 read_symlink_target(
   return 0;
 }
 
-/**
- * @brief Build a resolved path from a base path and a (possibly relative)
- *        symlink target.
- *
- * If @p target is absolute it is used directly. If relative, it is joined
- * to the directory part of @p base (i.e. everything up to and including
- * the last '/').
- *
- * @param base    Path that contained the symlink (relative to mount root).
- * @param target  Symlink target as read from the inode.
- * @param out     Output buffer.
- * @param outsz   Output buffer size.
- */
-static void build_symlink_path(
-    const char *base, const char *target, char *out, u32 outsz
-)
-{
-  if(target[0] == '/') {
-    kstrncpy(out, target, outsz);
-    return;
-  }
-
-  u32 last_slash = 0;
-  for(u32 i = 0; base[i]; i++) {
-    if(base[i] == '/')
-      last_slash = i + 1;
-  }
-
-  if(last_slash >= outsz) {
-    kstrncpy(out, target, outsz);
-    return;
-  }
-
-  kmemcpy(out, base, last_slash);
-  kstrncpy(out + last_slash, target, outsz - last_slash);
-}
-
-/**
- * @brief Maximum symlink chase depth before declaring @c -ELOOP.
- *
- * Bounds the recursion of @ref resolve_path_depth on a symlink cycle.
- */
+/** @brief Links followed in one path before it counts as a loop. */
 #define SYMLINK_MAX_FOLLOW 8
 
-/**
- * @brief Advance @p *p past one path component into @p component.
- *
- * Skips leading slashes, then copies non-slash bytes (capped to
- * @ref EXT2_NAME_MAX) into @p component and NUL-terminates. Used as the
- * tokenizer for the path-walk loop.
- *
- * @param p          In/out pointer into the path; advanced past the
- *                   component on success.
- * @param component  Output buffer of @c EXT2_NAME_MAX+1 bytes.
- * @return @c true on success, @c false at end of path.
- */
-static bool parse_path_component(const char **p, char *component)
+/** @brief State of a path walk, too large for the kernel stack. */
+typedef struct
+{
+  char rest[VFS_PATH_MAX];      /**< Part of the path left to walk. */
+  char target[VFS_PATH_MAX];    /**< Target of the last link, then the rest. */
+  char name[EXT2_NAME_MAX + 1]; /**< Current component. */
+} path_walk_t;
+
+/** @brief Copy the next component of @p *p to @p name and skip it.
+ * @return Its length, 0 at the end, or -ENAMETOOLONG. */
+static i64 next_component(const char **p, char *name)
 {
   while(**p == '/')
     (*p)++;
-  if(**p == '\0')
-    return false;
-
-  u32 i = 0;
-  while(**p && **p != '/' && i < EXT2_NAME_MAX) {
-    component[i++] = **p;
+  u32 len = 0;
+  for(; **p && **p != '/'; (*p)++) {
+    if(len == EXT2_NAME_MAX)
+      return -ENAMETOOLONG;
+    name[len++] = **p;
+  }
+  name[len] = '\0';
+  while(**p == '/')
     (*p)++;
-  }
-  component[i] = '\0';
-  return true;
-}
-
-/* Forward decl - @ref follow_symlink_step recurses through resolve_path_depth.
- */
-static i64 resolve_path_depth(
-    const ext2_volume_t *vol, const char *path, u32 *out_ino,
-    ext2_inode_t *out_inode, int follow_depth
-);
-
-/**
- * @brief Reparent a path through a symlink and recurse.
- *
- * Builds @c "<dir-of-symlink>/<target>/<rest-of-original>" and feeds it back
- * into @ref resolve_path_depth with the depth counter bumped.
- *
- * @param vol           Volume.
- * @param work          Original path being walked.
- * @param p             Current position in @p work (start of post-symlink
- * remainder).
- * @param link_inode    Inode of the symlink just hit.
- * @param component     Name of the symlink component within @p work.
- * @param out_ino       Output inode number.
- * @param out_inode     Output inode struct.
- * @param follow_depth  Current chase depth.
- * @return Result of the recursive resolve.
- */
-static i64 follow_symlink_step(
-    const ext2_volume_t *vol, const char *work, const char *p,
-    const ext2_inode_t *link_inode, const char *component, u32 *out_ino,
-    ext2_inode_t *out_inode, int follow_depth
-)
-{
-  char target[VFS_PATH_MAX];
-  if(read_symlink_target(vol, link_inode, target, sizeof(target)) < 0)
-    return -EIO;
-
-  u32         comp_offset = (u32)(p - work) - kstrlen(component);
-  const char *rest        = p;
-
-  char        followed[VFS_PATH_MAX];
-  char        base_for_link[VFS_PATH_MAX];
-  kstrncpy(
-      base_for_link, work,
-      comp_offset < VFS_PATH_MAX ? comp_offset : VFS_PATH_MAX
-  );
-  if(comp_offset < VFS_PATH_MAX)
-    base_for_link[comp_offset] = '\0';
-
-  u32 bl = kstrlen(base_for_link);
-  if(bl + SYMLINK_BASE_RESERVE_BYTES < VFS_PATH_MAX) {
-    base_for_link[bl]     = '/';
-    base_for_link[bl + 1] = 'X';
-    base_for_link[bl + 2] = '\0';
-  }
-  build_symlink_path(base_for_link, target, followed, VFS_PATH_MAX);
-
-  if(*rest) {
-    u32 flen = kstrlen(followed);
-    if(flen + 1 + kstrlen(rest) < VFS_PATH_MAX) {
-      followed[flen] = '/';
-      kstrncpy(followed + flen + 1, rest, VFS_PATH_MAX - flen - 1);
-    }
-  }
-  return resolve_path_depth(
-      vol, followed, out_ino, out_inode, follow_depth + 1
-  );
+  return len;
 }
 
 /**
- * @brief Look up @p component inside @p current_inode and advance the
- *        cursor to the resolved inode.
+ * @brief Walk @p path from the root of the volume.
  *
- * @param vol            Volume.
- * @param current_ino    In/out inode number; updated to the resolved entry.
- * @param current_inode  In/out inode struct; updated to the resolved entry.
- * @param component      Name to look up.
- * @return 0 on success, -ENOTDIR if @p current_inode isn't a directory,
- *         -ENOENT if @p component is absent, -EIO on read failure.
+ * A link replaces the walked part of the path with its target, and the walk
+ * goes on from the directory that holds the link.
+ *
+ * @param follow_last  Whether a link at the end of the path is followed.
  */
-static i64 walk_one_component(
-    const ext2_volume_t *vol, u32 *current_ino, ext2_inode_t *current_inode,
-    const char *component
+static i64 walk_path(
+    const ext2_volume_t *vol, const char *path, bool follow_last,
+    path_walk_t *walk, u32 *ino, ext2_inode_t *inode
 )
 {
-  if((current_inode->i_mode & EXT2_S_IFMT) != EXT2_S_IFDIR)
-    return -ENOTDIR;
-  u32 entry_ino;
-  u8  entry_type;
-  if(dir_find_entry(vol, current_inode, component, &entry_ino, &entry_type) < 0)
-    return -ENOENT;
-  *current_ino = entry_ino;
-  if(read_inode(vol, *current_ino, current_inode) < 0)
-    return -EIO;
-  return 0;
-}
+  if(kstrlen(path) >= VFS_PATH_MAX)
+    return -ENAMETOOLONG;
+  kstrncpy(walk->rest, path, VFS_PATH_MAX);
 
-/**
- * @brief Resolve a path to an inode, following symlinks.
- *
- * Owns the path-walk state (current inode, position in @c work) and
- * delegates the per-step work to @ref parse_path_component, @ref
- * walk_one_component, and @ref follow_symlink_step.
- *
- * @param vol          Volume.
- * @param path         Path to resolve (relative to volume root).
- * @param out_ino      Output inode number.
- * @param out_inode    Output inode structure.
- * @param follow_depth Current symlink-follow depth (prevents loops).
- * @return 0 on success, negative errno on error.
- */
-static i64 resolve_path_depth(
-    const ext2_volume_t *vol, const char *path, u32 *out_ino,
-    ext2_inode_t *out_inode, int follow_depth
-)
-{
-  if(follow_depth > SYMLINK_MAX_FOLLOW)
-    return -ELOOP;
+  const char *p     = walk->rest;
+  int         links = 0;
+  *ino              = EXT2_ROOT_INODE;
+  i64 ret           = read_inode(vol, *ino, inode);
+  while(ret == 0) {
+    i64 len = next_component(&p, walk->name);
+    if(len <= 0)
+      return len;
+    if((inode->i_mode & EXT2_S_IFMT) != EXT2_S_IFDIR)
+      return -ENOTDIR;
 
-  u32          current_ino = EXT2_ROOT_INODE;
-  ext2_inode_t current_inode;
-  if(read_inode(vol, current_ino, &current_inode) < 0)
-    return -EIO;
-
-  if(path[0] == '/')
-    path++;
-  if(path[0] == '\0') {
-    *out_ino   = current_ino;
-    *out_inode = current_inode;
-    return 0;
-  }
-
-  char work[VFS_PATH_MAX];
-  kstrncpy(work, path, VFS_PATH_MAX);
-  const char *p = work;
-  char        component[EXT2_NAME_MAX + 1];
-
-  while(parse_path_component(&p, component)) {
-    i64 ret = walk_one_component(vol, &current_ino, &current_inode, component);
+    u32          next_ino;
+    u8           type;
+    ext2_inode_t next;
+    ret = dir_find_entry(vol, inode, walk->name, &next_ino, &type);
+    if(ret == 0)
+      ret = read_inode(vol, next_ino, &next);
     if(ret < 0)
       return ret;
 
-    if((current_inode.i_mode & EXT2_S_IFMT) == EXT2_S_IFLNK)
-      return follow_symlink_step(
-          vol, work, p, &current_inode, component, out_ino, out_inode,
-          follow_depth
-      );
-  }
+    if((next.i_mode & EXT2_S_IFMT) != EXT2_S_IFLNK || (!follow_last && !*p)) {
+      *ino   = next_ino;
+      *inode = next;
+      continue;
+    }
 
-  *out_ino   = current_ino;
-  *out_inode = current_inode;
-  return 0;
+    if(++links > SYMLINK_MAX_FOLLOW)
+      return -ELOOP;
+    ret = read_symlink_target(vol, &next, walk->target, VFS_PATH_MAX);
+    if(ret < 0)
+      return ret;
+    if(kstrlen(walk->target) + 1 + kstrlen(p) >= VFS_PATH_MAX)
+      return -ENAMETOOLONG;
+    kstrlcat(walk->target, "/", VFS_PATH_MAX);
+    kstrlcat(walk->target, p, VFS_PATH_MAX);
+    kstrncpy(walk->rest, walk->target, VFS_PATH_MAX);
+    p = walk->rest;
+    if(*p == '/') {
+      *ino = EXT2_ROOT_INODE;
+      ret  = read_inode(vol, *ino, inode);
+    }
+  }
+  return ret;
+}
+
+static i64 resolve(
+    const ext2_volume_t *vol, const char *path, bool follow_last, u32 *out_ino,
+    ext2_inode_t *out_inode
+)
+{
+  path_walk_t *walk = kmalloc(sizeof(*walk));
+  if(!walk)
+    return -ENOMEM;
+  i64 ret = walk_path(vol, path, follow_last, walk, out_ino, out_inode);
+  kfree(walk);
+  return ret;
 }
 
 i64 resolve_path(
@@ -300,7 +172,15 @@ i64 resolve_path(
     ext2_inode_t *out_inode
 )
 {
-  return resolve_path_depth(vol, path, out_ino, out_inode, 0);
+  return resolve(vol, path, true, out_ino, out_inode);
+}
+
+i64 resolve_link(
+    const ext2_volume_t *vol, const char *path, u32 *out_ino,
+    ext2_inode_t *out_inode
+)
+{
+  return resolve(vol, path, false, out_ino, out_inode);
 }
 
 void path_split(const char *path, char *parent, char *name)
@@ -317,13 +197,13 @@ void path_split(const char *path, char *parent, char *name)
     parent[0] = '/';
     parent[1] = '\0';
     if(path[0] == '/')
-      kstrncpy(name, path + 1, EXT2_NAME_MAX);
+      kstrncpy(name, path + 1, EXT2_NAME_MAX + 1);
     else
-      kstrncpy(name, path, EXT2_NAME_MAX);
+      kstrncpy(name, path, EXT2_NAME_MAX + 1);
   } else {
     kmemcpy(parent, path, (u64)last_slash);
     parent[last_slash] = '\0';
-    kstrncpy(name, path + last_slash + 1, EXT2_NAME_MAX);
+    kstrncpy(name, path + last_slash + 1, EXT2_NAME_MAX + 1);
   }
 }
 
@@ -359,26 +239,6 @@ static u8 mode_to_file_type(u16 mode)
   }
 }
 
-/**
- * @brief Copy the basename of @p path into @p name.
- *
- * @param path  Full path.
- * @param name  Output buffer of @c EXT2_NAME_MAX+1 bytes.
- */
-static void extract_basename(const char *path, char *name)
-{
-  u32 len        = kstrlen(path);
-  i32 last_slash = -1;
-  for(u32 i = 0; i < len; i++) {
-    if(path[i] == '/')
-      last_slash = (i32)i;
-  }
-  if(last_slash == -1 || (u32)(last_slash + 1) >= len)
-    kstrncpy(name, path, EXT2_NAME_MAX);
-  else
-    kstrncpy(name, path + last_slash + 1, EXT2_NAME_MAX);
-}
-
 i64 ext2_stat(const ext2_volume_t *vol, const char *path, ext2_entry_t *entry)
 {
   if(!vol || !vol->mounted || !path || !entry)
@@ -386,17 +246,18 @@ i64 ext2_stat(const ext2_volume_t *vol, const char *path, ext2_entry_t *entry)
 
   u32          ino;
   ext2_inode_t inode;
-  if(resolve_path(vol, path, &ino, &inode) < 0)
-    return -ENOENT;
+  i64          ret = resolve_path(vol, path, &ino, &inode);
+  if(ret < 0)
+    return ret;
 
-  extract_basename(path, entry->name);
+  const char *slash = kstrrchr(path, '/');
+  kstrncpy(entry->name, slash ? slash + 1 : path, sizeof(entry->name));
   entry->inode     = ino;
   entry->size      = inode.i_size;
   entry->file_type = mode_to_file_type(inode.i_mode);
   return 0;
 }
 
-/* Resolves the directory, not the link itself: that would follow it. */
 i64 ext2_readlink(
     const ext2_volume_t *vol, const char *path, char *buf, u64 cap
 )
@@ -404,37 +265,20 @@ i64 ext2_readlink(
   if(!vol || !vol->mounted || !path || !buf || cap == 0)
     return -EINVAL;
 
-  char parent_path[VFS_PATH_MAX];
-  char filename[EXT2_NAME_MAX + 1];
-  path_split(path, parent_path, filename);
-  if(filename[0] == '\0')
-    return -EINVAL;
-
-  u32          parent_ino;
-  ext2_inode_t parent_inode;
-  if(resolve_path(vol, parent_path, &parent_ino, &parent_inode) < 0)
-    return -ENOENT;
-  if((parent_inode.i_mode & EXT2_S_IFMT) != EXT2_S_IFDIR)
-    return -ENOTDIR;
-
-  u32 entry_ino;
-  u8  entry_type;
-  if(dir_find_entry(vol, &parent_inode, filename, &entry_ino, &entry_type) < 0)
-    return -ENOENT;
-
+  u32          ino;
   ext2_inode_t inode;
-  if(read_inode(vol, entry_ino, &inode) < 0)
-    return -EIO;
+  i64          ret = resolve_link(vol, path, &ino, &inode);
+  if(ret < 0)
+    return ret;
   if((inode.i_mode & EXT2_S_IFMT) != EXT2_S_IFLNK)
     return -EINVAL;
 
   char target[VFS_PATH_MAX];
-  if(read_symlink_target(vol, &inode, target, sizeof(target)) < 0)
-    return -EIO;
-
-  u64 n = (u64)inode.i_size;
-  if(n >= cap)
+  ret = read_symlink_target(vol, &inode, target, sizeof(target));
+  if(ret < 0)
+    return ret;
+  if(inode.i_size >= cap)
     return -ENAMETOOLONG;
-  kmemcpy(buf, target, n);
-  return (i64)n;
+  kmemcpy(buf, target, inode.i_size);
+  return inode.i_size;
 }

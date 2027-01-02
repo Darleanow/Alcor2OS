@@ -151,18 +151,20 @@ u32 alloc_file_block(
 );
 
 /**
- * @brief Free every block referenced by @p inode, including indirect blocks
- *        themselves.
+ * @brief Free the blocks of @p inode from @p first_block of the file onwards.
  *
- * Walks direct + indirect ranges, calling @ref free_block on each. Resets
- * @p inode 's block array and size/blocks counters so the caller can persist
- * the truncated inode.
- *
- * @param vol    Source volume.
- * @param inode  File inode; mutated in place.
- * @return 0 on success, negative errno on I/O failure.
+ * The caller writes the inode.
  */
-i64 free_inode_blocks(ext2_volume_t *vol, ext2_inode_t *inode);
+void free_blocks_from(ext2_volume_t *vol, ext2_inode_t *inode, u32 first_block);
+
+/** @brief Free every block of @p inode. The caller writes the inode. */
+static inline void free_inode_blocks(ext2_volume_t *vol, ext2_inode_t *inode)
+{
+  free_blocks_from(vol, inode, 0);
+}
+
+/** @brief Whether the entry at @p off of a directory block is well formed. */
+bool dirent_valid(const u8 *block, u32 block_size, u32 off);
 
 /**
  * @brief Resolve a full path to an inode number + inode struct.
@@ -179,6 +181,22 @@ i64 resolve_path(
     const ext2_volume_t *vol, const char *path, u32 *out_ino,
     ext2_inode_t *out_inode
 );
+
+/**
+ * @brief Like @ref resolve_path, but a link at the end of the path is the
+ *        result instead of what it points to.
+ */
+i64 resolve_link(
+    const ext2_volume_t *vol, const char *path, u32 *out_ino,
+    ext2_inode_t *out_inode
+);
+
+/**
+ * @brief Drop one link from a non-directory inode, freeing it if unused.
+ *
+ * The caller flushes the metadata.
+ */
+void drop_inode_link(ext2_volume_t *vol, u32 ino, ext2_inode_t *inode);
 
 /**
  * @brief Split a path into its parent and final component.

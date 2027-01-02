@@ -213,7 +213,12 @@ i64 free_inode(ext2_volume_t *vol, u32 ino, bool is_dir)
   u32                bit   = (ino - 1) % vol->inodes_per_group;
   ext2_group_desc_t *gd    = &vol->groups[group];
 
-  u8                *bitmap = kmalloc(vol->block_size);
+  /* A remaining link count would make it look lost to e2fsck. */
+  const ext2_inode_t empty = {0};
+  if(write_inode(vol, ino, &empty) < 0)
+    return -EIO;
+
+  u8 *bitmap = kmalloc(vol->block_size);
   if(!bitmap)
     return -ENOMEM;
 

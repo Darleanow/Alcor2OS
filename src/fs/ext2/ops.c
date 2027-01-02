@@ -148,10 +148,10 @@ static i64 ext2_ops_stat(const void *fs_data, const char *path, vfs_stat_t *st)
   ext2_entry_t entry;
   i64          ret = ext2_stat(fs_data, path, &entry);
   if(ret == 0) {
+    kzero(st, sizeof(*st));
     st->size = entry.size;
     st->type = (entry.file_type == EXT2_FT_DIR) ? VFS_DIRECTORY : VFS_FILE;
     st->ino  = entry.inode;
-    st->dev  = 0;
   }
   return ret;
 }

@@ -36,11 +36,21 @@ static inline u32 dirent_aligned_len(u32 name_len)
          ~(EXT2_DIRENT_ALIGN - 1u);
 }
 
+bool dirent_valid(const u8 *block, u32 block_size, u32 off)
+{
+  if(off + sizeof(ext2_dirent_t) > block_size)
+    return false;
+  const ext2_dirent_t *de = (const ext2_dirent_t *)(block + off);
+  return de->rec_len >= dirent_aligned_len(de->name_len) &&
+         de->rec_len % EXT2_DIRENT_ALIGN == 0 &&
+         off + de->rec_len <= block_size;
+}
+
 /**
  * @brief Locate the dirent named @p name inside a single block buffer.
  *
- * Returns a mutable pointer for the remove path. Stops at the first zero @c
- * rec_len which marks "no more dirents in this block".
+ * Returns a mutable pointer for the remove path. Stops at the first
+ * malformed entry.
  *
  * @param block_buf  Loaded block contents.
  * @param block_size Block size in bytes.
@@ -55,7 +65,7 @@ static ext2_dirent_t *dir_block_find_name(
   u32 off = 0;
   while(off < block_size) {
     ext2_dirent_t *de = (ext2_dirent_t *)(block_buf + off);
-    if(de->rec_len == 0)
+    if(!dirent_valid(block_buf, block_size, off))
       return NULL;
     if(de->inode != 0 && de->name_len == name_len &&
        kstrncmp(de->name, name, name_len) == 0)
@@ -86,7 +96,7 @@ static bool dir_block_remove_name(
   ext2_dirent_t *prev = NULL;
   while(off < block_size) {
     ext2_dirent_t *de = (ext2_dirent_t *)(block_buf + off);
-    if(de->rec_len == 0)
+    if(!dirent_valid(block_buf, block_size, off))
       return false;
     if(de->inode != 0 && de->name_len == name_len &&
        kstrncmp(de->name, name, name_len) == 0) {
@@ -117,7 +127,7 @@ static u32 dir_block_count_entries(const u8 *block_buf, u32 block_size)
   u32 off   = 0;
   while(off < block_size) {
     const ext2_dirent_t *de = (const ext2_dirent_t *)(block_buf + off);
-    if(de->rec_len == 0)
+    if(!dirent_valid(block_buf, block_size, off))
       break;
     if(de->inode != 0) {
       bool is_dot = (de->name_len == 1 && de->name[0] == '.');
@@ -157,13 +167,14 @@ static bool dir_block_try_insert(
   u32 off    = 0;
   while(off < block_size) {
     ext2_dirent_t *de = (ext2_dirent_t *)(block_buf + off);
-    if(de->rec_len == 0)
+    if(!dirent_valid(block_buf, block_size, off))
       return false;
-    u32 actual     = dirent_aligned_len(de->name_len);
+    u32 actual     = de->inode ? dirent_aligned_len(de->name_len) : 0;
     u32 free_space = de->rec_len - actual;
     if(free_space >= needed) {
-      u32 new_rec_len       = de->rec_len - actual;
-      de->rec_len           = (u16)actual;
+      u32 new_rec_len = de->rec_len - actual;
+      if(actual)
+        de->rec_len = (u16)actual;
       ext2_dirent_t *new_de = (ext2_dirent_t *)(block_buf + off + actual);
       new_de->inode         = inode_num;
       new_de->rec_len       = (u16)new_rec_len;
@@ -323,6 +334,14 @@ i64 dir_add_entry(
   u8 *block_buf = kmalloc(vol->block_size);
   if(!block_buf)
     return -ENOMEM;
+  /* The entry is not added to the hash index of Linux, which must go. */
+  if(dir_inode->i_flags & EXT2_INDEX_FL) {
+    dir_inode->i_flags &= ~EXT2_INDEX_FL;
+    if(write_inode(vol, dir_ino, dir_inode) < 0) {
+      kfree(block_buf);
+      return -EIO;
+    }
+  }
   i64 ret = dir_try_insert_into_existing(
       vol, dir_inode, name, name_len, inode_num, file_type, block_buf
   );
