@@ -67,13 +67,13 @@ task("boot")
             seconds = seconds + 1
             local exited = qemu:wait(1000) ~= 0
             local output = io.readfile(log)
-        until exited or seconds == 60 or output:find("shell.elf") or output:find("PANIC")
+        until exited or seconds == 60 or output:find("Starting /init") or output:find("PANIC")
         qemu:wait(2000) -- the shell may still crash
 
         qemu:kill()
         qemu:close()
         local output = io.readfile(log)
-        if output:find("PANIC") or not output:find("shell.elf") then
+        if output:find("PANIC") or not output:find("Starting /init") then
             raise("Alcor2 did not boot, see " .. log)
         end
         print("Alcor2 boots")

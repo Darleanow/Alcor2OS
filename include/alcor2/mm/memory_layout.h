@@ -37,9 +37,6 @@
 /** @brief User stack base (matches @c PROC_USER_STACK = 8 MiB). */
 #define USER_STACK_BASE (USER_STACK_TOP - (8ULL * 1024 * 1024))
 
-/** @brief User heap start for brk() allocations (1GB) */
-#define USER_HEAP_START 0x0000000040000000ULL
-
 /* 16 GiB, must stay below USER_SPACE_END */
 #define USER_MMAP_BASE 0x0000000400000000ULL
 
@@ -57,19 +54,22 @@
 /** @brief Page table index mask (9 bits) */
 #define PAGE_TABLE_INDEX_MASK 0x1FF
 
-/** @brief Alignment mask for 8-byte alignment */
-#define ALIGN_8_MASK (~0x7ULL)
+/** @brief Start of the page that holds @p address. */
+static inline u64 page_align_down(u64 address)
+{
+  return address & ~PAGE_OFFSET_MASK;
+}
 
-/** @brief Alignment mask for 16-byte alignment */
-#define ALIGN_16_MASK (~0xFULL)
+/** @brief First page boundary from @p address on. */
+static inline u64 page_align_up(u64 address)
+{
+  return page_align_down(address + PAGE_OFFSET_MASK);
+}
 
 /** @} */
 
 /** @name Special Values
  * @{ */
-
-/** @brief Sentinel value for uninitialized ELF base */
-#define ELF_BASE_SENTINEL 0xFFFFFFFFFFFFFFFFULL
 
 /** @brief All bits set (used for bitmap initialization) */
 #define ALL_BITS_SET 0xFFFFFFFFFFFFFFFFULL

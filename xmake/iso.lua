@@ -8,15 +8,15 @@ target("iso")
     on_build(function ()
         os.tryrm("out/iso")
         os.cp("out/alcor2.elf", "out/iso/boot/")
-        os.cp("out/user/apps/shell.elf", "out/iso/boot/")
         os.cp("out/user/bin/*.elf", "out/iso/boot/bin/")
+        os.cp("out/user/apps/shell.elf", "out/iso/boot/bin/")
         os.cp("thirdparty/limine/limine-bios.sys", "out/iso/boot/limine/")
         os.cp("thirdparty/limine/limine-*-cd.bin", "out/iso/boot/limine/")
         os.cp("thirdparty/limine/BOOT*.EFI", "out/iso/EFI/BOOT/")
 
         -- The kernel mounts the programs listed in limine.conf on /init.
         local config = io.readfile("scripts/limine.conf")
-        for _, program in ipairs(os.files("out/user/bin/*.elf")) do
+        for _, program in ipairs(os.files("out/iso/boot/bin/*.elf")) do
             config = config .. "\n    module_path: boot():/boot/bin/" .. path.filename(program)
         end
         io.writefile("out/iso/boot/limine/limine.conf", config .. "\n")

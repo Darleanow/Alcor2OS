@@ -32,22 +32,26 @@
 /* Single CPU: retire the outgoing thread's stack after switching away. */
 static void *retired_stack;
 
+/* Keys of the auxiliary vector. */
 enum
 {
-  AUXV_AT_NULL   = 0,
-  AUXV_AT_PHDR   = 3,
-  AUXV_AT_PHENT  = 4,
-  AUXV_AT_PHNUM  = 5,
-  AUXV_AT_PAGESZ = 6,
-  AUXV_AT_ENTRY  = 9,
-  AUXV_AT_UID    = 11,
-  AUXV_AT_EUID   = 12,
-  AUXV_AT_GID    = 13,
-  AUXV_AT_EGID   = 14,
-
-  AUXV_BASE_ENTRIES = 7,
-  AUXV_PHDR_ENTRIES = 3,
+  AT_NULL   = 0,
+  AT_PHDR   = 3,
+  AT_PHENT  = 4,
+  AT_PHNUM  = 5,
+  AT_PAGESZ = 6,
+  AT_ENTRY  = 9,
+  AT_UID    = 11,
+  AT_EUID   = 12,
+  AT_GID    = 13,
+  AT_EGID   = 14,
 };
+
+/** @brief Page tables that a new stack can need, at most. */
+#define STACK_TABLE_PAGES 4
+
+/** @brief RFLAGS of a new program: interrupts on, and the bit always set. */
+#define RFLAGS_START 0x202
 
 static proc_t  proc_table[PROC_MAX];
 static proc_t *current_proc = NULL;
@@ -282,284 +286,110 @@ static proc_t *proc_alloc(void)
   return NULL;
 }
 
-/**
- * @brief Push a string onto user stack and return the new stack pointer.
- *
- * Must be called while in the process's address space.
- * The string is copied with null terminator and the stack pointer is aligned to
- * 8 bytes.
- */
-static u64 push_string(u64 sp, const char *str)
+/* A vfork child must never clear or reap the caller's page tables. */
+static void detach_vfork_mm(proc_t *p)
 {
-  u64 len = 0;
-  while(str[len])
-    len++;
-  len++; /* Include null terminator */
-
-  sp -= len;
-  sp &= ALIGN_8_MASK; /* Align to 8 bytes */
-
-  char *dst = (char *)sp;
-  for(u64 i = 0; i < len; i++) {
-    dst[i] = str[i];
+  if(p->vfork_private_cr3) {
+    p->cr3               = p->vfork_private_cr3;
+    p->vfork_private_cr3 = 0;
+    vmm_switch(p->cr3);
   }
-
-  return sp;
 }
 
-static u64 proc_push_u64(u64 sp, u64 value)
+static int count_strings(char *const strings[], u64 *bytes)
 {
-  sp -= sizeof(u64);
-  *(u64 *)sp = value;
-  return sp;
+  int count = 0;
+  for(; strings[count]; count++)
+    *bytes += kstrlen(strings[count]) + 1;
+  return count;
 }
 
-static u64 proc_push_auxv(u64 sp, u64 type, u64 value)
+/** @brief Copy strings to @p *text and their addresses to @p slot. */
+static u64 *put_strings(u64 *slot, char **text, char *const strings[])
 {
-  return proc_push_u64(proc_push_u64(sp, value), type);
+  for(int i = 0; strings[i]; i++) {
+    u64 size = kstrlen(strings[i]) + 1;
+    kmemcpy(*text, strings[i], size);
+    *slot++ = (u64)*text;
+    *text += size;
+  }
+  *slot++ = 0;
+  return slot;
 }
 
-static bool proc_initial_stack_pages(
-    const char *name, char *const argv[], char *const envp[], bool has_phdr,
-    int *argc_out, int *envc_out, u64 *pages_out
-)
+/** @brief What the stack of a new program holds (System V AMD64 ABI). */
+typedef struct
 {
-  int argc = 0;
-  if(argv) {
-    while(argc < PROC_MAX_ARGV && argv[argc])
-      argc++;
-  }
-  if(argc == 0)
-    argc = 1;
-
-  int envc = 0;
-  if(envp) {
-    while(envc < PROC_MAX_ARGV && envp[envc])
-      envc++;
-  }
-
-  u64 string_bytes = 0;
-  if(argv && argv[0]) {
-    for(int i = 0; i < argc; i++) {
-      u64 len = kstrlen(argv[i]) + 1;
-      if(len > PROC_USER_STACK - string_bytes)
-        return false;
-      string_bytes += len;
-    }
-  } else {
-    u64 len = kstrlen(name) + 1;
-    if(len > PROC_USER_STACK)
-      return false;
-    string_bytes = len;
-  }
-  for(int i = 0; i < envc; i++) {
-    u64 len = kstrlen(envp[i]) + 1;
-    if(len > PROC_USER_STACK - string_bytes)
-      return false;
-    string_bytes += len;
-  }
-
-  u64 string_count  = (argv && argv[0] ? argc : 1) + envc;
-  u64 auxv_entries  = AUXV_BASE_ENTRIES + (has_phdr ? AUXV_PHDR_ENTRIES : 0);
-  u64 padding_bytes = string_count * (sizeof(u64) - 1) + 15;
-  u64 pointer_count = (u64)argc + envc + 3;
-  u64 auxv_bytes    = auxv_entries * 2 * sizeof(u64);
-  u64 overhead      = padding_bytes + pointer_count * sizeof(u64) + auxv_bytes;
-  if(overhead > PROC_USER_STACK || string_bytes > PROC_USER_STACK - overhead)
-    return false;
-
-  u64 pages = (string_bytes + overhead + PAGE_SIZE - 1) / PAGE_SIZE;
-  /* Leave one page for early stack growth. */
-  if(pages < 2)
-    pages = 2;
-  else if(pages < PROC_USER_STACK / PAGE_SIZE)
-    pages++;
-
-  *argc_out  = argc;
-  *envc_out  = envc;
-  *pages_out = pages;
-  return true;
-}
-
-/* Allocate a user stack and load an ELF into @p p's address space, then
- * build the System V AMD64 startup stack (argc / argv / envp / auxv) and
- * populate p->user_*, p->program_break, p->mmap_base.
- *
- * Caller invariant: @p p->cr3 is allocated and (for execve) the user-space
- * portion has already been cleared.
- *
- * Returns 0 on success, -errno on failure with no partial state left in @p p
- * other than possibly-mapped stack pages (the caller decides how to recover).
- */
-static int proc_setup_image(
-    proc_t *p, const char *name, const void *elf_data, u64 elf_size, i64 elf_fd,
-    char *const argv[], char *const envp[]
-)
-{
-  u64 stack_top     = USER_STACK_TOP;
-  p->user_stack     = (void *)USER_STACK_BASE;
-  p->user_stack_top = (void *)stack_top;
-
-  u64 old_cr3 = vmm_get_current_pml4();
-  vmm_switch(p->cr3);
-
-  elf_info_t   elf_info;
-  elf_image_t *elf_image = NULL;
-  int elf_result = (elf_fd >= 0) ? elf_load_fd(elf_fd, &elf_info, &elf_image)
-                                 : elf_load(elf_data, elf_size, &elf_info);
-  if(elf_result != 0) {
-    vmm_switch(old_cr3);
-    return -ENOEXEC;
-  }
-  p->elf_image    = elf_image;
-  i64 setup_error = -E2BIG;
-
   int argc;
-  int envc;
-  u64 stack_pages;
-  if(!proc_initial_stack_pages(
-         name, argv, envp, elf_info.phdr != 0, &argc, &envc, &stack_pages
-     ))
-    goto setup_failed;
+  u64 text;  /**< Address of the strings, at the top. */
+  u64 start; /**< Address of argc, then argv, envp and the auxiliary vector. */
+} start_stack_t;
 
-  if(!vmm_map_range_alloc(
-         stack_top - stack_pages * PAGE_SIZE, stack_pages, VMM_WRITE | VMM_USER
-     )) {
-    setup_error = -ENOMEM;
-    goto setup_failed;
-  }
-
-  u64 sp = stack_top;
-
-  u64 arg_ptrs[PROC_MAX_ARGV];
-  if(argv && argv[0]) {
-    for(int i = argc - 1; i >= 0; i--) {
-      sp          = push_string(sp, argv[i]);
-      arg_ptrs[i] = sp;
-    }
-  } else {
-    sp          = push_string(sp, name);
-    arg_ptrs[0] = sp;
-  }
-
-  u64 env_ptrs[PROC_MAX_ARGV] = {0};
-  for(int i = 0; i < envc; i++) {
-    sp          = push_string(sp, envp[i]);
-    env_ptrs[i] = sp;
-  }
-
-  sp &= ALIGN_16_MASK;
-
-  /* Push auxv entries in reverse order because the stack grows downward. */
-  sp = proc_push_auxv(sp, AUXV_AT_NULL, 0);
-  sp = proc_push_auxv(sp, AUXV_AT_EGID, 0);
-  sp = proc_push_auxv(sp, AUXV_AT_GID, 0);
-  sp = proc_push_auxv(sp, AUXV_AT_EUID, 0);
-  sp = proc_push_auxv(sp, AUXV_AT_UID, 0);
-  sp = proc_push_auxv(sp, AUXV_AT_ENTRY, elf_info.entry);
-  sp = proc_push_auxv(sp, AUXV_AT_PAGESZ, PAGE_SIZE);
-  if(elf_info.phdr) {
-    sp = proc_push_auxv(sp, AUXV_AT_PHNUM, elf_info.phnum);
-    sp = proc_push_auxv(sp, AUXV_AT_PHENT, elf_info.phent);
-    sp = proc_push_auxv(sp, AUXV_AT_PHDR, elf_info.phdr);
-  }
-
-  sp = proc_push_u64(sp, 0);
-  for(int i = envc - 1; i >= 0; i--) {
-    sp = proc_push_u64(sp, env_ptrs[i]);
-  }
-
-  sp = proc_push_u64(sp, 0);
-
-  for(int i = argc - 1; i >= 0; i--) {
-    sp = proc_push_u64(sp, arg_ptrs[i]);
-  }
-
-  sp = proc_push_u64(sp, (u64)argc);
-
-  vmm_switch(old_cr3);
-
-  u64 elf_end_aligned = (elf_info.end + 0xFFF) & ALIGN_16_MASK;
-  p->program_break    = elf_end_aligned;
-  p->mmap_base        = USER_MMAP_BASE;
-
-  p->user_rip    = elf_info.entry;
-  p->user_rsp    = sp;
-  p->user_rflags = 0x202; /* IF enabled */
-
-  return 0;
-
-setup_failed:
-  proc_release_image(p);
-  vmm_switch(old_cr3);
-  return (int)setup_error;
+static start_stack_t
+    measure_stack(char *const argv[], char *const envp[], u64 auxv_size)
+{
+  u64 bytes = 0;
+  int argc  = count_strings(argv, &bytes);
+  int envc  = count_strings(envp, &bytes);
+  u64 slots = (u64)argc + (u64)envc + 3; /* argc and two NULL */
+  u64 text  = USER_STACK_TOP - bytes;
+  u64 start = (text - slots * sizeof(u64) - auxv_size) & ~0xFULL;
+  return (start_stack_t) {.argc = argc, .text = text, .start = start};
 }
 
-static u64 proc_create_inner(
-    const char *name, const void *elf_data, u64 elf_size, i64 elf_fd,
-    char *const argv[], char *const envp[]
+/**
+ * @brief Replace the memory of the current process with a program.
+ *
+ * Fails only before the old program is gone.
+ */
+static i64 load_program(
+    proc_t *p, const char *path, i64 fd, char *const argv[], char *const envp[]
 )
 {
-  proc_t *p = proc_alloc();
-  if(!p) {
-    console_print("[PROC] No free process slots\n");
-    return 0;
+  elf_info_t   info;
+  elf_image_t *image;
+  i64          ret = elf_load(fd, &info, &image);
+  if(ret < 0)
+    return ret;
+
+  const u64 auxv[] = {
+      AT_PHDR,   info.phdr,  AT_PHENT, sizeof(Elf64_Phdr),
+      AT_PHNUM,  info.phnum, AT_ENTRY, info.entry,
+      AT_PAGESZ, PAGE_SIZE,  AT_UID,   0,
+      AT_EUID,   0,          AT_GID,   0,
+      AT_EGID,   0,          AT_NULL,  0,
+  };
+  start_stack_t stack = measure_stack(argv, envp, sizeof(auxv));
+  u64           base  = page_align_down(stack.start);
+  u64           pages = (USER_STACK_TOP - base) / PAGE_SIZE;
+  if(pages + STACK_TABLE_PAGES > pmm_get_free() / PAGE_SIZE) {
+    elf_image_release(image);
+    return -ENOMEM;
   }
 
-  p->cr3 = vmm_create_address_space();
-  if(!p->cr3) {
-    console_print("[PROC] Failed to create address space\n");
-    return 0;
-  }
+  if(p->vfork_private_cr3)
+    detach_vfork_mm(p);
+  else
+    vmm_clear_user_mappings(p->cr3);
+  proc_release_image(p);
+  p->elf_image = image;
 
-  p->kernel_stack = kmalloc(PROC_KERNEL_STACK);
-  if(!p->kernel_stack) {
-    vmm_destroy_user_mappings(p->cr3);
-    console_print("[PROC] Failed to allocate kernel stack\n");
-    return 0;
-  }
-  p->kernel_stack_top = (void *)((u64)p->kernel_stack + PROC_KERNEL_STACK);
+  (void)vmm_map_range_alloc(base, pages, VMM_WRITE | VMM_USER);
+  u64  *slot = (u64 *)stack.start;
+  char *text = (char *)stack.text;
+  *slot++    = (u64)stack.argc;
+  slot       = put_strings(slot, &text, argv);
+  slot       = put_strings(slot, &text, envp);
+  kmemcpy(slot, auxv, sizeof(auxv));
 
-  if(proc_setup_image(p, name, elf_data, elf_size, elf_fd, argv, envp) < 0) {
-    kfree(p->kernel_stack);
-    vmm_destroy_user_mappings(p->cr3);
-    console_print("[PROC] Failed to load image\n");
-    return 0;
-  }
-
-  p->pid        = next_pid++;
-  p->parent_pid = current_proc ? current_proc->pid : 0;
-  kstrncpy(p->name, name, PROC_NAME_MAX);
-  p->state             = PROC_STATE_READY;
-  p->exit_code         = 0;
-  p->vfork_waiting_for = 0;
-  p->fs_base           = 0;
-
-  u64 *ksp = (u64 *)p->kernel_stack_top;
-
-  /* Build iretq frame on kernel stack */
-  *(--ksp) = 0x3B;           /* SS (user data | RPL 3) */
-  *(--ksp) = p->user_rsp;    /* RSP */
-  *(--ksp) = p->user_rflags; /* RFLAGS */
-  *(--ksp) = 0x43;           /* CS (user code | RPL 3) */
-  *(--ksp) = p->user_rip;    /* RIP */
-
-  /* Return address for after context_switch pops and rets */
-  *(--ksp) = (u64)proc_enter_first_time;
-
-  /* Callee-saved registers for context_switch (order: rbp, rbx, r12, r13, r14,
-   * r15) */
-  /* context_switch pops: r15, r14, r13, r12, rbx, rbp then ret */
-  *(--ksp) = 0; /* rbp - popped last */
-  *(--ksp) = 0; /* rbx */
-  *(--ksp) = 0; /* r12 */
-  *(--ksp) = 0; /* r13 */
-  *(--ksp) = 0; /* r14 */
-  *(--ksp) = 0; /* r15 - popped first */
-
-  p->saved_rsp = (u64)ksp;
-
-  return p->pid;
+  p->program_break = page_align_up(info.end);
+  p->mmap_base     = USER_MMAP_BASE;
+  p->user_rip      = info.entry;
+  p->user_rsp      = stack.start;
+  p->user_rflags   = RFLAGS_START;
+  kstrncpy(p->name, path, PROC_NAME_MAX);
+  kstrncpy(p->exe_path, path, PROC_EXE_PATH_MAX);
+  return 0;
 }
 
 bool proc_kernel_thread(const char *name, void (*body)(void))
@@ -589,90 +419,40 @@ bool proc_kernel_thread(const char *name, void (*body)(void))
   return true;
 }
 
-u64 proc_create_mem(
-    const char *name, const void *elf_data, u64 elf_size, char *const argv[],
-    char *const envp[]
-)
-{
-  return proc_create_inner(name, elf_data, elf_size, -1, argv, envp);
-}
-
-/* In proc.asm: the way to user mode of a new process. */
-extern void proc_enter_first_time(void);
-
 static void proc_vfork_wake_parent(const proc_t *child);
 
-/* A vfork child must never clear or reap the caller's page tables. */
-static void detach_vfork_mm(proc_t *p)
+i64 proc_exec(const char *path, i64 fd, char *const argv[], char *const envp[])
 {
-  if(p->vfork_private_cr3) {
-    p->cr3               = p->vfork_private_cr3;
-    p->vfork_private_cr3 = 0;
-    vmm_switch(p->cr3);
-  }
-}
+  proc_t *p = current_proc;
+  if(p->leader || p->thread_count > 1)
+    return -EBUSY;
+  i64 ret = load_program(p, path, fd, argv, envp);
+  if(ret < 0)
+    return ret;
 
-i64 proc_exec_replace_image(
-    proc_t *p, const char *name, i64 elf_fd, char *const argv[],
-    char *const envp[]
-)
-{
-  /* We are running on @p p (this is its syscall handler), so p->cr3 IS the
-   * current cr3. Wipe the user-space portion before loading the new image. */
-  if(p->vfork_private_cr3)
-    detach_vfork_mm(p);
-  else
-    vmm_clear_user_mappings(p->cr3);
+  /* These addresses were in the old program. */
   p->clear_child_tid = 0;
-  proc_release_image(p);
-
-  int rc = proc_setup_image(p, name, NULL, 0, elf_fd, argv, envp);
-  if(rc < 0)
-    return rc;
-
-  /* Old TLS base pointed into the previous address space. Mappings are gone,
-   * but %fs MSR is not cleared by loading a new ELF - keep proc_t in sync
-   * and let context switch install 0 until arch_prctl(SET_FS) runs.
-   *
-   * execve returns on the same CPU without context_switch, so clear the MSR
-   * now; otherwise the next %fs-relative access uses a stale linear address. */
-  p->fs_base = 0;
+  p->fs_base         = 0;
   cpu_set_fs_base(0);
-
-  kstrncpy(p->name, name, PROC_NAME_MAX);
-  kstrncpy(p->exe_path, name, PROC_EXE_PATH_MAX);
-  p->exe_path[PROC_EXE_PATH_MAX - 1] = '\0';
-
-  /* POSIX execve: reset every caught signal to SIG_DFL. SIG_IGN stays IGN.
-   * Without this, a stale handler from the old image points into freed user
-   * memory - first signal delivery faults and the new image dies. */
-  for(int i = 1; i < NSIG; i++) {
-    if(p->sig_actions[i].sa_handler != SIG_IGN) {
-      p->sig_actions[i].sa_handler  = SIG_DFL;
-      p->sig_actions[i].sa_flags    = 0;
-      p->sig_actions[i].sa_mask     = 0;
-      p->sig_actions[i].sa_restorer = 0;
-    }
-  }
+  restore_fpu(g_default_fpu_state);
+  for(int i = 1; i < NSIG; i++)
+    if(p->sig_actions[i].sa_handler != SIG_IGN)
+      p->sig_actions[i] = (k_sigaction_t) {.sa_handler = SIG_DFL};
   p->kbd_edit_len  = 0;
   p->kbd_ready_len = 0;
+
+  vfs_proc_close_cloexec_fds();
+  proc_vfork_wake_parent(p);
   return 0;
 }
 
 static void proc_vfork_wake_parent(const proc_t *child)
 {
-  if(!child)
-    return;
   proc_t *parent = proc_get(child->parent_pid);
   if(!parent || parent->vfork_waiting_for != child->pid)
     return;
   parent->vfork_waiting_for = 0;
   proc_wakeup(&parent->vfork_waiting_for);
-}
-
-void proc_notify_exec(const proc_t *p)
-{
-  proc_vfork_wake_parent(p);
 }
 
 /* @p code is the status, or the opposite of the signal that ends it. */
@@ -995,47 +775,6 @@ void proc_switch(proc_t *next)
   cpu_enable_interrupts();
 }
 
-void proc_start_first(
-    const void *elf_data, u64 elf_size, const char *name, const char *exe_path
-)
-{
-  u64 pid = proc_create_mem(name, elf_data, elf_size, NULL, NULL);
-  if(pid == 0) {
-    console_print("[PROC] Failed to create first process\n");
-    return;
-  }
-
-  proc_t *p = proc_get(pid);
-  if(!p) {
-    return;
-  }
-
-  if(exe_path && exe_path[0]) {
-    kstrncpy(p->exe_path, exe_path, PROC_EXE_PATH_MAX);
-    p->exe_path[PROC_EXE_PATH_MAX - 1] = '\0';
-  } else {
-    p->exe_path[0] = '\0';
-  }
-
-  p->state     = PROC_STATE_RUNNING;
-  current_proc = p;
-
-  /* The files 0, 1 and 2, that its children inherit. */
-  i64 tty = vfs_open("/dev/tty", O_RDWR);
-  if(tty >= 0) {
-    for(i64 fd = 0; fd <= 2; fd++)
-      if(fd != tty)
-        vfs_dup2(tty, fd);
-    if(tty > 2)
-      vfs_close(tty);
-  }
-
-  tss_set_rsp0((u64)p->kernel_stack_top);
-  current_kernel_rsp = (u64)p->kernel_stack_top;
-  vmm_switch(p->cr3);
-  context_switch_first(p->saved_rsp);
-}
-
 extern void proc_fork_child_entry(void);
 
 static void setup_child_stack(
@@ -1059,6 +798,52 @@ static void setup_child_stack(
     *(--ksp) = 0;
 
   child->saved_rsp = (u64)ksp;
+}
+
+/** @brief Open the terminal as the files 0, 1 and 2, that children inherit. */
+static void open_terminal(void)
+{
+  i64 tty = vfs_open("/dev/tty", O_RDWR);
+  if(tty < 0)
+    return;
+  for(i64 fd = 0; fd <= 2; fd++)
+    if(fd != tty)
+      vfs_dup2(tty, fd);
+  if(tty > 2)
+    vfs_close(tty);
+}
+
+i64 proc_start_first(const char *path)
+{
+  proc_t *p       = proc_alloc();
+  p->cr3          = vmm_create_address_space();
+  p->kernel_stack = kmalloc(PROC_KERNEL_STACK);
+  if(!p->cr3 || !p->kernel_stack)
+    return -ENOMEM;
+  p->kernel_stack_top = (u8 *)p->kernel_stack + PROC_KERNEL_STACK;
+  p->pid              = next_pid++;
+  p->state            = PROC_STATE_RUNNING;
+  current_proc        = p;
+  vmm_switch(p->cr3);
+
+  open_terminal();
+  i64 fd = vfs_open(path, O_RDONLY);
+  if(fd < 0)
+    return fd;
+  char *const argv[] = {(char *)path, NULL};
+  char *const envp[] = {NULL};
+  i64         ret    = proc_exec(path, fd, argv, envp);
+  vfs_close(fd);
+  if(ret < 0)
+    return ret;
+
+  const syscall_frame_t frame = {.rip = p->user_rip, .rflags = p->user_rflags};
+  setup_child_stack(p, &frame, p->user_rsp);
+  tss_set_rsp0((u64)p->kernel_stack_top);
+  current_kernel_rsp = (u64)p->kernel_stack_top;
+  cpu_disable_interrupts();
+  context_switch_first(p->saved_rsp);
+  return 0;
 }
 
 static i64 validate_thread(
@@ -1131,9 +916,6 @@ i64 proc_clone(
   }
   child->kernel_stack_top =
       (void *)((u64)child->kernel_stack + PROC_KERNEL_STACK);
-
-  child->user_stack     = parent->user_stack;
-  child->user_stack_top = parent->user_stack_top;
 
   child->pid        = next_pid++;
   child->parent_pid = thread ? 0 : parent->pid;

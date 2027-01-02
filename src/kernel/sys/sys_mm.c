@@ -15,27 +15,15 @@
 #include <alcor2/proc/proc.h>
 #include <alcor2/sys/internal.h>
 
-#define MAP_SHARED      0x01
-#define MAP_PRIVATE     0x02
-#define MAP_FIXED       0x10
-#define MAP_ANONYMOUS   0x20
+#define MAP_SHARED    0x01
+#define MAP_PRIVATE   0x02
+#define MAP_FIXED     0x10
+#define MAP_ANONYMOUS 0x20
 
-#define PROT_NONE       0x00
-#define PROT_READ       0x01
-#define PROT_WRITE      0x02
-#define PROT_EXEC       0x04
-
-#define PAGE_MASK_LOCAL (PAGE_SIZE - 1)
-
-static inline u64 page_align_down(u64 value)
-{
-  return value & ~PAGE_MASK_LOCAL;
-}
-
-static inline u64 page_align_up(u64 value)
-{
-  return (value + PAGE_MASK_LOCAL) & ~PAGE_MASK_LOCAL;
-}
+#define PROT_NONE     0x00
+#define PROT_READ     0x01
+#define PROT_WRITE    0x02
+#define PROT_EXEC     0x04
 
 static u64 build_vmm_flags(u64 prot)
 {
@@ -53,7 +41,7 @@ static void fill_file_backed_pages(u64 base, u64 length, i64 fd, u64 offset)
     if(!phys)
       break;
     u8 *dst        = phys_to_virt(phys);
-    u64 page_local = map_off & PAGE_MASK_LOCAL;
+    u64 page_local = map_off & PAGE_OFFSET_MASK;
     u64 chunk      = PAGE_SIZE - page_local;
     if(chunk > length - map_off)
       chunk = length - map_off;
@@ -92,7 +80,7 @@ kern_err_t
     return -ENOMEM;
 
   bool is_anon = (flags & MAP_ANONYMOUS) != 0 || fd == (u64)-1;
-  if(!is_anon && (offset & PAGE_MASK_LOCAL))
+  if(!is_anon && (offset & PAGE_OFFSET_MASK))
     return -EINVAL;
 
   u64 map_flags = build_vmm_flags(prot);

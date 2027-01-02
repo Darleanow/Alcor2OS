@@ -35,43 +35,31 @@ typedef struct elf_image
   elf_load_segment_t segments[ELF_MAX_LOAD_SEGMENTS];
 } elf_image_t;
 
-/** @brief ELF magic number (\x7FELF in little-endian). */
-#define ELF_MAGIC 0x464C457F
-
 /** @name e_ident array indices
  * @{ */
-#define EI_MAG0       0
-#define EI_MAG1       1
-#define EI_MAG2       2
-#define EI_MAG3       3
-#define EI_CLASS      4
-#define EI_DATA       5
-#define EI_VERSION    6
-#define EI_OSABI      7
-#define EI_ABIVERSION 8
-#define EI_PAD        9
-#define EI_NIDENT     16
+#define EI_MAG0   0
+#define EI_MAG1   1
+#define EI_MAG2   2
+#define EI_MAG3   3
+#define EI_CLASS  4
+#define EI_DATA   5
+#define EI_NIDENT 16
 /** @} */
 
 /** @name EI_CLASS values
  * @{ */
-#define ELFCLASS32 1
 #define ELFCLASS64 2
 /** @} */
 
 /** @name EI_DATA values
  * @{ */
 #define ELFDATA2LSB 1
-#define ELFDATA2MSB 2
 /** @} */
 
 /** @name e_type values
  * @{ */
-#define ET_NONE 0
-#define ET_REL  1
 #define ET_EXEC 2
 #define ET_DYN  3
-#define ET_CORE 4
 /** @} */
 
 /** @name e_machine values
@@ -79,24 +67,11 @@ typedef struct elf_image
 #define EM_X86_64 62
 /** @} */
 
-/** @name Program header types
- * @{ */
-#define PT_NULL    0
-#define PT_LOAD    1
-#define PT_DYNAMIC 2
-#define PT_INTERP  3
-#define PT_NOTE    4
-#define PT_SHLIB   5
-#define PT_PHDR    6
-#define PT_TLS     7
-/** @} */
+/** @brief Type of the program headers that describe memory. */
+#define PT_LOAD 1
 
-/** @name Program header flags
- * @{ */
-#define PF_X 0x1
+/** @brief Flag of the segments that can be written. */
 #define PF_W 0x2
-#define PF_R 0x4
-/** @} */
 
 /**
  * @brief ELF64 file header.
@@ -134,61 +109,26 @@ typedef struct
   u64 p_align;  /**< Alignment. */
 } __attribute__((packed)) Elf64_Phdr;
 
-/**
- * @brief ELF64 section header.
- */
-typedef struct
-{
-  u32 sh_name;      /**< Section name (string table index). */
-  u32 sh_type;      /**< Section type. */
-  u64 sh_flags;     /**< Section flags. */
-  u64 sh_addr;      /**< Virtual address. */
-  u64 sh_offset;    /**< Offset in file. */
-  u64 sh_size;      /**< Section size. */
-  u32 sh_link;      /**< Link to another section. */
-  u32 sh_info;      /**< Additional info. */
-  u64 sh_addralign; /**< Alignment. */
-  u64 sh_entsize;   /**< Entry size if table. */
-} __attribute__((packed)) Elf64_Shdr;
-
-/**
- * @brief Loaded ELF information.
- */
+/** @brief What the startup of a program needs to know about its file. */
 typedef struct
 {
   u64 entry; /**< Entry point address. */
-  u64 base;  /**< Load base address. */
-  u64 end;   /**< End of loaded segments. */
-  u64 phdr;  /**< Virtual address of program header table (for AT_PHDR). */
-  u16 phent; /**< Size of one program header entry (for AT_PHENT). */
-  u16 phnum; /**< Number of program header entries (for AT_PHNUM). */
+  u64 end;   /**< End of the highest segment. */
+  u64 phdr;  /**< Address of the program headers (AT_PHDR), 0 if not mapped. */
+  u16 phnum; /**< Number of program headers (AT_PHNUM). */
 } elf_info_t;
 
 /**
- * @brief Load an ELF64 executable into user memory.
- * @return 0 on success, negative on error.
- */
-int elf_load(const void *data, u64 size, elf_info_t *info);
-
-/**
- * @brief Load an ELF64 executable streaming directly from a file descriptor.
+ * @brief Check the executable open as @p fd and read its segments.
  *
- * Reads and validates the ELF header and program headers, then retains the
- * executable file and its PT_LOAD metadata for demand paging.
+ * Maps nothing. The image keeps the file open until its last
+ * @ref elf_image_release.
  *
- * @param info      Output: entry point and loaded memory range.
- * @return 0 on success, -1 on error.
+ * @return 0, @c -ENOEXEC if the file cannot run, or another negative errno.
  */
-int elf_load_fd(i64 fd, elf_info_t *info, elf_image_t **image_out);
+i64  elf_load(i64 fd, elf_info_t *info, elf_image_t **image_out);
 
-/** @brief Retain or release executable backing metadata. */
 void elf_image_retain(elf_image_t *image);
 void elf_image_release(elf_image_t *image);
-
-/**
- * @brief Validate an ELF64 header.
- * @return true if valid ELF64 executable.
- */
-bool elf_validate(const Elf64_Ehdr *ehdr);
 
 #endif

@@ -5,8 +5,8 @@ flow, brace-style string interpolation, and a few cleanups. Named after
 Commander Véga (Goldorak villain) - four chars, fits the bash/zsh/fish
 family.
 
-Statically linked against musl, ships as `shell.elf`, loaded by Limine as
-the first user process.
+Statically linked against musl, ships as `/init/shell`, the first user
+process.
 
 ---
 

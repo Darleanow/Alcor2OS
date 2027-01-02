@@ -532,9 +532,7 @@ static void proc_check_signals_sa_resethand(void **state)
   g_return_frame                          = true;
   /* Set up user stack - frame->rsp points to writable memory */
   static u8 fake_stack[256];
-  g_frame.rsp           = (u64)(fake_stack + 128); /* mid-buffer */
-  g_proc.user_stack     = fake_stack;
-  g_proc.user_stack_top = (void *)(fake_stack + 256);
+  g_frame.rsp = (u64)(fake_stack + 128); /* mid-buffer */
 
   proc_check_signals(&g_frame);
   /* SA_RESETHAND -> handler reset to SIG_DFL */
