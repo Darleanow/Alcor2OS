@@ -16,6 +16,7 @@
 #include <alcor2/arch/pit.h>
 #include <alcor2/drivers/mouse.h>
 #include <alcor2/fb_console_ioctl.h>
+#include <alcor2/kbd.h>
 
 #include <fcntl.h>
 #include <poll.h>
@@ -43,25 +44,6 @@
  * resizing that buffer.
  */
 #define MAX_SCALE 5u
-
-/*
- * Keyboard layout ioctl - mirrors include/alcor2/kbd.h values so this file
- * does not depend on kernel headers.
- */
-
-#define ALCOR2_IOC_KBD_SET_LAYOUT                                              \
-  ((1u << 30) | (0x4bu << 8) | 1u | (sizeof(uint32_t) << 16))
-
-/* Enable \x00<ch> release events from the keyboard driver.  When active, each
- * key RELEASE emits this two-byte sentinel so we can drop keys from the held
- * table immediately rather than waiting for a repeat timeout.  This fixes
- * diagonal movement (Z+D) where PS/2 stops repeating the first key once a
- * second key is pressed. */
-#define ALCOR2_IOC_KBD_RELEASE_EVENTS                                          \
-  ((1u << 30) | (0x4bu << 8) | 2u | (sizeof(uint32_t) << 16))
-
-#define KBD_LAYOUT_US 0u
-#define KBD_LAYOUT_FR 1u
 
 /*
  * Key-binding globals (defined in doomgeneric/m_controls.c).
@@ -128,7 +110,7 @@ static uint32_t        s_off_y;   /* top margin to centre the image    */
 
 static struct termios s_saved_tio;
 static int            s_raw_mode_active;
-static int            s_layout_changed;
+static uint32_t       s_saved_layout;
 static int            s_mouse_fd = -1;
 
 struct held_entry
@@ -375,10 +357,7 @@ static void restore_terminal(void)
   uint32_t rel = 0u;
   ioctl(STDIN_FILENO, ALCOR2_IOC_KBD_RELEASE_EVENTS, &rel);
 
-  if(s_layout_changed) {
-    uint32_t us = KBD_LAYOUT_US;
-    ioctl(STDIN_FILENO, ALCOR2_IOC_KBD_SET_LAYOUT, &us);
-  }
+  ioctl(STDIN_FILENO, ALCOR2_IOC_KBD_SET_LAYOUT, &s_saved_layout);
   if(s_raw_mode_active)
     tcsetattr(STDIN_FILENO, TCSANOW, &s_saved_tio);
   if(s_mouse_fd >= 0) {
@@ -513,8 +492,8 @@ void DG_Init(void)
 
   /* Switch to FR (AZERTY) layout: physical ZQSD -> z/q/s/d. */
   uint32_t fr = KBD_LAYOUT_FR;
-  if(ioctl(STDIN_FILENO, ALCOR2_IOC_KBD_SET_LAYOUT, &fr) == 0)
-    s_layout_changed = 1;
+  ioctl(STDIN_FILENO, ALCOR2_IOC_KBD_GET_LAYOUT, &s_saved_layout);
+  ioctl(STDIN_FILENO, ALCOR2_IOC_KBD_SET_LAYOUT, &fr);
 
   /* Enable key-release events: kernel emits \x00<ch> on break codes so
    * simultaneous keys (e.g. Z+D diagonal) are released precisely instead

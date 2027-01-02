@@ -142,6 +142,11 @@ void                kbd_set_layout(kbd_layout_t layout)
   current_layout = (unsigned)layout < KBD_LAYOUT_COUNT ? layout : KBD_LAYOUT_US;
 }
 
+kbd_layout_t kbd_get_layout(void)
+{
+  return current_layout;
+}
+
 void kbd_set_release_events(bool enabled)
 {
   release_events = enabled;

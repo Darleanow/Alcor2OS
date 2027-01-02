@@ -185,6 +185,10 @@ static i64 tty_ioctl(void *ctx, u64 request, u64 arg)
     kbd_set_layout((kbd_layout_t)lid);
     return 0;
   }
+  case ALCOR2_IOC_KBD_GET_LAYOUT: {
+    u32 lid = kbd_get_layout();
+    return copy_to_user(arg, &lid, sizeof(lid));
+  }
   case ALCOR2_IOC_KBD_RELEASE_EVENTS: {
     u32 on;
     if(copy_from_user(&on, arg, sizeof(on)) < 0)
