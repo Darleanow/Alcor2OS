@@ -20,7 +20,7 @@
  *
  * Short flags may be grouped (-xvz), a value is glued or the next argument
  * (-oPATH, --output=PATH, --output PATH) and "--" ends the options. --help and
- * -h are built in. For a program with subcommands, see ::gr_dispatch.
+ * -h are built in.
  */
 
 #ifndef GRENDIZER_H
@@ -209,81 +209,6 @@ extern "C"
 
   /** @brief Print the help of @p spec to @p stream, stdout if @c NULL. */
   void gr_usage(const gr_spec *spec, FILE *stream);
-
-  /**
-   * @brief Leaf handler called after the subcommand path is resolved.
-   *
-   * @param argc      Remaining argument count (not including the subcommand
-   * token).
-   *
-   * @return Conventional process exit code; 0 means success.
-   */
-  typedef int (*gr_cmd_fn)(void *userdata, int argc, char **argv);
-
-  /**
-   * @brief Node in the subcommand tree.
-   *
-   * Leaf nodes have @c children == @c NULL and @c child_count == 0 , and
-   * must supply a non-NULL @c run handler.
-   *
-   * Group nodes have @c child_count @> 0 and @c run == @c NULL .
-   *
-   * Terminate a sibling array with ::GR_CMD_END .
-   */
-  typedef struct gr_cmd
-  {
-    /** Subcommand token, e.g. @c "push" or @c "schema" .  @c NULL = sentinel.
-     */
-    const char *name;
-
-    /** One-line summary shown in the parent group's help listing. */
-    const char *summary;
-
-    /** Optional extended description shown in the command's own help output. */
-    const char *details;
-
-    /** Handler for leaf nodes; @c NULL for group nodes. */
-    gr_cmd_fn run;
-
-    /** Child command table for group nodes; @c NULL for leaf nodes. */
-    const struct gr_cmd *children;
-
-    /** Number of entries in @p children (excluding the sentinel). */
-    size_t child_count;
-  } gr_cmd;
-
-/** @brief Sentinel that terminates a ::gr_cmd array. */
-#define GR_CMD_END {NULL, NULL, NULL, NULL, NULL, 0}
-
-  /**
-   * @brief Application root descriptor passed to ::gr_dispatch.
-   */
-  typedef struct gr_app
-  {
-    /** Program name; @c NULL falls back to @c argv[0] basename. */
-    const char *program;
-
-    /** Short banner shown in the top-level help output. */
-    const char *blurb;
-
-    /** Top-level command table (non-NULL). */
-    const gr_cmd *commands;
-
-    /** Number of entries in @p commands (excluding the sentinel). */
-    size_t command_count;
-
-    /** Forwarded verbatim to every ::gr_cmd_fn @c userdata parameter. */
-    void *userdata;
-  } gr_app;
-
-  /**
-   * @brief Run the subcommand that @p argv names (tool schema dump ...).
-   *
-   * "help", "--help" and "-h" print the help of any level.
-   *
-   * @return What the handler returns, 0 after the help, 2 on a usage error.
-   */
-  int gr_dispatch(const gr_app *app, int argc, char **argv);
 
   /**
    * @brief The part of @p path after the last '/', without a copy.

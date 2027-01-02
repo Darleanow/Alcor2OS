@@ -1,11 +1,6 @@
 /**
  * @file src/kernel/main.c
- * @brief Kernel entry point and bring-up sequence.
- *
- * Typical order: console -> PMM (Limine map) -> VMM (HHDM) -> GDT/IDT ->
- * PIC/PIT -> kernel heap -> ATA disk -> ext2 volume on `/` -> VFS -> keyboard
- * -> syscall MSRs -> scheduler -> first user program (shell or binary from
- * module).
+ * @brief Kernel entry point: start every subsystem, then the first program.
  */
 
 #include <alcor2/arch/cpu.h>
@@ -85,17 +80,12 @@ static void print_banner(void)
   console_printf("Alcor2 OS %s\n", ALCOR2_VERSION);
 }
 
-/**
- * @brief Initialize early boot subsystems.
- *
- * Sets up console, memory managers, and heap.
- */
+/** @brief Start what the rest needs: the console and the memory. */
 static void init_early(
     struct limine_framebuffer *fb, struct limine_memmap_response *memmap,
     const struct limine_hhdm_response *hhdm
 )
 {
-  /* Console */
   console_init(fb->address, fb->width, fb->height, fb->pitch, fb->bpp);
   console_set_theme((console_theme_t) {
       .foreground = 0xA6A6A6,
@@ -109,7 +99,6 @@ static void init_early(
       (int)fb->bpp
   );
 
-  /* Memory management */
   pmm_init(memmap, hhdm->offset);
   console_printf(
       "PMM: %dMB total, %dMB free\n", (int)(pmm_get_total() / 1024 / 1024),
@@ -154,16 +143,6 @@ static void init_programs(void)
     console_print("[INIT] Cannot mount /init\n");
 }
 
-/** @brief Represents a single phase of the kernel boot process. */
-typedef struct
-{
-  const char *name;          /**< Display name for logging */
-  void        (*init)(void); /**< Phase-specific initialization function */
-} boot_phase_t;
-
-/**
- * @brief Initialize interrupt controllers and drivers.
- */
 static void init_interrupts(void)
 {
   pic_init();
@@ -188,9 +167,6 @@ static void init_input(void)
     console_print("[INIT] No PS/2 mouse - /dev/mouse will be quiet.\n");
 }
 
-/**
- * @brief Initialize storage and filesystems.
- */
 static i64 ata0_bd_read(void *ctx, u64 lba, u32 count, void *buf)
 {
   return ata_read((u8)(u64)ctx, lba, count, buf);
@@ -227,83 +203,46 @@ static void init_storage(void)
   dev_nodes_init();
 }
 
-static const char *idt_hook_proc_name(void)
+static const char *current_name(void)
 {
   const proc_t *p = proc_current();
   return p ? proc_name(p) : NULL;
 }
 
-static void idt_hook_proc_exit(i64 code)
-{
-  proc_exit_group(code);
-}
-
-static void init_idt_proc_hooks(void)
-{
-  idt_set_proc_hooks((idt_proc_hooks_t) {
-      .current_name = idt_hook_proc_name,
-      .exit         = idt_hook_proc_exit,
-      .page_fault   = proc_handle_page_fault,
-  });
-}
-
-static void init_file_cache_hook(void)
-{
-  vfs_set_file_cache_invalidator(file_cache_invalidate);
-}
-
-/**
- * @brief Enable interrupts and log the event.
- */
-static void init_enable_irqs(void)
-{
-  cpu_enable_interrupts();
-  console_print("[INIT] Interrupts enabled.\n\n");
-}
-
-/** @brief Table-driven bring-up sequence. */
-static const boot_phase_t boot_sequence[] = {
-    {"GDT Structure",        gdt_init            },
-    {"IDT Structure",        idt_init            },
-    {"SSE/FPU Support",      cpu_enable_sse      },
-    {"PAT (WC memory type)", cpu_init_pat        },
-    {"Syscall Interface",    syscall_init        },
-    {"Hardware Interrupts",  init_interrupts     },
-    {"VFS Orchestrator",     vfs_init            },
-    {NULL,                   init_file_cache_hook},
-    {"Storage & VFS",        init_storage        },
-    {"Programs of /init",    init_programs       },
-    {"PS/2 Mouse",           init_input          },
-    {"Process Table",        proc_init           },
-    {NULL,                   init_idt_proc_hooks },
-    {"Global Interrupts",    init_enable_irqs    },
-    {NULL,                   NULL                }
-};
-
-/**
- * @brief Kernel main entry point.
- */
+/** @brief Entry point, from Limine. */
 void kmain(void)
 {
-  /* Validate bootloader response */
   if(!LIMINE_BASE_REVISION_OK || !fb_request.response ||
      fb_request.response->framebuffer_count < 1 || !memmap_request.response ||
      !hhdm_request.response) {
     cpu_halt();
   }
 
-  /* Early init (console, memory) - required for any output or allocation. */
   init_early(
       fb_request.response->framebuffers[0], memmap_request.response,
       hhdm_request.response
   );
 
-  /* Execute boot sequence table */
-  for(const boot_phase_t *p = boot_sequence; p->init; p++) {
-    p->init();
-    if(p->name)
-      console_printf("[INIT] %s initialized.\n", p->name);
-  }
+  gdt_init();
+  idt_init();
+  cpu_enable_sse();
+  cpu_init_pat();
+  syscall_init();
+  init_interrupts();
+
+  vfs_init();
+  vfs_set_file_cache_invalidator(file_cache_invalidate);
+  init_storage();
+  init_programs();
+  init_input();
+
+  proc_init();
+  idt_set_proc_hooks((idt_proc_hooks_t) {
+      .current_name = current_name,
+      .exit         = proc_exit_group,
+      .page_fault   = proc_handle_page_fault,
+  });
+  cpu_enable_interrupts();
 
   static const char first[] = "/init/init";
   console_printf("[INIT] Starting %s\n", first);

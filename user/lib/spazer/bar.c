@@ -1,6 +1,6 @@
 /**
  * @file user/lib/spazer/bar.c
- * @brief Top / bottom one-row bars (status, header).
+ * @brief Status bar on the last row of the screen.
  */
 
 #include "internal.h"
@@ -14,8 +14,7 @@ static void put_slot(WINDOW *win, int x, const char *text)
   mvwaddstr(win, 0, x, text);
 }
 
-/** @brief Draw a bar on a row of the screen, a negative @p row is the last. */
-static void render_bar(int row, const spz_bar_t *bar, spz_style_t fb_st)
+void spz_statusbar(const spz_bar_t *bar)
 {
   if(!bar)
     return;
@@ -23,17 +22,14 @@ static void render_bar(int row, const spz_bar_t *bar, spz_style_t fb_st)
   int rows = LINES;
   if(rows < 1 || cols < 1)
     return;
-  if(row < 0)
-    row = rows - 1;
-  if(row >= rows)
-    return;
 
-  spz_style_t st = (bar->style == SPZ_STYLE_NORMAL) ? fb_st : bar->style;
-  int         pair;
-  chtype      attr;
+  spz_style_t st =
+      bar->style == SPZ_STYLE_NORMAL ? SPZ_STYLE_STATUS : bar->style;
+  int    pair;
+  chtype attr;
   spz_style_resolve(st, &pair, &attr);
 
-  WINDOW *w = newwin(1, cols, row, 0);
+  WINDOW *w = newwin(1, cols, rows - 1, 0);
   if(!w)
     return;
 
@@ -61,14 +57,4 @@ static void render_bar(int row, const spz_bar_t *bar, spz_style_t fb_st)
   wnoutrefresh(w);
   doupdate();
   delwin(w);
-}
-
-void spz_statusbar(const spz_bar_t *bar)
-{
-  render_bar(-1, bar, SPZ_STYLE_STATUS);
-}
-
-void spz_headerbar(const spz_bar_t *bar)
-{
-  render_bar(0, bar, SPZ_STYLE_TITLE);
 }

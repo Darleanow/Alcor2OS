@@ -33,59 +33,27 @@ static fs_handle_t ext2_ops_open(void *fs_data, const char *path, u32 flags)
   return f;
 }
 
-/**
- * @brief @c fs_ops_t.close shim.
- * @param fh  Handle from @ref ext2_ops_open.
- */
 static void ext2_ops_close(fs_handle_t fh)
 {
   ext2_close((ext2_file_t *)fh);
 }
 
-/**
- * @brief @c fs_ops_t.read shim.
- * @param fh      Open file handle.
- * @param buf     Destination buffer.
- * @param count   Bytes to read.
- * @param offset  Byte offset within the file.
- * @return Bytes read, 0 at EOF, negative errno on error.
- */
 static i64 ext2_ops_read(fs_handle_t fh, void *buf, u64 count, u64 offset)
 {
   return ext2_read((ext2_file_t *)fh, buf, count, offset);
 }
 
-/**
- * @brief @c fs_ops_t.write shim.
- * @param fh      Open file handle.
- * @param buf     Source buffer.
- * @param count   Bytes to write.
- * @param offset  Byte offset within the file.
- * @return Bytes written or negative errno.
- */
 static i64
     ext2_ops_write(fs_handle_t fh, const void *buf, u64 count, u64 offset)
 {
   return ext2_write((ext2_file_t *)fh, buf, count, offset);
 }
 
-/**
- * @brief @c fs_ops_t.mkdir shim.
- * @param fs_data  Mounted volume.
- * @param path     Absolute path for the new directory.
- * @return 0 on success or negative errno.
- */
 static i64 ext2_ops_mkdir(void *fs_data, const char *path)
 {
   return ext2_mkdir(fs_data, path);
 }
 
-/**
- * @brief @c fs_ops_t.unlink shim.
- * @param fs_data  Mounted volume.
- * @param path     Absolute path of the file to remove.
- * @return 0 on success or negative errno.
- */
 static i64 ext2_ops_unlink(void *fs_data, const char *path)
 {
   return ext2_unlink(fs_data, path);
@@ -178,25 +146,11 @@ static i64
   return ret;
 }
 
-/**
- * @brief @c fs_ops_t.truncate shim.
- * @param fh      Open file handle.
- * @param length  New file length in bytes.
- * @return 0 on success or negative errno.
- */
 static i64 ext2_ops_truncate(fs_handle_t fh, u64 length)
 {
   return ext2_truncate((ext2_file_t *)fh, length);
 }
 
-/**
- * @brief @c fs_ops_t.readlink shim.
- * @param fs_data  Mounted volume.
- * @param path     Absolute path of the symlink.
- * @param buf      Output buffer.
- * @param cap      Buffer capacity.
- * @return Bytes written (excluding NUL) or negative errno.
- */
 static i64
     ext2_ops_readlink(const void *fs_data, const char *path, char *buf, u64 cap)
 {

@@ -142,18 +142,6 @@ WINDOW *spz_pad_buffer(spz_pad_t *p)
   return p ? p->body : NULL;
 }
 
-void spz_pad_scroll_to(spz_pad_t *p, int row, int col)
-{
-  if(!p)
-    return;
-  int old_row = p->off_row;
-  int old_col = p->off_col;
-  p->off_row  = spz_clamp(row, max_off_row(p));
-  p->off_col  = spz_clamp(col, max_off_col(p));
-  if(p->off_row != old_row || p->off_col != old_col)
-    p->body_dirty = true;
-}
-
 void spz_pad_set_cursor(spz_pad_t *p, int row, int col)
 {
   if(!p)

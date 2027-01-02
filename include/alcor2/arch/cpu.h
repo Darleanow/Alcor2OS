@@ -40,13 +40,20 @@ _Static_assert(
     offsetof(syscall_frame_t, rsp) == (size_t)17 * 8, "syscall_frame rsp"
 );
 
-/** @name MSR indices and flags for the x86_64 SYSCALL/SYSRET mechanism. */
-#define MSR_EFER   0xC0000080
-#define MSR_STAR   0xC0000081
-#define MSR_LSTAR  0xC0000082
-#define MSR_SFMASK 0xC0000084
-#define EFER_SCE   (1 << 0)
+/** @name Model-specific registers
+ * @{ */
+#define MSR_PAT     0x00000277
+#define MSR_EFER    0xC0000080
+#define MSR_STAR    0xC0000081
+#define MSR_LSTAR   0xC0000082
+#define MSR_SFMASK  0xC0000084
+#define MSR_FS_BASE 0xC0000100
+#define MSR_GS_BASE 0xC0000101
+#define EFER_SCE    (1 << 0)
 /** @} */
+
+u64  cpu_read_msr(u32 msr);
+void cpu_write_msr(u32 msr, u64 value);
 
 /**
  * @brief Halt the CPU indefinitely.

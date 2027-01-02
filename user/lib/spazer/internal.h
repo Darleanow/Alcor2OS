@@ -51,14 +51,6 @@ extern "C"
    */
   int spz_clamp(int val, int max);
 
-  /**
-   * @brief Clamp @p r to the visible screen so out-of-bounds geometry never
-   *        crashes ncurses with a NULL window.
-   *
-   * @return   The clamped rectangle.
-   */
-  spz_rect_t spz_clamp_to_screen(spz_rect_t r);
-
 #ifdef __cplusplus
 } /* extern "C" */
 #endif
