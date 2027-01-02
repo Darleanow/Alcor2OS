@@ -83,7 +83,7 @@ public:
    * @param buffer  Buffer providing the cursor position and content size.
    * @param mode    Active mode controlling the hints and cursor visibility.
    * @param status  Message for this refresh only. Pass @c nullptr to show
-   *                the one-based line number and byte column.
+   *                the one-based line number and column.
    */
   void refresh(const Buffer &buffer, Mode mode, const char *status = nullptr);
 

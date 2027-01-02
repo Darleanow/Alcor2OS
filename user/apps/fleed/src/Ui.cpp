@@ -148,7 +148,8 @@ void Ui::refresh(const Buffer &buffer, Mode mode, const char *status)
   const auto pos = buffer.cursor();
   char       location[48];
   if(std::snprintf(
-         location, sizeof(location), "L:%zu C:%zu", pos.y + 1, pos.x + 1
+         location, sizeof(location), "L:%zu C:%zu", pos.y + 1,
+         buffer.column() + 1
      ) < 0)
     location[0] = 0;
   spz_bar_t bar = {
@@ -164,7 +165,8 @@ void Ui::refresh(const Buffer &buffer, Mode mode, const char *status)
   curs_set(mode == Mode::Commands ? 0 : 1);
   spz_statusbar(&bar);
   spz_pad_set_cursor(
-      m_pad, static_cast<int>(pos.y), static_cast<int>(pos.x + m_gutter_width)
+      m_pad, static_cast<int>(pos.y),
+      static_cast<int>(buffer.column() + m_gutter_width)
   );
   spz_pad_refresh(m_pad);
   if(mode == Mode::Commands)
