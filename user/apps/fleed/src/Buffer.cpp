@@ -15,6 +15,16 @@
 
 namespace fleed {
 
+namespace {
+
+/** @brief Whether @p byte is inside a UTF-8 character, not at its start. */
+bool isContinuation(char byte)
+{
+  return (static_cast<unsigned char>(byte) & 0xC0) == 0x80;
+}
+
+} /* namespace */
+
 bool Buffer::load(const std::filesystem::path &path)
 {
   /* Not an ifstream: libc++ reports a read error as the end of the file. */
@@ -78,8 +88,9 @@ void Buffer::newLine()
 bool Buffer::popBack()
 {
   if(m_cursor.x > 0) {
-    --m_cursor.x;
-    currentLine().erase(m_cursor.x, 1);
+    const auto end = m_cursor.x;
+    cursorMoveLeft();
+    currentLine().erase(m_cursor.x, end - m_cursor.x);
     return true;
   }
   if(m_cursor.y == 0)
@@ -98,10 +109,24 @@ const std::string &Buffer::line(size_t row) const
   return m_text.at(row);
 }
 
+size_t Buffer::column() const
+{
+  const auto &text  = m_text[m_cursor.y];
+  const auto  begin = text.begin();
+  return m_cursor.x -
+         static_cast<size_t>(std::count_if(
+             begin, begin + static_cast<std::ptrdiff_t>(m_cursor.x),
+             isContinuation
+         ));
+}
+
 void Buffer::setCursorPos(size_t x, size_t y)
 {
   m_cursor.y = std::min(y, lineCount() - 1);
   m_cursor.x = std::min(x, currentLine().size());
+  while(m_cursor.x > 0 && m_cursor.x < currentLine().size() &&
+        isContinuation(currentLine()[m_cursor.x]))
+    --m_cursor.x;
 }
 
 void Buffer::cursorMoveUp()
@@ -117,9 +142,11 @@ void Buffer::cursorMoveDown()
 
 void Buffer::cursorMoveLeft()
 {
-  if(m_cursor.x > 0)
-    --m_cursor.x;
-  else if(m_cursor.y > 0) {
+  if(m_cursor.x > 0) {
+    do {
+      --m_cursor.x;
+    } while(m_cursor.x > 0 && isContinuation(currentLine()[m_cursor.x]));
+  } else if(m_cursor.y > 0) {
     --m_cursor.y;
     cursorMoveLineEnd();
   }
@@ -127,9 +154,12 @@ void Buffer::cursorMoveLeft()
 
 void Buffer::cursorMoveRight()
 {
-  if(m_cursor.x < currentLine().size())
-    ++m_cursor.x;
-  else if(m_cursor.y + 1 < lineCount()) {
+  if(m_cursor.x < currentLine().size()) {
+    do {
+      ++m_cursor.x;
+    } while(m_cursor.x < currentLine().size() &&
+            isContinuation(currentLine()[m_cursor.x]));
+  } else if(m_cursor.y + 1 < lineCount()) {
     ++m_cursor.y;
     cursorMoveLineStart();
   }

@@ -53,6 +53,9 @@
 #define ELOOP        40  /**< Too many levels of symbolic links */
 #define ETIMEDOUT    110 /**< Connection timed out */
 
+/** Interrupted by a signal: run the syscall again, or return @c EINTR. Never
+ * seen by user programs. */
+#define ERESTART 512
 /** @} */
 
 #endif /* ALCOR2_ERRNO_H */

@@ -14,6 +14,7 @@
 #include <alcor2/mm/vmm.h>
 #include <alcor2/proc/proc.h>
 #include <alcor2/sys/internal.h>
+#include <alcor2/sys/user.h>
 
 /**
  * @brief POSIX @c stat buffer layout for the x86-64 syscall ABI.
@@ -71,18 +72,6 @@ static void fill_proc_self_exe_stat(struct stat_buf *st, proc_t *p)
   st->st_blksize = 4096;
 }
 
-/** @brief Return @c true if @p ptr is a valid, non-NULL user-space pointer. */
-static inline bool user_cstr_ok(u64 ptr)
-{
-  return ptr && vmm_is_user_ptr((void *)ptr);
-}
-
-/** @brief Return @c true if @p ptr..@p ptr+size is a valid user-space range. */
-static inline bool user_buf_ok(u64 ptr, u64 size)
-{
-  return ptr && vmm_is_user_range((void *)ptr, size);
-}
-
 /**
  * @brief Translate an internal ::vfs_stat_t into the POSIX @c stat layout.
  *
@@ -111,7 +100,7 @@ kern_err_t sys_open(u64 path, u64 flags, u64 mode, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_cstr_ok(path))
+  if(!user_string_ok(path))
     return -EFAULT;
 
   return vfs_open((const char *)path, (u32)flags);
@@ -137,7 +126,7 @@ kern_err_t sys_stat(u64 path, u64 statbuf, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_cstr_ok(path) || !user_buf_ok(statbuf, sizeof(struct stat_buf)))
+  if(!user_string_ok(path) || !user_range_ok(statbuf, sizeof(struct stat_buf)))
     return -EFAULT;
 
   if(path_is_proc_self_exe((const char *)path)) {
@@ -167,7 +156,7 @@ kern_err_t sys_fstat(u64 fd, u64 statbuf, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_buf_ok(statbuf, sizeof(struct stat_buf)))
+  if(!user_range_ok(statbuf, sizeof(struct stat_buf)))
     return -EFAULT;
 
   struct stat_buf *st = (struct stat_buf *)statbuf;
@@ -205,7 +194,7 @@ kern_err_t sys_access(u64 path, u64 mode, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_cstr_ok(path))
+  if(!user_string_ok(path))
     return -EFAULT;
 
   if(path_is_proc_self_exe((const char *)path)) {
@@ -234,7 +223,7 @@ kern_err_t
   (void)a6;
   (void)flags;
 
-  if(!user_cstr_ok(pathname))
+  if(!user_string_ok(pathname))
     return -EFAULT;
 
   const char *p = (const char *)pathname;
@@ -272,7 +261,8 @@ kern_err_t sys_newfstatat(
       return -EINVAL;
   }
 
-  if(!user_cstr_ok(pathname) || !user_buf_ok(statbuf, sizeof(struct stat_buf)))
+  if(!user_string_ok(pathname) ||
+     !user_range_ok(statbuf, sizeof(struct stat_buf)))
     return -EFAULT;
 
   const char *p = (const char *)pathname;
@@ -380,7 +370,7 @@ kern_err_t sys_getdents(u64 fd, u64 dirp, u64 count, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_buf_ok(dirp, count))
+  if(!user_range_ok(dirp, count))
     return -EFAULT;
   if(count < 32)
     return -EINVAL;
@@ -407,7 +397,7 @@ kern_err_t sys_getcwd(u64 buf, u64 size, u64 a3, u64 a4, u64 a5, u64 a6)
     return -EFAULT;
   if(size == 0)
     return -EINVAL;
-  if(!user_buf_ok(buf, size))
+  if(!user_range_ok(buf, size))
     return -EFAULT;
 
   const char *cwd = vfs_getcwd();
@@ -427,7 +417,7 @@ kern_err_t sys_chdir(u64 path, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_cstr_ok(path))
+  if(!user_string_ok(path))
     return -EFAULT;
   return vfs_chdir((const char *)path);
 }
@@ -441,7 +431,7 @@ kern_err_t sys_mkdir(u64 pathname, u64 mode, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_cstr_ok(pathname))
+  if(!user_string_ok(pathname))
     return -EFAULT;
   return vfs_mkdir((const char *)pathname);
 }
@@ -455,7 +445,7 @@ kern_err_t sys_rmdir(u64 pathname, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_cstr_ok(pathname))
+  if(!user_string_ok(pathname))
     return -EFAULT;
   i64 result = vfs_rmdir((const char *)pathname);
   return (result < 0) ? result : 0;
@@ -481,7 +471,7 @@ kern_err_t sys_unlink(u64 pathname, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_cstr_ok(pathname))
+  if(!user_string_ok(pathname))
     return -EFAULT;
   return vfs_unlink((const char *)pathname);
 }
@@ -495,7 +485,7 @@ kern_err_t sys_rename(u64 oldpath, u64 newpath, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_cstr_ok(oldpath) || !user_cstr_ok(newpath))
+  if(!user_string_ok(oldpath) || !user_string_ok(newpath))
     return -EFAULT;
 
   i64 result = vfs_rename((const char *)oldpath, (const char *)newpath);
@@ -529,7 +519,7 @@ kern_err_t sys_pread64(u64 fd, u64 buf, u64 count, u64 offset, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_buf_ok(buf, count))
+  if(!user_range_ok(buf, count))
     return -EFAULT;
   i64 saved = vfs_seek((i64)fd, 0, SEEK_CUR);
   if(saved < 0)
@@ -552,7 +542,7 @@ kern_err_t sys_pwrite64(u64 fd, u64 buf, u64 count, u64 offset, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_buf_ok(buf, count))
+  if(!user_range_ok(buf, count))
     return -EFAULT;
   if(fd <= 2)
     return sys_write(fd, buf, count, 0, 0, 0);
@@ -600,7 +590,7 @@ kern_err_t sys_readlink(u64 path, u64 buf, u64 bufsiz, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_cstr_ok(path) || !user_buf_ok(buf, bufsiz))
+  if(!user_string_ok(path) || !user_range_ok(buf, bufsiz))
     return -EFAULT;
   if(bufsiz == 0)
     return -EINVAL;
@@ -638,7 +628,7 @@ kern_err_t sys_pipe(u64 pipefd, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
 
   if(!pipefd)
     return -EFAULT;
-  if(!vmm_is_user_range((void *)pipefd, sizeof(int) * 2))
+  if(!user_range_ok(pipefd, sizeof(int) * 2))
     return -EFAULT;
   if(!proc_current())
     return -EINVAL;

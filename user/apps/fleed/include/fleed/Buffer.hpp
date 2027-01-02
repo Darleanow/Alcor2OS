@@ -26,8 +26,8 @@ struct Cursor
  * between line feeds. The cursor may sit just past the last byte, so a
  * line of length N has N + 1 insertion positions.
  *
- * @note Horizontal movement and deletion operate on bytes. A multibyte
- * character can span several cursor positions.
+ * @note Horizontal movement and deletion work on whole UTF-8 characters, the
+ * cursor is never inside one.
  */
 class Buffer
 {
@@ -74,7 +74,7 @@ public:
   void newLine();
 
   /**
-   * @brief Delete the previous byte. At column zero, join this line
+   * @brief Delete the previous character. At column zero, join this line
    *        to the previous one and leave the cursor at the join.
    *
    * @return @c true if anything was removed; @c false when the cursor was
@@ -110,6 +110,9 @@ public:
     return m_cursor;
   }
 
+  /** @brief Characters before the cursor in its line. */
+  [[nodiscard]] size_t column() const;
+
   /**
    * @brief Move to the requested row, then clamp the offset to its length.
    *
@@ -124,9 +127,10 @@ public:
   void cursorMoveUp();
   /** @brief Move the cursor one line down, clamping the column if needed. */
   void cursorMoveDown();
-  /** @brief Move the cursor one byte left, wrapping to the previous line. */
+  /** @brief Move the cursor one character left, wrapping to the previous line.
+   */
   void cursorMoveLeft();
-  /** @brief Move the cursor one byte right, wrapping to the next line. */
+  /** @brief Move the cursor one character right, wrapping to the next line. */
   void cursorMoveRight();
   /** @brief Move the cursor to the first byte of the current line. */
   void cursorMoveLineStart();

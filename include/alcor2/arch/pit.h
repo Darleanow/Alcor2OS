@@ -29,9 +29,6 @@
  */
 void pit_init(u32 frequency);
 
-/** @brief Current tick rate in Hz. */
-u32 pit_get_frequency(void);
-
 /**
  * @brief Add a vote for ::PIT_TICK_HZ_FAST (refcounted).
  *
@@ -48,12 +45,6 @@ void pit_reset_fast(void);
 
 /** @brief Run the scheduler on each tick (enable preemption). */
 void pit_enable_sched(void);
-
-/**
- * @brief Raw tick count since init.
- * @return Ticks elapsed. Rate-dependent - use ::pit_get_ns for wall time.
- */
-u64 pit_get_ticks(void);
 
 /**
  * @brief Monotonic time since init, continuous across rate changes.

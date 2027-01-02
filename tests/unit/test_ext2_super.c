@@ -99,7 +99,9 @@ static void setup_valid_sb(void)
   sb->s_log_block_size   = 0; // 1024 bytes
   sb->s_blocks_per_group = 8192;
   sb->s_inodes_per_group = 8192;
-  sb->s_rev_level        = 0;
+  sb->s_rev_level        = 1;
+  sb->s_inode_size       = 128;
+  sb->s_feature_incompat = EXT2_INCOMPAT_FILETYPE;
   sb->s_first_data_block = 1;
   sb->s_blocks_count     = 8192;
   sb->s_inodes_count     = 8192;
@@ -171,17 +173,13 @@ static void ext2_mount_rev1_inode_size(void **state)
   assert_int_equal(vol->inode_size, 256);
 }
 
-static void ext2_mount_rev0_inode_size(void **state)
+static void ext2_mount_refuses_rev0(void **state)
 {
   (void)state;
   ext2_init(&mock_dev);
   setup_valid_sb();
-  ext2_superblock_t *sb = (ext2_superblock_t *)(mock_disk + 1024);
-  sb->s_rev_level       = 0;
-  sb->s_inode_size      = 256; // Should be ignored
-  ext2_volume_t *vol    = ext2_mount(&mock_dev, 0);
-  assert_non_null(vol);
-  assert_int_equal(vol->inode_size, 128);
+  ((ext2_superblock_t *)(mock_disk + 1024))->s_rev_level = 0;
+  assert_null(ext2_mount(&mock_dev, 0));
 }
 
 static void ext2_unmount_flushes_metadata_and_frees_volume(void **state)
@@ -344,7 +342,7 @@ int main(void)
       cmocka_unit_test(ext2_mount_fails_on_gdt_read_error),
       cmocka_unit_test(ext2_mount_fails_on_invalid_magic),
       cmocka_unit_test(ext2_mount_fails_when_slots_full),
-      cmocka_unit_test(ext2_mount_rev0_inode_size),
+      cmocka_unit_test(ext2_mount_refuses_rev0),
       cmocka_unit_test(ext2_mount_rev1_inode_size),
       cmocka_unit_test(ext2_mount_validates_superblock_cleanly),
       cmocka_unit_test(ext2_unmount_flushes_metadata_and_frees_volume),

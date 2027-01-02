@@ -1,4 +1,5 @@
 #include "test_common.h"
+#include "user_mocks.h"
 
 #include <alcor2/errno.h>
 #include <alcor2/fs/vfs.h>
@@ -96,14 +97,26 @@ proc_t       *proc_current(void)
 {
   return &g_proc;
 }
-void proc_schedule(void) {}
-void proc_block(proc_t *p)
+/* The clock jumps to the end of every wait, unless a signal comes. */
+static u64 g_pit_ns = 1;
+static i64 g_signal = 0;
+i64        proc_wait(const void *channel, u64 deadline)
 {
-  (void)p;
+  (void)channel;
+  if(g_signal)
+    return g_signal;
+  assert_true(deadline); /* would wait forever */
+  g_pit_ns = deadline;
+  return -ETIMEDOUT;
 }
-void proc_wake(proc_t *p)
+i64 proc_wait_io(u32 seen, u64 deadline)
 {
-  (void)p;
+  (void)seen;
+  return proc_wait(NULL, deadline);
+}
+u32 proc_io_events(void)
+{
+  return 0;
 }
 
 /* cpu stubs */
@@ -111,15 +124,9 @@ void cpu_enable_interrupts(void) {}
 void cpu_disable_interrupts(void) {}
 
 /* pit stubs */
-static u64 g_pit_ns   = 0;
-static u32 g_pit_freq = 100;
 u64        pit_get_ns(void)
 {
   return g_pit_ns;
-}
-u32 pit_get_frequency(void)
-{
-  return g_pit_freq;
 }
 
 #include "../../src/kernel/sys/sys_io.c"
@@ -311,56 +318,6 @@ static void writev_skips_null_base(void **state)
   assert_int_equal(sys_writev(1, (u64)v, 2, 0, 0, 0), 0);
 }
 
-/* io__ms_to_hlt_ticks */
-static void ms_to_ticks_basic(void **state)
-{
-  (void)state;
-  g_pit_freq = 100; /* 100 Hz = 10ms per tick */
-  u64 t      = io__ms_to_hlt_ticks(10);
-  assert_true(t >= 1);
-}
-
-static void ms_to_ticks_zero_ms_tick_fallback(void **state)
-{
-  (void)state;
-  g_pit_freq = 2000; /* 2000 Hz: ms_tick = 1000/2000 = 0 -> forced to 1 */
-  u64 t      = io__ms_to_hlt_ticks(1);
-  assert_true(t >= 1);
-}
-
-/* io__timeout_calc */
-static void timeout_calc_negative_is_infinite(void **state)
-{
-  (void)state;
-  bool immediate, infinite;
-  u64  ticks;
-  io__timeout_calc(-1, &immediate, &infinite, &ticks);
-  assert_false(immediate);
-  assert_true(infinite);
-}
-
-static void timeout_calc_zero_is_immediate(void **state)
-{
-  (void)state;
-  bool immediate, infinite;
-  u64  ticks;
-  io__timeout_calc(0, &immediate, &infinite, &ticks);
-  assert_true(immediate);
-  assert_false(infinite);
-}
-
-static void timeout_calc_positive(void **state)
-{
-  (void)state;
-  g_pit_freq = 100;
-  bool immediate, infinite;
-  u64  ticks;
-  io__timeout_calc(100, &immediate, &infinite, &ticks);
-  assert_false(immediate);
-  assert_false(infinite);
-  assert_true(ticks >= 1);
-}
-
 /* poll__fd_is_open */
 static void poll_fd_negative_not_open(void **state)
 {
@@ -418,56 +375,6 @@ static void poll_fill_not_ready(void **state)
   assert_int_equal(e.revents, 0);
 }
 
-/* parse_timeval */
-static void parse_timeval_efault_on_bad_ptr(void **state)
-{
-  (void)state;
-  g_user_range_ok = false;
-  bool imm;
-  u64  ticks;
-  assert_int_equal(parse_timeval(0x1000, &imm, &ticks), -EFAULT);
-}
-
-static void parse_timeval_zero_is_immediate(void **state)
-{
-  (void)state;
-  struct
-  {
-    i64 sec;
-    i64 usec;
-  } tv = {0, 0};
-  bool imm;
-  u64  ticks;
-  assert_int_equal(parse_timeval((u64)&tv, &imm, &ticks), 0);
-  assert_true(imm);
-}
-
-static void parse_timeval_negative_sec_einval(void **state)
-{
-  (void)state;
-  struct
-  {
-    i64 sec;
-    i64 usec;
-  } tv = {-1, 0};
-  bool imm;
-  u64  ticks;
-  assert_int_equal(parse_timeval((u64)&tv, &imm, &ticks), -EINVAL);
-}
-
-static void parse_timeval_bad_usec_einval(void **state)
-{
-  (void)state;
-  struct
-  {
-    i64 sec;
-    i64 usec;
-  } tv = {0, 2000000LL};
-  bool imm;
-  u64  ticks;
-  assert_int_equal(parse_timeval((u64)&tv, &imm, &ticks), -EINVAL);
-}
-
 /* select_scan */
 static void select_scan_read_ready(void **state)
 {
@@ -503,10 +410,13 @@ static void select_nfds_too_large(void **state)
   assert_int_equal((i64)sys_select(2000, 0, 0, 0, 0, 0), -EINVAL);
 }
 
-static void select_nfds_nonzero_no_sets_einval(void **state)
+static void select_without_sets_is_a_sleep(void **state)
 {
   (void)state;
-  assert_int_equal((i64)sys_select(1, 0, 0, 0, 0, 0), -EINVAL);
+  i64 tv[]  = {0, 3};
+  u64 start = g_pit_ns;
+  assert_int_equal(sys_select(1, 0, 0, 0, (u64)tv, 0), 0);
+  assert_int_equal(g_pit_ns - start, 3000);
 }
 
 static void select_efault_on_bad_readfds(void **state)
@@ -551,7 +461,6 @@ static void select_immediate_no_ready(void **state)
 {
   (void)state;
   g_vfs_sel_read = 0;
-  g_pit_freq     = 100;
   unsigned long rset[16];
   kzero(rset, sizeof(rset));
   rset[0] = 1UL;
@@ -890,6 +799,45 @@ static void select_nlongs_too_large_einval(void **state)
   );
 }
 
+/* The time limits are kept to the nanosecond. */
+static void waits_end_on_time(void **state)
+{
+  (void)state;
+  g_vfs_sel_read      = 0;
+  poll_entry_t  p[1]  = {{3, 0x001, 0}};
+  unsigned long set[] = {1};
+  i64           tv[]  = {2, 500000}, ts[] = {1, 250}, rem[2];
+  u64           start = g_pit_ns;
+  assert_int_equal(sys_poll((u64)p, 1, 150, 0, 0, 0), 0);
+  assert_int_equal(g_pit_ns - start, 150000000);
+  start = g_pit_ns;
+  assert_int_equal(sys_select(1, (u64)set, 0, 0, (u64)tv, 0), 0);
+  assert_int_equal(g_pit_ns - start, 2500000000);
+  assert_int_equal(set[0], 0);
+  start = g_pit_ns;
+  assert_int_equal(sys_nanosleep((u64)ts, 0, 0, 0, 0, 0), 0);
+  assert_int_equal(g_pit_ns - start, 1000000250);
+  g_signal = -ERESTART;
+  assert_int_equal(sys_nanosleep((u64)ts, (u64)rem, 0, 0, 0, 0), -EINTR);
+  assert_int_equal(rem[0], 1);
+  assert_int_equal(rem[1], 250);
+  assert_int_equal(sys_poll((u64)p, 1, -1, 0, 0, 0), -EINTR);
+  set[0] = 1;
+  assert_int_equal(sys_select(1, (u64)set, 0, 0, 0, 0), -EINTR);
+  assert_int_equal(set[0], 1);
+  g_signal = 0;
+}
+
+static void bad_times_are_refused(void **state)
+{
+  (void)state;
+  i64 negative[] = {-1, 0}, too_many[] = {0, 1000000000};
+  assert_int_equal(sys_nanosleep((u64)negative, 0, 0, 0, 0, 0), -EINVAL);
+  assert_int_equal(sys_nanosleep((u64)too_many, 0, 0, 0, 0, 0), -EINVAL);
+  assert_int_equal(sys_select(0, 0, 0, 0, (u64)negative, 0), -EINVAL);
+  assert_int_equal(sys_select(0, 0, 0, 0, (u64)too_many, 0), -EINVAL);
+}
+
 int main(void)
 {
   const struct CMUnitTest tests[] = {
@@ -913,12 +861,7 @@ int main(void)
       cmocka_unit_test_setup(writev_writes_single_iov, setup),
       cmocka_unit_test_setup(writev_skips_null_base, setup),
       /* io__ms_to_hlt_ticks */
-      cmocka_unit_test_setup(ms_to_ticks_basic, setup),
-      cmocka_unit_test_setup(ms_to_ticks_zero_ms_tick_fallback, setup),
       /* io__timeout_calc */
-      cmocka_unit_test_setup(timeout_calc_negative_is_infinite, setup),
-      cmocka_unit_test_setup(timeout_calc_zero_is_immediate, setup),
-      cmocka_unit_test_setup(timeout_calc_positive, setup),
       /* poll__fd_is_open */
       cmocka_unit_test_setup(poll_fd_negative_not_open, setup),
       cmocka_unit_test_setup(poll_fd_valid_is_open, setup),
@@ -928,16 +871,12 @@ int main(void)
       cmocka_unit_test_setup(poll_fill_write_ready, setup),
       cmocka_unit_test_setup(poll_fill_not_ready, setup),
       /* parse_timeval */
-      cmocka_unit_test_setup(parse_timeval_efault_on_bad_ptr, setup),
-      cmocka_unit_test_setup(parse_timeval_zero_is_immediate, setup),
-      cmocka_unit_test_setup(parse_timeval_negative_sec_einval, setup),
-      cmocka_unit_test_setup(parse_timeval_bad_usec_einval, setup),
       /* select_scan */
       cmocka_unit_test_setup(select_scan_read_ready, setup),
       cmocka_unit_test_setup(select_scan_not_ready_clears_bit, setup),
       /* sys_select */
       cmocka_unit_test_setup(select_nfds_too_large, setup),
-      cmocka_unit_test_setup(select_nfds_nonzero_no_sets_einval, setup),
+      cmocka_unit_test_setup(select_without_sets_is_a_sleep, setup),
       cmocka_unit_test_setup(select_efault_on_bad_readfds, setup),
       cmocka_unit_test_setup(select_poll_read_ready, setup),
       cmocka_unit_test_setup(select_nfds_zero_immediate_returns_zero, setup),
@@ -975,6 +914,8 @@ int main(void)
       cmocka_unit_test_setup(poll_fill_fd_valid_but_closed_nval, setup),
       cmocka_unit_test_setup(poll_timeout_exhausted_returns_zero, setup),
       cmocka_unit_test_setup(select_nlongs_too_large_einval, setup),
+      cmocka_unit_test_setup(waits_end_on_time, setup),
+      cmocka_unit_test_setup(bad_times_are_refused, setup),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

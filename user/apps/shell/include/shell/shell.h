@@ -11,7 +11,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-#define MAX_CMD_LEN 256
+#define MAX_CMD_LEN 8192
 #define MAX_PATH    256
 
 /** @brief Write a string to the terminal. */
@@ -149,7 +149,7 @@ void sh_format_prompt(char *out, size_t cap);
  * @param buf   Destination accumulator (NUL-terminated on return).
  * @param size  Capacity of @p buf in bytes.
  * @return Total bytes accumulated, @c RL_EOF on Ctrl-D at an empty primary
- *         prompt, or 0 when interrupted (Ctrl-C).
+ *         prompt, or 0 when interrupted (Ctrl-C) or too long.
  */
 int sh_read_complete_statement(char *buf, size_t size);
 

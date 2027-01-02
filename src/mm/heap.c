@@ -164,7 +164,7 @@ void heap_init(void)
   }
 
   console_printf(
-      "[HEAP] %d KB at 0x%x\n", (int)(heap_size / 1024), (u64)KERNEL_HEAP_BASE
+      "[HEAP] %d KB at %x\n", (int)(heap_size / 1024), (u64)KERNEL_HEAP_BASE
   );
 }
 

@@ -1,4 +1,5 @@
 #include "test_common.h"
+#include "user_mocks.h"
 
 #include <alcor2/mm/memory_layout.h>
 #include <alcor2/mm/vmm.h>

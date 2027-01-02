@@ -213,6 +213,12 @@ static void blit_underline_32bpp(u32 px_x, u32 px_y, u32 eff_fg)
 
 void blit_cell_data(const fb_cell_t *c, int col, int row)
 {
+  fb_cell_t hidden;
+  if((c->attr & FB_ATTR_BLINK) && !fb_ctx.cell_blink_on) {
+    hidden    = *c;
+    hidden.cp = ' ';
+    c         = &hidden;
+  }
   u32  eff_fg = (c->attr & FB_ATTR_REVERSE) ? c->bg : c->fg;
   u32  eff_bg = (c->attr & FB_ATTR_REVERSE) ? c->fg : c->bg;
   u32  px_x   = (u32)fb_ctx.margin_x + (u32)col * (u32)fb_ctx.cell_w;

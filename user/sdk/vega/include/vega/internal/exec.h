@@ -14,4 +14,7 @@
  */
 int vega_exec(ast_t *node);
 
+/** @brief Forget a previous @ref vega_interrupt. */
+void exec_clear_interrupt(void);
+
 #endif /* VEGA_EXEC_H */

@@ -9,11 +9,7 @@
 #include <alcor2/mm/vmm.h>
 #include <alcor2/proc/proc.h>
 #include <alcor2/sys/internal.h>
-
-static inline bool user_buf_ok(u64 ptr, u64 size)
-{
-  return ptr && vmm_is_user_range((void *)ptr, size);
-}
+#include <alcor2/sys/user.h>
 
 kern_err_t sys_uname(u64 buf, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
 {
@@ -31,7 +27,7 @@ kern_err_t sys_uname(u64 buf, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
     char version[65];
     char machine[65];
   } *u = (void *)buf;
-  if(!user_buf_ok(buf, sizeof(*u)))
+  if(!user_range_ok(buf, sizeof(*u)))
     return -EFAULT;
 
   kzero(u, sizeof(*u));
@@ -51,7 +47,7 @@ kern_err_t sys_gettimeofday(u64 tv, u64 tz, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_buf_ok(tv, 16))
+  if(!user_range_ok(tv, 16))
     return -EFAULT;
 
   struct
@@ -87,8 +83,6 @@ kern_err_t sys_gettimeofday(u64 tv, u64 tz, u64 a3, u64 a4, u64 a5, u64 a6)
 
 #define FUTEX_QUEUE_LEN       256
 
-extern void proc_schedule(void);
-
 static struct
 {
   u64     key_pa; /**< Full physical addr of backing u32 word */
@@ -105,7 +99,7 @@ static u64 futex_key_pa(u64 uaddr)
 
 static bool futex_read_u32(u64 uaddr, u32 *out)
 {
-  if(!user_buf_ok(uaddr, sizeof(u32)))
+  if(!user_range_ok(uaddr, sizeof(u32)))
     return false;
   u64 pa = vmm_get_phys(uaddr);
   if(!pa)
@@ -113,6 +107,15 @@ static bool futex_read_u32(u64 uaddr, u32 *out)
   const volatile u32 *kv = (const volatile u32 *)phys_to_virt(pa);
   *out                   = *kv;
   return true;
+}
+
+static i64 copy_user_timespec(u64 ptr, u64 *ns)
+{
+  i64 ts[2];
+  if(copy_from_user(ts, ptr, sizeof(ts)) < 0 || ts[0] < 0 || ts[1] < 0)
+    return -EFAULT;
+  *ns = (u64)ts[0] * 1000000000ull + (u64)ts[1];
+  return 0;
 }
 
 static u64 futex_wake_pa(u64 key_pa, u64 max_wake)
@@ -125,11 +128,10 @@ static u64 futex_wake_pa(u64 key_pa, u64 max_wake)
     if(g_futex_q[i].key_pa != key_pa || !g_futex_q[i].waiter)
       continue;
 
-    proc_t *w           = g_futex_q[i].waiter;
+    const proc_t *w     = g_futex_q[i].waiter;
     g_futex_q[i].key_pa = 0;
     g_futex_q[i].waiter = NULL;
-    if(w->state == PROC_STATE_BLOCKED)
-      w->state = PROC_STATE_READY;
+    proc_wakeup(w);
     woke++;
   }
 
@@ -169,14 +171,11 @@ static u64 futex_requeue_pa(u64 from_pa, u64 to_pa, u64 max_mv)
 kern_err_t
     sys_futex(u64 uaddr, u64 op, u64 val, u64 timeout, u64 uaddr2, u64 val3)
 {
-  (void)timeout;
-
   u32 cmd = (u32)op & ~(FUTEX_PRIVATE_FLAG | FUTEX_CLOCK_REALTIME);
 
-  /* Priority-inheritance / lock-pi: not implemented in full; treat as the
-   * closest non-PI primitive so libstdc++/musl does not spin into abort. */
+  /* Success here would let two threads hold the same lock. */
   if(cmd == FUTEX_LOCK_PI || cmd == FUTEX_TRYLOCK_PI || cmd == FUTEX_UNLOCK_PI)
-    return 0;
+    return -ENOSYS;
   if(cmd == FUTEX_WAIT_REQUEUE_PI)
     cmd = FUTEX_WAIT;
   if(cmd == FUTEX_CMP_REQUEUE_PI)
@@ -218,23 +217,36 @@ kern_err_t
     if(slot < 0)
       return -ENOMEM;
 
+    /* FUTEX_WAIT_BITSET gives the end of the wait, FUTEX_WAIT its length. */
+    u64 deadline = 0;
+    if(timeout) {
+      if(copy_user_timespec(timeout, &deadline) < 0)
+        return -EFAULT;
+      if(cmd == FUTEX_WAIT)
+        deadline += pit_get_ns();
+      if(deadline == 0)
+        return -ETIMEDOUT;
+    }
+
     g_futex_q[slot].key_pa = key;
     g_futex_q[slot].waiter = cur;
-    cur->state             = PROC_STATE_BLOCKED;
-    proc_schedule();
+    i64 ret                = 0;
+    while(g_futex_q[slot].waiter == cur && ret == 0)
+      ret = proc_wait(cur, deadline);
 
-    if(g_futex_q[slot].waiter == cur) {
+    bool woken = g_futex_q[slot].waiter != cur;
+    if(!woken) {
       g_futex_q[slot].key_pa = 0;
       g_futex_q[slot].waiter = NULL;
     }
-    return 0;
+    return woken ? 0 : (kern_err_t)ret;
   }
 
   if(cmd == FUTEX_WAKE || cmd == FUTEX_WAKE_BITSET) {
     u64 k = futex_key_pa(uaddr);
     if(!k)
       return -EFAULT;
-    return (kern_err_t)futex_wake_pa(k, val ? val : ~(u64)0);
+    return (kern_err_t)futex_wake_pa(k, val);
   }
 
   /* REQUEUE variants (musl pthread_cond). Keep semantics loose: wake every
@@ -252,7 +264,7 @@ kern_err_t
         return -EAGAIN;
     }
 
-    if(!user_buf_ok(uaddr2, sizeof(u32)))
+    if(!user_range_ok(uaddr2, sizeof(u32)))
       return -EFAULT;
 
     u64 k1 = futex_key_pa(uaddr);
@@ -262,7 +274,6 @@ kern_err_t
 
     u64 wk = futex_wake_pa(k1, ~(u64)0);
     u64 rq = futex_requeue_pa(k1, k2, ~(u64)0);
-    (void)timeout;
     return (kern_err_t)(wk + rq);
   }
 
@@ -282,7 +293,7 @@ kern_err_t sys_clock_gettime(u64 clk, u64 tp, u64 a3, u64 a4, u64 a5, u64 a6)
     i64 s;
     i64 ns;
   } *ts = (void *)tp;
-  if(!user_buf_ok(tp, sizeof(*ts)))
+  if(!user_range_ok(tp, sizeof(*ts)))
     return -EFAULT;
 
   u64 ns = pit_get_ns();
@@ -324,7 +335,7 @@ kern_err_t sys_sched_getaffinity(
   if(cpusetsize == 0 || !mask)
     return -EINVAL;
 
-  if(!vmm_is_user_range((void *)mask, cpusetsize))
+  if(!user_range_ok(mask, cpusetsize))
     return -EFAULT;
 
   u8 *m = (u8 *)mask;
@@ -383,7 +394,7 @@ kern_err_t sys_getrlimit(u64 resource, u64 rlim, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_buf_ok(rlim, sizeof(struct k_rlimit)))
+  if(!user_range_ok(rlim, sizeof(struct k_rlimit)))
     return -EFAULT;
 
   fill_default_rlimit(resource, (struct k_rlimit *)rlim);
@@ -400,7 +411,7 @@ kern_err_t sys_prlimit64(
   (void)a6;
 
   if(old_limit) {
-    if(!user_buf_ok(old_limit, sizeof(struct k_rlimit)))
+    if(!user_range_ok(old_limit, sizeof(struct k_rlimit)))
       return -EFAULT;
     fill_default_rlimit(resource, (struct k_rlimit *)old_limit);
   }

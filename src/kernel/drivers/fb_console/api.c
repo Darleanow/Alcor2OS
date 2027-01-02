@@ -85,19 +85,22 @@ bool fb_console_init(void *fb, u64 width, u64 height, u64 pitch, u16 bpp)
   if(!fb_console_alloc_grid())
     return false;
   scrollback_alloc_for(fb_ctx.cols);
-  flush_ci_ensure(fb_ctx.cols);
   return true;
 }
 
 void fb_console_write_begin(void)
 {
+  static bool started;
   if(fb_ctx.yielded || !fb_ctx.cells)
     return;
+  if(!started) /* the boot messages are still on the screen */
+    clear_framebuffer();
+  started        = true;
+  fb_ctx.writing = true;
   scrollback_exit();
   fb_ctx.batch_r0 = fb_ctx.rows;
   fb_ctx.batch_r1 = -1;
-  caret_invalidate_in_batch();
-  fb_ctx.in_batch = true;
+  caret_invalidate();
 }
 
 void fb_console_write_raw(const void *buf, size_t len)
@@ -113,12 +116,12 @@ void fb_console_write_end(void)
 {
   if(fb_ctx.yielded || !fb_ctx.cells)
     return;
-  fb_ctx.in_batch = false;
   flush_pending_scroll();
   flush_batch();
   fb_ctx.blink_ticks = FB_BLINK_PERIOD_TICKS;
   fb_ctx.blink_on    = 1;
   caret_paint();
+  fb_ctx.writing = false;
 }
 
 void fb_console_write(const void *buf, size_t len)
@@ -170,8 +173,9 @@ static void blink_tick(void)
 
 void fb_console_tick(void)
 {
-  if(fb_ctx.yielded || !fb_ctx.cells)
+  if(fb_ctx.yielded || fb_ctx.writing || !fb_ctx.cells)
     return;
+  scrollback_apply_request();
   if(fb_ctx.blink_ticks == 0)
     blink_tick();
   else
@@ -220,12 +224,7 @@ void fb_console_reclaim(void)
   mouse_cursor_drop();
   if(!fb_ctx.cells)
     return;
-  if(fb_ctx.base && fb_ctx.bytes_pp == 4u)
-    for(u32 y = 0; y < fb_ctx.height; y++)
-      fill32(
-          (volatile u32 *)(fb_ctx.base + (u64)y * fb_ctx.pitch),
-          BGRA_OPAQUE_ALPHA | fb_ctx.default_bg, fb_ctx.width
-      );
+  clear_framebuffer();
   scrollback_drop_pending();
   for(int r = 0; r < fb_ctx.rows; r++)
     for(int c = 0; c < fb_ctx.cols; c++)

@@ -17,13 +17,7 @@
 #include <alcor2/mm/vmm.h>
 #include <alcor2/proc/proc.h>
 #include <alcor2/sys/internal.h>
-
-/** @brief Return @c true if @p ptr..@p ptr+size is a valid user read/write
- * range. */
-static inline bool user_rw_ok(u64 ptr, u64 size)
-{
-  return ptr && vmm_is_user_range((void *)ptr, size);
-}
+#include <alcor2/sys/user.h>
 
 /**
  * @brief Read up to @p count bytes from @p fd into @p buf.
@@ -41,7 +35,7 @@ kern_err_t sys_read(u64 fd, u64 buf, u64 count, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_rw_ok(buf, count))
+  if(!user_range_ok(buf, count))
     return -EFAULT;
   if(count == 0)
     return 0;
@@ -64,7 +58,7 @@ kern_err_t sys_write(u64 fd, u64 buf, u64 count, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_rw_ok(buf, count))
+  if(!user_range_ok(buf, count))
     return -EFAULT;
   if(count == 0)
     return 0;
@@ -96,43 +90,35 @@ kern_err_t sys_ioctl(u64 fd, u64 request, u64 arg, u64 a4, u64 a5, u64 a6)
   return vfs_ioctl((i64)fd, request, arg);
 }
 
-/**
- * @brief Sleep for the duration described by @p req (@c struct @c timespec).
- *
- * @p rem is not filled, a sleep is never interrupted.
- */
+/** @brief Sleep for @p req, a @c struct @c timespec. @p rem gets what is left
+ * when a signal ends the sleep. */
 kern_err_t sys_nanosleep(u64 req, u64 rem, u64 a3, u64 a4, u64 a5, u64 a6)
 {
-  (void)rem;
   (void)a3;
   (void)a4;
   (void)a5;
   (void)a6;
 
-  struct timespec
-  {
-    i64 sec;
-    i64 nsec;
-  };
-
-  if(!user_rw_ok(req, sizeof(struct timespec)))
+  i64 ts[2]; /* seconds, nanoseconds */
+  if(copy_from_user(ts, req, sizeof(ts)) < 0)
     return -EFAULT;
-
-  const struct timespec *ts = (const struct timespec *)req;
-  if(ts->sec < 0 || ts->nsec < 0 || ts->nsec >= 1000000000)
+  if(ts[0] < 0 || ts[1] < 0 || ts[1] >= 1000000000)
     return -EINVAL;
 
-  /* Sleep against the monotonic ns clock so the duration holds regardless of
-   * the PIT rate. HLT wakes on each tick; the loop re-checks until the deadline
-   * (so the actual sleep is at least one tick). */
-  u64 want_ns  = (u64)ts->sec * 1000000000ULL + (u64)ts->nsec;
-  u64 deadline = pit_get_ns() + want_ns;
-  while(pit_get_ns() < deadline) {
-    cpu_enable_interrupts();
-    __asm__ volatile("hlt");
-    cpu_disable_interrupts();
-  }
-  return 0;
+  u64 deadline = pit_get_ns() + (u64)ts[0] * 1000000000ull + (u64)ts[1];
+  i64 ret      = 0;
+  while(ret == 0 && pit_get_ns() < deadline)
+    ret = proc_wait(ts, deadline); /* nobody wakes this channel */
+  if(ret != -ERESTART)
+    return 0;
+
+  u64 now  = pit_get_ns();
+  u64 left = now < deadline ? deadline - now : 0;
+  ts[0]    = (i64)(left / 1000000000ull);
+  ts[1]    = (i64)(left % 1000000000ull);
+  if(rem && copy_to_user(rem, ts, sizeof(ts)) < 0)
+    return -EFAULT;
+  return -EINTR;
 }
 
 /** @brief Scatter-gather read: read from @p fd into @p iovcnt buffers. */
@@ -142,7 +128,7 @@ struct iovec
   u64   iov_len;
 };
 
-#define SYS_READV_IOV_MAX 1024
+#define IOV_MAX 1024
 
 kern_err_t sys_readv(u64 fd, u64 iov_ptr, u64 iovcnt, u64 a4, u64 a5, u64 a6)
 {
@@ -150,9 +136,9 @@ kern_err_t sys_readv(u64 fd, u64 iov_ptr, u64 iovcnt, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(iovcnt == 0 || iovcnt > SYS_READV_IOV_MAX)
+  if(iovcnt == 0 || iovcnt > IOV_MAX)
     return -EINVAL;
-  if(!iov_ptr || !user_rw_ok(iov_ptr, iovcnt * sizeof(struct iovec)))
+  if(!user_range_ok(iov_ptr, iovcnt * sizeof(struct iovec)))
     return -EFAULT;
 
   const struct iovec *vec   = (const struct iovec *)iov_ptr;
@@ -161,7 +147,7 @@ kern_err_t sys_readv(u64 fd, u64 iov_ptr, u64 iovcnt, u64 a4, u64 a5, u64 a6)
   for(u64 i = 0; i < iovcnt; i++) {
     if(!vec[i].iov_base || vec[i].iov_len == 0)
       continue;
-    if(!user_rw_ok((u64)vec[i].iov_base, vec[i].iov_len))
+    if(!user_range_ok((u64)vec[i].iov_base, vec[i].iov_len))
       return -EFAULT;
 
     u64 chunk = sys_read(fd, (u64)vec[i].iov_base, vec[i].iov_len, 0, 0, 0);
@@ -191,7 +177,9 @@ kern_err_t sys_writev(u64 fd, u64 iov, u64 iovcnt, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!iov)
+  if(iovcnt > IOV_MAX)
+    return -EINVAL;
+  if(iovcnt && !user_range_ok(iov, iovcnt * sizeof(struct iovec)))
     return -EFAULT;
 
   const struct iovec *vec   = (const struct iovec *)iov;
@@ -227,21 +215,6 @@ static inline void sel_fdclr(unsigned long *s, u32 fd)
     s[fd / SEL_NFDBITS] &= ~(1UL << (fd % SEL_NFDBITS));
 }
 
-/** @brief Zero bits above @p nfds in the three @c fd_set arrays to avoid stale
- * results. */
-static inline void sel_mask_high_bits(
-    unsigned long *r, unsigned long *w, unsigned long *e, u32 nfds, u32 nlongs
-)
-{
-  if(nfds % SEL_NFDBITS) {
-    unsigned long m = (1UL << (nfds % SEL_NFDBITS)) - 1UL;
-    u32           i = nlongs - 1;
-    r[i] &= m;
-    w[i] &= m;
-    e[i] &= m;
-  }
-}
-
 /** @brief Return positive if @p fd has data available, 0 if not, negative on
  * error. */
 static i32 sel_read_ready(u64 fd)
@@ -260,18 +233,6 @@ static i32 sel_write_ready(u64 fd)
   return vfs_select_write_ready((i64)fd);
 }
 
-/** @brief Convert a millisecond timeout to whole HLT ticks at the current PIT
- * rate, rounding up to at least one. */
-static u64 io__ms_to_hlt_ticks(u64 ms)
-{
-  u64 hz      = pit_get_frequency();
-  u64 ms_tick = 1000u / hz;
-  if(ms_tick == 0)
-    ms_tick = 1;
-  u64 t = (ms + ms_tick - 1) / ms_tick;
-  return t ? t : 1;
-}
-
 /** POSIX @c poll(2) event bits (subset). */
 #define POLL__IN       0x001
 #define POLL__PRI      0x002
@@ -285,33 +246,6 @@ typedef struct
   i16 events;
   i16 revents;
 } poll__fd_abi_t;
-
-/**
- * @brief Compute select/poll timeout parameters from a millisecond value.
- *
- * Negative @p ms_signed means infinite wait.  Zero means poll-and-return.
- * Positive values are converted to HLT ticks via ::io__ms_to_hlt_ticks.
- */
-static void io__timeout_calc(
-    i32 ms_signed, bool *immediate, bool *infinite, u64 *wait_ticks
-)
-{
-  if(ms_signed < 0) {
-    *immediate  = false;
-    *infinite   = true;
-    *wait_ticks = 0;
-    return;
-  }
-  *infinite = false;
-  if(ms_signed == 0) {
-    *immediate  = true;
-    *wait_ticks = 0;
-    return;
-  }
-  *immediate  = false;
-  u64 ms      = (u64)ms_signed;
-  *wait_ticks = io__ms_to_hlt_ticks(ms);
-}
 
 /** @brief Return @c true if @p fd is open (including unmapped stdio fds). */
 static bool poll__fd_is_open(i32 fd)
@@ -392,56 +326,42 @@ static i32 select_scan(
   return 0;
 }
 
-/**
- * @brief Parse a @c struct @c timeval from user space into poll parameters.
- *
- * @return 0 on success, negative errno if the pointer is bad or values out of
- * range.
- */
-static i32 parse_timeval(u64 timeout_ptr, bool *poll_immediate, u64 *wait_ticks)
+/** @brief When a wait ends: never, or at a time compared to ::pit_get_ns. */
+typedef struct
 {
-  struct
-  {
-    i64 sec;
-    i64 nsec_usec;
-  } tv;
+  bool never;
+  u64  at;
+} time_limit_t;
 
-  if(!user_rw_ok(timeout_ptr, sizeof(tv)))
+/** @brief Wait for a file event. Returns 1 to check again, 0 once the time is
+ * over, or @c -EINTR. */
+static i32 wait_for_files(u32 seen, const time_limit_t *limit)
+{
+  if(!limit->never && pit_get_ns() >= limit->at)
+    return 0;
+  return proc_wait_io(seen, limit->never ? 0 : limit->at) == -ERESTART ? -EINTR
+                                                                       : 1;
+}
+
+/** @brief Read the @c struct @c timeval of select, a null pointer is never. */
+static i32 select_time_limit(u64 timeout, time_limit_t *limit)
+{
+  i64 tv[2]; /* seconds, microseconds */
+  limit->never = timeout == 0;
+  if(limit->never)
+    return 0;
+  if(copy_from_user(tv, timeout, sizeof(tv)) < 0)
     return -EFAULT;
-  kmemcpy(&tv, (void *)timeout_ptr, sizeof(tv));
-  if(tv.sec < 0 || tv.nsec_usec < 0 || tv.nsec_usec >= 1000000)
+  if(tv[0] < 0 || tv[1] < 0 || tv[1] >= 1000000)
     return -EINVAL;
-
-  u64  ms = (u64)tv.sec * 1000 + (u64)tv.nsec_usec / 1000;
-  bool infinite;
-  io__timeout_calc((i32)ms, poll_immediate, &infinite, wait_ticks);
+  limit->at = pit_get_ns() + (u64)tv[0] * 1000000000ull + (u64)tv[1] * 1000;
   return 0;
 }
 
-/** @brief Yield the CPU for one timer tick, then yield to any other
- *         READY user proc.
- *
- * Syscall context runs with interrupts masked, so the timer alone doesn't
- * preempt this proc into another one. Without the explicit @c proc_schedule()
- * call, a select/poll loop here would hog the CPU for the full timeout, and any
- * child it's polling on (e.g. an ncurses app writing into the shell's
- * relay pipe) would never run.
- *
- * Matches the pattern used by the keyboard wait loop in @c kbd_layout.c. */
-static void sel_hlt_slice(void)
-{
-  cpu_enable_interrupts();
-  __asm__ volatile("hlt");
-  cpu_disable_interrupts();
-  proc_schedule();
-}
-
 /**
- * @brief Monitor up to @p nfds_u descriptors for I/O readiness (@c select).
+ * @brief Wait until a file of the sets is ready (@c select).
  *
- * Copies the caller's @c fd_set bitmaps into kernel buffers, scans them in a
- * loop sleeping one HLT tick per iteration until at least one fd is ready or
- * the timeout expires.  The output sets are zeroed on timeout.
+ * The sets are replaced with the files that are ready, none after @p timeout.
  */
 kern_err_t sys_select(
     u64 nfds_u, u64 readfds, u64 writefds, u64 exceptfds, u64 timeout, u64 a6
@@ -449,173 +369,76 @@ kern_err_t sys_select(
 {
   (void)a6;
 
-  if(nfds_u > 1024)
+  if(nfds_u > SEL_FDSET_SZ * 8)
     return -EINVAL;
-
-  u32  nfds      = (u32)nfds_u;
-  u32  nlongs    = nfds ? (nfds + (SEL_NFDBITS - 1)) / SEL_NFDBITS : 0;
-  bool poll_mode = false;
-  u64  ticks_rem = 0;
-  bool infinite  = false;
-
-  if(nfds && !readfds && !writefds && !exceptfds)
-    return -EINVAL;
-
-  if(nfds == 0) {
-    if(timeout) {
-      bool immediate = false;
-      i32  prc       = parse_timeval(timeout, &immediate, &ticks_rem);
-      if(prc)
-        return prc;
-      if(immediate)
-        return 0;
-      for(u64 t = 0; t < ticks_rem; t++)
-        sel_hlt_slice();
-      return 0;
-    }
-    for(;;)
-      sel_hlt_slice();
-  }
-
-  if(nlongs > SEL_FDSET_LONG)
-    return -EINVAL;
-
-  unsigned long rin[SEL_FDSET_LONG], win[SEL_FDSET_LONG], ein[SEL_FDSET_LONG];
+  u32           nfds                = (u32)nfds_u;
+  u64           size                = ((u64)nfds + 7) / 8;
+  unsigned long rin[SEL_FDSET_LONG] = {0}, win[SEL_FDSET_LONG] = {0};
   unsigned long rout[SEL_FDSET_LONG], wout[SEL_FDSET_LONG],
       eout[SEL_FDSET_LONG];
 
-  kzero(rin, sizeof(rin));
-  kzero(win, sizeof(win));
-  kzero(ein, sizeof(ein));
+  size = (size + sizeof(long) - 1) & ~(sizeof(long) - 1);
+  if((readfds && copy_from_user(rin, readfds, size) < 0) ||
+     (writefds && copy_from_user(win, writefds, size) < 0) ||
+     (exceptfds && !user_range_ok(exceptfds, size)))
+    return -EFAULT;
 
-  if(readfds) {
-    if(!user_rw_ok(readfds, (u64)nlongs * sizeof(unsigned long)))
-      return -EFAULT;
-    kmemcpy(rin, (void *)readfds, (u64)nlongs * sizeof(unsigned long));
-  }
-  if(writefds) {
-    if(!user_rw_ok(writefds, (u64)nlongs * sizeof(unsigned long)))
-      return -EFAULT;
-    kmemcpy(win, (void *)writefds, (u64)nlongs * sizeof(unsigned long));
-  }
-  if(exceptfds) {
-    if(!user_rw_ok(exceptfds, (u64)nlongs * sizeof(unsigned long)))
-      return -EFAULT;
-    kmemcpy(ein, (void *)exceptfds, (u64)nlongs * sizeof(unsigned long));
-  }
+  time_limit_t limit;
+  i32          ret = select_time_limit(timeout, &limit);
+  if(ret < 0)
+    return ret;
 
-  sel_mask_high_bits(rin, win, ein, nfds, nlongs);
+  int ready;
+  do {
+    u32 seen = proc_io_events();
+    ret      = select_scan(nfds, rin, win, rout, wout, eout, &ready);
+    if(ret == 0 && ready == 0)
+      ret = wait_for_files(seen, &limit);
+    else if(ret == 0)
+      break;
+  } while(ret > 0);
+  if(ret < 0)
+    return ret;
 
-  if(timeout) {
-    bool immediate = false;
-    i32  prc       = parse_timeval(timeout, &immediate, &ticks_rem);
-    if(prc)
-      return prc;
-    poll_mode = immediate;
-  } else
-    infinite = true;
-
-  for(;;) {
-    int total = 0;
-    i32 err   = select_scan(nfds, rin, win, rout, wout, eout, &total);
-    if(err)
-      return err;
-
-    if(total > 0 || poll_mode) {
-      if(readfds)
-        kmemcpy((void *)readfds, rout, (u64)nlongs * sizeof(unsigned long));
-      if(writefds)
-        kmemcpy((void *)writefds, wout, (u64)nlongs * sizeof(unsigned long));
-      if(exceptfds)
-        kmemcpy((void *)exceptfds, eout, (u64)nlongs * sizeof(unsigned long));
-      return total;
-    }
-
-    if(!infinite) {
-      if(ticks_rem == 0)
-        break;
-      ticks_rem--;
-    }
-
-    sel_hlt_slice();
-  }
-
-  kzero(rout, sizeof(rout));
-  kzero(wout, sizeof(wout));
-  kzero(eout, sizeof(eout));
-  if(readfds)
-    kmemcpy((void *)readfds, rout, (u64)nlongs * sizeof(unsigned long));
-  if(writefds)
-    kmemcpy((void *)writefds, wout, (u64)nlongs * sizeof(unsigned long));
-  if(exceptfds)
-    kmemcpy((void *)exceptfds, eout, (u64)nlongs * sizeof(unsigned long));
-  return 0;
+  if((readfds && copy_to_user(readfds, rout, size) < 0) ||
+     (writefds && copy_to_user(writefds, wout, size) < 0) ||
+     (exceptfds && copy_to_user(exceptfds, eout, size) < 0))
+    return -EFAULT;
+  return ready;
 }
 
-/**
- * @brief Wait for events on an array of @p nfds_u file descriptors (@c poll).
- *
- * Copies the @c pollfd array into a kernel-side buffer, checks readiness in a
- * loop sleeping one HLT tick per iteration, and copies results back on exit.
- * Returns 0 on timeout, the number of ready fds otherwise.
- */
+/** @brief Wait until one of @p nfds_u files is ready (@c poll). */
 kern_err_t sys_poll(u64 fds, u64 nfds_u, u64 timeout_u, u64 a4, u64 a5, u64 a6)
 {
   (void)a4;
   (void)a5;
   (void)a6;
 
-  if(nfds_u > (u64)POLL__MAX_NFDS)
+  if(nfds_u > POLL__MAX_NFDS)
     return -EINVAL;
-
-  u32 nfds = (u32)nfds_u;
-  if(nfds != 0 &&
-     (!fds || !user_rw_ok(fds, (u64)nfds * sizeof(poll__fd_abi_t))))
+  poll__fd_abi_t local[POLL__MAX_NFDS];
+  u32            nfds = (u32)nfds_u;
+  u64            size = nfds * sizeof(*local);
+  if(nfds && copy_from_user(local, fds, size) < 0)
     return -EFAULT;
 
-  i32            timeout_ms = (i32)timeout_u;
-  bool           immediate, infinite;
-  u64            ticks_rem = 0;
-  poll__fd_abi_t local[POLL__MAX_NFDS];
-
-  io__timeout_calc(timeout_ms, &immediate, &infinite, &ticks_rem);
-
-  if(nfds == 0) {
-    if(immediate)
-      return 0;
-    if(infinite) {
-      for(;;)
-        sel_hlt_slice();
-    }
-    for(u64 t = 0; t < ticks_rem; t++)
-      sel_hlt_slice();
-    return 0;
-  }
-
-  kmemcpy(local, (void *)fds, (u64)nfds * sizeof(poll__fd_abi_t));
-
-  for(;;) {
-    int nready = 0;
-    for(u32 i = 0; i < nfds; i++) {
-      if(poll__fill_one(&local[i]))
-        nready++;
-    }
-
-    if(nready > 0 || immediate) {
-      kmemcpy((void *)fds, local, (u64)nfds * sizeof(poll__fd_abi_t));
-      return nready;
-    }
-
-    if(!infinite) {
-      if(ticks_rem == 0)
-        break;
-      ticks_rem--;
-    }
-    sel_hlt_slice();
-  }
-
-  for(u32 i = 0; i < nfds; i++)
-    local[i].revents = 0;
-  kmemcpy((void *)fds, local, (u64)nfds * sizeof(poll__fd_abi_t));
-  return 0;
+  i32          timeout_ms = (i32)timeout_u;
+  time_limit_t limit      = {
+           .never = timeout_ms < 0,
+           .at    = pit_get_ns() + (u64)timeout_ms * 1000000ull,
+  };
+  i32 ready;
+  i32 ret;
+  do {
+    u32 seen = proc_io_events();
+    ready    = 0;
+    for(u32 i = 0; i < nfds; i++)
+      ready += poll__fill_one(&local[i]);
+    ret = ready ? 0 : wait_for_files(seen, &limit);
+  } while(ret > 0);
+  if(ret < 0)
+    return ret;
+  if(nfds && copy_to_user(fds, local, size) < 0)
+    return -EFAULT;
+  return ready;
 }

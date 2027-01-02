@@ -24,6 +24,8 @@ typedef struct ram_node
   struct ram_node           *next;
   const ramfs_chardev_ops_t *cops; /* non-NULL -> character device */
   void                      *cctx;
+  u32                        open_count;
+  bool                       removed; /* freed when the last handle closes */
 } ram_node_t;
 
 static ram_node_t *root = NULL;
@@ -48,6 +50,24 @@ static void ram__add_child(ram_node_t *parent, ram_node_t *child)
   child->parent    = parent;
   child->next      = parent->children;
   parent->children = child;
+}
+
+/** @brief Unlink @p node from its parent's children list. */
+static void ram__detach(ram_node_t *node)
+{
+  ram_node_t **link = &node->parent->children;
+  while(*link && *link != node)
+    link = &(*link)->next;
+  if(*link)
+    *link = node->next;
+}
+
+/** @brief Free a detached node and its data. */
+static void ram__free_node(ram_node_t *node)
+{
+  if(node->data)
+    kfree(node->data);
+  kfree(node);
 }
 
 /**
@@ -137,12 +157,15 @@ static fs_handle_t ram_open(void *fs_data, const char *path, u32 flags)
   if((flags & O_TRUNC) && node->type == VFS_FILE)
     node->size = 0;
 
-  return (fs_handle_t)node;
+  node->open_count++;
+  return node;
 }
 
 static void ram_close(fs_handle_t fh)
 {
-  (void)fh;
+  ram_node_t *node = fh;
+  if(--node->open_count == 0 && node->removed)
+    ram__free_node(node);
 }
 
 static i64 ram_read(fs_handle_t fh, void *buf, u64 count, u64 offset)
@@ -194,6 +217,8 @@ static i64 ram_write(fs_handle_t fh, const void *buf, u64 count, u64 offset)
     node->capacity = new_cap;
   }
 
+  if(offset > node->size)
+    kzero(node->data + node->size, offset - node->size);
   kmemcpy(node->data + offset, buf, count);
   if(end > node->size)
     node->size = end;
@@ -310,26 +335,20 @@ static i64 ram_unlink(void *fs_data, const char *path)
 {
   (void)fs_data;
   ram_node_t *node = ram__resolve(path);
-  if(!node || node->type == VFS_DIRECTORY)
+  if(!node)
+    return -ENOENT;
+  if(node->open_count && node->type == VFS_FILE && !node->cops) {
+    ram__detach(node);
+    node->removed = true;
+    return 0;
+  }
+  if(node->type == VFS_DIRECTORY)
     return -EISDIR;
   if(node->cops)
     return -EBUSY;
 
-  /* Remove from parent's list */
-  ram_node_t *parent = node->parent;
-  if(parent->children == node) {
-    parent->children = node->next;
-  } else {
-    ram_node_t *prev = parent->children;
-    while(prev && prev->next != node)
-      prev = prev->next;
-    if(prev)
-      prev->next = node->next;
-  }
-
-  if(node->data)
-    kfree(node->data);
-  kfree(node);
+  ram__detach(node);
+  ram__free_node(node);
   return 0;
 }
 
@@ -343,6 +362,8 @@ static i64 ram_rmdir(void *fs_data, const char *path)
     return -ENOTDIR;
   if(node->children)
     return -ENOTEMPTY;
+  if(node->open_count)
+    return -EBUSY;
   if(node == root)
     return -EBUSY;
 
@@ -374,12 +395,13 @@ static i64 ram_truncate(fs_handle_t fh, u64 length)
     node->size     = 0;
     return 0;
   }
-  /* Simple truncation not implemented yet for ramfs extension */
-  if(length < node->size) {
-    node->size = length;
-    return 0;
+  if(length > node->size) {
+    i64 ret = ram_write(fh, "", 1, length - 1); /* the gap is zeroed */
+    if(ret < 0)
+      return ret;
   }
-  return -ENOSYS;
+  node->size = length;
+  return 0;
 }
 
 static const fs_ops_t ram_ops = {

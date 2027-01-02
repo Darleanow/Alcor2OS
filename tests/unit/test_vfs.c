@@ -725,11 +725,11 @@ static void vfs_set_flags_bad_fd_returns_ebadf(void **state) {
   assert_int_equal((i64)vfs_set_flags(-1, 0), -EBADF);
 }
 
-/* vfs_readlink: no readlink op in driver returns -ENOSYS */
-static void vfs_readlink_returns_enosys(void **state) {
+/* vfs_readlink: -EINVAL when the driver has no links */
+static void vfs_readlink_returns_einval(void **state) {
   (void)state;
   char buf[64];
-  assert_int_equal((i64)vfs_readlink("/link", buf, 64), -ENOSYS);
+  assert_int_equal((i64)vfs_readlink("/link", buf, 64), -EINVAL);
 }
 
 /* vfs_ioctl: bad fd returns -EBADF */
@@ -1412,7 +1412,7 @@ int main(void) {
       cmocka_unit_test_setup(vfs_get_flags_bad_fd_returns_ebadf, setup_vfs),
       cmocka_unit_test_setup(vfs_set_flags_bad_fd_returns_ebadf, setup_vfs),
       /* vfs_readlink */
-      cmocka_unit_test_setup(vfs_readlink_returns_enosys, setup_vfs),
+      cmocka_unit_test_setup(vfs_readlink_returns_einval, setup_vfs),
       /* vfs_ioctl extra */
       cmocka_unit_test_setup(vfs_ioctl_bad_fd_returns_ebadf, setup_vfs),
       cmocka_unit_test_setup(vfs_ioctl_pipe_returns_enotty, setup_vfs),

@@ -10,7 +10,7 @@
 #define ALCOR2_FS_LIMITS_H
 
 /** @brief Maximum filename component length, not including the NUL byte. */
-#define VFS_NAME_MAX 64
+#define VFS_NAME_MAX 255
 /** @brief Maximum absolute path length, including the NUL byte. */
 #define VFS_PATH_MAX 256
 /** @brief Maximum open file descriptors per process. */

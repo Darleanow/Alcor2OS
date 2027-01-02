@@ -329,7 +329,7 @@ static void ram_poll_chardev_delegates(void **state) {
 /* ram_unlink: nonexistent file */
 static void ram_unlink_nonexistent(void **state) {
   (void)state;
-  assert_int_equal((i64)ram_unlink(NULL, "/no_such"), -EISDIR);
+  assert_int_equal((i64)ram_unlink(NULL, "/no_such"), -ENOENT);
 }
 
 /* ram_unlink: chardev returns -EBUSY */
@@ -382,12 +382,29 @@ static void ram_truncate_zero_length(void **state) {
   assert_null(node->data);
 }
 
-/* ram_truncate: length > size returns -ENOSYS */
-static void ram_truncate_extend_returns_enosys(void **state) {
+/* ram_truncate: the new bytes are zeros */
+static void ram_truncate_extend_clears(void **state) {
   (void)state;
   fs_handle_t fh = ram_open(NULL, "/te", O_CREAT | O_WRONLY);
   ram_write(fh, "hi", 2, 0);
-  assert_int_equal((i64)ram_truncate(fh, 100), -ENOSYS);
+  assert_int_equal(ram_truncate(fh, 100), 0);
+  char buf[100];
+  assert_int_equal(ram_read(fh, buf, sizeof(buf), 0), 100);
+  assert_memory_equal(buf, "hi", 3);
+  assert_int_equal(buf[99], 0);
+}
+
+/* An open file outlives its name. */
+static void ram_unlink_keeps_open_file(void **state) {
+  (void)state;
+  fs_handle_t fh = ram_open(NULL, "/gone", O_CREAT | O_WRONLY);
+  ram_write(fh, "data", 4, 0);
+  assert_int_equal(ram_unlink(NULL, "/gone"), 0);
+  assert_null(ram_open(NULL, "/gone", O_RDONLY));
+  char buf[4];
+  assert_int_equal(ram_read(fh, buf, 4, 0), 4);
+  assert_memory_equal(buf, "data", 4);
+  ram_close(fh);
 }
 
 /* ram_truncate: on directory returns -EISDIR */
@@ -672,7 +689,8 @@ int main(void) {
       cmocka_unit_test_setup(ram_rmdir_nonexistent, reset_ramfs),
       /* ram_truncate extra */
       cmocka_unit_test_setup(ram_truncate_zero_length, reset_ramfs),
-      cmocka_unit_test_setup(ram_truncate_extend_returns_enosys, reset_ramfs),
+      cmocka_unit_test_setup(ram_truncate_extend_clears, reset_ramfs),
+      cmocka_unit_test_setup(ram_unlink_keeps_open_file, reset_ramfs),
       cmocka_unit_test_setup(ram_truncate_dir_returns_eisdir, reset_ramfs),
       /* ram_mkdir extra */
       cmocka_unit_test_setup(ram_mkdir_already_exists, reset_ramfs),

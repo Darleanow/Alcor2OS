@@ -44,3 +44,17 @@ void fb_put_pixel(u32 x, u32 y, u32 color)
     return;
   }
 }
+
+void clear_framebuffer(void)
+{
+  for(u32 y = 0; y < fb_ctx.height; y++) {
+    if(fb_ctx.bytes_pp == 4)
+      fill32(
+          (volatile u32 *)(fb_ctx.base + (u64)y * fb_ctx.pitch),
+          BGRA_OPAQUE_ALPHA | fb_ctx.default_bg, (u32)fb_ctx.width
+      );
+    else
+      for(u32 x = 0; x < fb_ctx.width; x++)
+        fb_put_pixel(x, y, fb_ctx.default_bg);
+  }
+}

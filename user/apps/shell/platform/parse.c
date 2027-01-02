@@ -236,8 +236,10 @@ int sh_read_complete_statement(char *buf, size_t size)
     }
 
     pos += (size_t)len;
-    if(pos >= size - 2)
-      return (int)pos;
+    if(pos >= size - 2) {
+      sh_puts("vega: statement too long\n");
+      return 0;
+    }
 
     buf[pos++] = '\n';
     buf[pos]   = '\0';

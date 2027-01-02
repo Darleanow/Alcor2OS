@@ -73,6 +73,15 @@
 #define EXT2_S_IXOTH 0x0001 /**< Others execute */
 /** @} */
 
+/** @brief Inode flag: the directory has a hash index (ext3). */
+#define EXT2_INDEX_FL 0x1000
+
+/** @name Features of a volume that this driver supports
+ * @{ */
+#define EXT2_INCOMPAT_FILETYPE   0x2 /**< File types in directories. */
+#define EXT2_RO_COMPAT_SUPPORTED 0x3 /**< Sparse superblocks, large files. */
+/** @} */
+
 /** @name Directory entry file types
  * @{ */
 #define EXT2_FT_UNKNOWN  0

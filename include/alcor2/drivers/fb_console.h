@@ -97,10 +97,9 @@ void fb_console_fill_winsize(k_winsize_t *out);
  * for cursor keys instead of CSI (@c \\E[A). Toggled by ncurses keypad(). */
 bool fb_console_app_cursor_keys(void);
 
-/** @brief Scroll the scrollback view up by @p lines. No-op if no history. */
+/** @brief Show @p lines older rows, at the next tick. Safe from IRQ. */
 void fb_console_scrollback_up(int lines);
-
-/** @brief Scroll the scrollback view down by @p lines; 0 = live view. */
+/** @brief Show @p lines newer rows, at the next tick. Safe from IRQ. */
 void fb_console_scrollback_down(int lines);
 
 #endif /* ALCOR2_FB_CONSOLE_H */

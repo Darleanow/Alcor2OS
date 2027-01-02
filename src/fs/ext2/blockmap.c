@@ -44,11 +44,13 @@ static u32 alloc_zeroed_block(
   u32 block = alloc_block(vol, preferred_group);
   if(block == 0)
     return 0;
-  u8 *zero = kmalloc(vol->block_size);
-  if(zero) {
-    kzero(zero, vol->block_size);
-    vol_write_block(vol, block, zero);
+  u8  *zero = kzalloc(vol->block_size);
+  bool ok   = zero && vol_write_block(vol, block, zero) >= 0;
+  if(zero)
     kfree(zero);
+  if(!ok) {
+    free_block(vol, block);
+    return 0;
   }
   inode->i_blocks += vol->block_size / EXT2_SECTOR_SIZE;
   return block;
@@ -118,7 +120,11 @@ static u32 ensure_indirect_slot(
       return 0;
     }
     buf[slot_idx] = child;
-    vol_write_block(vol, indirect_block, buf);
+    if(vol_write_block(vol, indirect_block, buf) < 0) {
+      free_block(vol, child);
+      inode->i_blocks -= vol->block_size / EXT2_SECTOR_SIZE;
+      child = 0;
+    }
   }
   kfree(buf);
   return child;
@@ -217,51 +223,57 @@ u32 alloc_file_block(
 }
 
 /**
- * @brief Recursively free an indirect-block subtree.
+ * @brief Free the blocks under @p *slot from number @p first onwards.
  *
- * @p depth selects how many indirection levels remain under @p block_num: 0 =
- * the children are leaf data blocks, 1 = single-indirect children, 2 =
- * double-indirect children.
- *
- * @param vol        Volume.
- * @param block_num  Block to free (skipped if 0).
- * @param depth      Levels of indirection remaining (0..2).
+ * @param slot   Block number, cleared when the whole subtree is freed.
+ * @param depth  Levels of indirection: 0 for a data block.
+ * @param first  First data block to free, counted inside the subtree.
  */
-static void free_indirect_subtree(ext2_volume_t *vol, u32 block_num, u32 depth)
+static void free_subtree(
+    ext2_volume_t *vol, ext2_inode_t *inode, u32 *slot, u32 depth, u32 first
+)
 {
-  if(block_num == 0)
+  if(*slot == 0)
     return;
-  u32 *buf = kmalloc(vol->block_size);
-  if(buf && vol_read_block(vol, block_num, buf) == 0) {
-    u32 ppb = ptrs_per_block(vol);
-    for(u32 i = 0; i < ppb; i++) {
-      if(buf[i] == 0)
-        continue;
-      if(depth == 0)
-        free_block(vol, buf[i]);
-      else
-        free_indirect_subtree(vol, buf[i], depth - 1);
+  if(depth > 0) {
+    u32  ppb  = ptrs_per_block(vol);
+    u32  span = depth == 1 ? 1 : depth == 2 ? ppb : ppb * ppb;
+    u32 *ptrs = kmalloc(vol->block_size);
+    if(!ptrs)
+      return;
+    if(vol_read_block(vol, *slot, ptrs) >= 0) {
+      for(u32 i = first / span; i < ppb; i++)
+        free_subtree(
+            vol, inode, &ptrs[i], depth - 1,
+            i == first / span ? first % span : 0
+        );
+      if(first > 0)
+        vol_write_block(vol, *slot, ptrs);
     }
+    kfree(ptrs);
   }
-  if(buf)
-    kfree(buf);
-  free_block(vol, block_num);
+  if(first == 0) {
+    free_block(vol, *slot);
+    inode->i_blocks -= vol->block_size / EXT2_SECTOR_SIZE;
+    *slot = 0;
+  }
 }
 
-i64 free_inode_blocks(ext2_volume_t *vol, ext2_inode_t *inode)
+void free_blocks_from(ext2_volume_t *vol, ext2_inode_t *inode, u32 first_block)
 {
-  for(u32 i = 0; i < EXT2_NDIR_BLOCKS; i++) {
-    if(inode->i_block[i]) {
-      free_block(vol, inode->i_block[i]);
-      inode->i_block[i] = 0;
-    }
+  for(u32 i = first_block; i < EXT2_NDIR_BLOCKS; i++)
+    free_subtree(vol, inode, &inode->i_block[i], 0, 0);
+
+  u32 ppb   = ptrs_per_block(vol);
+  u32 start = EXT2_NDIR_BLOCKS;
+  u32 count = ppb;
+  for(u32 depth = 1; depth <= 3; depth++) {
+    u32 first = first_block > start ? first_block - start : 0;
+    if(first < count)
+      free_subtree(
+          vol, inode, &inode->i_block[EXT2_IND_BLOCK + depth - 1], depth, first
+      );
+    start += count;
+    count *= ppb;
   }
-  free_indirect_subtree(vol, inode->i_block[EXT2_IND_BLOCK], 0);
-  inode->i_block[EXT2_IND_BLOCK] = 0;
-  free_indirect_subtree(vol, inode->i_block[EXT2_DIND_BLOCK], 1);
-  inode->i_block[EXT2_DIND_BLOCK] = 0;
-  free_indirect_subtree(vol, inode->i_block[EXT2_TIND_BLOCK], 2);
-  inode->i_block[EXT2_TIND_BLOCK] = 0;
-  inode->i_blocks                 = 0;
-  return 0;
 }

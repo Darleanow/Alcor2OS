@@ -25,7 +25,8 @@
 
 #include "ata_internal.h"
 
-#define TIMEOUT_TICKS    500 /* 2 s at 250 Hz */
+#define TIMEOUT_NS       5000000000ull
+#define ATA_CTRL_RESET   0x04
 #define LBA28_LIMIT      0x10000000ULL
 #define MAX_RETRIES      3
 #define POLL_ITERS       500000
@@ -208,52 +209,43 @@ static void identify(ata_drive_t *d)
   trim_string(d->serial, 20);
 }
 
-/** @brief Acquire exclusive access to a channel (blocks if busy). */
+/** @brief Acquire exclusive access to a channel, waiting for the others. */
 static void channel_acquire(ata_channel_t *ch)
 {
-  proc_t *me = proc_current();
-  if(!me) {
-    ch->busy = true;
-    return;
-  }
-  cpu_disable_interrupts();
-  while(ch->busy) {
-    ch->lock_waiter = me;
-    proc_block(me);
-    proc_schedule();
-    cpu_disable_interrupts();
-  }
-  ch->busy        = true;
-  ch->lock_waiter = NULL;
-  cpu_enable_interrupts();
+  while(ch->busy)
+    proc_sleep(&ch->busy, 0);
+  ch->busy = true;
 }
 
-/** @brief Release exclusive access and wake any waiting caller. */
 static void channel_release(ata_channel_t *ch)
 {
-  proc_t *waiter;
-  cpu_disable_interrupts();
-  ch->busy        = false;
-  waiter          = ch->lock_waiter;
-  ch->lock_waiter = NULL;
-  cpu_enable_interrupts();
-  if(waiter)
-    proc_wake(waiter);
+  ch->busy = false;
+  proc_wakeup(&ch->busy);
+}
+
+/** @brief Abort the command that did not finish. */
+static void channel_reset(ata_channel_t *ch)
+{
+  if(ch->dma_ok)
+    outb(ch->bmi + BMI_CMD, 0);
+  outb(ch->ctrl, ATA_CTRL_RESET);
+  delay_400ns(ch);
+  outb(ch->ctrl, 0);
+  poll_bsy(ch, POLL_ITERS);
+  ch->state = ATA_STATE_IDLE;
 }
 
 /**
  * @brief Wait for ATA command completion.
  *
- * With scheduler: block + wake from IRQ. Early boot: busy-poll.
+ * Sleeps until the interrupt, or polls during the boot.
  *
  * @param ch Channel with a pending command.
  * @return 0 on success, -EIO on error, -ETIMEDOUT on timeout.
  */
 static i64 wait_irq(ata_channel_t *ch)
 {
-  proc_t *me = ch->waiter;
-
-  if(!me) {
+  if(!proc_current()) {
     cpu_enable_interrupts();
     for(int i = 0; i < POLL_ITERS; i++) {
       u8 s = alt_status(ch);
@@ -265,35 +257,25 @@ static i64 wait_irq(ata_channel_t *ch)
     return -ETIMEDOUT;
   }
 
-  u64 deadline = pit_get_ticks() + TIMEOUT_TICKS;
-  while(ch->state == ATA_STATE_PENDING) {
-    if(pit_get_ticks() >= deadline) {
-      if(ch->dma_ok)
-        outb(ch->bmi + BMI_CMD, 0);
-      ch->state  = ATA_STATE_IDLE;
-      ch->waiter = NULL;
-      cpu_enable_interrupts();
-      return -ETIMEDOUT;
-    }
-    proc_block(me);
-    proc_schedule();
-    cpu_disable_interrupts();
-  }
-
-  ch->waiter = NULL;
+  u64 deadline = pit_get_ns() + TIMEOUT_NS;
+  i64 ret      = 0;
+  while(ch->state == ATA_STATE_PENDING && ret == 0)
+    ret = proc_sleep(ch, deadline);
+  bool finished = ch->state == ATA_STATE_IDLE;
   cpu_enable_interrupts();
+  if(!finished) {
+    console_print("[ATA] Command timed out\n");
+    channel_reset(ch);
+    return ret;
+  }
   return (ch->status & (ATA_SR_ERR | ATA_SR_DF)) ? -EIO : 0;
 }
 
-/**
- * @brief Prepare a channel for IRQ-driven command completion.
- * @param ch Channel to prepare.
- */
+/** @brief Call before sending a command that @ref wait_irq waits for. */
 static void prepare_irq_wait(ata_channel_t *ch)
 {
   cpu_disable_interrupts();
-  ch->state  = ATA_STATE_PENDING;
-  ch->waiter = proc_current();
+  ch->state = ATA_STATE_PENDING;
 }
 
 /**
@@ -658,7 +640,7 @@ i64 ata_write(u8 drive, u64 lba, u32 count, const void *buf)
   ata_drive_t *d = &drives[drive];
   if(!d->present || d->atapi)
     return -ENODEV;
-  if(lba + count > d->sectors)
+  if(lba >= d->sectors || count > d->sectors - lba)
     return -EINVAL;
 
   /* Write-through: invalidate any cached blocks overlapping this range so
@@ -694,10 +676,7 @@ void ata_irq(u8 channel)
 
   ch->state = ATA_STATE_IDLE;
 
-  if(ch->waiter) {
-    proc_wake(ch->waiter);
-    ch->waiter = NULL;
-  }
+  proc_wakeup(ch);
 }
 
 static void ata_irq_primary(u8 irq)

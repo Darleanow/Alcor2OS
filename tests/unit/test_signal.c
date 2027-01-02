@@ -1,4 +1,5 @@
 #include "test_common.h"
+#include "user_mocks.h"
 
 #include <alcor2/arch/cpu.h>
 #include <alcor2/proc/proc.h>
@@ -105,7 +106,7 @@ static void proc_signal_sets_pending_bit(void **state)
 {
   (void)state;
   proc_signal(g_proc.pid, SIGUSR1);
-  assert_true(g_proc.sig_pending & (1ULL << SIGUSR1));
+  assert_true(g_proc.sig_pending & (1ULL << (SIGUSR1 - 1)));
 }
 
 static void proc_signal_wakes_blocked_proc(void **state)
@@ -140,24 +141,24 @@ static void proc_signal_rejects_signum_nsig(void **state)
 static void sigprocmask_block(void **state)
 {
   (void)state;
-  u64 set = 1ULL << SIGUSR1;
+  u64 set = 1ULL << (SIGUSR1 - 1);
   sys_rt_sigprocmask(SIG_BLOCK, (u64)&set, 0, 8, 0, 0);
-  assert_true(g_proc.sig_mask & (1ULL << SIGUSR1));
+  assert_true(g_proc.sig_mask & (1ULL << (SIGUSR1 - 1)));
 }
 
 static void sigprocmask_unblock(void **state)
 {
   (void)state;
-  g_proc.sig_mask = 1ULL << SIGUSR1;
-  u64 set         = 1ULL << SIGUSR1;
+  g_proc.sig_mask = 1ULL << (SIGUSR1 - 1);
+  u64 set         = 1ULL << (SIGUSR1 - 1);
   sys_rt_sigprocmask(SIG_UNBLOCK, (u64)&set, 0, 8, 0, 0);
-  assert_false(g_proc.sig_mask & (1ULL << SIGUSR1));
+  assert_false(g_proc.sig_mask & (1ULL << (SIGUSR1 - 1)));
 }
 
 static void sigprocmask_setmask(void **state)
 {
   (void)state;
-  u64 set = (1ULL << SIGUSR1) | (1ULL << SIGUSR2);
+  u64 set = (1ULL << (SIGUSR1 - 1)) | (1ULL << (SIGUSR2 - 1));
   sys_rt_sigprocmask(SIG_SETMASK, (u64)&set, 0, 8, 0, 0);
   assert_int_equal(g_proc.sig_mask, set);
 }
@@ -165,17 +166,17 @@ static void sigprocmask_setmask(void **state)
 static void sigprocmask_cannot_block_sigkill(void **state)
 {
   (void)state;
-  u64 set = 1ULL << SIGKILL;
+  u64 set = 1ULL << (SIGKILL - 1);
   sys_rt_sigprocmask(SIG_BLOCK, (u64)&set, 0, 8, 0, 0);
-  assert_false(g_proc.sig_mask & (1ULL << SIGKILL));
+  assert_false(g_proc.sig_mask & (1ULL << (SIGKILL - 1)));
 }
 
 static void sigprocmask_cannot_block_sigstop(void **state)
 {
   (void)state;
-  u64 set = 1ULL << SIGSTOP;
+  u64 set = 1ULL << (SIGSTOP - 1);
   sys_rt_sigprocmask(SIG_BLOCK, (u64)&set, 0, 8, 0, 0);
-  assert_false(g_proc.sig_mask & (1ULL << SIGSTOP));
+  assert_false(g_proc.sig_mask & (1ULL << (SIGSTOP - 1)));
 }
 
 static void sigprocmask_wrong_sigsetsize(void **state)
@@ -189,10 +190,10 @@ static void sigprocmask_wrong_sigsetsize(void **state)
 static void sigprocmask_saves_oldset(void **state)
 {
   (void)state;
-  g_proc.sig_mask = 1ULL << SIGUSR2;
+  g_proc.sig_mask = 1ULL << (SIGUSR2 - 1);
   u64 old         = 0;
   sys_rt_sigprocmask(SIG_BLOCK, 0, (u64)&old, 8, 0, 0);
-  assert_int_equal(old, 1ULL << SIGUSR2);
+  assert_int_equal(old, 1ULL << (SIGUSR2 - 1));
 }
 
 static void sigprocmask_bad_how(void **state)
@@ -229,7 +230,7 @@ static void sys_kill_sends_signal(void **state)
 {
   (void)state;
   sys_kill(g_proc.pid, SIGUSR1, 0, 0, 0, 0);
-  assert_true(g_proc.sig_pending & (1ULL << SIGUSR1));
+  assert_true(g_proc.sig_pending & (1ULL << (SIGUSR1 - 1)));
 }
 
 static void sys_kill_pid_minus1_succeeds(void **state)
@@ -245,7 +246,7 @@ static void sys_tkill_sends_signal(void **state)
   (void)state;
   u64 ret = sys_tkill(g_proc.pid, SIGUSR2, 0, 0, 0, 0);
   assert_int_equal((i64)ret, 0);
-  assert_true(g_proc.sig_pending & (1ULL << SIGUSR2));
+  assert_true(g_proc.sig_pending & (1ULL << (SIGUSR2 - 1)));
 }
 
 static void sys_tkill_unknown_tid_returns_esrch(void **state)
@@ -276,7 +277,7 @@ static void sys_tgkill_sends_signal(void **state)
   assert_int_equal((i64)sys_tgkill(9999, g_proc.pid, SIGUSR1, 0, 0, 0), -ESRCH);
   u64 ret = sys_tgkill(g_proc.pid, g_proc.pid, SIGUSR1, 0, 0, 0);
   assert_int_equal((i64)ret, 0);
-  assert_true(g_proc.sig_pending & (1ULL << SIGUSR1));
+  assert_true(g_proc.sig_pending & (1ULL << (SIGUSR1 - 1)));
 }
 
 static void sys_tgkill_unknown_tgid_returns_esrch(void **state)
@@ -370,7 +371,7 @@ static void proc_check_signals_delivers_pending(void **state)
   (void)state;
   g_proc.sig_actions[SIGUSR1].sa_handler  = 0x400000ULL;
   g_proc.sig_actions[SIGUSR1].sa_restorer = 0x400100ULL;
-  g_proc.sig_pending                      = 1ULL << SIGUSR1;
+  g_proc.sig_pending                      = 1ULL << (SIGUSR1 - 1);
   g_proc.sig_mask                         = 0;
 
   u8 frame_buf[sizeof(sig_ucontext_t) + 64 + 128 + 8];
@@ -380,7 +381,7 @@ static void proc_check_signals_delivers_pending(void **state)
 
   proc_check_signals(frame);
 
-  assert_false(g_proc.sig_pending & (1ULL << SIGUSR1));
+  assert_false(g_proc.sig_pending & (1ULL << (SIGUSR1 - 1)));
   assert_int_equal(frame->rip, 0x400000ULL);
   assert_int_equal(frame->rdi, SIGUSR1);
 }
@@ -389,27 +390,27 @@ static void proc_check_signals_ignores_sig_ign(void **state)
 {
   (void)state;
   g_proc.sig_actions[SIGUSR1].sa_handler = SIG_IGN;
-  g_proc.sig_pending                     = 1ULL << SIGUSR1;
+  g_proc.sig_pending                     = 1ULL << (SIGUSR1 - 1);
 
   u8 frame_buf[sizeof(syscall_frame_t)];
   memset(frame_buf, 0, sizeof(frame_buf));
   proc_check_signals(frame_buf);
 
-  assert_false(g_proc.sig_pending & (1ULL << SIGUSR1));
+  assert_false(g_proc.sig_pending & (1ULL << (SIGUSR1 - 1)));
 }
 
 static void proc_check_signals_masked_not_delivered(void **state)
 {
   (void)state;
   g_proc.sig_actions[SIGUSR1].sa_handler = 0x400000ULL;
-  g_proc.sig_pending                     = 1ULL << SIGUSR1;
-  g_proc.sig_mask                        = 1ULL << SIGUSR1;
+  g_proc.sig_pending                     = 1ULL << (SIGUSR1 - 1);
+  g_proc.sig_mask                        = 1ULL << (SIGUSR1 - 1);
 
   syscall_frame_t frame   = {0};
   u64             old_rip = frame.rip;
   proc_check_signals(&frame);
 
-  assert_true(g_proc.sig_pending & (1ULL << SIGUSR1));
+  assert_true(g_proc.sig_pending & (1ULL << (SIGUSR1 - 1)));
   assert_int_equal(frame.rip, old_rip);
 }
 
@@ -487,22 +488,22 @@ static void proc_check_signals_no_proc_noop(void **state)
 {
   (void)state;
   g_no_proc              = true;
-  g_proc.sig_pending     = 1ULL << SIGUSR1;
+  g_proc.sig_pending     = 1ULL << (SIGUSR1 - 1);
   syscall_frame_t before = g_frame;
   proc_check_signals(&g_frame);
   assert_memory_equal(&g_frame, &before, sizeof(before));
-  assert_int_equal(g_proc.sig_pending, 1ULL << SIGUSR1);
+  assert_int_equal(g_proc.sig_pending, 1ULL << (SIGUSR1 - 1));
 }
 
 /* proc_check_signals: SIG_DFL on ignore-default signal -> return */
 static void proc_check_signals_sig_dfl_fatal_exits(void **state)
 {
   (void)state;
-  g_proc.sig_pending                     = 1ULL << SIGCHLD;
+  g_proc.sig_pending                     = 1ULL << (SIGCHLD - 1);
   g_proc.sig_mask                        = 0;
   g_proc.sig_actions[SIGCHLD].sa_handler = SIG_DFL;
   proc_check_signals(&g_frame); /* must not crash */
-  assert_int_equal(g_proc.sig_pending & (1ULL << SIGCHLD), 0);
+  assert_int_equal(g_proc.sig_pending & (1ULL << (SIGCHLD - 1)), 0);
 }
 
 /* proc_check_signals: SIG_IGN -> silently discard (already tested via existing
@@ -511,18 +512,18 @@ static void proc_check_signals_sigkill_exits(void **state)
 {
   (void)state;
   /* SIG_IGN: no delivery, signal cleared */
-  g_proc.sig_pending                     = 1ULL << SIGUSR1;
+  g_proc.sig_pending                     = 1ULL << (SIGUSR1 - 1);
   g_proc.sig_mask                        = 0;
   g_proc.sig_actions[SIGUSR1].sa_handler = SIG_IGN;
   proc_check_signals(&g_frame);
-  assert_int_equal(g_proc.sig_pending & (1ULL << SIGUSR1), 0);
+  assert_int_equal(g_proc.sig_pending & (1ULL << (SIGUSR1 - 1)), 0);
 }
 
 /* proc_check_signals: SA_RESETHAND -> resets handler to SIG_DFL */
 static void proc_check_signals_sa_resethand(void **state)
 {
   (void)state;
-  g_proc.sig_pending                      = 1ULL << SIGUSR2;
+  g_proc.sig_pending                      = 1ULL << (SIGUSR2 - 1);
   g_proc.sig_mask                         = 0;
   g_proc.sig_actions[SIGUSR2].sa_handler  = (u64)0x400000UL;
   g_proc.sig_actions[SIGUSR2].sa_flags    = SA_RESETHAND;

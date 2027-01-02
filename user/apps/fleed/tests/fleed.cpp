@@ -33,6 +33,24 @@ void editing()
   assert(buffer.cursor().y == 0 && buffer.cursor().x == 8);
 }
 
+void accents()
+{
+  Buffer buffer;
+  buffer.insert("\xc3\xa9t\xc3\xa9"); // 3 characters, 5 bytes
+  assert(buffer.column() == 3);
+  buffer.cursorMoveLeft();
+  assert(buffer.cursor().x == 3 && buffer.column() == 2);
+  buffer.cursorMoveLeft();
+  buffer.cursorMoveLeft();
+  assert(buffer.cursor().x == 0);
+  buffer.cursorMoveRight();
+  assert(buffer.cursor().x == 2);
+  assert(buffer.popBack());
+  assert(buffer.line(0) == "t\xc3\xa9");
+  buffer.setCursorPos(2, 0); // in the middle of the last one
+  assert(buffer.cursor().x == 1);
+}
+
 void cursorLimits()
 {
   Buffer buffer;
@@ -205,6 +223,7 @@ int main(int argc, char **argv)
 {
   assert(argc == 2);
   editing();
+  accents();
   cursorLimits();
   splitAtEdges();
   fileRoundTrip(argv[1]);

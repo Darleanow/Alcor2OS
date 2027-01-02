@@ -11,9 +11,15 @@ set_policy("build.ccache", false) -- it breaks the paths of the coverage report
 -- unit/test_<name>.c. Most include the source they test, these link with it.
 local sources = {
     test_ext2_cache  = {"fs/ext2/cache.c"},
-    test_ext2_file   = {"lib/kstdlib.c"},
+    test_ext2_image  = {"fs/ext2/alloc.c", "fs/ext2/blockmap.c", "fs/ext2/cache.c", "fs/ext2/dir.c",
+                        "fs/ext2/dir_entry.c", "fs/ext2/file.c", "fs/ext2/inode.c", "fs/ext2/ops.c",
+                        "fs/ext2/path.c", "fs/ext2/super.c", "lib/kstdlib.c"},
     test_ext2_path   = {"lib/kstdlib.c"},
     test_ext2_super  = {"lib/kstdlib.c"},
+    test_fb_console_terminal = {"kernel/drivers/fb_console/ansi.c", "kernel/drivers/fb_console/atlas.c",
+                                "kernel/drivers/fb_console/csi.c", "kernel/drivers/fb_console/flush.c",
+                                "kernel/drivers/fb_console/palette.c", "kernel/drivers/fb_console/scrollback.c",
+                                "kernel/drivers/fb_console/sgr.c", "lib/kstdlib.c"},
     test_file_cache  = {"fs/file_cache.c"},
     test_gdt         = {"arch/x86_64/gdt.c"},
     test_heap        = {"lib/kstdlib.c"},
@@ -22,6 +28,7 @@ local sources = {
     test_ktermios    = {"kernel/ktermios.c", "lib/kstdlib.c"},
     test_pixel_bpp   = {"kernel/drivers/fb_console/pixel.c"},
     test_proc        = {"lib/kstdlib.c"},
+    test_tty         = {"kernel/ktermios.c", "lib/kstdlib.c"},
     test_vmm         = {"lib/kstdlib.c"}
 }
 

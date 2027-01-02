@@ -72,7 +72,7 @@ i64 write_inode(const ext2_volume_t *v, u32 i, const ext2_inode_t *n)
   (void)v;
   (void)i;
   (void)n;
-  return -1;
+  return 0;
 }
 /* vol_read_block / vol_write_block: controllable for alloc tests */
 i64 vol_read_block(const ext2_volume_t *v, u32 b, void *buf)

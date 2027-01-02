@@ -12,6 +12,7 @@
 #include <alcor2/mm/heap.h>
 #include <alcor2/mm/vmm.h>
 #include <alcor2/proc/signal.h>
+#include <alcor2/sys/user.h>
 #include <alcor2/types.h>
 #include <kernel/drivers/fb_console/internal.h>
 
@@ -30,10 +31,10 @@ static bool validate_atlas_meta(const fb_console_atlas_t *meta, u64 *cp_bytes)
 {
   if(!meta || !atlas_meta_is_sane(meta))
     return false;
-  if(!vmm_is_user_range((void *)(u64)meta->pixels_user, meta->pixels_size))
+  if(!user_range_ok(meta->pixels_user, meta->pixels_size))
     return false;
   *cp_bytes = (u64)meta->n_cp * sizeof(u32);
-  if(!vmm_is_user_range((void *)(u64)meta->cp_map_user, *cp_bytes))
+  if(!user_range_ok(meta->cp_map_user, *cp_bytes))
     return false;
   return true;
 }
@@ -100,9 +101,8 @@ static void compute_grid_dims(
     int new_cell_w, int new_cell_h, int *new_cols, int *new_rows
 )
 {
-  u64 margin_px = 2ull * FB_CONSOLE_MARGIN;
-  *new_cols     = (int)((fb_ctx.width - margin_px) / (u64)new_cell_w);
-  *new_rows     = (int)((fb_ctx.height - margin_px) / (u64)new_cell_h);
+  *new_cols = ((int)fb_ctx.width - 2 * FB_CONSOLE_MARGIN) / new_cell_w;
+  *new_rows = ((int)fb_ctx.height - 2 * FB_CONSOLE_MARGIN) / new_cell_h;
   if(*new_cols < 1)
     *new_cols = 1;
   if(*new_rows < 1)
@@ -126,29 +126,16 @@ static bool swap_grid_for_dims(int cols, int rows)
   if(!nc)
     return false;
   for(size_t i = 0; i < total; i++) {
-    nc[i].cp   = ' ';
-    nc[i].fg   = fb_ctx.default_fg;
-    nc[i].bg   = fb_ctx.default_bg;
-    nc[i].attr = 0;
+    nc[i].cp    = ' ';
+    nc[i].fg    = fb_ctx.default_fg;
+    nc[i].bg    = fb_ctx.default_bg;
+    nc[i].attr  = 0;
+    nc[i].dirty = 0;
   }
   if(fb_ctx.cells)
     kfree(fb_ctx.cells);
   fb_ctx.cells = nc;
   return true;
-}
-
-/**
- * @brief Bg-fill the whole framebuffer (margins included) at the current
- *        default bg colour.
- *
- * Used by @ref reflow_grid_for_atlas after a cell-size change so margin pixels
- * that fell outside the new grid get cleared.
- */
-static void clear_framebuffer_to_default_bg(void)
-{
-  for(u32 y = 0; y < fb_ctx.height; y++)
-    for(u32 x = 0; x < fb_ctx.width; x++)
-      fb_put_pixel(x, y, fb_ctx.default_bg);
 }
 
 /**
@@ -185,9 +172,10 @@ static void reflow_grid_for_atlas(const fb_console_atlas_t *meta)
   fb_ctx.margin_y = new_marg_y;
   fb_ctx.cx = fb_ctx.cy = 0;
   fb_ctx.saved_cx = fb_ctx.saved_cy = 0;
+  fb_ctx.scroll_top                 = 0;
+  fb_ctx.scroll_bot                 = new_rows - 1;
   scrollback_alloc_for(new_cols);
-  flush_ci_ensure(new_cols);
-  clear_framebuffer_to_default_bg();
+  clear_framebuffer();
 }
 
 /**
@@ -215,12 +203,17 @@ int fb_console_set_atlas(const fb_console_atlas_t *meta)
   u64 cp_bytes;
   if(!validate_atlas_meta(meta, &cp_bytes))
     return -1;
-  if(install_atlas_payload(meta, cp_bytes) < 0)
+
+  fb_ctx.writing = true;
+  if(install_atlas_payload(meta, cp_bytes) < 0) {
+    fb_ctx.writing = false;
     return -1;
+  }
 
   int old_cols = fb_ctx.cols;
   int old_rows = fb_ctx.rows;
   reflow_grid_for_atlas(meta);
   repaint_and_notify_winsize(old_cols, old_rows);
+  fb_ctx.writing = false;
   return 0;
 }

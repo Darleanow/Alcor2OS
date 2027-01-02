@@ -1,4 +1,5 @@
 #include "test_common.h"
+#include "user_mocks.h"
 
 #include <alcor2/arch/cpu.h>
 #include <alcor2/errno.h>
@@ -26,6 +27,10 @@ void *kmemcpy(void *d, const void *s, u64 n)
 void kzero(void *d, u64 n)
 {
   memset(d, 0, n);
+}
+u64 kstrlen(const char *s)
+{
+  return strlen(s);
 }
 char *kstrncpy(char *d, const char *s, u64 m)
 {

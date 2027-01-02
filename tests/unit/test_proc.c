@@ -125,10 +125,12 @@ u64         vmm_clone_address_space(u64 cr3)
 }
 
 static bool g_pmm_fail = false;
-void       *pmm_alloc_pages(u64 count)
+bool        vmm_map_range_alloc(u64 virt, u64 count, u64 flags)
 {
+  (void)virt;
+  (void)flags;
   g_last_pmm_page_count = count;
-  return g_pmm_fail ? NULL : malloc(count * PAGE_SIZE);
+  return !g_pmm_fail;
 }
 
 static int g_elf_load_ret  = 0;
@@ -201,10 +203,28 @@ void ktermios_init_default(k_termios_t *t)
 }
 static u64 g_signalled[PROC_MAX];
 static int g_signal_count = 0;
+static int g_last_signal;
+static u64 g_last_signal_pid;
 void       proc_signal(u64 pid, int signum)
 {
-  (void)signum;
+  g_last_signal                 = signum;
+  g_last_signal_pid             = pid;
   g_signalled[g_signal_count++] = pid;
+}
+bool proc_has_signal(proc_t *p)
+{
+  (void)p;
+  return false;
+}
+int proc_fatal_signal(proc_t *p)
+{
+  (void)p;
+  return 0;
+}
+static u64 g_now = 0;
+u64        pit_get_ns(void)
+{
+  return g_now;
 }
 
 jmp_buf halt_jmp;
@@ -349,20 +369,70 @@ static void test_preemption_stress(void **state)
   assert_ptr_equal(current_proc, &proc_table[0]);
 }
 
-static void test_queue_corruption(void **state)
+static void test_wakeup_only_its_channel(void **state)
 {
   (void)state;
   char *argv[] = {NULL};
   proc_create_mem("p1", NULL, 0, argv, argv);
-  proc_t *p = &proc_table[0];
-  p->state  = PROC_STATE_FREE;
-  proc_block(p);
-  assert_int_equal(p->state, PROC_STATE_FREE);
-  proc_wake(p);
-  assert_int_equal(p->state, PROC_STATE_FREE);
-  p->state = PROC_STATE_ZOMBIE;
-  proc_block(p);
-  assert_int_equal(p->state, PROC_STATE_ZOMBIE);
+  proc_create_mem("p2", NULL, 0, argv, argv);
+  proc_create_mem("p3", NULL, 0, argv, argv);
+  proc_t *p = proc_table;
+  for(int i = 0; i < 3; i++) {
+    p[i].state        = PROC_STATE_BLOCKED;
+    p[i].wait_channel = i < 2 ? argv : NULL;
+  }
+  proc_wakeup(argv);
+  assert_int_equal(p[0].state, PROC_STATE_READY);
+  assert_int_equal(p[1].state, PROC_STATE_READY);
+  assert_int_equal(p[2].state, PROC_STATE_BLOCKED);
+  p[0].state        = PROC_STATE_ZOMBIE;
+  p[0].wait_channel = argv;
+  proc_wakeup(argv);
+  assert_int_equal(p[0].state, PROC_STATE_ZOMBIE);
+}
+
+static void test_tick_ends_timed_waits(void **state)
+{
+  (void)state;
+  char *argv[] = {NULL};
+  proc_create_mem("p1", NULL, 0, argv, argv);
+  proc_t *p = proc_table;
+  p->state  = PROC_STATE_BLOCKED;
+  proc_tick();
+  assert_int_equal(p->state, PROC_STATE_BLOCKED);
+  g_now      = 99;
+  p->wake_at = 100;
+  proc_tick();
+  assert_int_equal(p->state, PROC_STATE_BLOCKED);
+  g_now = 100;
+  proc_tick();
+  assert_int_equal(p->state, PROC_STATE_READY);
+  g_now = 0;
+}
+
+static void test_interrupt_keys(void **state)
+{
+  (void)state;
+  char *argv[] = {NULL};
+  proc_create_mem("shell", NULL, 0, argv, argv);
+  proc_create_mem("child", NULL, 0, argv, argv);
+  for(int i = 0; i < 2; i++) {
+    proc_table[i].termios.c_lflag            = KTERM_ISIG;
+    proc_table[i].termios.c_cc[KTERM_VINTR]  = 3;
+    proc_table[i].termios.c_cc[KTERM_VQUIT]  = 0x1c;
+  }
+  proc_table[0].termios.c_lflag = 0;
+  g_last_signal                 = 0;
+  assert_false(proc_interrupt('a'));
+  assert_false(proc_interrupt(0));
+  assert_int_equal(g_last_signal, 0);
+  assert_true(proc_interrupt(3));
+  assert_int_equal(g_last_signal, SIGINT);
+  assert_int_equal(g_last_signal_pid, proc_table[1].pid);
+  assert_true(proc_interrupt(0x1c));
+  assert_int_equal(g_last_signal, SIGQUIT);
+  proc_table[1].termios.c_lflag = 0;
+  assert_false(proc_interrupt(3));
 }
 
 static void test_waitpid_edge_cases(void **state)
@@ -643,7 +713,7 @@ static void test_proc_exit_wakes_waiting_parent(void **state)
   proc_t         *parent    = proc_get(parent_pid);
   proc_t         *child     = proc_get(child_pid);
   parent->state             = PROC_STATE_BLOCKED;
-  parent->waiting_for_pid   = (u64)child_pid;
+  parent->wait_channel      = parent;
   current_proc              = child;
   if(setjmp(halt_jmp) == 0)
     proc_exit(5);
@@ -663,7 +733,7 @@ static void test_proc_exit_does_not_wake_unrelated_parent(void **state)
   i64             child_pid = proc_fork(&frame);
   proc_t         *parent    = proc_get(parent_pid);
   parent->state             = PROC_STATE_BLOCKED;
-  parent->waiting_for_pid   = 9999;
+  parent->wait_channel      = argv;
   current_proc              = proc_get(child_pid);
   if(setjmp(halt_jmp) == 0)
     proc_exit(0);
@@ -683,6 +753,7 @@ static void test_proc_notify_exec_wakes_vfork_parent(void **state)
   proc_t         *child     = proc_get(child_pid);
   parent->state             = PROC_STATE_BLOCKED;
   parent->vfork_waiting_for = (u64)child_pid;
+  parent->wait_channel = &parent->vfork_waiting_for;
   proc_notify_exec(child);
   assert_int_equal(parent->state, PROC_STATE_READY);
   assert_int_equal(parent->vfork_waiting_for, 0);
@@ -767,46 +838,6 @@ static void test_proc_name(void **state)
   assert_string_equal(proc_name(&proc_table[0]), "hello");
 }
 
-static void test_proc_block_wake_transitions(void **state)
-{
-  (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p", NULL, 0, argv, argv);
-  proc_t *p = &proc_table[0];
-
-  p->state = PROC_STATE_READY;
-  proc_block(p);
-  assert_int_equal(p->state, PROC_STATE_BLOCKED);
-  proc_wake(p);
-  assert_int_equal(p->state, PROC_STATE_READY);
-
-  p->state = PROC_STATE_RUNNING;
-  proc_block(p);
-  assert_int_equal(p->state, PROC_STATE_BLOCKED);
-
-  p->state = PROC_STATE_READY;
-  proc_wake(p);
-  assert_int_equal(p->state, PROC_STATE_READY);
-}
-
-static void test_proc_block_rejects_invalid_states(void **state)
-{
-  (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p", NULL, 0, argv, argv);
-  proc_t *p = &proc_table[0];
-
-  p->state = PROC_STATE_ZOMBIE;
-  proc_block(p);
-  assert_int_equal(p->state, PROC_STATE_ZOMBIE);
-
-  p->state = PROC_STATE_FREE;
-  proc_block(p);
-  assert_int_equal(p->state, PROC_STATE_FREE);
-
-  proc_block(NULL);
-}
-
 static void test_proc_schedule_picks_first_ready(void **state)
 {
   (void)state;
@@ -879,22 +910,6 @@ static void test_reparenting_on_exit(void **state)
   assert_int_equal(child->parent_pid, 1);
 }
 
-/* proc_wake on a non-BLOCKED process is a noop */
-static void test_proc_wake_noop_on_non_blocked(void **state)
-{
-  (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p", NULL, 0, argv, argv);
-  proc_t *p = &proc_table[0];
-  p->state  = PROC_STATE_READY;
-  proc_wake(p);
-  assert_int_equal(p->state, PROC_STATE_READY);
-
-  p->state = PROC_STATE_RUNNING;
-  proc_wake(p);
-  assert_int_equal(p->state, PROC_STATE_RUNNING);
-}
-
 static void test_proc_signal_broadcast_signals_running(void **state)
 {
   (void)state;
@@ -955,33 +970,6 @@ static void test_waitpid_zombie_null_status(void **state)
   i64             pid   = proc_fork(&frame);
   proc_get(pid)->state  = PROC_STATE_ZOMBIE;
   assert_int_equal(proc_waitpid(pid, NULL, 0), pid);
-}
-
-/* proc_exit: parent waiting_for_pid doesn't match child - parent not woken */
-static void test_proc_exit_parent_waiting_for_other_not_woken(void **state)
-{
-  (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("init", NULL, 0, argv, argv);
-  u64 parent_pid            = proc_create_mem("parent", NULL, 0, argv, argv);
-  current_proc              = proc_get(parent_pid);
-  current_proc->state       = PROC_STATE_RUNNING;
-  syscall_frame_t frame     = {0};
-  i64             child_pid = proc_fork(&frame);
-  proc_t         *child     = proc_get(child_pid);
-  proc_t         *parent    = proc_get(parent_pid);
-
-  /* Parent is blocked waiting for a *different* pid */
-  parent->state           = PROC_STATE_BLOCKED;
-  parent->waiting_for_pid = 9999;
-
-  /* Exit from the child's perspective */
-  current_proc = child;
-  if(setjmp(halt_jmp) == 0)
-    proc_exit(0);
-
-  /* Parent was waiting for 9999, not child_pid, so stays BLOCKED */
-  assert_int_equal(parent->state, PROC_STATE_BLOCKED);
 }
 
 static void test_leader_exits_first(void **state)
@@ -1297,7 +1285,9 @@ int main(void)
   const struct CMUnitTest tests[] = {
       cmocka_unit_test_setup_teardown(test_pid_exhaustion, setup, teardown),
       cmocka_unit_test_setup_teardown(test_preemption_stress, setup, teardown),
-      cmocka_unit_test_setup_teardown(test_queue_corruption, setup, teardown),
+      cmocka_unit_test_setup_teardown(test_wakeup_only_its_channel, setup, teardown),
+      cmocka_unit_test_setup_teardown(test_tick_ends_timed_waits, setup, teardown),
+      cmocka_unit_test_setup_teardown(test_interrupt_keys, setup, teardown),
       cmocka_unit_test_setup_teardown(test_waitpid_edge_cases, setup, teardown),
       cmocka_unit_test_setup_teardown(
           test_proc_init_clears_table, setup, teardown
@@ -1379,12 +1369,6 @@ int main(void)
       ),
       cmocka_unit_test_setup_teardown(test_proc_name, setup, teardown),
       cmocka_unit_test_setup_teardown(
-          test_proc_block_wake_transitions, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_block_rejects_invalid_states, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
           test_proc_schedule_picks_first_ready, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
@@ -1403,9 +1387,6 @@ int main(void)
           test_reparenting_on_exit, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
-          test_proc_wake_noop_on_non_blocked, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
           test_proc_signal_broadcast_signals_running, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
@@ -1416,9 +1397,6 @@ int main(void)
       ),
       cmocka_unit_test_setup_teardown(
           test_waitpid_zombie_null_status, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_exit_parent_waiting_for_other_not_woken, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(test_leader_exits_first, setup, teardown),
       cmocka_unit_test_setup_teardown(test_thread_join, setup, teardown),

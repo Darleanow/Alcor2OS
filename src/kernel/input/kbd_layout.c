@@ -1,309 +1,145 @@
 /**
  * @file src/kernel/input/kbd_layout.c
- * @brief PS/2 scancode translator: layout mapping, line discipline, and TTY
- * I/O.
+ * @brief PS/2 scancodes (set 1) to the bytes an xterm would send.
  *
- * Translates set-1 scancodes to UTF-8 byte sequences for US QWERTY and FR
- * AZERTY layouts. Emits CSI/SS3 escape sequences for cursor and function keys.
- * Implements the ICANON line discipline (VMIN/VTIME, VERASE, VEOF) and feeds
- * the per-process keyboard ready buffer used by read(2) on fd 0.
- * Apps see the same byte stream a real xterm-256color terminal would emit.
+ * Called from the keyboard interrupt. Characters are UTF-8, cursor and function
+ * keys are escape sequences. The result goes to the terminal (tty.c).
  */
 
-#include <alcor2/arch/cpu.h>
-#include <alcor2/drivers/console.h>
 #include <alcor2/drivers/fb_console.h>
-#include <alcor2/drivers/keyboard.h>
 #include <alcor2/kbd.h>
-#include <alcor2/kstdlib.h>
-#include <alcor2/ktermios.h>
-#include <alcor2/proc/proc.h>
+#include <alcor2/tty.h>
+#include <alcor2/types.h>
 
-#define LAT_mu      '\xb5'
-#define LAT_deg     '\xb0'
-#define LAT_sect    '\xa7'
-#define LAT_ucce    '\xe7'
-#define LAT_ucee    '\xe8'
-#define LAT_uca0    '\xe0'
-#define LAT_uce9    '\xe9'
-#define LAT_ucf9    '\xf9'
-#define LAT_diae    '\xa8'
-#define LAT_poun    '\xa3'
-#define LAT_curr    '\xa4'
+#define KEY_RELEASE   0x80 /* set in the code of a key that goes up */
+#define KEY_EXTENDED  0xE0 /* comes before the code of the newer keys */
+#define KEY_LCTRL     0x1D
+#define KEY_LSHIFT    0x2A
+#define KEY_RSHIFT    0x36
+#define KEY_ALT       0x38 /* extended: right Alt */
+#define KEY_CAPSLOCK  0x3A
+#define KEY_PAGE_UP   0x49 /* extended */
+#define KEY_PAGE_DOWN 0x51 /* extended */
 
-#define OUT_PEND_SZ 256
-static unsigned char out_pend_buf[OUT_PEND_SZ];
-static u32           out_pend_w;
-static u32           out_pend_r;
+/** @brief Rows that Shift + Page Up and Page Down scroll. */
+#define SCROLL_ROWS 10
 
-static bool          out_pend_take(unsigned char *c)
-{
-  if(out_pend_r == out_pend_w)
-    return false;
-  *c         = out_pend_buf[out_pend_r];
-  out_pend_r = (out_pend_r + 1) % OUT_PEND_SZ;
-  return true;
-}
-
-static bool out_pend_push(unsigned char b)
-{
-  u32 next = (out_pend_w + 1) % OUT_PEND_SZ;
-  if(next == out_pend_r)
-    return false;
-  out_pend_buf[out_pend_w] = b;
-  out_pend_w               = next;
-  return true;
-}
-
-static void pend_csi(char tail)
-{
-  out_pend_push(0x1b);
-  out_pend_push('[');
-  out_pend_push((unsigned char)tail);
-}
-
-/* ESC [ N ~ - Home/End/Ins/PgUp/PgDn/F5-F12 (each has a distinct N). */
-static void pend_csi_tilde(unsigned n)
-{
-  out_pend_push(0x1b);
-  out_pend_push('[');
-  if(n >= 10u)
-    out_pend_push((unsigned char)('0' + (n / 10u)));
-  out_pend_push((unsigned char)('0' + (n % 10u)));
-  out_pend_push('~');
-}
-
-/* ESC O X - F1..F4 in xterm convention. */
-static void pend_ss3(char tail)
-{
-  out_pend_push(0x1b);
-  out_pend_push('O');
-  out_pend_push((unsigned char)tail);
-}
-
-/* Deliver one codepoint.  ASCII (<0x80) is written to *out directly.
- * Latin-1 (0x80..0xFF, AZERTY accents) is transcoded to 2-byte UTF-8 and
- * pushed to out_pend; kbd_pop_byte drains the queue so the second byte
- * surfaces on the very next read.  dry=true reports readability without
- * touching any state. */
-static bool emit_user_cp(unsigned char cp, unsigned char *out, bool dry)
-{
-  if(dry)
-    return true;
-  if(cp < 0x80u) {
-    *out = cp;
-    return true;
-  }
-  /* Latin-1 -> UTF-8: 0xC0|(cp>>6), 0x80|(cp&0x3F).  No need for the 3/4-byte
-   * cases - the layout tables only hold codepoints up to 0xff. */
-  out_pend_push((unsigned char)(0xc0u | (cp >> 6u)));
-  out_pend_push((unsigned char)(0x80u | (cp & 0x3fu)));
-  return false;
-}
-
-static const unsigned char us_pl[128] = {
-    0,   0x1b, '1',  '2', '3',  '4', '5', '6', '7', '8', '9', '0', '-',
-    '=', '\b', '\t', 'q', 'w',  'e', 'r', 't', 'y', 'u', 'i', 'o', 'p',
-    '[', ']',  '\n', 0,   'a',  's', 'd', 'f', 'g', 'h', 'j', 'k', 'l',
-    ';', '\'', '`',  0,   '\\', 'z', 'x', 'c', 'v', 'b', 'n', 'm', ',',
-    '.', '/',  0,    '*', 0,    ' ', 0,   0,   0,   0,   0,   0,   0,
-    0,   0,    0,    0,   0,    0,   '7', '8', '9', '-', '4', '5', '6',
-    '+', '1',  '2',  '3', '0',  '.', 0,   0,   0,   0,   0,   0,   0,
-    0,   0,    0,    0,   0,    0,   0,   0,   0,   0,   0,   0,   0,
-    0,   0,    0,    0,   0,    0,   0,   0,   0,   0,   0,   0,   0,
-    0,   0,    0,    0,   0,    0,   0,   0,   0,   0,   0
+/* The tables hold Latin-1 characters, indexed by scancode. */
+/* clang-format off */
+static const u8 us_plain[128] = {
+    0, 0x1b, '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-',
+    '=', '\b', '\t', 'q', 'w', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p',
+    '[', ']', '\n', 0, 'a', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l',
+    ';', '\'', '`', 0, '\\', 'z', 'x', 'c', 'v', 'b', 'n', 'm', ',',
+    '.', '/', 0, '*', 0, ' ', 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, '7', '8', '9', '-', '4', '5', '6',
+    '+', '1', '2', '3', '0', '.',
 };
 
-static const unsigned char us_sh[128] = {
-    0,   0x1b, '!',  '@', '#', '$', '%', '^', '&', '*', '(', ')', '_',
+static const u8 us_shift[128] = {
+    0, 0x1b, '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '_',
     '+', '\b', '\t', 'Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P',
-    '{', '}',  '\n', 0,   'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L',
-    ':', '"',  '~',  0,   '|', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '<',
-    '>', '?',  0,    '*', 0,   ' ', 0,   0,   0,   0,   0,   0,   0,
-    0,   0,    0,    0,   0,   0,   '7', '8', '9', '-', '4', '5', '6',
-    '+', '1',  '2',  '3', '0', '.', 0,   0,   0,   0,   0,   0,   0,
-    0,   0,    0,    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-    0,   0,    0,    0,   0,   0,   0,   0,   0,   0,   0,   0,   0,
-    0,   0,    0,    0,   0,   0,   0,   0,   0,   0,   0
+    '{', '}', '\n', 0, 'A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L',
+    ':', '"', '~', 0, '|', 'Z', 'X', 'C', 'V', 'B', 'N', 'M', '<',
+    '>', '?', 0, '*', 0, ' ', 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, '7', '8', '9', '-', '4', '5', '6',
+    '+', '1', '2', '3', '0', '.',
 };
 
-static unsigned char       fr_pl[128];
-static unsigned char       fr_sh[128];
-static bool                fr_ready;
+static const u8 fr_plain[128] = {
+    0, 0x1b, '&', 0xe9, '"', '\'', '(', '-', 0xe8, '_', 0xe7, 0xe0, ')',
+    '=', '\b', '\t', 'a', 'z', 'e', 'r', 't', 'y', 'u', 'i', 'o', 'p',
+    '^', '$', '\n', 0, 'q', 's', 'd', 'f', 'g', 'h', 'j', 'k', 'l',
+    'm', 0xf9, '*', 0, '\\', 'w', 'x', 'c', 'v', 'b', 'n', ',', ';',
+    ':', '!', 0, '*', 0, ' ', 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, '7', '8', '9', '-', '4', '5', '6',
+    '+', '1', '2', '3', '0', '.', 0, 0, '<',
+};
 
-static const unsigned char fr_alt[128] = {
+static const u8 fr_shift[128] = {
+    0, 0x1b, '1', '2', '3', '4', '5', '6', '7', '8', '9', '0', 0xb0,
+    '+', '\b', '\t', 'A', 'Z', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P',
+    0xa8, 0xa3, '\n', 0, 'Q', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L',
+    'M', '%', 0xb5, 0, '|', 'W', 'X', 'C', 'V', 'B', 'N', '?', '.',
+    '/', 0xa7, 0, '*', 0, ' ', 0, 0, 0, 0, 0, 0, 0,
+    0, 0, 0, 0, 0, 0, '7', '8', '9', '-', '4', '5', '6',
+    '+', '1', '2', '3', '0', '.', 0, 0, '>',
+};
+
+static const u8 fr_alt[128] = {
     [0x03] = '~', [0x04] = '#', [0x05] = '{',  [0x06] = '[',
     [0x07] = '|', [0x08] = '`', [0x09] = '\\', [0x0a] = '^',
-    [0x0b] = '@', [0x0c] = ']', [0x0d] = '}',  [0x1b] = LAT_curr,
+    [0x0b] = '@', [0x0c] = ']', [0x0d] = '}',  [0x1b] = 0xa4,
+};
+/* clang-format on */
+
+static const struct
+{
+  const u8 *plain;
+  const u8 *shift;
+  const u8 *alt;
+} layouts[KBD_LAYOUT_COUNT] = {
+    [KBD_LAYOUT_US] = {us_plain, us_shift, NULL  },
+    [KBD_LAYOUT_FR] = {fr_plain, fr_shift, fr_alt},
 };
 
-static void fr_tables_init(void)
-{
-  if(fr_ready)
-    return;
-  kmemcpy(fr_pl, us_pl, sizeof(fr_pl));
-  kmemcpy(fr_sh, us_sh, sizeof(fr_sh));
-
-  /* Digit row vs US numbers row */
-  fr_pl[0x02] = '&';
-  fr_sh[0x02] = '1';
-  fr_pl[0x03] = LAT_uce9;
-  fr_sh[0x03] = '2';
-  fr_pl[0x04] = '"';
-  fr_sh[0x04] = '3';
-  fr_pl[0x05] = '\'';
-  fr_sh[0x05] = '4';
-  fr_pl[0x06] = '(';
-  fr_sh[0x06] = '5';
-  fr_pl[0x07] = '-';
-  fr_sh[0x07] = '6';
-  fr_pl[0x08] = LAT_ucee;
-  fr_sh[0x08] = '7';
-  fr_pl[0x09] = '_';
-  fr_sh[0x09] = '8';
-  fr_pl[0x0a] = LAT_ucce;
-  fr_sh[0x0a] = '9';
-  fr_pl[0x0b] = LAT_uca0;
-  fr_sh[0x0b] = '0';
-  fr_pl[0x0c] = ')';
-  fr_sh[0x0c] = LAT_deg;
-  fr_pl[0x0d] = '=';
-  fr_sh[0x0d] = '+';
-
-  /* Letter rows (AZERTY) */
-  fr_pl[0x10] = 'a';
-  fr_sh[0x10] = 'A';
-  fr_pl[0x11] = 'z';
-  fr_sh[0x11] = 'Z';
-  fr_pl[0x12] = 'e';
-  fr_sh[0x12] = 'E';
-  fr_pl[0x13] = 'r';
-  fr_sh[0x13] = 'R';
-  fr_pl[0x14] = 't';
-  fr_sh[0x14] = 'T';
-  fr_pl[0x15] = 'y';
-  fr_sh[0x15] = 'Y';
-  fr_pl[0x16] = 'u';
-  fr_sh[0x16] = 'U';
-  fr_pl[0x17] = 'i';
-  fr_sh[0x17] = 'I';
-  fr_pl[0x18] = 'o';
-  fr_sh[0x18] = 'O';
-  fr_pl[0x19] = 'p';
-  fr_sh[0x19] = 'P';
-  fr_pl[0x1a] = '^';
-  fr_sh[0x1a] = LAT_diae;
-  fr_pl[0x1b] = '$';
-  fr_sh[0x1b] = LAT_poun;
-
-  /* Home row continuation */
-  fr_pl[0x1e] = 'q';
-  fr_sh[0x1e] = 'Q';
-  fr_pl[0x1f] = 's';
-  fr_sh[0x1f] = 'S';
-  fr_pl[0x20] = 'd';
-  fr_sh[0x20] = 'D';
-  fr_pl[0x21] = 'f';
-  fr_sh[0x21] = 'F';
-  fr_pl[0x22] = 'g';
-  fr_sh[0x22] = 'G';
-  fr_pl[0x23] = 'h';
-  fr_sh[0x23] = 'H';
-  fr_pl[0x24] = 'j';
-  fr_sh[0x24] = 'J';
-  fr_pl[0x25] = 'k';
-  fr_sh[0x25] = 'K';
-  fr_pl[0x26] = 'l';
-  fr_sh[0x26] = 'L';
-  fr_pl[0x27] = 'm';
-  fr_sh[0x27] = 'M';
-  fr_pl[0x28] = LAT_ucf9;
-  fr_sh[0x28] = '%';
-  fr_pl[0x29] = '*';
-  fr_sh[0x29] = LAT_mu;
-
-  /* Bottom alpha row + punctuation; ISO `<` next to left Shift */
-  fr_pl[0x2c] = 'w';
-  fr_sh[0x2c] = 'W';
-  fr_pl[0x2d] = 'x';
-  fr_sh[0x2d] = 'X';
-  fr_pl[0x2e] = 'c';
-  fr_sh[0x2e] = 'C';
-  fr_pl[0x2f] = 'v';
-  fr_sh[0x2f] = 'V';
-  fr_pl[0x30] = 'b';
-  fr_sh[0x30] = 'B';
-  fr_pl[0x31] = 'n';
-  fr_sh[0x31] = 'N';
-  fr_pl[0x32] = ',';
-  fr_sh[0x32] = '?';
-  fr_pl[0x33] = ';';
-  fr_sh[0x33] = '.';
-  fr_pl[0x34] = ':';
-  fr_sh[0x34] = '/';
-  fr_pl[0x35] = '!';
-  fr_sh[0x35] = LAT_sect;
-  fr_pl[0x56] = '<';
-  fr_sh[0x56] = '>';
-
-  fr_ready = true;
-}
-
-static const unsigned char *pick_pl(kbd_layout_t id)
-{
-  if(id == KBD_LAYOUT_FR)
-    fr_tables_init();
-  return id == KBD_LAYOUT_FR ? fr_pl : us_pl;
-}
-
-static const unsigned char *pick_sh(kbd_layout_t id)
-{
-  if(id == KBD_LAYOUT_FR)
-    fr_tables_init();
-  return id == KBD_LAYOUT_FR ? fr_sh : us_sh;
-}
-
-static bool fr_caps_scan(u8 key)
-{
-  if((key >= 0x10 && key <= 0x19) || (key >= 0x1e && key <= 0x28) ||
-     (key >= 0x2c && key <= 0x31))
-    return true;
-  return false;
-}
-
-static bool us_caps_scan(u8 key)
-{
-  unsigned char p = us_pl[key];
-  return p >= 'a' && p <= 'z';
-}
-
-#define KBD_RAW_PEEK_MAX 256
-
-static kbd_layout_t g_layout = KBD_LAYOUT_US;
-
-/* When set, a printable key-up emits a \x00<char> sentinel so apps can track
- * releases precisely (typematic only repeats the last key, breaking Z+D). */
-static bool release_events = false;
-
+/** @brief Escape sequence of a key, as in the terminfo of xterm. */
 typedef struct
 {
-  bool        pend_e0;
-  bool        lalt_dn;
-  bool        ralt_dn;
-  key_state_t mod;
-} kbd_ev_ctx_t;
+  enum
+  {
+    SEQ_NONE,
+    SEQ_CURSOR, /**< @c ESC@c O or @c ESC@c [, as the program asked (DECCKM). */
+    SEQ_SS3,    /**< @c ESC@c O then @c value. */
+    SEQ_TILDE   /**< @c ESC@c [, @c value in decimal and @c ~. */
+  } kind;
+  u8 value;
+} key_sequence_t;
 
-static kbd_ev_ctx_t g_kbd = {0};
+static const key_sequence_t function_keys[128] = {
+    [0x3b] = {SEQ_SS3,   'P'}, /* F1 */
+    [0x3c] = {SEQ_SS3,   'Q'},
+      [0x3d] = {SEQ_SS3,   'R'},
+    [0x3e] = {SEQ_SS3,   'S'},
+      [0x3f] = {SEQ_TILDE, 15 }, /* F5 */
+    [0x40] = {SEQ_TILDE, 17 },
+      [0x41] = {SEQ_TILDE, 18 },
+    [0x42] = {SEQ_TILDE, 19 },
+      [0x43] = {SEQ_TILDE, 20 },
+    [0x44] = {SEQ_TILDE, 21 }, /* F10 */
+    [0x57] = {SEQ_TILDE, 23 },
+      [0x58] = {SEQ_TILDE, 24 },
+};
+
+static const key_sequence_t extended_keys[128] = {
+    [0x48] = {SEQ_CURSOR, 'A'}, /* up, down, right, left */
+    [0x50] = {SEQ_CURSOR, 'B'},
+    [0x4d] = {SEQ_CURSOR, 'C'},
+    [0x4b] = {SEQ_CURSOR, 'D'},
+    [0x47] = {SEQ_SS3,    'H'}, /* Home, End */
+    [0x4f] = {SEQ_SS3,    'F'},
+    [0x52] = {SEQ_TILDE,  2  }, /* Insert, Delete */
+    [0x53] = {SEQ_TILDE,  3  },
+    [0x49] = {SEQ_TILDE,  5  }, /* Page Up, Page Down */
+    [0x51] = {SEQ_TILDE,  6  },
+};
+
+static struct
+{
+  bool extended; /**< The last code was @ref KEY_EXTENDED. */
+  bool shift;
+  bool ctrl;
+  bool left_alt;
+  bool right_alt;
+  bool capslock;
+} keys;
+
+static kbd_layout_t current_layout = KBD_LAYOUT_US;
+static bool         release_events = false;
 
 void                kbd_set_layout(kbd_layout_t layout)
 {
-  if((unsigned)layout >= KBD_LAYOUT_COUNT)
-    layout = KBD_LAYOUT_US;
-  g_layout   = layout;
-  out_pend_w = out_pend_r = 0;
-  g_kbd.pend_e0           = false;
-  g_kbd.lalt_dn           = false;
-  g_kbd.ralt_dn           = false;
+  current_layout = (unsigned)layout < KBD_LAYOUT_COUNT ? layout : KBD_LAYOUT_US;
 }
 
 void kbd_set_release_events(bool enabled)
@@ -311,493 +147,114 @@ void kbd_set_release_events(bool enabled)
   release_events = enabled;
 }
 
-/* dry=true: report whether the scancode would emit without touching state
- * (used by kbd_raw_pending for select(2) readability). */
-static bool
-    process_raw_ctx(u8 raw, kbd_ev_ctx_t *s, unsigned char *out, bool dry)
+static void send_sequence(const key_sequence_t *seq)
 {
-  if(raw == 0xe0) {
-    s->pend_e0 = true;
-    return false;
+  if(seq->kind == SEQ_NONE)
+    return;
+  bool ss3 = seq->kind == SEQ_SS3 ||
+             (seq->kind == SEQ_CURSOR && fb_console_app_cursor_keys());
+  tty_input(0x1b);
+  tty_input(ss3 ? 'O' : '[');
+  if(seq->kind != SEQ_TILDE) {
+    tty_input(seq->value);
+    return;
   }
+  if(seq->value >= 10)
+    tty_input((u8)('0' + seq->value / 10));
+  tty_input((u8)('0' + seq->value % 10));
+  tty_input('~');
+}
 
-  if(s->pend_e0) {
-    s->pend_e0    = false;
-    bool released = (raw & KEY_RELEASE) != 0;
-    u8   ext      = raw & (u8)~KEY_RELEASE;
+static void extended_key(u8 key, bool released)
+{
+  if(key == KEY_ALT)
+    keys.right_alt = !released;
+  else if(released)
+    return;
+  else if(keys.shift && key == KEY_PAGE_UP)
+    fb_console_scrollback_up(SCROLL_ROWS);
+  else if(keys.shift && key == KEY_PAGE_DOWN)
+    fb_console_scrollback_down(SCROLL_ROWS);
+  else
+    send_sequence(&extended_keys[key]);
+}
 
-    if(ext == 0x38) {
-      s->ralt_dn = !released;
-      s->mod.alt = (s->lalt_dn || s->ralt_dn);
-      return false;
-    }
-
-    if(released)
-      return false;
-
-    /* Cursor keys: SS3 (\EOA) in DECCKM "application" mode (ncurses
-     * keypad(TRUE)), CSI (\E[A) in normal mode. fb_console tracks the bit. */
-    bool app = fb_console_app_cursor_keys();
-    switch(ext) {
-    case 0x48: /* Arrow up */
-      if(dry)
-        return true;
-      if(app)
-        pend_ss3('A');
-      else
-        pend_csi('A');
-      break;
-    case 0x50: /* Arrow down */
-      if(dry)
-        return true;
-      if(app)
-        pend_ss3('B');
-      else
-        pend_csi('B');
-      break;
-    case 0x4b: /* Arrow left */
-      if(dry)
-        return true;
-      if(app)
-        pend_ss3('D');
-      else
-        pend_csi('D');
-      break;
-    case 0x4d: /* Arrow right */
-      if(dry)
-        return true;
-      if(app)
-        pend_ss3('C');
-      else
-        pend_csi('C');
-      break;
-    case 0x47: /* Home -> SS3 H (xterm-256color khome = \EOH). */
-      if(dry)
-        return true;
-      pend_ss3('H');
-      break;
-    case 0x4f: /* End -> SS3 F (xterm-256color kend = \EOF). */
-      if(dry)
-        return true;
-      pend_ss3('F');
-      break;
-    case 0x49: /* Page Up */
-      if(dry)
-        return true;
-      if(s->mod.shift) {
-        fb_console_scrollback_up(10);
-        return false;
-      }
-      pend_csi_tilde(5u);
-      break;
-    case 0x51: /* Page Down */
-      if(dry)
-        return true;
-      if(s->mod.shift) {
-        fb_console_scrollback_down(10);
-        return false;
-      }
-      pend_csi_tilde(6u);
-      break;
-    case 0x52: /* Insert */
-      if(dry)
-        return true;
-      pend_csi_tilde(2u);
-      break;
-    case 0x53: /* Delete -> ESC[3~ (KEY_DC in ncurses). */
-      if(dry)
-        return true;
-      pend_csi_tilde(3u);
-      break;
-    default:
-      break;
-    }
-    return false;
-  }
-
-  bool released = (raw & KEY_RELEASE) != 0;
-  u8   key      = raw & ~KEY_RELEASE;
-  if(key >= 128)
-    return false;
-
+/** @brief Track a modifier key. @return @c false if @p key is not one. */
+static bool modifier_key(u8 key, bool released)
+{
   switch(key) {
   case KEY_LSHIFT:
   case KEY_RSHIFT:
-    s->mod.shift = !released;
-    return false;
+    keys.shift = !released;
+    return true;
   case KEY_LCTRL:
-    s->mod.ctrl = !released;
-    return false;
-  case KEY_LALT:
-    s->lalt_dn = !released;
-    s->mod.alt = (s->lalt_dn || s->ralt_dn);
-    return false;
+    keys.ctrl = !released;
+    return true;
+  case KEY_ALT:
+    keys.left_alt = !released;
+    return true;
   case KEY_CAPSLOCK:
     if(!released)
-      s->mod.capslock = !s->mod.capslock;
-    return false;
-  default:
-    break;
-  }
-
-  if(released) {
-    /* Key-up sentinel: \x00 then the unshifted char, so the app matches the
-     * same code it saw on key-down. */
-    if(release_events) {
-      unsigned char base = pick_pl(g_layout)[key];
-      if(base != 0) {
-        if(dry)
-          return true;
-        out_pend_push(0x00u);
-        out_pend_push(base);
-      }
-    }
-    return false;
-  }
-
-  /* Function keys F1..F12. F1..F4 use SS3 (xterm convention); F5..F12 use
-   * the numeric tilde form. All emitted before falling through to the
-   * layout table because their scancodes overlap nothing printable. */
-  switch(key) {
-  case 0x3b: /* F1 */
-    if(dry)
-      return true;
-    pend_ss3('P');
-    return false;
-  case 0x3c: /* F2 */
-    if(dry)
-      return true;
-    pend_ss3('Q');
-    return false;
-  case 0x3d: /* F3 */
-    if(dry)
-      return true;
-    pend_ss3('R');
-    return false;
-  case 0x3e: /* F4 */
-    if(dry)
-      return true;
-    pend_ss3('S');
-    return false;
-  case 0x3f: /* F5 */
-    if(dry)
-      return true;
-    pend_csi_tilde(15u);
-    return false;
-  case 0x40: /* F6 */
-    if(dry)
-      return true;
-    pend_csi_tilde(17u);
-    return false;
-  case 0x41: /* F7 */
-    if(dry)
-      return true;
-    pend_csi_tilde(18u);
-    return false;
-  case 0x42: /* F8 */
-    if(dry)
-      return true;
-    pend_csi_tilde(19u);
-    return false;
-  case 0x43: /* F9 */
-    if(dry)
-      return true;
-    pend_csi_tilde(20u);
-    return false;
-  case 0x44: /* F10 */
-    if(dry)
-      return true;
-    pend_csi_tilde(21u);
-    return false;
-  case 0x57: /* F11 */
-    if(dry)
-      return true;
-    pend_csi_tilde(23u);
-    return false;
-  case 0x58: /* F12 */
-    if(dry)
-      return true;
-    pend_csi_tilde(24u);
-    return false;
-  default:
-    break;
-  }
-
-  const unsigned char *pl = pick_pl(g_layout);
-  const unsigned char *sh = pick_sh(g_layout);
-
-  if(s->mod.ctrl) {
-    unsigned char b = pl[key];
-    if(b >= 'a' && b <= 'z') {
-      if(!dry)
-        *out = (unsigned char)(b - 'a' + 1);
-      return true;
-    }
-    if(b >= 'A' && b <= 'Z') {
-      if(!dry)
-        *out = (unsigned char)(b - 'A' + 1);
-      return true;
-    }
-    return false;
-  }
-
-  if(g_layout == KBD_LAYOUT_FR && (s->lalt_dn || s->ralt_dn) && fr_alt[key]) {
-    return emit_user_cp(fr_alt[key], out, dry);
-  }
-
-  bool eff_shift = s->mod.shift;
-  if(g_layout == KBD_LAYOUT_FR) {
-    if(fr_caps_scan(key))
-      eff_shift ^= s->mod.capslock;
-  } else if(us_caps_scan(key)) {
-    eff_shift ^= s->mod.capslock;
-  }
-
-  unsigned char c = eff_shift ? sh[key] : pl[key];
-  if(!c)
-    return false;
-  return emit_user_cp(c, out, dry);
-}
-
-static bool kbd_peek_would_emit(const u8 *buf, u32 n, kbd_ev_ctx_t st)
-{
-  unsigned char dummy;
-  for(u32 i = 0; i < n; i++) {
-    if(process_raw_ctx(buf[i], &st, &dummy, true))
-      return true;
-  }
-  return false;
-}
-
-static bool kbd_pop_byte(unsigned char *out, bool block)
-{
-  for(;;) {
-    unsigned char pb;
-    if(out_pend_take(&pb)) {
-      *out = pb;
-      return true;
-    }
-    if(!block) {
-      while(keyboard_raw_available()) {
-        u8 raw = keyboard_raw_pop();
-        if(process_raw_ctx(raw, &g_kbd, out, false))
-          return true;
-      }
-      return false;
-    }
-    while(!keyboard_raw_available()) {
-      cpu_enable_interrupts();
-      __asm__ volatile("hlt");
-      cpu_disable_interrupts();
-      /* Yield to other processes (e.g. pipe relay parent) that became READY
-       * while we were waiting. proc_switch marks us READY so we will be
-       * rescheduled once the other process yields or blocks. */
-      proc_schedule();
-    }
-    u8 raw = keyboard_raw_pop();
-    if(process_raw_ctx(raw, &g_kbd, out, false))
-      return true;
-  }
-}
-
-/* Canonical-mode echo. Goes through fb_console_write so output lands in the
- * cell grid (with the Fira atlas if loaded) rather than the boot logger's
- * raw bitmap path, and follows the same scroll / cursor rules as everything
- * else. */
-static void tty_echo_byte(unsigned char c, bool echo_on)
-{
-  if(!echo_on)
-    return;
-  if(c == '\n' || c == '\r') {
-    fb_console_write("\r\n", 2);
-  } else if(c == '\t') {
-    fb_console_write("\t", 1);
-  } else if(c >= 0x20 && c < 0x7f) {
-    fb_console_write(&c, 1);
-  }
-}
-
-static void tty_echo_erase(bool echo_on)
-{
-  if(!echo_on)
-    return;
-  fb_console_write("\b \b", 3);
-}
-
-/* Walk back past any UTF-8 continuation bytes (10xxxxxx) then the lead byte
- * so that backspace erases a whole codepoint rather than a single byte.
- * Needed because Latin-1 AZERTY chars (é = 0xC3 0xA9) land byte-by-byte. */
-static u32 utf8_trim_one(const char *buf, u32 len)
-{
-  while(len > 0 && ((unsigned char)buf[len - 1] & 0xc0u) == 0x80u)
-    len--;
-  if(len > 0)
-    len--;
-  return len;
-}
-
-static u64 kbd_deliver_ready(proc_t *p, char *buf, u64 count)
-{
-  u64 to_copy = count;
-  if(to_copy > p->kbd_ready_len)
-    to_copy = p->kbd_ready_len;
-  if(to_copy == 0)
-    return 0;
-  kmemcpy(buf, p->kbd_ready, to_copy);
-  if(to_copy < p->kbd_ready_len) {
-    u32 rest = p->kbd_ready_len - (u32)to_copy;
-    kmemcpy(
-        p->kbd_ready, p->kbd_ready + to_copy, rest
-    ); /* overlaps, but copies forward */
-    p->kbd_ready_len = rest;
-  } else
-    p->kbd_ready_len = 0;
-  return to_copy;
-}
-
-u64 kbd_read_for_process(proc_t *p, char *buf, u64 count)
-{
-  u64 filled = 0;
-
-  if(!p || count == 0)
-    return 0;
-
-  k_termios_t  *t       = &p->termios;
-  u32           lflag   = t->c_lflag;
-  bool          icanon  = (lflag & KTERM_ICANON) != 0;
-  bool          echo_on = (lflag & KTERM_ECHO) != 0;
-  u8            vmin    = t->c_cc[KTERM_VMIN];
-  u8            vtime   = t->c_cc[KTERM_VTIME];
-  unsigned char verase  = t->c_cc[KTERM_VERASE];
-  unsigned char vkill   = t->c_cc[KTERM_VKILL];
-  unsigned char veof    = t->c_cc[KTERM_VEOF];
-
-  if(icanon) {
-    u64 d = kbd_deliver_ready(p, buf, count);
-    if(d)
-      return d;
-
-    for(;;) {
-      unsigned char c;
-      kbd_pop_byte(&c, true);
-
-      if(c == verase || c == '\b') {
-        if(p->kbd_edit_len > 0) {
-          p->kbd_edit_len = utf8_trim_one(p->kbd_edit, p->kbd_edit_len);
-          tty_echo_erase(echo_on);
-        }
-        continue;
-      }
-
-      if(c == vkill) {
-        while(p->kbd_edit_len > 0) {
-          p->kbd_edit_len = utf8_trim_one(p->kbd_edit, p->kbd_edit_len);
-          tty_echo_erase(echo_on);
-        }
-        continue;
-      }
-
-      if(c == '\r' || c == '\n') {
-        tty_echo_byte(c, echo_on);
-        if(p->kbd_edit_len >= PROC_KBD_LINE_CAP)
-          p->kbd_edit_len = PROC_KBD_LINE_CAP - 1;
-        kmemcpy(p->kbd_ready, p->kbd_edit, p->kbd_edit_len);
-        p->kbd_ready_len              = p->kbd_edit_len + 1;
-        p->kbd_ready[p->kbd_edit_len] = '\n';
-        p->kbd_edit_len               = 0;
-        return kbd_deliver_ready(p, buf, count);
-      }
-
-      if(c == veof) {
-        if(p->kbd_edit_len == 0)
-          return 0;
-        kmemcpy(p->kbd_ready, p->kbd_edit, p->kbd_edit_len);
-        p->kbd_ready_len = p->kbd_edit_len;
-        p->kbd_edit_len  = 0;
-        return kbd_deliver_ready(p, buf, count);
-      }
-
-      if(p->kbd_edit_len < PROC_KBD_LINE_CAP - 1u) {
-        p->kbd_edit[p->kbd_edit_len++] = (char)c;
-        tty_echo_byte(c, echo_on);
-      }
-    }
-  }
-
-  /* Non-canonical */
-  if(vmin == 0 && vtime == 0) {
-    while(filled < count && kbd_pop_byte((unsigned char *)&buf[filled], false))
-      filled++;
-    return filled;
-  }
-
-  if(vmin == 0) {
-    unsigned char oc;
-    kbd_pop_byte(&oc, true);
-    buf[0] = (char)oc;
-    return 1;
-  }
-
-  u64 need = (u64)vmin;
-  if(need > count)
-    need = count;
-
-  while(filled < need) {
-    unsigned char oc;
-    kbd_pop_byte(&oc, true);
-    buf[filled++] = (char)oc;
-  }
-  while(filled < count) {
-    unsigned char oc;
-    if(!kbd_pop_byte(&oc, false))
-      break;
-    buf[filled++] = (char)oc;
-  }
-  return filled;
-}
-
-bool kbd_select_read_ready(const proc_t *p)
-{
-  if(!p)
-    return kbd_raw_pending();
-  /* ICANON: line complete is the ideal condition, but our discipline runs
-   * inside read() rather than at IRQ time.  Fall through to kbd_raw_pending()
-   * so select() does not deadlock when the ready buffer is still empty. */
-  if((p->termios.c_lflag & KTERM_ICANON) != 0)
-    return p->kbd_ready_len > 0 || kbd_raw_pending();
-  return kbd_raw_pending();
-}
-
-u64 kbd_read_translated(char *buf, u64 count)
-{
-  proc_t *p = proc_current();
-  if(p)
-    return kbd_read_for_process(p, buf, count);
-
-  static proc_t boot_stub;
-  static int    boot_inited;
-  if(!boot_inited) {
-    ktermios_init_default(&boot_stub.termios);
-    boot_stub.kbd_edit_len  = 0;
-    boot_stub.kbd_ready_len = 0;
-    boot_inited             = 1;
-  }
-  return kbd_read_for_process(&boot_stub, buf, count);
-}
-
-/* True when fd-0 read() can return without blocking: checks for already-
- * translated bytes first, then peeks the raw queue and dry-runs the translator
- * so select(2) doesn't wake for key-up-only scancodes that produce no output.
- */
-bool kbd_raw_pending(void)
-{
-  if(out_pend_r != out_pend_w)
+      keys.capslock = !keys.capslock;
     return true;
-  if(!keyboard_raw_available())
+  default:
     return false;
-  u8  peek[KBD_RAW_PEEK_MAX];
-  u32 n = keyboard_raw_peek(peek, (u32)sizeof(peek));
-  if(n == 0)
-    return false;
-  return kbd_peek_would_emit(peek, n, g_kbd);
+  }
+}
+
+static bool is_letter(u8 c)
+{
+  return c >= 'a' && c <= 'z';
+}
+
+static void character_key(u8 key)
+{
+  const u8 *plain = layouts[current_layout].plain;
+  const u8 *alt   = layouts[current_layout].alt;
+  u8        c     = plain[key];
+
+  if(keys.ctrl) {
+    if(is_letter(c))
+      tty_input((u8)(c - 'a' + 1));
+    return;
+  }
+  if(alt && (keys.left_alt || keys.right_alt) && alt[key])
+    c = alt[key];
+  else if(keys.shift != (keys.capslock && is_letter(c)))
+    c = layouts[current_layout].shift[key];
+
+  if(c >= 0x80) {
+    tty_input((u8)(0xC0 | (c >> 6)));
+    c = 0x80 | (c & 0x3F);
+  }
+  if(c)
+    tty_input(c);
+}
+
+void kbd_scancode(u8 code)
+{
+  if(code == KEY_EXTENDED) {
+    keys.extended = true;
+    return;
+  }
+  bool extended = keys.extended;
+  bool released = (code & KEY_RELEASE) != 0;
+  u8   key      = code & (u8)~KEY_RELEASE;
+  keys.extended = false;
+
+  if(extended) {
+    extended_key(key, released);
+  } else if(modifier_key(key, released)) {
+    return;
+  } else if(released) {
+    u8 c = layouts[current_layout].plain[key];
+    if(release_events && c) {
+      tty_input(0);
+      tty_input(c);
+    }
+  } else if(function_keys[key].kind != SEQ_NONE) {
+    send_sequence(&function_keys[key]);
+  } else {
+    character_key(key);
+  }
 }

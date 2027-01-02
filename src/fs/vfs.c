@@ -170,9 +170,11 @@ static void vfs_normalize(char *path)
  *
  * @param path  Input path (absolute or relative).
  * @param out   Destination buffer of at least ::VFS_PATH_MAX bytes.
+ * @return @c false if the path is too long.
  */
-static void vfs_make_absolute(const char *path, char *out)
+static bool vfs_make_absolute(const char *path, char *out)
 {
+  u64 total = kstrlen(path);
   if(path[0] == '/') {
     kstrncpy(out, path, VFS_PATH_MAX);
   } else {
@@ -184,9 +186,29 @@ static void vfs_make_absolute(const char *path, char *out)
       out[len++] = '/';
       out[len]   = '\0';
     }
-    (void)kstrlcat(out, path, VFS_PATH_MAX);
+    total = kstrlcat(out, path, VFS_PATH_MAX);
   }
   vfs_normalize(out);
+  return total < VFS_PATH_MAX;
+}
+
+/**
+ * @brief Find the mount that holds @p path.
+ *
+ * @param path   Input path (absolute or relative).
+ * @param abs    Buffer of ::VFS_PATH_MAX bytes that @p rel points into.
+ * @param mount  Receives the mount.
+ * @param rel    Receives the path inside the mount.
+ * @return 0, @c -ENAMETOOLONG or @c -ENOENT.
+ */
+static i64 vfs_locate(
+    const char *path, char *abs, vfs_mount_t **mount, const char **rel
+)
+{
+  if(!vfs_make_absolute(path, abs))
+    return -ENAMETOOLONG;
+  *mount = vfs_find_mount(abs, rel);
+  return *mount ? 0 : -ENOENT;
 }
 
 /** @brief Allocate and zero a free OFT slot; refcount is initialised to 1. */
@@ -320,13 +342,12 @@ i64 vfs_mount(const char *source, const char *target, const char *fstype)
 
 i64 vfs_open(const char *path, u32 flags)
 {
-  char abs[VFS_PATH_MAX];
-  vfs_make_absolute(path, abs);
-
-  const char  *rel   = NULL;
-  vfs_mount_t *mount = vfs_find_mount(abs, &rel);
-  if(!mount)
-    return -ENOENT;
+  char         abs[VFS_PATH_MAX];
+  const char  *rel;
+  vfs_mount_t *mount;
+  i64          ret = vfs_locate(path, abs, &mount, &rel);
+  if(ret < 0)
+    return ret;
 
   fs_handle_t fh = mount->ops->open(mount->fs_data, rel, flags);
   if(!fh)
@@ -428,12 +449,12 @@ i64 vfs_close(i64 fd)
 
 i64 vfs_stat(const char *path, vfs_stat_t *st)
 {
-  char abs[VFS_PATH_MAX];
-  vfs_make_absolute(path, abs);
-  const char  *rel   = NULL;
-  vfs_mount_t *mount = vfs_find_mount(abs, &rel);
-  if(!mount)
-    return -ENOENT;
+  char         abs[VFS_PATH_MAX];
+  const char  *rel;
+  vfs_mount_t *mount;
+  i64          ret = vfs_locate(path, abs, &mount, &rel);
+  if(ret < 0)
+    return ret;
   return mount->ops->stat(mount->fs_data, rel, st);
 }
 
@@ -517,35 +538,35 @@ void vfs_set_file_cache_invalidator(vfs_file_cache_invalidate_fn invalidate)
 
 i64 vfs_mkdir(const char *path)
 {
-  char abs[VFS_PATH_MAX];
-  vfs_make_absolute(path, abs);
-  const char  *rel   = NULL;
-  vfs_mount_t *mount = vfs_find_mount(abs, &rel);
-  if(!mount)
-    return -ENOENT;
-  return mount->ops->mkdir(mount->fs_data, rel);
+  char         abs[VFS_PATH_MAX];
+  const char  *rel;
+  vfs_mount_t *mount;
+  i64          ret = vfs_locate(path, abs, &mount, &rel);
+  if(ret < 0)
+    return ret;
+  return mount->ops->mkdir ? mount->ops->mkdir(mount->fs_data, rel) : -EROFS;
 }
 
 i64 vfs_unlink(const char *path)
 {
-  char abs[VFS_PATH_MAX];
-  vfs_make_absolute(path, abs);
-  const char  *rel   = NULL;
-  vfs_mount_t *mount = vfs_find_mount(abs, &rel);
-  if(!mount)
-    return -ENOENT;
-  return mount->ops->unlink(mount->fs_data, rel);
+  char         abs[VFS_PATH_MAX];
+  const char  *rel;
+  vfs_mount_t *mount;
+  i64          ret = vfs_locate(path, abs, &mount, &rel);
+  if(ret < 0)
+    return ret;
+  return mount->ops->unlink ? mount->ops->unlink(mount->fs_data, rel) : -EROFS;
 }
 
 i64 vfs_rmdir(const char *path)
 {
-  char abs[VFS_PATH_MAX];
-  vfs_make_absolute(path, abs);
-  const char  *rel   = NULL;
-  vfs_mount_t *mount = vfs_find_mount(abs, &rel);
-  if(!mount)
-    return -ENOENT;
-  return mount->ops->rmdir(mount->fs_data, rel);
+  char         abs[VFS_PATH_MAX];
+  const char  *rel;
+  vfs_mount_t *mount;
+  i64          ret = vfs_locate(path, abs, &mount, &rel);
+  if(ret < 0)
+    return ret;
+  return mount->ops->rmdir ? mount->ops->rmdir(mount->fs_data, rel) : -EROFS;
 }
 
 i64 vfs_seek(i64 fd, i64 offset, i32 whence)
@@ -590,6 +611,9 @@ i64 vfs_getdents(i64 fd, void *buf, u64 count)
   if(idx < 0)
     return -EBADF;
 
+  if(!oft[idx].ops || !oft[idx].ops->readdir)
+    return -ENOTDIR;
+
   vfs_oft_entry_t *e       = &oft[idx];
   u8              *out     = (u8 *)buf;
   u64              written = 0;
@@ -630,7 +654,8 @@ i64 vfs_getdents(i64 fd, void *buf, u64 count)
 i64 vfs_chdir(const char *path)
 {
   char abs[VFS_PATH_MAX];
-  vfs_make_absolute(path, abs);
+  if(!vfs_make_absolute(path, abs))
+    return -ENAMETOOLONG;
   vfs_stat_t st;
   if(vfs_stat(abs, &st) < 0 || st.type != VFS_DIRECTORY)
     return -ENOTDIR;
@@ -718,13 +743,15 @@ i64 vfs_rename(const char *oldpath, const char *newpath)
 
 i64 vfs_readlink(const char *path, char *buf, u64 cap)
 {
-  char abs[VFS_PATH_MAX];
-  vfs_make_absolute(path, abs);
+  char         abs[VFS_PATH_MAX];
   const char  *rel;
-  vfs_mount_t *m = vfs_find_mount(abs, &rel);
-  if(!m || !m->ops->readlink)
-    return -ENOSYS;
-  return m->ops->readlink(m->fs_data, rel, buf, cap);
+  vfs_mount_t *mount;
+  i64          ret = vfs_locate(path, abs, &mount, &rel);
+  if(ret < 0)
+    return ret;
+  return mount->ops->readlink
+             ? mount->ops->readlink(mount->fs_data, rel, buf, cap)
+             : -EINVAL;
 }
 
 i64 vfs_ftruncate(i64 fd, u64 length)
@@ -732,7 +759,7 @@ i64 vfs_ftruncate(i64 fd, u64 length)
   i32 idx = fd_to_oft(fd);
   if(idx < 0)
     return -EBADF;
-  if(oft[idx].pipe)
+  if(!oft[idx].ops || !oft[idx].ops->truncate)
     return -EINVAL;
   i64 rc = oft[idx].ops->truncate(oft[idx].handle, length);
   if(rc == 0 && file_cache_invalidator)

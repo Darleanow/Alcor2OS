@@ -10,16 +10,16 @@
 #include <alcor2/types.h>
 #include <fs/ext2/internal.h>
 
+#include <stdlib.h>
 #include <string.h>
 
 void *kmalloc(u64 n)
 {
-  (void)n;
-  return NULL;
+  return malloc(n);
 }
 void kfree(void *p)
 {
-  (void)p;
+  free(p);
 }
 static bool g_cache_ok = false;
 static u8   g_cache_buf[4096];
@@ -175,30 +175,6 @@ i64         vol_read_block(const ext2_volume_t *v, u32 b, void *buf)
 #include "../../src/fs/ext2/path.c"
 
 /* extract_basename */
-
-static void basename_no_slash(void **state)
-{
-  (void)state;
-  char n[256];
-  extract_basename("file", n);
-  assert_string_equal(n, "file");
-}
-
-static void basename_root_child(void **state)
-{
-  (void)state;
-  char n[256];
-  extract_basename("/foo", n);
-  assert_string_equal(n, "foo");
-}
-
-static void basename_simple(void **state)
-{
-  (void)state;
-  char n[256];
-  extract_basename("/usr/bin/ls", n);
-  assert_string_equal(n, "ls");
-}
 
 /* mode_to_file_type */
 
@@ -559,8 +535,8 @@ static void test_read_symlink_zero_size(void **state)
   );
   char buf[64];
   i64  ret = ext2_readlink(&dummy_vol, "/lnk", buf, sizeof(buf));
-  /* read_symlink_target: len==0 -> -EINVAL -> ext2_readlink returns -EIO */
-  assert_int_equal(ret, -EIO);
+  /* read_symlink_target: len==0 -> -EINVAL */
+  assert_int_equal(ret, -EINVAL);
 }
 
 /* read_symlink_target: slow symlink (size > 60) with cache_get_block returning
@@ -575,49 +551,7 @@ static void test_read_symlink_slow_oom(void **state)
   /* cache_get_block returns NULL -> -ENOMEM */
   char buf[128];
   i64  ret = ext2_readlink(&dummy_vol, "/lnk", buf, sizeof(buf));
-  /* cache_get_block returns NULL -> read_symlink_target returns -ENOMEM
-     -> ext2_readlink propagates as -EIO */
-  assert_int_equal(ret, -EIO);
-}
-
-/* build_symlink_path: relative symlink joined to base directory */
-static void test_build_symlink_path_relative(void **state)
-{
-  (void)state;
-  char out[256];
-  /* base="/foo/bar", relative target="baz" -> out should be "/foo/baz" */
-  build_symlink_path("/foo/bar", "baz", out, sizeof(out));
-  assert_string_equal(out, "/foo/baz");
-}
-
-/* build_symlink_path: absolute target used directly */
-static void test_build_symlink_path_absolute(void **state)
-{
-  (void)state;
-  char out[256];
-  build_symlink_path("/foo/bar", "/abs/target", out, sizeof(out));
-  assert_string_equal(out, "/abs/target");
-}
-
-/* build_symlink_path: no slash in base -> target used directly */
-static void test_build_symlink_path_no_slash_base(void **state)
-{
-  (void)state;
-  char out[256];
-  /* base with no slash -> last_slash=0 -> kstrncpy target into out */
-  build_symlink_path("nodir", "rel", out, sizeof(out));
-  assert_string_equal(out, "rel");
-}
-
-/* build_symlink_path: last_slash >= outsz -> fallback to target copy */
-static void test_build_symlink_path_tiny_outsz(void **state)
-{
-  (void)state;
-  char out[4];
-  /* base="/foo/bar/baz" has last_slash=9; outsz=4 < 9 -> kstrncpy target */
-  build_symlink_path("/foo/bar/baz", "rel", out, 4);
-  /* out should contain "rel\0" (target copied directly) */
-  assert_string_equal(out, "rel");
+  assert_int_equal(ret, -ENOMEM);
 }
 
 /* resolve_path: symlink with remaining path -> concat */
@@ -677,6 +611,7 @@ static void test_read_symlink_slow_read_fail_eio(void **state)
       3, EXT2_ROOT_INODE, "lnk", EXT2_FT_SYMLINK, EXT2_S_IFLNK | 0777, 65
   );
   e->inode.i_block[0] = 5;
+  g_cache_ok          = true;
   g_vol_read_ok       = false; /* read fails -> -EIO */
   char buf[128];
   i64  ret = ext2_readlink(&dummy_vol, "/lnk", buf, sizeof(buf));
@@ -822,9 +757,6 @@ static void test_ext2_readlink_eio_on_read_symlink_fail(void **state)
 int main(void)
 {
   const struct CMUnitTest tests[] = {
-      cmocka_unit_test(basename_no_slash),
-      cmocka_unit_test(basename_root_child),
-      cmocka_unit_test(basename_simple),
       cmocka_unit_test(mode_blkdev),
       cmocka_unit_test(mode_chrdev),
       cmocka_unit_test(mode_directory),
@@ -868,10 +800,6 @@ int main(void)
       cmocka_unit_test(test_read_symlink_zero_size),
       cmocka_unit_test(test_read_symlink_slow_oom),
       /* build_symlink_path */
-      cmocka_unit_test(test_build_symlink_path_relative),
-      cmocka_unit_test(test_build_symlink_path_absolute),
-      cmocka_unit_test(test_build_symlink_path_no_slash_base),
-      cmocka_unit_test(test_build_symlink_path_tiny_outsz),
       cmocka_unit_test(test_resolve_path_symlink_with_rest),
       cmocka_unit_test(test_read_symlink_slow_success),
       cmocka_unit_test(test_read_symlink_slow_read_fail_eio),

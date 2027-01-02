@@ -31,6 +31,13 @@ void      *kmalloc(u64 n)
   }
   return malloc((size_t)n);
 }
+void *kzalloc(u64 n)
+{
+  void *p = kmalloc(n);
+  if(p)
+    memset(p, 0, n);
+  return p;
+}
 void kfree(void *p)
 {
   free(p);
@@ -290,7 +297,7 @@ static void free_inode_blocks_resets_all_pointers(void **state)
   inode.i_block[EXT2_TIND_BLOCK] = 0;
   inode.i_blocks                 = 24;
 
-  assert_int_equal(free_inode_blocks(&v, &inode), 0);
+  free_inode_blocks(&v, &inode);
 
   for(u32 i = 0; i < EXT2_N_BLOCKS; i++)
     assert_int_equal(inode.i_block[i], 0);
@@ -383,31 +390,6 @@ static void alloc_file_block_returns_zero_when_alloc_fails(void **state)
   assert_int_equal(blk, 0);
 }
 
-/* The data block is freed, then the indirect block that points to it */
-static void free_indirect_subtree_single(void **state)
-{
-  (void)state;
-  ext2_volume_t v        = make_vol();
-  ((u32 *)g_store[5])[0] = 7;
-  free_indirect_subtree(&v, 5, 0);
-  assert_int_equal(g_freed_count, 2);
-  assert_int_equal(g_freed[0], 7);
-  assert_int_equal(g_freed[1], 5);
-}
-
-static void free_indirect_subtree_double(void **state)
-{
-  (void)state;
-  ext2_volume_t v        = make_vol();
-  ((u32 *)g_store[4])[0] = 8;
-  ((u32 *)g_store[8])[0] = 12;
-  free_indirect_subtree(&v, 4, 1);
-  assert_int_equal(g_freed_count, 3);
-  assert_int_equal(g_freed[0], 12);
-  assert_int_equal(g_freed[1], 8);
-  assert_int_equal(g_freed[2], 4);
-}
-
 /* free_inode_blocks: with indirect blocks set - walks and clears them */
 static void free_inode_blocks_with_indirect(void **state)
 {
@@ -422,7 +404,7 @@ static void free_inode_blocks_with_indirect(void **state)
   inode.i_block[0]              = 2; /* direct */
   inode.i_block[EXT2_IND_BLOCK] = 3; /* single indirect pointing to nothing */
 
-  assert_int_equal(free_inode_blocks(&v, &inode), 0);
+  free_inode_blocks(&v, &inode);
   assert_int_equal(inode.i_block[0], 0);
   assert_int_equal(inode.i_block[EXT2_IND_BLOCK], 0);
 }
@@ -462,7 +444,7 @@ static void alloc_file_block_double_indirect(void **state)
   assert_true(blk > 0);
 }
 
-/* The block is still returned when zeroing it on disk fails */
+/* A block that could not be zeroed would show old data: it is given back. */
 static void alloc_zeroed_block_write_fails(void **state)
 {
   (void)state;
@@ -470,7 +452,7 @@ static void alloc_zeroed_block_write_fails(void **state)
   ext2_inode_t  inode;
   memset(&inode, 0, sizeof(inode));
   g_next_block = STORE_BLOCKS; /* past the end of the mocked disk */
-  assert_int_equal(alloc_zeroed_block(&v, 0, &inode), STORE_BLOCKS);
+  assert_int_equal(alloc_zeroed_block(&v, 0, &inode), 0);
 }
 
 /* ensure_indirect_slot: kmalloc fails returns 0 */
@@ -697,8 +679,6 @@ int main(void)
       cmocka_unit_test_setup(
           alloc_file_block_returns_zero_when_alloc_fails, reset
       ),
-      cmocka_unit_test_setup(free_indirect_subtree_single, reset),
-      cmocka_unit_test_setup(free_indirect_subtree_double, reset),
       cmocka_unit_test_setup(free_inode_blocks_with_indirect, reset),
       cmocka_unit_test_setup(alloc_zeroed_block_alloc_fails, reset),
       cmocka_unit_test_setup(alloc_file_block_double_indirect, reset),

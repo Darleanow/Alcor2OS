@@ -11,190 +11,151 @@
 #include <alcor2/drivers/console.h>
 #include <alcor2/errno.h>
 #include <alcor2/kstdlib.h>
+#include <alcor2/mm/heap.h>
 #include <alcor2/proc/sched.h>
 
-#define PIPE_BUF_SIZE 4096
-#define MAX_PIPES     16
+#define PIPE_BUF_SIZE 65536
+#define MAX_PIPES     64
+
+/** @brief Writes up to this size are not mixed with others (POSIX PIPE_BUF). */
+#define PIPE_ATOMIC 4096
 
 typedef struct pipe
 {
-  u8      buffer[PIPE_BUF_SIZE];
-  u64     read_pos;
-  u64     write_pos;
-  u64     count;
-  int     read_open;
-  int     write_open;
-  int     allocated;
-  proc_t *waiting_reader; /**< Process blocked waiting for data to read. */
-  proc_t *waiting_writer; /**< Process blocked waiting for space to write. */
+  u8  *buffer;
+  u64  read_pos; /**< Bytes read so far, modulo the size for the index. */
+  u64  write_pos;
+  bool read_open;
+  bool write_open;
 } pipe_t;
 
 static pipe_t pipes[MAX_PIPES];
 
-/** @brief Find a free pipe slot, zero it, and mark both ends open. */
-static pipe_t *alloc_pipe(void)
+/* The address of a pipe is its wait channel, for readers and writers. */
+static void pipe_changed(const pipe_t *p)
 {
-  for(int i = 0; i < MAX_PIPES; i++) {
-    if(!pipes[i].allocated) {
-      kzero(&pipes[i], sizeof(pipes[i]));
-      pipes[i].allocated  = 1;
-      pipes[i].read_open  = 1;
-      pipes[i].write_open = 1;
-      return &pipes[i];
-    }
-  }
-  return NULL;
+  proc_wakeup(p);
+  proc_io_event();
+}
+
+static u64 pipe_used(const pipe_t *p)
+{
+  return p->write_pos - p->read_pos;
+}
+
+static u64 pipe_space(const pipe_t *p)
+{
+  return PIPE_BUF_SIZE - pipe_used(p);
 }
 
 void *pipe_alloc_obj(void)
 {
-  return alloc_pipe();
-}
-
-bool pipe_poll_read_ready(const void *pipe_ptr)
-{
-  const pipe_t *p = (const pipe_t *)pipe_ptr;
-  if(!p || !p->allocated || !p->read_open)
-    return false;
-  if(p->count > 0)
-    return true;
-  return !p->write_open;
-}
-
-bool pipe_poll_write_ready(const void *pipe_ptr)
-{
-  const pipe_t *p = (const pipe_t *)pipe_ptr;
-  if(!p || !p->allocated || !p->write_open)
-    return false;
-  if(!p->read_open)
-    return true;
-  return p->count < PIPE_BUF_SIZE;
-}
-
-void pipe_rd_release(void *pipe_ptr)
-{
-  pipe_t *p = (pipe_t *)pipe_ptr;
-  if(!p)
-    return;
-
-  if(p->read_open > 0)
-    p->read_open--;
-  /* Wake blocked writer so it sees EPIPE. */
-  if(!p->read_open && p->waiting_writer)
-    proc_wake(p->waiting_writer);
-
-  if(!p->read_open && !p->write_open)
-    p->allocated = 0;
-}
-
-void pipe_wr_release(void *pipe_ptr)
-{
-  pipe_t *p = (pipe_t *)pipe_ptr;
-  if(!p)
-    return;
-
-  if(p->write_open > 0)
-    p->write_open--;
-  /* Wake blocked reader so it returns EOF (0). */
-  if(!p->write_open && p->waiting_reader) {
-    proc_wake(p->waiting_reader);
-    p->waiting_reader = NULL;
+  for(int i = 0; i < MAX_PIPES; i++) {
+    pipe_t *p = &pipes[i];
+    if(p->buffer)
+      continue;
+    *p = (pipe_t) {.buffer     = kmalloc(PIPE_BUF_SIZE),
+                   .read_open  = true,
+                   .write_open = true};
+    return p->buffer ? p : NULL;
   }
-
-  if(!p->read_open && !p->write_open)
-    p->allocated = 0;
+  return NULL;
 }
 
-i64 pipe_read_obj(void *pipe_ptr, void *buf, u64 count)
+bool pipe_poll_read_ready(const void *pipe)
 {
-  pipe_t *p = (pipe_t *)pipe_ptr;
-  if(!p || !p->allocated)
-    return -EBADF;
-  if(!p->read_open)
+  const pipe_t *p = pipe;
+  return p && p->read_open && (pipe_used(p) > 0 || !p->write_open);
+}
+
+bool pipe_poll_write_ready(const void *pipe)
+{
+  const pipe_t *p = pipe;
+  return p && p->write_open && (pipe_space(p) > 0 || !p->read_open);
+}
+
+static void pipe_close_end(pipe_t *p, bool *end)
+{
+  *end = false;
+  pipe_changed(p);
+  if(!p->read_open && !p->write_open && p->buffer) {
+    kfree(p->buffer);
+    p->buffer = NULL;
+  }
+}
+
+void pipe_rd_release(void *pipe)
+{
+  pipe_t *p = pipe;
+  if(p)
+    pipe_close_end(p, &p->read_open);
+}
+
+void pipe_wr_release(void *pipe)
+{
+  pipe_t *p = pipe;
+  if(p)
+    pipe_close_end(p, &p->write_open);
+}
+
+/** @brief Bytes of a transfer that fit before the end of the ring. */
+static u64 until_wrap(u64 position, u64 size)
+{
+  u64 left = PIPE_BUF_SIZE - position % PIPE_BUF_SIZE;
+  return size < left ? size : left;
+}
+
+i64 pipe_read_obj(void *pipe, void *buf, u64 count)
+{
+  pipe_t *p = pipe;
+  if(!p || !p->read_open)
     return -EBADF;
 
-  if(p->count == 0 && !p->write_open)
-    return 0;
-
-  /* Block (not spin) until data arrives or the write end closes. */
-  while(p->count == 0 && p->write_open) {
-    proc_t *me = proc_current();
-    if(me) {
-      p->waiting_reader = me;
-      proc_block(me);
-    }
-    proc_schedule();
-    if(me)
-      p->waiting_reader = NULL;
+  while(pipe_used(p) == 0 && p->write_open) {
+    i64 ret = proc_wait(p, 0);
+    if(ret < 0)
+      return ret;
   }
 
-  if(p->count == 0)
-    return 0; /* write end closed mid-wait */
-
-  u64 to_read = count > p->count ? p->count : count;
-  u8 *dst     = (u8 *)buf;
-  for(u64 i = 0; i < to_read; i++) {
-    dst[i]      = p->buffer[p->read_pos];
-    p->read_pos = (p->read_pos + 1) % PIPE_BUF_SIZE;
-  }
-  p->count -= to_read;
-
-  /* Wake a blocked writer now that space is available. */
-  if(p->waiting_writer) {
-    proc_wake(p->waiting_writer);
-    p->waiting_writer = NULL;
-  }
-
-  return (i64)to_read;
+  u64 size = pipe_used(p);
+  if(size > count)
+    size = count;
+  u64 first = until_wrap(p->read_pos, size);
+  kmemcpy(buf, p->buffer + p->read_pos % PIPE_BUF_SIZE, first);
+  kmemcpy((u8 *)buf + first, p->buffer, size - first);
+  p->read_pos += size;
+  if(size)
+    pipe_changed(p);
+  return (i64)size;
 }
 
-i64 pipe_write_obj(void *pipe_ptr, const void *buf, u64 count)
+i64 pipe_write_obj(void *pipe, const void *buf, u64 count)
 {
-  pipe_t *p = (pipe_t *)pipe_ptr;
-  if(!p || !p->allocated)
+  pipe_t *p = pipe;
+  if(!p || !p->write_open)
     return -EBADF;
-  if(!p->write_open)
-    return -EBADF;
-  if(!p->read_open)
-    return -EPIPE;
 
-  const u8 *src     = (const u8 *)buf;
+  const u8 *src     = buf;
   u64       written = 0;
-
+  u64       needed  = count <= PIPE_ATOMIC ? count : 1;
   while(written < count) {
-    /* Block (not spin) until space is available or the read end closes. */
-    while(p->count >= PIPE_BUF_SIZE && p->read_open) {
-      proc_t *me = proc_current();
-      if(me) {
-        p->waiting_writer = me;
-        proc_block(me);
-      }
-      proc_schedule();
-      if(me)
-        p->waiting_writer = NULL;
+    while(pipe_space(p) < needed && p->read_open) {
+      i64 ret = proc_wait(p, 0);
+      if(ret < 0)
+        return written ? (i64)written : ret;
     }
-
     if(!p->read_open)
-      return written > 0 ? (i64)written : -EPIPE;
+      return written ? (i64)written : -EPIPE;
 
-    u64 space    = PIPE_BUF_SIZE - p->count;
-    u64 to_write = count - written;
-    if(to_write > space)
-      to_write = space;
-
-    for(u64 i = 0; i < to_write; i++) {
-      p->buffer[p->write_pos] = src[written + i];
-      p->write_pos            = (p->write_pos + 1) % PIPE_BUF_SIZE;
-    }
-    p->count += to_write;
-    written += to_write;
-
-    /* Wake a blocked reader now that data is available. */
-    if(p->waiting_reader) {
-      proc_wake(p->waiting_reader);
-      p->waiting_reader = NULL;
-    }
+    u64 size = count - written;
+    if(size > pipe_space(p))
+      size = pipe_space(p);
+    u64 first = until_wrap(p->write_pos, size);
+    kmemcpy(p->buffer + p->write_pos % PIPE_BUF_SIZE, src + written, first);
+    kmemcpy(p->buffer, src + written + first, size - first);
+    p->write_pos += size;
+    written += size;
+    pipe_changed(p);
   }
-
   return (i64)written;
 }

@@ -113,10 +113,7 @@ void scroll_one(void)
   scrollback_shift_grid_up();
   s_pending_scroll++;
   caret_clear_drawn();
-  if(fb_ctx.in_batch) {
-    fb_ctx.batch_r0 = 0;
-    fb_ctx.batch_r1 = fb_ctx.rows - 1;
-  }
+  batch_add_rows(0, fb_ctx.rows - 1);
 }
 
 void scrollback_repaint(void)
@@ -159,27 +156,31 @@ void scrollback_exit(void)
       cell_at(c, r)->dirty = 1;
 }
 
-void fb_console_scrollback_up(int lines)
+/** @brief Rows to scroll at the next tick, towards the history if positive. */
+static int s_scroll_request = 0;
+
+void       fb_console_scrollback_up(int lines)
 {
-  if(!s_sb_buf || s_sb_used == 0 || lines <= 0)
-    return;
-  s_sb_view += lines;
-  if(s_sb_view > s_sb_used)
-    s_sb_view = s_sb_used;
-  scrollback_repaint();
+  s_scroll_request += lines;
 }
 
 void fb_console_scrollback_down(int lines)
 {
-  if(s_sb_view == 0 || lines <= 0)
+  s_scroll_request -= lines;
+}
+
+void scrollback_apply_request(void)
+{
+  int view         = s_sb_view + s_scroll_request;
+  s_scroll_request = 0;
+  if(view > s_sb_used)
+    view = s_sb_used;
+  if(view < 0)
+    view = 0;
+  if(view == s_sb_view || !s_sb_buf)
     return;
-  s_sb_view -= lines;
-  if(s_sb_view < 0)
-    s_sb_view = 0;
-  if(s_sb_view == 0)
-    scrollback_exit();
-  else
-    scrollback_repaint();
+  s_sb_view = view;
+  scrollback_repaint();
 }
 
 /**

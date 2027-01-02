@@ -505,7 +505,7 @@ void DG_Init(void)
   struct termios raw;
   tcgetattr(STDIN_FILENO, &s_saved_tio);
   raw = s_saved_tio;
-  raw.c_lflag &= (tcflag_t) ~(ICANON | ECHO);
+  raw.c_lflag &= (tcflag_t) ~(ICANON | ECHO | ISIG);
   raw.c_cc[VMIN]  = 0;
   raw.c_cc[VTIME] = 0;
   tcsetattr(STDIN_FILENO, TCSANOW, &raw);

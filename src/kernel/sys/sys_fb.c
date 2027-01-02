@@ -12,11 +12,7 @@
 #include <alcor2/mm/vmm.h>
 #include <alcor2/proc/proc.h>
 #include <alcor2/sys/internal.h>
-
-static inline bool user_rw_ok(u64 ptr, u64 size)
-{
-  return ptr && vmm_is_user_range((void *)ptr, size);
-}
+#include <alcor2/sys/user.h>
 
 kern_err_t
     sys_alcor_fb_info(u64 user_info, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
@@ -27,7 +23,7 @@ kern_err_t
   (void)a5;
   (void)a6;
 
-  if(!user_rw_ok(user_info, sizeof(alcor_fb_info_t)))
+  if(!user_range_ok(user_info, sizeof(alcor_fb_info_t)))
     return -EFAULT;
   if(!fb_user_ready())
     return -ENODEV;
