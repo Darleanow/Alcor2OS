@@ -16,14 +16,9 @@
  * on that sentinel. May lag behind @c fb_ctx.cx / @c fb_ctx.cy.
  */
 static int s_drawn_x = -1;
-static int s_drawn_y =
-    -1; /**< @brief Companion of @ref s_drawn_x; see there. */
+static int s_drawn_y = -1;
 
-/**
- * @brief Re-blit the cell currently showing the inverted caret block, restoring
- * the glyph beneath. Idempotent: the @c -1 sentinel makes it a no-op when
- * nothing is painted.
- */
+/* Does nothing when the caret is not on screen. */
 void caret_erase(void)
 {
   if(s_drawn_x < 0 || s_drawn_y < 0)
@@ -34,12 +29,6 @@ void caret_erase(void)
   s_drawn_y = -1;
 }
 
-/**
- * @brief Paint the caret at @c fb_ctx.cx/cy by drawing the cell with fg/bg
- * swapped.
- *
- * The cell itself keeps its real colours, only the pixels are inverted.
- */
 void caret_paint(void)
 {
   if(fb_ctx.yielded || !fb_ctx.cells)
@@ -55,7 +44,7 @@ void caret_paint(void)
   if(x < 0 || y < 0)
     return;
 
-  fb_cell_t *cell = &fb_ctx.cells[(size_t)y * (size_t)fb_ctx.cols + (size_t)x];
+  fb_cell_t *cell     = cell_at(x, y);
   u32        saved_fg = cell->fg;
   u32        saved_bg = cell->bg;
   u16        saved_at = cell->attr;
@@ -72,48 +61,25 @@ void caret_paint(void)
   s_drawn_y = y;
 }
 
-/**
- * @brief @ref caret_erase followed by @ref caret_paint.
- *
- * The PIT tick calls it to blink the caret.
- */
 void caret_refresh(void)
 {
   caret_erase();
   caret_paint();
 }
 
-/**
- * @brief Forget the tracker without repainting.
- *
- * For paths that overwrite the cell themselves (scroll, atlas reflow, fb
- * yield/reclaim): the inverted block is already gone from the screen.
- */
 void caret_clear_drawn(void)
 {
   s_drawn_x = -1;
   s_drawn_y = -1;
 }
 
-/**
- * @brief Mark the caret's cell dirty for the next @ref flush_batch and
- * forget the tracker.
- *
- * Used by @ref fb_console_write_begin so the batched repaint also wipes the
- * inverted block.
- */
 void caret_invalidate_in_batch(void)
 {
   if(s_drawn_x < 0 || s_drawn_y < 0)
     return;
-  fb_cell_t *cc =
-      &fb_ctx
-           .cells[(size_t)s_drawn_y * (size_t)fb_ctx.cols + (size_t)s_drawn_x];
-  cc->dirty = 1;
-  if(s_drawn_y < fb_ctx.batch_r0)
-    fb_ctx.batch_r0 = s_drawn_y;
-  if(s_drawn_y > fb_ctx.batch_r1)
-    fb_ctx.batch_r1 = s_drawn_y;
+  fb_cell_t *cc = cell_at(s_drawn_x, s_drawn_y);
+  cc->dirty     = 1;
+  batch_add_rows(s_drawn_y, s_drawn_y);
   s_drawn_x = -1;
   s_drawn_y = -1;
 }

@@ -18,18 +18,16 @@
  * Filled once per cell, read @c cell_h times.
  *
  * @c glyph_base @c == @c NULL signals "bg-only" (space, blink-off, or atlas
- * miss): the scanline loop fills the cell width with @c bg_pk and skips the
+ * miss): the scanline loop fills the cell width with @c bg and skips the
  * blend altogether.
  */
 struct flush_cell_cache
 {
   const u8 *glyph_base; /**< Atlas row start, or NULL for bg-only cells. */
-  u32       bg_pk;      /**< 0xFF000000 | effective bg, ready for fill32. */
-  u32       fg_pk; /**< 0xFF000000 | effective fg; underline uses it too. */
-  u32       fg_r, fg_g, fg_b; /**< Unpacked fg channels for the blender. */
-  u32       bg_r, bg_g, bg_b; /**< Unpacked bg channels for the blender. */
-  bool      active;    /**< true when this cell's @c dirty bit was set. */
-  bool      underline; /**< true when SGR underline is on for this cell. */
+  u32       bg;         /**< 0xFF000000 | effective bg. */
+  u32       fg;         /**< 0xFF000000 | effective fg. */
+  bool      active;     /**< true when this cell's @c dirty bit was set. */
+  bool      underline;  /**< true when SGR underline is on for this cell. */
 };
 
 /**
@@ -46,14 +44,7 @@ static struct flush_cell_cache *s_flush_ci = NULL;
  */
 static int s_flush_ci_cols = 0;
 
-/**
- * @brief Grow the per-row scratch to hold at least @p cols entries.
- *
- * Allocation failure leaves the previous buffer in place: @ref flush_batch
- * tolerates @c s_flush_ci being NULL but not smaller than the current grid.
- *
- * @param cols  Minimum capacity in cells.
- */
+/* Keeps the previous buffer when the allocation fails. */
 void flush_ci_ensure(int cols)
 {
   if(cols <= s_flush_ci_cols && s_flush_ci)
@@ -80,8 +71,7 @@ static void flush_batch_slow(int r0, int r1)
 {
   for(int r = r0; r <= r1; r++)
     for(int c = 0; c < fb_ctx.cols; c++) {
-      fb_cell_t *cell =
-          &fb_ctx.cells[(size_t)r * (size_t)fb_ctx.cols + (size_t)c];
+      fb_cell_t *cell = cell_at(c, r);
       if(cell->dirty) {
         cell->dirty = 0;
         blit_cell(c, r);
@@ -107,8 +97,8 @@ static void flush_prep_cell(struct flush_cell_cache *dst, const fb_cell_t *c)
   u32 eff_fg = (c->attr & FB_ATTR_REVERSE) ? c->bg : c->fg;
   u32 eff_bg = (c->attr & FB_ATTR_REVERSE) ? c->fg : c->bg;
 
-  dst->bg_pk      = BGRA_OPAQUE_ALPHA | eff_bg;
-  dst->fg_pk      = BGRA_OPAQUE_ALPHA | eff_fg;
+  dst->bg         = BGRA_OPAQUE_ALPHA | eff_bg;
+  dst->fg         = BGRA_OPAQUE_ALPHA | eff_fg;
   dst->underline  = (c->attr & FB_ATTR_UNDERLINE) != 0;
   dst->glyph_base = NULL;
 
@@ -122,12 +112,6 @@ static void flush_prep_cell(struct flush_cell_cache *dst, const fb_cell_t *c)
   if(idx == ATLAS_NO_GLYPH || idx >= fb_ctx.atlas_n_glyphs)
     return;
 
-  dst->fg_r       = (eff_fg >> BGRA_RED_SHIFT) & BYTE_MASK;
-  dst->fg_g       = (eff_fg >> BGRA_GREEN_SHIFT) & BYTE_MASK;
-  dst->fg_b       = eff_fg & BYTE_MASK;
-  dst->bg_r       = (eff_bg >> BGRA_RED_SHIFT) & BYTE_MASK;
-  dst->bg_g       = (eff_bg >> BGRA_GREEN_SHIFT) & BYTE_MASK;
-  dst->bg_b       = eff_bg & BYTE_MASK;
   dst->glyph_base = fb_ctx.atlas_pixels + (size_t)idx *
                                               (size_t)fb_ctx.atlas_cell_h *
                                               (size_t)fb_ctx.atlas_stride;
@@ -151,18 +135,15 @@ static void flush_paint_scanline(
 )
 {
   if(ci_cc->underline && spy >= (u32)fb_ctx.cell_h - UNDERLINE_THICKNESS_PX) {
-    fill32(dst, ci_cc->fg_pk, (u32)fb_ctx.cell_w);
+    fill32(dst, ci_cc->fg, (u32)fb_ctx.cell_w);
     return;
   }
   if(!ci_cc->glyph_base || spy >= fb_ctx.atlas_cell_h) {
-    fill32(dst, ci_cc->bg_pk, (u32)fb_ctx.cell_w);
+    fill32(dst, ci_cc->bg, (u32)fb_ctx.cell_w);
     return;
   }
   const u8 *src = ci_cc->glyph_base + (size_t)spy * (size_t)fb_ctx.atlas_stride;
-  blend_glyph_row(
-      dst, src, acw, atlas_bypp, ci_cc->fg_r, ci_cc->fg_g, ci_cc->fg_b,
-      ci_cc->bg_r, ci_cc->bg_g, ci_cc->bg_b, ci_cc->fg_pk, ci_cc->bg_pk
-  );
+  blend_glyph_row(dst, src, acw, atlas_bypp, ci_cc->fg, ci_cc->bg);
 }
 
 /**
@@ -186,7 +167,7 @@ static void flush_paint_row(
   for(u32 spy = 0; spy < (u32)fb_ctx.cell_h; spy++) {
     volatile u32 *fb_line =
         (volatile u32 *)(fb_ctx.base + (u64)(py0 + spy) * fb_ctx.pitch +
-                         (u64)fb_ctx.margin_x * FB_BYTES_PER_PIXEL_32);
+                         (u64)fb_ctx.margin_x * 4u);
     for(int cc = 0; cc < fb_ctx.cols; cc++) {
       if(!ci[cc].active)
         continue;
@@ -200,14 +181,6 @@ static void flush_paint_row(
     row[cc].dirty = 0;
 }
 
-/**
- * @brief Repaint every dirty cell in the @c [batch_r0, batch_r1] row range
- * in one VRAM pass.
- *
- * Fast path resolves each cell's atlas glyph into the per-row scratch once,
- * then walks scanline-by-scanline so the inner loop is a tight 4-byte fill or
- * alpha-blend. The slow path falls back to @ref blit_cell per cell.
- */
 void flush_batch(void)
 {
   if(!fb_ctx.cells || fb_ctx.batch_r0 > fb_ctx.batch_r1)
@@ -215,7 +188,7 @@ void flush_batch(void)
   int r0 = fb_ctx.batch_r0 < 0 ? 0 : fb_ctx.batch_r0;
   int r1 = fb_ctx.batch_r1 >= fb_ctx.rows ? fb_ctx.rows - 1 : fb_ctx.batch_r1;
 
-  if(!fb_ctx.base || fb_ctx.bytes_pp != FB_BYTES_PER_PIXEL_32) {
+  if(!fb_ctx.base || fb_ctx.bytes_pp != 4u) {
     flush_batch_slow(r0, r1);
     return;
   }
@@ -225,12 +198,12 @@ void flush_batch(void)
   if(!s_flush_ci)
     return;
 
-  u32 atlas_bypp = (fb_ctx.atlas_bpp + BITS_PER_BYTE - 1u) / BITS_PER_BYTE;
+  u32 atlas_bypp = (fb_ctx.atlas_bpp + 7u) / 8u;
   u32 acw = (fb_ctx.atlas_cell_w < (u32)fb_ctx.cell_w) ? fb_ctx.atlas_cell_w
                                                        : (u32)fb_ctx.cell_w;
 
   for(int cr = r0; cr <= r1; cr++) {
-    fb_cell_t *row = &fb_ctx.cells[(size_t)cr * (size_t)fb_ctx.cols];
+    fb_cell_t *row = cell_at(0, cr);
     u32        py0 = (u32)fb_ctx.margin_y + (u32)cr * (u32)fb_ctx.cell_h;
     for(int cc = 0; cc < fb_ctx.cols; cc++)
       flush_prep_cell(&s_flush_ci[cc], &row[cc]);
@@ -279,30 +252,14 @@ static void commit_cell_at(fb_cell_t *c, u32 cp)
     return;
   }
   c->dirty = 1;
-  if(fb_ctx.cy < fb_ctx.batch_r0)
-    fb_ctx.batch_r0 = fb_ctx.cy;
-  if(fb_ctx.cy > fb_ctx.batch_r1)
-    fb_ctx.batch_r1 = fb_ctx.cy;
+  batch_add_rows(fb_ctx.cy, fb_ctx.cy);
 }
 
-/**
- * @brief Emit one codepoint at the cell cursor and advance, wrapping or
- * scrolling as needed.
- *
- * Skipped identical-content writes happen inside @ref commit_cell_at. In
- * batch mode the write only marks the cell dirty + grows the row range;
- * outside batch it blits immediately so a one-off @c write(2) is visible
- * without an explicit flush.
- *
- * @param cp  Unicode codepoint.
- */
 void put_cp_at_cursor(u32 cp)
 {
   if(fb_ctx.cx >= fb_ctx.cols)
     wrap_cursor();
-  fb_cell_t *c =
-      &fb_ctx
-           .cells[(size_t)fb_ctx.cy * (size_t)fb_ctx.cols + (size_t)fb_ctx.cx];
+  fb_cell_t *c = cell_at(fb_ctx.cx, fb_ctx.cy);
   commit_cell_at(c, cp);
   fb_ctx.last_cp = cp;
   fb_ctx.cx++;

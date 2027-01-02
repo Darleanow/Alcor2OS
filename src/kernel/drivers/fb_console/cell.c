@@ -4,40 +4,12 @@
  *
  * Turns one @ref fb_cell_t into a rectangle of framebuffer pixels via the
  * userspace atlas (32-bpp fast path or per-pixel for other depths) or the
- * compiled-in CP437 bitmap fallback.
+ * compiled-in Latin-1 bitmap fallback.
  */
 
 #include <alcor2/types.h>
 #include <drivers/console/font.h>
 #include <kernel/drivers/fb_console/internal.h>
-
-/** @brief Leftmost pixel of a CP437 glyph row. */
-#define BIT_MSB_8 0x80u
-
-/**
- * @brief Unpacked 0xRRGGBB channels.
- */
-typedef struct
-{
-  u32 r; /**< Red channel 0..255. */
-  u32 g; /**< Green channel 0..255. */
-  u32 b; /**< Blue channel 0..255. */
-} rgb_channels_t;
-
-/**
- * @brief Split a packed 0xRRGGBB word into its three 8-bit channels.
- *
- * @param packed  0xRRGGBB.
- * @return Unpacked channels.
- */
-static rgb_channels_t rgb_unpack(u32 packed)
-{
-  return (rgb_channels_t) {
-      .r = (packed >> BGRA_RED_SHIFT) & BYTE_MASK,
-      .g = (packed >> BGRA_GREEN_SHIFT) & BYTE_MASK,
-      .b = packed & BYTE_MASK,
-  };
-}
 
 /**
  * @brief Framebuffer address of pixel (@p px_x, @p y), 32 bpp only.
@@ -48,8 +20,7 @@ static rgb_channels_t rgb_unpack(u32 packed)
  */
 static inline volatile u32 *fb_row_at(u32 px_x, u32 y)
 {
-  return (volatile u32 *)(fb_ctx.base + (u64)y * fb_ctx.pitch +
-                          (u64)px_x * FB_BYTES_PER_PIXEL_32);
+  return (volatile u32 *)(fb_ctx.base + (u64)y * fb_ctx.pitch + (u64)px_x * 4u);
 }
 
 /**
@@ -59,7 +30,7 @@ static inline volatile u32 *fb_row_at(u32 px_x, u32 y)
  */
 static inline u32 atlas_pixel_stride(void)
 {
-  return (fb_ctx.atlas_bpp + BITS_PER_BYTE - 1u) / BITS_PER_BYTE;
+  return (fb_ctx.atlas_bpp + 7u) / 8u;
 }
 
 /**
@@ -135,7 +106,6 @@ static bool blit_atlas_32bpp(
 )
 {
   u32 bg_pk = BGRA_OPAQUE_ALPHA | eff_bg;
-  u32 fg_pk = BGRA_OPAQUE_ALPHA | eff_fg;
 
   if(c->cp == ' ') {
     fill_cell_bg_32bpp(px_x, px_y, bg_pk);
@@ -146,11 +116,9 @@ static bool blit_atlas_32bpp(
   if(!glyph)
     return false;
 
-  rgb_channels_t fg     = rgb_unpack(eff_fg);
-  rgb_channels_t bg     = rgb_unpack(eff_bg);
-  u32            bypp   = atlas_pixel_stride();
-  u32            cell_w = atlas_blit_width();
-  u32            cell_h = atlas_blit_height();
+  u32 bypp   = atlas_pixel_stride();
+  u32 cell_w = atlas_blit_width();
+  u32 cell_h = atlas_blit_height();
 
   if(cell_w < (u32)fb_ctx.cell_w || cell_h < (u32)fb_ctx.cell_h)
     fill_cell_bg_32bpp(px_x, px_y, bg_pk);
@@ -158,45 +126,10 @@ static bool blit_atlas_32bpp(
   for(u32 gy = 0; gy < cell_h; gy++) {
     const u8 *src = glyph + (size_t)gy * (size_t)fb_ctx.atlas_stride;
     blend_glyph_row(
-        fb_row_at(px_x, px_y + gy), src, cell_w, bypp, fg.r, fg.g, fg.b, bg.r,
-        bg.g, bg.b, fg_pk, bg_pk
+        fb_row_at(px_x, px_y + gy), src, cell_w, bypp, eff_fg, eff_bg
     );
   }
   return true;
-}
-
-/**
- * @brief Blend one atlas pixel onto the framebuffer at (@p x, @p y).
- *
- * @param px      Atlas pixel source.
- * @param x       Framebuffer x.
- * @param y       Framebuffer y.
- * @param bypp    Bytes per atlas pixel.
- * @param eff_fg  Effective foreground (post-reverse).
- * @param eff_bg  Effective background (post-reverse).
- * @param fg      Unpacked fg channels.
- * @param bg      Unpacked bg channels.
- */
-static void blend_atlas_pixel(
-    const u8 *px, u32 x, u32 y, u32 bypp, u32 eff_fg, u32 eff_bg,
-    const rgb_channels_t *fg, const rgb_channels_t *bg
-)
-{
-  u32 a = (bypp == FB_BYTES_PER_PIXEL_32) ? (u32)px[ATLAS_RGBA_ALPHA_BYTE]
-                                          : (u32)px[ATLAS_GRAY_ALPHA_BYTE];
-  if(!a) {
-    fb_put_pixel(x, y, eff_bg);
-    return;
-  }
-  if(a == ALPHA_OPAQUE) {
-    fb_put_pixel(x, y, eff_fg);
-    return;
-  }
-  u32 inv = ALPHA_OPAQUE - a;
-  u32 r   = (fg->r * a + bg->r * inv + ALPHA_ROUND_BIAS) >> BITS_PER_BYTE;
-  u32 g   = (fg->g * a + bg->g * inv + ALPHA_ROUND_BIAS) >> BITS_PER_BYTE;
-  u32 b   = (fg->b * a + bg->b * inv + ALPHA_ROUND_BIAS) >> BITS_PER_BYTE;
-  fb_put_pixel(x, y, (r << BGRA_RED_SHIFT) | (g << BGRA_GREEN_SHIFT) | b);
 }
 
 /**
@@ -213,25 +146,23 @@ static bool blit_atlas_slow(
   if(!glyph)
     return false;
 
-  rgb_channels_t fg     = rgb_unpack(eff_fg);
-  rgb_channels_t bg     = rgb_unpack(eff_bg);
-  u32            bypp   = atlas_pixel_stride();
-  u32            cell_w = atlas_blit_width();
-  u32            cell_h = atlas_blit_height();
+  u32 bypp   = atlas_pixel_stride();
+  u32 cell_w = atlas_blit_width();
+  u32 cell_h = atlas_blit_height();
 
   for(u32 gy = 0; gy < cell_h; gy++) {
     const u8 *src = glyph + (size_t)gy * (size_t)fb_ctx.atlas_stride;
     for(u32 gx = 0; gx < cell_w; gx++)
-      blend_atlas_pixel(
-          src + (size_t)gx * bypp, px_x + gx, px_y + gy, bypp, eff_fg, eff_bg,
-          &fg, &bg
+      fb_put_pixel(
+          px_x + gx, px_y + gy,
+          blend_rgb(eff_fg, eff_bg, src[gx * bypp + (bypp == 4u ? 3u : 0u)])
       );
   }
   return true;
 }
 
 /**
- * @brief CP437 bitmap fallback - bg-fill the cell, then plot the set bits of
+ * @brief Latin-1 bitmap fallback - bg-fill the cell, then plot the set bits of
  * the 8x16 font glyph centred inside the cell.
  *
  * Used when no atlas is registered or the codepoint has no atlas glyph.
@@ -252,11 +183,11 @@ static void
 
   int gx_off      = (fb_ctx.cell_w > FONT_W) ? (fb_ctx.cell_w - FONT_W) / 2 : 0;
   int gy_off      = (fb_ctx.cell_h > FONT_H) ? (fb_ctx.cell_h - FONT_H) / 2 : 0;
-  const u8 *glyph = font_latin1[cp <= BYTE_MASK ? cp : '?'];
+  const u8 *glyph = font_latin1[cp <= 0xFFu ? cp : '?'];
   for(int gy = 0; gy < FONT_H && gy < fb_ctx.cell_h; gy++) {
     u8 bits = glyph[gy];
     for(int gx = 0; gx < FONT_W && gx < fb_ctx.cell_w; gx++)
-      if((bits & (BIT_MSB_8 >> gx)) != 0)
+      if((bits & (0x80u >> gx)) != 0)
         fb_put_pixel(
             px_x + (u32)(gx_off + gx), px_y + (u32)(gy_off + gy), eff_fg
         );
@@ -280,17 +211,6 @@ static void blit_underline_32bpp(u32 px_x, u32 px_y, u32 eff_fg)
     fill32(fb_row_at(px_x, uy), uline_color, (u32)fb_ctx.cell_w);
 }
 
-/**
- * @brief Render @p c at grid (col, row).
- *
- * Tries the first applicable rendering path - 32-bpp atlas, non-32-bpp atlas,
- * or the CP437 bitmap fallback - then overlays the underline bar when SGR
- * underline is on.
- *
- * @param c    Cell content.
- * @param col  Grid column.
- * @param row  Grid row.
- */
 void blit_cell_data(const fb_cell_t *c, int col, int row)
 {
   u32  eff_fg = (c->attr & FB_ATTR_REVERSE) ? c->bg : c->fg;
@@ -300,7 +220,7 @@ void blit_cell_data(const fb_cell_t *c, int col, int row)
 
   bool drawn = false;
   if(fb_ctx.atlas_active) {
-    if(fb_ctx.bytes_pp == FB_BYTES_PER_PIXEL_32)
+    if(fb_ctx.bytes_pp == 4u)
       drawn = blit_atlas_32bpp(c, px_x, px_y, eff_fg, eff_bg);
     else
       drawn = blit_atlas_slow(c, px_x, px_y, eff_fg, eff_bg);
@@ -308,20 +228,11 @@ void blit_cell_data(const fb_cell_t *c, int col, int row)
   if(!drawn)
     blit_bitmap_glyph(c->cp, px_x, px_y, eff_fg, eff_bg);
 
-  if((c->attr & FB_ATTR_UNDERLINE) && fb_ctx.base &&
-     fb_ctx.bytes_pp == FB_BYTES_PER_PIXEL_32)
+  if((c->attr & FB_ATTR_UNDERLINE) && fb_ctx.base && fb_ctx.bytes_pp == 4u)
     blit_underline_32bpp(px_x, px_y, eff_fg);
 }
 
-/**
- * @brief Render the cell at the live grid position (col, row).
- *
- * @param col  Grid column.
- * @param row  Grid row.
- */
 void blit_cell(int col, int row)
 {
-  blit_cell_data(
-      &fb_ctx.cells[(size_t)row * (size_t)fb_ctx.cols + (size_t)col], col, row
-  );
+  blit_cell_data(cell_at(col, row), col, row);
 }

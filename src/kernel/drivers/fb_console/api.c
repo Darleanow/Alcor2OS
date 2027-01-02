@@ -2,8 +2,8 @@
  * @file src/kernel/drivers/fb_console/api.c
  * @brief Runtime framebuffer text console with UTF-8 and ANSI/CSI support.
  *
- * Maintains an in-RAM cell grid, blits glyphs via the compiled-in CP437 bitmap
- * or a userspace-supplied Fira atlas, and renders scrollback history.
+ * Maintains an in-RAM cell grid, blits glyphs via the compiled-in Latin-1
+ * bitmap or a userspace-supplied Fira atlas, and renders scrollback history.
  * Takes over the framebuffer from the early boot logger once kmalloc is up.
  */
 
@@ -19,7 +19,7 @@ fb_console_ctx_t fb_ctx;
 
 /**
  * @brief Populate @c fb_ctx with the geometry from Limine + the boot-time
- * defaults (CP437 cell size, zero margin, Catppuccin palette).
+ * defaults (Latin-1 cell size, zero margin, Catppuccin palette).
  *
  * @param fb      MMIO base of the framebuffer.
  * @param width   Framebuffer width in pixels.
@@ -79,21 +79,6 @@ static bool fb_console_alloc_grid(void)
   return true;
 }
 
-/**
- * @brief Bring the framebuffer console online and allocate its cell grid.
- *
- * Sized to fill the framebuffer with the bitmap font (8x16); the grid is
- * resized once a userspace atlas registers a different cell size. Margins stay
- * zero on this path so boot output uses every pixel.
- *
- * @param fb      MMIO base of the framebuffer (kernel-mapped pointer).
- * @param width   Framebuffer width in pixels.
- * @param height  Framebuffer height in pixels.
- * @param pitch   Bytes per scanline (may exceed @p width * bytes-per-pixel).
- * @param bpp     Bits per pixel; normalised to 1/2/3/4 bytes-per-pixel.
- * @return @c true on success, @c false if the cell grid kmalloc failed
- *         (in which case every subsequent fb_console_* call no-ops).
- */
 bool fb_console_init(void *fb, u64 width, u64 height, u64 pitch, u16 bpp)
 {
   fb_console_init_ctx(fb, width, height, pitch, bpp);
@@ -104,14 +89,6 @@ bool fb_console_init(void *fb, u64 width, u64 height, u64 pitch, u16 bpp)
   return true;
 }
 
-/**
- * @brief Open a writev-style batch: subsequent feed bytes go through the
- * dirty-cell pipeline rather than blitting per byte.
- *
- * Snaps out of scrollback first (any write implies "user wants the live view
- * back"), then invalidates the painted caret so the batched repaint also clears
- * the inverted block.
- */
 void fb_console_write_begin(void)
 {
   if(fb_ctx.yielded || !fb_ctx.cells)
@@ -123,16 +100,6 @@ void fb_console_write_begin(void)
   fb_ctx.in_batch = true;
 }
 
-/**
- * @brief Feed @p len bytes through the ANSI/UTF-8 parser without flushing.
- *
- * Must be inside an open @ref fb_console_write_begin / @ref
- * fb_console_write_end pair; called by writev to fan multiple iovecs into
- * one paint pass.
- *
- * @param buf  Bytes to feed.
- * @param len  Byte count.
- */
 void fb_console_write_raw(const void *buf, size_t len)
 {
   if(fb_ctx.yielded || !fb_ctx.cells)
@@ -142,12 +109,6 @@ void fb_console_write_raw(const void *buf, size_t len)
     feed_byte(p[i]);
 }
 
-/**
- * @brief Close a batch: flush queued pixel-scrolls, repaint every dirty cell
- * in one VRAM pass, then repaint the caret on top.
- *
- * Blink-on is reset so the caret is visible immediately after fast output.
- */
 void fb_console_write_end(void)
 {
   if(fb_ctx.yielded || !fb_ctx.cells)
@@ -160,12 +121,6 @@ void fb_console_write_end(void)
   caret_paint();
 }
 
-/**
- * @brief Write @p len bytes: begin, raw, end.
- *
- * @param buf  Bytes to write.
- * @param len  Byte count.
- */
 void fb_console_write(const void *buf, size_t len)
 {
   fb_console_write_begin();
@@ -185,15 +140,11 @@ static void mark_blink_cells_dirty(void)
   fb_ctx.batch_r1 = -1;
   for(int r = 0; r < fb_ctx.rows; r++)
     for(int c = 0; c < fb_ctx.cols; c++) {
-      fb_cell_t *cell =
-          &fb_ctx.cells[(size_t)r * (size_t)fb_ctx.cols + (size_t)c];
+      fb_cell_t *cell = cell_at(c, r);
       if(!(cell->attr & FB_ATTR_BLINK))
         continue;
       cell->dirty = 1;
-      if(r < fb_ctx.batch_r0)
-        fb_ctx.batch_r0 = r;
-      if(r > fb_ctx.batch_r1)
-        fb_ctx.batch_r1 = r;
+      batch_add_rows(r, r);
     }
 }
 
@@ -217,10 +168,6 @@ static void blink_tick(void)
   caret_refresh();
 }
 
-/**
- * @brief PIT tick callback: advance blink phase and reposition the mouse
- * cursor.
- */
 void fb_console_tick(void)
 {
   if(fb_ctx.yielded || !fb_ctx.cells)
@@ -232,12 +179,6 @@ void fb_console_tick(void)
   mouse_cursor_render();
 }
 
-/**
- * @brief Read the live cell grid dimensions.
- *
- * @param cols  Out: column count (may be NULL).
- * @param rows  Out: row count (may be NULL).
- */
 void fb_console_get_size(int *cols, int *rows)
 {
   if(cols)
@@ -246,17 +187,6 @@ void fb_console_get_size(int *cols, int *rows)
     *rows = fb_ctx.rows;
 }
 
-/**
- * @brief Pack live console geometry into a Linux winsize for a TIOCGWINSZ
- * answer.
- *
- * Falls back to the VT100 size before @ref fb_console_init, a TUI may divide by
- * these.
- *
- * Pixel dimensions are not reported.
- *
- * @param out Destination winsize. Must not be NULL.
- */
 void fb_console_fill_winsize(k_winsize_t *out)
 {
   int cols = KTERM_WINSIZE_FALLBACK_COLS;
@@ -272,46 +202,25 @@ void fb_console_fill_winsize(k_winsize_t *out)
   out->ypixel = 0;
 }
 
-/**
- * @brief Report DECCKM state to the keyboard layer.
- *
- * @return @c true when CSI cursor keys should switch to SS3 form.
- */
 bool fb_console_app_cursor_keys(void)
 {
   return fb_ctx.app_cursor_keys;
 }
 
-/**
- * @brief Hand the framebuffer to a userspace mmap-er (typically Doom).
- *
- * Subsequent writes from the kernel are no-oped (yielded gate) so the
- * user-program's pixels survive. The mouse cursor is dropped so the next
- * @ref fb_console_reclaim repaints a fresh arrow rather than trying to
- * XOR-erase a position whose underlying pixels have been replaced.
- */
 void fb_console_yield(void)
 {
   fb_ctx.yielded = true;
   mouse_cursor_drop();
 }
 
-/**
- * @brief Resume kernel rendering after a @ref fb_console_yield, fully
- * repainting the framebuffer.
- *
- * Background-fills the full FB first so margin pixels left behind by the
- * userspace owner (Doom paints inside the cell grid but the margin pixels
- * are out-of-band) get cleaned. Then blits every cell so the full text
- * grid is back in sync.
- */
+/* Fills the margins too: the program may have painted over them. */
 void fb_console_reclaim(void)
 {
   fb_ctx.yielded = false;
   mouse_cursor_drop();
   if(!fb_ctx.cells)
     return;
-  if(fb_ctx.base && fb_ctx.bytes_pp == FB_BYTES_PER_PIXEL_32)
+  if(fb_ctx.base && fb_ctx.bytes_pp == 4u)
     for(u32 y = 0; y < fb_ctx.height; y++)
       fill32(
           (volatile u32 *)(fb_ctx.base + (u64)y * fb_ctx.pitch),

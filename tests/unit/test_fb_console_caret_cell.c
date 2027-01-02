@@ -5,7 +5,7 @@
  *
  * caret.c owns the s_drawn_x/s_drawn_y tracker and exposes four functions:
  * caret_erase, caret_paint, caret_refresh, caret_clear_drawn, and
- * caret_invalidate_in_batch. cell.c provides rgb_unpack, atlas_pixel_stride,
+ * caret_invalidate_in_batch. cell.c provides atlas_pixel_stride,
  * atlas_blit_width/height, and blit_cell_data / blit_cell - all of which
  * branch on fb_ctx state that can be set up without real hardware.
  */
@@ -299,7 +299,7 @@ static void setup_fb(void)
   memset(g_fb, 0, sizeof(g_fb));
   fb_ctx.base     = (u8 *)g_fb;
   fb_ctx.pitch    = FB_W * 4;
-  fb_ctx.bytes_pp = FB_BYTES_PER_PIXEL_32;
+  fb_ctx.bytes_pp = 4;
   fb_ctx.cell_w   = FONT_W;
   fb_ctx.cell_h   = FONT_H;
   fb_ctx.margin_x = 0;
@@ -499,7 +499,7 @@ static void blit_atlas_32bpp_small_glyph_prefills(void **state)
   fb_ctx.atlas_cell_h   = 4; /* smaller than cell_h=FONT_H */
   fb_ctx.atlas_stride   = 4 * 4;
   fb_ctx.atlas_bpp      = 32;
-  fb_ctx.bytes_pp       = FB_BYTES_PER_PIXEL_32;
+  fb_ctx.bytes_pp       = 4;
   g_atlas_glyph_idx     = 0;
 
   fb_cell_t c = {.cp = 'F', .fg = 0xFF0000, .bg = 0x0000FF, .attr = 0};
@@ -541,7 +541,7 @@ static void blit_atlas_32bpp_glyph_miss_returns_false(void **state)
   setup_fb();
   fb_ctx.atlas_active   = true;
   fb_ctx.atlas_n_glyphs = 1;
-  fb_ctx.bytes_pp       = FB_BYTES_PER_PIXEL_32;
+  fb_ctx.bytes_pp       = 4;
   g_atlas_glyph_idx     = ATLAS_NO_GLYPH; /* miss */
 
   fb_cell_t c = {.cp = 'X', .fg = 0xFF0000, .bg = 0x000000, .attr = 0};

@@ -13,17 +13,6 @@
 #include <alcor2/types.h>
 #include <kernel/drivers/fb_console/internal.h>
 
-/**
- * @brief Parse up to @p maxn decimal parameters from @c esc_buf into @p pv.
- *
- * Empty fields default to 0 so a sequence like @c CSI@c ;5@c m parses as
- * (0, 5) - matches xterm so SGR's "reset" semantics survive an empty first
- * param. Stops before the final byte; @ref handle_csi consumes it after.
- *
- * @param pv    Destination buffer for parsed params.
- * @param maxn  Capacity of @p pv.
- * @return Number of params parsed.
- */
 int csi_params(int *pv, int maxn)
 {
   int pn = fb_ctx.esc_len - 1;
@@ -77,17 +66,14 @@ static void erase_rect(int y0, int x0, int y1, int x1)
     for(int x = x0; x <= x1; x++) {
       if(x < 0 || x >= fb_ctx.cols)
         continue;
-      fb_cell_t *c = &fb_ctx.cells[(size_t)y * (size_t)fb_ctx.cols + (size_t)x];
+      fb_cell_t *c = cell_at(x, y);
       c->cp        = (u32)' ';
       c->fg        = fb_ctx.cur_fg;
       c->bg        = fb_ctx.cur_bg;
       c->attr      = 0;
       if(fb_ctx.in_batch) {
         c->dirty = 1;
-        if(y < fb_ctx.batch_r0)
-          fb_ctx.batch_r0 = y;
-        if(y > fb_ctx.batch_r1)
-          fb_ctx.batch_r1 = y;
+        batch_add_rows(y, y);
       } else {
         blit_cell(x, y);
       }
@@ -340,24 +326,15 @@ static void mark_rows_dirty(int r0, int r1)
   if(r1 >= fb_ctx.rows)
     r1 = fb_ctx.rows - 1;
   for(int y = r0; y <= r1; y++) {
-    fb_cell_t *row = &fb_ctx.cells[(size_t)y * (size_t)fb_ctx.cols];
+    fb_cell_t *row = cell_at(0, y);
     for(int x = 0; x < fb_ctx.cols; x++)
       row[x].dirty = 1;
   }
   if(fb_ctx.in_batch) {
-    if(r0 < fb_ctx.batch_r0)
-      fb_ctx.batch_r0 = r0;
-    if(r1 > fb_ctx.batch_r1)
-      fb_ctx.batch_r1 = r1;
+    batch_add_rows(r0, r1);
   }
 }
 
-/**
- * @brief Scroll the DECSTBM region down by one row.
- *
- * Used by @c ESC@c M (RI). The shift is bottom-up so source rows are read
- * before overwrite. Cells outside the region are untouched.
- */
 void scroll_region_down(void)
 {
   int top = fb_ctx.scroll_top;
@@ -366,8 +343,8 @@ void scroll_region_down(void)
     return;
 
   for(int y = bot; y > top; y--) {
-    fb_cell_t       *dst = &fb_ctx.cells[(size_t)y * (size_t)fb_ctx.cols];
-    const fb_cell_t *src = &fb_ctx.cells[(size_t)(y - 1) * (size_t)fb_ctx.cols];
+    fb_cell_t       *dst = cell_at(0, y);
+    const fb_cell_t *src = cell_at(0, y - 1);
     kmemcpy(dst, src, (size_t)fb_ctx.cols * sizeof(fb_cell_t));
   }
   erase_rect(top, 0, top, fb_ctx.cols - 1);
@@ -404,8 +381,8 @@ static void csi_insert_lines(void)
   /* Shift rows [cy, bot-n] down to [cy+n, bot]. Iterate from bottom up so we
    * don't overwrite source rows before they have been copied. */
   for(int y = bot; y >= fb_ctx.cy + n; y--) {
-    fb_cell_t       *dst = &fb_ctx.cells[(size_t)y * (size_t)fb_ctx.cols];
-    const fb_cell_t *src = &fb_ctx.cells[(size_t)(y - n) * (size_t)fb_ctx.cols];
+    fb_cell_t       *dst = cell_at(0, y);
+    const fb_cell_t *src = cell_at(0, y - n);
     kmemcpy(dst, src, (size_t)fb_ctx.cols * sizeof(fb_cell_t));
   }
   /* Blank the n rows the insert opened up at the cursor. erase_rect already
@@ -445,8 +422,8 @@ static void csi_delete_lines(void)
   /* Shift rows [cy+n, bot] up to [cy, bot-n]. Top-down iteration is safe
    * here since src is always below dst. */
   for(int y = fb_ctx.cy; y <= bot - n; y++) {
-    fb_cell_t       *dst = &fb_ctx.cells[(size_t)y * (size_t)fb_ctx.cols];
-    const fb_cell_t *src = &fb_ctx.cells[(size_t)(y + n) * (size_t)fb_ctx.cols];
+    fb_cell_t       *dst = cell_at(0, y);
+    const fb_cell_t *src = cell_at(0, y + n);
     kmemcpy(dst, src, (size_t)fb_ctx.cols * sizeof(fb_cell_t));
   }
   /* Blank the n rows that the delete vacated at the bottom of the region. */
@@ -490,12 +467,6 @@ static void csi_restore_cursor(void)
   fb_ctx.cy = fb_ctx.saved_cy;
 }
 
-/**
- * @brief Final-byte dispatcher for the assembled CSI sequence.
- *
- * The DEC private-mode prefix (@c ?) is detected up-front and routed to
- * @ref csi_dec_private. Unknown final bytes are ignored.
- */
 void handle_csi(void)
 {
   if(fb_ctx.esc_len < 1)

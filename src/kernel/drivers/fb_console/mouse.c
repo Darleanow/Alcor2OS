@@ -127,16 +127,6 @@ static void mouse_cursor_paint(i32 cx, i32 cy)
 }
 
 /**
- * @brief Wipe the arrow's footprint and restore the cells beneath.
- *
- * bg-fills first so margin pixels (outside the cell grid) get cleaned -
- * @ref blit_cell only repaints whole cells, so an arrow that overhangs the
- * margin would otherwise leave a residual rectangle there.
- *
- * @param cx  Last-painted cursor x.
- * @param cy  Last-painted cursor y.
- */
-/**
  * @brief Bg-fill the cursor footprint plus the one-pixel halo border.
  *
  * Clamps against the framebuffer because the halo extends one pixel past
@@ -190,6 +180,16 @@ static void reblit_cells_under_footprint(int x0, int y0, int x1, int y1)
       blit_cell(c, r);
 }
 
+/**
+ * @brief Wipe the arrow's footprint and restore the cells beneath.
+ *
+ * bg-fills first so margin pixels (outside the cell grid) get cleaned -
+ * @ref blit_cell only repaints whole cells, so an arrow that overhangs the
+ * margin would otherwise leave a residual rectangle there.
+ *
+ * @param cx  Last-painted cursor x.
+ * @param cy  Last-painted cursor y.
+ */
 static void mouse_cursor_erase(i32 cx, i32 cy)
 {
   int x0 = cx - 1;
@@ -208,11 +208,6 @@ static void mouse_cursor_erase(i32 cx, i32 cy)
   reblit_cells_under_footprint(x0, y0, x1, y1);
 }
 
-/**
- * @brief Paint or move the software mouse cursor to the current PS/2 position.
- *
- * Does nothing until the mouse has moved. Called at every PIT tick.
- */
 void mouse_cursor_render(void)
 {
   if(fb_ctx.yielded || !fb_ctx.cells)
@@ -234,14 +229,6 @@ void mouse_cursor_render(void)
   mouse_cur.y     = ny;
 }
 
-/**
- * @brief Erase the cursor (if drawn) so an imminent scrollback pixel-move
- * doesn't kmemcpy a stale arrow into a new row.
- *
- * Called by @ref flush_pending_scroll before its scroll-region kmemcpy. The
- * @c drawn flag is cleared so the next @ref mouse_cursor_render does a fresh
- * paint rather than skipping as "already where it should be".
- */
 void mouse_cursor_invalidate_for_scroll(void)
 {
   if(!mouse_cur.drawn)
@@ -250,12 +237,6 @@ void mouse_cursor_invalidate_for_scroll(void)
   mouse_cur.drawn = false;
 }
 
-/**
- * @brief Forget the painted-at position without touching pixels.
- *
- * For paths that are about to overwrite the framebuffer themselves (yield,
- * reclaim, blink-driven full re-blit).
- */
 void mouse_cursor_drop(void)
 {
   mouse_cur.drawn = false;

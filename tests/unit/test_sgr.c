@@ -173,14 +173,14 @@ static void sgr_bg_base_sets_colour(void **state)
 {
   (void)state;
   assert_true(sgr_apply_basic_color(SGR_BG_BASE));
-  assert_int_equal(fb_ctx.cur_bg, ansi16_bg[0]);
+  assert_int_equal(fb_ctx.cur_bg, ansi16_fg[0]);
 }
 
 static void sgr_bg_end_sets_colour(void **state)
 {
   (void)state;
   assert_true(sgr_apply_basic_color(SGR_BG_END));
-  assert_int_equal(fb_ctx.cur_bg, ansi16_bg[SGR_BG_END - SGR_BG_BASE]);
+  assert_int_equal(fb_ctx.cur_bg, ansi16_fg[SGR_BG_END - SGR_BG_BASE]);
 }
 
 static void sgr_fg_default_restores(void **state)
@@ -219,7 +219,7 @@ static void sgr_bright_bg_base_sets_colour(void **state)
 {
   (void)state;
   assert_true(sgr_apply_basic_color(SGR_BG_BRIGHT_BASE));
-  assert_int_equal(fb_ctx.cur_bg, ansi16_bg[0]);
+  assert_int_equal(fb_ctx.cur_bg, ansi16_fg[0]);
 }
 
 static void sgr_bright_bg_end_sets_colour(void **state)
@@ -227,7 +227,7 @@ static void sgr_bright_bg_end_sets_colour(void **state)
   (void)state;
   assert_true(sgr_apply_basic_color(SGR_BG_BRIGHT_END));
   assert_int_equal(
-      fb_ctx.cur_bg, ansi16_bg[SGR_BG_BRIGHT_END - SGR_BG_BRIGHT_BASE]
+      fb_ctx.cur_bg, ansi16_fg[SGR_BG_BRIGHT_END - SGR_BG_BRIGHT_BASE]
   );
 }
 

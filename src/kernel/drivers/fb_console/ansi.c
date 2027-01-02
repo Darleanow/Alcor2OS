@@ -15,7 +15,7 @@
  * @brief Translate a DEC ACS (Special Graphics) printable ASCII byte to its
  * Unicode equivalent.
  *
- * Active only while @c ESC @c ( @c 0 has selected G0=ACS. The kernel's CP437
+ * Active only while @c ESC @c ( @c 0 has selected G0=ACS. The kernel's Latin-1
  * bitmap lacks most of these glyphs; the userspace atlas provides them when
  * loaded. Unrecognised bytes pass through unchanged so ncurses falling back
  * to ACS still draws plain text where a translation isn't defined.
@@ -95,7 +95,7 @@ static void handle_control(u8 b)
       fb_ctx.cx--;
     return;
   case '\t':
-    fb_ctx.cx = (fb_ctx.cx + TAB_WIDTH) & ~TAB_SNAP_MASK;
+    fb_ctx.cx = (fb_ctx.cx + TAB_WIDTH) & ~(TAB_WIDTH - 1);
     if(fb_ctx.cx >= fb_ctx.cols)
       fb_ctx.cx = fb_ctx.cols - 1;
     return;
@@ -104,76 +104,8 @@ static void handle_control(u8 b)
   }
 }
 
-/** @brief First lower-case ASCII codepoint. The DEC Special Graphics set only
- * remaps from there. */
-#define ASCII_LOWER_A 0x60u
-
-/** @brief First printable ASCII codepoint (space). Everything below is C0
- * control which feeds @ref handle_control. */
-#define ASCII_SPACE 0x20u
-
-/** @brief ASCII DEL (0x7F). Handled as a control character. */
-#define ASCII_DEL 0x7Fu
-
-/** @brief First non-ASCII byte. Anything @c >= this is either a UTF-8
- * continuation (rejected as stray) or a multi-byte lead. */
-#define UTF8_NON_ASCII_BASE 0x80u
-
-/** @brief Mask isolating the leading 3 bits of a UTF-8 byte (used to detect
- * 2-byte lead pattern @c 110xxxxx). */
-#define UTF8_2BYTE_LEAD_MASK 0xE0u
-
-/** @brief 2-byte lead pattern after masking. */
-#define UTF8_2BYTE_LEAD_VAL 0xC0u
-
-/** @brief Payload bits carried by a 2-byte lead (lower 5 bits). */
-#define UTF8_2BYTE_PAYLOAD_MASK 0x1Fu
-
-/** @brief Mask isolating the leading 4 bits of a UTF-8 byte (used to detect
- * 3-byte lead pattern @c 1110xxxx). */
-#define UTF8_3BYTE_LEAD_MASK 0xF0u
-
-/** @brief 3-byte lead pattern after masking. */
-#define UTF8_3BYTE_LEAD_VAL 0xE0u
-
-/** @brief Payload bits carried by a 3-byte lead (lower 4 bits). */
-#define UTF8_3BYTE_PAYLOAD_MASK 0x0Fu
-
-/** @brief Mask isolating the leading 5 bits of a UTF-8 byte (used to detect
- * 4-byte lead pattern @c 11110xxx). */
-#define UTF8_4BYTE_LEAD_MASK 0xF8u
-
-/** @brief 4-byte lead pattern after masking. */
-#define UTF8_4BYTE_LEAD_VAL 0xF0u
-
-/** @brief Payload bits carried by a 4-byte lead (lower 3 bits). */
-#define UTF8_4BYTE_PAYLOAD_MASK 0x07u
-
-/** @brief Continuation bytes after a 2-byte lead. */
-#define UTF8_2BYTE_TAIL 1u
-
-/** @brief Continuation bytes after a 3-byte lead. */
-#define UTF8_3BYTE_TAIL 2u
-
-/** @brief Continuation bytes after a 4-byte lead. */
-#define UTF8_4BYTE_TAIL 3u
-
-/** @brief Mask isolating the high 2 bits of a UTF-8 continuation byte. */
-#define UTF8_CONT_LEAD_MASK 0xC0u
-
-/** @brief Required pattern of a continuation byte after masking
- * (@c 10xxxxxx). */
-#define UTF8_CONT_LEAD_VAL 0x80u
-
-/** @brief Payload bits carried by a UTF-8 continuation byte (lower 6 bits). */
-#define UTF8_CONT_PAYLOAD_MASK 0x3Fu
-
-/** @brief Bit-shift width of one UTF-8 continuation byte's payload. */
-#define UTF8_CONT_PAYLOAD_BITS 6u
-
-/** @brief Highest valid Unicode codepoint (Plane 16's last slot). Anything
- * above gets replaced with @c '?'. */
-#define UNICODE_MAX 0x10FFFFu
+/** @brief First byte remapped by the DEC Special Graphics set. */
+#define ACS_FIRST 0x60u
 
 /**
  * @brief Emit a single ASCII byte to the cursor, applying DEC ACS translation
@@ -183,7 +115,7 @@ static void handle_control(u8 b)
  */
 static void emit_ascii(u8 b)
 {
-  if(fb_ctx.g0_acs && b >= ASCII_LOWER_A) {
+  if(fb_ctx.g0_acs && b >= ACS_FIRST) {
     put_cp_at_cursor(acs_to_unicode(b));
     return;
   }
@@ -191,41 +123,26 @@ static void emit_ascii(u8 b)
 }
 
 /**
- * @brief Begin a multi-byte UTF-8 sequence: store the lead bits and remaining
- *        continuation-byte count, then wait for more input.
+ * @brief Start a multi-byte UTF-8 sequence.
  *
- * @param lead_bits   Payload bits carried by the lead byte.
- * @param remaining   Continuation bytes still expected.
- */
-static void utf8_begin(u32 lead_bits, u8 remaining)
-{
-  fb_ctx.utf8_partial = lead_bits;
-  fb_ctx.utf8_rem     = remaining;
-}
-
-/**
- * @brief Try to start a UTF-8 multi-byte sequence based on the high bits of
- *        @p b.
- *
- * @param b  Lead byte (>= 0x80).
- * @return @c true if @p b is a valid 2/3/4-byte lead and the decoder is now
- *         armed; @c false if @p b is a stray continuation or invalid lead.
+ * @param b  Byte >= 0x80.
+ * @return @c false if @p b is not a lead byte.
  */
 static bool utf8_try_start(u8 b)
 {
-  if((b & UTF8_2BYTE_LEAD_MASK) == UTF8_2BYTE_LEAD_VAL) {
-    utf8_begin((u32)(b & UTF8_2BYTE_PAYLOAD_MASK), UTF8_2BYTE_TAIL);
-    return true;
+  if((b & 0xE0u) == 0xC0u) { /* 110xxxxx */
+    fb_ctx.utf8_partial = b & 0x1Fu;
+    fb_ctx.utf8_rem     = 1;
+  } else if((b & 0xF0u) == 0xE0u) { /* 1110xxxx */
+    fb_ctx.utf8_partial = b & 0x0Fu;
+    fb_ctx.utf8_rem     = 2;
+  } else if((b & 0xF8u) == 0xF0u) { /* 11110xxx */
+    fb_ctx.utf8_partial = b & 0x07u;
+    fb_ctx.utf8_rem     = 3;
+  } else {
+    return false;
   }
-  if((b & UTF8_3BYTE_LEAD_MASK) == UTF8_3BYTE_LEAD_VAL) {
-    utf8_begin((u32)(b & UTF8_3BYTE_PAYLOAD_MASK), UTF8_3BYTE_TAIL);
-    return true;
-  }
-  if((b & UTF8_4BYTE_LEAD_MASK) == UTF8_4BYTE_LEAD_VAL) {
-    utf8_begin((u32)(b & UTF8_4BYTE_PAYLOAD_MASK), UTF8_4BYTE_TAIL);
-    return true;
-  }
-  return false;
+  return true;
 }
 
 /**
@@ -242,11 +159,11 @@ static bool utf8_try_start(u8 b)
 static void feed_utf8(u8 b)
 {
   if(fb_ctx.utf8_rem == 0) {
-    if(b < ASCII_SPACE || b == ASCII_DEL) {
+    if(b < ' ' || b == 0x7F) {
       handle_control(b);
       return;
     }
-    if(b < UTF8_NON_ASCII_BASE) {
+    if(b < 0x80u) {
       emit_ascii(b);
       return;
     }
@@ -254,24 +171,20 @@ static void feed_utf8(u8 b)
       put_cp_at_cursor((u32)'?');
     return;
   }
-  if((b & UTF8_CONT_LEAD_MASK) != UTF8_CONT_LEAD_VAL) {
+  if((b & 0xC0u) != 0x80u) {
     /* Broken sequence; recover by replaying this byte fresh. */
     fb_ctx.utf8_rem = 0;
     put_cp_at_cursor((u32)'?');
     feed_utf8(b);
     return;
   }
-  fb_ctx.utf8_partial = (fb_ctx.utf8_partial << UTF8_CONT_PAYLOAD_BITS) |
-                        (u32)(b & UTF8_CONT_PAYLOAD_MASK);
+  fb_ctx.utf8_partial = (fb_ctx.utf8_partial << 6) | (b & 0x3Fu);
   fb_ctx.utf8_rem--;
   if(fb_ctx.utf8_rem == 0) {
     u32 cp = fb_ctx.utf8_partial;
-    put_cp_at_cursor((cp <= UNICODE_MAX) ? cp : (u32)'?');
+    put_cp_at_cursor((cp <= 0x10FFFFu) ? cp : (u32)'?');
   }
 }
-
-/** @brief ASCII ESC byte, 0x1B - opens the ANSI ESC/CSI state machine. */
-#define ASCII_ESC 0x1Bu
 
 /**
  * @brief Handle one byte while the parser is in the @c ESC-was-just-seen state.
@@ -286,20 +199,20 @@ static void feed_utf8(u8 b)
 static void feed_byte_esc(u8 b)
 {
   if(b == '[') {
-    fb_ctx.esc_state = 2;
+    fb_ctx.esc_state = ESC_CSI;
     fb_ctx.esc_len   = 0;
     return;
   }
   if(b == '7') {
     fb_ctx.saved_cx  = fb_ctx.cx;
     fb_ctx.saved_cy  = fb_ctx.cy;
-    fb_ctx.esc_state = 0;
+    fb_ctx.esc_state = ESC_NONE;
     return;
   }
   if(b == '8') {
     fb_ctx.cx        = fb_ctx.saved_cx;
     fb_ctx.cy        = fb_ctx.saved_cy;
-    fb_ctx.esc_state = 0;
+    fb_ctx.esc_state = ESC_NONE;
     return;
   }
   if(b == 'M') {
@@ -307,14 +220,14 @@ static void feed_byte_esc(u8 b)
       scroll_region_down();
     else
       fb_ctx.cy--;
-    fb_ctx.esc_state = 0;
+    fb_ctx.esc_state = ESC_NONE;
     return;
   }
   if(b == '(' || b == ')') {
-    fb_ctx.esc_state = 3;
+    fb_ctx.esc_state = ESC_CHARSET;
     return;
   }
-  fb_ctx.esc_state = 0;
+  fb_ctx.esc_state = ESC_NONE;
 }
 
 /**
@@ -334,7 +247,7 @@ static void feed_byte_csi(u8 b)
   if(is_param)
     return;
   handle_csi();
-  fb_ctx.esc_state = 0;
+  fb_ctx.esc_state = ESC_NONE;
 }
 
 /**
@@ -352,35 +265,26 @@ static void feed_byte_charset(u8 b)
     fb_ctx.g0_acs = 1;
   else if(b == 'B' || b == 'A' || b == 'U' || b == '1' || b == '2')
     fb_ctx.g0_acs = 0;
-  fb_ctx.esc_state = 0;
+  fb_ctx.esc_state = ESC_NONE;
 }
 
-/**
- * @brief Top-level byte sink: drive the ESC/CSI state machine, fall through
- * to UTF-8 on plain bytes.
- *
- * Four-state machine - 0 normal, 1 saw @c ESC, 2 inside CSI, 3 inside charset
- * designator.
- *
- * @param b  Input byte.
- */
 void feed_byte(u8 b)
 {
   switch(fb_ctx.esc_state) {
-  case 1:
+  case ESC_SEEN:
     feed_byte_esc(b);
     return;
-  case 2:
+  case ESC_CSI:
     feed_byte_csi(b);
     return;
-  case 3:
+  case ESC_CHARSET:
     feed_byte_charset(b);
     return;
   default:
     break;
   }
-  if(b == ASCII_ESC) {
-    fb_ctx.esc_state = 1;
+  if(b == 0x1B) {
+    fb_ctx.esc_state = ESC_SEEN;
     fb_ctx.utf8_rem  = 0;
     return;
   }

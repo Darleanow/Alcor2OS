@@ -3,8 +3,8 @@
  * @brief Scrollback ring + deferred pixel-scroll for the framebuffer console.
  *
  * Rows that leave the top of the grid go to a ring that Shift-PgUp/PgDn can
- * bring back into view. Pixels only move at the end of a write, so N newlines
- * cost one VRAM copy instead of N.
+ * bring back into view. Pixels only move at the end of a write, once for all
+ * its newlines.
  */
 
 #include <alcor2/kstdlib.h>
@@ -96,30 +96,17 @@ static void scrollback_shift_grid_up(void)
 {
   size_t row_bytes = (size_t)fb_ctx.cols * sizeof(fb_cell_t);
   for(int r = 0; r < fb_ctx.rows - 1; r++)
-    kmemcpy(
-        &fb_ctx.cells[(size_t)r * (size_t)fb_ctx.cols],
-        &fb_ctx.cells[(size_t)(r + 1) * (size_t)fb_ctx.cols], row_bytes
-    );
+    kmemcpy(cell_at(0, r), cell_at(0, r + 1), row_bytes);
   for(int c = 0; c < fb_ctx.cols; c++) {
-    fb_cell_t *cell =
-        &fb_ctx.cells
-             [(size_t)(fb_ctx.rows - 1) * (size_t)fb_ctx.cols + (size_t)c];
-    cell->cp    = (u32)' ';
-    cell->fg    = fb_ctx.cur_fg;
-    cell->bg    = fb_ctx.cur_bg;
-    cell->attr  = 0;
-    cell->dirty = 0;
+    fb_cell_t *cell = cell_at(c, fb_ctx.rows - 1);
+    cell->cp        = (u32)' ';
+    cell->fg        = fb_ctx.cur_fg;
+    cell->bg        = fb_ctx.cur_bg;
+    cell->attr      = 0;
+    cell->dirty     = 0;
   }
 }
 
-/**
- * @brief Drop the top row off the grid, shift the rest up, blank the bottom,
- * and queue one pixel-move for flush time.
- *
- * The row goes to the ring, the pixels move in @ref flush_pending_scroll.
- *
- * Every row has moved, so the whole grid joins the batch.
- */
 void scroll_one(void)
 {
   scrollback_push_top_row();
@@ -132,13 +119,6 @@ void scroll_one(void)
   }
 }
 
-/**
- * @brief Repaint the visible grid blending scrollback history with live cells.
- *
- * Rows above @c s_sb_view come from the ring; the rest come from @c fb_ctx
- * shifted by the offset. The caret is erased first, its inverted block would
- * move with the view.
- */
 void scrollback_repaint(void)
 {
   if(!fb_ctx.base || !fb_ctx.cells)
@@ -162,18 +142,13 @@ void scrollback_repaint(void)
       for(int c = 0; c < fb_ctx.cols; c++)
         blit_cell_data(src + c, c, r);
     } else {
-      src = &fb_ctx.cells[(size_t)(r - s_sb_view) * (size_t)fb_ctx.cols];
+      src = cell_at(0, r - s_sb_view);
       for(int c = 0; c < fb_ctx.cols; c++)
         blit_cell_data(src + c, c, r);
     }
   }
 }
 
-/**
- * @brief Snap back to the live view (offset = 0) and force a full repaint.
- *
- * No-op when already live.
- */
 void scrollback_exit(void)
 {
   if(s_sb_view == 0)
@@ -181,17 +156,9 @@ void scrollback_exit(void)
   s_sb_view = 0;
   for(int r = 0; r < fb_ctx.rows; r++)
     for(int c = 0; c < fb_ctx.cols; c++)
-      fb_ctx.cells[(size_t)r * (size_t)fb_ctx.cols + (size_t)c].dirty = 1;
+      cell_at(c, r)->dirty = 1;
 }
 
-/**
- * @brief Scroll the view @p lines rows back into history.
- *
- * Public API called by the keyboard layer on Shift-PgUp. Stops at the oldest
- * row stored.
- *
- * @param lines  Positive number of rows to reveal from history.
- */
 void fb_console_scrollback_up(int lines)
 {
   if(!s_sb_buf || s_sb_used == 0 || lines <= 0)
@@ -202,11 +169,6 @@ void fb_console_scrollback_up(int lines)
   scrollback_repaint();
 }
 
-/**
- * @brief Scroll the view @p lines rows toward the live tail.
- *
- * @param lines  Positive number of rows to advance toward live.
- */
 void fb_console_scrollback_down(int lines)
 {
   if(s_sb_view == 0 || lines <= 0)
@@ -239,11 +201,8 @@ static void flush_scroll_32bpp(int n)
   int first_new = fb_ctx.rows - n;
   for(int r = first_new; r < fb_ctx.rows; r++)
     for(int c = 0; c < fb_ctx.cols; c++)
-      fb_ctx.cells[(size_t)r * (size_t)fb_ctx.cols + (size_t)c].dirty = 1;
-  if(fb_ctx.batch_r0 > first_new)
-    fb_ctx.batch_r0 = first_new;
-  if(fb_ctx.batch_r1 < fb_ctx.rows - 1)
-    fb_ctx.batch_r1 = fb_ctx.rows - 1;
+      cell_at(c, r)->dirty = 1;
+  batch_add_rows(first_new, fb_ctx.rows - 1);
 }
 
 /**
@@ -254,19 +213,11 @@ static void flush_scroll_slow(void)
 {
   for(int r = 0; r < fb_ctx.rows; r++)
     for(int c = 0; c < fb_ctx.cols; c++)
-      fb_ctx.cells[(size_t)r * (size_t)fb_ctx.cols + (size_t)c].dirty = 1;
+      cell_at(c, r)->dirty = 1;
   fb_ctx.batch_r0 = 0;
   fb_ctx.batch_r1 = fb_ctx.rows - 1;
 }
 
-/**
- * @brief Drain the pending-scroll counter in one VRAM copy plus dirty marks.
- *
- * 32-bpp fast path does a single in-place kmemcpy of the scrolled-up region
- * (saves N MMIO write passes). Other depths fall back to "mark every cell
- * dirty" and let @ref flush_batch re-blit them. Mouse cursor is invalidated
- * first so the kmemcpy doesn't drag a stale arrow to a new row.
- */
 void flush_pending_scroll(void)
 {
   if(s_pending_scroll <= 0)
@@ -277,20 +228,12 @@ void flush_pending_scroll(void)
     n = fb_ctx.rows;
 
   mouse_cursor_invalidate_for_scroll();
-  if(fb_ctx.base && fb_ctx.bytes_pp == FB_BYTES_PER_PIXEL_32)
+  if(fb_ctx.base && fb_ctx.bytes_pp == 4u)
     flush_scroll_32bpp(n);
   else
     flush_scroll_slow();
 }
 
-/**
- * @brief (Re)allocate the scrollback ring for @p cols columns.
- *
- * Existing contents are dropped. Called on initial bring-up and on every @ref
- * fb_console_set_atlas reflow.
- *
- * @param cols  New column count.
- */
 void scrollback_alloc_for(int cols)
 {
   if(s_sb_buf)
@@ -301,12 +244,6 @@ void scrollback_alloc_for(int cols)
   s_sb_head = s_sb_used = s_sb_view = 0;
 }
 
-/**
- * @brief Forget pending scrolls without flushing them.
- *
- * For paths that are about to repaint the whole grid anyway (reclaim,
- * set_atlas) - flushing first would just waste a VRAM copy.
- */
 void scrollback_drop_pending(void)
 {
   s_pending_scroll = 0;

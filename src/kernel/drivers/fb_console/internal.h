@@ -16,14 +16,14 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-/** @brief Cursor blink half-period in PIT ticks (~2 Hz). */
+/** @brief PIT ticks between two blink phases: 0.5 s. */
 #define FB_BLINK_PERIOD_TICKS (PIT_TICK_HZ / 2u)
 
-/** @brief Built-in CP437 glyph width in pixels. Used for the bitmap-font
+/** @brief Built-in Latin-1 glyph width in pixels. Used for the bitmap-font
  * fallback path when no userspace atlas has been registered. */
 #define FONT_W 8
 
-/** @brief Built-in CP437 glyph height in pixels (see @ref FONT_W). */
+/** @brief Built-in Latin-1 glyph height in pixels (see @ref FONT_W). */
 #define FONT_H 16
 
 /** @brief Pixel padding around the cell grid once an atlas takes over.
@@ -74,90 +74,6 @@
 /** @brief SGR 7: reverse video - swaps fg/bg at blit time, not in the cell. */
 #define FB_ATTR_REVERSE (1u << 4)
 
-/* The SGR_* values below are the wire-format numbers a terminal emits after
- * @c CSI; from ECMA-48 and xterm. */
-
-/** @brief @c CSI @c 0 @c m - reset all SGR state to defaults. */
-#define SGR_RESET 0
-
-/** @brief @c CSI @c 1 @c m - set bold. */
-#define SGR_BOLD 1
-
-/** @brief @c CSI @c 3 @c m - set italic. */
-#define SGR_ITALIC 3
-
-/** @brief @c CSI @c 4 @c m - set underline. */
-#define SGR_UNDERLINE 4
-
-/** @brief @c CSI @c 5 @c m - set blink. */
-#define SGR_BLINK 5
-
-/** @brief @c CSI @c 7 @c m - set reverse video. */
-#define SGR_REVERSE 7
-
-/** @brief @c CSI @c 22 @c m - clear bold. */
-#define SGR_NO_BOLD 22
-
-/** @brief @c CSI @c 23 @c m - clear italic. */
-#define SGR_NO_ITALIC 23
-
-/** @brief @c CSI @c 24 @c m - clear underline. */
-#define SGR_NO_UNDERLINE 24
-
-/** @brief @c CSI @c 25 @c m - clear blink. */
-#define SGR_NO_BLINK 25
-
-/** @brief @c CSI @c 27 @c m - clear reverse. */
-#define SGR_NO_REVERSE 27
-
-/** @brief First foreground colour code; @c CSI @c 30..37 @c m index
- * @ref ansi16_fg through @c (p - SGR_FG_BASE). */
-#define SGR_FG_BASE 30
-
-/** @brief Last foreground colour code in the 30..37 range. */
-#define SGR_FG_END 37
-
-/** @brief @c CSI @c 38 @c m - extended foreground (256-colour or truecolour
- * sub-form follows). */
-#define SGR_FG_EXTENDED 38
-
-/** @brief @c CSI @c 39 @c m - reset foreground to the default colour. */
-#define SGR_FG_DEFAULT 39
-
-/** @brief First background colour code; @c CSI @c 40..47 @c m index
- * @ref ansi16_bg through @c (p - SGR_BG_BASE). */
-#define SGR_BG_BASE 40
-
-/** @brief Last background colour code in the 40..47 range. */
-#define SGR_BG_END 47
-
-/** @brief @c CSI @c 48 @c m - extended background (256-colour or truecolour
- * sub-form follows). */
-#define SGR_BG_EXTENDED 48
-
-/** @brief @c CSI @c 49 @c m - reset background to the default colour. */
-#define SGR_BG_DEFAULT 49
-
-/** @brief First bright foreground colour code; @c CSI @c 90..97 @c m. */
-#define SGR_FG_BRIGHT_BASE 90
-
-/** @brief Last bright foreground colour code in the 90..97 range. */
-#define SGR_FG_BRIGHT_END 97
-
-/** @brief First bright background colour code; @c CSI @c 100..107 @c m. */
-#define SGR_BG_BRIGHT_BASE 100
-
-/** @brief Last bright background colour code in the 100..107 range. */
-#define SGR_BG_BRIGHT_END 107
-
-/** @brief Sub-form selector after SGR 38/48 selecting truecolour:
- * @c CSI @c 38;2;R;G;B @c m. */
-#define SGR_EXT_FORM_TRUECOLOR 2
-
-/** @brief Sub-form selector after SGR 38/48 selecting 256-colour palette:
- * @c CSI @c 38;5;N @c m. */
-#define SGR_EXT_FORM_256 5
-
 /** @brief DEC private mode 1 (DECCKM) - when set, cursor keys send SS3
  * sequences (@c \\EOA) instead of CSI (@c \\E[A). ncurses' keypad() toggles
  * this via the terminfo smkx string. */
@@ -169,64 +85,12 @@
 /** @brief Alpha byte set to opaque in a 0xAARRGGBB packed pixel. */
 #define BGRA_OPAQUE_ALPHA 0xFF000000u
 
-/** @brief 8-bit channel mask - extract one BGRA component. */
-#define BYTE_MASK 0xFFu
-
-/** @brief Bit offset of the red channel in a 0xRRGGBB or 0xAARRGGBB pixel. */
-#define BGRA_RED_SHIFT 16u
-
-/** @brief Bit offset of the green channel in a packed RGB(A) pixel. */
-#define BGRA_GREEN_SHIFT 8u
-
-/** @brief Byte index of the alpha channel inside an atlas RGBA pixel. */
-#define ATLAS_RGBA_ALPHA_BYTE 3u
-
-/** @brief Byte index used as alpha when the atlas pixel format is single-byte
- * grayscale (FreeType coverage map). The byte itself is the coverage. */
-#define ATLAS_GRAY_ALPHA_BYTE 0u
-
 /** @brief Tab stops every 8 cells. ANSI/xterm default. */
 #define TAB_WIDTH 8
-
-/** @brief Bit mask whose AND-NOT with the cursor column snaps to the previous
- * tab stop. */
-#define TAB_SNAP_MASK (TAB_WIDTH - 1)
-
-/* The FB_BPP_* values are the bits-per-pixel modes Limine can report;
- * FB_BYTES_PER_PIXEL_* is the corresponding stride coefficient. */
-
-/** @brief 32-bit pixel: 0xAARRGGBB; the renderer's fast path. */
-#define FB_BPP_32 32
-
-/** @brief 24-bit pixel: 0xRRGGBB packed in 3 bytes. */
-#define FB_BPP_24 24
-
-/** @brief 16-bit pixel: RGB565 packed. */
-#define FB_BPP_16 16
-
-/** @brief Bytes per pixel at @ref FB_BPP_32. */
-#define FB_BYTES_PER_PIXEL_32 4u
-
-/** @brief Bytes per pixel at @ref FB_BPP_24. */
-#define FB_BYTES_PER_PIXEL_24 3u
-
-/** @brief Bytes per pixel at @ref FB_BPP_16. */
-#define FB_BYTES_PER_PIXEL_16 2u
-
-/** @brief Bits in a byte. */
-#define BITS_PER_BYTE 8u
 
 /** @brief Pixel thickness of the SGR underline bar drawn below the glyph row.
  */
 #define UNDERLINE_THICKNESS_PX 2u
-
-/** @brief Fully-opaque alpha value (max byte). */
-#define ALPHA_OPAQUE 255u
-
-/** @brief Rounding bias for fixed-point alpha-blend division: adding 128
- * before the shift-by-8 converts truncation to round-to-nearest, avoiding
- * one-quantum darkening of mid-alpha pixels. */
-#define ALPHA_ROUND_BIAS 128u
 
 /* The default fg/bg the console boots into. They match the userspace theme. */
 
@@ -236,8 +100,14 @@
 /** @brief Catppuccin Mocha "Base" - default background colour. */
 #define CATPPUCCIN_MOCHA_BASE 0x1e1e2eu
 
-/** @brief Margins along one axis: left + right, or top + bottom. */
-#define MARGIN_SIDES_COUNT 2u
+/** @brief Where the parser is inside an escape sequence. */
+typedef enum
+{
+  ESC_NONE,   /**< Plain text. */
+  ESC_SEEN,   /**< After @c ESC. */
+  ESC_CSI,    /**< Inside @c ESC@c [, filling @c esc_buf. */
+  ESC_CHARSET /**< After @c ESC@c ( or @c ESC@c ). */
+} esc_state_t;
 
 /**
  * @brief One cell of the text grid.
@@ -268,7 +138,7 @@ typedef struct
   int        rows, cols; /* in cells */
   int        cx, cy;     /* cursor in cell coords */
 
-  /* Cell pixel dimensions. Defaults to the compiled-in CP437 bitmap size;
+  /* Cell pixel dimensions. Defaults to the compiled-in Latin-1 bitmap size;
    * an atlas submission can replace them with its own cell_w / cell_h. */
   int cell_w, cell_h;
 
@@ -287,29 +157,25 @@ typedef struct
   u32 utf8_partial;
   u8  utf8_rem;
 
-  /* ANSI escape-sequence state machine.
-   *   0: NORMAL - bytes feed straight through UTF-8 -> cell
-   *   1: ESC    - saw 0x1b, waiting for the next byte
-   *   2: CSI    - inside `ESC [`, accumulating params into esc_buf
-   *   3: G0SET  - inside `ESC (`, waiting for the charset designator */
-  u8   esc_state;
-  u8   esc_len;
-  char esc_buf[64];
-  u8   g0_acs;  /* 1 once `ESC ( 0` has selected DEC Special Graphics. */
-  u32  last_cp; /* last emitted codepoint, replayed by CSI REP (`b`). */
+  /* Escape-sequence parser. */
+  esc_state_t esc_state;
+  u8          esc_len;
+  char        esc_buf[64];
+  u8          g0_acs;  /* 1 once `ESC ( 0` has selected DEC Special Graphics. */
+  u32         last_cp; /* last emitted codepoint, replayed by CSI REP (`b`). */
 
   /* Saved cursor for ESC 7/8 + CSI s/u. */
   int saved_cx, saved_cy;
 
   /* DECSTBM scrolling region (inclusive, 0-based). Initialised to the full
    * grid by the init path; ESC [ Pt ; Pb r (DECSTBM) reprograms it. ESC M
-   * (RI) and ESC D (IND) honour these bounds when scrolling so that line
+   * (RI) honours these bounds when scrolling so that line
    * editors using the "set region + reverse-index" trick to insert a line
    * work as expected. */
   int scroll_top, scroll_bot;
 
   /* Cursor blink: counts down one PIT tick at a time; reloaded with
-   * FB_BLINK_PERIOD_TICKS so the ~2 Hz rate holds regardless of PIT_TICK_HZ. */
+   * FB_BLINK_PERIOD_TICKS. */
   u16 blink_ticks;
   u8  blink_on;
   u8  cursor_visible;
@@ -342,8 +208,23 @@ typedef struct
   u32  atlas_italic_base; /* first italic glyph slot; 0 = no italic atlas */
 } fb_console_ctx_t;
 
-/** @brief The framebuffer console singleton. Defined in @c fb_console.c. */
+/** @brief The framebuffer console singleton. Defined in @c api.c. */
 extern fb_console_ctx_t fb_ctx;
+
+/** @brief Cell at (@p col, @p row) of the live grid. */
+static inline fb_cell_t *cell_at(int col, int row)
+{
+  return &fb_ctx.cells[(size_t)row * (size_t)fb_ctx.cols + (size_t)col];
+}
+
+/** @brief Add rows @p r0 to @p r1 to the rows that @ref flush_batch visits. */
+static inline void batch_add_rows(int r0, int r1)
+{
+  if(r0 < fb_ctx.batch_r0)
+    fb_ctx.batch_r0 = r0;
+  if(r1 > fb_ctx.batch_r1)
+    fb_ctx.batch_r1 = r1;
+}
 
 /**
  * @brief 32-bit splat using @c rep @c stosl.
@@ -357,73 +238,38 @@ static inline void fill32(volatile u32 *dst, u32 val, u32 n)
   __asm__ volatile("rep stosl" : "+D"(dst), "+c"(n) : "a"(val) : "memory");
 }
 
+/** @brief Mix two packed colours, @p a of 255 being all @p fg. */
+static inline u32 blend_rgb(u32 fg, u32 bg, u32 a)
+{
+  if(a == 0)
+    return bg;
+  if(a == 255u)
+    return fg;
+  u32 inv = 255u - a;
+  /* Red and blue are 16 bits apart, one multiplication does both. 0x80 rounds
+   * to the nearest. */
+  u32 rb = (fg & 0xFF00FFu) * a + (bg & 0xFF00FFu) * inv + 0x800080u;
+  u32 g  = ((fg >> 8) & 0xFFu) * a + ((bg >> 8) & 0xFFu) * inv + 0x80u;
+  return ((rb >> 8) & 0xFF00FFu) | (g & 0xFF00u);
+}
+
 /**
- * @brief Alpha-blend one row of an atlas glyph into the framebuffer.
+ * @brief Draw one row of an atlas glyph.
  *
- * @c bypp==1 covers FreeType grayscale (alpha-only) atlases; @c bypp==4 covers
- * RGBA atlases.
- *
- * @param dst    Destination pixel row (32-bit BGRA).
- * @param src    Source glyph row from the atlas.
- * @param n      Pixels to blend.
- * @param bypp   Bytes per source pixel (1 = grayscale, 4 = RGBA).
- * @param fg_r   Foreground red channel.
- * @param fg_g   Foreground green channel.
- * @param fg_b   Foreground blue channel.
- * @param bg_r   Background red channel.
- * @param bg_g   Background green channel.
- * @param bg_b   Background blue channel.
- * @param fg_pk  Pre-packed 0xFF000000|fg, used for the @c a==255 fast path.
- * @param bg_pk  Pre-packed 0xFF000000|bg, used for the @c a==0 fast path.
+ * @param dst   Destination pixels.
+ * @param src   Glyph row in the atlas.
+ * @param n     Pixels to draw.
+ * @param bypp  Bytes per atlas pixel: 1 is the coverage, 4 is RGBA.
+ * @param fg    0xRRGGBB text colour.
+ * @param bg    0xRRGGBB background colour.
  */
 static inline void blend_glyph_row(
-    volatile u32 *dst, const u8 *src, u32 n, u32 bypp, u32 fg_r, u32 fg_g,
-    u32 fg_b, u32 bg_r, u32 bg_g, u32 bg_b, u32 fg_pk, u32 bg_pk
+    volatile u32 *dst, const u8 *src, u32 n, u32 bypp, u32 fg, u32 bg
 )
 {
-  if(!dst || !src)
-    return;
-  if(bypp == 1u) {
-    for(u32 gx = 0; gx < n; gx++) {
-      u32 a = src[gx];
-      if(!a) {
-        dst[gx] = bg_pk;
-        continue;
-      }
-      if(a == ALPHA_OPAQUE) {
-        dst[gx] = fg_pk;
-        continue;
-      }
-      u32 inv = ALPHA_OPAQUE - a;
-      dst[gx] = BGRA_OPAQUE_ALPHA |
-                (((fg_r * a + bg_r * inv + ALPHA_ROUND_BIAS) >> BITS_PER_BYTE)
-                 << BGRA_RED_SHIFT) |
-                (((fg_g * a + bg_g * inv + ALPHA_ROUND_BIAS) >> BITS_PER_BYTE)
-                 << BGRA_GREEN_SHIFT) |
-                ((fg_b * a + bg_b * inv + ALPHA_ROUND_BIAS) >> BITS_PER_BYTE);
-    }
-  } else {
-    for(u32 gx = 0; gx < n; gx++) {
-      const u8 *px = src + (size_t)gx * bypp;
-      u32 a = (bypp == FB_BYTES_PER_PIXEL_32) ? (u32)px[ATLAS_RGBA_ALPHA_BYTE]
-                                              : (u32)px[ATLAS_GRAY_ALPHA_BYTE];
-      if(!a) {
-        dst[gx] = bg_pk;
-        continue;
-      }
-      if(a == ALPHA_OPAQUE) {
-        dst[gx] = fg_pk;
-        continue;
-      }
-      u32 inv = ALPHA_OPAQUE - a;
-      dst[gx] = BGRA_OPAQUE_ALPHA |
-                (((fg_r * a + bg_r * inv + ALPHA_ROUND_BIAS) >> BITS_PER_BYTE)
-                 << BGRA_RED_SHIFT) |
-                (((fg_g * a + bg_g * inv + ALPHA_ROUND_BIAS) >> BITS_PER_BYTE)
-                 << BGRA_GREEN_SHIFT) |
-                ((fg_b * a + bg_b * inv + ALPHA_ROUND_BIAS) >> BITS_PER_BYTE);
-    }
-  }
+  src += (bypp == 4u) ? 3 : 0;
+  for(u32 i = 0; i < n; i++, src += bypp)
+    dst[i] = BGRA_OPAQUE_ALPHA | blend_rgb(fg, bg, *src);
 }
 
 /**
@@ -544,7 +390,7 @@ void scroll_one(void);
  * semantics): rows @c [scroll_top, scroll_bot-1] move to @c [scroll_top+1,
  * scroll_bot], and the top row of the region is blanked with the current
  * SGR background. Cells outside the region are untouched. Used by the
- * @c ESC@c M (RI) handler to satisfy ncurses' line-insert sequence.
+ * @c ESC@c M (RI) handler.
  */
 void scroll_region_down(void);
 
@@ -629,29 +475,23 @@ void flush_batch(void);
  *
  * Wraps at the right margin (scrolls if needed) and either marks the cell
  * dirty (batch mode) or blits it immediately. Skips identical-content writes
- * so editors that repaint unchanged lines don't pound VRAM.
+ * because editors often repaint unchanged lines.
  *
  * @param cp  Unicode codepoint to write.
  */
 void put_cp_at_cursor(u32 cp);
 
 /**
- * @brief Catppuccin Mocha 16-colour foreground palette. Indices match
- * @c SGR @c 30..37. Defined in @c palette.c.
+ * @brief Catppuccin Mocha colours of @c SGR @c 30..37, also used as
+ * backgrounds (@c SGR @c 40..47).
  */
 extern const u32 ansi16_fg[8];
 
 /** @brief Bright foreground palette (@c SGR @c 90..97). See @ref ansi16_fg. */
 extern const u32 ansi16_fg_bright[8];
 
-/** @brief Background palette (@c SGR @c 40..47). See @ref ansi16_fg. */
-extern const u32 ansi16_bg[8];
-
 /**
  * @brief Resolve an xterm 256-colour palette index to a 0xRRGGBB triplet.
- *
- * Used by the SGR extended-colour subform (@c CSI @c 38;5;N or @c 48;5;N).
- * Defined in @c palette.c.
  *
  * @param idx  Palette index 0..255.
  * @return Packed RGB.
@@ -661,8 +501,7 @@ u32 ansi256_to_rgb(unsigned idx);
 /**
  * @brief Parse up to @p maxn decimal parameters from @c esc_buf into @p pv.
  *
- * Defined in @c csi.c; @c sgr.c also consumes it for the @c CSI @c m param
- * list. Empty fields default to 0 so the parser stays xterm-compatible.
+ * Empty parameters are 0, as in xterm.
  *
  * @param pv    Destination buffer.
  * @param maxn  Capacity of @p pv.
@@ -671,15 +510,12 @@ u32 ansi256_to_rgb(unsigned idx);
 int csi_params(int *pv, int maxn);
 
 /**
- * @brief @c CSI @c m - Select Graphic Rendition. Defined in @c sgr.c; called
- * from @c csi.c's @ref handle_csi switch.
+ * @brief @c CSI @c m - Select Graphic Rendition: colours and attributes.
  */
 void csi_sgr(void);
 
 /**
- * @brief @c CSI dispatcher - final-byte switch for a buffered CSI sequence.
- * Defined in @c csi.c; called from @c ansi.c's state machine when @c esc_buf
- * is complete.
+ * @brief Run the @c CSI sequence held in @c esc_buf.
  */
 void handle_csi(void);
 

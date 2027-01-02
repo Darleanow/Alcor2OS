@@ -11,15 +11,9 @@
 #include <alcor2/kstdlib.h>
 #include <alcor2/mm/heap.h>
 #include <alcor2/mm/vmm.h>
+#include <alcor2/proc/signal.h>
 #include <alcor2/types.h>
 #include <kernel/drivers/fb_console/internal.h>
-
-/** @brief Linux SIGWINCH number. */
-#define SIGWINCH 28
-
-/** @brief Wake every process so TUIs re-query @c TIOCGWINSZ after a reflow.
- * Defined in @c proc/signal.c. */
-void proc_signal_broadcast(int signum);
 
 /**
  * @brief Validate @p meta and the user buffers it points at.
@@ -106,7 +100,7 @@ static void compute_grid_dims(
     int new_cell_w, int new_cell_h, int *new_cols, int *new_rows
 )
 {
-  u64 margin_px = (u64)MARGIN_SIDES_COUNT * (u64)FB_CONSOLE_MARGIN;
+  u64 margin_px = 2ull * FB_CONSOLE_MARGIN;
   *new_cols     = (int)((fb_ctx.width - margin_px) / (u64)new_cell_w);
   *new_rows     = (int)((fb_ctx.height - margin_px) / (u64)new_cell_h);
   if(*new_cols < 1)
@@ -216,17 +210,6 @@ static void repaint_and_notify_winsize(int old_cols, int old_rows)
     proc_signal_broadcast(SIGWINCH);
 }
 
-/**
- * @brief Register a userspace glyph atlas and reflow the cell grid to its
- *        cell size.
- *
- * Pipeline: validate descriptor -> mirror user buffers into kernel copies ->
- * reflow the grid if cell geometry changed -> repaint + broadcast
- * @c SIGWINCH.
- *
- * @param meta  Atlas descriptor.
- * @return 0 on success, -1 on any validation or installation failure.
- */
 int fb_console_set_atlas(const fb_console_atlas_t *meta)
 {
   u64 cp_bytes;

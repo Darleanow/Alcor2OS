@@ -7,16 +7,6 @@
 #include <alcor2/types.h>
 #include <kernel/drivers/fb_console/internal.h>
 
-/**
- * @brief Resolve a Unicode codepoint to its slot in the userspace atlas.
- *
- * Goes through @c atlas_fallback when the codepoint is out of range or maps to
- * no glyph. The @c idx sanity check (@c < @c atlas_n_glyphs) guards against a
- * corrupt cp_map leaking through the @ref atlas_meta_is_sane gate.
- *
- * @param cp  Unicode codepoint.
- * @return Atlas glyph slot, or @ref ATLAS_NO_GLYPH when no atlas is active.
- */
 u32 atlas_lookup(u32 cp)
 {
   if(!fb_ctx.atlas_active)
@@ -29,17 +19,6 @@ u32 atlas_lookup(u32 cp)
   return fb_ctx.atlas_fallback;
 }
 
-/**
- * @brief Resolve to the bold or italic sub-atlas slot when SGR asks for one.
- *
- * Bold wins over italic when both are set.
- *
- * @param cp    Unicode codepoint.
- * @param attr  Cell SGR bits; only @ref FB_ATTR_BOLD and @ref FB_ATTR_ITALIC
- *              are consulted.
- * @return Styled slot when available, plain slot when not, @ref ATLAS_NO_GLYPH
- *         on miss.
- */
 u32 atlas_lookup_attr(u32 cp, u16 attr)
 {
   u32 idx = atlas_lookup(cp);
@@ -57,17 +36,6 @@ u32 atlas_lookup_attr(u32 cp, u16 attr)
   return idx;
 }
 
-/**
- * @brief Reject a userspace atlas descriptor whose fields would misbehave
- * inside the renderer.
- *
- * The @c kmalloc and per-codepoint walks in @ref fb_console_set_atlas trust
- * every field of @p meta verbatim once this returns @c true.
- *
- * @param meta  Descriptor copied from userspace.
- * @return @c true if every field fits the @c ATLAS_*_MAX caps and stride is
- *         within @c cell_w * max-bytes-per-pixel.
- */
 bool atlas_meta_is_sane(const fb_console_atlas_t *meta)
 {
   if(meta->cell_w == 0u || meta->cell_h == 0u ||
