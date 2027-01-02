@@ -113,10 +113,7 @@ void scroll_one(void)
   scrollback_shift_grid_up();
   s_pending_scroll++;
   caret_clear_drawn();
-  if(fb_ctx.in_batch) {
-    fb_ctx.batch_r0 = 0;
-    fb_ctx.batch_r1 = fb_ctx.rows - 1;
-  }
+  batch_add_rows(0, fb_ctx.rows - 1);
 }
 
 void scrollback_repaint(void)

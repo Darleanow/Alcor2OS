@@ -101,9 +101,8 @@ static void compute_grid_dims(
     int new_cell_w, int new_cell_h, int *new_cols, int *new_rows
 )
 {
-  u64 margin_px = 2ull * FB_CONSOLE_MARGIN;
-  *new_cols     = (int)((fb_ctx.width - margin_px) / (u64)new_cell_w);
-  *new_rows     = (int)((fb_ctx.height - margin_px) / (u64)new_cell_h);
+  *new_cols = ((int)fb_ctx.width - 2 * FB_CONSOLE_MARGIN) / new_cell_w;
+  *new_rows = ((int)fb_ctx.height - 2 * FB_CONSOLE_MARGIN) / new_cell_h;
   if(*new_cols < 1)
     *new_cols = 1;
   if(*new_rows < 1)
@@ -127,10 +126,11 @@ static bool swap_grid_for_dims(int cols, int rows)
   if(!nc)
     return false;
   for(size_t i = 0; i < total; i++) {
-    nc[i].cp   = ' ';
-    nc[i].fg   = fb_ctx.default_fg;
-    nc[i].bg   = fb_ctx.default_bg;
-    nc[i].attr = 0;
+    nc[i].cp    = ' ';
+    nc[i].fg    = fb_ctx.default_fg;
+    nc[i].bg    = fb_ctx.default_bg;
+    nc[i].attr  = 0;
+    nc[i].dirty = 0;
   }
   if(fb_ctx.cells)
     kfree(fb_ctx.cells);
@@ -186,8 +186,9 @@ static void reflow_grid_for_atlas(const fb_console_atlas_t *meta)
   fb_ctx.margin_y = new_marg_y;
   fb_ctx.cx = fb_ctx.cy = 0;
   fb_ctx.saved_cx = fb_ctx.saved_cy = 0;
+  fb_ctx.scroll_top                 = 0;
+  fb_ctx.scroll_bot                 = new_rows - 1;
   scrollback_alloc_for(new_cols);
-  flush_ci_ensure(new_cols);
   clear_framebuffer_to_default_bg();
 }
 

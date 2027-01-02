@@ -73,7 +73,7 @@ void caret_clear_drawn(void)
   s_drawn_y = -1;
 }
 
-void caret_invalidate_in_batch(void)
+void caret_invalidate(void)
 {
   if(s_drawn_x < 0 || s_drawn_y < 0)
     return;

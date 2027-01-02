@@ -50,5 +50,9 @@ bool atlas_meta_is_sane(const fb_console_atlas_t *meta)
   if(meta->stride_bytes == 0u ||
      meta->stride_bytes > ATLAS_MAX_BYTES_PER_PIXEL * meta->cell_w)
     return false;
-  return true;
+  if((meta->bpp != 8u && meta->bpp != 32u) ||
+     meta->stride_bytes < meta->cell_w * (meta->bpp / 8u))
+    return false;
+  return (u64)meta->n_glyphs * meta->cell_h * meta->stride_bytes <=
+         meta->pixels_size;
 }

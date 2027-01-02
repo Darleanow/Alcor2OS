@@ -81,11 +81,7 @@ static void handle_control(u8 b)
   switch(b) {
   case '\n':
     fb_ctx.cx = 0;
-    fb_ctx.cy++;
-    if(fb_ctx.cy >= fb_ctx.rows) {
-      scroll_one();
-      fb_ctx.cy = fb_ctx.rows - 1;
-    }
+    line_feed();
     return;
   case '\r':
     fb_ctx.cx = 0;
@@ -216,9 +212,9 @@ static void feed_byte_esc(u8 b)
     return;
   }
   if(b == 'M') {
-    if(fb_ctx.cy <= fb_ctx.scroll_top)
-      scroll_region_down();
-    else
+    if(fb_ctx.cy == fb_ctx.scroll_top)
+      move_rows(fb_ctx.scroll_top, fb_ctx.scroll_bot, 1);
+    else if(fb_ctx.cy > 0)
       fb_ctx.cy--;
     fb_ctx.esc_state = ESC_NONE;
     return;

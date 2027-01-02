@@ -13,22 +13,24 @@
 #include <alcor2/types.h>
 #include <kernel/drivers/fb_console/internal.h>
 
+/** @brief Larger parameters are cut to this, far beyond any screen size. */
+#define CSI_PARAM_MAX 9999
+
 int csi_params(int *pv, int maxn)
 {
-  int pn = fb_ctx.esc_len - 1;
-  int np = 0;
-  int i  = 0;
-  while(i < pn && np < maxn) {
-    unsigned acc = 0u;
-    int      dig = 0;
-    while(i < pn && fb_ctx.esc_buf[i] >= '0' && fb_ctx.esc_buf[i] <= '9') {
-      acc = acc * 10u + (unsigned)(fb_ctx.esc_buf[i] - '0');
-      i++;
-      dig++;
-    }
-    pv[np++] = (int)((dig != 0) ? acc : 0u);
-    if(i < pn && fb_ctx.esc_buf[i] == ';')
-      i++;
+  const char *p   = fb_ctx.esc_buf;
+  const char *end = p + fb_ctx.esc_len - 1;
+  int         np  = 0;
+  if(p < end && *p == '?')
+    p++;
+  while(p < end && np < maxn) {
+    int value = 0;
+    for(; p < end && *p >= '0' && *p <= '9'; p++)
+      if(value < CSI_PARAM_MAX)
+        value = value * 10 + (*p - '0');
+    pv[np++] = value < CSI_PARAM_MAX ? value : CSI_PARAM_MAX;
+    if(p < end)
+      p++;
   }
   return np;
 }
@@ -60,25 +62,20 @@ static int csi_param1(void)
  */
 static void erase_rect(int y0, int x0, int y1, int x1)
 {
-  for(int y = y0; y <= y1; y++) {
-    if(y < 0 || y >= fb_ctx.rows)
-      continue;
+  y0 = y0 < 0 ? 0 : y0;
+  x0 = x0 < 0 ? 0 : x0;
+  y1 = y1 >= fb_ctx.rows ? fb_ctx.rows - 1 : y1;
+  x1 = x1 >= fb_ctx.cols ? fb_ctx.cols - 1 : x1;
+  for(int y = y0; y <= y1; y++)
     for(int x = x0; x <= x1; x++) {
-      if(x < 0 || x >= fb_ctx.cols)
-        continue;
       fb_cell_t *c = cell_at(x, y);
-      c->cp        = (u32)' ';
+      c->cp        = ' ';
       c->fg        = fb_ctx.cur_fg;
       c->bg        = fb_ctx.cur_bg;
       c->attr      = 0;
-      if(fb_ctx.in_batch) {
-        c->dirty = 1;
-        batch_add_rows(y, y);
-      } else {
-        blit_cell(x, y);
-      }
+      c->dirty     = 1;
     }
-  }
+  batch_add_rows(y0, y1);
 }
 
 /**
@@ -101,43 +98,6 @@ static void csi_cup(void)
 
 /** @brief Capacity of the DEC private-mode param vector. */
 #define DEC_PM_MAX_PARAMS 4
-
-/** @brief @c esc_buf length minimum for a valid private-mode sequence:
- * @c ? + at least one digit + final byte. Anything shorter is malformed. */
-#define DEC_PM_MIN_LEN 3
-
-/**
- * @brief Parse the DEC private-mode param list out of @c esc_buf.
- *
- * @c esc_buf starts with @c ? followed by semicolon-separated decimals and
- * then the final byte. Skips empty params (one stray @c ; doesn't add a
- * zero), which matches xterm's quiet handling of malformed sequences.
- *
- * @param pv  Destination buffer, sized to @ref DEC_PM_MAX_PARAMS.
- * @return Number of params parsed.
- */
-static int dec_pm_parse_params(int *pv)
-{
-  int np = 0;
-  int i  = 1;
-  while(i < fb_ctx.esc_len - 1 && np < DEC_PM_MAX_PARAMS) {
-    unsigned acc = 0u;
-    int      dig = 0;
-    while(i < fb_ctx.esc_len - 1 && fb_ctx.esc_buf[i] >= '0' &&
-          fb_ctx.esc_buf[i] <= '9') {
-      acc = acc * 10u + (unsigned)(fb_ctx.esc_buf[i] - '0');
-      i++;
-      dig++;
-    }
-    if(dig)
-      pv[np++] = (int)acc;
-    if(i < fb_ctx.esc_len - 1 && fb_ctx.esc_buf[i] == ';')
-      i++;
-    else if(!dig && i < fb_ctx.esc_len - 1)
-      i++;
-  }
-  return np;
-}
 
 /**
  * @brief Apply one parsed DEC private-mode number with set/reset polarity.
@@ -164,10 +124,8 @@ static void dec_pm_apply(int mode, bool on)
  */
 static void csi_dec_private(char cmd)
 {
-  if(fb_ctx.esc_len < DEC_PM_MIN_LEN)
-    return;
   int pv[DEC_PM_MAX_PARAMS];
-  int np = dec_pm_parse_params(pv);
+  int np = csi_params(pv, DEC_PM_MAX_PARAMS);
   for(int k = 0; k < np; k++)
     dec_pm_apply(pv[k], cmd == 'h');
 }
@@ -312,131 +270,45 @@ static void csi_set_scroll_region(void)
   fb_ctx.cy         = 0;
 }
 
-/**
- * @brief Grow the batch row range to cover @c [r0, r1] and mark every cell in
- * those rows dirty.
- *
- * Row copies bypass the per-cell dirty flags. Mark the destination rows
- * so the next @ref flush_batch repaints them.
- */
-static void mark_rows_dirty(int r0, int r1)
+void move_rows(int top, int bot, int n)
 {
-  if(r0 < 0)
-    r0 = 0;
-  if(r1 >= fb_ctx.rows)
-    r1 = fb_ctx.rows - 1;
-  for(int y = r0; y <= r1; y++) {
-    fb_cell_t *row = cell_at(0, y);
-    for(int x = 0; x < fb_ctx.cols; x++)
-      row[x].dirty = 1;
-  }
-  if(fb_ctx.in_batch) {
-    batch_add_rows(r0, r1);
-  }
-}
-
-void scroll_region_down(void)
-{
-  int top = fb_ctx.scroll_top;
-  int bot = fb_ctx.scroll_bot;
-  if(top < 0 || bot >= fb_ctx.rows || top >= bot)
+  int height = bot - top + 1;
+  int shift  = n < 0 ? -n : n;
+  if(top < 0 || bot >= fb_ctx.rows || height <= 0 || shift == 0)
     return;
+  if(shift > height)
+    shift = height;
 
-  for(int y = bot; y > top; y--) {
-    fb_cell_t       *dst = cell_at(0, y);
-    const fb_cell_t *src = cell_at(0, y - 1);
-    kmemcpy(dst, src, (size_t)fb_ctx.cols * sizeof(fb_cell_t));
+  for(int i = 0; i < height - shift; i++) {
+    /* Start from the side that is overwritten last. */
+    int        row = n > 0 ? bot - i : top + i;
+    fb_cell_t *dst = cell_at(0, row);
+    kmemcpy(
+        dst, cell_at(0, n > 0 ? row - shift : row + shift),
+        (size_t)fb_ctx.cols * sizeof(fb_cell_t)
+    );
+    for(int col = 0; col < fb_ctx.cols; col++)
+      dst[col].dirty = 1;
   }
-  erase_rect(top, 0, top, fb_ctx.cols - 1);
-  if(fb_ctx.in_batch) {
-    mark_rows_dirty(top + 1, bot);
-  } else {
-    for(int y = top + 1; y <= bot; y++)
-      for(int x = 0; x < fb_ctx.cols; x++)
-        blit_cell(x, y);
-  }
+  if(n > 0)
+    erase_rect(top, 0, top + shift - 1, fb_ctx.cols - 1);
+  else
+    erase_rect(bot - shift + 1, 0, bot, fb_ctx.cols - 1);
+  batch_add_rows(top, bot);
 }
 
 /**
- * @brief Insert blank lines at the cursor with CSI L (IL).
+ * @brief @c CSI @c L (IL) and @c CSI @c M (DL) - insert or delete lines.
  *
- * Shift rows down within the scrolling region and discard rows that cross
- * the bottom margin. Blank lines use the current background colour. Ignore
- * the command when the cursor is outside the region.
- */
-static void csi_insert_lines(void)
-{
-  int top = fb_ctx.scroll_top;
-  int bot = fb_ctx.scroll_bot;
-  if(fb_ctx.cy < top || fb_ctx.cy > bot)
-    return;
-
-  int n = csi_param1();
-  if(n < 1)
-    return;
-  int max = bot - fb_ctx.cy + 1;
-  if(n > max)
-    n = max;
-
-  /* Shift rows [cy, bot-n] down to [cy+n, bot]. Iterate from bottom up so we
-   * don't overwrite source rows before they have been copied. */
-  for(int y = bot; y >= fb_ctx.cy + n; y--) {
-    fb_cell_t       *dst = cell_at(0, y);
-    const fb_cell_t *src = cell_at(0, y - n);
-    kmemcpy(dst, src, (size_t)fb_ctx.cols * sizeof(fb_cell_t));
-  }
-  /* Blank the n rows the insert opened up at the cursor. erase_rect already
-   * grows batch_r0/r1 for the cleared cells. */
-  erase_rect(fb_ctx.cy, 0, fb_ctx.cy + n - 1, fb_ctx.cols - 1);
-  /* The shifted rows changed too: in batch mode mark them dirty so the next
-   * flush_batch repaints them; otherwise blit the moved cells right now. */
-  if(fb_ctx.in_batch) {
-    mark_rows_dirty(fb_ctx.cy + n, bot);
-  } else {
-    for(int y = fb_ctx.cy + n; y <= bot; y++)
-      for(int x = 0; x < fb_ctx.cols; x++)
-        blit_cell(x, y);
-  }
-}
-
-/**
- * @brief Delete lines at the cursor with CSI M (DL).
+ * The lines below the cursor move inside the scrolling region. Nothing happens
+ * when the cursor is outside of it.
  *
- * Shift the remaining rows up and fill the space at the bottom margin with
- * the current background colour. Ignore the command outside the region.
+ * @param direction  1 to insert, -1 to delete.
  */
-static void csi_delete_lines(void)
+static void csi_move_lines(int direction)
 {
-  int top = fb_ctx.scroll_top;
-  int bot = fb_ctx.scroll_bot;
-  if(fb_ctx.cy < top || fb_ctx.cy > bot)
-    return;
-
-  int n = csi_param1();
-  if(n < 1)
-    return;
-  int max = bot - fb_ctx.cy + 1;
-  if(n > max)
-    n = max;
-
-  /* Shift rows [cy+n, bot] up to [cy, bot-n]. Top-down iteration is safe
-   * here since src is always below dst. */
-  for(int y = fb_ctx.cy; y <= bot - n; y++) {
-    fb_cell_t       *dst = cell_at(0, y);
-    const fb_cell_t *src = cell_at(0, y + n);
-    kmemcpy(dst, src, (size_t)fb_ctx.cols * sizeof(fb_cell_t));
-  }
-  /* Blank the n rows that the delete vacated at the bottom of the region. */
-  erase_rect(bot - n + 1, 0, bot, fb_ctx.cols - 1);
-  /* The shifted rows changed too: in batch mode mark them dirty so the next
-   * flush_batch repaints them; otherwise blit the moved cells right now. */
-  if(fb_ctx.in_batch) {
-    mark_rows_dirty(fb_ctx.cy, bot - n);
-  } else {
-    for(int y = fb_ctx.cy; y <= bot - n; y++)
-      for(int x = 0; x < fb_ctx.cols; x++)
-        blit_cell(x, y);
-  }
+  if(fb_ctx.cy >= fb_ctx.scroll_top && fb_ctx.cy <= fb_ctx.scroll_bot)
+    move_rows(fb_ctx.cy, fb_ctx.scroll_bot, direction * csi_param1());
 }
 
 /**
@@ -473,9 +345,9 @@ void handle_csi(void)
     return;
   char cmd = fb_ctx.esc_buf[fb_ctx.esc_len - 1];
 
-  if((cmd == 'h' || cmd == 'l') && fb_ctx.esc_len >= 2 &&
-     fb_ctx.esc_buf[0] == '?') {
-    csi_dec_private(cmd);
+  if(fb_ctx.esc_buf[0] == '?') {
+    if(cmd == 'h' || cmd == 'l')
+      csi_dec_private(cmd);
     return;
   }
 
@@ -501,10 +373,10 @@ void handle_csi(void)
     csi_erase_line();
     break;
   case 'L':
-    csi_insert_lines();
+    csi_move_lines(1);
     break;
   case 'M':
-    csi_delete_lines();
+    csi_move_lines(-1);
     break;
   case 'X':
     csi_erase_chars();

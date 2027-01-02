@@ -187,12 +187,8 @@ typedef struct
   /* fb yielded to a userspace mmap-er (e.g. doom). */
   bool yielded;
 
-  /* Batch-blit mode: when true, put_cp_at_cursor/erase_rect mark cell
-   * dirty rather than blitting immediately. flush_batch() drains them.
-   * batch_r0..batch_r1 track the inclusive dirty row range so flush_batch
-   * can skip the full 80x25 scan when only a few rows changed. */
-  bool in_batch;
-  int  batch_r0, batch_r1;
+  /* First and last row with dirty cells. */
+  int batch_r0, batch_r1;
 
   /* Userspace-submitted glyph atlas; bitmap font is the fallback. */
   bool atlas_active;
@@ -376,7 +372,7 @@ void caret_clear_drawn(void);
  * @brief Mark the cell currently under the caret dirty for the next
  * @ref flush_batch and forget the tracker.
  */
-void caret_invalidate_in_batch(void);
+void caret_invalidate(void);
 
 /**
  * @brief Move the top row off the grid into the scrollback ring and shift
@@ -386,13 +382,13 @@ void caret_invalidate_in_batch(void);
 void scroll_one(void);
 
 /**
- * @brief Scroll the current DECSTBM region down by one row (reverse-index
- * semantics): rows @c [scroll_top, scroll_bot-1] move to @c [scroll_top+1,
- * scroll_bot], and the top row of the region is blanked with the current
- * SGR background. Cells outside the region are untouched. Used by the
- * @c ESC@c M (RI) handler.
+ * @brief Move rows @p top to @p bot by @p n, down when positive, and blank the
+ * ones it uncovers. The rows that leave the range are lost.
  */
-void scroll_region_down(void);
+void move_rows(int top, int bot, int n);
+
+/** @brief Move the cursor down, or scroll its region when it is at the end. */
+void line_feed(void);
 
 /**
  * @brief Repaint the visible grid from the scrollback ring blended with the
@@ -453,29 +449,16 @@ void mouse_cursor_render(void);
 void mouse_cursor_drop(void);
 
 /**
- * @brief Grow the per-row scratch used by @ref flush_batch to at least
- * @p cols entries. Called on grid init and whenever a SET_ATLAS reflow
- * widens the grid.
- *
- * @param cols  Minimum capacity in cells.
- */
-void flush_ci_ensure(int cols);
-
-/**
  * @brief Repaint every dirty cell in the [@c batch_r0, @c batch_r1] row range
- * in one VRAM pass, then clear their @c dirty bits.
- *
- * The fast 32-bpp path resolves atlas glyphs once per cell into the scratch,
- * then walks scanline-by-scanline; the slow path falls back to @ref blit_cell.
+ * and clear their @c dirty bits.
  */
 void flush_batch(void);
 
 /**
  * @brief Write one Unicode codepoint at the cell cursor and advance.
  *
- * Wraps at the right margin (scrolls if needed) and either marks the cell
- * dirty (batch mode) or blits it immediately. Skips identical-content writes
- * because editors often repaint unchanged lines.
+ * Wraps at the right margin and marks the cell dirty. Skips identical-content
+ * writes because editors often repaint unchanged lines.
  *
  * @param cp  Unicode codepoint to write.
  */

@@ -5,7 +5,7 @@
  *
  * caret.c owns the s_drawn_x/s_drawn_y tracker and exposes four functions:
  * caret_erase, caret_paint, caret_refresh, caret_clear_drawn, and
- * caret_invalidate_in_batch. cell.c provides atlas_pixel_stride,
+ * caret_invalidate. cell.c provides atlas_pixel_stride,
  * atlas_blit_width/height, and blit_cell_data / blit_cell - all of which
  * branch on fb_ctx state that can be set up without real hardware.
  */
@@ -72,10 +72,6 @@ void scrollback_drop_pending(void) {}
 void mouse_cursor_invalidate_for_scroll(void) {}
 void mouse_cursor_render(void) {}
 void mouse_cursor_drop(void) {}
-void flush_ci_ensure(int c)
-{
-  (void)c;
-}
 void flush_batch(void) {}
 void put_cp_at_cursor(u32 cp)
 {
@@ -202,17 +198,17 @@ static void caret_refresh_erase_then_paint(void **state)
   assert_true(g_pixel_count >= after_first_paint);
 }
 
-static void caret_invalidate_in_batch_no_drawn_noop(void **state)
+static void caret_invalidate_no_drawn_noop(void **state)
 {
   (void)state;
   fb_ctx.batch_r0 = 99;
   fb_ctx.batch_r1 = 0;
-  caret_invalidate_in_batch();
+  caret_invalidate();
   /* No drawn position -> batch range unchanged */
   assert_int_equal(fb_ctx.batch_r0, 99);
 }
 
-static void caret_invalidate_in_batch_marks_dirty(void **state)
+static void caret_invalidate_marks_dirty(void **state)
 {
   (void)state;
   fb_ctx.cx       = 2;
@@ -221,7 +217,7 @@ static void caret_invalidate_in_batch_marks_dirty(void **state)
   fb_ctx.batch_r1 = 0;
   caret_paint(); /* record drawn position */
   g_pixel_count = 0;
-  caret_invalidate_in_batch();
+  caret_invalidate();
   /* The cell must now be dirty */
   assert_true(g_cells[1 * COLS + 2].dirty);
 }
@@ -596,9 +592,9 @@ int main(void)
       cmocka_unit_test_setup(caret_paint_restores_cell_colors, setup),
       /* caret_refresh */
       cmocka_unit_test_setup(caret_refresh_erase_then_paint, setup),
-      /* caret_invalidate_in_batch */
-      cmocka_unit_test_setup(caret_invalidate_in_batch_no_drawn_noop, setup),
-      cmocka_unit_test_setup(caret_invalidate_in_batch_marks_dirty, setup),
+      /* caret_invalidate */
+      cmocka_unit_test_setup(caret_invalidate_no_drawn_noop, setup),
+      cmocka_unit_test_setup(caret_invalidate_marks_dirty, setup),
       /* blit_cell_data */
       cmocka_unit_test_setup(blit_cell_data_reverse_swaps_colors, setup),
       cmocka_unit_test_setup(blit_cell_data_no_base_skips_underline, setup),

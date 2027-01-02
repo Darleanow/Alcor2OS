@@ -85,7 +85,6 @@ bool fb_console_init(void *fb, u64 width, u64 height, u64 pitch, u16 bpp)
   if(!fb_console_alloc_grid())
     return false;
   scrollback_alloc_for(fb_ctx.cols);
-  flush_ci_ensure(fb_ctx.cols);
   return true;
 }
 
@@ -96,8 +95,7 @@ void fb_console_write_begin(void)
   scrollback_exit();
   fb_ctx.batch_r0 = fb_ctx.rows;
   fb_ctx.batch_r1 = -1;
-  caret_invalidate_in_batch();
-  fb_ctx.in_batch = true;
+  caret_invalidate();
 }
 
 void fb_console_write_raw(const void *buf, size_t len)
@@ -113,7 +111,6 @@ void fb_console_write_end(void)
 {
   if(fb_ctx.yielded || !fb_ctx.cells)
     return;
-  fb_ctx.in_batch = false;
   flush_pending_scroll();
   flush_batch();
   fb_ctx.blink_ticks = FB_BLINK_PERIOD_TICKS;
