@@ -10,36 +10,6 @@ the first user process.
 
 ---
 
-## Table of contents
-
-1. [Quick tour](#quick-tour)
-2. [Language reference](#language-reference)
-   - [Comments and whitespace](#comments-and-whitespace)
-   - [Words, quoting, escapes](#words-quoting-escapes)
-   - [Commands and arguments](#commands-and-arguments)
-   - [Variables and expansion](#variables-and-expansion)
-   - [Command substitution](#command-substitution)
-   - [Pipes](#pipes)
-   - [Redirections](#redirections)
-   - [Here-strings and heredocs](#here-strings-and-heredocs)
-   - [Logical operators and sequencing](#logical-operators-and-sequencing)
-   - [Control flow: `if` / `else`](#control-flow-if--else)
-   - [Control flow: `while`](#control-flow-while)
-   - [Control flow: `for`](#control-flow-for)
-   - [Functions](#functions)
-   - [`cmd!` fail-fast sugar](#cmd-fail-fast-sugar)
-   - [Multi-line input](#multi-line-input)
-3. [Builtins](#builtins)
-4. [Lexer rules](#lexer-rules)
-5. [Formal grammar](#formal-grammar)
-6. [Architecture](#architecture)
-7. [Implementation notes](#implementation-notes)
-8. [Differences from bash](#differences-from-bash)
-9. [Known limitations](#known-limitations)
-10. [Future work](#future-work)
-
----
-
 ## Quick tour
 
 ```sh
@@ -89,18 +59,15 @@ cd! /nope    # if it fails, the shell exits with that status
 
 ### Words, quoting, escapes
 
-Three word forms:
+| Form       | `$`   | `{name}` | `\` escapes             |
+| ---------- | ----- | -------- | ----------------------- |
+| `bare`     | yes   | no       | any character           |
+| `'single'` | no    | no       | nothing                 |
+| `"double"` | yes   | yes      | `"`, `\` and `$` only   |
 
-| Form              | Expansion       | Notes                                |
-| ----------------- | --------------- | ------------------------------------ |
-| `bare`            | `$`-syntax      | Splits on whitespace and metachars   |
-| `'single'`        | None (literal)  | Backslashes are literal; no `$`      |
-| `"double"`        | `$`- and `{}`-  | `\"`, `\\`, `\$` escape; others literal |
-
-Inside a bareword, `\<char>` escapes the next character (so `\$` keeps a
-literal `$`). The lexer also slurps `${VAR}` and `$(cmd)` into the
-surrounding bareword so structural `{` / `(` don't split the token - see
-[Lexer rules](#lexer-rules).
+Forms that touch each other are one word: `a'b c'"$d"`. A word ends at a space
+or at one of `| & ; < > ( ) { }`. A `#` at the start of a word is a comment, in
+the middle of one it is a character like the others.
 
 ### Commands and arguments
 
@@ -147,7 +114,7 @@ let user $(whoami)
 ```
 
 `$(cmd)` runs `cmd` in a forked subshell with stdout captured; the
-captured bytes (with one trailing newline trimmed) replace the
+captured bytes (without the newlines at their end) replace the
 substitution. `cmd` is itself parsed by vega - pipes, control flow, etc.
 all work inside.
 
@@ -169,9 +136,6 @@ stage's stdin/stdout is wired to the adjacent pipe ends; per-stage
 redirections override the pipeline plumbing on the affected fd (matching
 bash). Pipeline exit status is the **last stage's** status - there is no
 `pipefail` mode.
-
-Stage cap: `MAX_PIPE_STAGES = 16`. Beyond that, vega reports
-`vega: pipeline too long` and returns 1.
 
 Builtins inside a pipeline run in a forked subshell, so e.g. `cd /tmp | cat`
 does not change the parent shell's directory.
@@ -218,13 +182,9 @@ second line
 EOF
 ```
 
-The delimiter must be unquoted and appear on a line by itself with no
-leading or trailing whitespace. Variable expansion runs over the body
-(unlike bash, which only expands when the delimiter is unquoted vs. quoted
-- vega always expands).
-
-Both forms cap at the kernel pipe-buffer size (~4 KB). Larger payloads are
-silently truncated.
+The delimiter is alone on its line. `$` and `{name}` are replaced in the text,
+unless the delimiter has quotes: `<< 'EOF'`. The rest of the line is still part
+of the command: `cat << EOF | wc -l`.
 
 ### Logical operators and sequencing
 
@@ -290,19 +250,15 @@ fn pair(a b) {
 pair foo bar          # -> foo and bar
 ```
 
-Function definitions are registered into a global table at execution
-time; the body steals ownership from the AST (see
-[Implementation notes](#implementation-notes)). Calls bind positional
-args (`argv[1..]`) into named parameters via `expand_setvar`. **There is
-no local scope** - args clobber globals of the same name. Missing args
+A function exists once its definition has run. Calls bind the arguments to
+the named parameters. **There is no local scope** - args clobber globals of the same name. Missing args
 bind to the empty string; extra args are ignored.
 
 Functions can call other functions (and themselves), use builtins, run
 external commands, redirect, pipe, etc. Status is the body's last
 command's status. There is no explicit `return` keyword.
 
-Function table cap: `MAX_FUNCTIONS = 16`. Re-defining replaces the
-previous body.
+Defining a function again replaces it.
 
 ### `cmd!` fail-fast sugar
 
@@ -324,24 +280,13 @@ child, not the parent shell).
 
 ### Multi-line input
 
-The REPL reads lines until the input forms a complete statement. "Complete"
-means: no open quote, balanced braces, no pending heredoc body. While
-incomplete, vega prints the continuation prompt `> ` and keeps reading.
+The shell reads lines until they are a complete statement: no open quote,
+`{` or `$(`, and no heredoc without its end. Until then the prompt is `»`.
 
-```sh
-alcor2:/$ if pwd {
-> echo a
-> echo b
-> }
-```
+### Syntax errors
 
-A stray `}` is treated as complete (negative brace depth doesn't wedge the
-REPL); the parser then surfaces a `syntax error`. Pasting an entire
-multi-line block in one go also works - the completeness check runs after
-each newline.
-
-Heredocs use the same loop: after `<< DELIM`, the walker stays in
-"collecting body" mode until a line equals `DELIM`.
+Nothing of the script runs, and the status is 2. Errors are printed on the
+error output.
 
 ---
 
@@ -355,8 +300,6 @@ Heredocs use the same loop: after `<< DELIM`, the walker stays in
 | `exit`    | `exit`                            | Exit the shell (status 0)                 |
 | `cd`      | `cd <path>`                       | Change directory; status is `chdir(2)`'s  |
 | `pwd`     | `pwd`                             | Print the current working directory       |
-| `kbd`     | `kbd us\|fr`                      | Switch the keyboard layout (PS/2)         |
-| `let`     | `let <name> <value>`              | Set a shell variable                      |
 
 Builtins run in the shell process for standalone invocation (so `cd` can
 mutate parent state); inside a pipeline they run in a forked subshell.
@@ -369,189 +312,47 @@ command's status. There is no `unset` for variables - `let var ""` blanks.
 
 ---
 
-## Lexer rules
-
-The lexer (lexer.c) is a hand-written character-driven scanner.
-Token kinds: `EOF`, `WORD`, `STRING`, `PIPE`, `AND`, `OR`, `SEMI`,
-`REDIR_OUT`, `REDIR_APPEND`, `REDIR_IN`, `HEREDOC`, `HERESTRING`, `LBRACE`,
-`RBRACE`, `LPAREN`, `RPAREN`.
-
-**Word delimiters** (terminate a bareword): `\0`, space, tab, newline,
-`|`, `&`, `;`, `>`, `<`, `(`, `)`, `{`, `}`, `"`, `'`. Note: `,` is **not**
-a delimiter, so `for` arg lists are space-separated, not comma-separated.
-
-**Newlines** outside quotes lex as `TOK_SEMI`. Inside double or single
-quotes, newlines are part of the string (preserved verbatim).
-
-**Bareword escape**: `\<char>` includes `<char>` literally (the backslash
-is dropped).
-
-**Double-quote escapes**: only `\"`, `\\`, and `\$` are escapes. Other
-backslash sequences include the backslash literally.
-
-**Single-quote**: completely literal, no escapes (so `'\\'` is two
-backslashes).
-
-**`${...}` and `$(...)`**: the lexer slurps these into the surrounding
-bareword so the parser sees the whole thing as one `TOK_WORD`. This works
-inside barewords; inside double-quoted strings, expansion happens at
-`expand_word` time on the string contents.
-
-**`<<<`**: emitted as a single `TOK_HERESTRING`.
-
-**`<<`**: emitted as `TOK_HEREDOC`. The lexer doesn't read the body; the
-parser asks for it via `lex_read_heredoc_body(L, delim)` after consuming
-the delimiter word. That helper skips the rest of the current line, then
-collects subsequent lines until one matches `delim` exactly.
-
----
-
-## Formal grammar
+## Grammar
 
 ```
-script     := list EOF
-list       := and_or (SEMI and_or)*       -- newlines lex as SEMI too
-and_or     := pipeline ((AND | OR) pipeline)*
-pipeline   := unit (PIPE unit)*
-unit       := if_stmt | while_stmt | for_stmt | fn_stmt | simple_command
-if_stmt    := 'if' and_or '{' list '}' ('else' (if_stmt | '{' list '}'))?
-while_stmt := 'while' and_or '{' list '}'
-for_stmt   := 'for' WORD 'in' (WORD | STRING)* '{' list '}'
-fn_stmt    := 'fn' WORD '(' WORD* ')' '{' list '}'
-simple_command := (word_or_redir)+
-word_or_redir  := WORD | STRING
-                | (REDIR_OUT | REDIR_APPEND | REDIR_IN | HERESTRING) WORD
-                | HEREDOC WORD            -- consumes lines after the
-                                          -- current as the body
+list     := and_or? ((';' | newline) and_or?)*
+and_or   := pipeline (('&&' | '||') pipeline)*
+pipeline := unit ('|' unit)*
+unit     := if | while | for | fn | let | command
+if       := 'if' and_or block ('else' (if | block))?
+while    := 'while' and_or block
+for      := 'for' name 'in' word* block
+fn       := 'fn' name '(' name* ')' block
+let      := 'let' name word
+block    := '{' list '}'
+command  := (word | redirection)+
 ```
 
-`if`/`else`/`while`/`for`/`fn`/`in` are reserved only at command
-position (first token of a unit, or right after an `if` body's closing
-brace). Elsewhere they are ordinary identifiers; `echo while` prints
-`while`.
+The keywords are ordinary words anywhere else: `echo while` prints `while`.
 
 ---
 
 ## Architecture
 
 ```
-user/core/vega/       the language: text -> AST
-  lexer.c             tokenizer
-  parse.c             recursive-descent parser
-  ast.c               AST node lifecycle
-user/sdk/vega/        the runtime: runs the AST
-  vega.c              int vega_run(line) - parse, exec, free
-  exec.c              AST walker: dispatch, fork/exec, plumbing
-  expand.c            $-syntax and brace interpolation
-  fntab.c             user-defined function table
+user/core/vega/       the language: text -> syntax tree
+  lexer.c             tokens
+  parse.c             recursive descent parser
+  ast.c               life of the tree
+user/sdk/vega/        the runtime
+  vega.c              entry points
+  exec.c              commands, pipes, functions
+  expand.c            variables, quotes and $ in the words
 user/apps/shell/      the interactive shell
-  main.c              REPL: read_complete_statement -> vega_run
-  platform/           builtins, line editing, history, completion, prompt
-user/apps/vega/       runs Vega scripts without the shell
+user/apps/vega/       runs scripts without the shell
 ```
 
-`vega_run` is used both by the REPL and by `$(...)` substitution. The
-programs give the runtime their builtins through `vega_host`.
+The words stay in the tree as they are written, with their quotes. `expand.c`
+gives their value each time that a node runs, so the tree never changes and
+loops can run it again.
 
-### Compilation flow
-
-```text
-input string -> lex (lexer.c) -> tokens
-             -> parse (parse.c) -> AST
-             -> vega_exec (exec.c) -> status
-             -> ast_free (ast.c)
-```
-
-The AST owns its strings (heap-allocated). The runtime treats AST nodes
-as **immutable** - see [Implementation notes](#implementation-notes).
-
----
-
-## Implementation notes
-
-### AST is immutable during execution
-
-Loop bodies (`while`, `for`, function calls) re-execute the same AST
-node tree each iteration. Earlier versions of `expand_cmd` mutated the
-AST in place by freeing the source argv strings and replacing them with
-expanded ones - which broke loops, because the second iteration would
-"expand" the already-expanded text. The fix (`build_expanded_argv`)
-allocates a fresh argv array per call and frees it after the command
-returns. Redir target expansion was likewise moved into
-`apply_one_redir` so each apply sees fresh `$var` values.
-
-**Rule for contributors:** never write into AST node fields from runtime
-code. Allocate side buffers if you need mutated copies.
-
-### Function-table ownership
-
-`fntab_set` takes ownership of a function's name, arg-names array, and
-body AST. `vega_exec` of `AST_FN` calls `fntab_set` and then NULLs out
-the AST node's fn fields so subsequent `ast_free` doesn't double-free.
-
-Nested-function quirk: an `AST_FN` defined inside another function's
-body is part of that body's tree, which lives in the function table.
-The first call of the outer function "executes" the inner `AST_FN`,
-stealing its body. Subsequent outer calls see body=NULL and skip
-re-registration. Net effect: nested functions register on the first
-call of their enclosing scope and stay registered. This is intentional;
-disallow / deep-copy if a real local-scope semantics is added.
-
-### Pipe-input plumbing for `<<<` and `<<`
-
-Both `apply_pipe_input` (exec.c). The function creates a pipe,
-writes the body content to the write end, closes the write end, and
-`dup2`s the read end onto fd 0. Here-strings get an implicit trailing
-newline appended to match bash; heredocs already include the newline
-of their last body line.
-
-The pipe buffer is the kernel's `PIPE_BUF_SIZE` (~4 KB on Alcor2). Larger
-payloads need a tempfile; not yet implemented.
-
-### Multi-line completeness walker
-
-`is_input_complete` (main.c) is a forward-only walker tracking
-`in_squote`, `in_dquote`, `brace_depth`, plus a small heredoc state
-machine (`want_delim` / `in_hd_body`). When `<<` (not `<<<`) is seen
-outside quotes, it captures the next non-whitespace word as the
-delimiter and from the next newline onward watches for an exact-match
-line. Until that line is seen, the walker reports incomplete.
-
-`<<<` is detected and skipped wholesale (`p += 2`) so the trailing two
-`<`s aren't re-interpreted as `<<`.
-
-### Stdio fallback in builtin redirection
-
-`run_builtin_redirected` saves fds 0/1 with `dup` before applying the
-redirs. If `dup` returns -1, that means the shell is using the kernel's
-fd-0/1-not-installed fallback path (no per-process stdio fd ever
-opened). After the builtin runs, vega `dup2`s the saved fd back, or
-just `close`s if `dup` had failed (drops back to fallback).
-
-### Why `vfs_install_fd` starts at fd 3
-
-Pre-fix: a freshly opened pipe could land on fd 0 or 1 in a shell that
-hadn't explicitly opened stdio. Then `dup2(pipe_write, 1)` was a no-op
-and the subsequent `close(1)` dropped the pipe end. Kernel-side fix:
-`vfs_install_fd` now starts allocating at fd 3, leaving 0/1/2 alone.
-
-### FS_BASE / GS_BASE clobber
-
-In long mode, loading a selector into `%fs` or `%gs` overwrites the
-corresponding `*_BASE` MSR with the GDT entry's base (zero for user
-data) - wiping musl's TLS pointer. The `proc_enter_first_time` and
-`proc_fork_child_entry` asm stubs no longer load `fs`/`gs` selectors.
-Pre-fix this surfaced as `__post_Fork` NULL-derefing on `%fs:0x0`
-inside `ls`.
-
-### Pipe busy-wait must yield
-
-Kernel `pipe_read_obj` / `pipe_write_obj` poll-wait when the pipe is
-empty/full. They explicitly call `proc_schedule()` rather than relying
-on timer preemption - syscall context has interrupts masked, so without
-an explicit yield the polling process spins forever and the writer
-never runs (matters for `$(cmd)` substitution which has the shell
-itself reading a pipe).
+A program that runs scripts gives its own builtins with `vega_init()`. The tests
+are in `tests/unit/test_vega.c`.
 
 ---
 
@@ -581,61 +382,9 @@ itself reading a pipe).
 
 ## Known limitations
 
-- **No `true` / `false` builtins** - use `pwd` (returns 0) or
-  `cd /nonexistent` (returns !=0).
-- **No stderr redirection** (`2>`, `2>&1`).
-- **No background jobs** (`&`).
-- **No pipefail** - pipeline status is the last stage's only.
-- **No field splitting** - `$var` and `$(cmd)` always produce one argv
-  entry. To split, you'd need actual word-splitting at expand time.
-- **No local-variable scope** - function args clobber globals of the same
-  name.
-- **No `return` / `break` / `continue`** keywords.
-- **No `unset`** - set a variable to `""` to blank it.
-- **No quoted heredoc delimiters** - `<< 'EOF'` isn't supported; bodies
-  always undergo expansion.
-- **Heredoc / here-string body cap ~4 KB** (kernel pipe-buffer size).
-- **Pipeline length cap** `MAX_PIPE_STAGES = 16`.
-- **Function table cap** `MAX_FUNCTIONS = 16`.
-- **Heredoc delimiter cap** `MAX_HEREDOC_DELIM = 64` chars.
-- **`fail-fast (cmd!)` does not propagate through pipelines** - only
-  triggers in simple-command position.
-- **No history / line editing** beyond Backspace and Ctrl-L (clear).
-- **Stdio uses a kernel fallback path** when the shell hasn't explicitly
-  opened fds 0/1/2; some interactions with redir-save/restore depend on
-  this (see `run_builtin_redirected`).
-- **`exit`** in `fork+exec` model: `cmd_exit()` calls `exit(0)`. Fine at
-  the top level; if it ever runs in a forked subshell (e.g. a future
-  `(...)` group), revisit.
-- **Builtins inside `$(...)`** run in the substitution's child - variables
-  / function definitions made there don't propagate back. So
-  `let x $(let y hi; echo $y)` works (`x = "hi"`), but
-  `$(let y hi)` followed by `echo $y` does not see `y`.
-
----
-
-## Future work
-
-Roughly ordered by impact:
-
-- **stderr redirection** (`2>`, `2>&1`) - needs kernel `dup2` in user
-  with `2` as a target, plus parser/lexer support.
-- **`return` keyword** for early exit from functions (with a status).
-- **`break` / `continue`** for `while` / `for`.
-- **Local-variable scope** for function bodies - would unlock
-  recursion-friendly patterns and make nested `let` safe.
-- **Quoted heredoc delimiters** (`<< 'EOF'` to disable expansion in body).
-- **Comma-separated function args** - needs `,` as a lexer delimiter
-  (would also let later phases support `for x, y in ...`).
-- **Field splitting on substitutions** - bash `IFS` semantics.
-- **Background jobs** (`&`), `wait`, `jobs`.
-- **`set -o pipefail`** and other shell options.
-- **History + line editing** (arrow keys, Ctrl-R search).
-- **Globbing** (`*`, `?`, `[...]`).
-- **`trap`** - register handlers for signals (needs kernel SIGINT first).
-- **Subshell groups** `(...)` and brace groups `{...}` as expressions.
-- **Arithmetic** - `$((a+b))` or a `let` expression form.
-
-The pipe-buffer cap is the most likely real-world ceiling to hit; a
-tempfile-based fallback for `<<<` and `<<` would lift it without major
-work.
+- No redirection of the error output (`2>`), no background jobs (`&`).
+- No `return`, `break`, `continue`, `unset` or arithmetic.
+- No local variables: the parameters of a function are global.
+- No globbing, and no splitting: `$var` is always one argument.
+- A redirection is for one command, not for a block.
+- `cmd!` in a pipeline only ends its own stage.

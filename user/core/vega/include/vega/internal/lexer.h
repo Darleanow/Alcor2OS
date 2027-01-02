@@ -1,81 +1,67 @@
 /**
  * @file vega/internal/lexer.h
- * @brief vega tokenizer.
- *
- * Splits a line of input into tokens.
+ * @brief Splits a script into tokens.
  */
 
 #ifndef VEGA_LEXER_H
 #define VEGA_LEXER_H
 
-#include <stddef.h>
-
-#include <vega/ast.h>
+#include <vega/parse.h>
 
 typedef enum
 {
-  TOK_EOF = 0,
-  TOK_WORD,         /* bareword or single-quoted literal */
-  TOK_STRING,       /* double-quoted, expanded at run time */
-  TOK_PIPE,         /* |  */
-  TOK_AND,          /* && */
-  TOK_OR,           /* || */
-  TOK_SEMI,         /* ;  */
-  TOK_REDIR_OUT,    /* >  */
-  TOK_REDIR_APPEND, /* >> */
-  TOK_REDIR_IN,     /* <  */
-  TOK_HEREDOC,      /* << */
-  TOK_HERESTRING,   /* <<< */
-  TOK_LBRACE,       /* {  */
-  TOK_RBRACE,       /* }  */
-  TOK_LPAREN,       /* (  */
-  TOK_RPAREN,       /* )  */
+  TOK_EOF,
+  TOK_WORD,
+  TOK_PIPE,
+  TOK_AND,
+  TOK_OR,
+  TOK_SEMI, /* or a newline */
+  TOK_REDIR_OUT,
+  TOK_REDIR_APPEND,
+  TOK_REDIR_IN,
+  TOK_HEREDOC,
+  TOK_HERESTRING,
+  TOK_LBRACE,
+  TOK_RBRACE,
+  TOK_LPAREN,
+  TOK_RPAREN
 } tok_kind_t;
 
-/**
- * @brief One lexed token. @c text is heap-allocated for WORD/STRING and must
- * be freed by the consumer; for operator tokens it is NULL.
- */
 typedef struct
 {
-  tok_kind_t kind;
-  char      *text;
-} tok_t;
-
-typedef struct
-{
-  const char *cur;    /* read pointer into the source */
-  tok_t       peeked; /* one-token lookahead */
-  int         has_peek;
-  int         error; /* set by the lexer on malformed input */
+  tok_kind_t    kind;          /* current token */
+  char         *word;          /* its text for a TOK_WORD, with the quotes */
+  const char   *cur;           /* what follows it */
+  const char   *after_heredoc; /* where the next line is, if not just below */
+  parse_error_t error;
 } lexer_t;
 
-/** @brief Initialise a lexer over the given line. The line is not modified. */
-void lex_init(lexer_t *L, const char *src);
+/** @brief Start with the first token. */
+void lex_init(lexer_t *lex, const char *script);
 
-/** @brief Consume and return the next token. */
-tok_t lex_next(lexer_t *L);
+/** @brief Go to the next token. After an error there are only TOK_EOF. */
+void lex_next(lexer_t *lex);
 
-/** @brief Peek at the next token without consuming. */
-tok_t lex_peek(lexer_t *L);
+/** @brief Take the text of the current word, and go to the next token. */
+char *lex_take_word(lexer_t *lex);
 
-/** @brief Free a token's heap storage if any. */
-void lex_token_free(tok_t *t);
+/** @brief Take the lines below the current one, up to @p end.
+ * @return NULL if the script ends before. */
+char *lex_take_heredoc(lexer_t *lex, const char *end);
 
-/** @brief Human-readable name for a token kind (for error messages). */
-const char *tok_name(tok_kind_t k);
+/** @brief Keep the first error. */
+__attribute__((format(printf, 3, 4))) void
+    lex_fail(lexer_t *lex, bool incomplete, const char *format, ...);
+
+/** @brief Text of an operator. */
+const char *lex_token_name(tok_kind_t kind);
 
 /**
- * @brief Consume a heredoc body from the lexer's stream. Skips the rest of the
- * current line (up to and including the next '\n'), then collects subsequent
- * lines as the body until a line whose content equals @p delim (with no
- * surrounding whitespace) is encountered. The lexer cursor is advanced past
- * the closing delimiter line.
+ * @brief Skip a character of a word, or what goes together: an escape, quotes,
+ * ${...}, $(...).
  *
- * @return Heap-allocated body string (NUL-terminated). Empty body returns "".
- *         NULL on allocation failure or if EOF is reached before the
- *         delimiter (in which case L->error is set).
+ * @return NULL if the end is missing.
  */
-char *lex_read_heredoc_body(lexer_t *L, const char *delim);
+const char *lex_skip(const char *p);
 
 #endif /* VEGA_LEXER_H */

@@ -1,453 +1,182 @@
 /**
  * @file core/vega/lexer.c
- * @brief vega tokenizer implementation.
+ * @brief Splits a script into tokens.
  */
 
+#include <stdarg.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
-#include <vega/host.h>
-#include <vega/internal/host.h>
 #include <vega/internal/lexer.h>
+#include <vega/internal/mem.h>
 
-static int is_hspace(char c)
+/* An operator comes before the ones that it starts with. */
+static const struct
 {
-  return c == ' ' || c == '\t';
+  const char *text;
+  tok_kind_t  kind;
+} operators[] = {
+    {"&&",  TOK_AND         },
+    {"||",  TOK_OR          },
+    {"|",   TOK_PIPE        },
+    {";",   TOK_SEMI        },
+    {"\n",  TOK_SEMI        },
+    {">>",  TOK_REDIR_APPEND},
+    {">",   TOK_REDIR_OUT   },
+    {"<<<", TOK_HERESTRING  },
+    {"<<",  TOK_HEREDOC     },
+    {"<",   TOK_REDIR_IN    },
+    {"{",   TOK_LBRACE      },
+    {"}",   TOK_RBRACE      },
+    {"(",   TOK_LPAREN      },
+    {")",   TOK_RPAREN      },
+};
+
+#define OPERATOR_COUNT (sizeof(operators) / sizeof(operators[0]))
+
+const char *lex_token_name(tok_kind_t kind)
+{
+  for(size_t i = 0; i < OPERATOR_COUNT; i++)
+    if(operators[i].kind == kind)
+      return operators[i].text;
+  return "";
 }
 
-static int is_word_delim(char c)
+void lex_fail(lexer_t *lex, bool incomplete, const char *format, ...)
 {
-  if(c == '\0' || is_hspace(c) || c == '\n')
-    return 1;
-  switch(c) {
-  case '|':
-  case '&':
-  case ';':
-  case '>':
-  case '<':
-  case '(':
-  case ')':
-  case '{':
-  case '}':
-  case '"':
-  case '\'':
-    return 1;
-  default:
-    return 0;
-  }
+  if(lex->error.failed)
+    return;
+  lex->error.failed     = true;
+  lex->error.incomplete = incomplete;
+  va_list args;
+  va_start(args, format);
+  (void)vsnprintf(lex->error.message, sizeof(lex->error.message), format, args);
+  va_end(args);
 }
 
-/* Read a single-quoted token. Content is taken literally; no escapes.
- * Prefixes the heap text with VEGA_LITERAL_SENTINEL so the runtime's
- * expand_word knows to skip $/{}-interpolation for this argument. */
-static tok_t read_squote(lexer_t *L)
+static const char *after(const char *p, char end)
 {
-  tok_t       t     = {TOK_WORD, NULL};
-  const char *start = ++L->cur;
-  while(*L->cur && *L->cur != '\'')
-    L->cur++;
-  if(*L->cur != '\'') {
-    (void)write(
-        STDOUT_FILENO, ("vega: unterminated single quote\n"),
-        strlen(("vega: unterminated single quote\n"))
-    );
-    L->error = 1;
-    t.kind   = TOK_EOF;
-    return t;
-  }
-  size_t len = (size_t)(L->cur - start);
-  char  *out = (char *)malloc(len + 2);
-  if(!out) {
-    L->error = 1;
-    t.kind   = TOK_EOF;
-    return t;
-  }
-  out[0] = VEGA_LITERAL_SENTINEL;
-  for(size_t i = 0; i < len; i++)
-    out[i + 1] = start[i];
-  out[len + 1] = '\0';
-  t.text       = out;
-  L->cur++; /* skip closing quote */
-  return t;
+  const char *found = strchr(p, end);
+  return found ? found + 1 : NULL;
 }
 
-/* Read a double-quoted token. Recognises \" \\ \$ as escapes. */
-static tok_t read_dquote(lexer_t *L)
+static const char *skip_parentheses(const char *p)
 {
-  tok_t       t     = {TOK_STRING, NULL};
-  const char *start = ++L->cur;
-  /* compute final length first to size the allocation */
-  size_t      n    = 0;
-  const char *scan = start;
-  while(*scan && *scan != '"') {
-    if(*scan == '\\' && scan[1] &&
-       (scan[1] == '"' || scan[1] == '\\' || scan[1] == '$')) {
-      scan++;
-    }
-    scan++;
-    n++;
+  p++;
+  while(p && *p != ')') {
+    if(*p == '\0')
+      return NULL;
+    p = *p == '(' ? skip_parentheses(p) : lex_skip(p);
   }
-  if(*scan != '"') {
-    (void)write(
-        STDOUT_FILENO, ("vega: unterminated double quote\n"),
-        strlen(("vega: unterminated double quote\n"))
-    );
-    L->error = 1;
-    t.kind   = TOK_EOF;
-    return t;
-  }
-  char *out = (char *)malloc(n + 1);
-  if(!out) {
-    L->error = 1;
-    t.kind   = TOK_EOF;
-    return t;
-  }
-  size_t      i = 0;
-  const char *p = start;
-  while(*p && *p != '"') {
-    if(*p == '\\' && p[1] && (p[1] == '"' || p[1] == '\\' || p[1] == '$')) {
-      p++;
-    }
-    out[i++] = *p++;
-  }
-  out[i] = '\0';
-  t.text = out;
-  L->cur = p + 1; /* skip closing quote */
-  return t;
+  return p ? p + 1 : NULL;
 }
 
-/* Read an unquoted bareword. Handles \<char> escapes and ${...} (which would
- * otherwise be split by the lexer because '{' is a structural token). */
-static tok_t read_word(lexer_t *L)
+static const char *skip_double_quotes(const char *p)
 {
-  tok_t       t     = {TOK_WORD, NULL};
-  const char *start = L->cur;
-  /* sizing pass */
-  size_t      n    = 0;
-  const char *scan = start;
-  while(!is_word_delim(*scan)) {
-    if(*scan == '\\' && scan[1]) {
-      scan++;
-      scan++;
-      n++;
-      continue;
-    }
-    if(*scan == '$' && scan[1] == '{') {
-      while(*scan && *scan != '}') {
-        scan++;
-        n++;
-      }
-      if(*scan == '}') {
-        scan++;
-        n++;
-      }
-      continue;
-    }
-    if(*scan == '$' && scan[1] == '(') {
-      scan++;
-      n++; /* $ */
-      scan++;
-      n++; /* ( */
-      int depth = 1;
-      while(*scan && depth > 0) {
-        if(*scan == '(')
-          depth++;
-        else if(*scan == ')') {
-          if(--depth == 0)
-            break;
-        }
-        scan++;
-        n++;
-      }
-      if(*scan == ')') {
-        scan++;
-        n++;
-      }
-      continue;
-    }
-    scan++;
-    n++;
+  p++;
+  while(p && *p != '"') {
+    if(*p == '\0')
+      return NULL;
+    p = *p == '\'' ? p + 1 : lex_skip(p);
   }
-  char *out = (char *)malloc(n + 1);
-  if(!out) {
-    L->error = 1;
-    t.kind   = TOK_EOF;
-    return t;
-  }
-  size_t      i = 0;
-  const char *p = start;
-  while(!is_word_delim(*p)) {
-    if(*p == '\\' && p[1]) {
-      p++;
-      out[i++] = *p++;
-      continue;
-    }
-    if(*p == '$' && p[1] == '{') {
-      while(*p && *p != '}')
-        out[i++] = *p++;
-      if(*p == '}')
-        out[i++] = *p++;
-      continue;
-    }
-    if(*p == '$' && p[1] == '(') {
-      out[i++]  = *p++; /* $ */
-      out[i++]  = *p++; /* ( */
-      int depth = 1;
-      while(*p && depth > 0) {
-        if(*p == '(')
-          depth++;
-        else if(*p == ')') {
-          if(--depth == 0)
-            break;
-        }
-        out[i++] = *p++;
-      }
-      if(*p == ')')
-        out[i++] = *p++;
-      continue;
-    }
-    out[i++] = *p++;
-  }
-  out[i] = '\0';
-  L->cur = p;
-  t.text = out;
-  return t;
+  return p ? p + 1 : NULL;
 }
 
-void lex_init(lexer_t *L, const char *src)
+const char *lex_skip(const char *p)
 {
-  L->cur      = src;
-  L->has_peek = 0;
-  L->error    = 0;
+  if(*p == '\\' && p[1])
+    return p + 2;
+  if(*p == '\'')
+    return after(p + 1, '\'');
+  if(*p == '"')
+    return skip_double_quotes(p);
+  if(*p == '$' && p[1] == '(')
+    return skip_parentheses(p + 1);
+  if(*p == '$' && p[1] == '{') {
+    size_t len = strcspn(p, "}\"'\n");
+    return p[len] == '}' ? p + len + 1 : p + 2; /* else it is only text */
+  }
+  return p + 1;
 }
 
-static tok_t scan_one(lexer_t *L)
+static void read_word(lexer_t *lex)
 {
-  /* Skip horizontal whitespace and # comments (to end of line). */
-  for(;;) {
-    while(is_hspace(*L->cur))
-      L->cur++;
-    if(*L->cur == '#') {
-      while(*L->cur && *L->cur != '\n')
-        L->cur++;
-      continue;
-    }
-    break;
+  const char *start = lex->cur;
+  const char *p     = start;
+  while(p && *p && !strchr(" \t\n|&;<>(){}", *p))
+    p = lex_skip(p);
+  if(!p) {
+    lex_fail(lex, true, "unterminated quote or $(");
+    return;
   }
-
-  tok_t t = {TOK_EOF, NULL};
-  char  c = *L->cur;
-
-  if(c == '\0')
-    return t;
-  if(c == '\n') {
-    /* Newlines act as statement separators (equivalent to ';'). The
-     * multi-line REPL stitches input lines with '\n' into one buffer; this
-     * lets a brace body like `if pwd {\n echo hi\n}` parse as
-     * `if pwd { echo hi ; }`. */
-    L->cur++;
-    t.kind = TOK_SEMI;
-    return t;
-  }
-
-  switch(c) {
-  case '|':
-    L->cur++;
-    if(*L->cur == '|') {
-      L->cur++;
-      t.kind = TOK_OR;
-    } else {
-      t.kind = TOK_PIPE;
-    }
-    return t;
-  case '&':
-    L->cur++;
-    if(*L->cur == '&') {
-      L->cur++;
-      t.kind = TOK_AND;
-    } else {
-      (void)write(
-          STDOUT_FILENO, ("vega: '&' (background) not yet supported\n"),
-          strlen(("vega: '&' (background) not yet supported\n"))
-      );
-      L->error = 1;
-    }
-    return t;
-  case ';':
-    L->cur++;
-    t.kind = TOK_SEMI;
-    return t;
-  case '>':
-    L->cur++;
-    if(*L->cur == '>') {
-      L->cur++;
-      t.kind = TOK_REDIR_APPEND;
-    } else {
-      t.kind = TOK_REDIR_OUT;
-    }
-    return t;
-  case '<':
-    L->cur++;
-    if(*L->cur == '<') {
-      L->cur++;
-      if(*L->cur == '<') {
-        L->cur++;
-        t.kind = TOK_HERESTRING;
-      } else {
-        t.kind = TOK_HEREDOC;
-      }
-    } else {
-      t.kind = TOK_REDIR_IN;
-    }
-    return t;
-  case '(':
-    L->cur++;
-    t.kind = TOK_LPAREN;
-    return t;
-  case ')':
-    L->cur++;
-    t.kind = TOK_RPAREN;
-    return t;
-  case '{':
-    L->cur++;
-    t.kind = TOK_LBRACE;
-    return t;
-  case '}':
-    L->cur++;
-    t.kind = TOK_RBRACE;
-    return t;
-  case '\'':
-    return read_squote(L);
-  case '"':
-    return read_dquote(L);
-  default:
-    return read_word(L);
-  }
+  lex->kind = TOK_WORD;
+  lex->word = mem_text(start, (size_t)(p - start));
+  lex->cur  = p;
 }
 
-tok_t lex_next(lexer_t *L)
+void lex_next(lexer_t *lex)
 {
-  if(L->has_peek) {
-    L->has_peek = 0;
-    return L->peeked;
+  free(lex->word);
+  lex->word = NULL;
+  lex->kind = TOK_EOF;
+  if(lex->error.failed)
+    return;
+
+  lex->cur += strspn(lex->cur, " \t");
+  if(*lex->cur == '#')
+    lex->cur += strcspn(lex->cur, "\n");
+  if(*lex->cur == '\0')
+    return;
+
+  if(*lex->cur == '\n' && lex->after_heredoc) {
+    lex->cur           = lex->after_heredoc;
+    lex->after_heredoc = NULL;
+    lex->kind          = TOK_SEMI;
+    return;
   }
-  return scan_one(L);
-}
-
-tok_t lex_peek(lexer_t *L)
-{
-  if(!L->has_peek) {
-    L->peeked   = scan_one(L);
-    L->has_peek = 1;
-  }
-  return L->peeked;
-}
-
-void lex_token_free(tok_t *t)
-{
-  if(t->text) {
-    free(t->text);
-    t->text = NULL;
-  }
-}
-
-/* Compare a buffer slice (start..end exclusive) to a NUL-terminated string. */
-static int slice_eq(const char *start, const char *end, const char *s)
-{
-  while(start < end && *s) {
-    if(*start != *s)
-      return 0;
-    start++;
-    s++;
-  }
-  return start == end && *s == '\0';
-}
-
-char *lex_read_heredoc_body(lexer_t *L, const char *delim)
-{
-  /* Skip the rest of the current line. */
-  while(*L->cur && *L->cur != '\n')
-    L->cur++;
-  if(*L->cur == '\n')
-    L->cur++;
-
-  /* Collect lines until one equals @p delim. */
-  const char *body_start = L->cur;
-  const char *body_end;
-  while(*L->cur) {
-    const char *line_start = L->cur;
-    while(*L->cur && *L->cur != '\n')
-      L->cur++;
-    const char *line_end = L->cur;
-    if(slice_eq(line_start, line_end, delim)) {
-      if(*L->cur == '\n')
-        L->cur++;
-      body_end = line_start;
-      goto done;
+  for(size_t i = 0; i < OPERATOR_COUNT; i++) {
+    size_t len = strlen(operators[i].text);
+    if(strncmp(lex->cur, operators[i].text, len) == 0) {
+      lex->cur += len;
+      lex->kind = operators[i].kind;
+      return;
     }
-    if(*L->cur == '\n')
-      L->cur++;
-    /* body_end is only read on the goto-done path above; no update needed */
   }
-  /* Reached EOF without seeing the delimiter. */
-  (void)write(
-      STDOUT_FILENO, ("vega: unterminated heredoc (missing '"),
-      strlen(("vega: unterminated heredoc (missing '"))
-  );
-  (void)write(STDOUT_FILENO, (delim), strlen((delim)));
-  (void)write(STDOUT_FILENO, ("')\n"), strlen(("')\n")));
-  L->error = 1;
+  if(*lex->cur == '&')
+    lex_fail(lex, false, "'&' (background) is not supported");
+  else
+    read_word(lex);
+}
+
+void lex_init(lexer_t *lex, const char *script)
+{
+  *lex = (lexer_t) {.cur = script};
+  lex_next(lex);
+}
+
+char *lex_take_word(lexer_t *lex)
+{
+  char *word = lex->word;
+  lex->word  = NULL;
+  lex_next(lex);
+  return word;
+}
+
+char *lex_take_heredoc(lexer_t *lex, const char *end)
+{
+  /* With two of them on a line, the second is below the first. */
+  const char *body = lex->after_heredoc;
+  if(!body)
+    body = after(lex->cur, '\n');
+
+  size_t end_len = strlen(end);
+  for(const char *line = body; line && *line; line = after(line, '\n')) {
+    size_t len = strcspn(line, "\n");
+    if(len == end_len && strncmp(line, end, len) == 0) {
+      lex->after_heredoc = line + len + (line[len] == '\n');
+      return mem_text(body, (size_t)(line - body));
+    }
+  }
+  lex_fail(lex, true, "unterminated heredoc, '%s' is missing", end);
   return NULL;
-
-done: {
-  size_t len = (size_t)(body_end - body_start);
-  char  *out = (char *)malloc(len + 1);
-  if(!out) {
-    L->error = 1;
-    return NULL;
-  }
-  for(size_t i = 0; i < len; i++)
-    out[i] = body_start[i];
-  out[len] = '\0';
-  return out;
-}
-}
-
-const char *tok_name(tok_kind_t k)
-{
-  switch(k) {
-  case TOK_EOF:
-    return "end-of-input";
-  case TOK_WORD:
-    return "word";
-  case TOK_STRING:
-    return "string";
-  case TOK_PIPE:
-    return "'|'";
-  case TOK_AND:
-    return "'&&'";
-  case TOK_OR:
-    return "'||'";
-  case TOK_SEMI:
-    return "';'";
-  case TOK_REDIR_OUT:
-    return "'>'";
-  case TOK_REDIR_APPEND:
-    return "'>>'";
-  case TOK_REDIR_IN:
-    return "'<'";
-  case TOK_HEREDOC:
-    return "'<<'";
-  case TOK_HERESTRING:
-    return "'<<<'";
-  case TOK_LBRACE:
-    return "'{'";
-  case TOK_RBRACE:
-    return "'}'";
-  case TOK_LPAREN:
-    return "'('";
-  case TOK_RPAREN:
-    return "')'";
-  }
-  return "?";
 }

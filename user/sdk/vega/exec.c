@@ -1,538 +1,40 @@
 /**
  * @file sdk/vega/exec.c
- * @brief Walks vega AST nodes and runs them.
- *
- * AST_CMD: resolve via /bin or /usr/bin, absolute path, or relative path
- * containing '/' (e.g. ./a.out per POSIX); fork+execve+wait,
- * applying redirections in the child. AST_AND/OR/SEQ short-circuit the obvious
- * way. AST_PIPE forks N children plumbed by N-1 pipes; pipeline status is the
- * last stage's. Builtins run in the shell process when standalone (so cd
- * mutates parent state); builtins in a pipeline run in a forked subshell.
+ * @brief Runs the syntax tree.
  */
 
+#include <errno.h>
 #include <fcntl.h>
 #include <signal.h>
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
 #include <sys/wait.h>
 #include <unistd.h>
-#include <vega/host.h>
 #include <vega/internal/exec.h>
 #include <vega/internal/expand.h>
-#include <vega/internal/fntab.h>
 #include <vega/internal/host.h>
+#include <vega/internal/mem.h>
 #include <vega/vega.h>
 
-/* musl exposes this; must not pass NULL to execve - breaks getenv, setenv,
- * ncurses terminfo lookup, etc. (undefined environ -> faults like CR2 ~0x45).
- */
 extern char **environ;
 
-#define MAX_EXEC_PATH   256
-#define MAX_PIPE_STAGES 16
-
-/** musl/clang treat argv[0] like /proc/self/exe - must be the resolved path. */
-static int child_argv0_to_resolved_path(char **argv, const char *path)
+enum
 {
-  if(!argv || !argv[0] || !path)
-    return -1;
-  char *copy = strdup(path);
-  if(!copy)
-    return -1;
-  free(argv[0]);
-  argv[0] = copy;
-  return 0;
-}
-
-/* Status of a finished child as $? shows it: 128 + N when signal N ended it. */
-static int child_status(int status)
-{
-  if(!WIFSIGNALED(status))
-    return WEXITSTATUS(status);
-  if(WTERMSIG(status) == SIGINT)
-    (void)write(STDOUT_FILENO, "\n", 1); /* leave the line of the ^C */
-  return 128 + WTERMSIG(status);
-}
+  STATUS_FAILED     = 1,
+  STATUS_CANNOT_RUN = 126,
+  STATUS_NOT_FOUND  = 127,
+  STATUS_SIGNAL     = 128 /* plus the signal */
+};
 
 /* What a pipe holds without a reader. */
 #define PIPE_CAPACITY 65536
 
-/* Put a here-string or a heredoc on fd 0, through a pipe. A text that does not
- * fit is written by a child while the command reads it. A newline is added to
- * here-strings, like in bash. */
-static int apply_pipe_input(const char *text, int append_newline)
-{
-  int pipefd[2];
-  if(pipe(pipefd) < 0)
-    return -1;
-
-  size_t len   = strlen(text);
-  int    child = len + 1 > PIPE_CAPACITY ? fork() : -1;
-  if(child <= 0) {
-    if(len > 0)
-      write(pipefd[1], text, len);
-    if(append_newline)
-      write(pipefd[1], "\n", 1);
-  }
-  if(child == 0)
-    _exit(0);
-  close(pipefd[1]);
-
-  if(dup2(pipefd[0], 0) < 0) {
-    close(pipefd[0]);
-    return -1;
-  }
-  close(pipefd[0]);
-  return 0;
-}
-
-/* Open @p target with flags appropriate for the redir kind, then dup2 onto the
- * canonical fd (0 for IN, 1 for OUT/APPEND). Returns 0 on success, -1 on any
- * error - caller is expected to bail out. The redir's target is expanded here
- * (rather than once up-front) so that loop-bodies see fresh values per
- * iteration. */
-static int apply_one_redir(const redir_t *r)
-{
-  char *target = expand_word(r->target);
-  if(!target)
-    return -1;
-
-  if(r->kind == REDIR_HERESTRING || r->kind == REDIR_HEREDOC) {
-    int rc = apply_pipe_input(target, r->kind == REDIR_HERESTRING);
-    free(target);
-    return rc;
-  }
-
-  int flags = 0;
-  int dest_fd;
-  switch(r->kind) {
-  case REDIR_OUT:
-    flags   = O_WRONLY | O_CREAT | O_TRUNC;
-    dest_fd = 1;
-    break;
-  case REDIR_APPEND:
-    flags   = O_WRONLY | O_CREAT | O_APPEND;
-    dest_fd = 1;
-    break;
-  case REDIR_IN:
-    flags   = O_RDONLY;
-    dest_fd = 0;
-    break;
-  default:
-    free(target);
-    return -1;
-  }
-
-  int fd = open(target, flags, 0644);
-  if(fd < 0) {
-    (void)write(
-        STDOUT_FILENO, ("vega: cannot open "), strlen(("vega: cannot open "))
-    );
-    (void)write(STDOUT_FILENO, (target), strlen((target)));
-    (void)write(STDOUT_FILENO, ("\n"), strlen(("\n")));
-    free(target);
-    return -1;
-  }
-  free(target);
-  if(fd != dest_fd) {
-    if(dup2(fd, dest_fd) < 0) {
-      close(fd);
-      return -1;
-    }
-    close(fd);
-  }
-  return 0;
-}
-
-static int apply_redirs(const redir_t *list)
-{
-  for(const redir_t *r = list; r; r = r->next) {
-    if(apply_one_redir(r) < 0)
-      return -1;
-  }
-  return 0;
-}
-
-/* Build a fresh, NULL-terminated argv with each word expanded. Returns a
- * heap-allocated array of heap-allocated strings; caller frees via
- * free_expanded_argv. NULL on allocation failure. The AST is left untouched
- * so loop bodies (re-executed AST nodes) see fresh expansions each call. */
-static char **build_expanded_argv(const ast_t *cmd)
-{
-  int    argc = cmd->u.cmd.argc;
-  char **out  = (char **)malloc(sizeof(char *) * (argc + 1));
-  if(!out)
-    return NULL;
-  for(int i = 0; i < argc; i++) {
-    out[i] = expand_word(cmd->u.cmd.argv[i]);
-    if(!out[i]) {
-      for(int j = 0; j < i; j++)
-        free(out[j]);
-      free(out);
-      return NULL;
-    }
-  }
-  out[argc] = NULL;
-  return out;
-}
-
-static void free_expanded_argv(char **argv, int argc)
-{
-  if(!argv)
-    return;
-  for(int i = 0; i < argc; i++)
-    free(argv[i]);
-  free(argv);
-}
-
-/* Look up @p name in the search path, copying the result into @p out_path
- * (size MAX_EXEC_PATH). Returns 1 if found, 0 otherwise. */
-static int resolve_path(const char *name, char *out_path)
-{
-  if(name[0] == '/') {
-    char       *p = out_path;
-    const char *c = name;
-    while(*c && p < out_path + MAX_EXEC_PATH - 1)
-      *p++ = *c++;
-    *p = '\0';
-    return 1;
-  }
-
-  /* POSIX: if the command name contains '/', search PATH is skipped - path is
-   * relative to cwd (e.g. ./a.out, bin/foo). */
-  if(strchr(name, '/')) {
-    char       *p = out_path;
-    const char *c = name;
-    while(*c && p < out_path + MAX_EXEC_PATH - 1)
-      *p++ = *c++;
-    *p = '\0';
-    struct stat st;
-    if(stat(out_path, &st) == 0 && S_ISREG(st.st_mode))
-      return 1;
-    return 0;
-  }
-
-  /* Search /init first so the ISO-shipped POSIX utilities take precedence
-   * over any stale copies on disk. /bin keeps the on-disk toolchain
-   * (cc, clang.real, lld). */
-  static const char *const dirs[] = {"/init/", "/bin/", "/usr/bin/", NULL};
-  for(int i = 0; dirs[i]; i++) {
-    char       *p      = out_path;
-    const char *prefix = dirs[i];
-    while(*prefix && p < out_path + MAX_EXEC_PATH - 1)
-      *p++ = *prefix++;
-    const char *c = name;
-    while(*c && p < out_path + MAX_EXEC_PATH - 1)
-      *p++ = *c++;
-    *p = '\0';
-
-    struct stat st;
-    if(stat(out_path, &st) == 0)
-      return 1;
-  }
-  return 0;
-}
-
-static int run_external(char **argv, const redir_t *redirs)
-{
-  char path[MAX_EXEC_PATH];
-  if(!resolve_path(argv[0], path))
-    return -1;
-
-  int pid = fork();
-  if(pid < 0)
-    return -1;
-  if(pid == 0) {
-    if(apply_redirs(redirs) < 0)
-      _exit(1);
-    if(child_argv0_to_resolved_path(argv, path) < 0)
-      _exit(127);
-    execve(path, argv, environ);
-    _exit(127);
-  }
-  int status = 0;
-  if(waitpid(pid, &status, 0) < 0)
-    return -1;
-  return child_status(status);
-}
-
-/* Run an in-process callee (language builtin or host builtin) under @p redirs.
- * Saves fds 0/1 with dup; if dup returns -EBADF that just means the shell is
- * using the kernel's stdio fallback (no per-process fd installed), so there's
- * nothing to restore - after the call we close fd 0/1 again to drop back to
- * the fallback. */
-typedef int (*builtin_fn_t)(int argc, char *const argv[]);
-
-static int  run_in_process_redirected(
-     builtin_fn_t fn, int argc, char *const argv[], const redir_t *redirs
- )
-{
-  if(!redirs)
-    return fn(argc, argv);
-
-  int saved_in  = dup(0); /* may be -1 (fallback) */
-  int saved_out = dup(1);
-
-  int rc = apply_redirs(redirs);
-  if(rc == 0)
-    rc = fn(argc, argv);
-
-  if(saved_in >= 0) {
-    dup2(saved_in, 0);
-    close(saved_in);
-  } else {
-    close(0); /* drop the redir back to fallback */
-  }
-  if(saved_out >= 0) {
-    dup2(saved_out, 1);
-    close(saved_out);
-  } else {
-    close(1);
-  }
-  return rc;
-}
-
-/* Bind positional args (argv[1..]) into the function's named parameters,
- * then exec the body. Missing args bind to "". Variables are global today,
- * so this clobbers any like-named outer var (no local scope). */
-static int call_function(const fn_entry_t *fn, int argc, char *const argv[])
-{
-  for(int i = 0; i < fn->n_args; i++) {
-    const char *val = (i + 1 < argc) ? argv[i + 1] : "";
-    vega_setvar(fn->arg_names[i], val);
-  }
-  return vega_exec(fn->body);
-}
-
-/* Run a function under @p redirs. Mirrors run_builtin_redirected: dup-save
- * fds 0/1, apply redirs, run body, restore. */
-static int call_function_redirected(
-    const fn_entry_t *fn, int argc, char *const argv[], const redir_t *redirs
-)
-{
-  if(!redirs)
-    return call_function(fn, argc, argv);
-
-  int saved_in  = dup(0);
-  int saved_out = dup(1);
-
-  int rc = apply_redirs(redirs);
-  if(rc == 0)
-    rc = call_function(fn, argc, argv);
-
-  if(saved_in >= 0) {
-    dup2(saved_in, 0);
-    close(saved_in);
-  } else {
-    close(0);
-  }
-  if(saved_out >= 0) {
-    dup2(saved_out, 1);
-    close(saved_out);
-  } else {
-    close(1);
-  }
-  return rc;
-}
-
-static int exec_cmd(ast_t *n)
-{
-  if(n->u.cmd.argc == 0)
-    return 0;
-
-  int      argc   = n->u.cmd.argc;
-  char   **argv   = build_expanded_argv(n);
-  redir_t *redirs = n->u.cmd.redirs;
-  if(!argv)
-    return 1;
-
-  int ret;
-  if(argv[0][0] == '\0') {
-    ret = 0; /* expansion produced empty command name */
-  } else {
-    const fn_entry_t *fn = fntab_get(argv[0]);
-    if(fn) {
-      ret = call_function_redirected(fn, argc, argv, redirs);
-    } else if(vega_host->is_builtin(argv[0])) {
-      ret =
-          run_in_process_redirected(vega_host->run_builtin, argc, argv, redirs);
-    } else {
-      ret = run_external(argv, redirs);
-      if(ret < 0) {
-        (void)write(STDOUT_FILENO, (argv[0]), strlen((argv[0])));
-        (void)write(
-            STDOUT_FILENO, (": command not found\n"),
-            strlen((": command not found\n"))
-        );
-        ret = 127;
-      }
-    }
-  }
-
-  /* Postfix `!` sugar: if this cmd was marked fail-fast and exited non-zero,
-   * tear down the shell with that status. Pipelines aren't covered: the
-   * stage runs in a forked child and can only _exit itself, not the
-   * parent. */
-  int   fail_fast    = n->u.cmd.fail_fast;
-  char *name_for_msg = NULL;
-  if(fail_fast && ret != 0) {
-    /* Copy name out before freeing argv so the message survives. */
-    int len = 0;
-    while(argv[0][len])
-      len++;
-    name_for_msg = (char *)malloc((size_t)len + 1);
-    if(name_for_msg) {
-      for(int i = 0; i <= len; i++)
-        name_for_msg[i] = argv[0][i];
-    }
-  }
-
-  free_expanded_argv(argv, argc);
-
-  if(fail_fast && ret != 0) {
-    (void)write(STDOUT_FILENO, ("vega: '"), strlen(("vega: '")));
-    (void)write(
-        STDOUT_FILENO, (name_for_msg ? name_for_msg : "?"),
-        strlen((name_for_msg ? name_for_msg : "?"))
-    );
-    (void)write(STDOUT_FILENO, ("!' failed\n"), strlen(("!' failed\n")));
-    free(name_for_msg);
-    exit(ret);
-  }
-  return ret;
-}
-
-/* Run @p stage in the current child after the pipeline plumbing has set up
- * stdin/stdout. Compound nodes (if/while/for/fn) are exec'd via vega_exec
- * and the child exits with their status - the registration/state changes
- * stay confined to the child, but most pipeline stages are simple commands
- * anyway. AST_CMD: expand argv inside the child (so the AST is never mutated
- * and parent-side var changes between stages would be visible - though
- * pipelines are forked simultaneously today), apply stage redirs (which
- * override the pipeline plumbing per-fd, matching bash), then either run a
- * function/builtin and exit, or execve. Never returns. */
-static void exec_stage_in_child(ast_t *stage) __attribute__((noreturn));
-static void exec_stage_in_child(ast_t *stage)
-{
-  if(stage->kind != AST_CMD) {
-    int rc = vega_exec(stage);
-    _exit(rc);
-  }
-
-  int argc = stage->u.cmd.argc;
-  if(argc == 0)
-    _exit(0);
-
-  char **argv = build_expanded_argv(stage);
-  if(!argv)
-    _exit(1);
-
-  if(apply_redirs(stage->u.cmd.redirs) < 0)
-    _exit(1);
-
-  const fn_entry_t *fn = fntab_get(argv[0]);
-  if(fn) {
-    int rc = call_function(fn, argc, argv);
-    _exit(rc);
-  }
-
-  if(vega_host->is_builtin(argv[0])) {
-    int rc = vega_host->run_builtin(argc, argv);
-    _exit(rc);
-  }
-
-  char path[MAX_EXEC_PATH];
-  if(!resolve_path(argv[0], path)) {
-    (void)write(STDOUT_FILENO, (argv[0]), strlen((argv[0])));
-    (void)write(
-        STDOUT_FILENO, (": command not found\n"),
-        strlen((": command not found\n"))
-    );
-    _exit(127);
-  }
-  if(child_argv0_to_resolved_path(argv, path) < 0)
-    _exit(127);
-  execve(path, argv, environ);
-  _exit(127);
-}
-
-static int exec_pipeline(ast_t *n)
-{
-  int     N      = n->u.pipeline.n;
-  ast_t **stages = n->u.pipeline.stages;
-
-  if(N > MAX_PIPE_STAGES) {
-    (void)write(
-        STDOUT_FILENO, ("vega: pipeline too long\n"),
-        strlen(("vega: pipeline too long\n"))
-    );
-    return 1;
-  }
-
-  /* Expansion happens inside each child via exec_stage_in_child to avoid
-   * mutating the shared AST (loop bodies re-execute the same nodes). The
-   * last stage inherits fd 1 from the shell, which lands directly in the
-   * kernel fb_console - no host-side capture/relay needed. */
-
-  int pipes[MAX_PIPE_STAGES - 1][2];
-  for(int i = 0; i < N - 1; i++) {
-    if(pipe(pipes[i]) < 0) {
-      for(int j = 0; j < i; j++) {
-        close(pipes[j][0]);
-        close(pipes[j][1]);
-      }
-      (void)write(
-          STDOUT_FILENO, ("vega: pipe failed\n"),
-          strlen(("vega: pipe failed\n"))
-      );
-      return 1;
-    }
-  }
-
-  int pids[MAX_PIPE_STAGES];
-  for(int i = 0; i < N; i++) {
-    pids[i] = fork();
-    if(pids[i] < 0) {
-      for(int j = 0; j < N - 1; j++) {
-        close(pipes[j][0]);
-        close(pipes[j][1]);
-      }
-      (void)write(
-          STDOUT_FILENO, ("vega: fork failed\n"),
-          strlen(("vega: fork failed\n"))
-      );
-      return 1;
-    }
-    if(pids[i] == 0) {
-      if(i > 0)
-        dup2(pipes[i - 1][0], 0);
-      if(i < N - 1)
-        dup2(pipes[i][1], 1);
-      for(int j = 0; j < N - 1; j++) {
-        close(pipes[j][0]);
-        close(pipes[j][1]);
-      }
-      exec_stage_in_child(stages[i]);
-    }
-  }
-
-  for(int i = 0; i < N - 1; i++) {
-    close(pipes[i][0]);
-    close(pipes[i][1]);
-  }
-
-  int last_status = 0;
-  for(int i = 0; i < N; i++) {
-    int status = 0;
-    waitpid(pids[i], &status, 0);
-    if(i == N - 1)
-      last_status = child_status(status);
-  }
-  return last_status;
-}
-
 static volatile sig_atomic_t interrupted;
+static fn_t                 *functions;
+
+static int                   exec_node(const ast_t *node, bool in_child);
 
 void                         vega_interrupt(void)
 {
@@ -544,108 +46,344 @@ void exec_clear_interrupt(void)
   interrupted = 0;
 }
 
-int vega_exec(ast_t *node)
+static int wait_child(pid_t pid)
+{
+  int status;
+  if(waitpid(pid, &status, 0) < 0)
+    return STATUS_FAILED;
+  if(!WIFSIGNALED(status))
+    return WEXITSTATUS(status);
+  if(WTERMSIG(status) == SIGINT)
+    (void)fputc('\n', stderr); /* leave the line of the ^C */
+  return STATUS_SIGNAL + WTERMSIG(status);
+}
+
+static bool move_fd(int from, int to)
+{
+  if(from == to)
+    return true;
+  bool done = dup2(from, to) >= 0;
+  close(from);
+  return done;
+}
+
+/* A text that does not fit in the pipe is written by a child, while the command
+ * reads it. */
+static bool give_text(const char *text, bool add_newline)
+{
+  int fds[2];
+  if(pipe(fds) < 0)
+    return false;
+  size_t len   = strlen(text);
+  pid_t  child = len < PIPE_CAPACITY ? -1 : fork();
+  if(child <= 0) {
+    if(child == 0)
+      close(fds[0]);
+    (void)write(fds[1], text, len);
+    if(add_newline)
+      (void)write(fds[1], "\n", 1);
+    if(child == 0)
+      _exit(0);
+  }
+  close(fds[1]);
+  return move_fd(fds[0], STDIN_FILENO);
+}
+
+static bool open_file(const char *path, redir_kind_t kind)
+{
+  int flags = O_RDONLY;
+  if(kind != REDIR_IN)
+    flags = O_WRONLY | O_CREAT | (kind == REDIR_APPEND ? O_APPEND : O_TRUNC);
+  int fd = open(path, flags, 0644);
+  if(fd < 0) {
+    vega_error("%s: %s", path, strerror(errno));
+    return false;
+  }
+  return move_fd(fd, kind == REDIR_IN ? STDIN_FILENO : STDOUT_FILENO);
+}
+
+static bool apply_redirs(const redir_t *redir)
+{
+  bool done = true;
+  for(; redir && done; redir = redir->next) {
+    if(redir->kind == REDIR_HEREDOC_RAW) {
+      done = give_text(redir->target, false);
+      continue;
+    }
+    bool  heredoc = redir->kind == REDIR_HEREDOC;
+    char *target =
+        heredoc ? expand_heredoc(redir->target) : expand_word(redir->target);
+    if(!target)
+      return false;
+    if(heredoc || redir->kind == REDIR_HERESTRING)
+      done = give_text(target, !heredoc);
+    else
+      done = open_file(target, redir->kind);
+    free(target);
+  }
+  return done;
+}
+
+/* A name with a '/' is a path. */
+static bool find_program(const char *name, char *path, size_t size)
+{
+  static const char *const dirs[] = {"/init/", "/bin/", "/usr/bin/"};
+  size_t count = strchr(name, '/') ? 1 : sizeof(dirs) / sizeof(dirs[0]);
+  for(size_t i = 0; i < count; i++) {
+    const char *dir = strchr(name, '/') ? "" : dirs[i];
+    int         len = snprintf(path, size, "%s%s", dir, name);
+    struct stat st;
+    if(len > 0 && (size_t)len < size && stat(path, &st) == 0 &&
+       S_ISREG(st.st_mode))
+      return true;
+  }
+  return false;
+}
+
+/* @p in_child  This process has nothing else to do: it becomes the program. */
+static int run_program(char **argv, const redir_t *redirs, bool in_child)
+{
+  static char path[MAX_PATH];
+  if(!find_program(argv[0], path, sizeof(path))) {
+    (void)fprintf(stderr, "%s: command not found\n", argv[0]);
+    return STATUS_NOT_FOUND;
+  }
+  pid_t pid = in_child ? 0 : fork();
+  if(pid < 0) {
+    vega_error("fork: %s", strerror(errno));
+    return STATUS_FAILED;
+  }
+  if(pid > 0)
+    return wait_child(pid);
+
+  if(!apply_redirs(redirs))
+    _exit(STATUS_FAILED);
+  argv[0] = path; /* clang finds its files from there */
+  execve(path, argv, environ);
+  vega_error("%s: %s", path, strerror(errno));
+  _exit(STATUS_CANNOT_RUN);
+}
+
+static fn_t *find_function(const char *name)
+{
+  fn_t *fn = functions;
+  while(fn && strcmp(fn->name, name) != 0)
+    fn = fn->next;
+  return fn;
+}
+
+static void define_function(fn_t *fn)
+{
+  fn_t **link = &functions;
+  while(*link && strcmp((*link)->name, fn->name) != 0)
+    link = &(*link)->next;
+  fn_t *old = *link;
+  if(old == fn)
+    return;
+  fn->owners++;
+  fn->next = old ? old->next : NULL;
+  *link    = fn;
+  fn_release(old);
+}
+
+/* The parameters are global variables. The function can define itself again
+ * while it runs. */
+static int call_function(fn_t *fn, int argc, char **argv)
+{
+  for(int i = 0; i < fn->params.count; i++)
+    (void)vega_setvar(fn->params.items[i], i + 1 < argc ? argv[i + 1] : "");
+  fn->owners++;
+  int status = exec_node(fn->body, false);
+  fn_release(fn);
+  return status;
+}
+
+static void restore_fd(int saved, int fd)
+{
+  if(saved < 0)
+    close(fd); /* as it was */
+  else
+    (void)move_fd(saved, fd);
+}
+
+/* What does not need a process: a function, a builtin, or nothing at all when
+ * there are only redirections. */
+static int run_here(fn_t *fn, int argc, char **argv, const redir_t *redirs)
+{
+  int saved_in  = redirs ? dup(STDIN_FILENO) : -1;
+  int saved_out = redirs ? dup(STDOUT_FILENO) : -1;
+  int status    = STATUS_FAILED;
+  if(apply_redirs(redirs)) {
+    if(argc == 0)
+      status = 0;
+    else if(fn)
+      status = call_function(fn, argc, argv);
+    else
+      status = vega_host->run_builtin(argc, argv);
+  }
+  if(redirs) {
+    restore_fd(saved_in, STDIN_FILENO);
+    restore_fd(saved_out, STDOUT_FILENO);
+  }
+  return status;
+}
+
+static int exec_command(const ast_t *node, bool in_child)
+{
+  const redir_t *redirs = node->u.cmd.redirs;
+  int            argc   = node->u.cmd.argv.count;
+  words_t        values = {0};
+  for(int i = 0; i < argc; i++) {
+    char *value = expand_word(node->u.cmd.argv.items[i]);
+    if(!value) {
+      words_free(&values);
+      return STATUS_FAILED;
+    }
+    words_push(&values, value);
+  }
+
+  char  *name = argc > 0 ? values.items[0] : NULL;
+  char **argv = values.items;
+  fn_t  *fn   = name ? find_function(name) : NULL;
+  int    status;
+  if(name && !*name)
+    status = 0; /* an empty variable */
+  else if(!name || fn || vega_host->is_builtin(name))
+    status = run_here(fn, argc, argv, redirs);
+  else
+    status = run_program(argv, redirs, in_child);
+
+  if(status != 0 && node->u.cmd.fail_fast) {
+    vega_error("'%s!' failed", name);
+    exit(status);
+  }
+  words_free(&values);
+  return status;
+}
+
+/* The status is the one of the last stage. */
+static int exec_pipeline(const ast_t *node)
+{
+  int    count   = node->u.pipe.count;
+  pid_t *pids    = mem_new((size_t)count * sizeof(*pids));
+  int    started = 0;
+  int    input   = -1;
+  for(; started < count; started++) {
+    int fds[2] = {-1, -1};
+    if(started < count - 1 && pipe(fds) < 0)
+      break;
+    pid_t pid = fork();
+    if(pid == 0) {
+      if(input >= 0)
+        (void)move_fd(input, STDIN_FILENO);
+      if(fds[1] >= 0) {
+        close(fds[0]);
+        (void)move_fd(fds[1], STDOUT_FILENO);
+      }
+      _exit(exec_node(node->u.pipe.stages[started], true));
+    }
+    if(input >= 0)
+      close(input);
+    if(fds[1] >= 0)
+      close(fds[1]);
+    input = fds[0];
+    if(pid < 0)
+      break;
+    pids[started] = pid;
+  }
+  if(started < count)
+    vega_error("pipeline: %s", strerror(errno));
+  if(input >= 0)
+    close(input);
+
+  int status = STATUS_FAILED;
+  for(int i = 0; i < started; i++) {
+    int stage = wait_child(pids[i]);
+    if(i == count - 1)
+      status = stage;
+  }
+  free(pids);
+  return status;
+}
+
+static int exec_for(const ast_t *node)
+{
+  int status = 0;
+  for(int i = 0; i < node->u.for_.words.count && !interrupted; i++) {
+    char *value = expand_word(node->u.for_.words.items[i]);
+    if(!value)
+      return STATUS_FAILED;
+    (void)vega_setvar(node->u.for_.name, value);
+    free(value);
+    status = exec_node(node->u.for_.body, false);
+  }
+  return status;
+}
+
+static int exec_while(const ast_t *node)
+{
+  int status = 0;
+  while(exec_node(node->u.while_.cond, false) == 0 && !interrupted)
+    status = exec_node(node->u.while_.body, false);
+  return status;
+}
+
+static int exec_let(const ast_t *node)
+{
+  char *value = expand_word(node->u.let.value);
+  if(!value)
+    return STATUS_FAILED;
+  (void)vega_setvar(node->u.let.name, value);
+  free(value);
+  return 0;
+}
+
+static int exec_by_kind(const ast_t *node, bool in_child)
+{
+  switch(node->kind) {
+  case AST_CMD:
+    return exec_command(node, in_child);
+  case AST_AND:
+  case AST_OR: {
+    int status = exec_node(node->u.binop.left, false);
+    if((status == 0) == (node->kind == AST_AND))
+      status = exec_node(node->u.binop.right, false);
+    return status;
+  }
+  case AST_SEQ:
+    (void)exec_node(node->u.binop.left, false);
+    return exec_node(node->u.binop.right, false);
+  case AST_PIPE:
+    return exec_pipeline(node);
+  case AST_IF:
+    if(exec_node(node->u.if_.cond, false) == 0)
+      return exec_node(node->u.if_.then_body, false);
+    return exec_node(node->u.if_.else_body, false);
+  case AST_WHILE:
+    return exec_while(node);
+  case AST_FOR:
+    return exec_for(node);
+  case AST_FN:
+    define_function(node->u.fn);
+    return 0;
+  case AST_LET:
+    return exec_let(node);
+  }
+  return 0;
+}
+
+static int exec_node(const ast_t *node, bool in_child)
 {
   if(!node)
     return 0;
   if(interrupted)
-    return 128 + SIGINT;
-
-  int status;
-  switch(node->kind) {
-  case AST_CMD:
-    status = exec_cmd(node);
-    break;
-  case AST_AND: {
-    int s  = vega_exec(node->u.binop.left);
-    status = (s == 0) ? vega_exec(node->u.binop.right) : s;
-    break;
-  }
-  case AST_OR: {
-    int s  = vega_exec(node->u.binop.left);
-    status = (s != 0) ? vega_exec(node->u.binop.right) : s;
-    break;
-  }
-  case AST_SEQ:
-    vega_exec(node->u.binop.left);
-    status = vega_exec(node->u.binop.right);
-    break;
-  case AST_PIPE:
-    status = exec_pipeline(node);
-    break;
-  case AST_IF: {
-    int cond = vega_exec(node->u.if_.cond);
-    if(cond == 0) {
-      status = vega_exec(node->u.if_.then_branch);
-    } else if(node->u.if_.else_branch) {
-      status = vega_exec(node->u.if_.else_branch);
-    } else {
-      status = 0;
-    }
-    break;
-  }
-  case AST_WHILE: {
-    status = 0;
-    while(vega_exec(node->u.while_.cond) == 0 && !interrupted)
-      status = vega_exec(node->u.while_.body);
-    break;
-  }
-  case AST_FOR: {
-    status = 0;
-    for(int i = 0; i < node->u.for_.nwords && !interrupted; i++) {
-      char *expanded = expand_word(node->u.for_.words[i]);
-      if(!expanded) {
-        status = 1;
-        break;
-      }
-      vega_setvar(node->u.for_.name, expanded);
-      free(expanded);
-      if(node->u.for_.body)
-        status = vega_exec(node->u.for_.body);
-    }
-    break;
-  }
-  case AST_LET: {
-    char *v = expand_word(node->u.let_.value);
-    if(!v) {
-      status = 1;
-    } else {
-      status = (vega_setvar(node->u.let_.name, v) < 0) ? 1 : 0;
-      free(v);
-    }
-    break;
-  }
-  case AST_FN: {
-    /* Register, transferring ownership to the table. After the steal,
-     * ast_free finds NULL pointers and does nothing. If body is already
-     * NULL (e.g. an AST_FN nested inside another fn body that has been
-     * called once already), this is a no-op - the function stays
-     * registered from the first call. */
-    if(node->u.fn.body) {
-      if(fntab_set(
-             node->u.fn.name, node->u.fn.arg_names, node->u.fn.n_args,
-             node->u.fn.body
-         ) == 0) {
-        node->u.fn.name      = NULL;
-        node->u.fn.arg_names = NULL;
-        node->u.fn.n_args    = 0;
-        node->u.fn.body      = NULL;
-        status               = 0;
-      } else {
-        (void)write(
-            STDOUT_FILENO, ("vega: function table full\n"),
-            strlen(("vega: function table full\n"))
-        );
-        status = 1;
-      }
-    } else {
-      status = 0;
-    }
-    break;
-  }
-  default:
-    status = 0;
-  }
+    return STATUS_SIGNAL + SIGINT;
+  int status = exec_by_kind(node, in_child);
   expand_set_status(status);
   return status;
+}
+
+int vega_exec(const ast_t *node)
+{
+  return exec_node(node, false);
 }

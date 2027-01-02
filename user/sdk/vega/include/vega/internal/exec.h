@@ -1,6 +1,6 @@
 /**
  * @file vega/internal/exec.h
- * @brief vega AST executor.
+ * @brief Runs the syntax tree.
  */
 
 #ifndef VEGA_EXEC_H
@@ -8,13 +8,10 @@
 
 #include <vega/ast.h>
 
-/**
- * @brief Execute @p node and return its exit status (0 on success,
- * non-zero on failure, 127 if a command was not found).
- */
-int vega_exec(ast_t *node);
+/** @return Status of the last command. */
+int vega_exec(const ast_t *node);
 
-/** @brief Forget a previous @ref vega_interrupt. */
+/** @brief Forget a previous vega_interrupt(). */
 void exec_clear_interrupt(void);
 
 #endif /* VEGA_EXEC_H */
