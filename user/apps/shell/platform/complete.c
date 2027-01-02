@@ -1,11 +1,6 @@
 /**
  * @file platform/complete.c
- * @brief Tab-completion engine for the vega shell.
- *
- * Provides command completion (builtins + executables in /init, /bin, /usr/bin)
- * and path completion (directory entries matching a prefix). Results include
- * the longest common prefix for single-tab insertion and the full candidate
- * list for double-tab display.
+ * @brief Finds the commands and the files that start with some text.
  */
 
 #include <dirent.h>
@@ -13,146 +8,83 @@
 #include <stdio.h>
 #include <string.h>
 #include <sys/stat.h>
-#include <unistd.h>
 
-/**
- * @brief Add a candidate to @p out if it matches @p prefix and isn't a
- * duplicate.
- */
-static void try_add(
-    comp_result_t *out, const char *name, const char *prefix, size_t plen
-)
+/* A name that is too long is ignored: completing a part of it is wrong. */
+static void add(comp_result_t *out, const char *name)
 {
-  if(strncmp(name, prefix, plen) != 0)
+  if(out->count >= COMP_MAX || strlen(name) >= COMP_NAME_MAX)
     return;
-  if(out->count >= COMP_MAX)
-    return;
-  for(int i = 0; i < out->count; i++) {
+  for(int i = 0; i < out->count; i++)
     if(strcmp(out->entries[i], name) == 0)
       return;
-  }
-  strncpy(out->entries[out->count], name, COMP_NAME_MAX - 1);
-  out->entries[out->count][COMP_NAME_MAX - 1] = '\0';
-  out->count++;
+  memcpy(out->entries[out->count++], name, strlen(name) + 1);
 }
 
-/**
- * @brief Scan a directory for command-name entries matching @p prefix.
- *
- * Used for command completion - entries are bare filenames (no path prefix).
- */
-static void scan_cmd_dir(
-    comp_result_t *out, const char *dir, const char *prefix, size_t plen
+/* Add the files of @p dir that start with @p prefix, after @p shown. */
+static void add_files(
+    comp_result_t *out, const char *dir, const char *shown, const char *prefix
 )
 {
   DIR *d = opendir(dir);
   if(!d)
     return;
-  const struct dirent *ent;
-  while((ent = readdir(d)) != NULL) {
-    if(ent->d_name[0] == '.' && prefix[0] != '.')
+  const struct dirent *entry;
+  while((entry = readdir(d)) != NULL) {
+    const char *name = entry->d_name;
+    if(strncmp(name, prefix, strlen(prefix)) != 0 ||
+       (name[0] == '.' && prefix[0] != '.'))
       continue;
-    try_add(out, ent->d_name, prefix, plen);
+    char candidate[MAX_PATH];
+    (void)snprintf(
+        candidate, sizeof(candidate), "%s%s%s", shown, name,
+        entry->d_type == DT_DIR ? "/" : ""
+    );
+    add(out, candidate);
   }
   closedir(d);
 }
 
-/**
- * @brief Scan a directory for path-completion entries matching @p name_prefix.
- *
- * Each matching entry is stored as @c entry_prefix + filename (with trailing
- * @c / for directories) so the common-prefix math in the caller includes the
- * directory portion.
- */
-static void scan_path_dir(
-    comp_result_t *out, const char *dir, const char *entry_prefix,
-    const char *name_prefix, size_t nplen, const char *full_prefix, size_t fplen
-)
+static void add_commands(comp_result_t *out, const char *prefix)
 {
-  DIR *d = opendir(dir);
-  if(!d)
-    return;
-  const struct dirent *ent;
-  while((ent = readdir(d)) != NULL) {
-    if(ent->d_name[0] == '.' && name_prefix[0] != '.')
-      continue;
-    if(strncmp(ent->d_name, name_prefix, nplen) != 0)
-      continue;
-    if(out->count >= COMP_MAX)
-      break;
-
-    char stat_path[MAX_PATH];
-    (void)snprintf(stat_path, sizeof(stat_path), "%s/%s", dir, ent->d_name);
-
-    char        entry[COMP_NAME_MAX];
-    struct stat st;
-    if(stat(stat_path, &st) == 0 && S_ISDIR(st.st_mode))
-      (void)snprintf(entry, sizeof(entry), "%s%s/", entry_prefix, ent->d_name);
-    else
-      (void)snprintf(entry, sizeof(entry), "%s%s", entry_prefix, ent->d_name);
-
-    try_add(out, entry, full_prefix, fplen);
-  }
-  closedir(d);
+  const char *const *builtins = sh_builtin_list();
+  for(int i = 0; builtins[i]; i++)
+    if(strncmp(builtins[i], prefix, strlen(prefix)) == 0)
+      add(out, builtins[i]);
+  add_files(out, "/init", "", prefix);
+  add_files(out, "/bin", "", prefix);
+  add_files(out, "/usr/bin", "", prefix);
 }
 
-/** @brief Compute the longest common prefix across all entries in @p out. */
-static void compute_common(comp_result_t *out)
+static void add_paths(comp_result_t *out, const char *prefix)
 {
-  out->common[0] = '\0';
-  if(out->count == 0)
+  const char *slash = strrchr(prefix, '/');
+  if(!slash) {
+    add_files(out, ".", "", prefix);
     return;
-  strncpy(out->common, out->entries[0], COMP_NAME_MAX - 1);
-  out->common[COMP_NAME_MAX - 1] = '\0';
-  for(int i = 1; i < out->count; i++) {
-    int j = 0;
-    while(out->common[j] && out->common[j] == out->entries[i][j])
-      j++;
-    out->common[j] = '\0';
   }
+  char dir[MAX_PATH]; /* with the '/' */
+  int  len = (int)(slash - prefix) + 1;
+  if(len >= (int)sizeof(dir))
+    return;
+  (void)snprintf(dir, sizeof(dir), "%.*s", len, prefix);
+  add_files(out, dir, dir, slash + 1);
 }
 
 void sh_complete(const char *prefix, bool is_command, comp_result_t *out)
 {
   memset(out, 0, sizeof(*out));
-  size_t plen = strlen(prefix);
+  if(is_command && !strchr(prefix, '/'))
+    add_commands(out, prefix);
+  else
+    add_paths(out, prefix);
+  if(out->count == 0)
+    return;
 
-  if(is_command) {
-    const char *const *builtins = sh_builtin_list();
-    for(int i = 0; builtins[i]; i++)
-      try_add(out, builtins[i], prefix, plen);
-
-    static const char *const cmd_dirs[] = {"/init", "/bin", "/usr/bin", NULL};
-    for(int d = 0; cmd_dirs[d]; d++)
-      scan_cmd_dir(out, cmd_dirs[d], prefix, plen);
-  } else {
-    const char *slash = strrchr(prefix, '/');
-    if(slash) {
-      char   dir[MAX_PATH];
-      size_t dlen = (size_t)(slash - prefix);
-      if(dlen == 0) {
-        dir[0] = '/';
-        dir[1] = '\0';
-      } else if(dlen < sizeof(dir)) {
-        memcpy(dir, prefix, dlen);
-        dir[dlen] = '\0';
-      } else {
-        return;
-      }
-      char dir_prefix[MAX_PATH];
-      (void)snprintf(
-          dir_prefix, sizeof(dir_prefix), "%.*s/", (int)dlen, prefix
-      );
-      scan_path_dir(
-          out, dir, dir_prefix, slash + 1, strlen(slash + 1), prefix, plen
-      );
-    } else {
-      char cwd[MAX_PATH];
-      if(!getcwd(cwd, sizeof(cwd)))
-        return;
-      scan_path_dir(out, cwd, "", prefix, plen, prefix, plen);
-    }
+  memcpy(out->common, out->entries[0], COMP_NAME_MAX);
+  for(int i = 1; i < out->count; i++) {
+    size_t same = 0;
+    while(out->common[same] && out->common[same] == out->entries[i][same])
+      same++;
+    out->common[same] = '\0';
   }
-
-  compute_common(out);
 }

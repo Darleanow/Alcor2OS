@@ -1,11 +1,6 @@
 /**
  * @file platform/edit.c
- * @brief Single-line interactive editor: cursor motion, history navigation,
- *        tab completion display, UTF-8-aware glyph counting.
- *
- * Reads input from an off-screen ncurses pad (not @c stdscr) so the keypad
- * escape parser is available without triggering an implicit @c wrefresh that
- * would clobber our write()-based output.
+ * @brief Editor of the command line: cursor, history and completion.
  */
 
 #include <curses.h>
@@ -16,9 +11,25 @@
 #include <theme.h>
 #include <unistd.h>
 
+#define CTRL(letter) ((letter) & 0x1f)
+#define KEY_DELETE   0x7f
+
+typedef struct
+{
+  char       *text;
+  int         len;
+  int         cursor; /* offset in text, in bytes */
+  int         size;
+  const char *prompt;
+  int         prompt_cols;
+  int         history; /* entry on display, the last + 1 for a new line */
+  bool        listed;  /* a second tab lists the candidates */
+} line_t;
+
 static WINDOW *s_input_pad;
 
-/* Off-screen: refreshing stdscr would clobber what write() printed. */
+/* Keys are read from an off-screen pad: reading from stdscr would refresh it,
+ * and erase what write() printed. */
 int sh_edit_init(void)
 {
   s_input_pad = newpad(1, 256);
@@ -29,380 +40,237 @@ int sh_edit_init(void)
   return 0;
 }
 
-/** @brief Repaint the input row in-place: clear, prompt, buffer, cursor. */
-static void redraw_line(
-    const char *prompt, int prompt_cols, const char *buf, int cur_cols
-)
+static bool is_continuation(char c)
 {
-  char tail[16];
-  /* \r -> col 0; \033[K -> clear to end of line. */
+  return ((unsigned char)c & 0xC0u) == 0x80u;
+}
+
+/* Columns of the first @p len bytes, without the ESC[...m sequences. */
+static int columns(const char *s, int len)
+{
+  int cols = 0;
+  for(int i = 0; i < len; i++) {
+    if(s[i] == '\033') {
+      while(i < len && s[i] != 'm')
+        i++;
+    } else if(!is_continuation(s[i])) {
+      cols++;
+    }
+  }
+  return cols;
+}
+
+static void redraw_line(const line_t *line)
+{
   sh_puts("\r\033[K");
-  sh_puts(prompt);
-  sh_puts(buf);
-  /* CHA - Cursor Horizontal Absolute (1-based). */
-  (void)snprintf(tail, sizeof tail, "\r\033[%dC", prompt_cols + cur_cols);
-  if(cur_cols + prompt_cols > 0)
-    sh_puts(tail);
-  else
-    sh_puts("\r");
-}
-
-/** @brief Count visible UTF-8 glyphs in @p s. */
-static int utf8_cols(const char *s)
-{
-  int n = 0;
-  for(; *s; s++)
-    if(((unsigned char)*s & 0xC0u) != 0x80u)
-      n++;
-  return n;
-}
-
-/** @brief Count visible columns in @p s, skipping @c ESC[...m sequences. */
-static int visible_cols(const char *s)
-{
-  int n = 0;
-  while(*s) {
-    if((unsigned char)*s == 0x1b) {
-      s++;
-      if(*s == '[') {
-        s++;
-        while(*s && !(*s >= '@' && *s <= '~'))
-          s++;
-        if(*s)
-          s++;
-      } else if(*s) {
-        s++;
-      }
-    } else if(((unsigned char)*s & 0xC0u) != 0x80u) {
-      n++;
-      s++;
-    } else {
-      s++;
-    }
+  sh_puts(line->prompt);
+  sh_puts(line->text);
+  sh_puts("\r");
+  int col = line->prompt_cols + columns(line->text, line->cursor);
+  if(col > 0) {
+    char move[16];
+    (void)snprintf(move, sizeof(move), "\033[%dC", col);
+    sh_puts(move);
   }
-  return n;
 }
 
-/**
- * @brief Move @p idx left to the previous UTF-8 character boundary.
- *
- * @param buf  NUL-terminated UTF-8 buffer (only @p idx is read).
- * @param idx  Current byte offset.
- * @return New byte offset; 0 if already at the start.
- */
-static int prev_char_boundary(const char *buf, int idx)
+static int previous_char(const line_t *line)
 {
-  if(idx <= 0)
-    return 0;
-  idx--;
-  while(idx > 0 && ((unsigned char)buf[idx] & 0xC0u) == 0x80u)
-    idx--;
-  return idx;
+  int i = line->cursor;
+  if(i > 0)
+    i--;
+  while(i > 0 && is_continuation(line->text[i]))
+    i--;
+  return i;
 }
 
-/** @brief Move @p idx right to the next UTF-8 character boundary. */
-static int next_char_boundary(const char *buf, int len, int idx)
+static int next_char(const line_t *line)
 {
-  if(idx >= len)
-    return len;
-  idx++;
-  while(idx < len && ((unsigned char)buf[idx] & 0xC0u) == 0x80u)
-    idx++;
-  return idx;
+  int i = line->cursor;
+  if(i < line->len)
+    i++;
+  while(i < line->len && is_continuation(line->text[i]))
+    i++;
+  return i;
 }
 
-/** @brief Return the display name for a completion entry (strip dir prefix). */
-static const char *display_basename(const char *entry)
+static void move_cursor(line_t *line, int to)
 {
-  const char *sl = strrchr(entry, '/');
-  if(sl && sl[1] != '\0')
-    return sl + 1;
-  if(sl && sl[1] == '\0' && sl != entry) {
-    const char *prev = sl - 1;
-    while(prev > entry && prev[-1] != '/')
-      prev--;
-    return prev;
-  }
-  return entry;
+  line->cursor = to;
+  redraw_line(line);
 }
 
-/**
- * @brief Print completion candidates in coloured columns (double-tab).
- *
- * Layout matches @c ls: column-major order, column width derived from the
- * longest entry, column count from the terminal width.
- */
-static void list_candidates(
-    const comp_result_t *comp, const char *prompt, const char *buf, int cur_b,
-    int prompt_cols
-)
+static void remove_text(line_t *line, int from, int to)
 {
-  const char *names[COMP_MAX];
-  int         name_lens[COMP_MAX];
-  int         dir_flags[COMP_MAX];
-  int         max_w = 0;
+  memmove(line->text + from, line->text + to, (size_t)(line->len - to) + 1);
+  line->len -= to - from;
+  move_cursor(line, from);
+}
 
+static void insert_text(line_t *line, const char *s, int len)
+{
+  if(line->len + len >= line->size)
+    return;
+  char *at = line->text + line->cursor;
+  memmove(at + len, at, (size_t)(line->len - line->cursor) + 1);
+  memcpy(at, s, (size_t)len);
+  line->len += len;
+  move_cursor(line, line->cursor + len);
+}
+
+static void show_history(line_t *line, int entry)
+{
+  if(entry < 0 || entry > sh_hist_count())
+    return;
+  const char *text = sh_hist_at(entry);
+  (void)snprintf(line->text, (size_t)line->size, "%s", text ? text : "");
+  line->history = entry;
+  line->len     = (int)strlen(line->text);
+  move_cursor(line, line->len);
+}
+
+/* Last part of a path, with its '/' for a directory. */
+static const char *last_part(const char *path)
+{
+  const char *name = path;
+  for(const char *p = path; *p; p++)
+    if(*p == '/' && p[1])
+      name = p + 1;
+  return name;
+}
+
+/* In columns, like ls. */
+static void list_candidates(const line_t *line, const comp_result_t *comp)
+{
+  int width = 0;
   for(int i = 0; i < comp->count; i++) {
-    names[i]     = display_basename(comp->entries[i]);
-    name_lens[i] = (int)strlen(names[i]);
-    dir_flags[i] = (name_lens[i] > 0 && names[i][name_lens[i] - 1] == '/');
-    if(name_lens[i] > max_w)
-      max_w = name_lens[i];
+    int len = (int)strlen(last_part(comp->entries[i]));
+    width   = len > width ? len : width;
   }
+  int cols = (COLS > 0 ? COLS : 80) / (width + 2);
+  cols     = cols > 0 ? cols : 1;
+  int rows = (comp->count + cols - 1) / cols;
 
-  int col_w      = max_w + 2;
-  int cols_avail = COLS > 0 ? COLS : 80;
-  int n_cols     = col_w >= cols_avail ? 1 : cols_avail / col_w;
-  if(n_cols < 1)
-    n_cols = 1;
-  int n_rows = (comp->count + n_cols - 1) / n_cols;
-
-  sh_puts("\n");
-  for(int row = 0; row < n_rows; row++) {
-    for(int col = 0; col < n_cols; col++) {
-      int idx = col * n_rows + row;
-      if(idx >= comp->count)
-        continue;
-      int last =
-          (col == n_cols - 1) || ((col + 1) * n_rows + row >= comp->count);
-      sh_puts(dir_flags[idx] ? THEME_ANSI_PRIMARY_B : THEME_ANSI_SUCCESS_B);
-      sh_puts(names[idx]);
-      sh_puts(THEME_ANSI_RESET);
-      if(!last) {
-        int padding = col_w - name_lens[idx];
-        for(int p = 0; p < padding; p++)
-          sh_puts(" ");
-      }
-    }
+  for(int row = 0; row < rows; row++) {
     sh_puts("\n");
+    for(int i = row; i < comp->count; i += rows) {
+      const char *name   = last_part(comp->entries[i]);
+      bool        is_dir = strchr(name, '/') != NULL;
+      char        cell[COMP_NAME_MAX + 32];
+      (void)snprintf(
+          cell, sizeof(cell), "%s%-*s" THEME_ANSI_RESET,
+          is_dir ? THEME_ANSI_PRIMARY_B : THEME_ANSI_SUCCESS_B,
+          i + rows < comp->count ? width + 2 : 0, name
+      );
+      sh_puts(cell);
+    }
   }
-
-  sh_puts(prompt);
-  sh_puts(buf);
-  int  cur_cols = utf8_cols(buf) - utf8_cols(buf + cur_b);
-  char seq[32];
-  (void)snprintf(seq, sizeof(seq), "\r\033[%dC", prompt_cols + cur_cols);
-  if(prompt_cols + cur_cols > 0)
-    sh_puts(seq);
-  else
-    sh_puts("\r");
+  sh_puts("\n");
+  redraw_line(line);
 }
 
-/**
- * @brief Handle a Tab keypress: complete or list candidates.
- *
- * Single Tab inserts the longest common prefix; double Tab (same as previous
- * keystroke) prints all candidates in coloured columns.
+/* A tab adds what all the candidates have in common, a second one lists them.
  */
-static void handle_tab(
-    char *buf, int *len, int *cur_b, size_t cap, int *last_was_tab,
-    const char *prompt, int prompt_cols
-)
+static void complete(line_t *line)
 {
-  int word_start = *cur_b;
-  while(word_start > 0 && buf[word_start - 1] != ' ')
-    word_start--;
-  char prefix[MAX_CMD_LEN];
-  int  wlen = *cur_b - word_start;
-  if(wlen > 0)
-    memcpy(prefix, buf + word_start, wlen);
-  prefix[wlen] = '\0';
+  int start = line->cursor;
+  while(start > 0 && line->text[start - 1] != ' ')
+    start--;
+  bool is_command = (int)strspn(line->text, " ") >= start;
 
-  bool is_cmd = true;
-  for(int i = 0; i < word_start; i++) {
-    if(buf[i] != ' ') {
-      is_cmd = false;
-      break;
-    }
-  }
+  char prefix[MAX_CMD_LEN];
+  int  len = line->cursor - start;
+  (void)snprintf(prefix, sizeof(prefix), "%.*s", len, line->text + start);
 
   comp_result_t comp;
-  sh_complete(prefix, is_cmd, &comp);
-
-  if(comp.count == 0) {
-    *last_was_tab = 0;
+  sh_complete(prefix, is_command, &comp);
+  if(line->listed && comp.count > 1) {
+    list_candidates(line, &comp);
+    line->listed = false;
     return;
   }
+  line->listed = comp.count > 1;
 
-  if(*last_was_tab && comp.count > 1) {
-    list_candidates(&comp, prompt, buf, *cur_b, prompt_cols);
-    *last_was_tab = 0;
-    return;
-  }
+  int common = (int)strlen(comp.common);
+  if(common > len)
+    insert_text(line, comp.common + len, common - len);
+  if(comp.count == 1 && comp.common[common - 1] != '/')
+    insert_text(line, " ", 1);
+}
 
-  int clen = (int)strlen(comp.common);
-  if(clen > wlen) {
-    const char *suffix     = comp.common + wlen;
-    int         suffix_len = clen - wlen;
-    int need_space = (comp.count == 1 && comp.common[clen - 1] != '/') ? 1 : 0;
-    if(*len + suffix_len + need_space < (int)cap - 1) {
-      (void)memmove(
-          buf + *cur_b + suffix_len + need_space, buf + *cur_b,
-          (size_t)*len - (size_t)*cur_b + 1
-      );
-      memcpy(buf + *cur_b, suffix, suffix_len);
-      if(need_space)
-        buf[*cur_b + suffix_len] = ' ';
-      *len += suffix_len + need_space;
-      *cur_b += suffix_len + need_space;
-      buf[*len] = '\0';
-      redraw_line(
-          prompt, prompt_cols, buf, utf8_cols(buf) - utf8_cols(buf + *cur_b)
-      );
-    }
-  }
-  *last_was_tab = (comp.count > 1) ? 1 : 0;
+static bool is_text(int key)
+{
+  return (key >= ' ' && key < KEY_DELETE) || (key >= 0x80 && key <= 0xff);
 }
 
 int sh_read_line(char *buf, size_t cap, const char *prompt)
 {
-  int prompt_cols  = visible_cols(prompt);
-  int len          = 0; /* bytes in buf */
-  int cur_b        = 0; /* byte index of cursor */
-  int hist_view    = sh_hist_count();
-  int last_was_tab = 0;
-  buf[0]           = '\0';
-
+  line_t line = {
+      .text        = buf,
+      .size        = (int)cap,
+      .prompt      = prompt,
+      .prompt_cols = columns(prompt, (int)strlen(prompt)),
+      .history     = sh_hist_count(),
+  };
+  buf[0] = '\0';
   sh_puts(prompt);
 
   for(;;) {
-    int c = wgetch(s_input_pad);
-    if(c == ERR)
+    int key = wgetch(s_input_pad);
+    if(key == '\t') {
+      complete(&line);
       continue;
-    if(c != '\t')
-      last_was_tab = 0;
+    }
+    if(key == ERR)
+      continue;
+    line.listed = false;
 
-    switch(c) {
+    switch(key) {
     case '\n':
     case '\r':
     case KEY_ENTER:
       sh_puts("\n");
-      buf[len] = '\0';
-      return len;
-
-    case 0x7f:
-    case '\b':
-    case KEY_BACKSPACE: {
-      if(cur_b == 0)
-        break;
-      int prev = prev_char_boundary(buf, cur_b);
-      (void)memmove(buf + prev, buf + cur_b, (size_t)len - (size_t)cur_b + 1);
-      len -= (cur_b - prev);
-      cur_b = prev;
-      redraw_line(
-          prompt, prompt_cols, buf, utf8_cols(buf) - utf8_cols(buf + cur_b)
-      );
-      break;
-    }
-
-    case KEY_DC: {
-      if(cur_b >= len)
-        break;
-      int nx = next_char_boundary(buf, len, cur_b);
-      (void)memmove(buf + cur_b, buf + nx, (size_t)len - (size_t)nx + 1);
-      len -= (nx - cur_b);
-      redraw_line(
-          prompt, prompt_cols, buf, utf8_cols(buf) - utf8_cols(buf + cur_b)
-      );
-      break;
-    }
-
-    case KEY_LEFT:
-      if(cur_b > 0) {
-        cur_b = prev_char_boundary(buf, cur_b);
-        redraw_line(
-            prompt, prompt_cols, buf, utf8_cols(buf) - utf8_cols(buf + cur_b)
-        );
-      }
-      break;
-
-    case KEY_RIGHT:
-      if(cur_b < len) {
-        cur_b = next_char_boundary(buf, len, cur_b);
-        redraw_line(
-            prompt, prompt_cols, buf, utf8_cols(buf) - utf8_cols(buf + cur_b)
-        );
-      }
-      break;
-
-    case KEY_HOME:
-      cur_b = 0;
-      redraw_line(prompt, prompt_cols, buf, 0);
-      break;
-
-    case KEY_END:
-      cur_b = len;
-      redraw_line(prompt, prompt_cols, buf, utf8_cols(buf));
-      break;
-
-    case KEY_UP:
-      if(hist_view > 0) {
-        hist_view--;
-        const char *h = sh_hist_at(hist_view);
-        if(h) {
-          strncpy(buf, h, cap - 1);
-          buf[cap - 1] = '\0';
-          len          = (int)strlen(buf);
-          cur_b        = len;
-          redraw_line(prompt, prompt_cols, buf, utf8_cols(buf));
-        }
-      }
-      break;
-
-    case KEY_DOWN: {
-      int hc = sh_hist_count();
-      if(hist_view < hc) {
-        hist_view++;
-        if(hist_view == hc) {
-          buf[0] = '\0';
-          len    = 0;
-          cur_b  = 0;
-        } else {
-          const char *h = sh_hist_at(hist_view);
-          if(h) {
-            strncpy(buf, h, cap - 1);
-            buf[cap - 1] = '\0';
-            len          = (int)strlen(buf);
-            cur_b        = len;
-          }
-        }
-        redraw_line(prompt, prompt_cols, buf, utf8_cols(buf));
-      }
-      break;
-    }
-
-    case '\t':
-      handle_tab(buf, &len, &cur_b, cap, &last_was_tab, prompt, prompt_cols);
-      break;
-
-    case 0x03: /* Ctrl-C */
+      return line.len;
+    case CTRL('c'):
       sh_puts("^C\n");
       buf[0] = '\0';
       return RL_INTERRUPT;
-
-    case 0x04: /* Ctrl-D */
-      if(len == 0)
+    case CTRL('d'):
+      if(line.len == 0)
         return RL_EOF;
       break;
-
-    case 0x0C: /* Ctrl-L */
+    case CTRL('l'):
       return RL_CLEAR;
-
+    case KEY_DELETE:
+    case '\b':
+    case KEY_BACKSPACE:
+      remove_text(&line, previous_char(&line), line.cursor);
+      break;
+    case KEY_DC:
+      remove_text(&line, line.cursor, next_char(&line));
+      break;
+    case KEY_LEFT:
+      move_cursor(&line, previous_char(&line));
+      break;
+    case KEY_RIGHT:
+      move_cursor(&line, next_char(&line));
+      break;
+    case KEY_HOME:
+      move_cursor(&line, 0);
+      break;
+    case KEY_END:
+      move_cursor(&line, line.len);
+      break;
+    case KEY_UP:
+      show_history(&line, line.history - 1);
+      break;
+    case KEY_DOWN:
+      show_history(&line, line.history + 1);
+      break;
     default:
-      /* Insert byte at cur_b. ASCII printables (0x20..0x7E) and UTF-8 bytes
-       * (0x80..0xFF) are kept; everything else is ignored. KEY_* values are
-       * all >= KEY_MIN (0x101), which falls outside our printable range. */
-      if(c < 0x100 && (c == ' ' || (c >= 0x21 && c <= 0x7e) || c >= 0x80)) {
-        if(len + 1 >= (int)cap - 1)
-          break;
-        (void)memmove(
-            buf + cur_b + 1, buf + cur_b, (size_t)len - (size_t)cur_b + 1
-        );
-        buf[cur_b++] = (char)c;
-        len++;
-        redraw_line(
-            prompt, prompt_cols, buf, utf8_cols(buf) - utf8_cols(buf + cur_b)
-        );
+      if(is_text(key)) {
+        char c = (char)key;
+        insert_text(&line, &c, 1);
       }
       break;
     }
