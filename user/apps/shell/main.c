@@ -6,8 +6,9 @@
  *
  * The actual line editor lives in @c platform/edit.c, history in
  * @c platform/history.c, prompt rendering in @c platform/prompt.c, the
- * brace/quote/heredoc-aware statement reader in @c platform/parse.c, and the
- * config-file sourcing in @c platform/vconf.c. This file just sequences them.
+ * brace/quote/heredoc-aware statement reader in @c platform/statement.c, and
+ * the config-file sourcing in @c platform/vconf.c. This file just sequences
+ * them.
  */
 
 #include <boxdraw.h>
@@ -38,10 +39,6 @@ static const vega_host_ops_t shell_host = {
     .is_builtin  = sh_is_builtin,
     .run_builtin = sh_run_builtin,
 };
-
-#ifndef VEGA_VERSION
-  #define VEGA_VERSION "1.0.0"
-#endif
 
 #define LINE_MAX_LEN MAX_CMD_LEN
 

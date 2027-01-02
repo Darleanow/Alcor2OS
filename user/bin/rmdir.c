@@ -11,171 +11,101 @@
 #include <string.h>
 #include <unistd.h>
 
-/** @brief Remove a single empty directory, printing a diagnostic on failure. */
-static int remove_dir(const char *path, int verbose, int simulate)
+static int verbose;
+static int dry_run;
+
+/* Remove a file or an empty directory. */
+static int remove_one(const char *path, int is_dir)
 {
-  if(verbose || simulate)
-    (void)fprintf(
-        stdout,
-        simulate ? "rmdir: [dry-run] removing directory '%s'\n"
-                 : "rmdir: removing directory '%s'\n",
-        path
+  if(verbose || dry_run)
+    printf(
+        "rmdir: %sremoving %s'%s'\n", dry_run ? "[dry-run] " : "",
+        is_dir ? "directory " : "", path
     );
-  if(simulate)
+  if(dry_run || (is_dir ? rmdir(path) : unlink(path)) == 0)
     return 0;
-  if(rmdir(path) < 0) {
-    (void)fprintf(
-        stderr, "rmdir: failed to remove '%s': %s\n", path, strerror(errno)
-    );
-    return -1;
-  }
-  return 0;
+  return -errno;
 }
 
-/**
- * @brief Recursively remove all content of a directory, then the
- *        directory itself.
- *
- * Uses @c d_type to distinguish files from subdirectories without a @c stat
- * call, consistent with the rest of the userland tools.
- */
-static int remove_recursive(const char *path, int verbose, int simulate)
+static int fail(const char *path, int error)
 {
-  DIR *dir = opendir(path);
-  if(!dir) {
-    (void)fprintf(
-        stderr, "rmdir: cannot open '%s': %s\n", path, strerror(errno)
-    );
-    return -1;
-  }
-
-  const struct dirent *de;
-  int                  rc = 0;
-  char                 child[PATH_MAX];
-
-  while((de = readdir(dir)) != NULL) {
-    if(strcmp(de->d_name, ".") == 0 || strcmp(de->d_name, "..") == 0)
-      continue;
-
-    int n = snprintf(child, sizeof(child), "%s/%s", path, de->d_name);
-    if(n < 0 || n >= (int)sizeof(child)) {
-      (void)fprintf(stderr, "rmdir: path too long\n");
-      rc = -1;
-      continue;
-    }
-
-    if(de->d_type == DT_DIR) {
-      if(remove_recursive(child, verbose, simulate) < 0)
-        rc = -1;
-    } else {
-      if(verbose || simulate)
-        (void)fprintf(
-            stdout,
-            simulate ? "rmdir: [dry-run] removing '%s'\n"
-                     : "rmdir: removing '%s'\n",
-            child
-        );
-      if(!simulate && unlink(child) < 0) {
-        (void)fprintf(
-            stderr, "rmdir: cannot remove '%s': %s\n", child, strerror(errno)
-        );
-        rc = -1;
-      }
-    }
-  }
-  closedir(dir);
-
-  if(rc == 0)
-    return remove_dir(path, verbose, simulate);
+  (void)fprintf(
+      stderr, "rmdir: failed to remove '%s': %s\n", path, strerror(error)
+  );
   return -1;
 }
 
-/**
- * @brief Remove a directory and optionally its content and ancestor components.
- *
- * When @p parents is set, ancestor directories are removed after the leaf;
- * a non-empty ancestor (ENOTEMPTY / EEXIST) stops the walk without error.
- * When @p content is set, the directory tree is removed recursively.
- */
-static int remove_with_parents(
-    const char *path, int parents, int content, int verbose, int simulate
-)
+static int remove_tree(const char *path)
 {
-  char   buf[PATH_MAX];
-  size_t len = strlen(path);
+  DIR *dir = opendir(path);
+  if(!dir)
+    return fail(path, errno);
 
-  if(len == 0) {
-    (void)fprintf(stderr, "rmdir: empty path\n");
-    return -1;
-  }
-  if(len >= sizeof(buf)) {
-    (void)fprintf(stderr, "rmdir: path too long\n");
-    return -1;
-  }
-
-  memcpy(buf, path, len + 1);
-
-  /* Strip trailing slashes, except for root. */
-  while(len > 1 && buf[len - 1] == '/')
-    buf[--len] = '\0';
-
-  int ret = content ? remove_recursive(buf, verbose, simulate)
-                    : remove_dir(buf, verbose, simulate);
-  if(ret < 0)
-    return -1;
-
-  if(!parents)
-    return 0;
-
-  while(len > 1) {
-    size_t i = len - 1;
-    while(i > 0 && buf[i] != '/')
-      i--;
-
-    if(i == 0)
-      break;
-
-    buf[i] = '\0';
-    len    = i;
-
-    if(verbose || simulate)
-      (void)fprintf(
-          stdout,
-          simulate ? "rmdir: [dry-run] removing directory '%s'\n"
-                   : "rmdir: removing directory '%s'\n",
-          buf
-      );
-    if(!simulate) {
-      if(rmdir(buf) < 0) {
-        /* Parent still has other children: stop silently, not an error. */
-        if(errno == ENOTEMPTY || errno == EEXIST)
-          break;
-        (void)fprintf(
-            stderr, "rmdir: failed to remove '%s': %s\n", buf, strerror(errno)
-        );
-        return -1;
-      }
+  const struct dirent *entry;
+  int                  result = 0;
+  while((entry = readdir(dir)) != NULL) {
+    if(strcmp(entry->d_name, ".") == 0 || strcmp(entry->d_name, "..") == 0)
+      continue;
+    char child[PATH_MAX];
+    int  len = snprintf(child, sizeof(child), "%s/%s", path, entry->d_name);
+    if(len < 0 || len >= (int)sizeof(child)) {
+      result = fail(path, ENAMETOOLONG);
+    } else if(entry->d_type == DT_DIR) {
+      if(remove_tree(child) < 0)
+        result = -1;
+    } else {
+      int error = remove_one(child, 0);
+      if(error)
+        result = fail(child, -error);
     }
   }
-
-  return 0;
+  closedir(dir);
+  if(result < 0)
+    return -1;
+  int error = remove_one(path, 1);
+  return error ? fail(path, -error) : 0;
 }
 
-/**
- * @brief Entry point for the @c rmdir utility.
- *
- * Parses command-line flags (-p, -v, -n, -c) and removes each specified
- * directory.  With @c -p, ancestor components are removed after the leaf;
- * a non-empty ancestor stops the walk without error.  With @c -c, the
- * directory tree is removed recursively.  With @c -n, a preview of all
- * actions is shown and the user is asked to confirm before any deletion
- * is performed.  Exits with status 0 only if every leaf removal succeeded.
- */
+/* a/b/c, then a/b, then a. It is fine if one of them still has files. */
+static int remove_parents(char *path)
+{
+  for(;;) {
+    const char *slash = strrchr(path, '/');
+    if(!slash || slash == path)
+      return 0;
+    path[slash - path] = '\0';
+    int error          = remove_one(path, 1);
+    if(error == -ENOTEMPTY || error == -EEXIST)
+      return 0;
+    if(error)
+      return fail(path, -error);
+  }
+}
+
+static int remove_argument(const char *argument, int parents, int content)
+{
+  char path[PATH_MAX];
+  int  len = snprintf(path, sizeof(path), "%s", argument);
+  if(len <= 0 || len >= (int)sizeof(path))
+    return fail(argument, len == 0 ? ENOENT : ENAMETOOLONG);
+  while(len > 1 && path[len - 1] == '/')
+    path[--len] = '\0';
+
+  int error = 0;
+  if(content) {
+    if(remove_tree(path) < 0)
+      return -1;
+  } else {
+    error = remove_one(path, 1);
+  }
+  if(error)
+    return fail(path, -error);
+  return parents ? remove_parents(path) : 0;
+}
+
 int main(int argc, char *argv[])
 {
   int    parents = 0;
-  int    verbose = 0;
-  int    dry_run = 0;
   int    content = 0;
 
   gr_opt opts[] = {
@@ -218,11 +148,11 @@ int main(int argc, char *argv[])
   }
 
   if(dry_run) {
-    /* Preview phase: show all actions that would be performed. */
     for(int i = 0; i < rest.argc; i++)
-      (void)remove_with_parents(rest.argv[i], parents, content, verbose, 1);
+      (void)remove_argument(rest.argv[i], parents, content);
+    dry_run = 0;
 
-    (void)fprintf(stdout, "Proceed? [y/N] ");
+    printf("Proceed? [y/N] ");
     (void)fflush(stdout);
     int ch = getchar();
     if(ch != 'y' && ch != 'Y')
@@ -231,7 +161,7 @@ int main(int argc, char *argv[])
 
   int exit_code = 0;
   for(int i = 0; i < rest.argc; i++) {
-    if(remove_with_parents(rest.argv[i], parents, content, verbose, 0) < 0)
+    if(remove_argument(rest.argv[i], parents, content) < 0)
       exit_code = 1;
   }
   return exit_code;

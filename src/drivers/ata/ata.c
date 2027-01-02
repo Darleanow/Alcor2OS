@@ -489,15 +489,13 @@ void ata_irq(u8 channel)
   proc_wakeup(ch);
 }
 
-static void ata_irq_primary(u8 irq)
+static void ata_irq_primary(u8)
 {
-  (void)irq;
   ata_irq(0);
 }
 
-static void ata_irq_secondary(u8 irq)
+static void ata_irq_secondary(u8)
 {
-  (void)irq;
   ata_irq(1);
 }
 

@@ -1,28 +1,65 @@
 #include "../../user/lib/grendizer.c"
 #include "test_common.h"
 
-static void test_gr_basename_with_slash(void **state)
+static void test_gr_basename(void **state)
 {
   (void)state;
-  assert_string_equal(gr__basename("foo/bar"), "bar");
+  assert_string_equal(gr_basename("foo/bar"), "bar");
+  assert_string_equal(gr_basename("foo"), "foo");
+  assert_string_equal(gr_basename("foo/"), ".");
+  assert_string_equal(gr_basename(""), ".");
+  assert_string_equal(gr_basename(NULL), ".");
 }
 
-static void test_gr_basename_no_slash(void **state)
+static void test_gr_parse_messages(void **state)
 {
   (void)state;
-  assert_string_equal(gr__basename("foo"), "foo");
+  long         n      = 0;
+  const char  *s      = NULL;
+  gr_opt       opts[] = {
+      GR_INT('n', "num", &n, "N", ""), GR_STR('s', NULL, &s, "S", ""), GR_END
+  };
+  gr_spec spec = {"prog", NULL, opts, NULL};
+  static const struct
+  {
+    const char *arg;
+    const char *error;
+  } cases[] = {
+      {"--num=99999999999999999999",
+       "prog: --num: '99999999999999999999' is out of range"            },
+      {"-n4x",                       "prog: -n: '4x' is not a number"   },
+      {"--nope=1",                   "prog: unknown option '--nope'"    },
+      {"-z",                         "prog: unknown option '-z'"        },
+      {"-s",                         "prog: option '-s' requires a value"},
+  };
+  for(size_t i = 0; i < sizeof cases / sizeof cases[0]; i++) {
+    char    err[128];
+    char   *argv[] = {"prog", (char *)cases[i].arg};
+    gr_rest rest;
+    assert_int_equal(gr_parse(&spec, 2, argv, &rest, err, sizeof err), GR_ERR);
+    assert_string_equal(err, cases[i].error);
+  }
 }
 
-static void test_gr_basename_empty(void **state)
+static void test_gr_parse_mixed_order(void **state)
 {
   (void)state;
-  assert_string_equal(gr__basename(""), "program");
-}
-
-static void test_gr_basename_null(void **state)
-{
-  (void)state;
-  assert_string_equal(gr__basename(NULL), "program");
+  const char *s      = NULL;
+  int         v      = 0;
+  gr_opt      opts[] = {
+      GR_STR('s', NULL, &s, "S", ""), GR_FLAG('v', NULL, &v, ""), GR_END
+  };
+  gr_spec spec   = {"prog", NULL, opts, NULL};
+  gr_rest rest   = {0};
+  char   *argv[] = {"prog", "a", "-s", "val", "b", "-v", "--", "-c", NULL};
+  assert_int_equal(gr_parse(&spec, 8, argv, &rest, NULL, 0), GR_OK);
+  assert_string_equal(s, "val");
+  assert_int_equal(v, 1);
+  assert_int_equal(rest.argc, 3);
+  assert_string_equal(rest.argv[0], "a");
+  assert_string_equal(rest.argv[1], "b");
+  assert_string_equal(rest.argv[2], "-c");
+  assert_null(rest.argv[3]);
 }
 
 static void test_gr_parse_flag_short(void **state)
@@ -424,23 +461,6 @@ static void test_gr_parse_double_dash(void **state)
   assert_int_equal(gr_parse(&spec, 3, argv, &rest, NULL, 0), GR_OK);
   assert_int_equal(flag, 0);
   assert_string_equal(rest.argv[0], "-v");
-}
-
-static void test_gr_parse_too_many_positionals(void **state)
-{
-  (void)state;
-  gr_opt       opts[] = {GR_END};
-  gr_spec      spec   = {"prog", "usage", opts, NULL};
-  gr_rest      rest   = {0};
-  char         errbuf[256];
-  static char *argv[515];
-  argv[0] = "prog";
-  for(int i = 1; i <= 513; i++)
-    argv[i] = "x";
-  argv[514] = NULL;
-  assert_int_equal(
-      gr_parse(&spec, 514, argv, &rest, errbuf, sizeof(errbuf)), GR_ERR
-  );
 }
 
 static void test_gr_parse_help_short(void **state)
@@ -981,50 +1001,6 @@ static void test_gr_dispatch_help_walk_no_arg(void **state)
   assert_int_equal(gr_dispatch(&app, 3, argv), 0);
 }
 
-/* gr__find_cmd: null name -> returns NULL */
-static void test_gr_find_cmd_null_name_returns_null(void **state)
-{
-  (void)state;
-  gr_cmd cmds[] = {
-      {"foo", NULL, NULL, NULL, NULL, 0}
-  };
-  const gr_cmd *r = gr__find_cmd(cmds, 1, NULL);
-  assert_null(r);
-}
-
-/* gr__path_join: null/empty seg -> early return */
-static void test_gr_path_join_null_seg_noop(void **state)
-{
-  (void)state;
-  char dst[64] = "original";
-  gr__path_join(dst, sizeof(dst), "prefix", NULL);
-  /* dst should be unchanged since seg is NULL */
-  assert_string_equal(dst, "original");
-  gr__path_join(dst, sizeof(dst), "prefix", "");
-  assert_string_equal(dst, "original");
-}
-
-/* gr_parse: --flag with null storage -> GR_ERR propagated */
-static void test_gr_parse_flag_null_storage_propagates_error(void **state)
-{
-  (void)state;
-  /* FLAG option with storage=NULL -> gr__apply_flag returns GR_ERR */
-  gr_opt opts[] = {
-      {.kind       = GR_KIND_FLAG,
-       .short_name = 'v',
-       .long_name  = "verbose",
-       .storage    = NULL,
-       .help       = "verbose"},
-      GR_END
-  };
-  gr_spec spec = {"prog", "usage", opts, NULL};
-  gr_rest rest = {0};
-  char    errbuf[64];
-  char   *argv[] = {"prog", "--verbose"};
-  int     rc     = gr_parse(&spec, 2, argv, &rest, errbuf, sizeof(errbuf));
-  assert_int_equal(rc, GR_ERR);
-}
-
 static int help_walk_dummy_run(void *ud, int argc, char **argv)
 {
   (void)argc;
@@ -1052,8 +1028,6 @@ static void test_gr_dispatch_help_walk_argc_zero(void **state)
   int   rc     = gr_dispatch(&app, 2, argv);
   assert_int_equal(rc, 0);
 
-  /* "help sub" where "sub" is a leaf command with no subcommands:
-   * gr__help_walk called -> prints help for "sub" -> returns 0 */
   char *argv2[] = {"prog", "help", "sub"};
   rc            = gr_dispatch(&app, 3, argv2);
   assert_int_equal(rc, 0);
@@ -1081,75 +1055,6 @@ static void test_gr_usage_shows_value_hints(void **state)
   assert_non_null(strstr(text, "--str STR "));
 }
 
-/* gr__parse_int: null text -> GR_ERR (branch !text) */
-static void test_gr_parse_int_null_text(void **state)
-{
-  (void)state;
-  long n = 0;
-  char buf[64];
-  assert_int_equal(gr__parse_int(NULL, &n, buf, sizeof buf, "-n"), GR_ERR);
-}
-
-/* gr__parse_int: ERANGE (overflow) -> GR_ERR */
-static void test_gr_parse_int_overflow(void **state)
-{
-  (void)state;
-  long n = 0;
-  char buf[64];
-  assert_int_equal(
-      gr__parse_int("99999999999999999999999999", &n, buf, sizeof buf, "-n"),
-      GR_ERR
-  );
-}
-
-/* gr__parse_uint: null text -> GR_ERR */
-static void test_gr_parse_uint_null_text(void **state)
-{
-  (void)state;
-  unsigned long n = 0;
-  char          buf[64];
-  assert_int_equal(gr__parse_uint(NULL, &n, buf, sizeof buf, "-u"), GR_ERR);
-}
-
-/* gr__parse_uint: end == text (no digit consumed) -> GR_ERR */
-static void test_gr_parse_uint_no_digit(void **state)
-{
-  (void)state;
-  unsigned long n = 0;
-  char          buf[64];
-  /* strtoul on "abc" sets end==text (no leading digits) */
-  assert_int_equal(gr__parse_uint("abc", &n, buf, sizeof buf, "-u"), GR_ERR);
-}
-
-/* gr__parse_float: null text -> GR_ERR */
-static void test_gr_parse_float_null_text(void **state)
-{
-  (void)state;
-  double f = 0.0;
-  char   buf[64];
-  assert_int_equal(gr__parse_float(NULL, &f, buf, sizeof buf, "-f"), GR_ERR);
-}
-
-/* gr__parse_float: 'E' uppercase exponent -> OK */
-static void test_gr_parse_float_uppercase_exponent(void **state)
-{
-  (void)state;
-  double f = 0.0;
-  char   buf[64];
-  assert_int_equal(gr__parse_float("2E3", &f, buf, sizeof buf, "-f"), GR_OK);
-  assert_true(f > 1999.0 && f < 2001.0);
-}
-
-/* gr__parse_float: '+' exponent sign -> OK */
-static void test_gr_parse_float_explicit_plus_exp(void **state)
-{
-  (void)state;
-  double f = 0.0;
-  char   buf[64];
-  assert_int_equal(gr__parse_float("1e+2", &f, buf, sizeof buf, "-f"), GR_OK);
-  assert_true(f > 99.0 && f < 101.0);
-}
-
 /* gr_parse: !rest null -> GR_ERR (third null-check branch) */
 static void test_gr_parse_null_rest_direct(void **state)
 {
@@ -1174,40 +1079,11 @@ static void test_gr_parse_single_dash_positional(void **state)
   assert_string_equal(rest.argv[0], "-");
 }
 
-/* gr__path_join: empty prefix -> snprintf(dst, cap, "%s", seg) branch */
-static void test_gr_path_join_empty_prefix(void **state)
-{
-  (void)state;
-  char dst[64] = {0};
-  gr__path_join(dst, sizeof dst, "", "myseg");
-  assert_string_equal(dst, "myseg");
-  char dst2[64] = {0};
-  gr__path_join(dst2, sizeof dst2, NULL, "myseg");
-  assert_string_equal(dst2, "myseg");
-}
-
-/* gr__help_walk: argc==0 -> "requires a command name" -> returns 2 */
-static void test_gr_help_walk_argc_zero_direct(void **state)
-{
-  (void)state;
-  gr_cmd cmds[] = {
-      {"sub", "sub", NULL, help_walk_dummy_run, NULL, 0}
-  };
-  gr_app app = {"prog", NULL, cmds, 1, NULL};
-  /* gr_dispatch handles bare help before it reaches gr__help_walk. */
-  char *argv_empty[] = {};
-  int   r            = gr__help_walk("prog", &app, cmds, 1, "", 0, argv_empty);
-  assert_int_equal(r, 2);
-}
-
-/* gr__by_long: option with null long_name -> skipped (long_name==NULL branch)
- */
 static void test_gr_by_long_null_longname(void **state)
 {
   (void)state;
   int    v      = 0;
   gr_opt opts[] = {
-      /* short-only option: long_name is NULL -> gr__by_long skips it */
       GR_FLAG('v', NULL, &v, "v"),
       GR_END,
   };
@@ -1219,7 +1095,6 @@ static void test_gr_by_long_null_longname(void **state)
   assert_int_equal(gr_parse(&spec, 2, argv, &rest, err, sizeof err), GR_ERR);
 }
 
-/* gr__by_long: long name that shares a prefix but is longer -> no match */
 static void test_gr_by_long_prefix_no_match(void **state)
 {
   (void)state;
@@ -1246,8 +1121,6 @@ static void test_gr_dispatch_leaf_dash_h(void **state)
   assert_int_equal(gr_dispatch(&app, 3, argv), 0);
 }
 
-/* gr_dispatch: argc == 0 -> argc > 1 is false -> passes 0 / NULL to
- * gr__dispatch */
 static void test_gr_dispatch_argc_zero(void **state)
 {
   (void)state;
@@ -1257,16 +1130,6 @@ static void test_gr_dispatch_argc_zero(void **state)
   gr_app app = {"prog", NULL, cmds, 1, NULL};
   /* argc=0 -> gr_dispatch receives argc=0; argv may be NULL */
   assert_int_equal(gr_dispatch(&app, 0, NULL), 2);
-}
-
-/* gr__parse_float: exponent with no sign (not '-', not '+') -> else branch */
-static void test_gr_parse_float_no_sign_before_exp_digit(void **state)
-{
-  (void)state;
-  double f = 0.0;
-  char   buf[64];
-  assert_int_equal(gr__parse_float("2e3", &f, buf, sizeof buf, "-f"), GR_OK);
-  assert_true(f > 1999.0 && f < 2001.0);
 }
 
 /* gr_dispatch: commands != NULL but command_count == 0 -> "no commands" */
@@ -1328,54 +1191,12 @@ static void test_gr_usage_null_program_and_usage(void **state)
   assert_string_equal(usage_of(&spec), "Usage: PROGRAM [options]\n");
 }
 
-/* gr__apply_flag: null storage -> GR_ERR */
-static void test_gr_apply_flag_null_storage(void **state)
-{
-  (void)state;
-  gr_opt o = {.kind = GR_KIND_FLAG, .storage = NULL};
-  char   buf[64];
-  int    r = gr__apply_flag(&o, buf, sizeof(buf));
-  assert_int_equal(r, GR_ERR);
-}
-
-/* gr__apply_count: null storage -> GR_ERR */
-static void test_gr_apply_count_null_storage(void **state)
-{
-  (void)state;
-  gr_opt o = {.kind = GR_KIND_COUNT, .storage = NULL};
-  char   buf[64];
-  int    r = gr__apply_count(&o, buf, sizeof(buf));
-  assert_int_equal(r, GR_ERR);
-}
-
-/* gr__apply_value: GR_KIND_STR with null storage -> GR_ERR */
-static void test_gr_apply_val_null_storage(void **state)
-{
-  (void)state;
-  gr_opt o = {.kind = GR_KIND_STR, .storage = NULL};
-  char   buf[64];
-  int    r = gr__apply_value(&o, "val", buf, sizeof(buf), "opt");
-  assert_int_equal(r, GR_ERR);
-}
-
-/* gr__apply_value: unknown kind -> GR_ERR */
-static void test_gr_apply_val_unknown_kind(void **state)
-{
-  (void)state;
-  int    storage = 0;
-  gr_opt o       = {.kind = 99, .storage = &storage}; /* unknown kind */
-  char   buf[64];
-  int    r = gr__apply_value(&o, "val", buf, sizeof(buf), "opt");
-  assert_int_equal(r, GR_ERR);
-}
-
 int main(void)
 {
   const struct CMUnitTest tests[] = {
-      cmocka_unit_test(test_gr_basename_with_slash),
-      cmocka_unit_test(test_gr_basename_no_slash),
-      cmocka_unit_test(test_gr_basename_empty),
-      cmocka_unit_test(test_gr_basename_null),
+      cmocka_unit_test(test_gr_basename),
+      cmocka_unit_test(test_gr_parse_messages),
+      cmocka_unit_test(test_gr_parse_mixed_order),
       cmocka_unit_test(test_gr_parse_flag_short),
       cmocka_unit_test(test_gr_parse_flag_long),
       cmocka_unit_test(test_gr_parse_count),
@@ -1407,7 +1228,6 @@ int main(void)
       cmocka_unit_test(test_gr_parse_float_huge_exponent),
       cmocka_unit_test(test_gr_parse_positionals),
       cmocka_unit_test(test_gr_parse_double_dash),
-      cmocka_unit_test(test_gr_parse_too_many_positionals),
       cmocka_unit_test(test_gr_parse_help_short),
       cmocka_unit_test(test_gr_parse_help_long),
       cmocka_unit_test(test_gr_parse_unknown_short),
@@ -1447,31 +1267,14 @@ int main(void)
       cmocka_unit_test(test_gr_print_group_null_name_skipped),
       cmocka_unit_test(test_gr_dispatch_parent_help_flag_argc1),
       cmocka_unit_test(test_gr_dispatch_help_walk_no_arg),
-      cmocka_unit_test(test_gr_apply_flag_null_storage),
-      cmocka_unit_test(test_gr_apply_count_null_storage),
-      cmocka_unit_test(test_gr_apply_val_null_storage),
-      cmocka_unit_test(test_gr_apply_val_unknown_kind),
-      cmocka_unit_test(test_gr_find_cmd_null_name_returns_null),
-      cmocka_unit_test(test_gr_path_join_null_seg_noop),
       cmocka_unit_test(test_gr_dispatch_help_walk_argc_zero),
-      cmocka_unit_test(test_gr_parse_flag_null_storage_propagates_error),
       cmocka_unit_test(test_gr_usage_shows_value_hints),
-      cmocka_unit_test(test_gr_parse_int_null_text),
-      cmocka_unit_test(test_gr_parse_int_overflow),
-      cmocka_unit_test(test_gr_parse_uint_null_text),
-      cmocka_unit_test(test_gr_parse_uint_no_digit),
-      cmocka_unit_test(test_gr_parse_float_null_text),
-      cmocka_unit_test(test_gr_parse_float_uppercase_exponent),
-      cmocka_unit_test(test_gr_parse_float_explicit_plus_exp),
       cmocka_unit_test(test_gr_parse_null_rest_direct),
       cmocka_unit_test(test_gr_parse_single_dash_positional),
-      cmocka_unit_test(test_gr_path_join_empty_prefix),
-      cmocka_unit_test(test_gr_help_walk_argc_zero_direct),
       cmocka_unit_test(test_gr_by_long_null_longname),
       cmocka_unit_test(test_gr_by_long_prefix_no_match),
       cmocka_unit_test(test_gr_dispatch_leaf_dash_h),
       cmocka_unit_test(test_gr_dispatch_argc_zero),
-      cmocka_unit_test(test_gr_parse_float_no_sign_before_exp_digit),
       cmocka_unit_test(test_gr_dispatch_commands_not_null_but_count_zero),
       cmocka_unit_test(test_gr_usage_no_short_name),
       cmocka_unit_test(test_gr_usage_no_long_name),

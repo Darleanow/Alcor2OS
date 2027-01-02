@@ -15,7 +15,7 @@ static void setup_fb(u16 bpp)
   g_fb.base     = mock_fb_mem;
   g_fb.width    = 800;
   g_fb.height   = 600;
-  g_fb.bytes_pp = bytes_pp_from_bpp(bpp);
+  g_fb.bytes_pp = pixel_bytes(bpp);
   g_fb.pitch    = 800 * g_fb.bytes_pp;
   memset(mock_fb_mem, 0, sizeof(mock_fb_mem));
 }
@@ -83,14 +83,13 @@ static void test_fb_put_pixel_oob(void **state)
   assert_true(screen_is_blank());
 }
 
-/* fb_put_pixel: unknown bytes_pp -> default: return */
-static void test_fb_put_pixel_unknown_bpp(void **state)
+static void test_pixel_bytes(void **state)
 {
   (void)state;
-  setup_fb(32);
-  fb_ctx.bytes_pp = 5; /* unsupported */
-  fb_put_pixel(0, 0, 0xFF0000);
-  assert_true(screen_is_blank());
+  assert_int_equal(pixel_bytes(32), 4);
+  assert_int_equal(pixel_bytes(24), 3);
+  assert_int_equal(pixel_bytes(16), 2);
+  assert_int_equal(pixel_bytes(0), 4);
 }
 
 int main(void)
@@ -101,7 +100,7 @@ int main(void)
       cmocka_unit_test(test_fb_put_pixel_16),
       cmocka_unit_test(test_fb_put_pixel_no_base),
       cmocka_unit_test(test_fb_put_pixel_oob),
-      cmocka_unit_test(test_fb_put_pixel_unknown_bpp),
+      cmocka_unit_test(test_pixel_bytes),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

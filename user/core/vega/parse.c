@@ -1,561 +1,298 @@
 /**
  * @file core/vega/parse.c
- * @brief Recursive-descent parser building vega AST nodes from tokens.
+ * @brief Recursive descent parser.
  *
- * Grammar:
+ *   list     := and_or? ((';' | newline) and_or?)*
+ *   and_or   := pipeline (('&&' | '||') pipeline)*
+ *   pipeline := unit ('|' unit)*
+ *   unit     := if | while | for | fn | let | command
+ *   if       := 'if' and_or block ('else' (if | block))?
+ *   while    := 'while' and_or block
+ *   for      := 'for' name 'in' word* block
+ *   fn       := 'fn' name '(' name* ')' block
+ *   let      := 'let' name word
+ *   block    := '{' list '}'
+ *   command  := (word | redirection)+
  *
- *   script   := list EOF
- *   list     := and_or (SEMI and_or)*      -- empty separators ignored
- *                                          -- newlines lex as SEMI too,
- *                                          -- so multi-line `{ ... }` works
- *   and_or   := pipeline ((AND | OR) pipeline)*
- *   pipeline := unit (PIPE unit)*
- *   unit     := if_stmt | while_stmt | for_stmt | fn_stmt | simple_command
- *   if_stmt  := 'if' and_or '{' list '}' ('else' (if_stmt | '{' list '}'))?
- *   while_stmt := 'while' and_or '{' list '}'
- *   for_stmt := 'for' WORD 'in' (WORD | STRING)* '{' list '}'
- *   fn_stmt  := 'fn' WORD '(' WORD* ')' '{' list '}'
- *   simple_command := (word_or_redir)+
- *   word_or_redir  := WORD | STRING
- *                   | (REDIR_OUT | REDIR_APPEND | REDIR_IN | HERESTRING) WORD
- *                   | HEREDOC WORD                  -- consumes lines after the
- *                                                   -- current one as the body,
- *                                                   -- terminated by a line of
- *                                                   -- the delimiter
+ * The keywords are ordinary words anywhere else than at the start of a unit.
  *
- * `if`/`else`/`while`/`for`/`in` are recognised as reserved words only when
- * they appear in the command position (first token of a unit / right after
- * the closing brace of an if branch); elsewhere they are ordinary
- * identifiers and can be passed as arguments.
+ * After an error the functions return what they have: each node belongs to its
+ * parent at once, and vega_parse() frees the whole tree.
  */
 
 #include <stdlib.h>
 #include <string.h>
-#include <unistd.h>
-#include <vega/host.h>
-#include <vega/internal/host.h>
 #include <vega/internal/lexer.h>
+#include <vega/internal/mem.h>
 #include <vega/parse.h>
 
-static void diag_unexpected(tok_kind_t k)
+static ast_t *parse_list(lexer_t *lex);
+static ast_t *parse_and_or(lexer_t *lex);
+
+static void   fail_here(lexer_t *lex)
 {
-  (void)write(
-      STDOUT_FILENO, ("vega: syntax error near "),
-      strlen(("vega: syntax error near "))
-  );
-  (void)write(STDOUT_FILENO, (tok_name(k)), strlen((tok_name(k))));
-  (void)write(STDOUT_FILENO, ("\n"), strlen(("\n")));
+  if(lex->kind == TOK_EOF) {
+    lex_fail(lex, true, "unexpected end of input");
+    return;
+  }
+  const char *name = lex_token_name(lex->kind);
+  if(lex->kind == TOK_WORD)
+    name = lex->word;
+  else if(lex->kind == TOK_SEMI && lex->cur[-1] == '\n')
+    name = "newline";
+  lex_fail(lex, false, "syntax error near '%s'", name);
 }
 
-static void diag_expected_after(tok_kind_t after)
+static void expect(lexer_t *lex, tok_kind_t kind)
 {
-  (void)write(
-      STDOUT_FILENO, ("vega: expected command after "),
-      strlen(("vega: expected command after "))
-  );
-  (void)write(STDOUT_FILENO, (tok_name(after)), strlen((tok_name(after))));
-  (void)write(STDOUT_FILENO, ("\n"), strlen(("\n")));
+  if(lex->kind == kind)
+    lex_next(lex);
+  else
+    fail_here(lex);
 }
 
-static int redir_kind_from_token(tok_kind_t k, redir_kind_t *out)
+static bool accept_keyword(lexer_t *lex, const char *keyword)
 {
-  switch(k) {
-  case TOK_REDIR_OUT:
-    *out = REDIR_OUT;
-    return 1;
-  case TOK_REDIR_APPEND:
-    *out = REDIR_APPEND;
-    return 1;
-  case TOK_REDIR_IN:
-    *out = REDIR_IN;
-    return 1;
-  case TOK_HERESTRING:
-    *out = REDIR_HERESTRING;
-    return 1;
-  default:
-    return 0;
-  }
+  if(lex->kind != TOK_WORD || strcmp(lex->word, keyword) != 0)
+    return false;
+  lex_next(lex);
+  return true;
 }
 
-static ast_t *parse_command(lexer_t *L)
+static char *take_word(lexer_t *lex)
 {
-  ast_t *n = ast_new_cmd();
-  if(!n)
-    return NULL;
-
-  while(1) {
-    tok_t        t = lex_peek(L);
-    redir_kind_t rk;
-
-    if(t.kind == TOK_WORD || t.kind == TOK_STRING) {
-      lex_next(L);
-      if(ast_cmd_push_arg(n, t.text) < 0) {
-        free(t.text);
-        ast_free(n);
-        return NULL;
-      }
-      continue;
-    }
-
-    if(t.kind == TOK_HEREDOC) {
-      lex_next(L); /* consume `<<` */
-
-      tok_t delim_tok = lex_next(L);
-      if(delim_tok.kind != TOK_WORD && delim_tok.kind != TOK_STRING) {
-        diag_expected_after(TOK_HEREDOC);
-        lex_token_free(&delim_tok);
-        L->error = 1;
-        ast_free(n);
-        return NULL;
-      }
-
-      char *body = lex_read_heredoc_body(L, delim_tok.text);
-      free(delim_tok.text);
-      if(!body) {
-        ast_free(n);
-        return NULL;
-      }
-
-      if(ast_cmd_add_redir(n, REDIR_HEREDOC, body) < 0) {
-        free(body);
-        ast_free(n);
-        return NULL;
-      }
-      continue;
-    }
-
-    if(redir_kind_from_token(t.kind, &rk)) {
-      tok_kind_t op_kind = t.kind;
-      lex_next(L); /* consume the redir operator */
-
-      tok_t target = lex_next(L);
-      if(target.kind != TOK_WORD && target.kind != TOK_STRING) {
-        diag_expected_after(op_kind);
-        lex_token_free(&target);
-        L->error = 1;
-        ast_free(n);
-        return NULL;
-      }
-      if(ast_cmd_add_redir(n, rk, target.text) < 0) {
-        free(target.text);
-        ast_free(n);
-        return NULL;
-      }
-      continue;
-    }
-
-    break;
-  }
-
-  if(n->u.cmd.argc == 0) {
-    ast_free(n);
-    return NULL;
-  }
-
-  /* `cmd!` postfix sugar: strip a trailing `!` from the command name and
-   * mark the cmd as fail-fast. A bare `!` is left alone (would otherwise
-   * become an empty argv[0]). */
-  char *first = n->u.cmd.argv[0];
-  int   flen  = 0;
-  while(first[flen])
-    flen++;
-  if(flen > 1 && first[flen - 1] == '!') {
-    first[flen - 1]    = '\0';
-    n->u.cmd.fail_fast = 1;
-  }
-
-  return n;
+  if(lex->kind == TOK_WORD)
+    return lex_take_word(lex);
+  fail_here(lex);
+  return NULL;
 }
 
-static ast_t *parse_list(lexer_t *L);
-static ast_t *parse_and_or(lexer_t *L);
-static ast_t *parse_unit(lexer_t *L);
-
-/* Returns 1 and consumes the token if the next token is a word matching
- * @p keyword. Otherwise leaves the lexer untouched and returns 0. */
-static int match_keyword(lexer_t *L, const char *keyword)
+/* A name is used as it is written. */
+static char *take_name(lexer_t *lex)
 {
-  tok_t t = lex_peek(L);
-  if(t.kind != TOK_WORD || strcmp(t.text, keyword) != 0)
-    return 0;
-  lex_next(L);
-  lex_token_free(&t);
-  return 1;
+  if(lex->kind == TOK_WORD && strpbrk(lex->word, "'\"\\$"))
+    lex_fail(lex, false, "bad name: %s", lex->word);
+  return take_word(lex);
 }
 
-/* Parses `{ list }`. Caller has already verified the leading `{`. Returns
- * the body's AST (possibly NULL for empty `{ }`); on error returns NULL with
- * L->error set. */
-static ast_t *parse_brace_body(lexer_t *L)
+static ast_t *required(lexer_t *lex, ast_t *node)
 {
-  if(lex_peek(L).kind != TOK_LBRACE) {
-    diag_unexpected(lex_peek(L).kind);
-    L->error = 1;
-    return NULL;
-  }
-  lex_next(L); /* consume '{' */
+  if(!node)
+    fail_here(lex);
+  return node;
+}
 
-  ast_t *body = parse_list(L);
-  if(L->error) {
-    ast_free(body);
-    return NULL;
-  }
-
-  if(lex_peek(L).kind != TOK_RBRACE) {
-    diag_unexpected(lex_peek(L).kind);
-    L->error = 1;
-    ast_free(body);
-    return NULL;
-  }
-  lex_next(L); /* consume '}' */
+static ast_t *parse_block(lexer_t *lex)
+{
+  expect(lex, TOK_LBRACE);
+  ast_t *body = parse_list(lex);
+  expect(lex, TOK_RBRACE);
   return body;
 }
 
-static ast_t *parse_if(lexer_t *L)
+static ast_t *parse_if(lexer_t *lex)
 {
-  /* The opening `if` keyword has already been consumed by parse_unit. */
-  ast_t *cond = parse_and_or(L);
-  if(!cond || L->error) {
-    diag_expected_after(TOK_WORD);
-    ast_free(cond);
-    L->error = 1;
-    return NULL;
-  }
+  ast_t *node           = ast_new(AST_IF);
+  node->u.if_.cond      = required(lex, parse_and_or(lex));
+  node->u.if_.then_body = parse_block(lex);
+  if(accept_keyword(lex, "else"))
+    node->u.if_.else_body =
+        accept_keyword(lex, "if") ? parse_if(lex) : parse_block(lex);
+  return node;
+}
 
-  ast_t *then_branch = parse_brace_body(L);
-  if(L->error) {
-    ast_free(cond);
-    return NULL;
-  }
+static ast_t *parse_while(lexer_t *lex)
+{
+  ast_t *node         = ast_new(AST_WHILE);
+  node->u.while_.cond = required(lex, parse_and_or(lex));
+  node->u.while_.body = parse_block(lex);
+  return node;
+}
 
-  ast_t *else_branch = NULL;
-  if(match_keyword(L, "else")) {
-    if(match_keyword(L, "if")) {
-      else_branch = parse_if(L);
+static ast_t *parse_for(lexer_t *lex)
+{
+  ast_t *node       = ast_new(AST_FOR);
+  node->u.for_.name = take_name(lex);
+  if(!accept_keyword(lex, "in"))
+    fail_here(lex);
+  while(lex->kind == TOK_WORD)
+    words_push(&node->u.for_.words, lex_take_word(lex));
+  node->u.for_.body = parse_block(lex);
+  return node;
+}
+
+static ast_t *parse_fn(lexer_t *lex)
+{
+  fn_t *fn   = mem_new(sizeof(*fn));
+  fn->owners = 1;
+  fn->name   = take_name(lex);
+  expect(lex, TOK_LPAREN);
+  while(lex->kind == TOK_WORD)
+    words_push(&fn->params, take_name(lex));
+  expect(lex, TOK_RPAREN);
+  fn->body = parse_block(lex);
+
+  ast_t *node = ast_new(AST_FN);
+  node->u.fn  = fn;
+  return node;
+}
+
+static ast_t *parse_let(lexer_t *lex)
+{
+  ast_t *node       = ast_new(AST_LET);
+  node->u.let.name  = take_name(lex);
+  node->u.let.value = take_word(lex);
+  return node;
+}
+
+/* The quotes around the end word are not in the line that ends the text. */
+static void parse_heredoc(lexer_t *lex, redir_t *redir)
+{
+  redir->kind = REDIR_HEREDOC;
+  if(lex->kind != TOK_WORD) {
+    fail_here(lex);
+    return;
+  }
+  char  *end = lex->word;
+  size_t len = strlen(end);
+  if(*end == '\'' || *end == '"') {
+    redir->kind  = REDIR_HEREDOC_RAW;
+    end[len - 1] = '\0';
+    end++;
+  }
+  redir->target = lex_take_heredoc(lex, end);
+  lex_next(lex);
+}
+
+static redir_t *parse_redir(lexer_t *lex)
+{
+  redir_t   *redir = mem_new(sizeof(*redir));
+  tok_kind_t kind  = lex->kind;
+  lex_next(lex);
+  if(kind == TOK_HEREDOC) {
+    parse_heredoc(lex, redir);
+    return redir;
+  }
+  redir->kind   = kind == TOK_REDIR_OUT      ? REDIR_OUT
+                  : kind == TOK_REDIR_APPEND ? REDIR_APPEND
+                  : kind == TOK_REDIR_IN     ? REDIR_IN
+                                             : REDIR_HERESTRING;
+  redir->target = take_word(lex);
+  return redir;
+}
+
+static bool at_redir(const lexer_t *lex)
+{
+  return lex->kind >= TOK_REDIR_OUT && lex->kind <= TOK_HERESTRING;
+}
+
+static ast_t *parse_command(lexer_t *lex)
+{
+  if(lex->kind != TOK_WORD && !at_redir(lex))
+    return NULL;
+  ast_t    *node = ast_new(AST_CMD);
+  words_t  *argv = &node->u.cmd.argv;
+  redir_t **last = &node->u.cmd.redirs;
+  for(;;) {
+    if(lex->kind == TOK_WORD) {
+      words_push(argv, lex_take_word(lex));
+    } else if(at_redir(lex)) {
+      *last = parse_redir(lex);
+      last  = &(*last)->next;
     } else {
-      else_branch = parse_brace_body(L);
-    }
-    if(L->error) {
-      ast_free(cond);
-      ast_free(then_branch);
-      ast_free(else_branch);
-      return NULL;
-    }
-  }
-
-  return ast_new_if(cond, then_branch, else_branch);
-}
-
-static ast_t *parse_while(lexer_t *L)
-{
-  /* The opening `while` keyword has already been consumed by parse_unit. */
-  ast_t *cond = parse_and_or(L);
-  if(!cond || L->error) {
-    diag_expected_after(TOK_WORD);
-    ast_free(cond);
-    L->error = 1;
-    return NULL;
-  }
-
-  ast_t *body = parse_brace_body(L);
-  if(L->error) {
-    ast_free(cond);
-    return NULL;
-  }
-
-  return ast_new_while(cond, body);
-}
-
-/* `let` consumed by parse_unit; expects NAME VALUE as two word-ish tokens.
- * The VALUE is captured raw - exec.c expand_word()s it at run time so $vars
- * in the source resolve at the point of assignment, not at parse time. */
-static ast_t *parse_let(lexer_t *L)
-{
-  tok_t name = lex_next(L);
-  if(name.kind != TOK_WORD && name.kind != TOK_STRING) {
-    diag_unexpected(name.kind);
-    lex_token_free(&name);
-    L->error = 1;
-    return NULL;
-  }
-  tok_t value = lex_next(L);
-  if(value.kind != TOK_WORD && value.kind != TOK_STRING) {
-    diag_unexpected(value.kind);
-    free(name.text);
-    lex_token_free(&value);
-    L->error = 1;
-    return NULL;
-  }
-  ast_t *n = ast_new_let(name.text, value.text);
-  if(!n)
-    L->error = 1;
-  return n;
-}
-
-static ast_t *parse_for(lexer_t *L)
-{
-  /* The opening `for` keyword has already been consumed by parse_unit. */
-  tok_t name_tok = lex_next(L);
-  if(name_tok.kind != TOK_WORD) {
-    diag_unexpected(name_tok.kind);
-    lex_token_free(&name_tok);
-    L->error = 1;
-    return NULL;
-  }
-
-  if(!match_keyword(L, "in")) {
-    (void)write(
-        STDOUT_FILENO, ("vega: expected 'in' after for variable\n"),
-        strlen(("vega: expected 'in' after for variable\n"))
-    );
-    free(name_tok.text);
-    L->error = 1;
-    return NULL;
-  }
-
-  ast_t *n = ast_new_for(name_tok.text);
-  if(!n) {
-    L->error = 1;
-    return NULL;
-  }
-
-  while(1) {
-    tok_t t = lex_peek(L);
-    if(t.kind != TOK_WORD && t.kind != TOK_STRING)
       break;
-    lex_next(L);
-    if(ast_for_push_word(n, t.text) < 0) {
-      free(t.text);
-      ast_free(n);
-      return NULL;
     }
   }
 
-  ast_t *body = parse_brace_body(L);
-  if(L->error) {
-    ast_free(n);
-    return NULL;
+  size_t len = argv->count > 0 ? strlen(argv->items[0]) : 0;
+  if(len > 1 && argv->items[0][len - 1] == '!') {
+    argv->items[0][len - 1] = '\0';
+    node->u.cmd.fail_fast   = true;
   }
-  ast_for_set_body(n, body);
-  return n;
+  return node;
 }
 
-static ast_t *parse_fn(lexer_t *L)
+static ast_t *parse_unit(lexer_t *lex)
 {
-  /* The opening `fn` keyword has already been consumed by parse_unit. */
-  tok_t name_tok = lex_next(L);
-  if(name_tok.kind != TOK_WORD) {
-    diag_unexpected(name_tok.kind);
-    lex_token_free(&name_tok);
-    L->error = 1;
-    return NULL;
-  }
-
-  if(lex_peek(L).kind != TOK_LPAREN) {
-    (void)write(
-        STDOUT_FILENO, ("vega: expected '(' after fn name\n"),
-        strlen(("vega: expected '(' after fn name\n"))
-    );
-    free(name_tok.text);
-    L->error = 1;
-    return NULL;
-  }
-  lex_next(L); /* consume '(' */
-
-  /* Args are space-separated WORDs; commas aren't word-delimiters in the
-   * lexer so we'd parse them as part of names. Keep the syntax simple. */
-  char **arg_names = NULL;
-  int    n_args    = 0;
-  int    cap       = 0;
-  while(lex_peek(L).kind == TOK_WORD) {
-    tok_t t = lex_next(L);
-    if(!arg_names || n_args >= cap) {
-      int    new_cap = (cap == 0) ? 4 : cap * 2;
-      char **new_arr = (char **)realloc(arg_names, sizeof(char *) * new_cap);
-      if(!new_arr) {
-        free(t.text);
-        for(int i = 0; i < n_args; i++)
-          free(arg_names[i]);
-        free(arg_names);
-        free(name_tok.text);
-        L->error = 1;
-        return NULL;
-      }
-      arg_names = new_arr;
-      cap       = new_cap;
-    }
-    arg_names[n_args++] = t.text;
-  }
-
-  if(lex_peek(L).kind != TOK_RPAREN) {
-    diag_unexpected(lex_peek(L).kind);
-    L->error = 1;
-    for(int i = 0; i < n_args; i++)
-      free(arg_names[i]);
-    free(arg_names);
-    free(name_tok.text);
-    return NULL;
-  }
-  lex_next(L); /* consume ')' */
-
-  ast_t *body = parse_brace_body(L);
-  if(L->error) {
-    for(int i = 0; i < n_args; i++)
-      free(arg_names[i]);
-    free(arg_names);
-    free(name_tok.text);
-    return NULL;
-  }
-
-  return ast_new_fn(name_tok.text, arg_names, n_args, body);
+  if(accept_keyword(lex, "if"))
+    return parse_if(lex);
+  if(accept_keyword(lex, "while"))
+    return parse_while(lex);
+  if(accept_keyword(lex, "for"))
+    return parse_for(lex);
+  if(accept_keyword(lex, "fn"))
+    return parse_fn(lex);
+  if(accept_keyword(lex, "let"))
+    return parse_let(lex);
+  return parse_command(lex);
 }
 
-/* A "unit" is a single command in the pipeline grammar - either a compound
- * statement (`if`, `while`, `for`, `fn`) or a simple command. */
-static ast_t *parse_unit(lexer_t *L)
+static void add_stage(ast_t *pipe, ast_t *stage)
 {
-  tok_t t = lex_peek(L);
-  if(t.kind == TOK_WORD && strcmp(t.text, "if") == 0) {
-    lex_next(L);
-    lex_token_free(&t);
-    return parse_if(L);
-  }
-  if(t.kind == TOK_WORD && strcmp(t.text, "while") == 0) {
-    lex_next(L);
-    lex_token_free(&t);
-    return parse_while(L);
-  }
-  if(t.kind == TOK_WORD && strcmp(t.text, "for") == 0) {
-    lex_next(L);
-    lex_token_free(&t);
-    return parse_for(L);
-  }
-  if(t.kind == TOK_WORD && strcmp(t.text, "fn") == 0) {
-    lex_next(L);
-    lex_token_free(&t);
-    return parse_fn(L);
-  }
-  if(t.kind == TOK_WORD && strcmp(t.text, "let") == 0) {
-    lex_next(L);
-    lex_token_free(&t);
-    return parse_let(L);
-  }
-  return parse_command(L);
+  size_t size         = ((size_t)pipe->u.pipe.count + 1) * sizeof(ast_t *);
+  pipe->u.pipe.stages = mem_resize((void *)pipe->u.pipe.stages, size);
+  pipe->u.pipe.stages[pipe->u.pipe.count++] = stage;
 }
 
-static ast_t *parse_pipeline(lexer_t *L)
+static ast_t *parse_pipeline(lexer_t *lex)
 {
-  ast_t *first = parse_unit(L);
-  if(!first)
-    return NULL;
-
-  if(lex_peek(L).kind != TOK_PIPE)
-    return first; /* single unit, no pipeline wrapper */
-
-  ast_t *pipe_node = ast_new_pipeline();
-  if(!pipe_node) {
-    ast_free(first);
-    return NULL;
+  ast_t *first = parse_unit(lex);
+  if(!first || lex->kind != TOK_PIPE)
+    return first;
+  ast_t *pipe = ast_new(AST_PIPE);
+  add_stage(pipe, first);
+  while(lex->kind == TOK_PIPE) {
+    lex_next(lex);
+    add_stage(pipe, required(lex, parse_unit(lex)));
   }
-  if(ast_pipeline_push(pipe_node, first) < 0) {
-    ast_free(first);
-    ast_free(pipe_node);
-    return NULL;
-  }
-
-  while(lex_peek(L).kind == TOK_PIPE) {
-    lex_next(L); /* consume '|' */
-    ast_t *next = parse_unit(L);
-    if(!next) {
-      diag_expected_after(TOK_PIPE);
-      ast_free(pipe_node);
-      return NULL;
-    }
-    if(ast_pipeline_push(pipe_node, next) < 0) {
-      ast_free(next);
-      ast_free(pipe_node);
-      return NULL;
-    }
-  }
-  return pipe_node;
+  return pipe;
 }
 
-static ast_t *parse_and_or(lexer_t *L)
+static ast_t *join(ast_kind_t kind, ast_t *left, ast_t *right)
 {
-  ast_t *left = parse_pipeline(L);
-  if(!left)
-    return NULL;
+  ast_t *node         = ast_new(kind);
+  node->u.binop.left  = left;
+  node->u.binop.right = right;
+  return node;
+}
 
-  while(1) {
-    tok_t t = lex_peek(L);
-    if(t.kind != TOK_AND && t.kind != TOK_OR)
-      break;
-    lex_next(L);
-
-    ast_t *right = parse_pipeline(L);
-    if(!right) {
-      diag_expected_after(t.kind);
-      ast_free(left);
-      return NULL;
-    }
-
-    ast_kind_t k = (t.kind == TOK_AND) ? AST_AND : AST_OR;
-    left         = ast_new_binop(k, left, right);
-    if(!left)
-      return NULL;
+static ast_t *parse_and_or(lexer_t *lex)
+{
+  ast_t *left = parse_pipeline(lex);
+  while(left && (lex->kind == TOK_AND || lex->kind == TOK_OR)) {
+    ast_kind_t kind = lex->kind == TOK_AND ? AST_AND : AST_OR;
+    lex_next(lex);
+    left = join(kind, left, required(lex, parse_pipeline(lex)));
   }
   return left;
 }
 
-static ast_t *parse_list(lexer_t *L)
+static ast_t *parse_list(lexer_t *lex)
 {
-  ast_t *left = parse_and_or(L);
-  if(L->error)
-    return NULL;
-
-  while(1) {
-    tok_t t = lex_peek(L);
-    if(t.kind != TOK_SEMI)
-      break;
-    lex_next(L); /* consume ';' */
-
-    ast_t *right = parse_and_or(L);
-    if(L->error) {
-      ast_free(left);
-      return NULL;
-    }
-    if(!right)
-      continue; /* empty between/around separators is fine */
-
-    if(!left) {
+  ast_t *left = parse_and_or(lex);
+  while(lex->kind == TOK_SEMI) {
+    lex_next(lex);
+    ast_t *right = parse_and_or(lex);
+    if(left && right)
+      left = join(AST_SEQ, left, right);
+    else if(right)
       left = right;
-    } else {
-      ast_t *combined = ast_new_binop(AST_SEQ, left, right);
-      if(!combined)
-        return NULL;
-      left = combined;
-    }
   }
   return left;
 }
 
-ast_t *vega_parse(const char *line)
+ast_t *vega_parse(const char *script, parse_error_t *error)
 {
-  lexer_t L;
-  lex_init(&L, line);
+  lexer_t lex;
+  lex_init(&lex, script);
+  ast_t *root = parse_list(&lex);
+  if(lex.kind != TOK_EOF)
+    fail_here(&lex);
 
-  ast_t *root = parse_list(&L);
-  if(L.error) {
-    ast_free(root);
-    return NULL;
-  }
-
-  tok_t t = lex_next(&L);
-  if(t.kind != TOK_EOF) {
-    diag_unexpected(t.kind);
-    lex_token_free(&t);
-    ast_free(root);
-    return NULL;
-  }
-  return root;
+  free(lex.word);
+  *error = lex.error;
+  if(!error->failed)
+    return root;
+  ast_free(root);
+  return NULL;
 }

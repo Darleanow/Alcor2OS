@@ -117,12 +117,8 @@ kern_err_t
   return (kern_err_t)base;
 }
 
-kern_err_t sys_mprotect(u64 addr, u64 len, u64 prot, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_mprotect(u64 addr, u64 len, u64 prot, u64, u64, u64)
 {
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   if(len == 0)
     return 0;
 
@@ -138,13 +134,8 @@ kern_err_t sys_mprotect(u64 addr, u64 len, u64 prot, u64 a4, u64 a5, u64 a6)
   return 0;
 }
 
-kern_err_t sys_munmap(u64 addr, u64 len, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_munmap(u64 addr, u64 len, u64, u64, u64, u64)
 {
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   if(len == 0)
     return 0;
   if(!vmm_is_user_range((void *)addr, len))
@@ -156,14 +147,8 @@ kern_err_t sys_munmap(u64 addr, u64 len, u64 a3, u64 a4, u64 a5, u64 a6)
   return 0;
 }
 
-kern_err_t sys_brk(u64 addr, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_brk(u64 addr, u64, u64, u64, u64, u64)
 {
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   proc_t *p = proc_leader(proc_current());
   if(!p)
     return 0;

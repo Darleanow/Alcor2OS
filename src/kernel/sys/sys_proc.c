@@ -67,40 +67,22 @@ static i64 copy_user_strvec(
 }
 
 /** @brief Return the calling process's PID (or 1 if no process is running). */
-kern_err_t sys_getpid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_getpid(u64, u64, u64, u64, u64, u64)
 {
-  (void)a1;
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
   proc_t *p = proc_current();
   return (kern_err_t)(p ? proc_leader(p)->pid : 1);
 }
 
 /** @brief Return the calling thread's TID. */
-kern_err_t sys_gettid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_gettid(u64, u64, u64, u64, u64, u64)
 {
-  (void)a1;
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
   proc_t *p = proc_current();
   return (kern_err_t)(p ? p->pid : 1);
 }
 
 /** @brief Return the calling process's parent PID. */
-kern_err_t sys_getppid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_getppid(u64, u64, u64, u64, u64, u64)
 {
-  (void)a1;
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
   proc_t *p = proc_current();
   return (kern_err_t)(p ? proc_leader(p)->parent_pid : 0);
 }
@@ -111,10 +93,8 @@ kern_err_t sys_getppid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
  * Supports the musl thread flag set and the existing vfork/fork-style uses.
  */
 kern_err_t
-    sys_clone(u64 flags, u64 child_stack, u64 ptid, u64 ctid, u64 tls, u64 a6)
+    sys_clone(u64 flags, u64 child_stack, u64 ptid, u64 ctid, u64 tls, u64)
 {
-  (void)a6;
-
   if(flags > 0xFFFFFFFFu)
     return -EINVAL;
   u32 clone_flags = (u32)flags;
@@ -149,15 +129,8 @@ kern_err_t
 }
 
 /** @brief Duplicate the calling process (@c fork). */
-kern_err_t sys_fork(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_fork(u64, u64, u64, u64, u64, u64)
 {
-  (void)a1;
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   const syscall_frame_t *frame = syscall_get_current_frame();
   if(!frame)
     return -EINVAL;
@@ -172,12 +145,8 @@ kern_err_t sys_fork(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
  * any vfork-blocked parent, and redirects the in-flight syscall return frame
  * to the new entry point.
  */
-kern_err_t sys_execve(u64 pathname, u64 argv, u64 envp, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_execve(u64 pathname, u64 argv, u64 envp, u64, u64, u64)
 {
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   if(!user_string_ok(pathname))
     return -EFAULT;
   const char *path = (const char *)pathname;
@@ -280,24 +249,14 @@ out:
 }
 
 /** @brief Terminate the calling process with @p status. */
-kern_err_t sys_exit(u64 status, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_exit(u64 status, u64, u64, u64, u64, u64)
 {
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
   proc_exit((i64)(status & 0xFF));
 }
 
 /** @brief Terminate all threads in the current process group. */
-kern_err_t sys_exit_group(u64 status, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_exit_group(u64 status, u64, u64, u64, u64, u64)
 {
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
   proc_exit_group((i64)(status & 0xFF));
 }
 
@@ -307,13 +266,8 @@ kern_err_t sys_exit_group(u64 status, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
  * Delegates to ::proc_waitpid.  @p wstatus is written only when non-NULL and
  * the call returns a valid child PID.  @p rusage is ignored.
  */
-kern_err_t
-    sys_wait4(u64 pid, u64 wstatus, u64 options, u64 rusage, u64 a5, u64 a6)
+kern_err_t sys_wait4(u64 pid, u64 wstatus, u64 options, u64, u64, u64)
 {
-  (void)rusage;
-  (void)a5;
-  (void)a6;
-
   i32  kstatus     = 0;
   i32 *kstatus_ptr = wstatus ? &kstatus : NULL;
 
@@ -327,63 +281,33 @@ kern_err_t
 }
 
 /** @brief Return the calling process's real user ID (always 0 - root). */
-kern_err_t sys_getuid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_getuid(u64, u64, u64, u64, u64, u64)
 {
-  (void)a1;
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
   return 0;
 }
 
 /** @brief Return the calling process's real group ID (always 0 - root). */
-kern_err_t sys_getgid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_getgid(u64, u64, u64, u64, u64, u64)
 {
-  (void)a1;
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
   return 0;
 }
 
 /** @brief Return the calling process's effective user ID (always 0 - root). */
-kern_err_t sys_geteuid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_geteuid(u64, u64, u64, u64, u64, u64)
 {
-  (void)a1;
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
   return 0;
 }
 
 /** @brief Return the calling process's effective group ID (always 0 - root). */
-kern_err_t sys_getegid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_getegid(u64, u64, u64, u64, u64, u64)
 {
-  (void)a1;
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
   return 0;
 }
 
 /** @brief Store the clear-child-tid address and return the current TID.
  */
-kern_err_t
-    sys_set_tid_address(u64 tidptr, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_set_tid_address(u64 tidptr, u64, u64, u64, u64, u64)
 {
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
   proc_t *p = proc_current();
   if(p)
     p->clear_child_tid = tidptr;
@@ -395,13 +319,8 @@ kern_err_t
 #define ARCH_GET_FS 0x1003
 #define ARCH_GET_GS 0x1004
 
-kern_err_t sys_arch_prctl(u64 code, u64 addr, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_arch_prctl(u64 code, u64 addr, u64, u64, u64, u64)
 {
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   proc_t *p = proc_current();
   u64     base;
 

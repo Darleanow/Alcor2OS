@@ -381,12 +381,6 @@ static bool proc_initial_stack_pages(
   return true;
 }
 
-/**
- * @brief Create a new process from an ELF binary.
- *
- * Allocates a process slot, sets up the address space, loads the ELF,
- * and prepares it for scheduling.
- */
 /* Allocate a user stack and load an ELF into @p p's address space, then
  * build the System V AMD64 startup stack (argc / argv / envp / auxv) and
  * populate p->user_*, p->program_break, p->mmap_base.
@@ -501,11 +495,6 @@ setup_failed:
   return (int)setup_error;
 }
 
-/**
- * @brief Common path: allocate slot, load ELF from memory buffer or open fd.
- *
- * Memory image: @p elf_size > 0 and @p elf_fd < 0. File image: @p elf_fd >= 0.
- */
 static u64 proc_create_inner(
     const char *name, const void *elf_data, u64 elf_size, i64 elf_fd,
     char *const argv[], char *const envp[]
@@ -608,12 +597,7 @@ u64 proc_create_mem(
   return proc_create_inner(name, elf_data, elf_size, -1, argv, envp);
 }
 
-/**
- * @brief External assembly entry point for new processes.
- *
- * Defined in proc.asm. This function performs the initial iretq to enter user
- * mode for newly created processes.
- */
+/* In proc.asm: the way to user mode of a new process. */
 extern void proc_enter_first_time(void);
 
 static void proc_vfork_wake_parent(const proc_t *child);
@@ -675,7 +659,6 @@ i64 proc_exec_replace_image(
   return 0;
 }
 
-/** Wake parent blocked in CLONE_VFORK after @p child exec'd or is exiting. */
 static void proc_vfork_wake_parent(const proc_t *child)
 {
   if(!child)
@@ -692,14 +675,7 @@ void proc_notify_exec(const proc_t *p)
   proc_vfork_wake_parent(p);
 }
 
-/**
- * @brief Exit the current process with the given exit code.
- *
- * Marks the process as PROC_STATE_ZOMBIE, wakes up the parent if waiting,
- * and schedules another process. Never returns.
- *
- * @param code Exit code, or the opposite of the signal that ends the process.
- */
+/* @p code is the status, or the opposite of the signal that ends it. */
 void proc_exit_group(i64 code)
 {
   proc_t *leader = proc_leader(current_proc);
@@ -976,13 +952,9 @@ void proc_schedule(void)
   proc_switch(next);
 }
 
-/**
- * @brief Low-level context switch function.
- *
- * Defined in context.asm. Saves the current stack pointer to *old_rsp,
- * loads new_rsp into RSP, and performs the context switch.
- */
+/* In context.asm. The registers are on the stacks. */
 extern void context_switch(u64 *old_rsp, u64 new_rsp);
+extern void context_switch_first(u64 new_rsp);
 
 /* Address space, kernel stack, TLS and FPU state, then the registers. */
 void proc_switch(proc_t *next)
@@ -995,39 +967,30 @@ void proc_switch(proc_t *next)
 
   proc_t *prev = current_proc;
 
-  /* Save current FS base (TLS) before switching */
   if(prev) {
     prev->fs_base = cpu_get_fs_base();
     save_fpu(prev->fpu_state);
   }
 
-  /* Update states */
   if(prev && prev->state == PROC_STATE_RUNNING) {
     prev->state = PROC_STATE_READY;
   }
   next->state  = PROC_STATE_RUNNING;
   current_proc = next;
 
-  /* Set kernel stack for this process */
   tss_set_rsp0((u64)next->kernel_stack_top);
   current_kernel_rsp = (u64)next->kernel_stack_top;
 
-  /* Switch address space */
   if(!prev || prev->cr3 != next->cr3)
     vmm_switch(next->cr3);
   restore_fpu(next->fpu_state);
 
-  /* Restore FS base (TLS) for new process. Must run even when 0: otherwise
-   * the previous task's %fs leaks across switches (fatal after execve). */
+  /* Even when it is 0: the next process must not see the one of the last. */
   cpu_set_fs_base(next->fs_base);
-  /* Context switch */
-  if(prev) {
+  if(prev)
     context_switch(&prev->saved_rsp, next->saved_rsp);
-  } else {
-    /* First switch, just load new context */
-    extern void context_switch_first(u64 new_rsp);
+  else
     context_switch_first(next->saved_rsp);
-  }
 
   cpu_enable_interrupts();
 }
@@ -1054,44 +1017,23 @@ void proc_start_first(
     p->exe_path[0] = '\0';
   }
 
-  /* Switch to first process */
   p->state     = PROC_STATE_RUNNING;
   current_proc = p;
 
-  /* Install /dev/tty as fds 0 (stdin), 1 (stdout), 2 (stderr) so the first
-   * process - and all its fork children - have real VFS-backed stdio instead
-   * of relying on the sys_io.c fd-fallback paths. */
-  {
-    i64 tty = vfs_open("/dev/tty", O_RDWR);
-    if(tty >= 0) {
-      if(tty != 0)
-        vfs_dup2(tty, 0);
-      vfs_dup2(0, 1);
-      vfs_dup2(0, 2);
-      if(tty > 2)
-        vfs_close(tty);
-    }
+  /* The files 0, 1 and 2, that its children inherit. */
+  i64 tty = vfs_open("/dev/tty", O_RDWR);
+  if(tty >= 0) {
+    for(i64 fd = 0; fd <= 2; fd++)
+      if(fd != tty)
+        vfs_dup2(tty, fd);
+    if(tty > 2)
+      vfs_close(tty);
   }
 
-  /* Set kernel stack for this process */
   tss_set_rsp0((u64)p->kernel_stack_top);
   current_kernel_rsp = (u64)p->kernel_stack_top;
-
-  /* Switch to process's address space */
   vmm_switch(p->cr3);
-
-  /* Jump to process (never returns) - matches context_switch pop order */
-  __asm__ volatile("mov %0, %%rsp\n"
-                   "pop %%r15\n"
-                   "pop %%r14\n"
-                   "pop %%r13\n"
-                   "pop %%r12\n"
-                   "pop %%rbx\n"
-                   "pop %%rbp\n"
-                   "ret\n"
-                   :
-                   : "r"(p->saved_rsp)
-                   : "memory");
+  context_switch_first(p->saved_rsp);
 }
 
 extern void proc_fork_child_entry(void);

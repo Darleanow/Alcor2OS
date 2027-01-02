@@ -68,9 +68,8 @@ static init_file_t *lookup(const char *name)
  * Initfs is read-only; any write-side flag fails the open. The namespace is
  * flat (no nested paths).
  */
-static fs_handle_t init_open(void *fs_data, const char *path, u32 flags)
+static fs_handle_t init_open(void *, const char *path, u32 flags)
 {
-  (void)fs_data;
   if(flags & (O_WRONLY | O_RDWR | O_CREAT | O_TRUNC | O_APPEND))
     return NULL;
 
@@ -90,10 +89,7 @@ static fs_handle_t init_open(void *fs_data, const char *path, u32 flags)
 /** @brief Nothing to release - handles are sentinels or kernel-lifetime
  * node pointers. Kept non-NULL because not every VFS close path is
  * NULL-guarded. */
-static void init_close(fs_handle_t fh)
-{
-  (void)fh;
-}
+static void init_close(fs_handle_t) {}
 
 /** @brief Copy bytes from a registered file into a caller buffer. */
 static i64 init_read(fs_handle_t fh, void *buf, u64 count, u64 offset)
@@ -111,12 +107,8 @@ static i64 init_read(fs_handle_t fh, void *buf, u64 count, u64 offset)
 }
 
 /** @brief Always fails with @c -EROFS; initfs is read-only. */
-static i64 init_write(fs_handle_t fh, const void *buf, u64 count, u64 offset)
+static i64 init_write(fs_handle_t, const void *, u64, u64)
 {
-  (void)fh;
-  (void)buf;
-  (void)count;
-  (void)offset;
   return -EROFS;
 }
 
@@ -141,9 +133,8 @@ static void fill_stat(vfs_stat_t *st, const init_file_t *f)
 }
 
 /** @brief Stat a path. The empty/root path resolves to the directory stub. */
-static i64 init_stat(const void *fs_data, const char *path, vfs_stat_t *st)
+static i64 init_stat(const void *, const char *path, vfs_stat_t *st)
 {
-  (void)fs_data;
   const char *name = strip_slash(path);
   if(!name || name[0] == '\0') {
     fill_stat(st, NULL);
@@ -197,10 +188,8 @@ static const fs_ops_t init_ops = {
 };
 
 /** @brief Mount callback. Single global table; non-NULL signals success. */
-static void *init_mount_cb(const char *source, u32 flags)
+static void *init_mount_cb(const char *, u32)
 {
-  (void)source;
-  (void)flags;
   return (void *)1;
 }
 

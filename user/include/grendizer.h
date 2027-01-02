@@ -1,60 +1,26 @@
 /**
  * @file grendizer.h
- * @brief Single-header CLI parsing library for Alcor2 userland.
+ * @brief Command line parsing for the programs of Alcor2.
  *
- * Grendizer is a zero-dependency, freestanding-compatible C library that
- * provides structured command-line argument parsing and optional subcommand
- * routing.  It is designed for the Alcor2 userland and compiled against musl.
- *
- * @par Design principles
- * - Declarative, zero-allocation API: all state lives in caller-owned structs.
- * - Options are declared with a sentinel-terminated array of ::gr_opt.
- * - Short options (@c -x ) and long options (@c --name ) are supported.
- * - Value-taking options accept @c --name VALUE or @c --name=VALUE .
- * - Short flags may be clustered: @c -xvz expands to @c -x @c -v @c -z .
- * - A bare @c -- ends option scanning; everything after becomes positional.
- * - Built-in @c --help / @c -h handler calls ::gr_usage and returns
- *   ::GR_HELP when neither is defined by the caller.
- * - Positional arguments are collected into a slice; the original @p argv
- *   array is reordered in-place so @c argv[1..positional_count] form a
- *   contiguous block on return.
- *
- * @par Subcommands
- * Declare a sentinel-terminated ::gr_cmd array and call ::gr_dispatch.
- * Subcommands may be nested arbitrarily deep.  @c help and @c --help are
- * handled automatically at every level.
- *
- * @par Quick start
  * @code
- * #include <grendizer.h>
- *
- * int main(int argc, char **argv) {
- *     int verbose   = 0;
- *     const char *output = NULL;
- *
- *     gr_opt opts[] = {
- *         GR_FLAG('v', "verbose", &verbose,       "Enable verbose output"),
- *         GR_STR ('o', "output",  &output, "PATH","Write output to PATH"),
- *         GR_END
- *     };
- *     gr_spec spec = { "mytool", "mytool [options] <input>", opts, NULL };
- *     gr_rest rest;
- *
- *     int rc = gr_parse(&spec, argc, argv, &rest, NULL, 0);
- *     if (rc != GR_OK) return rc == GR_HELP ? 0 : 1;
- *
- *     // rest.argv[0..rest.argc-1] = positional args
- * }
+ * int         verbose = 0;
+ * const char *output  = NULL;
+ * gr_opt      opts[]  = {
+ *     GR_FLAG('v', "verbose", &verbose, "Enable verbose output"),
+ *     GR_STR('o', "output", &output, "PATH", "Write output to PATH"),
+ *     GR_END
+ * };
+ * gr_spec spec = {.program = "mytool", .usage = "[options] <input>",
+ *                 .options = opts};
+ * gr_rest rest;
+ * int     rc = gr_parse(&spec, argc, argv, &rest, NULL, 0);
+ * if(rc != GR_OK)
+ *   return rc == GR_HELP ? 0 : 1;
  * @endcode
  *
- * @par Linking
- * @code
- * $(CC) ... -lgrendizer -lc
- * @endcode
- *
- * @par Thread safety
- * This library uses no global mutable state.  Concurrent calls with
- * independent @c gr_spec / @c gr_rest objects are safe.
+ * Short flags may be grouped (-xvz), a value is glued or the next argument
+ * (-oPATH, --output=PATH, --output PATH) and "--" ends the options. --help and
+ * -h are built in. For a program with subcommands, see ::gr_dispatch.
  */
 
 #ifndef GRENDIZER_H
@@ -99,58 +65,26 @@ extern "C"
     /** Sentinel: terminates a ::gr_opt array.  Use ::GR_END . */
     GR_KIND_END = 0,
 
-    /**
-     * Boolean presence flag.  @c storage must point to an @c int ;
-     * it is set to @c 1 on the first occurrence.  Repeated occurrences
-     * are silently accepted and keep the value at @c 1 .
-     */
+    /** @c int set to 1. */
     GR_KIND_FLAG,
 
-    /**
-     * Accumulating counter.  @c storage must point to an @c int that is
-     * incremented once per occurrence.  Useful for verbosity levels
-     * (@c -v @c -v @c -v or @c -vvv ).
-     */
+    /** @c int incremented each time (-vvv). */
     GR_KIND_COUNT,
 
-    /**
-     * String value.  @c storage must point to a @c const @c char* ;
-     * it is made to point into the original @p argv slice (no heap).
-     */
+    /** @c const @c char* that points into @p argv. */
     GR_KIND_STR,
 
-    /**
-     * Signed decimal integer.  @c storage must point to a @c long .
-     */
+    /** @c long, in decimal. */
     GR_KIND_INT,
 
-    /**
-     * Unsigned decimal integer.  @c storage must point to an
-     * @c unsigned @c long .  A leading minus sign is rejected.
-     */
+    /** @c unsigned @c long, in decimal. */
     GR_KIND_UINT,
 
-    /**
-     * Floating-point value.  @c storage must point to a @c double .
-     * Supported: @c -1.5 , @c 3.14e+2 (hand-rolled; no @c strtod dependency).
-     */
+    /** @c double, as strtod() reads it. */
     GR_KIND_FLOAT,
   } gr_kind;
 
-  /**
-   * @brief Descriptor for one command-line option.
-   *
-   * Build option tables with the helper macros and terminate with ::GR_END :
-   * @code
-   * gr_opt opts[] = {
-   *     GR_FLAG('q', "quiet",  &quiet_flag, "Suppress informational output"),
-   *     GR_INT ('n', "count",  &count_val,  "N", "Repeat N times"),
-   *     GR_END
-   * };
-   * @endcode
-   *
-   * Fields @c short_name and @c long_name may independently be @c 0 / @c NULL ,
-   * but at least one must be non-empty for the option to be usable.
+  /** @brief One option, built with the macros below. ::GR_END ends the table.
    */
   typedef struct gr_opt
   {
@@ -260,42 +194,20 @@ extern "C"
   } gr_rest;
 
   /**
-   * @brief Parse command-line arguments according to @p spec.
+   * @brief Parse the options of @p argv and gather the other arguments.
    *
-   * On success the function returns ::GR_OK and populates @p rest with
-   * the slice of positional arguments found after option processing.
-   *
-   * Built-in help is printed and ::GR_HELP is returned when @c --help or
-   * @c -h is encountered and the caller has not defined an option with
-   * that name in @p spec.options .
-   *
-   * On error the function writes a NUL-terminated human-readable message
-   * into @p errbuf (if non-NULL and @p errcap @> 0) and returns ::GR_ERR .
-   * The message is always terminated correctly; it is truncated with
-   * @c "..." when it exceeds the buffer capacity.
-   *
-   * @param spec     Parsing specification (non-NULL).
-   * @param argv     @c main @c argv ; reordered in place on return.
-   * @param rest     Filled with the positional slice (non-NULL).
-   * @param errcap   Capacity of @p errbuf in bytes, including the NUL
-   * terminator.
-   *
-   * @return ::GR_OK, ::GR_HELP, or ::GR_ERR.
+   * @param argv    Reordered: the positional arguments come first.
+   * @param rest    Filled with the positional arguments.
+   * @param errbuf  Receives the error message, cut to @p errcap bytes. Without
+   *                it the message goes to stderr.
+   * @return ::GR_OK, ::GR_HELP (the help was printed) or ::GR_ERR.
    */
   int gr_parse(
       const gr_spec *spec, int argc, char **argv, gr_rest *rest, char *errbuf,
       size_t errcap
   );
 
-  /**
-   * @brief Emit formatted usage text for @p spec to @p stream.
-   *
-   * Produces a usage line, an aligned options table, and the optional
-   * epilog.  Suitable for custom @c --help handlers.
-   *
-   * @param spec    Specification to describe (non-NULL).
-   * @param stream  Destination stream; uses @c stdout when @c NULL.
-   */
+  /** @brief Print the help of @p spec to @p stream, stdout if @c NULL. */
   void gr_usage(const gr_spec *spec, FILE *stream);
 
   /**
@@ -365,29 +277,17 @@ extern "C"
   } gr_app;
 
   /**
-   * @brief Dispatch @c main arguments through the subcommand tree.
+   * @brief Run the subcommand that @p argv names (tool schema dump ...).
    *
-   * Resolves the subcommand path (e.g. @c tool @c schema @c dump @c ... ),
-   * handles @c help and @c --help at every level, and delegates to the
-   * matching leaf handler.
+   * "help", "--help" and "-h" print the help of any level.
    *
-   * @param app   Application descriptor (non-NULL).
-   *
-   * @return The leaf handler's return value, @c 0 after help output, or
-   *         @c 2 on usage errors.
+   * @return What the handler returns, 0 after the help, 2 on a usage error.
    */
   int gr_dispatch(const gr_app *app, int argc, char **argv);
 
   /**
-   * @brief Return the filename component of @p path (the part after the last
-   * @c '/' ).
-   *
-   * The returned pointer points into the original @p path string; no memory
-   * is allocated.  When @p path is @c NULL, empty, or ends with @c '/' the
-   * function returns @c "." .
-   *
-   * @param path  Source path string (may be @c NULL).
-   * @return Pointer to the basename within @p path.
+   * @brief The part of @p path after the last '/', without a copy.
+   * @return "." if @p path is @c NULL, empty or ends with '/'.
    */
   const char *gr_basename(const char *path);
 

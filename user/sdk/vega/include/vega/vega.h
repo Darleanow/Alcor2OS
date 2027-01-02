@@ -1,35 +1,28 @@
 /**
  * @file vega/vega.h
- * @brief vega - Alcor2's shell scripting language. Public entry points.
- *
- * vega is a from-scratch bash-flavoured shell language with cleaner syntax:
- * brace-delimited control flow, brace string interpolation, and a single
- * canonical form for command substitution. Embedders include this header
- * plus <vega/host.h> (the operations they must implement).
+ * @brief vega, the script language of Alcor2. See user/sdk/vega/README.md.
  */
 
 #ifndef VEGA_H
 #define VEGA_H
 
+#include <stdbool.h>
+
 #define VEGA_VERSION "0.1.0"
 
 /**
- * @brief Parse and execute one line of vega input.
+ * @brief Run a script.
  *
- * @param line Null-terminated input.
- * @return Exit status of the last command, 0 if the line parsed empty.
+ * @return Status of the last command, 0 without any, 2 after a syntax error.
  */
-int vega_run(const char *line);
+int vega_run(const char *script);
 
-/**
- * @brief Assign @p value to vega variable @p name.
- *
- * Variables created via this function are visible to subsequent vega_run
- * calls through $-syntax and {}-interpolation. Hosts use this to implement
- * a `let` builtin or to seed environment-derived variables.
- *
- * @return 0 on success, -1 on allocation failure or table overflow.
- */
+/** @brief Whether more lines would not change what a script is. False inside of
+ * quotes, a block or a heredoc. */
+bool vega_is_complete(const char *script);
+
+/** @brief Set a variable, for the scripts that run next.
+ * @return 0, or -1 without a name. */
 int vega_setvar(const char *name, const char *value);
 
 /** @brief Stop the script that runs, as soon as its current command ends. Can

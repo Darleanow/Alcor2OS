@@ -11,14 +11,8 @@
 #include <alcor2/sys/internal.h>
 #include <alcor2/sys/user.h>
 
-kern_err_t sys_uname(u64 buf, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_uname(u64 buf, u64, u64, u64, u64, u64)
 {
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   struct utsname
   {
     char sysname[65];
@@ -39,14 +33,8 @@ kern_err_t sys_uname(u64 buf, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   return 0;
 }
 
-kern_err_t sys_gettimeofday(u64 tv, u64 tz, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_gettimeofday(u64 tv, u64, u64, u64, u64, u64)
 {
-  (void)tz;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   if(!user_range_writable(tv, 16))
     return -EFAULT;
 
@@ -163,10 +151,8 @@ static kern_err_t futex_wait(u64 uaddr, u32 value, u64 timeout, bool absolute)
   return ret;
 }
 
-kern_err_t
-    sys_futex(u64 uaddr, u64 op, u64 val, u64 timeout, u64 uaddr2, u64 val3)
+kern_err_t sys_futex(u64 uaddr, u64 op, u64 val, u64 timeout, u64, u64 val3)
 {
-  (void)uaddr2;
   u32 cmd = (u32)op & ~(FUTEX_PRIVATE_FLAG | FUTEX_CLOCK_REALTIME);
 
   if(!futex_address_ok(uaddr))
@@ -195,14 +181,8 @@ kern_err_t
   }
 }
 
-kern_err_t sys_clock_gettime(u64 clk, u64 tp, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_clock_gettime(u64, u64 tp, u64, u64, u64, u64)
 {
-  (void)clk;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   struct
   {
     i64 s;
@@ -217,15 +197,8 @@ kern_err_t sys_clock_gettime(u64 clk, u64 tp, u64 a3, u64 a4, u64 a5, u64 a6)
   return 0;
 }
 
-kern_err_t sys_sched_yield(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_sched_yield(u64, u64, u64, u64, u64, u64)
 {
-  (void)a1;
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   /* User scheduling is proc_t-based; yield through proc scheduler. */
   proc_schedule();
   return 0;
@@ -238,15 +211,8 @@ kern_err_t sys_sched_yield(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
  * one byte (bit 0 set) into the user-supplied @p mask buffer and returns
  * the size of the populated mask in bytes (Linux convention).
  */
-kern_err_t sys_sched_getaffinity(
-    u64 pid, u64 cpusetsize, u64 mask, u64 a4, u64 a5, u64 a6
-)
+kern_err_t sys_sched_getaffinity(u64, u64 cpusetsize, u64 mask, u64, u64, u64)
 {
-  (void)pid;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   if(cpusetsize == 0 || !mask)
     return -EINVAL;
 
@@ -302,13 +268,8 @@ static void fill_default_rlimit(u64 resource, struct k_rlimit *out)
   }
 }
 
-kern_err_t sys_getrlimit(u64 resource, u64 rlim, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_getrlimit(u64 resource, u64 rlim, u64, u64, u64, u64)
 {
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   if(!user_range_writable(rlim, sizeof(struct k_rlimit)))
     return -EFAULT;
 
@@ -317,10 +278,9 @@ kern_err_t sys_getrlimit(u64 resource, u64 rlim, u64 a3, u64 a4, u64 a5, u64 a6)
 }
 
 kern_err_t sys_prlimit64(
-    u64 pid, u64 resource, u64 new_limit, u64 old_limit, u64 a5, u64 a6
+    u64, u64 resource, u64 new_limit, u64 old_limit, u64 a5, u64 a6
 )
 {
-  (void)pid;
   (void)new_limit; /* setting limits is a no-op */
   (void)a5;
   (void)a6;

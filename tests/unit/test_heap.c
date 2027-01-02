@@ -1,6 +1,7 @@
 /* Unit tests for heap allocator (heap.c) */
 
 #include "test_common.h"
+#include <alcor2/drivers/console.h>
 #include <alcor2/mm/heap.h>
 #include <alcor2/mm/memory_layout.h>
 #include <alcor2/mm/vmm.h>

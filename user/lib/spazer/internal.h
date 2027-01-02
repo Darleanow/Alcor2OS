@@ -1,9 +1,6 @@
 /**
  * @file user/lib/spazer/internal.h
- * @brief Translation-unit-local helpers shared between spazer modules.
- *
- * Not part of the public API. Anything declared here may change between
- * spazer releases without notice.
+ * @brief Shared by the files of spazer, not public.
  */
 #pragma once
 

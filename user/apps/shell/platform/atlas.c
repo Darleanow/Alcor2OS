@@ -1,496 +1,233 @@
+/**
+ * @file platform/atlas.c
+ * @brief Draws the characters of the font and gives them to the console.
+ */
+
 #include <alcor2/fb_console_ioctl.h>
-#include <fcntl.h>
 #include <ft2build.h>
 #include <shell/atlas.h>
+#include <stdbool.h>
+#include <stddef.h>
 #include <stdint.h>
 #include <stdlib.h>
-#include <string.h>
 #include <sys/ioctl.h>
-#include <sys/stat.h>
 #include <unistd.h>
 #include FT_FREETYPE_H
 #include FT_SYNTHESIS_H
 
-/* Cell and font sizes, in pixels. */
-#define CELL_W  16
-#define CELL_H  30
-#define FIRA_PX 26
+/* In pixels. */
+#define CELL_W     16
+#define CELL_H     30
+#define FONT_PX    26
+#define BASELINE   24 /* the rest of the cell is for the descenders */
+#define CENTER_X   (CELL_W / 2)
+#define CENTER_Y   (CELL_H / 2)
+#define ARC_RADIUS (CELL_W / 4)
 
-/* Codepoint ranges to rasterise. Tuples (start, end_inclusive). */
+#define CELL_BYTES ((size_t)CELL_W * CELL_H)
+
 static const struct
 {
-  uint32_t start, end;
-} kRanges[] = {
-    {0x0020u, 0x007Eu}, /* ASCII printable */
-    {0x00A0u, 0x00FFu}, /* Latin-1 supplement */
-    {0x2500u, 0x257Fu}, /* Box drawing */
-    {0x2580u, 0x259Fu}, /* Block elements */
-    {0x2190u, 0x21FFu}, /* Arrows */
+  uint32_t first, last;
+} ranges[] = {
+    {0x0020, 0x007E}, /* ASCII */
+    {0x00A0, 0x00FF}, /* Latin-1 */
+    {0x2190, 0x21FF}, /* arrows */
+    {0x2500, 0x257F}, /* box drawing */
+    {0x2580, 0x259F}, /* blocks */
 };
 
-#define CP_MAP_SIZE 0x2600u
+#define RANGE_COUNT (sizeof(ranges) / sizeof(ranges[0]))
+#define MAP_SIZE    0x2600u     /* above the last character */
+#define NO_GLYPH    0xFFFFFFFFu /* the console has its own font for these */
 
-/** Edge flags for the procedurally-drawn box-drawing glyphs below. */
+/* The atlas has all the glyphs in the first style, then in the second... */
+typedef enum
+{
+  REGULAR,
+  BOLD,
+  ITALIC,
+  STYLE_COUNT
+} style_t;
+
 enum
 {
-  BX_N = 1,
-  BX_S = 2,
-  BX_E = 4,
-  BX_W = 8
+  NORTH = 1,
+  SOUTH = 2,
+  EAST  = 4,
+  WEST  = 8
 };
 
-/* Rounded corners
- *
- * U+256D ╭  U+256E ╮  U+256F ╯  U+2570 ╰
- *
- * These are NOT in the procedural light-box subset (0x2500-0x253F), so
- * FreeType was used before - its glyph strokes sit at different vertical
- * midpoints than our procedural ─/│, causing visible gaps.
- *
- * We draw them ourselves: straight arms to each connecting edge plus a
- * quarter-circle arc (Bresenham integers, no SSE) that joins them. */
-static int is_arc_corner(uint32_t cp)
+/* The lines of the font do not reach the sides of the cell, which would leave
+ * gaps between two cells: these ones are drawn here. */
+static const struct
 {
-  return cp >= 0x256Du && cp <= 0x2570u;
+  uint32_t codepoint;
+  int      arms;
+  bool     round;
+} lines[] = {
+    {0x2500, EAST | WEST,                 false}, /* ─ */
+    {0x2502, NORTH | SOUTH,               false}, /* │ */
+    {0x250C, EAST | SOUTH,                false}, /* ┌ */
+    {0x2510, WEST | SOUTH,                false}, /* ┐ */
+    {0x2514, EAST | NORTH,                false}, /* └ */
+    {0x2518, WEST | NORTH,                false}, /* ┘ */
+    {0x251C, NORTH | SOUTH | EAST,        false}, /* ├ */
+    {0x2524, NORTH | SOUTH | WEST,        false}, /* ┤ */
+    {0x252C, EAST | WEST | SOUTH,         false}, /* ┬ */
+    {0x2534, EAST | WEST | NORTH,         false}, /* ┴ */
+    {0x253C, NORTH | SOUTH | EAST | WEST, false}, /* ┼ */
+    {0x256D, EAST | SOUTH,                true }, /* ╭ */
+    {0x256E, WEST | SOUTH,                true }, /* ╮ */
+    {0x256F, WEST | NORTH,                true }, /* ╯ */
+    {0x2570, EAST | NORTH,                true }, /* ╰ */
+};
+
+#define LINE_COUNT (sizeof(lines) / sizeof(lines[0]))
+
+/* Lines are two pixels wide: a dot is the pixel and those above and before. */
+static void draw_dot(uint8_t *cell, int x, int y)
+{
+  for(int dy = -1; dy <= 0; dy++)
+    for(int dx = -1; dx <= 0; dx++)
+      if(x + dx >= 0 && x + dx < CELL_W && y + dy >= 0 && y + dy < CELL_H)
+        cell[(y + dy) * CELL_W + x + dx] = 0xff;
 }
 
-static void rasterise_arc_corner(uint32_t idx, uint32_t cp, uint8_t *pixels)
+/* From the sides of the cell to @p gap pixels from its center. */
+static void draw_arms(uint8_t *cell, int arms, int gap)
 {
-#define SET_PX(X, Y)                                                           \
-  do {                                                                         \
-    int _x = (X), _y = (Y);                                                    \
-    if(_x >= 0 && _x < CELL_W && _y >= 0 && _y < CELL_H)                       \
-      pixels                                                                   \
-          [(idx * (size_t)CELL_H + (size_t)_y) * (size_t)CELL_W +              \
-           (size_t)_x] = 0xffu;                                                \
-  } while(0)
-
-  int cx  = CELL_W / 2;
-  int cy  = CELL_H / 2;
-  int cx1 = cx - 1;
-  int cy1 = cy - 1;
-  int r   = CELL_W / 4;
-
-  /* arc_cx/cy: centre of the imaginary circle (r px from cell centre
-   * toward the interior).  dx/dy: sign factors mapping Bresenham octant
-   * to the correct screen quadrant. */
-  int arc_cx, arc_cy, dx, dy;
-  int hx0, hx1; /* horizontal arm column range */
-  int vy0, vy1; /* vertical   arm row    range */
-
-  switch(cp) {
-  case 0x256Du: /* ╭  right + down */
-    arc_cx = cx + r;
-    arc_cy = cy + r;
-    dx     = -1;
-    dy     = -1;
-    hx0    = cx + r;
-    hx1    = CELL_W - 1;
-    vy0    = cy + r;
-    vy1    = CELL_H - 1;
-    break;
-  case 0x256Eu: /* ╮  left  + down */
-    arc_cx = cx - r;
-    arc_cy = cy + r;
-    dx     = 1;
-    dy     = -1;
-    hx0    = 0;
-    hx1    = cx - r;
-    vy0    = cy + r;
-    vy1    = CELL_H - 1;
-    break;
-  case 0x256Fu: /* ╯  left  + up   */
-    arc_cx = cx - r;
-    arc_cy = cy - r;
-    dx     = 1;
-    dy     = 1;
-    hx0    = 0;
-    hx1    = cx - r;
-    vy0    = 0;
-    vy1    = cy - r;
-    break;
-  case 0x2570u: /* ╰  right + up   */
-    arc_cx = cx + r;
-    arc_cy = cy - r;
-    dx     = -1;
-    dy     = 1;
-    hx0    = cx + r;
-    hx1    = CELL_W - 1;
-    vy0    = 0;
-    vy1    = cy - r;
-    break;
-  default:
-    return;
-  }
-
-  for(int x = hx0; x <= hx1; x++) {
-    SET_PX(x, cy);
-    SET_PX(x, cy1);
-  }
-  for(int y = vy0; y <= vy1; y++) {
-    SET_PX(cx, y);
-    SET_PX(cx1, y);
-  }
-
-  SET_PX(arc_cx, cy1);
-  SET_PX(cx1, arc_cy);
-
-  /* Bresenham arc: each point drawn as a 2x2 block toward (X-1, Y-1)
-   * so the arc stays 2px thick and joins the 2px arms without a center
-   * block that would make the elbow look square. */
-  int ax = r, ay = 0, err = 1 - r;
-  while(ax >= ay) {
-    int X0 = arc_cx + dx * ax, Y0 = arc_cy + dy * ay;
-    int X1 = arc_cx + dx * ay, Y1 = arc_cy + dy * ax;
-    SET_PX(X0, Y0);
-    SET_PX(X0 - 1, Y0);
-    SET_PX(X0, Y0 - 1);
-    SET_PX(X0 - 1, Y0 - 1);
-    SET_PX(X1, Y1);
-    SET_PX(X1 - 1, Y1);
-    SET_PX(X1, Y1 - 1);
-    SET_PX(X1 - 1, Y1 - 1);
-    ay++;
-    if(err < 0) {
-      err += 2 * ay + 1;
-    } else {
-      ax--;
-      err += 2 * ay - 2 * ax + 1;
-    }
-  }
-#undef SET_PX
+  for(int x = 0; x <= CELL_W; x++)
+    if((arms & WEST && x <= CENTER_X - gap) ||
+       (arms & EAST && x >= CENTER_X + gap))
+      draw_dot(cell, x, CENTER_Y);
+  for(int y = 0; y <= CELL_H; y++)
+    if((arms & NORTH && y <= CENTER_Y - gap) ||
+       (arms & SOUTH && y >= CENTER_Y + gap))
+      draw_dot(cell, CENTER_X, y);
 }
 
-/** Light single-line box-drawing chars from U+2500..U+253F.
- *  Returns the edge bitmask, or -1 if @p cp isn't covered (FreeType handles
- * it). Drawing them ourselves guarantees adjacent cells join without TTF-edge
- * gaps. */
-static int box_edges_for(uint32_t cp)
+/* Quarter of a circle between the two arms (Bresenham). */
+static void draw_arc(uint8_t *cell, int arms)
 {
-  switch(cp) {
-  case 0x2500u:
-    return BX_E | BX_W; /* ─ */
-  case 0x2502u:
-    return BX_N | BX_S; /* │ */
-  case 0x250Cu:
-    return BX_E | BX_S; /* ┌ */
-  case 0x2510u:
-    return BX_W | BX_S; /* ┐ */
-  case 0x2514u:
-    return BX_E | BX_N; /* └ */
-  case 0x2518u:
-    return BX_W | BX_N; /* ┘ */
-  case 0x251Cu:
-    return BX_N | BX_S | BX_E; /* ├ */
-  case 0x2524u:
-    return BX_N | BX_S | BX_W; /* ┤ */
-  case 0x252Cu:
-    return BX_E | BX_W | BX_S; /* ┬ */
-  case 0x2534u:
-    return BX_E | BX_W | BX_N; /* ┴ */
-  case 0x253Cu:
-    return BX_N | BX_S | BX_E | BX_W; /* ┼ */
-  default:
-    return -1;
+  int toward_x = arms & EAST ? 1 : -1;
+  int toward_y = arms & SOUTH ? 1 : -1;
+  int circle_x = CENTER_X + toward_x * ARC_RADIUS;
+  int circle_y = CENTER_Y + toward_y * ARC_RADIUS;
+  int a        = ARC_RADIUS;
+  int b        = 0;
+  int error    = 1 - ARC_RADIUS;
+  while(a >= b) {
+    draw_dot(cell, circle_x - toward_x * a, circle_y - toward_y * b);
+    draw_dot(cell, circle_x - toward_x * b, circle_y - toward_y * a);
+    b++;
+    if(error >= 0)
+      a--;
+    error += error < 0 ? 2 * b + 1 : 2 * (b - a) + 1;
   }
 }
 
-/** Paint a procedural box-drawing glyph: 2-px strokes from each connecting
- *  edge to the cell centre.
- *
- *  Every character drawn here uses the same rows and columns, so adjacent
- *  cells join without a gap. */
-static void rasterise_box(uint32_t idx, int edges, uint8_t *pixels)
+static bool draw_line(uint8_t *cell, uint32_t codepoint)
 {
-  int cx  = CELL_W / 2;
-  int cy  = CELL_H / 2;
-  int cx1 = cx - 1;
-  int cy1 = cy - 1;
-
-  if(edges & BX_W)
-    for(int x = 0; x <= cx; x++) {
-      pixels[(idx * CELL_H + cy) * CELL_W + x]  = 0xff;
-      pixels[(idx * CELL_H + cy1) * CELL_W + x] = 0xff;
-    }
-  if(edges & BX_E)
-    for(int x = cx; x < CELL_W; x++) {
-      pixels[(idx * CELL_H + cy) * CELL_W + x]  = 0xff;
-      pixels[(idx * CELL_H + cy1) * CELL_W + x] = 0xff;
-    }
-  if(edges & BX_N)
-    for(int y = 0; y <= cy; y++) {
-      pixels[(idx * CELL_H + y) * CELL_W + cx]  = 0xff;
-      pixels[(idx * CELL_H + y) * CELL_W + cx1] = 0xff;
-    }
-  if(edges & BX_S)
-    for(int y = cy; y < CELL_H; y++) {
-      pixels[(idx * CELL_H + y) * CELL_W + cx]  = 0xff;
-      pixels[(idx * CELL_H + y) * CELL_W + cx1] = 0xff;
-    }
+  for(size_t i = 0; i < LINE_COUNT; i++) {
+    if(lines[i].codepoint != codepoint)
+      continue;
+    draw_arms(cell, lines[i].arms, lines[i].round ? ARC_RADIUS : 0);
+    if(lines[i].round)
+      draw_arc(cell, lines[i].arms);
+    return true;
+  }
+  return false;
 }
 
-/** Copy the currently-loaded FreeType glyph into atlas slot @p idx,
- *  baseline-aligned to @p baseline_y and clipped to the cell box. */
-static void rasterise_into_slot(
-    FT_GlyphSlot s, uint32_t idx, int baseline_y, uint8_t *pixels
+static bool
+    draw_glyph(uint8_t *cell, FT_Face face, uint32_t codepoint, style_t style)
+{
+  if(draw_line(cell, codepoint))
+    return true;
+  if(FT_Load_Char(face, codepoint, FT_LOAD_RENDER) != 0)
+    return false;
+  FT_GlyphSlot slot = face->glyph;
+  if(style == BOLD)
+    FT_GlyphSlot_Embolden(slot);
+  else if(style == ITALIC)
+    FT_GlyphSlot_Oblique(slot);
+
+  int left = slot->bitmap_left > 0 ? slot->bitmap_left : 0;
+  int top  = BASELINE - slot->bitmap_top;
+  for(int row = 0; row < (int)slot->bitmap.rows; row++) {
+    const uint8_t *source =
+        slot->bitmap.buffer + (ptrdiff_t)row * slot->bitmap.pitch;
+    int y = top + row;
+    for(int col = 0; col < (int)slot->bitmap.width; col++)
+      if(y >= 0 && y < CELL_H && left + col < CELL_W)
+        cell[y * CELL_W + left + col] = source[col];
+  }
+  return true;
+}
+
+/* Glyph 0 is for the characters that are not in the map. */
+static void draw_atlas(
+    uint8_t *pixels, uint32_t *map, FT_Face face, uint32_t glyphs_per_style
 )
 {
-  int x_off = (int)s->bitmap_left;
-  int y_off = baseline_y - (int)s->bitmap_top;
-  if(x_off < 0)
-    x_off = 0;
-  for(int by = 0; by < (int)s->bitmap.rows; by++) {
-    int dy = y_off + by;
-    if(dy < 0 || dy >= CELL_H)
-      continue;
-    for(int bx = 0; bx < (int)s->bitmap.width; bx++) {
-      int dx = x_off + bx;
-      if(dx < 0 || dx >= CELL_W)
-        continue;
-      pixels[(idx * CELL_H + dy) * CELL_W + dx] =
-          s->bitmap.buffer[by * s->bitmap.pitch + bx];
-    }
+  for(uint32_t i = 0; i < MAP_SIZE; i++)
+    map[i] = NO_GLYPH;
+  for(int style = REGULAR; style < STYLE_COUNT; style++) {
+    uint8_t *cell = pixels + (size_t)style * glyphs_per_style * CELL_BYTES;
+    (void)draw_glyph(cell, face, '?', (style_t)style);
+    uint32_t glyph = 1;
+    for(size_t r = 0; r < RANGE_COUNT; r++)
+      for(uint32_t c = ranges[r].first; c <= ranges[r].last; c++, glyph++)
+        if(draw_glyph(cell + glyph * CELL_BYTES, face, c, (style_t)style))
+          map[c] = glyph;
   }
 }
 
-static int load_font_file(const char *path, uint8_t **out, size_t *osz)
+static int submit(FT_Face face)
 {
-  int fd = open(path, O_RDONLY);
-  if(fd < 0)
-    return -1;
-  struct stat st;
-  if(fstat(fd, &st) < 0 || st.st_size <= 0) {
-    close(fd);
-    return -1;
+  uint32_t glyphs_per_style = 1;
+  for(size_t r = 0; r < RANGE_COUNT; r++)
+    glyphs_per_style += ranges[r].last - ranges[r].first + 1;
+  uint32_t  glyphs = glyphs_per_style * STYLE_COUNT;
+  uint8_t  *pixels = calloc(glyphs, CELL_BYTES);
+  uint32_t *map    = malloc(MAP_SIZE * sizeof(*map));
+  int       result = -1;
+  if(pixels && map) {
+    draw_atlas(pixels, map, face, glyphs_per_style);
+    fb_console_atlas_t atlas = {
+        .pixels_user   = (uintptr_t)pixels,
+        .pixels_size   = (uint32_t)(glyphs * CELL_BYTES),
+        .cell_w        = CELL_W,
+        .cell_h        = CELL_H,
+        .stride_bytes  = CELL_W,
+        .bpp           = 8,
+        .n_glyphs      = glyphs,
+        .cp_map_user   = (uintptr_t)map,
+        .n_cp          = MAP_SIZE,
+        .fallback_idx  = 0,
+        .bold_offset   = BOLD * glyphs_per_style,
+        .italic_offset = ITALIC * glyphs_per_style,
+    };
+    result = ioctl(STDOUT_FILENO, FB_CONSOLE_SET_ATLAS, &atlas);
   }
-  size_t   sz  = (size_t)st.st_size;
-  uint8_t *buf = (uint8_t *)malloc(sz);
-  if(!buf) {
-    close(fd);
-    return -1;
-  }
-  size_t got = 0;
-  while(got < sz) {
-    ssize_t n = read(fd, buf + got, sz - got);
-    if(n <= 0) {
-      free(buf);
-      close(fd);
-      return -1;
-    }
-    got += (size_t)n;
-  }
-  close(fd);
-  *out = buf;
-  *osz = sz;
-  return 0;
+  free(pixels);
+  free(map);
+  return result;
 }
 
 int atlas_submit(const char *font_path)
 {
-  /* Load TTF into memory. */
-  uint8_t *font_data;
-  size_t   font_size;
-  if(load_font_file(font_path, &font_data, &font_size) < 0)
+  FT_Library library;
+  if(FT_Init_FreeType(&library) != 0)
     return -1;
-
-  FT_Library lib;
-  if(FT_Init_FreeType(&lib) != 0) {
-    free(font_data);
-    return -1;
-  }
+  int     result = -1;
   FT_Face face;
-  if(FT_New_Memory_Face(lib, font_data, (FT_Long)font_size, 0, &face) != 0) {
-    FT_Done_FreeType(lib);
-    free(font_data);
-    return -1;
-  }
-  if(FT_Set_Pixel_Sizes(face, 0, FIRA_PX) != 0) {
+  if(FT_New_Face(library, font_path, 0, &face) == 0) {
+    if(FT_Set_Pixel_Sizes(face, 0, FONT_PX) == 0)
+      result = submit(face);
     FT_Done_Face(face);
-    FT_Done_FreeType(lib);
-    free(font_data);
-    return -1;
   }
-
-  /* Count glyphs we'll rasterise (regular only; bold doubles it). */
-  uint32_t n_regular = 0;
-  for(size_t r = 0; r < sizeof kRanges / sizeof kRanges[0]; r++)
-    n_regular += kRanges[r].end - kRanges[r].start + 1u;
-  n_regular += 1; /* slot 0 = fallback '?' */
-
-  uint32_t n_glyphs = n_regular * 3u; /* regular | bold | italic */
-
-  /* Flat atlas: (n_glyphs x CELL_W x CELL_H), 1-byte alpha per pixel.
-   * Slots [0, n_regular): regular.
-   * Slots [n_regular, 2*n_regular): bold (FT_GlyphSlot_Embolden).
-   * Slots [2*n_regular, 3*n_regular): italic (FT_GlyphSlot_Oblique). */
-  size_t    atlas_size = (size_t)n_glyphs * (size_t)CELL_W * (size_t)CELL_H;
-  uint8_t  *pixels     = (uint8_t *)calloc(atlas_size, 1);
-  uint32_t *cp_map     = (uint32_t *)malloc(CP_MAP_SIZE * sizeof(uint32_t));
-  if(!pixels || !cp_map) {
-    free(pixels);
-    free(cp_map);
-    FT_Done_Face(face);
-    FT_Done_FreeType(lib);
-    free(font_data);
-    return -1;
-  }
-  /* 0xFFFFFFFF = no glyph -> kernel falls back to Latin-1 bitmap. */
-  for(uint32_t i = 0; i < CP_MAP_SIZE; i++)
-    cp_map[i] = 0xFFFFFFFFu;
-
-  /* Slot 0 reserved for the fallback glyph ('?'). */
-  uint32_t fallback_idx = 0;
-  uint32_t next_idx     = 1;
-
-  /* The rest of the cell is for the descenders. */
-  const int baseline = (int)(CELL_H * 13 / 16);
-
-  /* Slot 0: fallback glyph ('?'), used when a cell's codepoint isn't mapped. */
-  if(FT_Load_Char(face, (uint32_t)'?', FT_LOAD_RENDER) == 0)
-    rasterise_into_slot(face->glyph, fallback_idx, baseline, pixels);
-
-  /* All requested ranges. Codepoints FreeType can't load are skipped: their
-   * cp_map entries stay 0xFFFFFFFF and the kernel falls back to Latin-1.
-   *
-   * Light box-drawing chars (U+2500..U+253F subset) are drawn procedurally:
-   * Fira's box glyphs don't span the full cell width, so adjacent cells
-   * leave visible gaps. Painting them ourselves guarantees a continuous line.
-   */
-  for(size_t r = 0; r < sizeof kRanges / sizeof kRanges[0]; r++) {
-    for(uint32_t cpi = kRanges[r].start; cpi <= kRanges[r].end; cpi++) {
-      uint32_t idx;
-      int      edges = box_edges_for(cpi);
-      if(edges >= 0) {
-        idx = next_idx++;
-        rasterise_box(idx, edges, pixels);
-      } else if(is_arc_corner(cpi)) {
-        idx = next_idx++;
-        rasterise_arc_corner(idx, cpi, pixels);
-      } else {
-        if(FT_Load_Char(face, cpi, FT_LOAD_RENDER) != 0)
-          continue;
-        idx = next_idx++;
-        rasterise_into_slot(face->glyph, idx, baseline, pixels);
-      }
-      if(cpi < CP_MAP_SIZE)
-        cp_map[cpi] = idx;
-    }
-  }
-
-  /* Bold pass: slots n_regular..n_glyphs-1.
-   * FreeType glyphs: re-render then apply FT_GlyphSlot_Embolden.
-   * Procedural glyphs (box drawing / arc corners): memcpy - already thick. */
-  size_t cell_bytes = (size_t)CELL_W * (size_t)CELL_H;
-
-  if(FT_Load_Char(face, (uint32_t)'?', FT_LOAD_RENDER) == 0) {
-    FT_GlyphSlot_Embolden(face->glyph);
-    rasterise_into_slot(
-        face->glyph, fallback_idx + n_regular, baseline, pixels
-    );
-  } else {
-    memcpy(
-        pixels + (fallback_idx + n_regular) * cell_bytes,
-        pixels + fallback_idx * cell_bytes, cell_bytes
-    );
-  }
-
-  for(size_t r = 0; r < sizeof kRanges / sizeof kRanges[0]; r++) {
-    for(uint32_t cpi = kRanges[r].start; cpi <= kRanges[r].end; cpi++) {
-      if(cpi >= CP_MAP_SIZE)
-        continue;
-      uint32_t reg_idx = cp_map[cpi];
-      if(reg_idx == 0xFFFFFFFFu)
-        continue;
-      uint32_t bold_idx = reg_idx + n_regular;
-
-      int      edges = box_edges_for(cpi);
-      if(edges >= 0 || is_arc_corner(cpi)) {
-        memcpy(
-            pixels + bold_idx * cell_bytes, pixels + reg_idx * cell_bytes,
-            cell_bytes
-        );
-      } else {
-        if(FT_Load_Char(face, cpi, FT_LOAD_RENDER) == 0) {
-          FT_GlyphSlot_Embolden(face->glyph);
-          rasterise_into_slot(face->glyph, bold_idx, baseline, pixels);
-        } else {
-          memcpy(
-              pixels + bold_idx * cell_bytes, pixels + reg_idx * cell_bytes,
-              cell_bytes
-          );
-        }
-      }
-    }
-  }
-
-  /* Italic pass: slots 2*n_regular..3*n_regular-1.
-   * FT_GlyphSlot_Oblique shears the rendered bitmap in-place. */
-  uint32_t italic_base = 2u * n_regular;
-
-  if(FT_Load_Char(face, (uint32_t)'?', FT_LOAD_RENDER) == 0) {
-    FT_GlyphSlot_Oblique(face->glyph);
-    rasterise_into_slot(
-        face->glyph, fallback_idx + italic_base, baseline, pixels
-    );
-  } else {
-    memcpy(
-        pixels + (fallback_idx + italic_base) * cell_bytes,
-        pixels + fallback_idx * cell_bytes, cell_bytes
-    );
-  }
-
-  for(size_t r = 0; r < sizeof kRanges / sizeof kRanges[0]; r++) {
-    for(uint32_t cpi = kRanges[r].start; cpi <= kRanges[r].end; cpi++) {
-      if(cpi >= CP_MAP_SIZE)
-        continue;
-      uint32_t reg_idx = cp_map[cpi];
-      if(reg_idx == 0xFFFFFFFFu)
-        continue;
-      uint32_t italic_idx = reg_idx + italic_base;
-
-      int      edges = box_edges_for(cpi);
-      if(edges >= 0 || is_arc_corner(cpi)) {
-        memcpy(
-            pixels + italic_idx * cell_bytes, pixels + reg_idx * cell_bytes,
-            cell_bytes
-        );
-      } else {
-        if(FT_Load_Char(face, cpi, FT_LOAD_RENDER) == 0) {
-          FT_GlyphSlot_Oblique(face->glyph);
-          rasterise_into_slot(face->glyph, italic_idx, baseline, pixels);
-        } else {
-          memcpy(
-              pixels + italic_idx * cell_bytes, pixels + reg_idx * cell_bytes,
-              cell_bytes
-          );
-        }
-      }
-    }
-  }
-
-  FT_Done_Face(face);
-  FT_Done_FreeType(lib);
-  free(font_data);
-
-  fb_console_atlas_t meta = {
-      .pixels_user   = (uint64_t)(uintptr_t)pixels,
-      .pixels_size   = (uint32_t)atlas_size,
-      .cell_w        = CELL_W,
-      .cell_h        = CELL_H,
-      .stride_bytes  = CELL_W,
-      .bpp           = 8,
-      .n_glyphs      = n_glyphs,
-      .cp_map_user   = (uint64_t)(uintptr_t)cp_map,
-      .n_cp          = CP_MAP_SIZE,
-      .fallback_idx  = fallback_idx,
-      .bold_offset   = n_regular,
-      .italic_offset = italic_base,
-  };
-
-  int rc = ioctl(STDOUT_FILENO, FB_CONSOLE_SET_ATLAS, &meta);
-  /* The kernel copies pixels + cp_map into its own buffers; we can free
-   * the userspace originals now. */
-  free(pixels);
-  free(cp_map);
-  return (rc == 0) ? 0 : -1;
+  FT_Done_FreeType(library);
+  return result;
 }

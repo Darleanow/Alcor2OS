@@ -91,20 +91,17 @@ int main(int argc, char *argv[])
   };
   gr_spec spec = {
       .program = "vega",
-      .usage   = "vega [-c CODE | SCRIPT]",
+      .usage   = "[-c CODE | SCRIPT]",
       .options = opts,
       .epilog  = "  (no args)  read program from stdin",
   };
   gr_rest rest;
-  char    errbuf[128];
 
-  int     rc = gr_parse(&spec, argc, argv, &rest, errbuf, sizeof errbuf);
+  int     rc = gr_parse(&spec, argc, argv, &rest, NULL, 0);
   if(rc == GR_HELP)
     return 0;
-  if(rc == GR_ERR) {
-    (void)fprintf(stderr, "vega: %s\n", errbuf);
+  if(rc == GR_ERR)
     return 2;
-  }
 
   if(version) {
     (void)printf("vega %s\n", VEGA_VERSION);

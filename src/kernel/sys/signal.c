@@ -62,13 +62,9 @@ static int sig_default_ignore(int signum)
  *
  * Syscall 13: rt_sigaction(signum, act, oldact, sigsetsize)
  */
-kern_err_t sys_rt_sigaction(
-    u64 signum, u64 act, u64 oldact, u64 sigsetsize, u64 a5, u64 a6
-)
+kern_err_t
+    sys_rt_sigaction(u64 signum, u64 act, u64 oldact, u64 sigsetsize, u64, u64)
 {
-  (void)a5;
-  (void)a6;
-
   if(sigsetsize != 8)
     return -EINVAL;
   if(signum == 0 || signum >= NSIG)
@@ -106,13 +102,9 @@ kern_err_t sys_rt_sigaction(
  *
  * Syscall 14: rt_sigprocmask(how, set, oldset, sigsetsize)
  */
-kern_err_t sys_rt_sigprocmask(
-    u64 how, u64 set, u64 oldset, u64 sigsetsize, u64 a5, u64 a6
-)
+kern_err_t
+    sys_rt_sigprocmask(u64 how, u64 set, u64 oldset, u64 sigsetsize, u64, u64)
 {
-  (void)a5;
-  (void)a6;
-
   if(sigsetsize != 8)
     return -EINVAL;
 
@@ -163,15 +155,8 @@ kern_err_t sys_rt_sigprocmask(
  *
  * @return Original rax (syscall return value interrupted by signal).
  */
-kern_err_t sys_rt_sigreturn(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_rt_sigreturn(u64, u64, u64, u64, u64, u64)
 {
-  (void)a1;
-  (void)a2;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   syscall_frame_t *frame = syscall_get_current_frame();
   if(!frame)
     return -EINVAL;
@@ -219,13 +204,8 @@ kern_err_t sys_rt_sigreturn(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
  *
  * Syscall 62: kill(pid, sig)
  */
-kern_err_t sys_kill(u64 pid, u64 sig, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_kill(u64 pid, u64 sig, u64, u64, u64, u64)
 {
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   if(sig >= NSIG)
     return -EINVAL;
 
@@ -261,13 +241,8 @@ kern_err_t sys_tgkill(u64 tgid, u64 tid, u64 sig, u64 a4, u64 a5, u64 a6)
 }
 
 /* There is no alternate stack: @p ss is ignored and reported as disabled. */
-kern_err_t sys_sigaltstack(u64 ss, u64 old_ss, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_sigaltstack(u64, u64 old_ss, u64, u64, u64, u64)
 {
-  (void)ss;
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
   const u64 disabled[] = {0, 2, 0}; /* ss_sp, SS_DISABLE, ss_size */
   return old_ss ? copy_to_user(old_ss, disabled, sizeof(disabled)) : 0;
 }

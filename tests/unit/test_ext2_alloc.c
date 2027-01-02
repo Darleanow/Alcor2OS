@@ -234,37 +234,27 @@ static void build_vol(ext2_volume_t *vol, u32 block_size)
   vol->groups             = &gd;
 }
 
-/* alloc_block_in_group: group out of range returns 0 */
-static void alloc_block_in_group_bad_group(void **state)
-{
-  (void)state;
-  ext2_volume_t vol;
-  build_vol(&vol, 1024);
-  /* group=1 >= groups_count=1 */
-  assert_int_equal(alloc_block_in_group(&vol, 1), 0);
-}
-
-/* alloc_block_in_group: no free blocks returns 0 */
-static void alloc_block_in_group_no_free(void **state)
+/* alloc_block: no free blocks returns 0 */
+static void alloc_block_no_free(void **state)
 {
   (void)state;
   ext2_volume_t vol;
   build_vol(&vol, 1024);
   vol.groups[0].bg_free_blocks_count = 0;
-  assert_int_equal(alloc_block_in_group(&vol, 0), 0);
+  assert_int_equal(alloc_block(&vol, 0), 0);
 }
 
-/* alloc_block_in_group: kmalloc failure returns 0 */
+/* alloc_block: kmalloc failure returns 0 */
 static void alloc_block_kmalloc_fail(void **state)
 {
   (void)state;
   ext2_volume_t vol;
   build_vol(&vol, 1024);
   g_kmalloc_ok = false;
-  assert_int_equal(alloc_block_in_group(&vol, 0), 0);
+  assert_int_equal(alloc_block(&vol, 0), 0);
 }
 
-/* alloc_block_in_group: I/O failure returns 0 */
+/* alloc_block: I/O failure returns 0 */
 static void alloc_block_io_fail(void **state)
 {
   (void)state;
@@ -272,11 +262,11 @@ static void alloc_block_io_fail(void **state)
   build_vol(&vol, 1024);
   g_kmalloc_ok = true;
   g_io_ok      = false;
-  assert_int_equal(alloc_block_in_group(&vol, 0), 0);
+  assert_int_equal(alloc_block(&vol, 0), 0);
 }
 
-/* alloc_block_in_group: success allocates block 1 (first data block) */
-static void alloc_block_in_group_success(void **state)
+/* alloc_block: success allocates block 1 (first data block) */
+static void alloc_block_success(void **state)
 {
   (void)state;
   ext2_volume_t vol;
@@ -285,7 +275,7 @@ static void alloc_block_in_group_success(void **state)
   g_io_ok      = true;
   memset(g_bitmap_buf, 0, sizeof(g_bitmap_buf)); /* all blocks free */
 
-  u32 block = alloc_block_in_group(&vol, 0);
+  u32 block = alloc_block(&vol, 0);
   assert_true(block > 0);
   /* group 0, bit 0: first_data_block + 0 */
   assert_int_equal(block, vol.first_data_block);
@@ -414,7 +404,7 @@ static void free_inode_dir_decrements_dir_count(void **state)
   assert_int_equal(vol.groups[0].bg_used_dirs_count, 1);
 }
 
-/* alloc_block_in_group: bitmap full (all bits set) -> bitmap_find_clear returns
+/* alloc_block: bitmap full (all bits set) -> bitmap_find_clear returns
  * -1 */
 static void alloc_block_bitmap_full(void **state)
 {
@@ -424,10 +414,10 @@ static void alloc_block_bitmap_full(void **state)
   g_kmalloc_ok = true;
   g_io_ok      = true;
   memset(g_bitmap_buf, 0xFF, sizeof(g_bitmap_buf)); /* all blocks allocated */
-  assert_int_equal(alloc_block_in_group(&vol, 0), 0);
+  assert_int_equal(alloc_block(&vol, 0), 0);
 }
 
-/* alloc_block_in_group: vol_write_block fails -> returns 0 */
+/* alloc_block: vol_write_block fails -> returns 0 */
 static void alloc_block_write_fails(void **state)
 {
   (void)state;
@@ -437,7 +427,7 @@ static void alloc_block_write_fails(void **state)
   g_io_ok      = true;
   g_write_fail = true; /* make write fail */
   memset(g_bitmap_buf, 0, sizeof(g_bitmap_buf));
-  assert_int_equal(alloc_block_in_group(&vol, 0), 0);
+  assert_int_equal(alloc_block(&vol, 0), 0);
   g_write_fail = false;
 }
 
@@ -476,7 +466,7 @@ static void alloc_block_fallback_group(void **state)
   assert_true(block >= vol.first_data_block + vol.blocks_per_group);
 }
 
-/* alloc_inode_in_group: bitmap full returns 0 */
+/* alloc_inode: bitmap full returns 0 */
 static void alloc_inode_bitmap_full(void **state)
 {
   (void)state;
@@ -503,36 +493,27 @@ static void free_block_write_io_fail(void **state)
   g_write_fail = false;
 }
 
-/* alloc_inode_in_group: group out of range -> 0 */
-static void alloc_inode_group_oob(void **state)
-{
-  (void)state;
-  ext2_volume_t vol;
-  build_vol(&vol, 1024);
-  assert_int_equal(alloc_inode_in_group(&vol, 1, false), 0);
-}
-
-/* alloc_inode_in_group: no free inodes -> 0 */
+/* alloc_inode: no free inodes -> 0 */
 static void alloc_inode_no_free(void **state)
 {
   (void)state;
   ext2_volume_t vol;
   build_vol(&vol, 1024);
   vol.groups[0].bg_free_inodes_count = 0;
-  assert_int_equal(alloc_inode_in_group(&vol, 0, false), 0);
+  assert_int_equal(alloc_inode(&vol, 0, false), 0);
 }
 
-/* alloc_inode_in_group: kmalloc fail -> 0 */
+/* alloc_inode: kmalloc fail -> 0 */
 static void alloc_inode_kmalloc_fail(void **state)
 {
   (void)state;
   ext2_volume_t vol;
   build_vol(&vol, 1024);
   g_kmalloc_ok = false;
-  assert_int_equal(alloc_inode_in_group(&vol, 0, false), 0);
+  assert_int_equal(alloc_inode(&vol, 0, false), 0);
 }
 
-/* alloc_inode_in_group: read fail -> 0 */
+/* alloc_inode: read fail -> 0 */
 static void alloc_inode_read_fail(void **state)
 {
   (void)state;
@@ -540,10 +521,10 @@ static void alloc_inode_read_fail(void **state)
   build_vol(&vol, 1024);
   g_kmalloc_ok = true;
   g_io_ok      = false;
-  assert_int_equal(alloc_inode_in_group(&vol, 0, false), 0);
+  assert_int_equal(alloc_inode(&vol, 0, false), 0);
 }
 
-/* alloc_inode_in_group: write fail -> 0 */
+/* alloc_inode: write fail -> 0 */
 static void alloc_inode_write_fail(void **state)
 {
   (void)state;
@@ -553,7 +534,7 @@ static void alloc_inode_write_fail(void **state)
   g_io_ok      = true;
   g_write_fail = true;
   memset(g_bitmap_buf, 0, sizeof(g_bitmap_buf));
-  assert_int_equal(alloc_inode_in_group(&vol, 0, false), 0);
+  assert_int_equal(alloc_inode(&vol, 0, false), 0);
   g_write_fail = false;
 }
 
@@ -638,11 +619,10 @@ int main(void)
       cmocka_unit_test(find_clear_after_partial_byte),
       cmocka_unit_test(find_clear_middle_of_byte),
       /* alloc_block / free_block */
-      cmocka_unit_test(alloc_block_in_group_bad_group),
-      cmocka_unit_test(alloc_block_in_group_no_free),
+      cmocka_unit_test(alloc_block_no_free),
       cmocka_unit_test(alloc_block_kmalloc_fail),
       cmocka_unit_test(alloc_block_io_fail),
-      cmocka_unit_test(alloc_block_in_group_success),
+      cmocka_unit_test(alloc_block_success),
       cmocka_unit_test(alloc_block_fallback),
       cmocka_unit_test(free_block_out_of_range),
       cmocka_unit_test(free_block_kmalloc_fail),
@@ -658,8 +638,7 @@ int main(void)
       cmocka_unit_test(alloc_block_fallback_group),
       cmocka_unit_test(alloc_inode_bitmap_full),
       cmocka_unit_test(free_block_write_io_fail),
-      /* alloc_inode_in_group error paths */
-      cmocka_unit_test(alloc_inode_group_oob),
+      /* alloc_inode error paths */
       cmocka_unit_test(alloc_inode_no_free),
       cmocka_unit_test(alloc_inode_kmalloc_fail),
       cmocka_unit_test(alloc_inode_read_fail),

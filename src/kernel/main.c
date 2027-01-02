@@ -15,6 +15,7 @@
 #include <alcor2/arch/pit.h>
 #include <alcor2/drivers/ata.h>
 #include <alcor2/drivers/console.h>
+#include <alcor2/drivers/dev_nodes.h>
 #include <alcor2/drivers/fb_console.h>
 #include <alcor2/drivers/fb_user.h>
 #include <alcor2/drivers/keyboard.h>
@@ -24,6 +25,7 @@
 #include <alcor2/fs/ext2.h>
 #include <alcor2/fs/file_cache.h>
 #include <alcor2/fs/initfs.h>
+#include <alcor2/fs/ramfs.h>
 #include <alcor2/fs/vfs.h>
 #include <alcor2/kstdlib.h>
 #include <alcor2/limine.h>
@@ -35,9 +37,6 @@
 #include <alcor2/proc/sched.h>
 #include <alcor2/sys/syscall.h>
 #include <alcor2/types.h>
-
-extern void ramfs_init(void);
-extern void dev_nodes_init(void);
 
 LIMINE_BASE_REVISION(3)
 LIMINE_REQUESTS_START

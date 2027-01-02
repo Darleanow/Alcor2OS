@@ -1,10 +1,6 @@
 /**
  * @file apps/vega/host.c
- * @brief vega CLI host implementation.
- *
- * The CLI has no host-side builtins (cd/pwd/etc. live in the shell). Plain
- * stubs return false / -1 so libvega falls through to the external command
- * path for every command.
+ * @brief The interpreter has no builtin: cd, pwd... are those of the shell.
  */
 
 #include <stdbool.h>

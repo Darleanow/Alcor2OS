@@ -12,9 +12,8 @@
 #include <alcor2/arch/io.h>
 #include <alcor2/arch/pic.h>
 #include <alcor2/arch/pit.h>
+#include <alcor2/drivers/fb_console.h>
 #include <alcor2/proc/sched.h>
-
-void fb_console_tick(void);
 
 #define PIT_CHANNEL0 0x40
 #define PIT_CMD      0x43
@@ -26,9 +25,8 @@ static volatile u64 mono_ns         = 0;
 static u32          ns_per_tick     = 1000000000u / PIT_TICK_HZ;
 static bool         preempt_enabled = false;
 
-static void         pit_irq_handler(u8 irq)
+static void         pit_irq_handler(u8)
 {
-  (void)irq;
   mono_ns += ns_per_tick;
   fb_console_tick();
   if(preempt_enabled)

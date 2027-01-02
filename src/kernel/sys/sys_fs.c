@@ -45,10 +45,12 @@ struct stat_buf
   i64 unused[3];
 };
 
-#define S_IFIFO 0010000
-#define S_IFDIR 0040000
-#define S_IFREG 0100000
-#define S_IFLNK 0120000
+#define AT_FDCWD (-100)
+
+#define S_IFIFO  0010000
+#define S_IFDIR  0040000
+#define S_IFREG  0100000
+#define S_IFLNK  0120000
 
 /** @brief Return non-zero if @p path refers to the @c /proc/self/exe virtual
  * symlink. */
@@ -219,8 +221,6 @@ kern_err_t sys_access(u64 path, u64 mode, u64 a3, u64 a4, u64 a5, u64 a6)
 kern_err_t
     sys_faccessat(u64 dirfd, u64 pathname, u64 mode, u64 flags, u64 a5, u64 a6)
 {
-  const i64 AT_FDCWD = -100;
-
   (void)a5;
   (void)a6;
   (void)flags;
@@ -245,7 +245,6 @@ kern_err_t sys_newfstatat(
     u64 dirfd, u64 pathname, u64 statbuf, u64 flags, u64 a5, u64 a6
 )
 {
-  const i64 AT_FDCWD            = -100;
   const u32 AT_SYMLINK_NOFOLLOW = 0x100u;
   const u32 AT_NO_AUTOMOUNT     = 0x800u;
   const u32 AT_EMPTY_PATH       = 0x1000u;
@@ -592,7 +591,6 @@ kern_err_t sys_symlink(u64 target, u64 linkpath, u64 a3, u64 a4, u64 a5, u64 a6)
  */
 kern_err_t sys_openat(u64 dirfd, u64 path, u64 flags, u64 mode, u64 a5, u64 a6)
 {
-  const i64 AT_FDCWD = -100;
   if((i64)dirfd != AT_FDCWD)
     return -ENOSYS;
   return sys_open(path, flags, mode, 0, a5, a6);

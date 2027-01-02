@@ -1,4 +1,5 @@
 #include "test_common.h"
+#include <alcor2/drivers/console.h>
 #include <alcor2/types.h>
 #include <string.h>
 

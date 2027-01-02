@@ -110,14 +110,14 @@ void exception_handler(interrupt_frame_t *frame)
   }
   console_print("\n");
 
-  console_printf("RIP: %lx\n", frame->rip);
-  console_printf("RSP: %lx\n", frame->rsp);
-  console_printf("ERR: %lx\n", frame->error_code);
+  console_printf("RIP: 0x%lx\n", frame->rip);
+  console_printf("RSP: 0x%lx\n", frame->rsp);
+  console_printf("ERR: 0x%lx\n", frame->error_code);
 
   if(frame->vector == X86_VEC_PAGE_FAULT) {
     u64 cr2;
     __asm__ volatile("mov %%cr2, %0" : "=r"(cr2));
-    console_printf("CR2: %lx\n", cr2);
+    console_printf("CR2: 0x%lx\n", cr2);
   }
 
   if(user_fault && g_proc_hooks.exit) {
@@ -136,18 +136,10 @@ void                  irq_register(u8 irq, irq_handler_fn handler)
     irq_handlers[irq] = handler;
 }
 
-#define IRQ_TRACE 0
-
 void irq_handler(u8 irq)
 {
-  if(irq < PIC_IRQ_LINE_COUNT && irq_handlers[irq]) {
-#if IRQ_TRACE
-    if(irq != IRQ_TIMER)
-      console_printf("[irq] %d\n", (int)irq);
-#endif
+  if(irq < PIC_IRQ_LINE_COUNT && irq_handlers[irq])
     irq_handlers[irq](irq);
-  }
-
   pic_eoi(irq);
 }
 

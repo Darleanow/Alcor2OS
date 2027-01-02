@@ -1,27 +1,20 @@
 /**
  * @file vega/internal/expand.h
- * @brief Sdk-internal expansion helpers. vega_setvar lives in <vega/vega.h>
- * because hosts implement `let` against it.
+ * @brief From the words of the source to their values.
  */
 
 #ifndef VEGA_EXPAND_H
 #define VEGA_EXPAND_H
 
-/** @brief Record the exit status of the most recently completed command. */
+/** @brief Set $?. */
 void expand_set_status(int status);
 
-/**
- * @brief Look up a user variable.
- * @return Value string, or empty string if unset. Caller must not free.
- */
-const char *expand_getvar(const char *name);
+/** @brief Value of a word: its quotes are removed, its $ replaced. It is always
+ * one word, even with spaces.
+ * @return A string to free, or NULL if a $(...) could not run. */
+char *expand_word(const char *word);
 
-/**
- * @brief Expand $-syntax in @p src and return a new heap-allocated string.
- *        The caller takes ownership and must free.
- *
- * @return Newly allocated expanded string, or NULL on allocation failure.
- */
-char *expand_word(const char *src);
+/** @brief Same for the lines of a heredoc, where quotes are ordinary. */
+char *expand_heredoc(const char *text);
 
 #endif /* VEGA_EXPAND_H */
