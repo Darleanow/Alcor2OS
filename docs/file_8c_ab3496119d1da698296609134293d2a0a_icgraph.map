@@ -1,7 +1,7 @@
 <map id="ext2_close" name="ext2_close">
-<area shape="rect" id="Node000001" title="Close an ext2 file handle." alt="" coords="176,31,268,56"/>
-<area shape="rect" id="Node000002" href="$ops_8c.html#a70bd34c87c3098559b390c7a2feb3cd6" title="fs_ops_t.close shim." alt="" coords="5,5,128,31"/>
+<area shape="rect" id="Node000001" title="Close a file handle." alt="" coords="176,31,268,56"/>
+<area shape="rect" id="Node000002" href="$ops_8c.html#a70bd34c87c3098559b390c7a2feb3cd6" title=" " alt="" coords="5,5,128,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="162,36,128,31,129,25,163,31"/>
-<area shape="rect" id="Node000003" href="$ops_8c.html#a595f6c9fe7f4bf9922cc86d06469caa5" title="fs_ops_t.open shim — routes O_CREAT to ext2_create, else to ext2_open, then applies O_TRUNC." alt="" coords="7,55,127,80"/>
+<area shape="rect" id="Node000003" href="$ops_8c.html#a595f6c9fe7f4bf9922cc86d06469caa5" title=" " alt="" coords="7,55,127,80"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="163,55,127,61,126,55,162,50"/>
 </map>

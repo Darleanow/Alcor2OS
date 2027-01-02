@@ -1,0 +1,32 @@
+<map id="dirent_valid" name="dirent_valid">
+<area shape="rect" id="Node000001" title="Whether the entry at off of a directory block is well formed." alt="" coords="583,104,681,129"/>
+<area shape="rect" id="Node000002" href="$dir__entry_8c.html#a620c9af80a711914ccba5ef0c37925b0" title="Count non&#45;./.. dirents in a single block buffer." alt="" coords="355,5,531,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="606,96,573,69,533,44,505,33,507,28,536,40,576,65,609,92"/>
+<area shape="rect" id="Node000006" href="$dir__entry_8c.html#a7e797fd0335d62d125f2361b79980b4e" title="Locate the dirent named name inside a single block buffer." alt="" coords="365,104,521,129"/>
+<area shape="poly" id="edge4_Node000001_Node000006" title=" " alt="" coords="569,119,522,119,522,114,569,114"/>
+<area shape="rect" id="Node000025" href="$dir__entry_8c.html#a1c2bfaa849681e0907cbb210cfd55bde" title="Remove the dirent named name from a single block buffer." alt="" coords="352,55,535,80"/>
+<area shape="poly" id="edge7_Node000001_Node000025" title=" " alt="" coords="569,103,492,83,494,78,570,98"/>
+<area shape="rect" id="Node000027" href="$dir__entry_8c.html#a5b4bb0cf0b643113d6774ddfb49c05d0" title="Try to insert a new dirent into a single block by splicing slack." alt="" coords="368,157,519,183"/>
+<area shape="poly" id="edge11_Node000001_Node000027" title=" " alt="" coords="574,136,490,160,488,155,572,131"/>
+<area shape="rect" id="Node000031" href="$dir_8c.html#ababeb4e8c776d2b2c367e0f49234c2f9" title="Read a directory entry, without its size." alt="" coords="391,211,495,236"/>
+<area shape="poly" id="edge14_Node000001_Node000031" title=" " alt="" coords="610,141,577,169,536,196,496,213,494,208,533,192,573,165,607,137"/>
+<area shape="rect" id="Node000003" href="$dir__entry_8c.html#a846f948811faccd55e96a7bcf1eb8747" title="Check whether dir_inode contains anything beyond . and .." alt="" coords="181,5,287,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="341,21,288,21,288,15,341,15"/>
+<area shape="rect" id="Node000004" href="$dir_8c.html#aa4c996b297c8e722153eb3b32cd065ca" title="Remove an empty directory." alt="" coords="14,5,107,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="167,21,107,21,107,15,167,15"/>
+<area shape="rect" id="Node000007" href="$dir__entry_8c.html#a44847a1e74b0df6de11296fd8980308e" title="Look up an entry by name inside directory dir_inode." alt="" coords="179,104,289,129"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="351,119,290,119,290,114,351,114"/>
+<area shape="rect" id="Node000008" href="$path_8c.html#a080a1a18b71a8be499530dfb4074d362" title="Walk path from the root of the volume." alt="" coords="16,104,105,129"/>
+<area shape="poly" id="edge6_Node000007_Node000008" title=" " alt="" coords="165,119,106,119,106,114,165,114"/>
+<area shape="rect" id="Node000026" href="$dir__entry_8c.html#af34fc009f5ec9683665f000e226a64bd" title="Remove a directory entry." alt="" coords="165,55,303,80"/>
+<area shape="poly" id="edge8_Node000025_Node000026" title=" " alt="" coords="338,70,303,70,303,65,338,65"/>
+<area shape="poly" id="edge9_Node000026_Node000004" title=" " alt="" coords="175,53,106,33,107,28,177,48"/>
+<area shape="rect" id="Node000013" href="$dir_8c.html#ab2db24d7e702d63816085153ecf3eef7" title="Remove a file from an ext2 volume." alt="" coords="11,55,110,80"/>
+<area shape="poly" id="edge10_Node000026_Node000013" title=" " alt="" coords="152,70,110,70,110,65,152,65"/>
+<area shape="rect" id="Node000028" href="$dir__entry_8c.html#a636acc589597366c76316781d88c4505" title="Try to splice the new entry into any existing block&#39;s slack." alt="" coords="164,154,304,194"/>
+<area shape="poly" id="edge12_Node000027_Node000028" title=" " alt="" coords="355,174,304,175,304,170,355,169"/>
+<area shape="rect" id="Node000029" href="$dir__entry_8c.html#a4f4dc40dd4d7fa626fb34219002c1637" title="Insert a new entry into dir_inode (creating a new data block if no existing block has room)." alt="" coords="5,161,116,187"/>
+<area shape="poly" id="edge13_Node000028_Node000029" title=" " alt="" coords="150,177,116,177,116,171,150,171"/>
+<area shape="rect" id="Node000032" href="$ops_8c.html#a8b01b0f12e74e9ca626d34d91d6f9e65" title="fs_ops_t.readdir shim &#45; copies one entry&#39;s name + stat." alt="" coords="167,219,301,244"/>
+<area shape="poly" id="edge15_Node000031_Node000032" title=" " alt="" coords="378,228,302,231,301,226,377,223"/>
+</map>

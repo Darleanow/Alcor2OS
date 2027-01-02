@@ -7,7 +7,7 @@ var searchData=
   ['elf_2ec_4',['elf.c',['../elf_8c.html',1,'']]],
   ['elf_2eh_5',['elf.h',['../elf_8h.html',1,'']]],
   ['errno_2eh_6',['errno.h',['../errno_8h.html',1,'']]],
-  ['exec_2ec_7',['exec.c',['../exec_8c.html',1,'']]],
+  ['exec_2ec_7',['exec.c',['../src_2kernel_2process_2exec_8c.html',1,'(Global Namespace)'],['../user_2sdk_2vega_2exec_8c.html',1,'(Global Namespace)']]],
   ['exec_2eh_8',['exec.h',['../exec_8h.html',1,'']]],
   ['expand_2ec_9',['expand.c',['../expand_8c.html',1,'']]],
   ['expand_2eh_10',['expand.h',['../expand_8h.html',1,'']]],

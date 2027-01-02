@@ -1,29 +1,22 @@
 <map id="sys_creat" name="sys_creat">
-<area shape="rect" id="Node000001" title="Create or truncate a file at pathname (open with O_WRONLY|O_CREAT|O_TRUNC)." alt="" coords="5,157,89,183"/>
-<area shape="rect" id="Node000002" href="$sys__fs_8c.html#adcd3dedc92d59bac3e8a22803f6d7b8e" title="Open or create a file and return a file descriptor." alt="" coords="137,157,220,183"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,167,124,167,124,173,89,173"/>
-<area shape="rect" id="Node000003" href="$sys__fs_8c.html#a2b62b386a750a6392a02d67953da3095" title="Return true if ptr is a valid, non&#45;NULL user&#45;space pointer." alt="" coords="268,69,372,95"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="199,155,286,100,289,104,202,159"/>
-<area shape="rect" id="Node000005" href="$vfs_8c.html#ab5bd80a9a513b26f0163e722c9def638" title="Open or create a file and install a file descriptor." alt="" coords="279,181,361,207"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="221,174,266,182,265,187,220,180"/>
-<area shape="rect" id="Node000004" href="$vmm_8c.html#ae8c1a22dcc48b0b427c8272d84b88ca0" title="Check if a pointer is in user space." alt="" coords="427,5,561,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="355,67,445,33,447,38,357,72"/>
-<area shape="rect" id="Node000006" href="$vfs_8c.html#a7a6905322835d34f51e6b34bd87075da" title="Allocate and zero a free OFT slot; refcount is initialised to 1." alt="" coords="455,205,533,231"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="361,197,442,208,441,213,361,202"/>
-<area shape="rect" id="Node000009" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="616,304,719,329"/>
-<area shape="poly" id="edge6_Node000005_Node000009" title=" " alt="" coords="328,206,339,235,358,273,386,310,402,326,421,338,446,348,472,354,527,355,579,345,623,332,625,337,580,351,527,360,472,359,444,354,419,343,399,330,382,313,354,276,334,238,323,208"/>
-<area shape="rect" id="Node000010" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="618,255,717,280"/>
-<area shape="poly" id="edge7_Node000005_Node000010" title=" " alt="" coords="327,179,362,134,388,110,419,92,460,76,495,69,530,74,569,92,589,106,606,123,633,163,651,205,663,240,658,242,646,207,628,166,602,127,586,110,567,96,529,79,496,75,461,81,421,96,391,114,366,137,331,183"/>
-<area shape="rect" id="Node000011" href="$vfs_8c.html#aa3642862a395542eb9bd7c999dcf795f" title="Find the mount whose target is the longest prefix of path." alt="" coords="433,107,555,132"/>
-<area shape="poly" id="edge8_Node000005_Node000011" title=" " alt="" coords="342,179,419,141,436,134,438,139,421,146,345,184"/>
-<area shape="rect" id="Node000015" href="$vfs_8c.html#af1e90ca12131ca668303e7b23f903842" title="Install a new fd in the calling process pointing at OFT slot oft_idx." alt="" coords="439,255,549,280"/>
-<area shape="poly" id="edge9_Node000005_Node000015" title=" " alt="" coords="347,204,421,240,442,248,440,253,419,244,345,209"/>
-<area shape="rect" id="Node000016" href="$vfs_8c.html#a51d7bce96d1618609b4420f3aa8146b7" title="Build an absolute, normalised path in out." alt="" coords="420,304,568,329"/>
-<area shape="poly" id="edge12_Node000005_Node000016" title=" " alt="" coords="333,205,370,246,394,269,421,289,435,296,432,301,419,294,391,273,366,250,329,209"/>
-<area shape="rect" id="Node000021" href="$vfs_8c.html#a717a1fb6f59873ee3957f52bbb945bc7" title="Decrement the OFT refcount for slot idx." alt="" coords="433,156,555,181"/>
-<area shape="poly" id="edge15_Node000005_Node000021" title=" " alt="" coords="361,185,419,177,420,182,361,191"/>
-<area shape="poly" id="edge10_Node000015_Node000009" title=" " alt="" coords="540,277,609,298,608,303,539,283"/>
-<area shape="poly" id="edge11_Node000015_Node000010" title=" " alt="" coords="549,265,604,265,604,270,549,270"/>
-<area shape="poly" id="edge13_Node000016_Node000009" title=" " alt="" coords="568,314,602,314,602,319,568,319"/>
-<area shape="poly" id="edge14_Node000016_Node000010" title=" " alt="" coords="539,301,608,281,609,286,540,307"/>
+<area shape="rect" id="Node000001" title="Create or truncate a file at pathname (open with O_WRONLY|O_CREAT|O_TRUNC)." alt="" coords="5,108,89,133"/>
+<area shape="rect" id="Node000002" href="$sys__fs_8c.html#adcd3dedc92d59bac3e8a22803f6d7b8e" title="Open or create a file and return a file descriptor." alt="" coords="137,108,220,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,118,124,118,124,123,89,123"/>
+<area shape="rect" id="Node000003" href="$user_8c.html#a9a56c61044a4b733416aafbd669ac473" title="Whether ptr is a string of less than 4096 bytes." alt="" coords="268,44,385,69"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="208,105,283,73,285,77,210,110"/>
+<area shape="rect" id="Node000073" href="$vfs_8c.html#ab5bd80a9a513b26f0163e722c9def638" title="Open or create a file." alt="" coords="286,132,367,157"/>
+<area shape="poly" id="edge4_Node000002_Node000073" title=" " alt="" coords="221,125,273,133,272,139,220,130"/>
+<area shape="rect" id="Node000004" href="$user_8c.html#a6b6058c70ffe2fb9cefb432244dafa13" title="Whether size bytes at ptr can be read." alt="" coords="433,5,551,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="381,41,423,31,424,36,382,46"/>
+<area shape="rect" id="Node000074" href="$vfs_8c.html#aeda51a60810d459d3189c009702f8942" title=" " alt="" coords="599,81,684,107"/>
+<area shape="poly" id="edge5_Node000073_Node000074" title=" " alt="" coords="346,130,385,109,433,91,472,85,512,82,585,85,585,90,512,88,473,90,434,97,387,113,349,134"/>
+<area shape="rect" id="Node000075" href="$vfs_8c.html#ab143e2161919cec3768dc341b8c26b31" title="Whether a file that exists can be opened with flags." alt="" coords="443,107,541,132"/>
+<area shape="poly" id="edge6_Node000073_Node000075" title=" " alt="" coords="367,136,429,126,429,132,368,141"/>
+<area shape="rect" id="Node000076" href="$vfs_8c.html#a3483bd8937b7cac13bbd736cc22e24da" title=" " alt="" coords="447,156,537,181"/>
+<area shape="poly" id="edge8_Node000073_Node000076" title=" " alt="" coords="368,148,434,158,433,163,367,153"/>
+<area shape="rect" id="Node000077" href="$vfs_8c.html#ad1e9f3039afc2d3f335b68200e2c3710" title="Give a descriptor to a file that the driver opened." alt="" coords="447,205,537,231"/>
+<area shape="poly" id="edge9_Node000073_Node000077" title=" " alt="" coords="357,155,434,190,450,197,448,202,432,195,355,160"/>
+<area shape="rect" id="Node000089" href="$vfs_8c.html#acaac3e1d52b40eda4d50b349996b0686" title="Find the mount that holds path." alt="" coords="447,255,537,280"/>
+<area shape="poly" id="edge10_Node000073_Node000089" title=" " alt="" coords="341,156,381,196,435,240,446,246,444,251,432,244,377,200,337,159"/>
+<area shape="poly" id="edge7_Node000075_Node000074" title=" " alt="" coords="541,108,584,101,585,106,542,114"/>
 </map>

@@ -1,12 +1,12 @@
 <map id="include/alcor2/sys/internal.h" name="include/alcor2/sys/internal.h">
 <area shape="rect" id="Node000001" title="Kernel&#45;only syscall layer declarations, not a public API." alt="" coords="632,5,771,45"/>
-<area shape="rect" id="Node000002" href="$proc_8c.html" title="Process lifecycle, scheduling, fork/exec/exit, and context switching." alt="" coords="5,93,144,133"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html" title="Life of a process: clone, exit, waitpid." alt="" coords="5,93,144,133"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="619,37,408,59,156,96,145,98,144,93,156,91,408,54,618,31"/>
 <area shape="rect" id="Node000003" href="$sys__dispatch_8c.html" title="Numbered syscall lookup and dispatch." alt="" coords="169,93,306,133"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="619,42,319,96,307,99,306,93,318,91,618,37"/>
 <area shape="rect" id="Node000004" href="$sys__fb_8c.html" title="Syscalls: framebuffer info + mmap (userspace drawing / font stacks)." alt="" coords="331,101,499,126"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="626,52,454,103,452,98,625,47"/>
-<area shape="rect" id="Node000005" href="$sys__fs_8c.html" title="Filesystem syscalls: open, close, stat, seek, rename, chdir, …" alt="" coords="523,101,690,126"/>
+<area shape="rect" id="Node000005" href="$sys__fs_8c.html" title="Filesystem syscalls: open, close, stat, seek, rename, chdir, ..." alt="" coords="523,101,690,126"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="672,57,622,102,618,98,668,53"/>
 <area shape="rect" id="Node000006" href="$sys__io_8c.html" title="I/O syscalls: read, readv, write, writev, lseek, ioctl, nanosleep, select, poll." alt="" coords="714,101,881,126"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="735,53,786,98,782,102,731,57"/>

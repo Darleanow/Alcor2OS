@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Format a message to the kernel debug log (debugcon).">
+<g id="a_Node000001"><a xlink:title=" ">
 <polygon fill="#999999" stroke="#666666" points="174,-19 133,-19 133,0 174,0 174,-19"/>
 <text text-anchor="middle" x="153.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">klogf</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="sys__dispatch_8c.html#a95f2b068e142b45d49e5ee46268e9c95" target="_top" xlink:title="Dispatch a syscall from the architecture&#45;specific entry point.">
+<g id="a_Node000002"><a xlink:href="sys__dispatch_8c.html#a95f2b068e142b45d49e5ee46268e9c95" target="_top" xlink:title="Syscall dispatcher (called from ASM entry).">
 <polygon fill="white" stroke="#666666" points="97,-19 0,-19 0,0 97,0 97,-19"/>
 <text text-anchor="middle" x="48.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">syscall_dispatch</text>
 </a>

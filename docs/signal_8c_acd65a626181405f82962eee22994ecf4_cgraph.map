@@ -1,0 +1,16 @@
+<map id="sys_tgkill" name="sys_tgkill">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,44,89,70"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html#a83048efe1b9806dbf8041cf77680cae6" title="Get process by PID." alt="" coords="548,95,627,120"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,42,166,22,270,6,328,3,387,5,445,13,501,29,522,40,540,53,570,83,566,86,537,57,519,44,499,34,444,18,386,10,328,8,271,11,167,27,89,47"/>
+<area shape="rect" id="Node000003" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="401,44,500,70"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="90,54,388,54,388,60,90,60"/>
+<area shape="rect" id="Node000004" href="$signal_8c.html#a09fcf106cfcfa439848f6966a4cafb98" title=" " alt="" coords="137,95,213,120"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="81,67,131,87,129,92,79,72"/>
+<area shape="rect" id="Node000005" href="$signal_8c.html#aefa1cd51b1b083b9e91d5d5ff345136d" title="Send a signal to a process or a thread, 0 only checks it exists." alt="" coords="261,95,353,120"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="213,105,247,105,247,110,213,110"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="354,105,534,105,534,110,354,110"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="343,92,400,72,402,77,345,97"/>
+<area shape="rect" id="Node000006" href="$signal_8c.html#a7074927000ae63eff0dbe4b580f4036e" title="Asynchronously deliver a signal to a process." alt="" coords="403,146,499,171"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="345,118,402,138,400,143,343,123"/>
+<area shape="poly" id="edge8_Node000006_Node000002" title=" " alt="" coords="485,143,538,123,540,128,487,148"/>
+</map>

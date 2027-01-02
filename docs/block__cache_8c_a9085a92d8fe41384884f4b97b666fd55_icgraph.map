@@ -1,0 +1,13 @@
+<map id="block_cache_flush" name="block_cache_flush">
+<area shape="rect" id="Node000001" title="Write everything to the disk." alt="" coords="461,31,601,56"/>
+<area shape="rect" id="Node000002" href="$sys__fs_8c.html#ab7f9db59b284daec8a68f6028558dcbf" title="Write the delayed disk blocks now." alt="" coords="332,5,413,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="447,33,413,27,414,22,448,27"/>
+<area shape="rect" id="Node000004" href="$block__cache_8c.html#ac5bdd6971752a04235ca0a672bceeb92" title="Body of the kernel thread that writes the delayed blocks." alt="" coords="343,55,403,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="448,59,403,66,402,60,447,53"/>
+<area shape="rect" id="Node000003" href="$sys__fs_8c.html#aafe6d9970c768185b92db2e13b268f9e" title=" " alt="" coords="191,5,277,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="318,21,277,21,277,15,318,15"/>
+<area shape="rect" id="Node000005" href="$block__cache_8c.html#ae474aa5d05b86ec0403aadc7bf8d52a6" title=" " alt="" coords="184,55,284,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="329,70,284,70,284,65,329,65"/>
+<area shape="rect" id="Node000006" href="$block__cache_8c.html#abc3920f95883aea0a40d0e15fb693c4c" title="Put the cache in front of a disk. There is a single one." alt="" coords="5,55,136,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="170,70,136,70,136,65,170,65"/>
+</map>

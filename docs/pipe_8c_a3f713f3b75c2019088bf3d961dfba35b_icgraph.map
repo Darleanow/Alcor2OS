@@ -1,0 +1,26 @@
+<map id="pipe_close_end" name="pipe_close_end">
+<area shape="rect" id="Node000001" title=" " alt="" coords="735,56,857,81"/>
+<area shape="rect" id="Node000002" href="$pipe_8c.html#a91679a09e4a3fe0a9bc4eb5d3c1f9c24" title="Release the read end of a pipe." alt="" coords="560,80,685,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="722,82,686,87,685,81,721,76"/>
+<area shape="rect" id="Node000034" href="$pipe_8c.html#a8f9deba8f5510c36623e8c756c5517f5" title="Release the write end of a pipe." alt="" coords="559,31,687,56"/>
+<area shape="poly" id="edge11_Node000001_Node000034" title=" " alt="" coords="721,60,687,55,687,50,722,55"/>
+<area shape="rect" id="Node000003" href="$sys__fs_8c.html#a1361807f14bd5e1589c54913d1a5cda5" title=" " alt="" coords="201,5,280,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="546,81,280,28,281,23,547,75"/>
+<area shape="rect" id="Node000005" href="$vfs_8c.html#a717a1fb6f59873ee3957f52bbb945bc7" title="Decrement the refcount of OFT slot idx." alt="" coords="389,105,511,131"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="547,106,511,112,511,106,546,101"/>
+<area shape="rect" id="Node000004" href="$sys__fs_8c.html#a934218d9a754bf91e6e04a9224aaf79f" title=" " alt="" coords="5,5,92,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="187,21,92,21,92,15,187,15"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="408,101,388,88,364,65,355,54,340,44,310,32,280,25,281,20,312,27,343,40,358,50,368,61,391,84,411,96"/>
+<area shape="rect" id="Node000006" href="$vfs_8c.html#ad1e9f3039afc2d3f335b68200e2c3710" title="Give a descriptor to a file that the driver opened." alt="" coords="196,55,285,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="383,105,285,81,286,75,384,99"/>
+<area shape="rect" id="Node000015" href="$vfs_8c.html#a44d4878d7034e836fb13eff8587f0160" title="Release a file descriptor." alt="" coords="199,104,282,129"/>
+<area shape="poly" id="edge7_Node000005_Node000015" title=" " alt="" coords="375,120,282,120,282,114,375,115"/>
+<area shape="rect" id="Node000019" href="$vfs_8c.html#a4eaf7047f45f0f4c829b87360a781ba5" title=" " alt="" coords="166,153,315,179"/>
+<area shape="poly" id="edge8_Node000005_Node000019" title=" " alt="" coords="381,136,297,156,296,151,380,131"/>
+<area shape="rect" id="Node000032" href="$vfs_8c.html#af6327136c16b7ac891a514ec683d89d1" title="Close every fd in the calling process that has FD_CLOEXEC set." alt="" coords="140,203,341,228"/>
+<area shape="poly" id="edge9_Node000005_Node000032" title=" " alt="" coords="425,141,387,169,342,194,310,205,308,200,340,189,384,164,422,137"/>
+<area shape="rect" id="Node000033" href="$vfs_8c.html#a54d444c54dfa18b4b8a15ea152b8d300" title="Release all file descriptors held by an exiting process." alt="" coords="161,252,320,277"/>
+<area shape="poly" id="edge10_Node000005_Node000033" title=" " alt="" coords="436,144,398,194,372,221,343,243,318,254,316,250,340,238,369,217,394,191,432,141"/>
+<area shape="poly" id="edge12_Node000034_Node000003" title=" " alt="" coords="545,41,280,23,281,18,545,36"/>
+<area shape="poly" id="edge13_Node000034_Node000005" title=" " alt="" coords="575,64,560,70,478,108,476,103,558,65,573,59"/>
+</map>

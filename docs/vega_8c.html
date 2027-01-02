@@ -74,17 +74,19 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#define-members">Macros</a> &#124;
 <a href="#func-members">Functions</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">vega.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>vega top-level: host registration + lex → parse → execute → free.  
+<p>Entry points of the library.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;<a class="el" href="ast_8h_source.html">vega/ast.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="host_8h_source.html">vega/host.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;stdarg.h&gt;</code><br />
+<code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;<a class="el" href="exec_8h_source.html">vega/internal/exec.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="expand_8h_source.html">vega/internal/expand.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="internal_2host_8h_source.html">vega/internal/host.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="parse_8h_source.html">vega/parse.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="vega_8h_source.html">vega/vega.h</a>&gt;</code><br />
@@ -94,23 +96,81 @@ Include dependency graph for vega.c:</div>
 <div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vega_8c__incl.svg" width="100%" height="492"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:a6846d033157a9b0981603f8b09e29006" id="r_a6846d033157a9b0981603f8b09e29006"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vega_8c.html#a6846d033157a9b0981603f8b09e29006">STATUS_SYNTAX_ERROR</a>&#160;&#160;&#160;2</td></tr>
+<tr class="separator:a6846d033157a9b0981603f8b09e29006"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:af032a348a0968cfde27fd6601005274a" id="r_af032a348a0968cfde27fd6601005274a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vega_8c.html#af032a348a0968cfde27fd6601005274a">vega_init</a> (const <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> *ops)</td></tr>
-<tr class="memdesc:af032a348a0968cfde27fd6601005274a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register the host operations table. Must be called once before any <a class="el" href="vega_8h.html#a95d9a07c640e9123954c98285e304307" title="Parse and execute one line of vega input.">vega_run()</a> / <a class="el" href="expand_8c.html#a8d600c1ad95fcb65708123c14c09769b" title="Assign value to vega variable name.">vega_setvar()</a> call. The pointer is held; <code>ops</code> must outlive the lifetime of any vega call.  <br /></td></tr>
+<tr class="memitem:af032a348a0968cfde27fd6601005274a" id="r_af032a348a0968cfde27fd6601005274a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vega_8c.html#af032a348a0968cfde27fd6601005274a">vega_init</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> *ops)</td></tr>
+<tr class="memdesc:af032a348a0968cfde27fd6601005274a"><td class="mdescLeft">&#160;</td><td class="mdescRight">To call first. <code>ops</code> is kept, not copied.  <br /></td></tr>
 <tr class="separator:af032a348a0968cfde27fd6601005274a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a95d9a07c640e9123954c98285e304307" id="r_a95d9a07c640e9123954c98285e304307"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vega_8c.html#a95d9a07c640e9123954c98285e304307">vega_run</a> (const char *line)</td></tr>
-<tr class="memdesc:a95d9a07c640e9123954c98285e304307"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse and execute one line of vega input.  <br /></td></tr>
-<tr class="separator:a95d9a07c640e9123954c98285e304307"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ada8342ebbc71e8d3ee8a04dc3f0bcbf9" id="r_ada8342ebbc71e8d3ee8a04dc3f0bcbf9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vega_8c.html#ada8342ebbc71e8d3ee8a04dc3f0bcbf9">vega_error</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="lexer_8h.html#a9c85321f1352a7ad3f1e8516df084da3">format</a>,...)</td></tr>
+<tr class="separator:ada8342ebbc71e8d3ee8a04dc3f0bcbf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab3a7a367e5c8a1934ed5545a507ddd26" id="r_ab3a7a367e5c8a1934ed5545a507ddd26"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vega_8c.html#ab3a7a367e5c8a1934ed5545a507ddd26">vega_run</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">script</a>)</td></tr>
+<tr class="memdesc:ab3a7a367e5c8a1934ed5545a507ddd26"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run a script.  <br /></td></tr>
+<tr class="separator:ab3a7a367e5c8a1934ed5545a507ddd26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a70880aafe8f6a81880c78491f759adfe" id="r_a70880aafe8f6a81880c78491f759adfe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vega_8c.html#a70880aafe8f6a81880c78491f759adfe">vega_is_complete</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">script</a>)</td></tr>
+<tr class="memdesc:a70880aafe8f6a81880c78491f759adfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether more lines would not change what a script is. False inside of quotes, a block or a heredoc.  <br /></td></tr>
+<tr class="separator:a70880aafe8f6a81880c78491f759adfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:aaf491bcbe87132c65ab987fefb75c969" id="r_aaf491bcbe87132c65ab987fefb75c969"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vega_8c.html#aaf491bcbe87132c65ab987fefb75c969">vega_host</a> = NULL</td></tr>
+<tr class="memitem:aaf491bcbe87132c65ab987fefb75c969" id="r_aaf491bcbe87132c65ab987fefb75c969"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vega_8c.html#aaf491bcbe87132c65ab987fefb75c969">vega_host</a></td></tr>
 <tr class="separator:aaf491bcbe87132c65ab987fefb75c969"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>vega top-level: host registration + lex → parse → execute → free. </p>
-</div><h2 class="groupheader">Function Documentation</h2>
+<div class="textblock"><p>Entry points of the library. </p>
+</div><h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="a6846d033157a9b0981603f8b09e29006" name="a6846d033157a9b0981603f8b09e29006"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6846d033157a9b0981603f8b09e29006">&#9670;&#160;</a></span>STATUS_SYNTAX_ERROR</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> STATUS_SYNTAX_ERROR&#160;&#160;&#160;2</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="ada8342ebbc71e8d3ee8a04dc3f0bcbf9" name="ada8342ebbc71e8d3ee8a04dc3f0bcbf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada8342ebbc71e8d3ee8a04dc3f0bcbf9">&#9670;&#160;</a></span>vega_error()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> vega_error </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>format</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><em>...</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vega_8c_ada8342ebbc71e8d3ee8a04dc3f0bcbf9_icgraph.svg" width="100%" height="517"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
 <a id="af032a348a0968cfde27fd6601005274a" name="af032a348a0968cfde27fd6601005274a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#af032a348a0968cfde27fd6601005274a">&#9670;&#160;</a></span>vega_init()</h2>
 
@@ -118,16 +178,16 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void vega_init </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> vega_init </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> *&#160;</td>
           <td class="paramname"><em>ops</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Register the host operations table. Must be called once before any <a class="el" href="vega_8h.html#a95d9a07c640e9123954c98285e304307" title="Parse and execute one line of vega input.">vega_run()</a> / <a class="el" href="expand_8c.html#a8d600c1ad95fcb65708123c14c09769b" title="Assign value to vega variable name.">vega_setvar()</a> call. The pointer is held; <code>ops</code> must outlive the lifetime of any vega call. </p>
+<p>To call first. <code>ops</code> is kept, not copied. </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -136,39 +196,63 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a95d9a07c640e9123954c98285e304307" name="a95d9a07c640e9123954c98285e304307"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a95d9a07c640e9123954c98285e304307">&#9670;&#160;</a></span>vega_run()</h2>
+<a id="a70880aafe8f6a81880c78491f759adfe" name="a70880aafe8f6a81880c78491f759adfe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a70880aafe8f6a81880c78491f759adfe">&#9670;&#160;</a></span>vega_is_complete()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int vega_run </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> vega_is_complete </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>line</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>script</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Parse and execute one line of vega input. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">line</td><td>Null-terminated input. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Exit status of the last command, 0 if the line parsed empty. </dd></dl>
+<p>Whether more lines would not change what a script is. False inside of quotes, a block or a heredoc. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vega_8c_a95d9a07c640e9123954c98285e304307_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vega_8c_a70880aafe8f6a81880c78491f759adfe_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="vega_8c_a95d9a07c640e9123954c98285e304307_icgraph.svg" width="579" height="210"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="vega_8c_a70880aafe8f6a81880c78491f759adfe_icgraph.svg" width="516" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ab3a7a367e5c8a1934ed5545a507ddd26" name="ab3a7a367e5c8a1934ed5545a507ddd26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3a7a367e5c8a1934ed5545a507ddd26">&#9670;&#160;</a></span>vega_run()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> vega_run </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>script</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Run a script. </p>
+<dl class="section return"><dt>Returns</dt><dd>Status of the last command, 0 without any, 2 after a syntax error. </dd></dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="vega_8c_ab3a7a367e5c8a1934ed5545a507ddd26_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="vega_8c_ab3a7a367e5c8a1934ed5545a507ddd26_icgraph.svg" width="554" height="236"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -181,7 +265,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a>* vega_host = NULL</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a>* vega_host</td>
         </tr>
       </table>
 </div><div class="memdoc">

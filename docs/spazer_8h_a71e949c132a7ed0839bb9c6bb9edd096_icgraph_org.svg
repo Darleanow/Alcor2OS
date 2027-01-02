@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Initialise the ncurses context and register the spazer palette.">
+<g id="a_Node000001"><a xlink:title="Set up the keyboard and the colours. Call initscr() before.">
 <polygon fill="#999999" stroke="#666666" points="379,-19 325,-19 325,0 379,0 379,-19"/>
 <text text-anchor="middle" x="352" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">spz_init</text>
 </a>

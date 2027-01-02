@@ -124,7 +124,7 @@ var sectionId = 'dynsection-1';
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="src_2kernel_2main_8c.html" target="_top" xlink:title="Kernel entry point and bring&#45;up sequence.">
+<g id="a_Node000014"><a xlink:href="src_2kernel_2main_8c.html" target="_top" xlink:title="Kernel entry point: start every subsystem, then the first program.">
 <polygon fill="white" stroke="#666666" points="825,-90.5 725,-90.5 725,-71.5 825,-71.5 825,-90.5"/>
 <text text-anchor="middle" x="775" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/main.c</text>
 </a>
@@ -142,7 +142,7 @@ var sectionId = 'dynsection-1';
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="signal_8c.html" target="_top" xlink:title="POSIX signal system calls and delivery mechanism.">
+<g id="a_Node000015"><a xlink:href="signal_8c.html" target="_top" xlink:title="Signals: the syscalls, and their delivery when a syscall returns.">
 <polygon fill="white" stroke="#666666" points="967,-90.5 843,-90.5 843,-71.5 967,-71.5 967,-90.5"/>
 <text text-anchor="middle" x="905" y="-78.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/signal.c</text>
 </a>
@@ -179,7 +179,7 @@ var sectionId = 'dynsection-1';
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="dg__alcor_8c.html" target="_top" xlink:title="doomgeneric platform backend for Alcor2OS.">
+<g id="a_Node000004"><a xlink:href="dg__alcor_8c.html" target="_top" xlink:title="doomgeneric on Alcor2: the DG_* hooks and the mouse.">
 <polygon fill="white" stroke="#666666" points="258,-30 136,-30 136,0 258,0 258,-30"/>
 <text text-anchor="start" x="144" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">user/games/doom/src</text>
 <text text-anchor="middle" x="197" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/dg_alcor.c</text>
@@ -198,7 +198,7 @@ var sectionId = 'dynsection-1';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="proc_8c.html" target="_top" xlink:title="Process lifecycle, scheduling, fork/exec/exit, and context switching.">
+<g id="a_Node000006"><a xlink:href="proc_8c.html" target="_top" xlink:title="Life of a process: clone, exit, waitpid.">
 <polygon fill="white" stroke="#666666" points="502,-30 398,-30 398,0 502,0 502,-30"/>
 <text text-anchor="start" x="406" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/process</text>
 <text text-anchor="middle" x="450" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/proc.c</text>
@@ -244,7 +244,7 @@ var sectionId = 'dynsection-1';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="sys__fs_8c.html" target="_top" xlink:title="Filesystem syscalls: open, close, stat, seek, rename, chdir, …">
+<g id="a_Node000009"><a xlink:href="sys__fs_8c.html" target="_top" xlink:title="Filesystem syscalls: open, close, stat, seek, rename, chdir, ...">
 <polygon fill="white" stroke="#666666" points="789.5,-24.5 664.5,-24.5 664.5,-5.5 789.5,-5.5 789.5,-24.5"/>
 <text text-anchor="middle" x="727" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys_fs.c</text>
 </a>

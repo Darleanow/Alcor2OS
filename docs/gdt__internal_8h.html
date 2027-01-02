@@ -94,10 +94,10 @@ This graph shows which files directly or indirectly include this file:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a65f531d2cd665ca63e862c45e2eb9e4c" id="r_a65f531d2cd665ca63e862c45e2eb9e4c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="gdt__internal_8h.html#a65f531d2cd665ca63e862c45e2eb9e4c">gdt_set_entry</a> (<a class="el" href="gdt_8h.html#a474bb8a05328493c5555dbc051af8fe2">gdt_entry_t</a> *entry, <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> access, <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> flags)</td></tr>
+<tr class="memitem:a65f531d2cd665ca63e862c45e2eb9e4c" id="r_a65f531d2cd665ca63e862c45e2eb9e4c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="gdt__internal_8h.html#a65f531d2cd665ca63e862c45e2eb9e4c">gdt_set_entry</a> (<a class="el" href="gdt_8h.html#a474bb8a05328493c5555dbc051af8fe2">gdt_entry_t</a> *entry, <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> access, <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> flags)</td></tr>
 <tr class="memdesc:a65f531d2cd665ca63e862c45e2eb9e4c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set a standard GDT entry.  <br /></td></tr>
 <tr class="separator:a65f531d2cd665ca63e862c45e2eb9e4c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a42fcf9e8d2b244594bff84f3e29453bf" id="r_a42fcf9e8d2b244594bff84f3e29453bf"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="gdt__internal_8h.html#a42fcf9e8d2b244594bff84f3e29453bf">gdt_set_tss</a> (<a class="el" href="gdt_8h.html#ac5e2d13dbf6e06030c4f1d8926996166">gdt_tss_entry_t</a> *entry, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="console_8c.html#a1461e783b0d336cee6387a07be146fc9">base</a>)</td></tr>
+<tr class="memitem:a42fcf9e8d2b244594bff84f3e29453bf" id="r_a42fcf9e8d2b244594bff84f3e29453bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="gdt__internal_8h.html#a42fcf9e8d2b244594bff84f3e29453bf">gdt_set_tss</a> (<a class="el" href="gdt_8h.html#ac5e2d13dbf6e06030c4f1d8926996166">gdt_tss_entry_t</a> *entry, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="console_8c.html#a1461e783b0d336cee6387a07be146fc9">base</a>)</td></tr>
 <tr class="memdesc:a42fcf9e8d2b244594bff84f3e29453bf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set TSS descriptor.  <br /></td></tr>
 <tr class="separator:a42fcf9e8d2b244594bff84f3e29453bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
@@ -109,7 +109,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void gdt_set_entry </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> gdt_set_entry </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="gdt_8h.html#a474bb8a05328493c5555dbc051af8fe2">gdt_entry_t</a> *&#160;</td>
           <td class="paramname"><em>entry</em>, </td>
@@ -135,18 +135,10 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Set a standard GDT entry. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">entry</td><td>Entry to configure. </td></tr>
-    <tr><td class="paramname">access</td><td>Access byte. </td></tr>
-    <tr><td class="paramname">flags</td><td>Flags nibble. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="gdt__internal_8h_a65f531d2cd665ca63e862c45e2eb9e4c_icgraph.svg" width="240" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="gdt__internal_8h_a65f531d2cd665ca63e862c45e2eb9e4c_icgraph.svg" width="351" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -158,7 +150,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void gdt_set_tss </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> gdt_set_tss </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="gdt_8h.html#ac5e2d13dbf6e06030c4f1d8926996166">gdt_tss_entry_t</a> *&#160;</td>
           <td class="paramname"><em>entry</em>, </td>
@@ -178,17 +170,10 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Set TSS descriptor. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">entry</td><td>TSS entry to configure. </td></tr>
-    <tr><td class="paramname">base</td><td>TSS base address. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="gdt__internal_8h_a42fcf9e8d2b244594bff84f3e29453bf_icgraph.svg" width="226" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="gdt__internal_8h_a42fcf9e8d2b244594bff84f3e29453bf_icgraph.svg" width="336" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

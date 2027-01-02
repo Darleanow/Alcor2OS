@@ -1,9 +1,9 @@
 <map id="handle_csi" name="handle_csi">
-<area shape="rect" id="Node000001" title="CSI dispatcher — final&#45;byte switch for a buffered CSI sequence. Defined in csi.c; called from ansi...." alt="" coords="511,5,601,31"/>
-<area shape="rect" id="Node000002" href="$ansi_8c.html#a02fc143e65dd6786ede77f13e0d80641" title="Handle one byte while the parser is accumulating a CSI sequence." alt="" coords="351,5,463,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="497,21,463,21,463,15,497,15"/>
-<area shape="rect" id="Node000003" href="$ansi_8c.html#aed57f05021fc0a714155c4f892ef5cee" title="Top&#45;level byte sink: drive the ESC/CSI state machine, fall through to UTF&#45;8 on plain bytes." alt="" coords="216,5,303,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="337,21,303,21,303,15,337,15"/>
-<area shape="rect" id="Node000004" href="$api_8c.html#af6749d9339bf3beb3f2a7d2dfbcf686d" title="Feed len bytes through the ANSI/UTF&#45;8 parser without flushing." alt="" coords="5,5,168,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="202,21,168,21,168,15,202,15"/>
+<area shape="rect" id="Node000001" title="Run the sequence that is in esc_buf." alt="" coords="480,5,571,31"/>
+<area shape="rect" id="Node000002" href="$ansi_8c.html#a02fc143e65dd6786ede77f13e0d80641" title="Byte of a CSI sequence: the first that is not a parameter ends it." alt="" coords="320,5,432,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="467,21,432,21,432,15,467,15"/>
+<area shape="rect" id="Node000003" href="$ansi_8c.html#aed57f05021fc0a714155c4f892ef5cee" title="Entry of the parser." alt="" coords="185,5,272,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="306,21,272,21,272,15,306,15"/>
+<area shape="rect" id="Node000004" href="$api_8c.html#aded4c255c4f1f8e44ae3f666ca54aae8" title="Print UTF&#45;8 text with ANSI escape sequences. Not for interrupts. The timer draws it,..." alt="" coords="5,5,137,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="172,21,138,21,138,15,172,15"/>
 </map>

@@ -79,24 +79,24 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Rasterize a TTF (Fira Code) into a glyph atlas and submit it to the kernel framebuffer console via <code>ioctl(FB_CONSOLE_SET_ATLAS)</code>.  
+<p>Font of the console.  
 <a href="#details">More...</a></p>
 <div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="atlas_8h__dep__incl.svg" width="100%" height="404"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="atlas_8h__dep__incl.svg" width="384" height="139"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="atlas_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a34a39eb846920e477d6fc59cc68bdbfc" id="r_a34a39eb846920e477d6fc59cc68bdbfc"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="atlas_8h.html#a34a39eb846920e477d6fc59cc68bdbfc">atlas_submit</a> (const char *font_path)</td></tr>
-<tr class="memdesc:a34a39eb846920e477d6fc59cc68bdbfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load the TTF at <code>font_path</code>, rasterize ASCII + box-drawing + a few Latin-1 glyphs, and submit the atlas to the kernel.  <br /></td></tr>
+<tr class="memitem:a34a39eb846920e477d6fc59cc68bdbfc" id="r_a34a39eb846920e477d6fc59cc68bdbfc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="atlas_8h.html#a34a39eb846920e477d6fc59cc68bdbfc">atlas_submit</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">font_path</a>)</td></tr>
+<tr class="memdesc:a34a39eb846920e477d6fc59cc68bdbfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the characters of a TTF font and give them to the console.  <br /></td></tr>
 <tr class="separator:a34a39eb846920e477d6fc59cc68bdbfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Rasterize a TTF (Fira Code) into a glyph atlas and submit it to the kernel framebuffer console via <code>ioctl(FB_CONSOLE_SET_ATLAS)</code>. </p>
+<div class="textblock"><p>Font of the console. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
 <a id="a34a39eb846920e477d6fc59cc68bdbfc" name="a34a39eb846920e477d6fc59cc68bdbfc"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a34a39eb846920e477d6fc59cc68bdbfc">&#9670;&#160;</a></span>atlas_submit()</h2>
@@ -105,21 +105,21 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int atlas_submit </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> atlas_submit </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>font_path</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Load the TTF at <code>font_path</code>, rasterize ASCII + box-drawing + a few Latin-1 glyphs, and submit the atlas to the kernel. </p>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 if the font file cannot be opened, FreeType setup fails, or the kernel rejects the atlas (in which case the kernel keeps its built-in CP437 bitmap fallback — the shell is still usable, just without Fira). </dd></dl>
+<p>Draw the characters of a TTF font and give them to the console. </p>
+<dl class="section return"><dt>Returns</dt><dd>-1 on error: the console keeps its own font. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="atlas_8h_a34a39eb846920e477d6fc59cc68bdbfc_cgraph.svg" width="455" height="332"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="atlas_8h_a34a39eb846920e477d6fc59cc68bdbfc_cgraph.svg" width="519" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>

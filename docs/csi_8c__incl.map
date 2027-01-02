@@ -1,25 +1,22 @@
 <map id="src/kernel/drivers/fb_console/csi.c" name="src/kernel/drivers/fb_console/csi.c">
-<area shape="rect" id="Node000001" title="CSI sequence parser and dispatcher." alt="" coords="41,5,176,45"/>
-<area shape="rect" id="Node000002" href="$kstdlib_8h.html" title="Kernel micro standard library." alt="" coords="47,101,170,126"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="111,46,111,87,106,87,106,46"/>
-<area shape="rect" id="Node000003" href="$types_8h.html" title="Common type definitions and macros." alt="" coords="213,255,327,280"/>
-<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="80,47,56,68,38,94,33,113,38,132,51,155,67,175,109,208,156,232,203,248,201,253,154,237,106,213,64,179,46,158,33,134,27,113,33,92,52,65,76,43"/>
-<area shape="rect" id="Node000007" href="$src_2kernel_2drivers_2fb__console_2internal_8h.html" title="Shared state, types, and hot&#45;path primitives for the fb_console module split." alt="" coords="208,93,393,133"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="152,43,247,85,245,90,150,48"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="112,126,119,164,127,186,140,205,172,230,209,248,207,253,169,235,136,208,123,188,114,166,107,127"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="239,328,322,353"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="274,280,280,314,274,315,269,281"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="367,328,442,353"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="293,278,372,319,369,324,290,282"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="108,328,179,353"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="251,282,177,323,175,319,248,278"/>
-<area shape="poly" id="edge12_Node000007_Node000003" title=" " alt="" coords="302,134,291,207,281,242,276,241,286,206,297,133"/>
-<area shape="poly" id="edge13_Node000007_Node000004" title=" " alt="" coords="315,132,330,162,343,199,349,240,348,261,342,281,328,303,310,321,306,318,324,300,337,279,342,260,344,240,338,200,325,164,310,135"/>
-<area shape="poly" id="edge14_Node000007_Node000005" title=" " alt="" coords="322,132,341,154,359,180,375,215,388,251,403,314,398,315,382,253,370,217,354,183,337,157,318,135"/>
-<area shape="rect" id="Node000008" href="$pit_8h.html" title="8253/8254 PIT (Programmable Interval Timer) driver." alt="" coords="149,181,276,207"/>
-<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="281,136,238,174,234,170,278,132"/>
-<area shape="rect" id="Node000009" href="$fb__console__ioctl_8h.html" title="Userspace&#45;facing ioctl interface for the framebuffer console." alt="" coords="5,255,188,280"/>
-<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="225,136,180,155,140,183,119,212,106,242,101,240,114,209,136,179,177,151,223,131"/>
-<area shape="poly" id="edge9_Node000008_Node000003" title=" " alt="" coords="224,205,254,242,250,246,220,209"/>
-<area shape="poly" id="edge11_Node000009_Node000006" title=" " alt="" coords="107,279,130,315,126,318,102,282"/>
+<area shape="rect" id="Node000001" title="CSI sequences: cursor, erase, scroll and modes." alt="" coords="98,5,233,45"/>
+<area shape="rect" id="Node000002" href="$kstdlib_8h.html" title="Kernel micro standard library." alt="" coords="5,101,128,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,48,92,93,89,89,142,44"/>
+<area shape="rect" id="Node000003" href="$types_8h.html" title="Common type definitions and macros." alt="" coords="100,181,215,207"/>
+<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="167,46,161,168,156,168,162,46"/>
+<area shape="rect" id="Node000007" href="$src_2kernel_2drivers_2fb__console_2internal_8h.html" title="State and functions shared by the files of the console." alt="" coords="203,93,389,133"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="196,43,257,84,254,88,193,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="82,124,135,170,132,174,78,128"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="137,255,220,280"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="163,206,174,241,169,242,158,208"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="255,255,329,280"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="180,204,259,246,257,250,178,209"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="375,255,446,280"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="199,204,362,250,361,255,197,209"/>
+<area shape="poly" id="edge10_Node000007_Node000003" title=" " alt="" coords="264,136,191,177,189,172,261,131"/>
+<area shape="poly" id="edge11_Node000007_Node000004" title=" " alt="" coords="284,135,229,208,199,245,195,242,225,205,280,132"/>
+<area shape="poly" id="edge12_Node000007_Node000005" title=" " alt="" coords="298,134,295,241,290,241,293,134"/>
+<area shape="rect" id="Node000008" href="$fb__console__ioctl_8h.html" title="Userspace&#45;facing ioctl interface for the framebuffer console." alt="" coords="341,181,523,207"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="330,131,401,172,399,177,327,136"/>
+<area shape="poly" id="edge9_Node000008_Node000006" title=" " alt="" coords="431,208,421,242,415,241,426,206"/>
 </map>

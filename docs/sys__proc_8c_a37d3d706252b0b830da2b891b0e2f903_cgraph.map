@@ -1,0 +1,27 @@
+<map id="sys_arch_prctl" name="sys_arch_prctl">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,165,120,191"/>
+<area shape="rect" id="Node000002" href="$user_8c.html#aa3f13a1e0c82b4d9b47b63dd1da9588d" title=" " alt="" coords="181,41,289,67"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="72,163,111,121,137,97,167,76,177,70,180,75,169,80,141,101,115,125,76,167"/>
+<area shape="rect" id="Node000072" href="$cpu_8c.html#a18a6945bd70a07d34d7133848b6fb519" title="Get the current FS base MSR value." alt="" coords="169,91,300,116"/>
+<area shape="poly" id="edge5_Node000001_Node000072" title=" " alt="" coords="87,163,167,125,183,118,185,123,169,130,90,168"/>
+<area shape="rect" id="Node000074" href="$cpu_8c.html#a1a8d8cf7231c3f673e8d373d24496d29" title="Get the current GS base MSR value." alt="" coords="168,140,301,165"/>
+<area shape="poly" id="edge7_Node000001_Node000074" title=" " alt="" coords="120,167,154,162,155,167,121,172"/>
+<area shape="rect" id="Node000075" href="$cpu_8c.html#a1c5d89ceee7d8c90e90526e6fec26e6f" title="Set the FS base MSR for thread&#45;local storage." alt="" coords="170,189,299,215"/>
+<area shape="poly" id="edge9_Node000001_Node000075" title=" " alt="" coords="121,183,157,188,156,194,120,189"/>
+<area shape="rect" id="Node000077" href="$cpu_8c.html#ac25c9e2f559736354e66003aaa14aa84" title="Set the GS base MSR." alt="" coords="169,239,301,264"/>
+<area shape="poly" id="edge11_Node000001_Node000077" title=" " alt="" coords="90,188,169,225,185,231,183,236,167,230,88,193"/>
+<area shape="rect" id="Node000078" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="183,288,286,313"/>
+<area shape="poly" id="edge13_Node000001_Node000078" title=" " alt="" coords="77,189,115,231,141,254,169,274,180,280,177,285,167,279,138,258,112,235,73,193"/>
+<area shape="rect" id="Node000003" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="383,5,470,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="288,41,369,26,370,31,289,47"/>
+<area shape="rect" id="Node000004" href="$user_8c.html#a361f38522cfac5d166f37be7bcfa38b0" title="Whether size bytes at ptr can be read and written." alt="" coords="349,55,504,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="289,55,336,58,336,64,289,60"/>
+<area shape="rect" id="Node000005" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="552,55,671,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="504,65,538,65,538,70,504,70"/>
+<area shape="rect" id="Node000073" href="$cpu_8c.html#aead4e31b0bc3d59ea3b6b24ef3924ee8" title=" " alt="" coords="370,116,483,141"/>
+<area shape="poly" id="edge6_Node000072_Node000073" title=" " alt="" coords="300,109,356,117,356,122,300,115"/>
+<area shape="poly" id="edge8_Node000074_Node000073" title=" " alt="" coords="301,142,356,135,357,140,302,147"/>
+<area shape="rect" id="Node000076" href="$cpu_8c.html#a81a5ff0c9d12ebfeeeb6b01ae111c845" title=" " alt="" coords="368,213,485,239"/>
+<area shape="poly" id="edge10_Node000075_Node000076" title=" " alt="" coords="300,207,355,214,354,220,299,213"/>
+<area shape="poly" id="edge12_Node000077_Node000076" title=" " alt="" coords="301,240,354,233,354,238,302,245"/>
+</map>

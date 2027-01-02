@@ -1,0 +1,19 @@
+<map id="wait_for_files" name="wait_for_files">
+<area shape="rect" id="Node000001" title="Wait for a file event. Returns 1 to check again, 0 once the time is over, or &#45;EINTR." alt="" coords="5,57,115,82"/>
+<area shape="rect" id="Node000002" href="$pit_8c.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes." alt="" coords="744,57,833,82"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,54,209,32,345,12,421,5,500,3,579,6,657,16,707,30,751,48,749,53,705,35,655,21,579,11,500,8,422,10,346,17,210,38,110,59"/>
+<area shape="rect" id="Node000003" href="$sched_8c.html#a4d2e3ad87b9a4133b6b4d47913574871" title="Wait for the next proc_io_event." alt="" coords="163,106,267,131"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="101,80,161,99,160,104,100,85"/>
+<area shape="rect" id="Node000004" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI)." alt="" coords="704,106,873,131"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="267,116,691,116,691,121,267,121"/>
+<area shape="rect" id="Node000005" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI)." alt="" coords="315,182,481,207"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="245,129,316,160,351,175,349,180,314,165,242,134"/>
+<area shape="rect" id="Node000006" href="$sched_8c.html#aa32a56df588e36a4e7c640d70ff71455" title="Like proc_sleep, but also returns &#45;ERESTART on a signal." alt="" coords="355,81,441,106"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="266,109,341,99,342,104,267,114"/>
+<area shape="rect" id="Node000007" href="$signal_8c.html#a850113b575729dc3f032e71bc1096020" title="Whether p must stop waiting for a signal. Drops ignored ones." alt="" coords="529,31,656,57"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="440,80,528,58,529,63,442,85"/>
+<area shape="rect" id="Node000012" href="$sched_8c.html#ad3b5a11d3481f67c37712f8c07c04dab" title=" " alt="" coords="553,81,633,106"/>
+<area shape="poly" id="edge7_Node000006_Node000012" title=" " alt="" coords="441,91,539,91,539,96,441,96"/>
+<area shape="poly" id="edge9_Node000012_Node000002" title=" " alt="" coords="633,86,730,74,731,79,633,91"/>
+<area shape="poly" id="edge8_Node000012_Node000004" title=" " alt="" coords="633,96,691,103,690,109,633,101"/>
+</map>

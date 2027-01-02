@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Free a single physical page.">
+<g id="a_Node000001"><a xlink:title="Give up a page. It is free once its last owner gives it up.">
 <polygon fill="#999999" stroke="#666666" points="67,-37 0,-37 0,-18 67,-18 67,-37"/>
 <text text-anchor="middle" x="33.5" y="-25" font-family="Helvetica,sans-Serif" font-size="10.00">pmm_free</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="pmm_8c.html#a78d3f361acde9530698abc462b604bd1" target="_top" xlink:title="Mark page as free in bitmap.">
+<g id="a_Node000002"><a xlink:href="pmm_8c.html#a78d3f361acde9530698abc462b604bd1" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="183,-56 103,-56 103,-37 183,-37 183,-56"/>
 <text text-anchor="middle" x="143" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">bitmap_clear</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="pmm_8c.html#a4f500963d3ac59e31b3e3cae70359e3a" target="_top" xlink:title="Test if page is allocated.">
+<g id="a_Node000003"><a xlink:href="pmm_8c.html#a4f500963d3ac59e31b3e3cae70359e3a" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="180.5,-19 105.5,-19 105.5,0 180.5,0 180.5,-19"/>
 <text text-anchor="middle" x="143" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">bitmap_test</text>
 </a>

@@ -74,16 +74,17 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#define-members">Macros</a> &#124;
 <a href="#func-members">Functions</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">edit.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Single-line interactive editor: cursor motion, history navigation, tab completion display, UTF-8-aware glyph counting.  
+<p>Editor of the command line: cursor, history and completion.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;curses.h&gt;</code><br />
-<code>#include &lt;<a class="el" href="atlas_8h_source.html">shell/atlas.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="shell_8h_source.html">shell/shell.h</a>&gt;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
@@ -96,90 +97,96 @@ Include dependency graph for edit.c:</div>
 <div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="edit_8c__incl.svg" width="100%" height="448"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structline__t.html">line_t</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:a41b4562ca5ed92b0efe458349b538ffa" id="r_a41b4562ca5ed92b0efe458349b538ffa"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a41b4562ca5ed92b0efe458349b538ffa">CTRL</a>(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">letter</a>)&#160;&#160;&#160;((<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">letter</a>) &amp; 0x1f)</td></tr>
+<tr class="separator:a41b4562ca5ed92b0efe458349b538ffa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1d654db2e04ad94a58f880fb9e127ad6" id="r_a1d654db2e04ad94a58f880fb9e127ad6"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a1d654db2e04ad94a58f880fb9e127ad6">KEY_DELETE</a>&#160;&#160;&#160;0x7f</td></tr>
+<tr class="separator:a1d654db2e04ad94a58f880fb9e127ad6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a3f9668bb1aa4b7438b9761dbfc8c82d8" id="r_a3f9668bb1aa4b7438b9761dbfc8c82d8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a3f9668bb1aa4b7438b9761dbfc8c82d8">sh_edit_init</a> (void)</td></tr>
-<tr class="memdesc:a3f9668bb1aa4b7438b9761dbfc8c82d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create the off-screen pad and enable extended key + flush flags.  <br /></td></tr>
+<tr class="memitem:a3f9668bb1aa4b7438b9761dbfc8c82d8" id="r_a3f9668bb1aa4b7438b9761dbfc8c82d8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a3f9668bb1aa4b7438b9761dbfc8c82d8">sh_edit_init</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:a3f9668bb1aa4b7438b9761dbfc8c82d8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise the off-screen ncurses input pad used by <a class="el" href="shell_8h.html#afeaf7d18f14c15bf8b69712bc666e9f8" title="Read one logical input line, with history navigation, tab completion, and UTF-8-aware cursor movement...">sh_read_line</a>.  <br /></td></tr>
 <tr class="separator:a3f9668bb1aa4b7438b9761dbfc8c82d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a49d1c35f42b665a736da8063551682ec" id="r_a49d1c35f42b665a736da8063551682ec"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a49d1c35f42b665a736da8063551682ec">redraw_line</a> (const char *prompt, int prompt_cols, const char *buf, int cur_cols)</td></tr>
-<tr class="memdesc:a49d1c35f42b665a736da8063551682ec"><td class="mdescLeft">&#160;</td><td class="mdescRight">Repaint the input row in-place: clear, prompt, buffer, cursor.  <br /></td></tr>
-<tr class="separator:a49d1c35f42b665a736da8063551682ec"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abd409a02af078b9a9096d611ef989a19" id="r_abd409a02af078b9a9096d611ef989a19"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#abd409a02af078b9a9096d611ef989a19">utf8_cols</a> (const char *s)</td></tr>
-<tr class="memdesc:abd409a02af078b9a9096d611ef989a19"><td class="mdescLeft">&#160;</td><td class="mdescRight">Count visible UTF-8 glyphs in <code>s</code>.  <br /></td></tr>
-<tr class="separator:abd409a02af078b9a9096d611ef989a19"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a89eff61e38e725b9f70be86f28e8ac28" id="r_a89eff61e38e725b9f70be86f28e8ac28"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a89eff61e38e725b9f70be86f28e8ac28">visible_cols</a> (const char *s)</td></tr>
-<tr class="memdesc:a89eff61e38e725b9f70be86f28e8ac28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Count visible columns in <code>s</code>, skipping <code>ESC</code>[...m sequences.  <br /></td></tr>
-<tr class="separator:a89eff61e38e725b9f70be86f28e8ac28"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a730c92e29ad74b9c6da4cc4bfd29aa6a" id="r_a730c92e29ad74b9c6da4cc4bfd29aa6a"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a730c92e29ad74b9c6da4cc4bfd29aa6a">prev_char_boundary</a> (const char *buf, int idx)</td></tr>
-<tr class="memdesc:a730c92e29ad74b9c6da4cc4bfd29aa6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move <code>idx</code> left to the previous UTF-8 character boundary.  <br /></td></tr>
-<tr class="separator:a730c92e29ad74b9c6da4cc4bfd29aa6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8cc47725f64996d06197dfe3d5690be7" id="r_a8cc47725f64996d06197dfe3d5690be7"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a8cc47725f64996d06197dfe3d5690be7">next_char_boundary</a> (const char *buf, int len, int idx)</td></tr>
-<tr class="memdesc:a8cc47725f64996d06197dfe3d5690be7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move <code>idx</code> right to the next UTF-8 character boundary.  <br /></td></tr>
-<tr class="separator:a8cc47725f64996d06197dfe3d5690be7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa7654baef48ef9a60e7973387009299f" id="r_aa7654baef48ef9a60e7973387009299f"><td class="memItemLeft" align="right" valign="top">static const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#aa7654baef48ef9a60e7973387009299f">display_basename</a> (const char *entry)</td></tr>
-<tr class="memdesc:aa7654baef48ef9a60e7973387009299f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the display name for a completion entry (strip dir prefix).  <br /></td></tr>
-<tr class="separator:aa7654baef48ef9a60e7973387009299f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad639ab0386e6acda4129570616eff51e" id="r_ad639ab0386e6acda4129570616eff51e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#ad639ab0386e6acda4129570616eff51e">list_candidates</a> (const <a class="el" href="structcomp__result__t.html">comp_result_t</a> *comp, const char *prompt, const char *buf, int cur_b, int prompt_cols)</td></tr>
-<tr class="memdesc:ad639ab0386e6acda4129570616eff51e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print completion candidates in coloured columns (double-tab).  <br /></td></tr>
-<tr class="separator:ad639ab0386e6acda4129570616eff51e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aef85398be164e56341e0058981c07026" id="r_aef85398be164e56341e0058981c07026"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#aef85398be164e56341e0058981c07026">handle_tab</a> (char *buf, int *len, int *cur_b, size_t cap, int *last_was_tab, const char *prompt, int prompt_cols)</td></tr>
-<tr class="memdesc:aef85398be164e56341e0058981c07026"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle a Tab keypress: complete or list candidates.  <br /></td></tr>
-<tr class="separator:aef85398be164e56341e0058981c07026"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afeaf7d18f14c15bf8b69712bc666e9f8" id="r_afeaf7d18f14c15bf8b69712bc666e9f8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#afeaf7d18f14c15bf8b69712bc666e9f8">sh_read_line</a> (char *buf, size_t cap, const char *prompt)</td></tr>
-<tr class="memdesc:afeaf7d18f14c15bf8b69712bc666e9f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read one input line with editing, history, and tab completion.  <br /></td></tr>
+<tr class="memitem:a6d8d9c2155b36467475c85fb405e0d53" id="r_a6d8d9c2155b36467475c85fb405e0d53"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a6d8d9c2155b36467475c85fb405e0d53">is_continuation</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">c</a>)</td></tr>
+<tr class="separator:a6d8d9c2155b36467475c85fb405e0d53"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af849884b92b9ffd22c06dfe9ac97ee26" id="r_af849884b92b9ffd22c06dfe9ac97ee26"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#af849884b92b9ffd22c06dfe9ac97ee26">columns</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">s</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> len)</td></tr>
+<tr class="separator:af849884b92b9ffd22c06dfe9ac97ee26"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acfbf5d22f9f3f2181effd9c6328174c1" id="r_acfbf5d22f9f3f2181effd9c6328174c1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#acfbf5d22f9f3f2181effd9c6328174c1">redraw_line</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structline__t.html">line_t</a> *<a class="el" href="tty_8c.html#a0561c92158478e77e62e403e15186924">line</a>)</td></tr>
+<tr class="separator:acfbf5d22f9f3f2181effd9c6328174c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad8303c50b632476bc7ced176150bd1d9" id="r_ad8303c50b632476bc7ced176150bd1d9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#ad8303c50b632476bc7ced176150bd1d9">previous_char</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structline__t.html">line_t</a> *<a class="el" href="tty_8c.html#a0561c92158478e77e62e403e15186924">line</a>)</td></tr>
+<tr class="separator:ad8303c50b632476bc7ced176150bd1d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4737edaed04b68f6b49392173600fdd7" id="r_a4737edaed04b68f6b49392173600fdd7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a4737edaed04b68f6b49392173600fdd7">next_char</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structline__t.html">line_t</a> *<a class="el" href="tty_8c.html#a0561c92158478e77e62e403e15186924">line</a>)</td></tr>
+<tr class="separator:a4737edaed04b68f6b49392173600fdd7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a73aaef581661ccaa839196e06b8ad9d6" id="r_a73aaef581661ccaa839196e06b8ad9d6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a73aaef581661ccaa839196e06b8ad9d6">move_cursor</a> (<a class="el" href="structline__t.html">line_t</a> *<a class="el" href="tty_8c.html#a0561c92158478e77e62e403e15186924">line</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">to</a>)</td></tr>
+<tr class="separator:a73aaef581661ccaa839196e06b8ad9d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a250dfd3169b65b0740d019da5faf92e3" id="r_a250dfd3169b65b0740d019da5faf92e3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a250dfd3169b65b0740d019da5faf92e3">remove_text</a> (<a class="el" href="structline__t.html">line_t</a> *<a class="el" href="tty_8c.html#a0561c92158478e77e62e403e15186924">line</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">from</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">to</a>)</td></tr>
+<tr class="separator:a250dfd3169b65b0740d019da5faf92e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a127f7bc015131867a754d4361373cba6" id="r_a127f7bc015131867a754d4361373cba6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a127f7bc015131867a754d4361373cba6">insert_text</a> (<a class="el" href="structline__t.html">line_t</a> *<a class="el" href="tty_8c.html#a0561c92158478e77e62e403e15186924">line</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">s</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> len)</td></tr>
+<tr class="separator:a127f7bc015131867a754d4361373cba6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0dc6d61d5a52aca93ee1a11275771b9f" id="r_a0dc6d61d5a52aca93ee1a11275771b9f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a0dc6d61d5a52aca93ee1a11275771b9f">show_history</a> (<a class="el" href="structline__t.html">line_t</a> *<a class="el" href="tty_8c.html#a0561c92158478e77e62e403e15186924">line</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> entry)</td></tr>
+<tr class="separator:a0dc6d61d5a52aca93ee1a11275771b9f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3e1bd51270218698a4fb994c817020f" id="r_ac3e1bd51270218698a4fb994c817020f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#ac3e1bd51270218698a4fb994c817020f">last_part</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td></tr>
+<tr class="separator:ac3e1bd51270218698a4fb994c817020f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aca3f0609d2c3144dbb73ab3ac4708e82" id="r_aca3f0609d2c3144dbb73ab3ac4708e82"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#aca3f0609d2c3144dbb73ab3ac4708e82">list_candidates</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structline__t.html">line_t</a> *<a class="el" href="tty_8c.html#a0561c92158478e77e62e403e15186924">line</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structcomp__result__t.html">comp_result_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">comp</a>)</td></tr>
+<tr class="separator:aca3f0609d2c3144dbb73ab3ac4708e82"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a52d9611d7545b151b121ce1fd8aaf83c" id="r_a52d9611d7545b151b121ce1fd8aaf83c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a52d9611d7545b151b121ce1fd8aaf83c">complete</a> (<a class="el" href="structline__t.html">line_t</a> *<a class="el" href="tty_8c.html#a0561c92158478e77e62e403e15186924">line</a>)</td></tr>
+<tr class="separator:a52d9611d7545b151b121ce1fd8aaf83c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b25d5510ccb6ae92c1f53ca9abf80be" id="r_a2b25d5510ccb6ae92c1f53ca9abf80be"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#a2b25d5510ccb6ae92c1f53ca9abf80be">is_text</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="Input_8cpp.html#ab866a8520bc4134f0bb279dcda5844fd">key</a>)</td></tr>
+<tr class="separator:a2b25d5510ccb6ae92c1f53ca9abf80be"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afeaf7d18f14c15bf8b69712bc666e9f8" id="r_afeaf7d18f14c15bf8b69712bc666e9f8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#afeaf7d18f14c15bf8b69712bc666e9f8">sh_read_line</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *buf, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a> cap, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *prompt)</td></tr>
+<tr class="memdesc:afeaf7d18f14c15bf8b69712bc666e9f8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read one logical input line, with history navigation, tab completion, and UTF-8-aware cursor movement.  <br /></td></tr>
 <tr class="separator:afeaf7d18f14c15bf8b69712bc666e9f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ae097bfec2439364d8afef139ea17642a" id="r_ae097bfec2439364d8afef139ea17642a"><td class="memItemLeft" align="right" valign="top">static WINDOW *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#ae097bfec2439364d8afef139ea17642a">s_input_pad</a></td></tr>
+<tr class="memitem:ae097bfec2439364d8afef139ea17642a" id="r_ae097bfec2439364d8afef139ea17642a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">WINDOW</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html#ae097bfec2439364d8afef139ea17642a">s_input_pad</a></td></tr>
 <tr class="separator:ae097bfec2439364d8afef139ea17642a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Single-line interactive editor: cursor motion, history navigation, tab completion display, UTF-8-aware glyph counting. </p>
-<p>Reads input from an off-screen ncurses pad (not <code>stdscr</code>) so the keypad escape parser is available without triggering an implicit <code>wrefresh</code> that would clobber our write()-based output. </p>
-</div><h2 class="groupheader">Function Documentation</h2>
-<a id="aa7654baef48ef9a60e7973387009299f" name="aa7654baef48ef9a60e7973387009299f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa7654baef48ef9a60e7973387009299f">&#9670;&#160;</a></span>display_basename()</h2>
+<div class="textblock"><p>Editor of the command line: cursor, history and completion. </p>
+</div><h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="a41b4562ca5ed92b0efe458349b538ffa" name="a41b4562ca5ed92b0efe458349b538ffa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a41b4562ca5ed92b0efe458349b538ffa">&#9670;&#160;</a></span>CTRL</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static const char * display_basename </td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> CTRL</td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>entry</em></td><td>)</td>
-          <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">letter</a></td><td>)</td>
+          <td>&#160;&#160;&#160;((<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">letter</a>) &amp; 0x1f)</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>Return the display name for a completion entry (strip dir prefix). </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">entry</td><td>Full entry string (may contain path separators). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer into <code>entry</code> past the last directory component. </dd></dl>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_aa7654baef48ef9a60e7973387009299f_icgraph.svg" width="618" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
+</div>
+<a id="a1d654db2e04ad94a58f880fb9e127ad6" name="a1d654db2e04ad94a58f880fb9e127ad6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1d654db2e04ad94a58f880fb9e127ad6">&#9670;&#160;</a></span>KEY_DELETE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> KEY_DELETE&#160;&#160;&#160;0x7f</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
 
 </div>
 </div>
-<a id="aef85398be164e56341e0058981c07026" name="aef85398be164e56341e0058981c07026"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aef85398be164e56341e0058981c07026">&#9670;&#160;</a></span>handle_tab()</h2>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="af849884b92b9ffd22c06dfe9ac97ee26" name="af849884b92b9ffd22c06dfe9ac97ee26"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af849884b92b9ffd22c06dfe9ac97ee26">&#9670;&#160;</a></span>columns()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -188,46 +195,16 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void handle_tab </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> columns </td>
           <td>(</td>
-          <td class="paramtype">char *&#160;</td>
-          <td class="paramname"><em>buf</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>s</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int *&#160;</td>
-          <td class="paramname"><em>len</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *&#160;</td>
-          <td class="paramname"><em>cur_b</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>cap</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int *&#160;</td>
-          <td class="paramname"><em>last_was_tab</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>prompt</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>prompt_cols</em>&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>len</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -241,36 +218,21 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Handle a Tab keypress: complete or list candidates. </p>
-<p>Single Tab inserts the longest common prefix; double Tab (same as previous keystroke) prints all candidates in coloured columns.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">buf</td><td>Line buffer (modified in place on completion). </td></tr>
-    <tr><td class="paramname">len</td><td>Pointer to byte length of <code>buf</code> content. </td></tr>
-    <tr><td class="paramname">cur_b</td><td>Pointer to cursor byte-index within <code>buf</code>. </td></tr>
-    <tr><td class="paramname">cap</td><td>Total capacity of <code>buf</code>. </td></tr>
-    <tr><td class="paramname">last_was_tab</td><td>Pointer to the double-tab flag; updated on return. </td></tr>
-    <tr><td class="paramname">prompt</td><td>Current prompt string (for redrawing after listing). </td></tr>
-    <tr><td class="paramname">prompt_cols</td><td>Visible column width of <code>prompt</code>. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_aef85398be164e56341e0058981c07026_cgraph.svg" width="608" height="586"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_af849884b92b9ffd22c06dfe9ac97ee26_cgraph.svg" width="258" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_aef85398be164e56341e0058981c07026_icgraph.svg" width="623" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="edit_8c_af849884b92b9ffd22c06dfe9ac97ee26_icgraph.svg" width="100%" height="489"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="ad639ab0386e6acda4129570616eff51e" name="ad639ab0386e6acda4129570616eff51e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad639ab0386e6acda4129570616eff51e">&#9670;&#160;</a></span>list_candidates()</h2>
+<a id="a52d9611d7545b151b121ce1fd8aaf83c" name="a52d9611d7545b151b121ce1fd8aaf83c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a52d9611d7545b151b121ce1fd8aaf83c">&#9670;&#160;</a></span>complete()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -279,39 +241,11 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void list_candidates </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> complete </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structcomp__result__t.html">comp_result_t</a> *&#160;</td>
-          <td class="paramname"><em>comp</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype"><a class="el" href="structline__t.html">line_t</a> *&#160;</td>
+          <td class="paramname"><em>line</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>prompt</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>buf</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>cur_b</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>prompt_cols</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -320,34 +254,16 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Print completion candidates in coloured columns (double-tab). </p>
-<p>Layout matches <code>ls:</code> column-major order, column width derived from the longest entry, column count from the terminal width.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">comp</td><td>Completion result set. </td></tr>
-    <tr><td class="paramname">prompt</td><td>Current prompt (reprinted after the listing). </td></tr>
-    <tr><td class="paramname">buf</td><td>Current line buffer (reprinted after the listing). </td></tr>
-    <tr><td class="paramname">cur_b</td><td>Cursor byte-index within <code>buf</code> (for repositioning). </td></tr>
-    <tr><td class="paramname">prompt_cols</td><td>Visible column width of <code>prompt</code>. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_ad639ab0386e6acda4129570616eff51e_cgraph.svg" width="448" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="edit_8c_ad639ab0386e6acda4129570616eff51e_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="edit_8c_a52d9611d7545b151b121ce1fd8aaf83c_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="a8cc47725f64996d06197dfe3d5690be7" name="a8cc47725f64996d06197dfe3d5690be7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8cc47725f64996d06197dfe3d5690be7">&#9670;&#160;</a></span>next_char_boundary()</h2>
+<a id="a127f7bc015131867a754d4361373cba6" name="a127f7bc015131867a754d4361373cba6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a127f7bc015131867a754d4361373cba6">&#9670;&#160;</a></span>insert_text()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -356,22 +272,22 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int next_char_boundary </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> insert_text </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>buf</em>, </td>
+          <td class="paramtype"><a class="el" href="structline__t.html">line_t</a> *&#160;</td>
+          <td class="paramname"><em>line</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>len</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>s</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>idx</em>&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>len</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -385,141 +301,360 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Move <code>idx</code> right to the next UTF-8 character boundary. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">buf</td><td>UTF-8 buffer. </td></tr>
-    <tr><td class="paramname">len</td><td>Byte length of <code>buf</code>. </td></tr>
-    <tr><td class="paramname">idx</td><td>Current byte offset. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>New byte offset; <code>len</code> if already at the end. </dd></dl>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="edit_8c_a8cc47725f64996d06197dfe3d5690be7_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a730c92e29ad74b9c6da4cc4bfd29aa6a" name="a730c92e29ad74b9c6da4cc4bfd29aa6a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a730c92e29ad74b9c6da4cc4bfd29aa6a">&#9670;&#160;</a></span>prev_char_boundary()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static int prev_char_boundary </td>
-          <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>buf</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>idx</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Move <code>idx</code> left to the previous UTF-8 character boundary. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">buf</td><td>NUL-terminated UTF-8 buffer (only <code>idx</code> is read). </td></tr>
-    <tr><td class="paramname">idx</td><td>Current byte offset. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>New byte offset; 0 if already at the start. </dd></dl>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="edit_8c_a730c92e29ad74b9c6da4cc4bfd29aa6a_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a49d1c35f42b665a736da8063551682ec" name="a49d1c35f42b665a736da8063551682ec"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a49d1c35f42b665a736da8063551682ec">&#9670;&#160;</a></span>redraw_line()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void redraw_line </td>
-          <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>prompt</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>prompt_cols</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>buf</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>cur_cols</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Repaint the input row in-place: clear, prompt, buffer, cursor. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">prompt</td><td>Prompt text (may include ANSI escapes). </td></tr>
-    <tr><td class="paramname">prompt_cols</td><td>Visible column width of <code>prompt</code>. </td></tr>
-    <tr><td class="paramname">buf</td><td>Current input buffer. </td></tr>
-    <tr><td class="paramname">cur_cols</td><td>Visible column offset of the cursor inside <code>buf</code>. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_a49d1c35f42b665a736da8063551682ec_cgraph.svg" width="355" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_a127f7bc015131867a754d4361373cba6_cgraph.svg" width="530" height="159"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_a49d1c35f42b665a736da8063551682ec_icgraph.svg" width="667" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_a127f7bc015131867a754d4361373cba6_icgraph.svg" width="620" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a6d8d9c2155b36467475c85fb405e0d53" name="a6d8d9c2155b36467475c85fb405e0d53"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d8d9c2155b36467475c85fb405e0d53">&#9670;&#160;</a></span>is_continuation()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> is_continuation </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a>&#160;</td>
+          <td class="paramname"><em>c</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="edit_8c_a6d8d9c2155b36467475c85fb405e0d53_icgraph.svg" width="100%" height="478"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a2b25d5510ccb6ae92c1f53ca9abf80be" name="a2b25d5510ccb6ae92c1f53ca9abf80be"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b25d5510ccb6ae92c1f53ca9abf80be">&#9670;&#160;</a></span>is_text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> is_text </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>key</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_a2b25d5510ccb6ae92c1f53ca9abf80be_icgraph.svg" width="595" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ac3e1bd51270218698a4fb994c817020f" name="ac3e1bd51270218698a4fb994c817020f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3e1bd51270218698a4fb994c817020f">&#9670;&#160;</a></span>last_part()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> * last_part </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_ac3e1bd51270218698a4fb994c817020f_icgraph.svg" width="388" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aca3f0609d2c3144dbb73ab3ac4708e82" name="aca3f0609d2c3144dbb73ab3ac4708e82"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aca3f0609d2c3144dbb73ab3ac4708e82">&#9670;&#160;</a></span>list_candidates()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> list_candidates </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structline__t.html">line_t</a> *&#160;</td>
+          <td class="paramname"><em>line</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structcomp__result__t.html">comp_result_t</a> *&#160;</td>
+          <td class="paramname"><em>comp</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_aca3f0609d2c3144dbb73ab3ac4708e82_cgraph.svg" width="572" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_aca3f0609d2c3144dbb73ab3ac4708e82_icgraph.svg" width="262" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a73aaef581661ccaa839196e06b8ad9d6" name="a73aaef581661ccaa839196e06b8ad9d6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a73aaef581661ccaa839196e06b8ad9d6">&#9670;&#160;</a></span>move_cursor()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> move_cursor </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structline__t.html">line_t</a> *&#160;</td>
+          <td class="paramname"><em>line</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>to</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_a73aaef581661ccaa839196e06b8ad9d6_cgraph.svg" width="559" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="edit_8c_a73aaef581661ccaa839196e06b8ad9d6_icgraph.svg" width="100%" height="440"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a4737edaed04b68f6b49392173600fdd7" name="a4737edaed04b68f6b49392173600fdd7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4737edaed04b68f6b49392173600fdd7">&#9670;&#160;</a></span>next_char()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> next_char </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structline__t.html">line_t</a> *&#160;</td>
+          <td class="paramname"><em>line</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_a4737edaed04b68f6b49392173600fdd7_cgraph.svg" width="267" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_a4737edaed04b68f6b49392173600fdd7_icgraph.svg" width="615" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ad8303c50b632476bc7ced176150bd1d9" name="ad8303c50b632476bc7ced176150bd1d9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad8303c50b632476bc7ced176150bd1d9">&#9670;&#160;</a></span>previous_char()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> previous_char </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structline__t.html">line_t</a> *&#160;</td>
+          <td class="paramname"><em>line</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_ad8303c50b632476bc7ced176150bd1d9_cgraph.svg" width="294" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_ad8303c50b632476bc7ced176150bd1d9_icgraph.svg" width="642" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="acfbf5d22f9f3f2181effd9c6328174c1" name="acfbf5d22f9f3f2181effd9c6328174c1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acfbf5d22f9f3f2181effd9c6328174c1">&#9670;&#160;</a></span>redraw_line()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> redraw_line </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structline__t.html">line_t</a> *&#160;</td>
+          <td class="paramname"><em>line</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_acfbf5d22f9f3f2181effd9c6328174c1_cgraph.svg" width="404" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_acfbf5d22f9f3f2181effd9c6328174c1_icgraph.svg" width="586" height="212"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a250dfd3169b65b0740d019da5faf92e3" name="a250dfd3169b65b0740d019da5faf92e3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a250dfd3169b65b0740d019da5faf92e3">&#9670;&#160;</a></span>remove_text()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> remove_text </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structline__t.html">line_t</a> *&#160;</td>
+          <td class="paramname"><em>line</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>from</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>to</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_a250dfd3169b65b0740d019da5faf92e3_cgraph.svg" width="543" height="110"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_a250dfd3169b65b0740d019da5faf92e3_icgraph.svg" width="634" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -531,18 +666,17 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int sh_edit_init </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> sh_edit_init </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Create the off-screen pad and enable extended key + flush flags. </p>
-<p>Initialise the off-screen ncurses input pad used by <a class="el" href="shell_8h.html#afeaf7d18f14c15bf8b69712bc666e9f8" title="Read one logical input line, with history navigation, tab completion, and UTF-8-aware cursor movement...">sh_read_line</a>.</p>
-<p>Must be called once after <code>newterm()</code> and before the first <a class="el" href="shell_8h.html#afeaf7d18f14c15bf8b69712bc666e9f8" title="Read one logical input line, with history navigation, tab completion, and UTF-8-aware cursor movement...">sh_read_line</a>.</p>
+<p>Initialise the off-screen ncurses input pad used by <a class="el" href="shell_8h.html#afeaf7d18f14c15bf8b69712bc666e9f8" title="Read one logical input line, with history navigation, tab completion, and UTF-8-aware cursor movement...">sh_read_line</a>. </p>
+<p>Must be called once after <code><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">newterm()</a></code> and before the first <a class="el" href="shell_8h.html#afeaf7d18f14c15bf8b69712bc666e9f8" title="Read one logical input line, with history navigation, tab completion, and UTF-8-aware cursor movement...">sh_read_line</a>.</p>
 <dl class="section return"><dt>Returns</dt><dd>0 on success, -1 if <code>newpad</code> failed. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -559,21 +693,21 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int sh_read_line </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> sh_read_line </td>
           <td>(</td>
-          <td class="paramtype">char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>buf</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a>&#160;</td>
           <td class="paramname"><em>cap</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>prompt</em>&#160;</td>
         </tr>
         <tr>
@@ -584,18 +718,16 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Read one input line with editing, history, and tab completion. </p>
-<p>Read one logical input line, with history navigation, tab completion, and UTF-8-aware cursor movement.</p>
-<p>Blocks until the user presses Enter, Ctrl-C, Ctrl-D, or Ctrl-L. Cursor motion (←/→, Home, End, Backspace, Delete) and history navigation (↑/↓) are handled in-place via <a class="el" href="edit_8c.html#a49d1c35f42b665a736da8063551682ec" title="Repaint the input row in-place: clear, prompt, buffer, cursor.">redraw_line</a>.</p>
+<p>Read one logical input line, with history navigation, tab completion, and UTF-8-aware cursor movement. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">buf</td><td>Caller-owned buffer; receives a NUL-terminated line. </td></tr>
+    <tr><td class="paramname">buf</td><td>Caller buffer; receives a NUL-terminated line (no <code>\n</code>). </td></tr>
     <tr><td class="paramname">cap</td><td>Capacity of <code>buf</code> in bytes. </td></tr>
     <tr><td class="paramname">prompt</td><td>Prompt string (may include ANSI escapes). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Byte length of the line, <code>RL_EOF</code> (Ctrl-D on empty line), <code>RL_INTERRUPT</code> (Ctrl-C), or <code>RL_CLEAR</code> (Ctrl-L). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Byte length of the line, or <code>RL_EOF</code> / <code>RL_INTERRUPT</code> / <code>RL_CLEAR</code>. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -609,8 +741,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="abd409a02af078b9a9096d611ef989a19" name="abd409a02af078b9a9096d611ef989a19"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abd409a02af078b9a9096d611ef989a19">&#9670;&#160;</a></span>utf8_cols()</h2>
+<a id="a0dc6d61d5a52aca93ee1a11275771b9f" name="a0dc6d61d5a52aca93ee1a11275771b9f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0dc6d61d5a52aca93ee1a11275771b9f">&#9670;&#160;</a></span>show_history()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -619,51 +751,21 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int utf8_cols </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> show_history </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>s</em></td><td>)</td>
-          <td></td>
+          <td class="paramtype"><a class="el" href="structline__t.html">line_t</a> *&#160;</td>
+          <td class="paramname"><em>line</em>, </td>
         </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Count visible UTF-8 glyphs in <code>s</code>. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">s</td><td>NUL-terminated UTF-8 string. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Number of code points (continuation bytes are skipped). </dd></dl>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="edit_8c_abd409a02af078b9a9096d611ef989a19_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a89eff61e38e725b9f70be86f28e8ac28" name="a89eff61e38e725b9f70be86f28e8ac28"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a89eff61e38e725b9f70be86f28e8ac28">&#9670;&#160;</a></span>visible_cols()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
         <tr>
-          <td class="memname">static int visible_cols </td>
-          <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>s</em></td><td>)</td>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>entry</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -672,19 +774,15 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Count visible columns in <code>s</code>, skipping <code>ESC</code>[...m sequences. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">s</td><td>NUL-terminated string that may contain ANSI escape sequences. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Visible column width (escape bytes contribute 0). </dd></dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_a0dc6d61d5a52aca93ee1a11275771b9f_cgraph.svg" width="550" height="160"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_a89eff61e38e725b9f70be86f28e8ac28_icgraph.svg" width="627" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="edit_8c_a0dc6d61d5a52aca93ee1a11275771b9f_icgraph.svg" width="636" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -700,7 +798,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">WINDOW* s_input_pad</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">WINDOW</a>* s_input_pad</td>
         </tr>
       </table>
   </td>

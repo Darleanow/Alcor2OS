@@ -1,0 +1,38 @@
+<map id="read_line" name="read_line">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,180,88,205"/>
+<area shape="rect" id="Node000002" href="$tty_8c.html#ac5a33c4f97e5c0588e5251720fa99160" title="Edit the line with the bytes received so far." alt="" coords="157,79,235,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,177,134,121,156,108,159,113,138,126,65,182"/>
+<area shape="rect" id="Node000057" href="$tty_8c.html#a639697fb6749fcbed3c23c5c3cc71db1" title=" " alt="" coords="522,80,602,105"/>
+<area shape="poly" id="edge12_Node000001_Node000057" title=" " alt="" coords="87,178,135,166,282,138,430,114,508,100,509,105,431,119,283,143,137,171,89,183"/>
+<area shape="rect" id="Node000024" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="153,180,239,205"/>
+<area shape="poly" id="edge11_Node000001_Node000024" title=" " alt="" coords="88,190,139,190,139,195,88,195"/>
+<area shape="rect" id="Node000058" href="$sched_8c.html#a70565245ac7d1a38e76539c6b2fbfbbc" title="Number of proc_io_event calls so far." alt="" coords="136,229,256,255"/>
+<area shape="poly" id="edge13_Node000001_Node000058" title=" " alt="" coords="87,203,145,222,143,227,85,208"/>
+<area shape="rect" id="Node000059" href="$sched_8c.html#a4d2e3ad87b9a4133b6b4d47913574871" title="Wait for the next proc_io_event." alt="" coords="144,280,248,305"/>
+<area shape="poly" id="edge14_Node000001_Node000059" title=" " alt="" coords="63,204,95,234,137,265,149,272,147,276,135,270,92,238,59,208"/>
+<area shape="rect" id="Node000003" href="$tty_8c.html#aec830cc9037a35135d1735c37bebf34b" title=" " alt="" coords="535,29,589,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="209,76,248,43,275,26,303,14,362,4,422,6,477,15,523,26,521,31,476,20,421,11,363,9,305,19,277,31,251,47,212,80"/>
+<area shape="rect" id="Node000052" href="$tty_8c.html#a5cfef50ab10cd5487ef93324962dac7f" title="Erase the last character of the line, which can be several bytes." alt="" coords="304,29,431,55"/>
+<area shape="poly" id="edge4_Node000002_Node000052" title=" " alt="" coords="235,78,309,56,310,61,236,83"/>
+<area shape="rect" id="Node000053" href="$tty_8c.html#a78b9d964786d17ae02cd35c6a47e4161" title=" " alt="" coords="324,180,411,205"/>
+<area shape="poly" id="edge6_Node000002_Node000053" title=" " alt="" coords="220,102,335,171,332,175,217,106"/>
+<area shape="rect" id="Node000056" href="$tty_8c.html#ad741a6ea2370c18d1c5c0691f80f2ab7" title=" " alt="" coords="322,79,413,104"/>
+<area shape="poly" id="edge9_Node000002_Node000056" title=" " alt="" coords="236,89,309,89,309,94,236,94"/>
+<area shape="rect" id="Node000004" href="$api_8c.html#aded4c255c4f1f8e44ae3f666ca54aae8" title="Print UTF&#45;8 text with ANSI escape sequences. Not for interrupts. The timer draws it,..." alt="" coords="712,29,844,55"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="589,39,699,39,699,45,589,45"/>
+<area shape="poly" id="edge5_Node000052_Node000003" title=" " alt="" coords="431,39,521,39,521,45,431,45"/>
+<area shape="rect" id="Node000054" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI)." alt="" coords="693,256,863,281"/>
+<area shape="poly" id="edge7_Node000053_Node000054" title=" " alt="" coords="411,184,518,178,583,181,646,193,703,216,750,246,748,250,701,221,645,198,582,187,518,183,411,189"/>
+<area shape="rect" id="Node000055" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI)." alt="" coords="479,207,645,232"/>
+<area shape="poly" id="edge8_Node000053_Node000055" title=" " alt="" coords="411,196,465,203,464,209,410,201"/>
+<area shape="poly" id="edge10_Node000056_Node000057" title=" " alt="" coords="413,89,508,90,508,95,413,94"/>
+<area shape="poly" id="edge15_Node000059_Node000054" title=" " alt="" coords="234,303,309,325,412,346,469,353,528,355,587,351,645,341,674,331,701,317,748,287,751,292,704,322,676,336,646,346,588,357,528,360,469,358,411,351,308,330,232,308"/>
+<area shape="poly" id="edge16_Node000059_Node000055" title=" " alt="" coords="248,279,303,267,481,232,482,237,305,273,249,284"/>
+<area shape="rect" id="Node000060" href="$sched_8c.html#aa32a56df588e36a4e7c640d70ff71455" title="Like proc_sleep, but also returns &#45;ERESTART on a signal." alt="" coords="325,281,410,307"/>
+<area shape="poly" id="edge17_Node000059_Node000060" title=" " alt="" coords="248,290,311,291,311,296,248,296"/>
+<area shape="rect" id="Node000061" href="$signal_8c.html#a850113b575729dc3f032e71bc1096020" title="Whether p must stop waiting for a signal. Drops ignored ones." alt="" coords="499,305,625,331"/>
+<area shape="poly" id="edge18_Node000060_Node000061" title=" " alt="" coords="411,297,485,306,485,311,410,302"/>
+<area shape="rect" id="Node000066" href="$sched_8c.html#ad3b5a11d3481f67c37712f8c07c04dab" title=" " alt="" coords="522,256,602,281"/>
+<area shape="poly" id="edge19_Node000060_Node000066" title=" " alt="" coords="410,286,508,273,509,278,411,291"/>
+<area shape="poly" id="edge20_Node000066_Node000054" title=" " alt="" coords="602,266,679,266,679,271,602,271"/>
+</map>

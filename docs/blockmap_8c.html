@@ -95,38 +95,37 @@ Include dependency graph for blockmap.c:</div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ae0cee49141d18668ec4dd1734d0a3e45" id="r_ae0cee49141d18668ec4dd1734d0a3e45"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#ae0cee49141d18668ec4dd1734d0a3e45">ptrs_per_block</a> (const <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol)</td></tr>
+<tr class="memitem:ae0cee49141d18668ec4dd1734d0a3e45" id="r_ae0cee49141d18668ec4dd1734d0a3e45"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#ae0cee49141d18668ec4dd1734d0a3e45">ptrs_per_block</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol)</td></tr>
 <tr class="memdesc:ae0cee49141d18668ec4dd1734d0a3e45"><td class="mdescLeft">&#160;</td><td class="mdescRight">Number of u32 block-pointer slots per indirect block.  <br /></td></tr>
 <tr class="separator:ae0cee49141d18668ec4dd1734d0a3e45"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4888ff3d79af7bc66c91c7f9d349c3c0" id="r_a4888ff3d79af7bc66c91c7f9d349c3c0"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#a4888ff3d79af7bc66c91c7f9d349c3c0">alloc_zeroed_block</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> preferred_group, ext2_inode_t *inode)</td></tr>
+<tr class="memitem:a4888ff3d79af7bc66c91c7f9d349c3c0" id="r_a4888ff3d79af7bc66c91c7f9d349c3c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#a4888ff3d79af7bc66c91c7f9d349c3c0">alloc_zeroed_block</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">preferred_group</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *inode)</td></tr>
 <tr class="memdesc:a4888ff3d79af7bc66c91c7f9d349c3c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate a fresh block, zero it, and bill the inode for it.  <br /></td></tr>
 <tr class="separator:a4888ff3d79af7bc66c91c7f9d349c3c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a94ad86b6cd7f847465e1f8d336a02947" id="r_a94ad86b6cd7f847465e1f8d336a02947"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#a94ad86b6cd7f847465e1f8d336a02947">read_indirect_slot</a> (const <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> indirect_block, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> slot_idx)</td></tr>
+<tr class="memitem:a94ad86b6cd7f847465e1f8d336a02947" id="r_a94ad86b6cd7f847465e1f8d336a02947"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#a94ad86b6cd7f847465e1f8d336a02947">read_indirect_slot</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">indirect_block</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">slot_idx</a>)</td></tr>
 <tr class="memdesc:a94ad86b6cd7f847465e1f8d336a02947"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read slot <code>slot_idx</code> out of indirect block <code>indirect_block</code>.  <br /></td></tr>
 <tr class="separator:a94ad86b6cd7f847465e1f8d336a02947"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a871be77d1ce03e491179610dd24933b6" id="r_a871be77d1ce03e491179610dd24933b6"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#a871be77d1ce03e491179610dd24933b6">ensure_indirect_slot</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, ext2_inode_t *inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> indirect_block, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> slot_idx, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> preferred_group)</td></tr>
+<tr class="memitem:a871be77d1ce03e491179610dd24933b6" id="r_a871be77d1ce03e491179610dd24933b6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#a871be77d1ce03e491179610dd24933b6">ensure_indirect_slot</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">indirect_block</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">slot_idx</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">preferred_group</a>)</td></tr>
 <tr class="memdesc:a871be77d1ce03e491179610dd24933b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve slot <code>slot_idx</code> of <code>indirect_block</code>; allocate it if hole.  <br /></td></tr>
 <tr class="separator:a871be77d1ce03e491179610dd24933b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2d96b97f05d3673cdd0ec0d5683fb866" id="r_a2d96b97f05d3673cdd0ec0d5683fb866"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#a2d96b97f05d3673cdd0ec0d5683fb866">ensure_inode_slot</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, ext2_inode_t *inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> slot_idx, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> preferred_group)</td></tr>
+<tr class="memitem:a2d96b97f05d3673cdd0ec0d5683fb866" id="r_a2d96b97f05d3673cdd0ec0d5683fb866"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#a2d96b97f05d3673cdd0ec0d5683fb866">ensure_inode_slot</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">slot_idx</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">preferred_group</a>)</td></tr>
 <tr class="memdesc:a2d96b97f05d3673cdd0ec0d5683fb866"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve top-level inode slot <code>slot_idx</code>; allocate it if hole.  <br /></td></tr>
 <tr class="separator:a2d96b97f05d3673cdd0ec0d5683fb866"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1edf31213aa3aa87731e42641099f46d" id="r_a1edf31213aa3aa87731e42641099f46d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#a1edf31213aa3aa87731e42641099f46d">get_block_num</a> (const <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, const ext2_inode_t *inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> file_block)</td></tr>
-<tr class="memdesc:a1edf31213aa3aa87731e42641099f46d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve a file-relative block index to an on-disk block number.  <br /></td></tr>
+<tr class="memitem:a1edf31213aa3aa87731e42641099f46d" id="r_a1edf31213aa3aa87731e42641099f46d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#a1edf31213aa3aa87731e42641099f46d">get_block_num</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">file_block</a>)</td></tr>
+<tr class="memdesc:a1edf31213aa3aa87731e42641099f46d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve a file-block index into its on-disk block number.  <br /></td></tr>
 <tr class="separator:a1edf31213aa3aa87731e42641099f46d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab4eb8bfa2badf37a0c74bd07e5dc145c" id="r_ab4eb8bfa2badf37a0c74bd07e5dc145c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#ab4eb8bfa2badf37a0c74bd07e5dc145c">alloc_file_block</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, ext2_inode_t *inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> file_block, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> preferred_group)</td></tr>
-<tr class="memdesc:ab4eb8bfa2badf37a0c74bd07e5dc145c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reserve the block at file-relative index <code>file_block</code>.  <br /></td></tr>
+<tr class="memitem:ab4eb8bfa2badf37a0c74bd07e5dc145c" id="r_ab4eb8bfa2badf37a0c74bd07e5dc145c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#ab4eb8bfa2badf37a0c74bd07e5dc145c">alloc_file_block</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">file_block</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">preferred_group</a>)</td></tr>
+<tr class="memdesc:ab4eb8bfa2badf37a0c74bd07e5dc145c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Ensure a block is allocated for file-block index <code>file_block</code>.  <br /></td></tr>
 <tr class="separator:ab4eb8bfa2badf37a0c74bd07e5dc145c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac1186d8d194bfb877678c89302286c51" id="r_ac1186d8d194bfb877678c89302286c51"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#ac1186d8d194bfb877678c89302286c51">free_indirect_subtree</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> block_num, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> depth)</td></tr>
-<tr class="memdesc:ac1186d8d194bfb877678c89302286c51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recursively free an indirect-block subtree.  <br /></td></tr>
-<tr class="separator:ac1186d8d194bfb877678c89302286c51"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a14a27d30b184dac4588f28bfa35d7fe5" id="r_a14a27d30b184dac4588f28bfa35d7fe5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#a14a27d30b184dac4588f28bfa35d7fe5">free_inode_blocks</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, ext2_inode_t *inode)</td></tr>
-<tr class="memdesc:a14a27d30b184dac4588f28bfa35d7fe5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free every block referenced by <code>inode</code> and reset its counters.  <br /></td></tr>
-<tr class="separator:a14a27d30b184dac4588f28bfa35d7fe5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab09717ae819350db0e1823f0b371ee72" id="r_ab09717ae819350db0e1823f0b371ee72"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#ab09717ae819350db0e1823f0b371ee72">free_subtree</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> *slot, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">depth</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a278eb73b0cdb4b6029426dbd091b643f">first</a>)</td></tr>
+<tr class="memdesc:ab09717ae819350db0e1823f0b371ee72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free the blocks under <code>*slot</code> from number <code>first</code> onwards.  <br /></td></tr>
+<tr class="separator:ab09717ae819350db0e1823f0b371ee72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08639a2e07ef1746adb258acfa19c4c3" id="r_a08639a2e07ef1746adb258acfa19c4c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="blockmap_8c.html#a08639a2e07ef1746adb258acfa19c4c3">free_blocks_from</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">first_block</a>)</td></tr>
+<tr class="memdesc:a08639a2e07ef1746adb258acfa19c4c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free the blocks of <code>inode</code> from <code>first_block</code> of the file onwards.  <br /></td></tr>
+<tr class="separator:a08639a2e07ef1746adb258acfa19c4c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Direct + indirect block resolution and reservation for ext2. </p>
-<p>ext2 spreads a file's blocks across three regions: 12 direct entries in the inode, then a single-indirect block, then a double-indirect block, then a triple-indirect block. <a class="el" href="blockmap_8c.html#a1edf31213aa3aa87731e42641099f46d">get_block_num</a> walks them read-only; <a class="el" href="blockmap_8c.html#ab4eb8bfa2badf37a0c74bd07e5dc145c">alloc_file_block</a> grows the indirect tree on demand; <a class="el" href="blockmap_8c.html#a14a27d30b184dac4588f28bfa35d7fe5">free_inode_blocks</a> undoes both passes. Kept in one file because the three operations share the same level/range arithmetic and getting it wrong in one mirrors it in the others.</p>
-<p>Each level reuses the same primitives so the per-level code stays a thin recipe rather than an inlined copy of the alloc / zero / write-back dance. </p>
+<p>ext2 spreads a file's blocks across three regions: 12 direct entries in the inode, then a single-indirect block, then a double-indirect block, then a triple-indirect block. <a class="el" href="blockmap_8c.html#a1edf31213aa3aa87731e42641099f46d">get_block_num</a> walks them read-only; <a class="el" href="blockmap_8c.html#ab4eb8bfa2badf37a0c74bd07e5dc145c">alloc_file_block</a> grows the indirect tree on demand; <a class="el" href="src_2fs_2ext2_2internal_8h.html#aebff8dff39a1ed1cbb7c1046db8acdd6">free_inode_blocks</a> undoes both passes. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
 <a id="ab4eb8bfa2badf37a0c74bd07e5dc145c" name="ab4eb8bfa2badf37a0c74bd07e5dc145c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab4eb8bfa2badf37a0c74bd07e5dc145c">&#9670;&#160;</a></span>alloc_file_block()</h2>
@@ -143,7 +142,7 @@ Functions</h2></td></tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">ext2_inode_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *&#160;</td>
           <td class="paramname"><em>inode</em>, </td>
         </tr>
         <tr>
@@ -166,23 +165,20 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Reserve the block at file-relative index <code>file_block</code>. </p>
-<p>Ensure a block is allocated for file-block index <code>file_block</code>.</p>
-<p>Mirrors <a class="el" href="blockmap_8c.html#a1edf31213aa3aa87731e42641099f46d">get_block_num</a>'s level structure but each step uses the <code>ensure_*</code> helpers so a hole at any level along the path becomes a freshly allocated zeroed block. Early-out on every alloc failure so a partial alloc doesn't strand metadata blocks the inode now thinks it owns but can't reach.</p>
+<p>Ensure a block is allocated for file-block index <code>file_block</code>. </p>
+<p>Allocates the data block, plus any indirect blocks along the way, then patches them into <code>inode</code> 's block array.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">vol</td><td>Target volume. </td></tr>
-    <tr><td class="paramname">inode</td><td>Inode being grown. </td></tr>
-    <tr><td class="paramname">file_block</td><td>File-relative block index. </td></tr>
-    <tr><td class="paramname">preferred_group</td><td>Locality hint for new blocks. </td></tr>
+    <tr><td class="paramname">inode</td><td>File inode; mutated in place when new blocks are added. </td></tr>
+    <tr><td class="paramname">preferred_group</td><td>Group hint passed through to <a class="el" href="alloc_8c.html#ad132e225f76cc34a8971d2fcd30e55b8">alloc_block</a> - pass the inode's group to keep allocations local. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Block number on success, 0 if any underlying alloc failed. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>On-disk block number, or 0 on allocation failure. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_ab4eb8bfa2badf37a0c74bd07e5dc145c_cgraph.svg" width="100%" height="513"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_ab4eb8bfa2badf37a0c74bd07e5dc145c_cgraph.svg" width="100%" height="551"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -202,7 +198,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> alloc_zeroed_block </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> alloc_zeroed_block </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em>, </td>
@@ -216,7 +212,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">ext2_inode_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *&#160;</td>
           <td class="paramname"><em>inode</em>&#160;</td>
         </tr>
         <tr>
@@ -233,20 +229,11 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Allocate a fresh block, zero it, and bill the inode for it. </p>
-<p>Used for both data and metadata (indirect) blocks: in both cases the caller wants a known-zero block they own, and <code>i_blocks</code> must track every block charged to the inode regardless of role.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vol</td><td>Target volume. </td></tr>
-    <tr><td class="paramname">preferred_group</td><td>Locality hint for <a class="el" href="alloc_8c.html#ad132e225f76cc34a8971d2fcd30e55b8">alloc_block</a>. </td></tr>
-    <tr><td class="paramname">inode</td><td>Inode whose <code>i_blocks</code> gets bumped on success. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Block number on success, 0 if <a class="el" href="alloc_8c.html#ad132e225f76cc34a8971d2fcd30e55b8">alloc_block</a> returns 0. </dd></dl>
+<p>For data and indirect blocks alike. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_a4888ff3d79af7bc66c91c7f9d349c3c0_cgraph.svg" width="100%" height="552"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="blockmap_8c_a4888ff3d79af7bc66c91c7f9d349c3c0_cgraph.svg" width="630" height="332"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -266,7 +253,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> ensure_indirect_slot </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> ensure_indirect_slot </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em>, </td>
@@ -274,7 +261,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">ext2_inode_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *&#160;</td>
           <td class="paramname"><em>inode</em>, </td>
         </tr>
         <tr>
@@ -309,22 +296,11 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Resolve slot <code>slot_idx</code> of <code>indirect_block</code>; allocate it if hole. </p>
-<p>Read-modify-write of one indirect-block slot. On hole, allocates a fresh zeroed child block via <a class="el" href="blockmap_8c.html#a4888ff3d79af7bc66c91c7f9d349c3c0">alloc_zeroed_block</a>, plugs it into the slot, and writes the parent indirect block back. The same primitive serves both "leaf data block" and "next-level indirect block" callers because the on-disk layout treats them identically.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume. </td></tr>
-    <tr><td class="paramname">inode</td><td>Inode being grown (forwarded to <a class="el" href="blockmap_8c.html#a4888ff3d79af7bc66c91c7f9d349c3c0">alloc_zeroed_block</a>). </td></tr>
-    <tr><td class="paramname">indirect_block</td><td>Parent indirect block (must already exist). </td></tr>
-    <tr><td class="paramname">slot_idx</td><td>Slot inside the parent. </td></tr>
-    <tr><td class="paramname">preferred_group</td><td>Locality hint. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Slot value (existing or freshly allocated), 0 on OOM / I/O fail. </dd></dl>
+<p>Read-modify-write of one indirect-block slot. On hole, allocates a fresh zeroed child block via <a class="el" href="blockmap_8c.html#a4888ff3d79af7bc66c91c7f9d349c3c0">alloc_zeroed_block</a>, plugs it into the slot, and writes the parent indirect block back. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_a871be77d1ce03e491179610dd24933b6_cgraph.svg" width="100%" height="542"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_a871be77d1ce03e491179610dd24933b6_cgraph.svg" width="100%" height="551"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -344,7 +320,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> ensure_inode_slot </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> ensure_inode_slot </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em>, </td>
@@ -352,7 +328,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">ext2_inode_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *&#160;</td>
           <td class="paramname"><em>inode</em>, </td>
         </tr>
         <tr>
@@ -381,21 +357,11 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Resolve top-level inode slot <code>slot_idx</code>; allocate it if hole. </p>
-<p>Analogue of <a class="el" href="blockmap_8c.html#a871be77d1ce03e491179610dd24933b6">ensure_indirect_slot</a> for the <code>i_block</code>[] array, which lives inside the inode itself rather than in a separately-stored indirect block. No read-modify-write because the inode is the caller's own in-memory copy.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume. </td></tr>
-    <tr><td class="paramname">inode</td><td>Inode (mutated in place). </td></tr>
-    <tr><td class="paramname">slot_idx</td><td>Index into <code>inode-&gt;i_block</code>[]. </td></tr>
-    <tr><td class="paramname">preferred_group</td><td>Locality hint. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Block number (existing or freshly allocated), 0 on alloc fail. </dd></dl>
+<p>Analogue of <a class="el" href="blockmap_8c.html#a871be77d1ce03e491179610dd24933b6">ensure_indirect_slot</a> for the <code>i_block</code>[] array, which lives inside the inode itself rather than in a separately-stored indirect block. No read-modify-write because the inode is the caller's own in-memory copy. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_a2d96b97f05d3673cdd0ec0d5683fb866_cgraph.svg" width="100%" height="468"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_a2d96b97f05d3673cdd0ec0d5683fb866_cgraph.svg" width="100%" height="476"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -405,8 +371,55 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="ac1186d8d194bfb877678c89302286c51" name="ac1186d8d194bfb877678c89302286c51"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac1186d8d194bfb877678c89302286c51">&#9670;&#160;</a></span>free_indirect_subtree()</h2>
+<a id="a08639a2e07ef1746adb258acfa19c4c3" name="a08639a2e07ef1746adb258acfa19c4c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08639a2e07ef1746adb258acfa19c4c3">&#9670;&#160;</a></span>free_blocks_from()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> free_blocks_from </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
+          <td class="paramname"><em>vol</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *&#160;</td>
+          <td class="paramname"><em>inode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
+          <td class="paramname"><em>first_block</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Free the blocks of <code>inode</code> from <code>first_block</code> of the file onwards. </p>
+<p>The caller writes the inode. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_a08639a2e07ef1746adb258acfa19c4c3_cgraph.svg" width="100%" height="507"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_a08639a2e07ef1746adb258acfa19c4c3_icgraph.svg" width="100%" height="477"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ab09717ae819350db0e1823f0b371ee72" name="ab09717ae819350db0e1823f0b371ee72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab09717ae819350db0e1823f0b371ee72">&#9670;&#160;</a></span>free_subtree()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -415,7 +428,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void free_indirect_subtree </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> free_subtree </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em>, </td>
@@ -423,14 +436,26 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
-          <td class="paramname"><em>block_num</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *&#160;</td>
+          <td class="paramname"><em>inode</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> *&#160;</td>
+          <td class="paramname"><em>slot</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
-          <td class="paramname"><em>depth</em>&#160;</td>
+          <td class="paramname"><em>depth</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
+          <td class="paramname"><em>first</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -445,76 +470,24 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Recursively free an indirect-block subtree. </p>
-<p><code>depth</code> selects how many indirection levels remain under <code>block_num:</code> 0 = the children are leaf data blocks, 1 = single-indirect children, 2 = double-indirect children. Folding the three "free the indirect
-tree" variants into one recursive walk drops the linear repetition that dominated the original <a class="el" href="blockmap_8c.html#a14a27d30b184dac4588f28bfa35d7fe5">free_inode_blocks</a>.</p>
+<p>Free the blocks under <code>*slot</code> from number <code>first</code> onwards. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume. </td></tr>
-    <tr><td class="paramname">block_num</td><td>Block to free (skipped if 0). </td></tr>
-    <tr><td class="paramname">depth</td><td>Levels of indirection remaining (0..2). </td></tr>
+    <tr><td class="paramname">slot</td><td>Block number, cleared when the whole subtree is freed. </td></tr>
+    <tr><td class="paramname">depth</td><td>Levels of indirection: 0 for a data block. </td></tr>
+    <tr><td class="paramname">first</td><td>First data block to free, counted inside the subtree. </td></tr>
   </table>
   </dd>
 </dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_ac1186d8d194bfb877678c89302286c51_cgraph.svg" width="100%" height="551"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="blockmap_8c_ab09717ae819350db0e1823f0b371ee72_cgraph.svg" width="595" height="288"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_ac1186d8d194bfb877678c89302286c51_icgraph.svg" width="100%" height="475"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a14a27d30b184dac4588f28bfa35d7fe5" name="a14a27d30b184dac4588f28bfa35d7fe5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a14a27d30b184dac4588f28bfa35d7fe5">&#9670;&#160;</a></span>free_inode_blocks()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> free_inode_blocks </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
-          <td class="paramname"><em>vol</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">ext2_inode_t *&#160;</td>
-          <td class="paramname"><em>inode</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Free every block referenced by <code>inode</code> and reset its counters. </p>
-<p>Free every block referenced by <code>inode</code>, including indirect blocks themselves.</p>
-<p>Walks the three indirect roots via <a class="el" href="blockmap_8c.html#ac1186d8d194bfb877678c89302286c51">free_indirect_subtree</a> and the 12 direct entries inline. Clears <code>i_block</code>[] entries as it goes so a partial failure (mid-free crash) leaves the inode pointing at fewer stale blocks rather than dangling references.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume. </td></tr>
-    <tr><td class="paramname">inode</td><td>Inode (mutated in place). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Always 0; preserved for callers that fold this into an errno chain. </dd></dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_a14a27d30b184dac4588f28bfa35d7fe5_cgraph.svg" width="100%" height="550"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="blockmap_8c_a14a27d30b184dac4588f28bfa35d7fe5_icgraph.svg" width="502" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_ab09717ae819350db0e1823f0b371ee72_icgraph.svg" width="100%" height="453"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -528,13 +501,13 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> get_block_num </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const ext2_inode_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *&#160;</td>
           <td class="paramname"><em>inode</em>, </td>
         </tr>
         <tr>
@@ -551,22 +524,18 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Resolve a file-relative block index to an on-disk block number. </p>
-<p>Resolve a file-block index into its on-disk block number.</p>
-<p>Four ranges, mapped left-to-right: 12 direct slots → single → double → triple. The <code>file_block</code> subtraction at each boundary lets the same range check (<code>file_block</code> <code>&lt;</code> <code>ppb</code>) repeat at each level instead of accumulating offsets.</p>
+<p>Resolve a file-block index into its on-disk block number. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">vol</td><td>Source volume. </td></tr>
-    <tr><td class="paramname">inode</td><td>Inode owning the file. </td></tr>
-    <tr><td class="paramname">file_block</td><td>File-relative block index (0 = first block). </td></tr>
+    <tr><td class="paramname">inode</td><td>File inode (read-only - no allocation happens here). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>On-disk block number, or 0 when the block is a hole. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>On-disk block number, or 0 when the index is unallocated. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="blockmap_8c_a1edf31213aa3aa87731e42641099f46d_cgraph.svg" width="667" height="283"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_a1edf31213aa3aa87731e42641099f46d_cgraph.svg" width="100%" height="551"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -586,9 +555,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> ptrs_per_block </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> ptrs_per_block </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em></td><td>)</td>
           <td></td>
         </tr>
@@ -601,14 +570,6 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Number of u32 block-pointer slots per indirect block. </p>
-<p>Single source of truth for the indirect-tree fan-out; every level math (direct→single→double→triple) is derived from this.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume (block size is per-mount). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Fan-out of one indirect block. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -627,9 +588,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> read_indirect_slot </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> read_indirect_slot </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em>, </td>
         </tr>
         <tr>
@@ -659,20 +620,11 @@ Here is the caller graph for this function:</div>
 
 <p>Read slot <code>slot_idx</code> out of indirect block <code>indirect_block</code>. </p>
 <p><code>indirect_block</code> <code>==</code> <code>0</code> means "this branch of the tree was never
-allocated"; returning 0 there is the read-only counterpart of <a class="el" href="blockmap_8c.html#a1edf31213aa3aa87731e42641099f46d">get_block_num</a>'s "hole" semantics. I/O failure also folds into 0 since the read-only path has no error channel to bubble up.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume. </td></tr>
-    <tr><td class="paramname">indirect_block</td><td>Block number of the indirect block, or 0 for hole. </td></tr>
-    <tr><td class="paramname">slot_idx</td><td>Index inside the indirect block. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Slot value, or 0 on hole / OOM / I/O failure. </dd></dl>
+allocated". I/O errors read as holes too. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_a94ad86b6cd7f847465e1f8d336a02947_cgraph.svg" width="100%" height="512"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="blockmap_8c_a94ad86b6cd7f847465e1f8d336a02947_cgraph.svg" width="100%" height="553"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>

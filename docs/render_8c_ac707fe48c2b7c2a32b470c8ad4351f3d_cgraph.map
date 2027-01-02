@@ -1,0 +1,15 @@
+<map id="forget_screen" name="forget_screen">
+<area shape="rect" id="Node000001" title="Clear the pixels, and draw everything at the next render." alt="" coords="5,55,116,80"/>
+<area shape="rect" id="Node000002" href="$fb__console_2mouse_8c.html#a55a0b83e9948eaeea27b58c3ca51a018" title="The pixels of the arrow were overwritten." alt="" coords="181,5,286,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,52,174,32,176,37,107,57"/>
+<area shape="rect" id="Node000003" href="$pixel_8c.html#ac70d955867a9b201dcb047d17e3712dd" title="Fill the screen, margins included, with the default background." alt="" coords="164,55,303,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="116,65,150,65,150,70,116,70"/>
+<area shape="rect" id="Node000007" href="$render_8c.html#ab4510e56340c082064c14195daaf2a48" title="Draw cells again at the next render: their pixels were overwritten. The limits are included and can b..." alt="" coords="184,104,283,129"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="107,77,176,98,174,103,105,83"/>
+<area shape="rect" id="Node000004" href="$pixel_8c.html#a11b082fd47841feddf059650f8e1e7f4" title="Write a pixel. Nothing happens outside of the screen." alt="" coords="351,31,452,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="302,55,337,50,338,55,303,60"/>
+<area shape="rect" id="Node000006" href="$src_2kernel_2drivers_2fb__console_2internal_8h.html#af20729b3f28f794e0ac0570ac8ef9c9d" title=" " alt="" coords="374,80,429,105"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="303,75,361,84,360,89,302,80"/>
+<area shape="rect" id="Node000005" href="$pixel_8h.html#a001d926ba83f13f88314613098caa74b" title="Write the color 0xRRGGBB in a pixel of bytes bytes." alt="" coords="500,31,593,56"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="452,41,486,41,486,46,452,46"/>
+</map>

@@ -1,0 +1,36 @@
+<map id="sys_uname" name="sys_uname">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,107,101,132"/>
+<area shape="rect" id="Node000002" href="$kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" title="Copy string with maximum length." alt="" coords="187,32,266,57"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,104,148,66,173,57,175,62,150,71,77,109"/>
+<area shape="rect" id="Node000003" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero memory region." alt="" coords="197,81,256,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="101,110,183,98,184,103,102,115"/>
+<area shape="rect" id="Node000005" href="$block__cache_8c.html#a609c959725cdad9af9ab870a51260750" title=" " alt="" coords="191,131,262,156"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="102,123,178,134,177,139,101,129"/>
+<area shape="rect" id="Node000065" href="$user_8c.html#a361f38522cfac5d166f37be7bcfa38b0" title="Whether size bytes at ptr can be read and written." alt="" coords="149,253,304,279"/>
+<area shape="poly" id="edge14_Node000001_Node000065" title=" " alt="" coords="72,130,202,242,199,247,68,134"/>
+<area shape="rect" id="Node000004" href="$kstdlib_8c.html#a53f4ad004ca51ec3d2aa9dbe906a23c0" title="Set memory to value." alt="" coords="369,5,453,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="255,83,303,66,372,35,374,39,305,71,257,88"/>
+<area shape="rect" id="Node000006" href="$sched_8c.html#a26d1a4bc7237cf451b99db084047f695" title="Wake every process that sleeps on channel. Safe from IRQ." alt="" coords="720,107,827,132"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="261,132,335,115,437,97,554,87,614,87,672,91,719,101,718,106,672,97,613,92,554,92,438,102,337,120,263,137"/>
+<area shape="rect" id="Node000007" href="$ata_8c.html#a107ba74042f83fcba548956f7e7a7fac" title="Move count sectors, with as many commands as needed." alt="" coords="375,205,448,231"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="260,154,368,198,366,203,258,159"/>
+<area shape="rect" id="Node000008" href="$ata_8c.html#a68e6896893fbe98c8eccac60438be274" title="Acquire exclusive access to a channel, waiting for the others." alt="" coords="531,107,659,132"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="426,203,466,173,517,141,533,134,535,139,520,146,469,177,429,207"/>
+<area shape="rect" id="Node000044" href="$ata_8c.html#a6db50a62b7a5faa883c988e3301ac67f" title=" " alt="" coords="531,156,659,181"/>
+<area shape="poly" id="edge8_Node000007_Node000044" title=" " alt="" coords="447,206,534,182,535,188,449,211"/>
+<area shape="rect" id="Node000045" href="$ata_8c.html#af5df8b58e0e16175a37f55bacaeacd00" title="DMA read/write through bounce buffer with retries." alt="" coords="541,205,650,231"/>
+<area shape="poly" id="edge10_Node000007_Node000045" title=" " alt="" coords="448,215,527,215,527,221,448,221"/>
+<area shape="rect" id="Node000061" href="$ata_8c.html#a86b888e981bed8edbc644d872c9139a9" title="Read sectors using PIO." alt="" coords="556,255,635,280"/>
+<area shape="poly" id="edge11_Node000007_Node000061" title=" " alt="" coords="449,225,543,251,542,256,447,230"/>
+<area shape="rect" id="Node000063" href="$ata_8c.html#ad23c5f0ba707314019c13a32973d6c0d" title="Write sectors using PIO with cache flush." alt="" coords="554,304,637,329"/>
+<area shape="poly" id="edge12_Node000007_Node000063" title=" " alt="" coords="430,229,470,258,520,289,542,298,540,303,517,294,467,263,427,233"/>
+<area shape="rect" id="Node000060" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="544,353,647,379"/>
+<area shape="poly" id="edge13_Node000007_Node000060" title=" " alt="" coords="422,229,460,282,488,312,520,338,533,346,530,350,517,343,485,316,456,285,418,232"/>
+<area shape="poly" id="edge9_Node000044_Node000006" title=" " alt="" coords="641,153,712,133,714,138,643,159"/>
+<area shape="rect" id="Node000066" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="352,403,471,428"/>
+<area shape="poly" id="edge15_Node000065_Node000066" title=" " alt="" coords="245,277,386,392,382,396,242,281"/>
+<area shape="rect" id="Node000067" href="$user_8c.html#ae0792461d4ec7c9df9c52b6427655e79" title=" " alt="" coords="539,403,651,428"/>
+<area shape="poly" id="edge16_Node000066_Node000067" title=" " alt="" coords="471,413,525,413,525,418,471,418"/>
+<area shape="rect" id="Node000115" href="$vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" title="Check if range is in user space." alt="" coords="519,452,672,477"/>
+<area shape="poly" id="edge17_Node000066_Node000115" title=" " alt="" coords="460,425,534,446,533,451,459,431"/>
+</map>

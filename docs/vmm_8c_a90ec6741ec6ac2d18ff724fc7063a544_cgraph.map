@@ -1,0 +1,17 @@
+<map id="vmm_protect_range" name="vmm_protect_range">
+<area shape="rect" id="Node000001" title="Allow or forbid writes to the mapped pages of a range." alt="" coords="5,104,159,129"/>
+<area shape="rect" id="Node000002" href="$cpu_8c.html#a79c2518c5bb9a861f616254c974685b4" title="Invalidate a single page in the TLB." alt="" coords="223,5,315,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,102,147,72,205,40,219,34,221,38,208,44,150,77,103,106"/>
+<area shape="rect" id="Node000003" href="$cpu_8c.html#ad54396d8de90b403e89f908d3ea11421" title="Get the current CR3 (PML4) value." alt="" coords="215,55,323,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="130,101,206,81,208,86,132,107"/>
+<area shape="rect" id="Node000004" href="$vmm_8c.html#afcccd8df17b57d71aab22afbb16c06e3" title="Same as find_entry(), from the entry of the previous page." alt="" coords="223,104,315,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="159,114,209,114,209,119,159,119"/>
+<area shape="rect" id="Node000015" href="$vmm_8c.html#a7a672bb6431d2f6b06969ec03fa97d7e" title=" " alt="" coords="222,153,317,179"/>
+<area shape="poly" id="edge6_Node000001_Node000015" title=" " alt="" coords="132,127,209,148,208,153,130,132"/>
+<area shape="rect" id="Node000016" href="$pmm_8c.html#aeee6b6e9b91f22c4c7559bba68943174" title="Whether a page has several owners." alt="" coords="207,203,332,228"/>
+<area shape="poly" id="edge7_Node000001_Node000016" title=" " alt="" coords="104,127,151,156,208,188,223,195,221,200,205,192,148,161,102,132"/>
+<area shape="rect" id="Node000005" href="$vmm_8c.html#a3c0f3faa10107d91645fcff63193906d" title=" " alt="" coords="380,104,467,129"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="316,114,366,114,366,119,316,119"/>
+<area shape="rect" id="Node000006" href="$vmm_8c.html#afb3f6dcb9e6d9562a4a010600a2ebe8d" title="Entry of virt in the table of a level: 1 for its page, 2 for the table that holds this entry." alt="" coords="515,104,600,129"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="467,114,501,114,501,119,467,119"/>
+</map>

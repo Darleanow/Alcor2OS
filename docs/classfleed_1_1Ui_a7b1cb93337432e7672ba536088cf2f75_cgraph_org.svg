@@ -38,7 +38,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="init_8c.html#a71e949c132a7ed0839bb9c6bb9edd096" target="_top" xlink:title="Initialise the ncurses context and register the spazer palette.">
+<g id="a_Node000005"><a xlink:href="init_8c.html#a71e949c132a7ed0839bb9c6bb9edd096" target="_top" xlink:title="Set up the keyboard and the colours. Call initscr() before.">
 <polygon fill="white" stroke="#666666" points="197,-93 143,-93 143,-74 197,-74 197,-93"/>
 <text text-anchor="middle" x="170" y="-81" font-family="Helvetica,sans-Serif" font-size="10.00">spz_init</text>
 </a>
@@ -110,7 +110,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="init_8c.html#a1c331a7a74ce09db39150a3f2eea1c82" target="_top" xlink:title="Tear down the ncurses context.">
+<g id="a_Node000004"><a xlink:href="init_8c.html#a1c331a7a74ce09db39150a3f2eea1c82" target="_top" xlink:title="Forget spz_init(). The caller still calls endwin().">
 <polygon fill="white" stroke="#666666" points="347,-111 261,-111 261,-92 347,-92 347,-111"/>
 <text text-anchor="middle" x="304" y="-99" font-family="Helvetica,sans-Serif" font-size="10.00">spz_shutdown</text>
 </a>

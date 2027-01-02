@@ -57,7 +57,7 @@ var sectionId = 'dynsection-1';
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Single&#45;header CLI parsing library for Alcor2 userland.">
+<g id="a_Node000001"><a xlink:title="Command line parsing for the programs of Alcor2.">
 <polygon fill="#999999" stroke="#666666" points="783.5,-85 650.5,-85 650.5,-66 783.5,-66 783.5,-85"/>
 <text text-anchor="middle" x="717" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">user/include/grendizer.h</text>
 </a>
@@ -175,7 +175,7 @@ var sectionId = 'dynsection-1';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="ls_8c.html" target="_top" xlink:title="List directory contents with columnar layout and Catppuccin colors.">
+<g id="a_Node000008"><a xlink:href="ls_8c.html" target="_top" xlink:title="List a directory, in columns.">
 <polygon fill="white" stroke="#666666" points="754.5,-24.5 679.5,-24.5 679.5,-5.5 754.5,-5.5 754.5,-24.5"/>
 <text text-anchor="middle" x="717" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">user/bin/ls.c</text>
 </a>
@@ -283,7 +283,7 @@ var sectionId = 'dynsection-1';
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="grendizer_8c.html" target="_top" xlink:title="Grendizer argument&#45;parsing library — flags, options, subcommands, and help generation.">
+<g id="a_Node000014"><a xlink:href="grendizer_8c.html" target="_top" xlink:title="Command line parsing: options and their help.">
 <polygon fill="white" stroke="#666666" points="1413.5,-24.5 1304.5,-24.5 1304.5,-5.5 1413.5,-5.5 1413.5,-24.5"/>
 <text text-anchor="middle" x="1359" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">user/lib/grendizer.c</text>
 </a>

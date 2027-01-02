@@ -1,0 +1,19 @@
+<map id="proc_sleep" name="proc_sleep">
+<area shape="rect" id="Node000001" title="Sleep until proc_wakeup is called on channel." alt="" coords="5,56,97,81"/>
+<area shape="rect" id="Node000002" href="$sched_8c.html#ad3b5a11d3481f67c37712f8c07c04dab" title=" " alt="" coords="145,56,225,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,66,132,66,132,71,97,71"/>
+<area shape="rect" id="Node000003" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI)." alt="" coords="436,5,605,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="224,53,273,41,348,29,422,21,422,27,349,34,274,46,225,59"/>
+<area shape="rect" id="Node000004" href="$pit_8c.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes." alt="" coords="286,56,375,81"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="226,66,272,66,272,71,226,71"/>
+<area shape="rect" id="Node000005" href="$sched_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run." alt="" coords="273,105,388,131"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="224,79,280,98,278,103,223,84"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="365,103,386,92,410,70,434,48,463,33,465,38,438,52,414,74,390,96,368,108"/>
+<area shape="rect" id="Node000006" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI)." alt="" coords="653,107,820,132"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="379,103,436,93,521,87,606,93,666,101,665,107,605,98,521,92,436,98,380,108"/>
+<area shape="rect" id="Node000007" href="$sched_8c.html#a96d2a0b6459d5617f76b8896f82dc222" title="Free the kernel stack in use, once another one replaced it." alt="" coords="453,107,588,132"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="388,116,440,116,440,121,388,121"/>
+<area shape="rect" id="Node000024" href="$sched_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a process (called by scheduler or exec)." alt="" coords="471,156,570,181"/>
+<area shape="poly" id="edge8_Node000005_Node000024" title=" " alt="" coords="380,128,460,150,458,155,379,133"/>
+<area shape="poly" id="edge9_Node000024_Node000006" title=" " alt="" coords="570,155,667,132,668,138,571,160"/>
+</map>

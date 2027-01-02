@@ -1,0 +1,32 @@
+<map id="sys_sync" name="sys_sync">
+<area shape="rect" id="Node000001" title="Write the delayed disk blocks now." alt="" coords="5,80,87,105"/>
+<area shape="rect" id="Node000002" href="$block__cache_8c.html#a9085a92d8fe41384884f4b97b666fd55" title="Write everything to the disk." alt="" coords="135,80,275,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="87,90,121,90,121,95,87,95"/>
+<area shape="rect" id="Node000003" href="$block__cache_8c.html#a39e57a696f98eb357e48c775a9b4ec31" title=" " alt="" coords="475,29,546,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="274,79,461,47,462,53,275,84"/>
+<area shape="rect" id="Node000063" href="$block__cache_8c.html#a609c959725cdad9af9ab870a51260750" title=" " alt="" coords="475,79,546,104"/>
+<area shape="poly" id="edge5_Node000002_Node000063" title=" " alt="" coords="275,90,462,89,462,94,275,95"/>
+<area shape="rect" id="Node000064" href="$block__cache_8c.html#a0634a9148c3504f5871b0d78df2b7a9a" title="Write one run of dirty blocks." alt="" coords="323,177,405,203"/>
+<area shape="poly" id="edge8_Node000002_Node000064" title=" " alt="" coords="228,103,332,168,329,172,225,108"/>
+<area shape="rect" id="Node000004" href="$sched_8c.html#ad87e123df83fe7bdfc4b0be4cd6a8d22" title="Sleep until proc_wakeup is called on channel." alt="" coords="623,5,715,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="546,34,609,24,610,30,547,39"/>
+<area shape="rect" id="Node000039" href="$ata_8c.html#a107ba74042f83fcba548956f7e7a7fac" title="Move count sectors, with as many commands as needed." alt="" coords="633,55,706,80"/>
+<area shape="poly" id="edge4_Node000003_Node000039" title=" " alt="" coords="547,45,619,57,618,62,546,50"/>
+<area shape="poly" id="edge7_Node000063_Node000039" title=" " alt="" coords="546,83,618,72,619,78,547,89"/>
+<area shape="rect" id="Node000042" href="$sched_8c.html#a26d1a4bc7237cf451b99db084047f695" title="Wake every process that sleeps on channel. Safe from IRQ." alt="" coords="616,104,723,129"/>
+<area shape="poly" id="edge6_Node000063_Node000042" title=" " alt="" coords="547,94,602,103,601,109,546,100"/>
+<area shape="poly" id="edge9_Node000064_Node000003" title=" " alt="" coords="369,176,400,123,424,92,452,64,462,57,465,62,455,68,428,95,404,126,374,178"/>
+<area shape="poly" id="edge14_Node000064_Node000063" title=" " alt="" coords="376,175,409,145,452,113,461,108,464,112,455,118,413,149,380,179"/>
+<area shape="rect" id="Node000065" href="$console_8c.html#a47df046791fa999ff0b4c7bd98345708" title=" " alt="" coords="453,128,568,153"/>
+<area shape="poly" id="edge10_Node000064_Node000065" title=" " alt="" coords="402,175,458,155,460,160,403,180"/>
+<area shape="rect" id="Node000069" href="$block__cache_8c.html#a4fe182f6304d9fa136bd176dfb8d8ef0" title=" " alt="" coords="487,177,534,203"/>
+<area shape="poly" id="edge11_Node000064_Node000069" title=" " alt="" coords="405,187,474,187,474,193,405,193"/>
+<area shape="rect" id="Node000021" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="467,227,554,252"/>
+<area shape="poly" id="edge12_Node000064_Node000021" title=" " alt="" coords="403,200,460,220,458,225,402,205"/>
+<area shape="rect" id="Node000070" href="$block__cache_8c.html#aad75a27c0feaa817e4b2654da9cb9f0c" title="Lowest dirty block from start on, or from the first one." alt="" coords="467,276,555,301"/>
+<area shape="poly" id="edge13_Node000064_Node000070" title=" " alt="" coords="381,201,413,230,455,261,466,268,464,272,452,266,410,235,377,205"/>
+<area shape="rect" id="Node000071" href="$block__cache_8c.html#a4416503218a1699adab89ac1cb6311ea" title="Sectors of a run of blocks, less at the very end of the disk." alt="" coords="462,325,559,351"/>
+<area shape="poly" id="edge15_Node000064_Node000071" title=" " alt="" coords="374,201,405,253,428,284,455,311,463,316,460,321,452,315,424,287,400,256,369,204"/>
+<area shape="rect" id="Node000072" href="$block__cache_8c.html#a5a1d18ed955ad90ced7d09cb2b3bbdd5" title=" " alt="" coords="471,375,550,400"/>
+<area shape="poly" id="edge16_Node000064_Node000072" title=" " alt="" coords="371,202,381,234,398,276,422,321,455,361,461,366,458,370,451,365,418,324,393,278,376,235,366,204"/>
+</map>

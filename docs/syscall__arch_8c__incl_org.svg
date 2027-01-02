@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Syscall hardware setup (STAR/LSTAR/SFMASK MSRs, syscall_init).">
+<g id="a_Node000001"><a xlink:title="Setup of the SYSCALL and SYSRET instructions.">
 <polygon fill="#999999" stroke="#666666" points="182,-195 52,-195 52,-165 182,-165 182,-195"/>
 <text text-anchor="start" x="60" y="-183" font-family="Helvetica,sans-Serif" font-size="10.00">src/arch/x86_64/syscall</text>
 <text text-anchor="middle" x="117" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">_arch.c</text>
@@ -39,7 +39,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="console_8h.html" target="_top" xlink:title="Kernel boot/panic logger on the linear framebuffer.">
+<g id="a_Node000007"><a xlink:href="console_8h.html" target="_top" xlink:title="Messages of the kernel on the screen, until the terminal of the programs (fb_console....">
 <polygon fill="white" stroke="#666666" points="251.5,-129 118.5,-129 118.5,-110 251.5,-110 251.5,-129"/>
 <text text-anchor="middle" x="185" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">alcor2/drivers/console.h</text>
 </a>

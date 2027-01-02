@@ -1,0 +1,18 @@
+<map id="copy_user_strvec" name="copy_user_strvec">
+<area shape="rect" id="Node000001" title="Copy a NULL&#45;terminated vector of user strings, NULL is an empty one." alt="" coords="5,80,140,105"/>
+<area shape="rect" id="Node000002" href="$kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" title="Get string length." alt="" coords="213,5,280,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="101,77,187,40,201,34,203,38,189,44,104,82"/>
+<area shape="rect" id="Node000003" href="$kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" title="Copy string with maximum length." alt="" coords="207,55,286,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="140,80,193,72,194,78,141,86"/>
+<area shape="rect" id="Node000004" href="$user_8c.html#a6b6058c70ffe2fb9cefb432244dafa13" title="Whether size bytes at ptr can be read." alt="" coords="353,131,471,156"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="141,100,340,130,339,135,140,105"/>
+<area shape="rect" id="Node000073" href="$user_8c.html#a9a56c61044a4b733416aafbd669ac473" title="Whether ptr is a string of less than 4096 bytes." alt="" coords="188,156,305,181"/>
+<area shape="poly" id="edge7_Node000001_Node000073" title=" " alt="" coords="104,103,205,148,203,153,102,108"/>
+<area shape="rect" id="Node000005" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="519,131,637,156"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="471,141,505,141,505,146,471,146"/>
+<area shape="rect" id="Node000006" href="$user_8c.html#ae0792461d4ec7c9df9c52b6427655e79" title=" " alt="" coords="706,105,818,131"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="637,133,692,125,692,130,638,138"/>
+<area shape="rect" id="Node000072" href="$vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" title="Check if range is in user space." alt="" coords="685,155,839,180"/>
+<area shape="poly" id="edge6_Node000005_Node000072" title=" " alt="" coords="638,148,672,153,671,158,637,154"/>
+<area shape="poly" id="edge8_Node000073_Node000004" title=" " alt="" coords="305,157,340,152,340,157,306,162"/>
+</map>

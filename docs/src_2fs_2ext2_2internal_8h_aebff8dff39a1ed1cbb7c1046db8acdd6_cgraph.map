@@ -1,0 +1,21 @@
+<map id="free_inode_blocks" name="free_inode_blocks">
+<area shape="rect" id="Node000001" title="Free every block of inode. The caller writes the inode." alt="" coords="5,203,145,228"/>
+<area shape="rect" id="Node000002" href="$blockmap_8c.html#a08639a2e07ef1746adb258acfa19c4c3" title="Free the blocks of inode from first_block of the file onwards." alt="" coords="193,203,328,228"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,213,180,213,180,218,146,218"/>
+<area shape="rect" id="Node000003" href="$blockmap_8c.html#ab09717ae819350db0e1823f0b371ee72" title="Free the blocks under *slot from number first onwards." alt="" coords="376,153,480,179"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="304,200,370,180,372,185,305,205"/>
+<area shape="rect" id="Node000044" href="$blockmap_8c.html#ae0cee49141d18668ec4dd1734d0a3e45" title="Number of u32 block&#45;pointer slots per indirect block." alt="" coords="531,252,649,277"/>
+<area shape="poly" id="edge10_Node000002_Node000044" title=" " alt="" coords="329,223,518,251,517,257,328,228"/>
+<area shape="poly" id="edge4_Node000003_Node000003" title=" " alt="" coords="401,155,395,145,398,135,410,129,428,127,450,130,459,139,456,143,448,135,428,132,411,134,403,139,401,144,406,152"/>
+<area shape="rect" id="Node000004" href="$alloc_8c.html#a8cee33622c2b8dee0188a576295a4e74" title="Mark block free on vol." alt="" coords="545,5,635,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="434,152,469,99,496,67,526,40,534,35,537,39,530,44,500,71,474,102,439,155"/>
+<area shape="rect" id="Node000007" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free memory." alt="" coords="562,55,618,80"/>
+<area shape="poly" id="edge5_Node000003_Node000007" title=" " alt="" coords="442,151,479,121,527,89,548,79,550,84,529,94,482,125,446,155"/>
+<area shape="rect" id="Node000023" href="$heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" title="Allocate memory." alt="" coords="553,104,627,129"/>
+<area shape="poly" id="edge6_Node000003_Node000023" title=" " alt="" coords="470,151,539,129,540,134,471,156"/>
+<area shape="poly" id="edge7_Node000003_Node000044" title=" " alt="" coords="446,177,482,207,529,238,540,244,538,249,527,243,479,211,442,181"/>
+<area shape="rect" id="Node000040" href="$super_8c.html#a0af99b5a1720e9044d8a83f3cbe66d97" title="Read one filesystem block (vol&#45;relative) into buf." alt="" coords="530,153,650,179"/>
+<area shape="poly" id="edge8_Node000003_Node000040" title=" " alt="" coords="480,163,516,163,516,169,480,169"/>
+<area shape="rect" id="Node000042" href="$super_8c.html#a2369a1747e05d7ea520926662b2c7fce" title="Companion of vol_read_block for writes." alt="" coords="528,203,652,228"/>
+<area shape="poly" id="edge9_Node000003_Node000042" title=" " alt="" coords="471,176,535,196,533,201,470,181"/>
+</map>

@@ -1,29 +1,39 @@
 <map id="proc_signal" name="proc_signal">
-<area shape="rect" id="Node000001" title="Mark a signal as pending for a process and wake it if blocked." alt="" coords="617,211,713,236"/>
-<area shape="rect" id="Node000002" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="445,129,527,155"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="623,207,514,157,516,152,625,202"/>
-<area shape="rect" id="Node000010" href="$proc_8c.html#aa22e3da99e1e9e37ab34f672214545cb" title="Wake every process so TUIs re&#45;query TIOCGWINSZ after a reflow. Defined in proc/signal...." alt="" coords="403,211,569,236"/>
-<area shape="poly" id="edge8_Node000001_Node000010" title=" " alt="" coords="604,226,570,226,570,221,604,221"/>
-<area shape="rect" id="Node000016" href="$signal_8c.html#ab603823f7de6c07aa5558dbcfe5558aa" title="Send a signal to a process." alt="" coords="451,268,521,293"/>
-<area shape="poly" id="edge11_Node000001_Node000016" title=" " alt="" coords="613,243,522,272,521,267,611,238"/>
-<area shape="rect" id="Node000003" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title="Exit the current process with the given exit code." alt="" coords="220,55,347,80"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="439,127,354,94,322,83,323,77,356,89,441,122"/>
-<area shape="rect" id="Node000008" href="$sys__proc_8c.html#a827b355acd43667b34b4d1db5377be4d" title="Replace the calling process image with a new ELF at pathname." alt="" coords="235,104,332,129"/>
-<area shape="poly" id="edge6_Node000002_Node000008" title=" " alt="" coords="430,138,332,125,332,120,431,133"/>
-<area shape="rect" id="Node000009" href="$sys__proc_8c.html#af0b72e7bd7c7689eb96c83b2ecad335f" title="Terminate the calling process with status." alt="" coords="245,153,321,179"/>
-<area shape="poly" id="edge7_Node000002_Node000009" title=" " alt="" coords="431,151,322,164,321,159,430,146"/>
-<area shape="rect" id="Node000004" href="$src_2kernel_2main_8c.html#a8aed1703f7c57aac4497559a076d2162" title=" " alt="" coords="12,5,157,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="218,54,136,33,137,28,219,49"/>
-<area shape="rect" id="Node000006" href="$signal_8c.html#a34cacd8b8ee76d1c5a9b89e80bb30087" title="Check for deliverable signals and set up a signal frame if needed." alt="" coords="11,55,159,80"/>
-<area shape="poly" id="edge4_Node000003_Node000006" title=" " alt="" coords="207,70,159,70,159,65,207,65"/>
-<area shape="rect" id="Node000007" href="$sys__proc_8c.html#afee2a1f1efdfdcf0b0d4490e832c19d8" title="Terminate all threads in the current process group." alt="" coords="25,104,145,129"/>
-<area shape="poly" id="edge5_Node000003_Node000007" title=" " alt="" coords="219,86,137,107,136,101,218,81"/>
-<area shape="rect" id="Node000011" href="$atlas__install_8c.html#aa151a6fa3f2f88fb24a73fabf68f89a1" title="Repaint the whole grid and wake every TUI when the geometry changed." alt="" coords="212,203,355,243"/>
-<area shape="poly" id="edge9_Node000010_Node000011" title=" " alt="" coords="389,226,355,226,355,221,389,221"/>
-<area shape="rect" id="Node000012" href="$atlas__install_8c.html#aa893c0530d1ff8368c0154a908c544c3" title="Register a userspace glyph atlas and reflow the cell grid to its cell size." alt="" coords="5,211,164,236"/>
-<area shape="poly" id="edge10_Node000011_Node000012" title=" " alt="" coords="198,226,164,226,164,221,198,221"/>
-<area shape="rect" id="Node000017" href="$signal_8c.html#a56fe11d2c32798c7aa960d92d62999a7" title=" " alt="" coords="241,268,325,293"/>
-<area shape="poly" id="edge12_Node000016_Node000017" title=" " alt="" coords="437,283,325,283,325,278,437,278"/>
-<area shape="rect" id="Node000018" href="$signal_8c.html#a76b1fde36f3f9d96f102483de8a8050d" title=" " alt="" coords="245,317,321,343"/>
-<area shape="poly" id="edge13_Node000016_Node000018" title=" " alt="" coords="438,295,322,323,321,318,436,290"/>
+<area shape="rect" id="Node000001" title="Asynchronously deliver a signal to a process." alt="" coords="821,168,917,193"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html#a22df067a93ae28d97a882acdbcb3afd8" title="Wake a process that can be in waitpid." alt="" coords="636,68,744,93"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="832,164,713,96,715,91,835,159"/>
+<area shape="rect" id="Node000011" href="$group_8c.html#aa22e3da99e1e9e37ab34f672214545cb" title="Deliver signum to every process, but not to the kernel threads." alt="" coords="607,143,773,168"/>
+<area shape="poly" id="edge5_Node000001_Node000011" title=" " alt="" coords="807,175,773,170,774,164,808,169"/>
+<area shape="rect" id="Node000017" href="$group_8c.html#aeac6d8dc8c5b075d5fea5a1d85ff5758" title="Deliver signum to a process group, 0 only checks that it exists." alt="" coords="620,192,760,217"/>
+<area shape="poly" id="edge9_Node000001_Node000017" title=" " alt="" coords="808,192,760,198,760,193,807,186"/>
+<area shape="rect" id="Node000026" href="$signal_8c.html#aefa1cd51b1b083b9e91d5d5ff345136d" title="Send a signal to a process or a thread, 0 only checks it exists." alt="" coords="644,241,736,267"/>
+<area shape="poly" id="edge17_Node000001_Node000026" title=" " alt="" coords="835,202,774,231,737,244,735,239,772,226,832,198"/>
+<area shape="rect" id="Node000003" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="438,55,521,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="622,79,521,73,521,67,622,74"/>
+<area shape="rect" id="Node000004" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title=" " alt="" coords="197,55,323,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="424,70,324,70,324,65,424,65"/>
+<area shape="rect" id="Node000010" href="$sys__proc_8c.html#a090eb454e5e775be070239617ab682a6" title="Terminate the calling process with status." alt="" coords="222,5,298,31"/>
+<area shape="poly" id="edge4_Node000003_Node000010" title=" " alt="" coords="424,58,298,29,299,24,425,53"/>
+<area shape="rect" id="Node000012" href="$atlas__install_8c.html#aa893c0530d1ff8368c0154a908c544c3" title="Register a userspace glyph atlas; subsequent renders use Fira." alt="" coords="400,129,559,155"/>
+<area shape="poly" id="edge6_Node000011_Node000012" title=" " alt="" coords="593,152,559,150,559,144,593,147"/>
+<area shape="rect" id="Node000016" href="$signal_8c.html#a2b1fff3da4a8f4995959a08568516566" title="Send a signal to a process, a group or everyone." alt="" coords="444,241,515,267"/>
+<area shape="poly" id="edge8_Node000011_Node000016" title=" " alt="" coords="620,176,608,182,594,193,585,205,575,218,560,231,516,249,514,244,557,226,571,215,580,202,590,190,605,177,617,171"/>
+<area shape="rect" id="Node000013" href="$dev__nodes_8c.html#a6ad4b8e0a1ef2f0c0a833751c453da3e" title="Forward an ioctl request to fb_console." alt="" coords="168,104,352,129"/>
+<area shape="poly" id="edge7_Node000012_Node000013" title=" " alt="" coords="386,134,352,130,353,125,387,129"/>
+<area shape="poly" id="edge10_Node000017_Node000016" title=" " alt="" coords="622,223,516,248,515,243,621,218"/>
+<area shape="rect" id="Node000018" href="$tty_8c.html#ab1595e46369640a602d285cd4bc93a45" title="Queue one input byte. Called from the keyboard interrupt." alt="" coords="439,192,519,217"/>
+<area shape="poly" id="edge11_Node000017_Node000018" title=" " alt="" coords="606,207,520,207,520,202,606,202"/>
+<area shape="rect" id="Node000019" href="$kbd__layout_8c.html#a9360949a887b51d927c1e9cfe0ae4aa3" title=" " alt="" coords="203,205,317,231"/>
+<area shape="poly" id="edge12_Node000018_Node000019" title=" " alt="" coords="426,211,317,217,317,212,426,205"/>
+<area shape="rect" id="Node000020" href="$kbd__layout_8c.html#a667855d7fc8520b6ce4f7d675d8dd350" title="Handle one scancode. Called from the keyboard interrupt." alt="" coords="5,205,120,231"/>
+<area shape="poly" id="edge14_Node000018_Node000020" title=" " alt="" coords="425,200,307,191,238,191,168,195,107,208,106,203,168,190,237,185,307,186,426,195"/>
+<area shape="rect" id="Node000024" href="$kbd__layout_8c.html#aa97b17afa98c529295c09619c1abe862" title=" " alt="" coords="199,255,321,280"/>
+<area shape="poly" id="edge15_Node000018_Node000024" title=" " alt="" coords="427,223,353,245,308,257,307,252,351,239,425,218"/>
+<area shape="poly" id="edge13_Node000019_Node000020" title=" " alt="" coords="189,221,120,221,120,215,189,215"/>
+<area shape="poly" id="edge16_Node000024_Node000020" title=" " alt="" coords="195,254,114,233,115,228,196,249"/>
+<area shape="poly" id="edge18_Node000026_Node000016" title=" " alt="" coords="630,257,515,257,515,251,630,251"/>
+<area shape="rect" id="Node000027" href="$signal_8c.html#a09fcf106cfcfa439848f6966a4cafb98" title=" " alt="" coords="441,291,517,316"/>
+<area shape="poly" id="edge19_Node000026_Node000027" title=" " alt="" coords="631,270,518,297,517,292,630,265"/>
+<area shape="rect" id="Node000028" href="$signal_8c.html#acd65a626181405f82962eee22994ecf4" title=" " alt="" coords="218,304,302,329"/>
+<area shape="poly" id="edge20_Node000027_Node000028" title=" " alt="" coords="428,309,302,317,302,311,428,304"/>
 </map>

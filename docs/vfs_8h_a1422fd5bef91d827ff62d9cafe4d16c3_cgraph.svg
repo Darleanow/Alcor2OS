@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Overwrite the open flags for fd (used by fcntl F_SETFL).">
+<g id="a_Node000001"><a xlink:title="Change O_APPEND and O_NONBLOCK of fd, the others stay.">
 <polygon fill="#999999" stroke="#666666" points="80,-37 0,-37 0,-18 80,-18 80,-37"/>
 <text text-anchor="middle" x="40" y="-25" font-family="Helvetica,sans-Serif" font-size="10.00">vfs_set_flags</text>
 </a>
@@ -48,7 +48,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" target="_top" xlink:title="Get the currently running process.">
+<g id="a_Node000003"><a xlink:href="proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" target="_top" xlink:title="Get the current running process.">
 <polygon fill="white" stroke="#666666" points="288,-56 211,-56 211,-37 288,-37 288,-56"/>
 <text text-anchor="middle" x="249.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">proc_current</text>
 </a>

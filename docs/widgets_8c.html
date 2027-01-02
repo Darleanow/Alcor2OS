@@ -74,13 +74,12 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
-<a href="#define-members">Macros</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">widgets.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Stateless drawing primitives: label, progress, clear.  
+<p>Draws a label.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="user_2lib_2spazer_2internal_8h_source.html">internal.h</a>&quot;</code><br />
 </div><div class="textblock"><div class="dynheader">
@@ -89,115 +88,15 @@ Include dependency graph for widgets.c:</div>
 <div class="center"><iframe scrolling="no" frameborder="0" src="widgets_8c__incl.svg" width="530" height="256"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
-Macros</h2></td></tr>
-<tr class="memitem:aa26e1ccfe8c04b56d485ddfa0eb1e304" id="r_aa26e1ccfe8c04b56d485ddfa0eb1e304"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="widgets_8c.html#aa26e1ccfe8c04b56d485ddfa0eb1e304">GLYPH_FILL</a>&#160;&#160;&#160;'#'</td></tr>
-<tr class="separator:aa26e1ccfe8c04b56d485ddfa0eb1e304"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1e48f8c7fdc1b70f3f4f0d5bca49b158" id="r_a1e48f8c7fdc1b70f3f4f0d5bca49b158"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="widgets_8c.html#a1e48f8c7fdc1b70f3f4f0d5bca49b158">GLYPH_EMPTY</a>&#160;&#160;&#160;'-'</td></tr>
-<tr class="separator:a1e48f8c7fdc1b70f3f4f0d5bca49b158"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a24b220f201f4d76f6dd731eec252ecf0" id="r_a24b220f201f4d76f6dd731eec252ecf0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="widgets_8c.html#a24b220f201f4d76f6dd731eec252ecf0">spz_label</a> (WINDOW *win, int y, int x, const char *text, <a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43">spz_style_t</a> style)</td></tr>
+<tr class="memitem:a24b220f201f4d76f6dd731eec252ecf0" id="r_a24b220f201f4d76f6dd731eec252ecf0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="widgets_8c.html#a24b220f201f4d76f6dd731eec252ecf0">spz_label</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">WINDOW</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">win</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="console_8c.html#a11e444dd61d48abbdd34eed23186cb4b">y</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="console_8c.html#af80df1bdae91e5f76236e6ed1110825d">x</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="tty_8c.html#a13bc797dd62089ca3ec02a75534068e3">text</a>, <a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43">spz_style_t</a> style)</td></tr>
 <tr class="memdesc:a24b220f201f4d76f6dd731eec252ecf0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw a styled label at <code></code>(y, x) in <code>win</code>.  <br /></td></tr>
 <tr class="separator:a24b220f201f4d76f6dd731eec252ecf0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a788a90f8f21e9365ae5ab4f71d04d7c1" id="r_a788a90f8f21e9365ae5ab4f71d04d7c1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="widgets_8c.html#a788a90f8f21e9365ae5ab4f71d04d7c1">spz_progress</a> (WINDOW *win, int y, int x, int <a class="el" href="console_8c.html#a3493a463d6aea4f34d10929b9d41a8b1">width</a>, int num, int den)</td></tr>
-<tr class="memdesc:a788a90f8f21e9365ae5ab4f71d04d7c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render a horizontal progress bar <code>width</code> cells wide.  <br /></td></tr>
-<tr class="separator:a788a90f8f21e9365ae5ab4f71d04d7c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5ad4eca0ee1876c9c2107d18cc686bf8" id="r_a5ad4eca0ee1876c9c2107d18cc686bf8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="widgets_8c.html#a5ad4eca0ee1876c9c2107d18cc686bf8">spz_clear_region</a> (WINDOW *win, int y, int x, int rows, int cols)</td></tr>
-<tr class="memdesc:a5ad4eca0ee1876c9c2107d18cc686bf8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blank a region using the window's current background attribute.  <br /></td></tr>
-<tr class="separator:a5ad4eca0ee1876c9c2107d18cc686bf8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Stateless drawing primitives: label, progress, clear. </p>
-</div><h2 class="groupheader">Macro Definition Documentation</h2>
-<a id="a1e48f8c7fdc1b70f3f4f0d5bca49b158" name="a1e48f8c7fdc1b70f3f4f0d5bca49b158"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1e48f8c7fdc1b70f3f4f0d5bca49b158">&#9670;&#160;</a></span>GLYPH_EMPTY</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define GLYPH_EMPTY&#160;&#160;&#160;'-'</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aa26e1ccfe8c04b56d485ddfa0eb1e304" name="aa26e1ccfe8c04b56d485ddfa0eb1e304"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa26e1ccfe8c04b56d485ddfa0eb1e304">&#9670;&#160;</a></span>GLYPH_FILL</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define GLYPH_FILL&#160;&#160;&#160;'#'</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<h2 class="groupheader">Function Documentation</h2>
-<a id="a5ad4eca0ee1876c9c2107d18cc686bf8" name="a5ad4eca0ee1876c9c2107d18cc686bf8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5ad4eca0ee1876c9c2107d18cc686bf8">&#9670;&#160;</a></span>spz_clear_region()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void spz_clear_region </td>
-          <td>(</td>
-          <td class="paramtype">WINDOW *&#160;</td>
-          <td class="paramname"><em>win</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>y</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>x</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>rows</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>cols</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Blank a region using the window's current background attribute. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">win</td><td>Target window. </td></tr>
-    <tr><td class="paramname">y</td><td>Top row in <code>win</code>. </td></tr>
-    <tr><td class="paramname">x</td><td>Left column in <code>win</code>. </td></tr>
-    <tr><td class="paramname">rows</td><td>Row count. </td></tr>
-    <tr><td class="paramname">cols</td><td>Column count. </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
+<div class="textblock"><p>Draws a label. </p>
+</div><h2 class="groupheader">Function Documentation</h2>
 <a id="a24b220f201f4d76f6dd731eec252ecf0" name="a24b220f201f4d76f6dd731eec252ecf0"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a24b220f201f4d76f6dd731eec252ecf0">&#9670;&#160;</a></span>spz_label()</h2>
 
@@ -205,27 +104,27 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void spz_label </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> spz_label </td>
           <td>(</td>
-          <td class="paramtype">WINDOW *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">WINDOW</a> *&#160;</td>
           <td class="paramname"><em>win</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>y</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>x</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>text</em>, </td>
         </tr>
         <tr>
@@ -245,11 +144,7 @@ Functions</h2></td></tr>
 <p>Draw a styled label at <code></code>(y, x) in <code>win</code>. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">win</td><td>Target window. </td></tr>
-    <tr><td class="paramname">y</td><td>Row in <code>win</code>. </td></tr>
-    <tr><td class="paramname">x</td><td>Column in <code>win</code>. </td></tr>
     <tr><td class="paramname">text</td><td>UTF-8 text. NULL is a no-op. </td></tr>
-    <tr><td class="paramname">style</td><td>Style preset; see <a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43">spz_style_t</a>. </td></tr>
   </table>
   </dd>
 </dl>
@@ -257,76 +152,6 @@ Functions</h2></td></tr>
 Here is the call graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="widgets_8c_a24b220f201f4d76f6dd731eec252ecf0_cgraph.svg" width="280" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a788a90f8f21e9365ae5ab4f71d04d7c1" name="a788a90f8f21e9365ae5ab4f71d04d7c1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a788a90f8f21e9365ae5ab4f71d04d7c1">&#9670;&#160;</a></span>spz_progress()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void spz_progress </td>
-          <td>(</td>
-          <td class="paramtype">WINDOW *&#160;</td>
-          <td class="paramname"><em>win</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>y</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>x</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>width</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>num</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>den</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Render a horizontal progress bar <code>width</code> cells wide. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">win</td><td>Target window. </td></tr>
-    <tr><td class="paramname">y</td><td>Row in <code>win</code>. </td></tr>
-    <tr><td class="paramname">x</td><td>Column in <code>win</code>. </td></tr>
-    <tr><td class="paramname">width</td><td>Total cell width of the bar. </td></tr>
-    <tr><td class="paramname">num</td><td>Filled units. </td></tr>
-    <tr><td class="paramname">den</td><td>Total units; clamped to 1 to avoid division by zero. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="widgets_8c_a788a90f8f21e9365ae5ab4f71d04d7c1_cgraph.svg" width="256" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

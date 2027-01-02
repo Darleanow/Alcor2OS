@@ -1,0 +1,22 @@
+<map id="copy_to_user" name="copy_to_user">
+<area shape="rect" id="Node000001" title=" " alt="" coords="340,203,448,228"/>
+<area shape="rect" id="Node000002" href="$mouse_8c.html#a0455689d52eba32138beecb02dfcce03" title=" " alt="" coords="160,5,292,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="382,191,349,118,323,79,290,44,272,33,275,28,294,40,327,75,353,116,387,189"/>
+<area shape="rect" id="Node000003" href="$sys__proc_8c.html#a37d3d706252b0b830da2b891b0e2f903" title=" " alt="" coords="169,55,283,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="376,192,341,143,317,116,290,94,270,82,273,78,294,89,321,112,345,139,381,189"/>
+<area shape="rect" id="Node000004" href="$sys__io_8c.html#a6bf00aba4d72f8897ce7d0fbc2621da9" title="Sleep for req, a struct timespec. rem gets what is left when a signal ends the sleep." alt="" coords="167,104,285,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="366,196,331,169,291,143,266,132,268,127,293,138,334,164,369,191"/>
+<area shape="rect" id="Node000005" href="$sys__io_8c.html#a317de752ab6b3f4fd07dd4a017d28a91" title="Wait until one of nfds_u files is ready (poll)." alt="" coords="189,153,263,179"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="336,201,263,179,264,174,338,196"/>
+<area shape="rect" id="Node000006" href="$sys__io_8c.html#a9f0e777d863beaf769738e14a7bc6e20" title="Wait until a file of the sets is ready (select)." alt="" coords="181,203,271,228"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="326,218,272,218,272,213,326,213"/>
+<area shape="rect" id="Node000007" href="$signal_8c.html#a6429b3a3d40bca069b8a0f0137cee253" title=" " alt="" coords="165,252,287,277"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="338,235,271,254,270,249,336,229"/>
+<area shape="rect" id="Node000008" href="$sys__proc_8c.html#af13fb92f015012135dc7807a1c69d9ca" title="Wait for a child process to change state (wait4)." alt="" coords="183,301,269,327"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="369,239,334,265,293,291,266,304,264,299,291,286,331,261,366,235"/>
+<area shape="rect" id="Node000009" href="$dev__nodes_8c.html#a475c713fe8b7cdbf2aff48af0a9e8669" title="ioctl on /dev/tty &#45; handles termios, winsize, keyboard layout, and fb_console controls." alt="" coords="5,377,112,403"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="381,242,346,292,322,318,293,340,248,362,200,377,154,386,112,391,112,385,153,381,199,372,247,357,291,336,318,314,342,289,377,239"/>
+<area shape="rect" id="Node000010" href="$tty_8c.html#a6b20a1a99171210895e3f6d0090e9c7f" title="Settings and foreground group." alt="" coords="189,403,263,428"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="385,242,351,312,325,350,294,385,264,405,261,400,290,381,321,347,346,309,380,240"/>
+<area shape="poly" id="edge10_Node000010_Node000009" title=" " alt="" coords="175,410,112,401,113,395,176,405"/>
+</map>

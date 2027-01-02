@@ -1,0 +1,31 @@
+<map id="proc_set_modes" name="proc_set_modes">
+<area shape="rect" id="Node000001" title="Turn modes on for the current process, or off. A mode stays on as long as a process that asked for it..." alt="" coords="776,80,904,105"/>
+<area shape="rect" id="Node000002" href="$dev__nodes_8c.html#a6ad4b8e0a1ef2f0c0a833751c453da3e" title="Forward an ioctl request to fb_console." alt="" coords="544,5,728,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="801,76,727,45,691,33,692,28,729,39,803,71"/>
+<area shape="rect" id="Node000005" href="$mouse_8c.html#a0455689d52eba32138beecb02dfcce03" title=" " alt="" coords="570,55,702,80"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="762,86,702,78,703,73,762,80"/>
+<area shape="rect" id="Node000006" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="595,153,677,179"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="801,113,729,143,678,159,677,154,727,138,799,109"/>
+<area shape="rect" id="Node000014" href="$dev__nodes_8c.html#a36e72604f09330e0af99a31dfc4fed16" title=" " alt="" coords="593,104,679,129"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="762,104,680,114,680,109,762,99"/>
+<area shape="rect" id="Node000003" href="$dev__nodes_8c.html#ad86e74f833e539d78ad7204e53b4ed5e" title="ioctl on /dev/fb &#45; forwards FB_CONSOLE_YIELD, FB_CONSOLE_RECLAIM, and FB_CONSOLE_SET_ATLAS." alt="" coords="397,5,468,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="530,21,468,21,468,15,530,15"/>
+<area shape="rect" id="Node000004" href="$dev__nodes_8c.html#a475c713fe8b7cdbf2aff48af0a9e8669" title="ioctl on /dev/tty &#45; handles termios, winsize, keyboard layout, and fb_console controls." alt="" coords="379,67,486,92"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="572,37,545,45,470,69,469,64,543,39,570,32"/>
+<area shape="rect" id="Node000007" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title=" " alt="" coords="369,140,496,165"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="581,165,496,159,496,154,581,160"/>
+<area shape="rect" id="Node000013" href="$sys__proc_8c.html#a090eb454e5e775be070239617ab682a6" title="Terminate the calling process with status." alt="" coords="395,189,471,215"/>
+<area shape="poly" id="edge13_Node000006_Node000013" title=" " alt="" coords="582,178,471,198,470,193,581,173"/>
+<area shape="rect" id="Node000008" href="$signal_8c.html#a1bf7dcec74fbb549ff48036688d47de2" title="Run a handler at the end of the syscall." alt="" coords="205,39,317,64"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="399,135,320,86,286,66,288,62,323,81,402,130"/>
+<area shape="rect" id="Node000009" href="$signal_8c.html#a7e0b77477f2eea338812adde5f60a1c7" title="Check for deliverable signals and set up signal frame if needed." alt="" coords="5,64,153,89"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="363,140,321,130,142,92,143,87,322,125,364,134"/>
+<area shape="rect" id="Node000010" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="230,140,293,165"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="355,155,293,155,293,150,355,150"/>
+<area shape="rect" id="Node000011" href="$sched_8c.html#a85e42547090547fe92f2337caed4cdf9" title="Before an interrupt returns to user code: run another process if one was woken or if the time is over..." alt="" coords="201,189,321,215"/>
+<area shape="poly" id="edge11_Node000007_Node000011" title=" " alt="" coords="375,172,307,192,306,187,374,167"/>
+<area shape="rect" id="Node000012" href="$sys__proc_8c.html#a3a960f502b95bbd9930948635f492e79" title="Terminate all threads in the current process group." alt="" coords="201,239,321,264"/>
+<area shape="poly" id="edge12_Node000007_Node000012" title=" " alt="" coords="380,174,371,179,357,191,347,203,338,215,323,228,300,241,297,236,320,224,334,212,343,200,353,187,368,174,377,169"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="192,64,154,69,153,64,192,58"/>
+<area shape="poly" id="edge15_Node000014_Node000004" title=" " alt="" coords="579,109,486,92,486,86,580,104"/>
+</map>

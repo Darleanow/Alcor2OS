@@ -1,0 +1,13 @@
+<map id="erase_character" name="erase_character">
+<area shape="rect" id="Node000001" title="Erase the last character of the line, which can be several bytes." alt="" coords="408,31,535,56"/>
+<area shape="rect" id="Node000002" href="$tty_8c.html#ac5a33c4f97e5c0588e5251720fa99160" title="Edit the line with the bytes received so far." alt="" coords="281,31,360,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="394,46,360,46,360,41,394,41"/>
+<area shape="rect" id="Node000003" href="$tty_8c.html#ad1c508f51dbb00bb83d753bf592bbd46" title=" " alt="" coords="140,5,223,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="268,36,222,28,223,23,268,31"/>
+<area shape="rect" id="Node000006" href="$tty_8c.html#a0a2857f4ab1152513b3375d97b6283b7" title="Whether tty_read would return at once." alt="" coords="129,55,233,80"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="268,55,234,61,233,56,268,50"/>
+<area shape="rect" id="Node000004" href="$tty_8c.html#ab7cb5c6c9e3033cd4698d28093c3f426" title="read(2) on the terminal." alt="" coords="5,5,81,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="126,21,82,21,82,15,126,15"/>
+<area shape="rect" id="Node000007" href="$dev__nodes_8c.html#a5a6d09950f17bb3ad48d37d76d16fbb2" title="Report read/write readiness for /dev/tty." alt="" coords="8,55,79,80"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="116,70,79,70,79,65,116,65"/>
+</map>

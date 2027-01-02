@@ -74,63 +74,77 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">parse.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>vega parser entry point.  
+<p>From the text of a script to its syntax tree.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;<a class="el" href="ast_8h_source.html">vega/ast.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;<a class="el" href="ast_8h_source.html">vega/ast.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for parse.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="parse_8h__incl.svg" width="180" height="124"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="parse_8h__incl.svg" width="183" height="198"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="parse_8h__dep__incl.svg" width="366" height="124"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="parse_8h__dep__incl.svg" width="664" height="212"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="parse_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structparse__error__t.html">parse_error_t</a></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a37fb9f6bddc87aa3381e31f183663b88" id="r_a37fb9f6bddc87aa3381e31f183663b88"><td class="memItemLeft" align="right" valign="top"><a class="el" href="ast_8h.html#a09b5eb6fcbe4b4ce80465c57361b7de2">ast_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="parse_8h.html#a37fb9f6bddc87aa3381e31f183663b88">vega_parse</a> (const char *line)</td></tr>
-<tr class="memdesc:a37fb9f6bddc87aa3381e31f183663b88"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse <code>line</code> into an AST.  <br /></td></tr>
-<tr class="separator:a37fb9f6bddc87aa3381e31f183663b88"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f943ec008ab733976e1e014fcc389c9" id="r_a9f943ec008ab733976e1e014fcc389c9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="ast_8h.html#ad22a8af2210b2bb4f94c89c5d5d96263">ast_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="parse_8h.html#a9f943ec008ab733976e1e014fcc389c9">vega_parse</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">script</a>, <a class="el" href="structparse__error__t.html">parse_error_t</a> *error)</td></tr>
+<tr class="separator:a9f943ec008ab733976e1e014fcc389c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>vega parser entry point. </p>
+<div class="textblock"><p>From the text of a script to its syntax tree. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
-<a id="a37fb9f6bddc87aa3381e31f183663b88" name="a37fb9f6bddc87aa3381e31f183663b88"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a37fb9f6bddc87aa3381e31f183663b88">&#9670;&#160;</a></span>vega_parse()</h2>
+<a id="a9f943ec008ab733976e1e014fcc389c9" name="a9f943ec008ab733976e1e014fcc389c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f943ec008ab733976e1e014fcc389c9">&#9670;&#160;</a></span>vega_parse()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="ast_8h.html#a09b5eb6fcbe4b4ce80465c57361b7de2">ast_t</a> * vega_parse </td>
+          <td class="memname"><a class="el" href="ast_8h.html#ad22a8af2210b2bb4f94c89c5d5d96263">ast_t</a> * vega_parse </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>line</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>script</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="structparse__error__t.html">parse_error_t</a> *&#160;</td>
+          <td class="paramname"><em>error</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Parse <code>line</code> into an AST. </p>
-<p>On success returns a freshly allocated AST that the caller must <a class="el" href="ast_8c.html#aae44fe1727e0225285b3c5b0af4faa46">ast_free</a>. On parse error prints a diagnostic and returns NULL. </p>
+<dl class="section return"><dt>Returns</dt><dd>The tree to give to <a class="el" href="ast_8c.html#a8e43afb2241c390e91d277b1f6012645" title="Free a tree, which can be incomplete or NULL.">ast_free()</a>, NULL if the script is empty or wrong: see <code>error</code>. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="parse_8h_a37fb9f6bddc87aa3381e31f183663b88_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="parse_8h_a9f943ec008ab733976e1e014fcc389c9_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="parse_8h_a37fb9f6bddc87aa3381e31f183663b88_icgraph.svg" width="567" height="210"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="parse_8h_a9f943ec008ab733976e1e014fcc389c9_icgraph.svg" width="100%" height="514"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

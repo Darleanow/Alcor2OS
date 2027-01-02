@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="file_8c.html#a1bf19aa4e4eb0e2f4cda410ebd135f37" target="_top" xlink:title="Write count bytes to file at byte offset.">
+<g id="a_Node000002"><a xlink:href="file_8c.html#a1bf19aa4e4eb0e2f4cda410ebd135f37" target="_top" xlink:title="Drive the write loop with a pre&#45;allocated block buffer.">
 <polygon fill="white" stroke="#666666" points="332,-19 231,-19 231,0 332,0 332,-19"/>
 <text text-anchor="middle" x="281.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">write_with_buffer</text>
 </a>
@@ -66,7 +66,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="ops_8c.html#af5603f51c2625ed179e110d8d59f80dc" target="_top" xlink:title="fs_ops_t.write shim.">
+<g id="a_Node000004"><a xlink:href="ops_8c.html#af5603f51c2625ed179e110d8d59f80dc" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="91,-19 0,-19 0,0 91,0 91,-19"/>
 <text text-anchor="middle" x="45.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">ext2_ops_write</text>
 </a>

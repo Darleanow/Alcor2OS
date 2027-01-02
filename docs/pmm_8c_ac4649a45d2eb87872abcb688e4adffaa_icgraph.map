@@ -1,7 +1,14 @@
 <map id="pmm_get_total" name="pmm_get_total">
-<area shape="rect" id="Node000001" title="Get total physical memory size." alt="" coords="247,5,368,31"/>
-<area shape="rect" id="Node000002" href="$src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" title="Initialize early boot subsystems." alt="" coords="116,5,199,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,21,199,21,199,15,233,15"/>
-<area shape="rect" id="Node000003" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Kernel main entry point." alt="" coords="5,5,68,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="102,21,68,21,68,15,102,15"/>
+<area shape="rect" id="Node000001" title="Get total physical memory in bytes." alt="" coords="587,31,708,56"/>
+<area shape="rect" id="Node000002" href="$block__cache_8c.html#abc3920f95883aea0a40d0e15fb693c4c" title="Put the cache in front of a disk. There is a single one." alt="" coords="408,5,539,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="573,35,538,30,539,25,574,30"/>
+<area shape="rect" id="Node000006" href="$src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" title="Start what the rest needs: the console and the memory." alt="" coords="270,56,353,81"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="573,52,353,68,353,63,573,46"/>
+<area shape="rect" id="Node000003" href="$src_2kernel_2main_8c.html#aa1432a07dce7a4e94fc45be994def843" title="Mount the disk on /, or the programs of the ISO without one." alt="" coords="263,5,360,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="394,21,360,21,360,15,394,15"/>
+<area shape="rect" id="Node000004" href="$src_2kernel_2main_8c.html#a5e52bd125ec22329ebd5250747daf2cc" title=" " alt="" coords="116,5,215,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="249,21,215,21,215,15,249,15"/>
+<area shape="rect" id="Node000005" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="5,31,68,56"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="103,33,69,40,68,35,102,28"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="256,66,68,49,68,43,256,61"/>
 </map>

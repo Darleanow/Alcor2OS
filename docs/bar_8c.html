@@ -79,7 +79,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Top / bottom one-row bars (status, header).  
+<p>Status bar on the last row of the screen.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="user_2lib_2spazer_2internal_8h_source.html">internal.h</a>&quot;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
@@ -91,21 +91,14 @@ Include dependency graph for bar.c:</div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:aac2e70da42265102cea40d98b0b1d63a" id="r_aac2e70da42265102cea40d98b0b1d63a"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="bar_8c.html#aac2e70da42265102cea40d98b0b1d63a">put_slot</a> (WINDOW *win, int x, const char *text)</td></tr>
-<tr class="memdesc:aac2e70da42265102cea40d98b0b1d63a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paint one slot of text in <code>win</code> at <code></code>(0, x), respecting the background attribute already set on <code>win</code>.  <br /></td></tr>
+<tr class="memitem:aac2e70da42265102cea40d98b0b1d63a" id="r_aac2e70da42265102cea40d98b0b1d63a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="bar_8c.html#aac2e70da42265102cea40d98b0b1d63a">put_slot</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">WINDOW</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">win</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="console_8c.html#af80df1bdae91e5f76236e6ed1110825d">x</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="tty_8c.html#a13bc797dd62089ca3ec02a75534068e3">text</a>)</td></tr>
 <tr class="separator:aac2e70da42265102cea40d98b0b1d63a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa793f70cc2f190033d1d7db546a723f0" id="r_aa793f70cc2f190033d1d7db546a723f0"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="bar_8c.html#aa793f70cc2f190033d1d7db546a723f0">render_bar</a> (int row, const <a class="el" href="structspz__bar__t.html">spz_bar_t</a> *bar, <a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43">spz_style_t</a> fb_st)</td></tr>
-<tr class="memdesc:aa793f70cc2f190033d1d7db546a723f0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render one one-row bar at the given screen row.  <br /></td></tr>
-<tr class="separator:aa793f70cc2f190033d1d7db546a723f0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab670c60bb679e385ace779888b27df1b" id="r_ab670c60bb679e385ace779888b27df1b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="bar_8c.html#ab670c60bb679e385ace779888b27df1b">spz_statusbar</a> (const <a class="el" href="structspz__bar__t.html">spz_bar_t</a> *bar)</td></tr>
+<tr class="memitem:ab670c60bb679e385ace779888b27df1b" id="r_ab670c60bb679e385ace779888b27df1b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="bar_8c.html#ab670c60bb679e385ace779888b27df1b">spz_statusbar</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structspz__bar__t.html">spz_bar_t</a> *bar)</td></tr>
 <tr class="memdesc:ab670c60bb679e385ace779888b27df1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paint a one-row bar at the bottom of the screen.  <br /></td></tr>
 <tr class="separator:ab670c60bb679e385ace779888b27df1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a801ff0ca49f76670c6ae6ad8cdd8fcfc" id="r_a801ff0ca49f76670c6ae6ad8cdd8fcfc"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="bar_8c.html#a801ff0ca49f76670c6ae6ad8cdd8fcfc">spz_headerbar</a> (const <a class="el" href="structspz__bar__t.html">spz_bar_t</a> *bar)</td></tr>
-<tr class="memdesc:a801ff0ca49f76670c6ae6ad8cdd8fcfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paint a one-row bar at the top of the screen.  <br /></td></tr>
-<tr class="separator:a801ff0ca49f76670c6ae6ad8cdd8fcfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Top / bottom one-row bars (status, header). </p>
+<div class="textblock"><p>Status bar on the last row of the screen. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
 <a id="aac2e70da42265102cea40d98b0b1d63a" name="aac2e70da42265102cea40d98b0b1d63a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aac2e70da42265102cea40d98b0b1d63a">&#9670;&#160;</a></span>put_slot()</h2>
@@ -117,21 +110,21 @@ Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void put_slot </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> put_slot </td>
           <td>(</td>
-          <td class="paramtype">WINDOW *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">WINDOW</a> *&#160;</td>
           <td class="paramname"><em>win</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>x</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>text</em>&#160;</td>
         </tr>
         <tr>
@@ -146,114 +139,10 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Paint one slot of text in <code>win</code> at <code></code>(0, x), respecting the background attribute already set on <code>win</code>. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">win</td><td>Target bar window. </td></tr>
-    <tr><td class="paramname">x</td><td>Left column of the slot. </td></tr>
-    <tr><td class="paramname">text</td><td>UTF-8 text. NULL is a no-op. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="bar_8c_aac2e70da42265102cea40d98b0b1d63a_icgraph.svg" width="570" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="aa793f70cc2f190033d1d7db546a723f0" name="aa793f70cc2f190033d1d7db546a723f0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa793f70cc2f190033d1d7db546a723f0">&#9670;&#160;</a></span>render_bar()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void render_bar </td>
-          <td>(</td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>row</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const <a class="el" href="structspz__bar__t.html">spz_bar_t</a> *&#160;</td>
-          <td class="paramname"><em>bar</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="spazer_8h.html#a693151fd122d6bca875521ad5b72ff43">spz_style_t</a>&#160;</td>
-          <td class="paramname"><em>fb_st</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Render one one-row bar at the given screen row. </p>
-<p>Allocates a transient <code>newwin</code> for the bar, paints left/center/right slots in the resolved style, and refreshes immediately. The transient window pattern matches the original spazer behaviour and avoids growing stdscr's state for a bar that lives one frame.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">row</td><td>Screen row to paint on. <code>-1</code> for "bottom". </td></tr>
-    <tr><td class="paramname">bar</td><td>Bar spec. </td></tr>
-    <tr><td class="paramname">fb_st</td><td>Style to use when <code>bar-&gt;style</code> is <code>SPZ_STYLE_NORMAL</code>. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="bar_8c_aa793f70cc2f190033d1d7db546a723f0_cgraph.svg" width="290" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="bar_8c_aa793f70cc2f190033d1d7db546a723f0_icgraph.svg" width="624" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a801ff0ca49f76670c6ae6ad8cdd8fcfc" name="a801ff0ca49f76670c6ae6ad8cdd8fcfc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a801ff0ca49f76670c6ae6ad8cdd8fcfc">&#9670;&#160;</a></span>spz_headerbar()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void spz_headerbar </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structspz__bar__t.html">spz_bar_t</a> *&#160;</td>
-          <td class="paramname"><em>bar</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Paint a one-row bar at the top of the screen. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">bar</td><td>Bar specification; NULL fields are skipped. Style defaults to <code>SPZ_STYLE_TITLE</code> if zero. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="bar_8c_a801ff0ca49f76670c6ae6ad8cdd8fcfc_cgraph.svg" width="455" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="bar_8c_aac2e70da42265102cea40d98b0b1d63a_icgraph.svg" width="602" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -265,9 +154,9 @@ Here is the call graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void spz_statusbar </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> spz_statusbar </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structspz__bar__t.html">spz_bar_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structspz__bar__t.html">spz_bar_t</a> *&#160;</td>
           <td class="paramname"><em>bar</em></td><td>)</td>
           <td></td>
         </tr>
@@ -284,7 +173,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="bar_8c_ab670c60bb679e385ace779888b27df1b_cgraph.svg" width="450" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="bar_8c_ab670c60bb679e385ace779888b27df1b_cgraph.svg" width="310" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>

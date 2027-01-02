@@ -1,0 +1,39 @@
+<map id="sys_futex" name="sys_futex">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,108,91,133"/>
+<area shape="rect" id="Node000002" href="$sys__misc_8c.html#a5d056979469114e426ffa40957d825a5" title=" " alt="" coords="139,8,276,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="68,105,173,39,176,43,71,110"/>
+<area shape="rect" id="Node000072" href="$sys__misc_8c.html#ab2527cbb52a201bd50253447b846184b" title=" " alt="" coords="162,108,253,133"/>
+<area shape="poly" id="edge4_Node000001_Node000072" title=" " alt="" coords="91,118,148,118,148,123,91,123"/>
+<area shape="rect" id="Node000101" href="$sys__misc_8c.html#a876d5a53ef77c29113701669b436cbed" title="Wake up to max threads of this address space." alt="" coords="159,231,256,256"/>
+<area shape="poly" id="edge16_Node000001_Node000101" title=" " alt="" coords="68,132,180,220,177,224,64,136"/>
+<area shape="rect" id="Node000003" href="$user_8c.html#a6b6058c70ffe2fb9cefb432244dafa13" title="Whether size bytes at ptr can be read." alt="" coords="724,5,841,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="276,17,324,17,549,15,710,15,710,21,549,21,324,22,276,22"/>
+<area shape="rect" id="Node000004" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="889,5,1008,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="842,15,876,15,876,21,842,21"/>
+<area shape="rect" id="Node000073" href="$sys__misc_8c.html#a0312b3353828afb1f023319b5d8227d5" title=" " alt="" coords="335,32,490,57"/>
+<area shape="poly" id="edge5_Node000072_Node000073" title=" " alt="" coords="234,106,323,68,350,59,351,64,325,72,236,110"/>
+<area shape="rect" id="Node000075" href="$sys__misc_8c.html#a6c9f7b709f83e6c2b87daec0463058a7" title="Date of pit_get_ns() when a wait ends, 0 if it is already over." alt="" coords="353,83,472,108"/>
+<area shape="poly" id="edge8_Node000072_Node000075" title=" " alt="" coords="253,112,339,102,340,107,253,118"/>
+<area shape="rect" id="Node000078" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="361,132,464,157"/>
+<area shape="poly" id="edge11_Node000072_Node000078" title=" " alt="" coords="253,123,348,135,348,140,253,129"/>
+<area shape="rect" id="Node000079" href="$sched_8c.html#aa32a56df588e36a4e7c640d70ff71455" title="Like proc_sleep, but also returns &#45;ERESTART on a signal." alt="" coords="370,181,455,207"/>
+<area shape="poly" id="edge12_Node000072_Node000079" title=" " alt="" coords="238,131,325,166,358,177,356,182,323,171,236,136"/>
+<area shape="rect" id="Node000074" href="$user_8c.html#a8333a41b6d78c0eecb228ce1c40cd9e9" title=" " alt="" coords="549,31,676,56"/>
+<area shape="poly" id="edge6_Node000073_Node000074" title=" " alt="" coords="490,41,536,41,536,47,490,47"/>
+<area shape="poly" id="edge7_Node000074_Node000003" title=" " alt="" coords="676,31,710,26,711,31,677,37"/>
+<area shape="rect" id="Node000076" href="$pit_8c.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes." alt="" coords="738,156,827,181"/>
+<area shape="poly" id="edge9_Node000075_Node000076" title=" " alt="" coords="472,92,569,98,623,105,677,117,715,130,749,147,747,152,713,135,675,122,622,110,568,103,472,98"/>
+<area shape="rect" id="Node000077" href="$rtc_8c.html#af03e942f3a1af078e48a4c1787d730dd" title="Date of the boot, in nanoseconds since 1970 (UTC)." alt="" coords="564,132,661,157"/>
+<area shape="poly" id="edge10_Node000075_Node000077" title=" " alt="" coords="465,105,551,127,550,132,464,111"/>
+<area shape="rect" id="Node000080" href="$signal_8c.html#a850113b575729dc3f032e71bc1096020" title="Whether p must stop waiting for a signal. Drops ignored ones." alt="" coords="549,181,676,207"/>
+<area shape="poly" id="edge13_Node000079_Node000080" title=" " alt="" coords="455,191,535,191,535,197,455,197"/>
+<area shape="rect" id="Node000084" href="$sched_8c.html#ad3b5a11d3481f67c37712f8c07c04dab" title=" " alt="" coords="573,231,653,256"/>
+<area shape="poly" id="edge14_Node000079_Node000084" title=" " alt="" coords="456,202,559,228,558,233,455,207"/>
+<area shape="poly" id="edge15_Node000084_Node000076" title=" " alt="" coords="645,228,675,216,742,185,744,190,677,220,647,233"/>
+<area shape="rect" id="Node000102" href="$sched_8c.html#a26d1a4bc7237cf451b99db084047f695" title="Wake every process that sleeps on channel. Safe from IRQ." alt="" coords="359,231,466,256"/>
+<area shape="poly" id="edge17_Node000101_Node000102" title=" " alt="" coords="256,241,346,241,346,246,256,246"/>
+<area shape="rect" id="Node000103" href="$vmm_8c.html#a480dab99f31b160283283ec482141d9c" title="Get the current CR3 (PML4) value." alt="" coords="324,280,501,305"/>
+<area shape="poly" id="edge18_Node000101_Node000103" title=" " alt="" coords="257,252,347,274,345,279,256,257"/>
+<area shape="rect" id="Node000051" href="$cpu_8c.html#ad54396d8de90b403e89f908d3ea11421" title="Get the current CR3 (PML4) value." alt="" coords="559,280,667,305"/>
+<area shape="poly" id="edge19_Node000103_Node000051" title=" " alt="" coords="502,290,545,290,545,295,502,295"/>
+</map>

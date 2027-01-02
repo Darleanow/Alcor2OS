@@ -1,0 +1,7 @@
+<map id="proc_check_resched" name="proc_check_resched">
+<area shape="rect" id="Node000001" title="Syscall exit hook: run scheduler if proc_tick flagged preemption." alt="" coords="183,31,336,56"/>
+<area shape="rect" id="Node000002" href="$sched_8c.html#a85e42547090547fe92f2337caed4cdf9" title="Before an interrupt returns to user code: run another process if one was woken or if the time is over..." alt="" coords="10,5,130,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="169,34,130,29,131,23,169,29"/>
+<area shape="rect" id="Node000003" href="$sys__dispatch_8c.html#a95f2b068e142b45d49e5ee46268e9c95" title="Syscall dispatcher (called from ASM entry)." alt="" coords="5,55,135,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="170,57,135,62,135,56,169,52"/>
+</map>

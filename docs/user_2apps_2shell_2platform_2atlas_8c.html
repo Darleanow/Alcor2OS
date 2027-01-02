@@ -81,15 +81,17 @@ $(function() {
   <div class="headertitle"><div class="title">atlas.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
+
+<p>Draws the characters of the font and gives them to the console.  
+<a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="fb__console__ioctl_8h_source.html">alcor2/fb_console_ioctl.h</a>&gt;</code><br />
-<code>#include &lt;fcntl.h&gt;</code><br />
 <code>#include &lt;ft2build.h&gt;</code><br />
 <code>#include &lt;<a class="el" href="atlas_8h_source.html">shell/atlas.h</a>&gt;</code><br />
+<code>#include &lt;stdbool.h&gt;</code><br />
+<code>#include &lt;stddef.h&gt;</code><br />
 <code>#include &lt;stdint.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
-<code>#include &lt;string.h&gt;</code><br />
 <code>#include &lt;sys/ioctl.h&gt;</code><br />
-<code>#include &lt;sys/stat.h&gt;</code><br />
 <code>#include &lt;unistd.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for atlas.c:</div>
@@ -99,56 +101,132 @@ Include dependency graph for atlas.c:</div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a62e411b54d9f4d5512576d69c1831ee9" id="r_a62e411b54d9f4d5512576d69c1831ee9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a62e411b54d9f4d5512576d69c1831ee9">CELL_W</a>&#160;&#160;&#160;16</td></tr>
+<tr class="memitem:a62e411b54d9f4d5512576d69c1831ee9" id="r_a62e411b54d9f4d5512576d69c1831ee9"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a62e411b54d9f4d5512576d69c1831ee9">CELL_W</a>&#160;&#160;&#160;16</td></tr>
 <tr class="separator:a62e411b54d9f4d5512576d69c1831ee9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a36e1292dd9af86d5b74a92b4a1bad9ba" id="r_a36e1292dd9af86d5b74a92b4a1bad9ba"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a36e1292dd9af86d5b74a92b4a1bad9ba">CELL_H</a>&#160;&#160;&#160;30</td></tr>
+<tr class="memitem:a36e1292dd9af86d5b74a92b4a1bad9ba" id="r_a36e1292dd9af86d5b74a92b4a1bad9ba"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a36e1292dd9af86d5b74a92b4a1bad9ba">CELL_H</a>&#160;&#160;&#160;30</td></tr>
 <tr class="separator:a36e1292dd9af86d5b74a92b4a1bad9ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a695a49079acd00945f17c0990fb89cd0" id="r_a695a49079acd00945f17c0990fb89cd0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a695a49079acd00945f17c0990fb89cd0">FIRA_PX</a>&#160;&#160;&#160;26</td></tr>
-<tr class="separator:a695a49079acd00945f17c0990fb89cd0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae89c6a15fa172887b7ce3c268cc4009c" id="r_ae89c6a15fa172887b7ce3c268cc4009c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ae89c6a15fa172887b7ce3c268cc4009c">CP_MAP_SIZE</a>&#160;&#160;&#160;0x2600u</td></tr>
-<tr class="separator:ae89c6a15fa172887b7ce3c268cc4009c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac2cbbe4d13277630284ac3c1194a0586" id="r_ac2cbbe4d13277630284ac3c1194a0586"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ac2cbbe4d13277630284ac3c1194a0586">SET_PX</a>(X,  Y)</td></tr>
-<tr class="separator:ac2cbbe4d13277630284ac3c1194a0586"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e21e9c1fd3fa89f55fedf47a859dfe9" id="r_a4e21e9c1fd3fa89f55fedf47a859dfe9"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a4e21e9c1fd3fa89f55fedf47a859dfe9">FONT_PX</a>&#160;&#160;&#160;26</td></tr>
+<tr class="separator:a4e21e9c1fd3fa89f55fedf47a859dfe9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f75e0f0b14506d1bb91cdcb6516daed" id="r_a7f75e0f0b14506d1bb91cdcb6516daed"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a7f75e0f0b14506d1bb91cdcb6516daed">BASELINE</a>&#160;&#160;&#160;24 /* <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">the</a> rest <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">of</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">the</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">cell</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">is</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">for</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">the</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">descenders</a> */</td></tr>
+<tr class="separator:a7f75e0f0b14506d1bb91cdcb6516daed"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:affb36ca3a6519ca609cfa9a0d70a682a" id="r_affb36ca3a6519ca609cfa9a0d70a682a"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#affb36ca3a6519ca609cfa9a0d70a682a">CENTER_X</a>&#160;&#160;&#160;(<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a62e411b54d9f4d5512576d69c1831ee9">CELL_W</a> / 2)</td></tr>
+<tr class="separator:affb36ca3a6519ca609cfa9a0d70a682a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a65dba9379097de8ea0bb4afd9d504b2b" id="r_a65dba9379097de8ea0bb4afd9d504b2b"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a65dba9379097de8ea0bb4afd9d504b2b">CENTER_Y</a>&#160;&#160;&#160;(<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a36e1292dd9af86d5b74a92b4a1bad9ba">CELL_H</a> / 2)</td></tr>
+<tr class="separator:a65dba9379097de8ea0bb4afd9d504b2b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8698549d611310dadc5b3d1f0d956956" id="r_a8698549d611310dadc5b3d1f0d956956"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a8698549d611310dadc5b3d1f0d956956">ARC_RADIUS</a>&#160;&#160;&#160;(<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a62e411b54d9f4d5512576d69c1831ee9">CELL_W</a> / 4)</td></tr>
+<tr class="separator:a8698549d611310dadc5b3d1f0d956956"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5d8598b5738965ab18692b878e661f40" id="r_a5d8598b5738965ab18692b878e661f40"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a5d8598b5738965ab18692b878e661f40">CELL_BYTES</a>&#160;&#160;&#160;((<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a>)<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a62e411b54d9f4d5512576d69c1831ee9">CELL_W</a> * <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a36e1292dd9af86d5b74a92b4a1bad9ba">CELL_H</a>)</td></tr>
+<tr class="separator:a5d8598b5738965ab18692b878e661f40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa1d069fce17a88e6dcb7ef67dbe7faa" id="r_aaa1d069fce17a88e6dcb7ef67dbe7faa"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#aaa1d069fce17a88e6dcb7ef67dbe7faa">RANGE_COUNT</a>&#160;&#160;&#160;(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">sizeof</a>(<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ac3c764bd1dda516a22361103adf3ac4b">ranges</a>) / <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">sizeof</a>(<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ac3c764bd1dda516a22361103adf3ac4b">ranges</a>[0]))</td></tr>
+<tr class="separator:aaa1d069fce17a88e6dcb7ef67dbe7faa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0a82fd70402bbdc2259248e735fecbca" id="r_a0a82fd70402bbdc2259248e735fecbca"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a0a82fd70402bbdc2259248e735fecbca">MAP_SIZE</a>&#160;&#160;&#160;0x2600u     /* <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">above</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">the</a> <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#aedb3b1dd400beea17e86f1184bc0dd6c">last</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">character</a> */</td></tr>
+<tr class="separator:a0a82fd70402bbdc2259248e735fecbca"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac36b9cc8436af3cf1f7f9919878d8354" id="r_ac36b9cc8436af3cf1f7f9919878d8354"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ac36b9cc8436af3cf1f7f9919878d8354">NO_GLYPH</a>&#160;&#160;&#160;0xFFFFFFFFu /* <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">the</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">console</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">has</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">its</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">own</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">font</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">for</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">these</a> */</td></tr>
+<tr class="separator:ac36b9cc8436af3cf1f7f9919878d8354"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac55830607aac38b90f4fe35fc43c7880" id="r_ac55830607aac38b90f4fe35fc43c7880"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ac55830607aac38b90f4fe35fc43c7880">LINE_COUNT</a>&#160;&#160;&#160;(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">sizeof</a>(<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a623795a24149539337e48727a717f616">lines</a>) / <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">sizeof</a>(<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a623795a24149539337e48727a717f616">lines</a>[0]))</td></tr>
+<tr class="separator:ac55830607aac38b90f4fe35fc43c7880"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
-<tr class="memitem:abed82baf7f470b522273a3e37c24c600" id="r_abed82baf7f470b522273a3e37c24c600"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#abed82baf7f470b522273a3e37c24c600a74ca98e4f626682fd1da02d3be909596">BX_N</a> = 1
-, <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#abed82baf7f470b522273a3e37c24c600a5c389b35d91f2f8631d8557944b95caf">BX_S</a> = 2
-, <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#abed82baf7f470b522273a3e37c24c600aac900e74a286b2827f4e542e806d8567">BX_E</a> = 4
-, <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#abed82baf7f470b522273a3e37c24c600a44f7ddef055f6fb7e7975b73d464eee8">BX_W</a> = 8
+<tr class="memitem:a16631ac120bee6e7800a2b79f1c175a9" id="r_a16631ac120bee6e7800a2b79f1c175a9"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a16631ac120bee6e7800a2b79f1c175a9">style_t</a> { <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a16631ac120bee6e7800a2b79f1c175a9afc488491175a6dac9e5881e363ad4c41">REGULAR</a>
+, <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a16631ac120bee6e7800a2b79f1c175a9a39fc1130a1e2c8f8c1ad3deee8c0c5dc">BOLD</a>
+, <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a16631ac120bee6e7800a2b79f1c175a9ac1005585401f6364dc82967ecf313617">ITALIC</a>
+, <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a16631ac120bee6e7800a2b79f1c175a9aa088421c5987150642627fe50bfea59d">STYLE_COUNT</a>
  }</td></tr>
-<tr class="separator:abed82baf7f470b522273a3e37c24c600"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="separator:a16631ac120bee6e7800a2b79f1c175a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a16af7b253440dadd46a80a4b9fddba4d" id="r_a16af7b253440dadd46a80a4b9fddba4d"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dad0611de6f28d4a9c9eac959f5344698e">NORTH</a> = 1
+, <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4da8ef5c0bce69283a9986011a63eea8a6b">SOUTH</a> = 2
+, <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dab5b3793b961949c817c7c0d99c05dad7">EAST</a> = 4
+, <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dae9449e8683a8199dad36b07a63b2f523">WEST</a> = 8
+ }</td></tr>
+<tr class="separator:a16af7b253440dadd46a80a4b9fddba4d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a971474934e9dffbb5818be77e465fa63" id="r_a971474934e9dffbb5818be77e465fa63"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a971474934e9dffbb5818be77e465fa63">is_arc_corner</a> (uint32_t cp)</td></tr>
-<tr class="separator:a971474934e9dffbb5818be77e465fa63"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a799c36d743c2e38323d54c2e19668ef3" id="r_a799c36d743c2e38323d54c2e19668ef3"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a799c36d743c2e38323d54c2e19668ef3">rasterise_arc_corner</a> (uint32_t idx, uint32_t cp, uint8_t *pixels)</td></tr>
-<tr class="separator:a799c36d743c2e38323d54c2e19668ef3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a98ddd251fc55ef0e1725cfa026038462" id="r_a98ddd251fc55ef0e1725cfa026038462"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a98ddd251fc55ef0e1725cfa026038462">box_edges_for</a> (uint32_t cp)</td></tr>
-<tr class="separator:a98ddd251fc55ef0e1725cfa026038462"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa3f70f5b9c6dd68c8021c012e00c9361" id="r_aa3f70f5b9c6dd68c8021c012e00c9361"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#aa3f70f5b9c6dd68c8021c012e00c9361">rasterise_box</a> (uint32_t idx, int edges, uint8_t *pixels)</td></tr>
-<tr class="separator:aa3f70f5b9c6dd68c8021c012e00c9361"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af6f6f6a72719191807a99f6d6bde1dd1" id="r_af6f6f6a72719191807a99f6d6bde1dd1"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#af6f6f6a72719191807a99f6d6bde1dd1">rasterise_into_slot</a> (FT_GlyphSlot s, uint32_t idx, int baseline_y, uint8_t *pixels)</td></tr>
-<tr class="separator:af6f6f6a72719191807a99f6d6bde1dd1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac54dafacaa58f7504f63e715d970d133" id="r_ac54dafacaa58f7504f63e715d970d133"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ac54dafacaa58f7504f63e715d970d133">load_font_file</a> (const char *path, uint8_t **out, size_t *osz)</td></tr>
-<tr class="separator:ac54dafacaa58f7504f63e715d970d133"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a34a39eb846920e477d6fc59cc68bdbfc" id="r_a34a39eb846920e477d6fc59cc68bdbfc"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a34a39eb846920e477d6fc59cc68bdbfc">atlas_submit</a> (const char *font_path)</td></tr>
-<tr class="memdesc:a34a39eb846920e477d6fc59cc68bdbfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load the TTF at <code>font_path</code>, rasterize ASCII + box-drawing + a few Latin-1 glyphs, and submit the atlas to the kernel.  <br /></td></tr>
+<tr class="memitem:af54174bd979a87992a0a77361db168bf" id="r_af54174bd979a87992a0a77361db168bf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#af54174bd979a87992a0a77361db168bf">draw_dot</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint8_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">cell</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="console_8c.html#af80df1bdae91e5f76236e6ed1110825d">x</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="console_8c.html#a11e444dd61d48abbdd34eed23186cb4b">y</a>)</td></tr>
+<tr class="separator:af54174bd979a87992a0a77361db168bf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad93f6e160154aac58e6ea98c264bc399" id="r_ad93f6e160154aac58e6ea98c264bc399"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ad93f6e160154aac58e6ea98c264bc399">draw_arms</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint8_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">cell</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a62652bcf907a06e1bbe5ed041e1a151e">arms</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">gap</a>)</td></tr>
+<tr class="separator:ad93f6e160154aac58e6ea98c264bc399"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9991bf189dbb3326bcd74afa3c83a30c" id="r_a9991bf189dbb3326bcd74afa3c83a30c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a9991bf189dbb3326bcd74afa3c83a30c">draw_arc</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint8_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">cell</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a62652bcf907a06e1bbe5ed041e1a151e">arms</a>)</td></tr>
+<tr class="separator:a9991bf189dbb3326bcd74afa3c83a30c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf540ef99ee32803690d20b8177e3387" id="r_acf540ef99ee32803690d20b8177e3387"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#acf540ef99ee32803690d20b8177e3387">draw_line</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint8_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">cell</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint32_t</a> <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ac0a96cfe8a03a6dd0da3f7ca2313e5d8">codepoint</a>)</td></tr>
+<tr class="separator:acf540ef99ee32803690d20b8177e3387"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ace4cb5ba680b84294820c245a4ada688" id="r_ace4cb5ba680b84294820c245a4ada688"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ace4cb5ba680b84294820c245a4ada688">draw_glyph</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint8_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">cell</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">FT_Face</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">face</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint32_t</a> <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ac0a96cfe8a03a6dd0da3f7ca2313e5d8">codepoint</a>, <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a16631ac120bee6e7800a2b79f1c175a9">style_t</a> style)</td></tr>
+<tr class="separator:ace4cb5ba680b84294820c245a4ada688"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a82e19e9c9650455451b98b38bf13f1e9" id="r_a82e19e9c9650455451b98b38bf13f1e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a82e19e9c9650455451b98b38bf13f1e9">draw_atlas</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint8_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">pixels</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint32_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">map</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">FT_Face</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">face</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint32_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">glyphs_per_style</a>)</td></tr>
+<tr class="separator:a82e19e9c9650455451b98b38bf13f1e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a604b68b37cee6a8bc77b2bd8906bbe21" id="r_a604b68b37cee6a8bc77b2bd8906bbe21"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a604b68b37cee6a8bc77b2bd8906bbe21">submit</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">FT_Face</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">face</a>)</td></tr>
+<tr class="separator:a604b68b37cee6a8bc77b2bd8906bbe21"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a34a39eb846920e477d6fc59cc68bdbfc" id="r_a34a39eb846920e477d6fc59cc68bdbfc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a34a39eb846920e477d6fc59cc68bdbfc">atlas_submit</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">font_path</a>)</td></tr>
+<tr class="memdesc:a34a39eb846920e477d6fc59cc68bdbfc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw the characters of a TTF font and give them to the console.  <br /></td></tr>
 <tr class="separator:a34a39eb846920e477d6fc59cc68bdbfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a2a1f503f3f5e040217ac6ee939fb6796" id="r_a2a1f503f3f5e040217ac6ee939fb6796"><td class="memItemLeft" >struct {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:ac3c764bd1dda516a22361103adf3ac4b" id="r_ac3c764bd1dda516a22361103adf3ac4b"><td class="memItemLeft" >struct {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a78921df77264ca7c303d285a51bad34b" id="r_a78921df77264ca7c303d285a51bad34b"><td class="memItemLeft" >&#160;&#160;&#160;uint32_t&#160;&#160;&#160;<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a61eb63d26b2fa6c2971603ceccffb14b">start</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:a78921df77264ca7c303d285a51bad34b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5df3eb464a82e006fc75c3e0dbaeafc4" id="r_a5df3eb464a82e006fc75c3e0dbaeafc4"><td class="memItemLeft" >&#160;&#160;&#160;uint32_t&#160;&#160;&#160;<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a204a3f4fa39b9c007f9784d3e4af4667">end</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:a5df3eb464a82e006fc75c3e0dbaeafc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2a1f503f3f5e040217ac6ee939fb6796" id="r_a2a1f503f3f5e040217ac6ee939fb6796"><td class="memItemLeft" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a2a1f503f3f5e040217ac6ee939fb6796">kRanges</a> []&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:a2a1f503f3f5e040217ac6ee939fb6796"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab802148844ebe261a0bef8696e88106a" id="r_ab802148844ebe261a0bef8696e88106a"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint32_t</a>&#160;&#160;&#160;<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a278eb73b0cdb4b6029426dbd091b643f">first</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:ab802148844ebe261a0bef8696e88106a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49c50353c2efbbe051c468924a344a66" id="r_a49c50353c2efbbe051c468924a344a66"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint32_t</a>&#160;&#160;&#160;<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#aedb3b1dd400beea17e86f1184bc0dd6c">last</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a49c50353c2efbbe051c468924a344a66"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac3c764bd1dda516a22361103adf3ac4b" id="r_ac3c764bd1dda516a22361103adf3ac4b"><td class="memItemLeft" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ac3c764bd1dda516a22361103adf3ac4b">ranges</a> []&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:ac3c764bd1dda516a22361103adf3ac4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a623795a24149539337e48727a717f616" id="r_a623795a24149539337e48727a717f616"><td class="memItemLeft" >struct {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4da2d41c1812ee778854bb98f14ef70b" id="r_a4da2d41c1812ee778854bb98f14ef70b"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint32_t</a>&#160;&#160;&#160;<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ac0a96cfe8a03a6dd0da3f7ca2313e5d8">codepoint</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a4da2d41c1812ee778854bb98f14ef70b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3a56440bfbc678daa4d4f513a3d31d9e" id="r_a3a56440bfbc678daa4d4f513a3d31d9e"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;&#160;&#160;<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a62652bcf907a06e1bbe5ed041e1a151e">arms</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a3a56440bfbc678daa4d4f513a3d31d9e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af1ae31600f338c9659e43fe265d62a97" id="r_af1ae31600f338c9659e43fe265d62a97"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;&#160;&#160;<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#af6812689483eb1b9e326e220eb70dcde">round</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:af1ae31600f338c9659e43fe265d62a97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a623795a24149539337e48727a717f616" id="r_a623795a24149539337e48727a717f616"><td class="memItemLeft" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a623795a24149539337e48727a717f616">lines</a> []&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a623795a24149539337e48727a717f616"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<h2 class="groupheader">Macro Definition Documentation</h2>
+<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
+<div class="textblock"><p>Draws the characters of the font and gives them to the console. </p>
+</div><h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="a8698549d611310dadc5b3d1f0d956956" name="a8698549d611310dadc5b3d1f0d956956"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8698549d611310dadc5b3d1f0d956956">&#9670;&#160;</a></span>ARC_RADIUS</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> ARC_RADIUS&#160;&#160;&#160;(<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a62e411b54d9f4d5512576d69c1831ee9">CELL_W</a> / 4)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7f75e0f0b14506d1bb91cdcb6516daed" name="a7f75e0f0b14506d1bb91cdcb6516daed"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f75e0f0b14506d1bb91cdcb6516daed">&#9670;&#160;</a></span>BASELINE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> BASELINE&#160;&#160;&#160;24 /* <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">the</a> rest <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">of</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">the</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">cell</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">is</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">for</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">the</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">descenders</a> */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a5d8598b5738965ab18692b878e661f40" name="a5d8598b5738965ab18692b878e661f40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5d8598b5738965ab18692b878e661f40">&#9670;&#160;</a></span>CELL_BYTES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> CELL_BYTES&#160;&#160;&#160;((<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a>)<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a62e411b54d9f4d5512576d69c1831ee9">CELL_W</a> * <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a36e1292dd9af86d5b74a92b4a1bad9ba">CELL_H</a>)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a36e1292dd9af86d5b74a92b4a1bad9ba" name="a36e1292dd9af86d5b74a92b4a1bad9ba"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a36e1292dd9af86d5b74a92b4a1bad9ba">&#9670;&#160;</a></span>CELL_H</h2>
 
@@ -156,7 +234,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define CELL_H&#160;&#160;&#160;30</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> CELL_H&#160;&#160;&#160;30</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -170,96 +248,148 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define CELL_W&#160;&#160;&#160;16</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> CELL_W&#160;&#160;&#160;16</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="ae89c6a15fa172887b7ce3c268cc4009c" name="ae89c6a15fa172887b7ce3c268cc4009c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae89c6a15fa172887b7ce3c268cc4009c">&#9670;&#160;</a></span>CP_MAP_SIZE</h2>
+<a id="affb36ca3a6519ca609cfa9a0d70a682a" name="affb36ca3a6519ca609cfa9a0d70a682a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#affb36ca3a6519ca609cfa9a0d70a682a">&#9670;&#160;</a></span>CENTER_X</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define CP_MAP_SIZE&#160;&#160;&#160;0x2600u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> CENTER_X&#160;&#160;&#160;(<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a62e411b54d9f4d5512576d69c1831ee9">CELL_W</a> / 2)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a695a49079acd00945f17c0990fb89cd0" name="a695a49079acd00945f17c0990fb89cd0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a695a49079acd00945f17c0990fb89cd0">&#9670;&#160;</a></span>FIRA_PX</h2>
+<a id="a65dba9379097de8ea0bb4afd9d504b2b" name="a65dba9379097de8ea0bb4afd9d504b2b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a65dba9379097de8ea0bb4afd9d504b2b">&#9670;&#160;</a></span>CENTER_Y</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define FIRA_PX&#160;&#160;&#160;26</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> CENTER_Y&#160;&#160;&#160;(<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a36e1292dd9af86d5b74a92b4a1bad9ba">CELL_H</a> / 2)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="ac2cbbe4d13277630284ac3c1194a0586" name="ac2cbbe4d13277630284ac3c1194a0586"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac2cbbe4d13277630284ac3c1194a0586">&#9670;&#160;</a></span>SET_PX</h2>
+<a id="a4e21e9c1fd3fa89f55fedf47a859dfe9" name="a4e21e9c1fd3fa89f55fedf47a859dfe9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e21e9c1fd3fa89f55fedf47a859dfe9">&#9670;&#160;</a></span>FONT_PX</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SET_PX</td>
-          <td>(</td>
-          <td class="paramtype">&#160;</td>
-          <td class="paramname">X, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">&#160;</td>
-          <td class="paramname">Y&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> FONT_PX&#160;&#160;&#160;26</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">  <span class="keywordflow">do</span> {                                                                         \</div>
-<div class="line">    <span class="keywordtype">int</span> _x = (X), _y = (Y);                                                    \</div>
-<div class="line">    if(_x &gt;= 0 &amp;&amp; _x &lt; CELL_W &amp;&amp; _y &gt;= 0 &amp;&amp; _y &lt; <a class="code hl_define" href="user_2apps_2shell_2platform_2atlas_8c.html#a36e1292dd9af86d5b74a92b4a1bad9ba">CELL_H</a>)                       \</div>
-<div class="line">      pixels                                                                   \</div>
-<div class="line">          [(idx * (size_t)<a class="code hl_define" href="user_2apps_2shell_2platform_2atlas_8c.html#a36e1292dd9af86d5b74a92b4a1bad9ba">CELL_H</a> + (<span class="keywordtype">size_t</span>)_y) * (<span class="keywordtype">size_t</span>)<a class="code hl_define" href="user_2apps_2shell_2platform_2atlas_8c.html#a62e411b54d9f4d5512576d69c1831ee9">CELL_W</a> +              \</div>
-<div class="line">           (size_t)_x] = 0xffu;                                                \</div>
-<div class="line">  } <span class="keywordflow">while</span>(0)</div>
-<div class="ttc" id="auser_2apps_2shell_2platform_2atlas_8c_html_a36e1292dd9af86d5b74a92b4a1bad9ba"><div class="ttname"><a href="user_2apps_2shell_2platform_2atlas_8c.html#a36e1292dd9af86d5b74a92b4a1bad9ba">CELL_H</a></div><div class="ttdeci">#define CELL_H</div><div class="ttdef"><b>Definition</b> atlas.c:17</div></div>
-<div class="ttc" id="auser_2apps_2shell_2platform_2atlas_8c_html_a62e411b54d9f4d5512576d69c1831ee9"><div class="ttname"><a href="user_2apps_2shell_2platform_2atlas_8c.html#a62e411b54d9f4d5512576d69c1831ee9">CELL_W</a></div><div class="ttdeci">#define CELL_W</div><div class="ttdef"><b>Definition</b> atlas.c:16</div></div>
-</div><!-- fragment -->
+
+</div>
+</div>
+<a id="ac55830607aac38b90f4fe35fc43c7880" name="ac55830607aac38b90f4fe35fc43c7880"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac55830607aac38b90f4fe35fc43c7880">&#9670;&#160;</a></span>LINE_COUNT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> LINE_COUNT&#160;&#160;&#160;(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">sizeof</a>(<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a623795a24149539337e48727a717f616">lines</a>) / <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">sizeof</a>(<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a623795a24149539337e48727a717f616">lines</a>[0]))</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0a82fd70402bbdc2259248e735fecbca" name="a0a82fd70402bbdc2259248e735fecbca"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0a82fd70402bbdc2259248e735fecbca">&#9670;&#160;</a></span>MAP_SIZE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> MAP_SIZE&#160;&#160;&#160;0x2600u     /* <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">above</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">the</a> <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#aedb3b1dd400beea17e86f1184bc0dd6c">last</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">character</a> */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ac36b9cc8436af3cf1f7f9919878d8354" name="ac36b9cc8436af3cf1f7f9919878d8354"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac36b9cc8436af3cf1f7f9919878d8354">&#9670;&#160;</a></span>NO_GLYPH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> NO_GLYPH&#160;&#160;&#160;0xFFFFFFFFu /* <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">the</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">console</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">has</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">its</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">own</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">font</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">for</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">these</a> */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aaa1d069fce17a88e6dcb7ef67dbe7faa" name="aaa1d069fce17a88e6dcb7ef67dbe7faa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aaa1d069fce17a88e6dcb7ef67dbe7faa">&#9670;&#160;</a></span>RANGE_COUNT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> RANGE_COUNT&#160;&#160;&#160;(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">sizeof</a>(<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ac3c764bd1dda516a22361103adf3ac4b">ranges</a>) / <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">sizeof</a>(<a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#ac3c764bd1dda516a22361103adf3ac4b">ranges</a>[0]))</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
 </div>
 </div>
 <h2 class="groupheader">Enumeration Type Documentation</h2>
-<a id="abed82baf7f470b522273a3e37c24c600" name="abed82baf7f470b522273a3e37c24c600"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abed82baf7f470b522273a3e37c24c600">&#9670;&#160;</a></span>anonymous enum</h2>
+<a id="a16af7b253440dadd46a80a4b9fddba4d" name="a16af7b253440dadd46a80a4b9fddba4d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16af7b253440dadd46a80a4b9fddba4d">&#9670;&#160;</a></span>anonymous enum</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">anonymous enum</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">anonymous</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">enum</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Edge flags for the procedurally-drawn box-drawing glyphs below. </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="abed82baf7f470b522273a3e37c24c600a74ca98e4f626682fd1da02d3be909596" name="abed82baf7f470b522273a3e37c24c600a74ca98e4f626682fd1da02d3be909596"></a>BX_N&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abed82baf7f470b522273a3e37c24c600a5c389b35d91f2f8631d8557944b95caf" name="abed82baf7f470b522273a3e37c24c600a5c389b35d91f2f8631d8557944b95caf"></a>BX_S&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abed82baf7f470b522273a3e37c24c600aac900e74a286b2827f4e542e806d8567" name="abed82baf7f470b522273a3e37c24c600aac900e74a286b2827f4e542e806d8567"></a>BX_E&#160;</td><td class="fielddoc"></td></tr>
-<tr><td class="fieldname"><a id="abed82baf7f470b522273a3e37c24c600a44f7ddef055f6fb7e7975b73d464eee8" name="abed82baf7f470b522273a3e37c24c600a44f7ddef055f6fb7e7975b73d464eee8"></a>BX_W&#160;</td><td class="fielddoc"></td></tr>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a16af7b253440dadd46a80a4b9fddba4dad0611de6f28d4a9c9eac959f5344698e" name="a16af7b253440dadd46a80a4b9fddba4dad0611de6f28d4a9c9eac959f5344698e"></a>NORTH&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a16af7b253440dadd46a80a4b9fddba4da8ef5c0bce69283a9986011a63eea8a6b" name="a16af7b253440dadd46a80a4b9fddba4da8ef5c0bce69283a9986011a63eea8a6b"></a>SOUTH&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a16af7b253440dadd46a80a4b9fddba4dab5b3793b961949c817c7c0d99c05dad7" name="a16af7b253440dadd46a80a4b9fddba4dab5b3793b961949c817c7c0d99c05dad7"></a>EAST&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a16af7b253440dadd46a80a4b9fddba4dae9449e8683a8199dad36b07a63b2f523" name="a16af7b253440dadd46a80a4b9fddba4dae9449e8683a8199dad36b07a63b2f523"></a>WEST&#160;</td><td class="fielddoc"></td></tr>
+</table>
+
+</div>
+</div>
+<a id="a16631ac120bee6e7800a2b79f1c175a9" name="a16631ac120bee6e7800a2b79f1c175a9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a16631ac120bee6e7800a2b79f1c175a9">&#9670;&#160;</a></span>style_t</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">enum</a> <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a16631ac120bee6e7800a2b79f1c175a9">style_t</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="a16631ac120bee6e7800a2b79f1c175a9afc488491175a6dac9e5881e363ad4c41" name="a16631ac120bee6e7800a2b79f1c175a9afc488491175a6dac9e5881e363ad4c41"></a>REGULAR&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a16631ac120bee6e7800a2b79f1c175a9a39fc1130a1e2c8f8c1ad3deee8c0c5dc" name="a16631ac120bee6e7800a2b79f1c175a9a39fc1130a1e2c8f8c1ad3deee8c0c5dc"></a>BOLD&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a16631ac120bee6e7800a2b79f1c175a9ac1005585401f6364dc82967ecf313617" name="a16631ac120bee6e7800a2b79f1c175a9ac1005585401f6364dc82967ecf313617"></a>ITALIC&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="a16631ac120bee6e7800a2b79f1c175a9aa088421c5987150642627fe50bfea59d" name="a16631ac120bee6e7800a2b79f1c175a9aa088421c5987150642627fe50bfea59d"></a>STYLE_COUNT&#160;</td><td class="fielddoc"></td></tr>
 </table>
 
 </div>
@@ -272,54 +402,32 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int atlas_submit </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> atlas_submit </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>font_path</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Load the TTF at <code>font_path</code>, rasterize ASCII + box-drawing + a few Latin-1 glyphs, and submit the atlas to the kernel. </p>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 if the font file cannot be opened, FreeType setup fails, or the kernel rejects the atlas (in which case the kernel keeps its built-in CP437 bitmap fallback — the shell is still usable, just without Fira). </dd></dl>
-
+<p>Draw the characters of a TTF font and give them to the console. </p>
+<dl class="section return"><dt>Returns</dt><dd>-1 on error: the console keeps its own font. </dd></dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_a34a39eb846920e477d6fc59cc68bdbfc_cgraph.svg" width="519" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-</div>
-<a id="a98ddd251fc55ef0e1725cfa026038462" name="a98ddd251fc55ef0e1725cfa026038462"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a98ddd251fc55ef0e1725cfa026038462">&#9670;&#160;</a></span>box_edges_for()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static int box_edges_for </td>
-          <td>(</td>
-          <td class="paramtype">uint32_t&#160;</td>
-          <td class="paramname"><em>cp</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<p>Light single-line box-drawing chars from U+2500..U+253F. Returns the edge bitmask, or -1 if <code>cp</code> isn't covered (FreeType handles it). Drawing them ourselves guarantees adjacent cells join without TTF-edge gaps. </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_a98ddd251fc55ef0e1725cfa026038462_icgraph.svg" width="386" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_a34a39eb846920e477d6fc59cc68bdbfc_icgraph.svg" width="220" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="a971474934e9dffbb5818be77e465fa63" name="a971474934e9dffbb5818be77e465fa63"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a971474934e9dffbb5818be77e465fa63">&#9670;&#160;</a></span>is_arc_corner()</h2>
+<a id="a9991bf189dbb3326bcd74afa3c83a30c" name="a9991bf189dbb3326bcd74afa3c83a30c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9991bf189dbb3326bcd74afa3c83a30c">&#9670;&#160;</a></span>draw_arc()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -328,11 +436,21 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int is_arc_corner </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> draw_arc </td>
           <td>(</td>
-          <td class="paramtype">uint32_t&#160;</td>
-          <td class="paramname"><em>cp</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint8_t</a> *&#160;</td>
+          <td class="paramname"><em>cell</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>arms</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -342,15 +460,20 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 <div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_a9991bf189dbb3326bcd74afa3c83a30c_cgraph.svg" width="223" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_a971474934e9dffbb5818be77e465fa63_icgraph.svg" width="376" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_a9991bf189dbb3326bcd74afa3c83a30c_icgraph.svg" width="512" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="ac54dafacaa58f7504f63e715d970d133" name="ac54dafacaa58f7504f63e715d970d133"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac54dafacaa58f7504f63e715d970d133">&#9670;&#160;</a></span>load_font_file()</h2>
+<a id="ad93f6e160154aac58e6ea98c264bc399" name="ad93f6e160154aac58e6ea98c264bc399"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad93f6e160154aac58e6ea98c264bc399">&#9670;&#160;</a></span>draw_arms()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -359,22 +482,132 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int load_font_file </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> draw_arms </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>path</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint8_t</a> *&#160;</td>
+          <td class="paramname"><em>cell</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint8_t **&#160;</td>
-          <td class="paramname"><em>out</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>arms</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t *&#160;</td>
-          <td class="paramname"><em>osz</em>&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>gap</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_ad93f6e160154aac58e6ea98c264bc399_cgraph.svg" width="236" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_ad93f6e160154aac58e6ea98c264bc399_icgraph.svg" width="526" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a82e19e9c9650455451b98b38bf13f1e9" name="a82e19e9c9650455451b98b38bf13f1e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a82e19e9c9650455451b98b38bf13f1e9">&#9670;&#160;</a></span>draw_atlas()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> draw_atlas </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint8_t</a> *&#160;</td>
+          <td class="paramname"><em>pixels</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint32_t</a> *&#160;</td>
+          <td class="paramname"><em>map</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">FT_Face</a>&#160;</td>
+          <td class="paramname"><em>face</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint32_t</a>&#160;</td>
+          <td class="paramname"><em>glyphs_per_style</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_a82e19e9c9650455451b98b38bf13f1e9_cgraph.svg" width="526" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_a82e19e9c9650455451b98b38bf13f1e9_icgraph.svg" width="476" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="af54174bd979a87992a0a77361db168bf" name="af54174bd979a87992a0a77361db168bf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af54174bd979a87992a0a77361db168bf">&#9670;&#160;</a></span>draw_dot()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> draw_dot </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint8_t</a> *&#160;</td>
+          <td class="paramname"><em>cell</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>x</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>y</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -391,13 +624,13 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_ac54dafacaa58f7504f63e715d970d133_icgraph.svg" width="379" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_af54174bd979a87992a0a77361db168bf_icgraph.svg" width="515" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="a799c36d743c2e38323d54c2e19668ef3" name="a799c36d743c2e38323d54c2e19668ef3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a799c36d743c2e38323d54c2e19668ef3">&#9670;&#160;</a></span>rasterise_arc_corner()</h2>
+<a id="ace4cb5ba680b84294820c245a4ada688" name="ace4cb5ba680b84294820c245a4ada688"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ace4cb5ba680b84294820c245a4ada688">&#9670;&#160;</a></span>draw_glyph()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -406,22 +639,28 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void rasterise_arc_corner </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> draw_glyph </td>
           <td>(</td>
-          <td class="paramtype">uint32_t&#160;</td>
-          <td class="paramname"><em>idx</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint8_t</a> *&#160;</td>
+          <td class="paramname"><em>cell</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint32_t&#160;</td>
-          <td class="paramname"><em>cp</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">FT_Face</a>&#160;</td>
+          <td class="paramname"><em>face</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">uint8_t *&#160;</td>
-          <td class="paramname"><em>pixels</em>&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint32_t</a>&#160;</td>
+          <td class="paramname"><em>codepoint</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a16631ac120bee6e7800a2b79f1c175a9">style_t</a>&#160;</td>
+          <td class="paramname"><em>style</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -436,15 +675,20 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 <div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_ace4cb5ba680b84294820c245a4ada688_cgraph.svg" width="515" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_a799c36d743c2e38323d54c2e19668ef3_icgraph.svg" width="423" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_ace4cb5ba680b84294820c245a4ada688_icgraph.svg" width="519" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="aa3f70f5b9c6dd68c8021c012e00c9361" name="aa3f70f5b9c6dd68c8021c012e00c9361"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa3f70f5b9c6dd68c8021c012e00c9361">&#9670;&#160;</a></span>rasterise_box()</h2>
+<a id="acf540ef99ee32803690d20b8177e3387" name="acf540ef99ee32803690d20b8177e3387"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf540ef99ee32803690d20b8177e3387">&#9670;&#160;</a></span>draw_line()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -453,22 +697,16 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void rasterise_box </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> draw_line </td>
           <td>(</td>
-          <td class="paramtype">uint32_t&#160;</td>
-          <td class="paramname"><em>idx</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint8_t</a> *&#160;</td>
+          <td class="paramname"><em>cell</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>edges</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t *&#160;</td>
-          <td class="paramname"><em>pixels</em>&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint32_t</a>&#160;</td>
+          <td class="paramname"><em>codepoint</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -482,20 +720,21 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Paint a procedural box-drawing glyph: 2-px strokes from each connecting edge to the cell centre.</p>
-<p>Stroke layout for CELL_W=12, CELL_H=22 (cx=6, cy=11): horizontal: rows cy-1..cy (10,11) — centred on cy vertical: cols cx-1..cx ( 5, 6) — centred on cx</p>
-<p>Every box-drawing character in this file uses the same row/col set, guaranteeing seamless joins between adjacent cells. <br  />
- </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_acf540ef99ee32803690d20b8177e3387_cgraph.svg" width="370" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_aa3f70f5b9c6dd68c8021c012e00c9361_icgraph.svg" width="379" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_acf540ef99ee32803690d20b8177e3387_icgraph.svg" width="498" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="af6f6f6a72719191807a99f6d6bde1dd1" name="af6f6f6a72719191807a99f6d6bde1dd1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af6f6f6a72719191807a99f6d6bde1dd1">&#9670;&#160;</a></span>rasterise_into_slot()</h2>
+<a id="a604b68b37cee6a8bc77b2bd8906bbe21" name="a604b68b37cee6a8bc77b2bd8906bbe21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a604b68b37cee6a8bc77b2bd8906bbe21">&#9670;&#160;</a></span>submit()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -504,33 +743,11 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void rasterise_into_slot </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> submit </td>
           <td>(</td>
-          <td class="paramtype">FT_GlyphSlot&#160;</td>
-          <td class="paramname"><em>s</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">FT_Face</a>&#160;</td>
+          <td class="paramname"><em>face</em></td><td>)</td>
           <td></td>
-          <td class="paramtype">uint32_t&#160;</td>
-          <td class="paramname"><em>idx</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>baseline_y</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">uint8_t *&#160;</td>
-          <td class="paramname"><em>pixels</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -539,59 +756,140 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-<p>Copy the currently-loaded FreeType glyph into atlas slot <code>idx</code>, baseline-aligned to <code>baseline_y</code> and clipped to the cell box. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_a604b68b37cee6a8bc77b2bd8906bbe21_cgraph.svg" width="498" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_af6f6f6a72719191807a99f6d6bde1dd1_icgraph.svg" width="411" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2platform_2atlas_8c_a604b68b37cee6a8bc77b2bd8906bbe21_icgraph.svg" width="335" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
 <h2 class="groupheader">Variable Documentation</h2>
-<a id="a204a3f4fa39b9c007f9784d3e4af4667" name="a204a3f4fa39b9c007f9784d3e4af4667"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a204a3f4fa39b9c007f9784d3e4af4667">&#9670;&#160;</a></span>end</h2>
+<a id="a62652bcf907a06e1bbe5ed041e1a151e" name="a62652bcf907a06e1bbe5ed041e1a151e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a62652bcf907a06e1bbe5ed041e1a151e">&#9670;&#160;</a></span>arms</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint32_t end</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> arms</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="a2a1f503f3f5e040217ac6ee939fb6796" name="a2a1f503f3f5e040217ac6ee939fb6796"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2a1f503f3f5e040217ac6ee939fb6796">&#9670;&#160;</a></span>[struct]</h2>
+<a id="ac0a96cfe8a03a6dd0da3f7ca2313e5d8" name="ac0a96cfe8a03a6dd0da3f7ca2313e5d8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac0a96cfe8a03a6dd0da3f7ca2313e5d8">&#9670;&#160;</a></span>codepoint</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const struct  { ... }  kRanges[]</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint32_t</a> codepoint</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a278eb73b0cdb4b6029426dbd091b643f" name="a278eb73b0cdb4b6029426dbd091b643f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a278eb73b0cdb4b6029426dbd091b643f">&#9670;&#160;</a></span>first</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint32_t</a> first</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aedb3b1dd400beea17e86f1184bc0dd6c" name="aedb3b1dd400beea17e86f1184bc0dd6c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aedb3b1dd400beea17e86f1184bc0dd6c">&#9670;&#160;</a></span>last</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uint32_t</a> last</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a623795a24149539337e48727a717f616" name="a623795a24149539337e48727a717f616"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a623795a24149539337e48727a717f616">&#9670;&#160;</a></span>[struct]</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">const struct  { ... }  lines[]</td>
         </tr>
       </table>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">= {</div>
-<div class="line">    {0x0020u, 0x007Eu}, </div>
-<div class="line">    {0x00A0u, 0x00FFu}, </div>
-<div class="line">    {0x2500u, 0x257Fu}, </div>
-<div class="line">    {0x2580u, 0x259Fu}, </div>
-<div class="line">    {0x2190u, 0x21FFu}, </div>
+<div class="line">    {0x2500, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dab5b3793b961949c817c7c0d99c05dad7">EAST</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dae9449e8683a8199dad36b07a63b2f523">WEST</a>,                 <span class="keyword">false</span>}, </div>
+<div class="line">    {0x2502, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dad0611de6f28d4a9c9eac959f5344698e">NORTH</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4da8ef5c0bce69283a9986011a63eea8a6b">SOUTH</a>,               <span class="keyword">false</span>}, </div>
+<div class="line">    {0x250C, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dab5b3793b961949c817c7c0d99c05dad7">EAST</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4da8ef5c0bce69283a9986011a63eea8a6b">SOUTH</a>,                <span class="keyword">false</span>}, </div>
+<div class="line">    {0x2510, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dae9449e8683a8199dad36b07a63b2f523">WEST</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4da8ef5c0bce69283a9986011a63eea8a6b">SOUTH</a>,                <span class="keyword">false</span>}, </div>
+<div class="line">    {0x2514, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dab5b3793b961949c817c7c0d99c05dad7">EAST</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dad0611de6f28d4a9c9eac959f5344698e">NORTH</a>,                <span class="keyword">false</span>}, </div>
+<div class="line">    {0x2518, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dae9449e8683a8199dad36b07a63b2f523">WEST</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dad0611de6f28d4a9c9eac959f5344698e">NORTH</a>,                <span class="keyword">false</span>}, </div>
+<div class="line">    {0x251C, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dad0611de6f28d4a9c9eac959f5344698e">NORTH</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4da8ef5c0bce69283a9986011a63eea8a6b">SOUTH</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dab5b3793b961949c817c7c0d99c05dad7">EAST</a>,        <span class="keyword">false</span>}, </div>
+<div class="line">    {0x2524, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dad0611de6f28d4a9c9eac959f5344698e">NORTH</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4da8ef5c0bce69283a9986011a63eea8a6b">SOUTH</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dae9449e8683a8199dad36b07a63b2f523">WEST</a>,        <span class="keyword">false</span>}, </div>
+<div class="line">    {0x252C, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dab5b3793b961949c817c7c0d99c05dad7">EAST</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dae9449e8683a8199dad36b07a63b2f523">WEST</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4da8ef5c0bce69283a9986011a63eea8a6b">SOUTH</a>,         <span class="keyword">false</span>}, </div>
+<div class="line">    {0x2534, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dab5b3793b961949c817c7c0d99c05dad7">EAST</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dae9449e8683a8199dad36b07a63b2f523">WEST</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dad0611de6f28d4a9c9eac959f5344698e">NORTH</a>,         <span class="keyword">false</span>}, </div>
+<div class="line">    {0x253C, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dad0611de6f28d4a9c9eac959f5344698e">NORTH</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4da8ef5c0bce69283a9986011a63eea8a6b">SOUTH</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dab5b3793b961949c817c7c0d99c05dad7">EAST</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dae9449e8683a8199dad36b07a63b2f523">WEST</a>, <span class="keyword">false</span>}, </div>
+<div class="line">    {0x256D, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dab5b3793b961949c817c7c0d99c05dad7">EAST</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4da8ef5c0bce69283a9986011a63eea8a6b">SOUTH</a>,                <span class="keyword">true</span> }, </div>
+<div class="line">    {0x256E, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dae9449e8683a8199dad36b07a63b2f523">WEST</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4da8ef5c0bce69283a9986011a63eea8a6b">SOUTH</a>,                <span class="keyword">true</span> }, </div>
+<div class="line">    {0x256F, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dae9449e8683a8199dad36b07a63b2f523">WEST</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dad0611de6f28d4a9c9eac959f5344698e">NORTH</a>,                <span class="keyword">true</span> }, </div>
+<div class="line">    {0x2570, <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dab5b3793b961949c817c7c0d99c05dad7">EAST</a> | <a class="code hl_enumvalue" href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dad0611de6f28d4a9c9eac959f5344698e">NORTH</a>,                <span class="keyword">true</span> }, </div>
 <div class="line">}</div>
+<div class="ttc" id="auser_2apps_2shell_2platform_2atlas_8c_html_a16af7b253440dadd46a80a4b9fddba4da8ef5c0bce69283a9986011a63eea8a6b"><div class="ttname"><a href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4da8ef5c0bce69283a9986011a63eea8a6b">SOUTH</a></div><div class="ttdeci">@ SOUTH</div><div class="ttdef"><b>Definition</b> atlas.c:56</div></div>
+<div class="ttc" id="auser_2apps_2shell_2platform_2atlas_8c_html_a16af7b253440dadd46a80a4b9fddba4dab5b3793b961949c817c7c0d99c05dad7"><div class="ttname"><a href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dab5b3793b961949c817c7c0d99c05dad7">EAST</a></div><div class="ttdeci">@ EAST</div><div class="ttdef"><b>Definition</b> atlas.c:57</div></div>
+<div class="ttc" id="auser_2apps_2shell_2platform_2atlas_8c_html_a16af7b253440dadd46a80a4b9fddba4dad0611de6f28d4a9c9eac959f5344698e"><div class="ttname"><a href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dad0611de6f28d4a9c9eac959f5344698e">NORTH</a></div><div class="ttdeci">@ NORTH</div><div class="ttdef"><b>Definition</b> atlas.c:55</div></div>
+<div class="ttc" id="auser_2apps_2shell_2platform_2atlas_8c_html_a16af7b253440dadd46a80a4b9fddba4dae9449e8683a8199dad36b07a63b2f523"><div class="ttname"><a href="user_2apps_2shell_2platform_2atlas_8c.html#a16af7b253440dadd46a80a4b9fddba4dae9449e8683a8199dad36b07a63b2f523">WEST</a></div><div class="ttdeci">@ WEST</div><div class="ttdef"><b>Definition</b> atlas.c:58</div></div>
 </div><!-- fragment -->
 </div>
 </div>
-<a id="a61eb63d26b2fa6c2971603ceccffb14b" name="a61eb63d26b2fa6c2971603ceccffb14b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a61eb63d26b2fa6c2971603ceccffb14b">&#9670;&#160;</a></span>start</h2>
+<a id="ac3c764bd1dda516a22361103adf3ac4b" name="ac3c764bd1dda516a22361103adf3ac4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac3c764bd1dda516a22361103adf3ac4b">&#9670;&#160;</a></span>[struct]</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">uint32_t start</td>
+          <td class="memname">const struct  { ... }  ranges[]</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<b>Initial value:</b><div class="fragment"><div class="line">= {</div>
+<div class="line">    {0x0020, 0x007E}, </div>
+<div class="line">    {0x00A0, 0x00FF}, </div>
+<div class="line">    {0x2190, 0x21FF}, </div>
+<div class="line">    {0x2500, 0x257F}, </div>
+<div class="line">    {0x2580, 0x259F}, </div>
+<div class="line">}</div>
+</div><!-- fragment -->
+</div>
+</div>
+<a id="af6812689483eb1b9e326e220eb70dcde" name="af6812689483eb1b9e326e220eb70dcde"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af6812689483eb1b9e326e220eb70dcde">&#9670;&#160;</a></span>round</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> round</td>
         </tr>
       </table>
 </div><div class="memdoc">

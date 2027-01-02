@@ -91,16 +91,15 @@ Include dependency graph for input.c:</div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a1275dcd3edeefb46d90f6a8365409c66" id="r_a1275dcd3edeefb46d90f6a8365409c66"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="input_8c.html#a1275dcd3edeefb46d90f6a8365409c66">decode</a> (int kind, wint_t ch, <a class="el" href="structspz__event__t.html">spz_event_t</a> *out)</td></tr>
+<tr class="memitem:a1275dcd3edeefb46d90f6a8365409c66" id="r_a1275dcd3edeefb46d90f6a8365409c66"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="input_8c.html#a1275dcd3edeefb46d90f6a8365409c66">decode</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="lexer_8c.html#a476da7118b363d0541325730915f6d61">kind</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">wint_t</a> ch, <a class="el" href="structspz__event__t.html">spz_event_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out</a>)</td></tr>
 <tr class="memdesc:a1275dcd3edeefb46d90f6a8365409c66"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convert a raw <code>wget_wch</code> result into an event.  <br /></td></tr>
 <tr class="separator:a1275dcd3edeefb46d90f6a8365409c66"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0fd9874e6d543d1cb85219529623abe8" id="r_a0fd9874e6d543d1cb85219529623abe8"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="input_8c.html#a0fd9874e6d543d1cb85219529623abe8">spz_poll</a> (WINDOW *focus, <a class="el" href="structspz__event__t.html">spz_event_t</a> *out)</td></tr>
+<tr class="memitem:a0fd9874e6d543d1cb85219529623abe8" id="r_a0fd9874e6d543d1cb85219529623abe8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="input_8c.html#a0fd9874e6d543d1cb85219529623abe8">spz_poll</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">WINDOW</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">focus</a>, <a class="el" href="structspz__event__t.html">spz_event_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out</a>)</td></tr>
 <tr class="memdesc:a0fd9874e6d543d1cb85219529623abe8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Block on <code>focus</code> until one event is decoded.  <br /></td></tr>
 <tr class="separator:a0fd9874e6d543d1cb85219529623abe8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Decode one ncurses key event into a high-level <a class="el" href="structspz__event__t.html">spz_event_t</a>. </p>
-<p>The translation table is the single source of truth so callers stop sprinkling case <code>KEY_LEFT/<code>'\n</code> '/etc</code>. across their input loops. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
 <a id="a1275dcd3edeefb46d90f6a8365409c66" name="a1275dcd3edeefb46d90f6a8365409c66"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1275dcd3edeefb46d90f6a8365409c66">&#9670;&#160;</a></span>decode()</h2>
@@ -112,15 +111,15 @@ Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int decode </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> decode </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>kind</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">wint_t&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">wint_t</a>&#160;</td>
           <td class="paramname"><em>ch</em>, </td>
         </tr>
         <tr>
@@ -143,15 +142,6 @@ Functions</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Convert a raw <code>wget_wch</code> result into an event. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">kind</td><td><code>wget_wch</code> return code (<code>OK</code> or <code>KEY_CODE_YES</code>). </td></tr>
-    <tr><td class="paramname">ch</td><td>Decoded codepoint (printable / control) or <code>KEY_*</code> code. </td></tr>
-    <tr><td class="paramname">out</td><td>Out: filled event. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>1 on event filled, 0 if nothing actionable. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -167,9 +157,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int spz_poll </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> spz_poll </td>
           <td>(</td>
-          <td class="paramtype">WINDOW *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">WINDOW</a> *&#160;</td>
           <td class="paramname"><em>focus</em>, </td>
         </tr>
         <tr>

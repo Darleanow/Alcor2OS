@@ -1,15 +1,13 @@
 <map id="gr_basename" name="gr_basename">
-<area shape="rect" id="Node000001" title="Return the filename component of path (the part after the last &#39;/&#39; )." alt="" coords="479,55,589,80"/>
-<area shape="rect" id="Node000002" href="$grendizer_8c.html#a4d249c789c4f5a7161db904ba8844fe5" title="Return the filename component of path (after the last &#39;/&#39;)." alt="" coords="313,29,431,55"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="465,59,430,54,431,48,465,54"/>
-<area shape="rect" id="Node000009" href="$cp_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="345,79,399,104"/>
-<area shape="poly" id="edge6_Node000001_Node000009" title=" " alt="" coords="465,80,400,90,399,85,464,75"/>
-<area shape="rect" id="Node000003" href="$grendizer_8c.html#a7d6ef8a050fe5a3a15a0b94a05ea96b8" title="Resolve the display program name for a gr_app." alt="" coords="153,5,263,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,34,262,29,263,23,300,29"/>
-<area shape="rect" id="Node000005" href="$grendizer_8c.html#a8dc5a5bb6f608ade07c04cc6d3028ac5" title="Resolve the display program name from spec and argv0." alt="" coords="151,55,265,80"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="300,56,266,61,265,56,300,50"/>
-<area shape="rect" id="Node000004" href="$grendizer_8c.html#a7f04d2a8ddb69baa1d282de4c9d8ff0e" title="Dispatch main arguments through the subcommand tree." alt="" coords="5,5,103,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="140,21,103,21,103,15,140,15"/>
-<area shape="rect" id="Node000006" href="$grendizer_8c.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse command&#45;line arguments according to spec." alt="" coords="15,55,93,80"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="137,70,93,70,93,65,137,65"/>
+<area shape="rect" id="Node000001" title="The part of path after the last &#39;/&#39;, without a copy." alt="" coords="397,56,508,81"/>
+<area shape="rect" id="Node000002" href="$grendizer_8c.html#a0f7e226def1e32e66675ffd44df70a53" title="name if it is set, else the one of argv0." alt="" coords="235,31,349,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="383,60,349,55,350,50,384,55"/>
+<area shape="rect" id="Node000006" href="$cp_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="265,80,319,105"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="384,82,320,91,319,86,383,76"/>
+<area shape="rect" id="Node000003" href="$grendizer_8c.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse the options of argv and gather the other arguments." alt="" coords="108,31,187,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="221,46,187,46,187,41,221,41"/>
+<area shape="rect" id="Node000004" href="$fleed_2src_2main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627" title="Parse the file argument and run one editing session." alt="" coords="5,5,60,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="94,34,60,27,61,21,95,29"/>
+<area shape="rect" id="Node000005" href="$user_2apps_2vega_2main_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,55,60,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="95,57,61,64,60,59,94,52"/>
 </map>

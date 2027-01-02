@@ -79,53 +79,47 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>ELF64 executable loader: validation, PT_LOAD mapping, file or memory copy, user entry.  
+<p>Reads the headers of ELF64 executables.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;<a class="el" href="console_8h_source.html">alcor2/drivers/console.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;<a class="el" href="errno_8h_source.html">alcor2/errno.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="vfs_8h_source.html">alcor2/fs/vfs.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="kstdlib_8h_source.html">alcor2/kstdlib.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="heap_8h_source.html">alcor2/mm/heap.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="memory__layout_8h_source.html">alcor2/mm/memory_layout.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="pmm_8h_source.html">alcor2/mm/pmm.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="vmm_8h_source.html">alcor2/mm/vmm.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="elf_8h_source.html">alcor2/proc/elf.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for elf.c:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c__incl.svg" width="100%" height="547"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c__incl.svg" width="100%" height="492"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ad4b57f2c151d810ce6cb1cb4f64eb099" id="r_ad4b57f2c151d810ce6cb1cb4f64eb099"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#ad4b57f2c151d810ce6cb1cb4f64eb099">elf_info_init</a> (const Elf64_Ehdr *ehdr, <a class="el" href="structelf__info__t.html">elf_info_t</a> *info)</td></tr>
-<tr class="separator:ad4b57f2c151d810ce6cb1cb4f64eb099"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab9ec509c77bdfedfe64da0e0977797ce" id="r_ab9ec509c77bdfedfe64da0e0977797ce"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#ab9ec509c77bdfedfe64da0e0977797ce">elf_info_track_segment</a> (const Elf64_Ehdr *ehdr, const Elf64_Phdr *phdr, <a class="el" href="structelf__info__t.html">elf_info_t</a> *info)</td></tr>
-<tr class="separator:ab9ec509c77bdfedfe64da0e0977797ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac1396569a9a8edc3e72a606e32adfe98" id="r_ac1396569a9a8edc3e72a606e32adfe98"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#ac1396569a9a8edc3e72a606e32adfe98">elf_map_segment_pages</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> vaddr, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> memsz)</td></tr>
-<tr class="separator:ac1396569a9a8edc3e72a606e32adfe98"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad6a2ec668bb3290e664ab1a581e8eaac" id="r_ad6a2ec668bb3290e664ab1a581e8eaac"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#ad6a2ec668bb3290e664ab1a581e8eaac">elf_copy_to_mapped</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> dst_vaddr, const <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *src, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> size)</td></tr>
-<tr class="separator:ad6a2ec668bb3290e664ab1a581e8eaac"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa96bf6caa2146da9ef5e8b118c3be087" id="r_aa96bf6caa2146da9ef5e8b118c3be087"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#aa96bf6caa2146da9ef5e8b118c3be087">elf_validate</a> (const Elf64_Ehdr *ehdr)</td></tr>
-<tr class="memdesc:aa96bf6caa2146da9ef5e8b118c3be087"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate ELF64 header.  <br /></td></tr>
-<tr class="separator:aa96bf6caa2146da9ef5e8b118c3be087"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a32d95081601786965b46c48021ed9d6f" id="r_a32d95081601786965b46c48021ed9d6f"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#a32d95081601786965b46c48021ed9d6f">elf_load</a> (const void *data, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> size, <a class="el" href="structelf__info__t.html">elf_info_t</a> *info)</td></tr>
-<tr class="memdesc:a32d95081601786965b46c48021ed9d6f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load an ELF64 executable into memory.  <br /></td></tr>
-<tr class="separator:a32d95081601786965b46c48021ed9d6f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acd33dedb3a389175dc7d4e4acc38dfd0" id="r_acd33dedb3a389175dc7d4e4acc38dfd0"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#acd33dedb3a389175dc7d4e4acc38dfd0">elf_load_fd</a> (<a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> fd, <a class="el" href="structelf__info__t.html">elf_info_t</a> *info, <a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a> **image_out)</td></tr>
-<tr class="memdesc:acd33dedb3a389175dc7d4e4acc38dfd0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Prepare an ELF image for demand-paged loading from a file descriptor.  <br /></td></tr>
-<tr class="separator:acd33dedb3a389175dc7d4e4acc38dfd0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae4ce78ec5b35004f0846872f378de77c" id="r_ae4ce78ec5b35004f0846872f378de77c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#ae4ce78ec5b35004f0846872f378de77c">elf_image_retain</a> (<a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a> *image)</td></tr>
-<tr class="memdesc:ae4ce78ec5b35004f0846872f378de77c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Retain or release executable backing metadata.  <br /></td></tr>
+<tr class="memitem:a353ee81805afee43edefd63cb19aad59" id="r_a353ee81805afee43edefd63cb19aad59"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#a353ee81805afee43edefd63cb19aad59">is_supported</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">Elf64_Ehdr</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ehdr</a>)</td></tr>
+<tr class="separator:a353ee81805afee43edefd63cb19aad59"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae2f53ebeb7a7366da47da2235b4d0121" id="r_ae2f53ebeb7a7366da47da2235b4d0121"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#ae2f53ebeb7a7366da47da2235b4d0121">is_valid_segment</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">Elf64_Phdr</a> *phdr, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> file_size)</td></tr>
+<tr class="memdesc:ae2f53ebeb7a7366da47da2235b4d0121"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a segment fits in the file and below the stack.  <br /></td></tr>
+<tr class="separator:ae2f53ebeb7a7366da47da2235b4d0121"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0555cbcafc5cce1acd12d50a6e149f1c" id="r_a0555cbcafc5cce1acd12d50a6e149f1c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#a0555cbcafc5cce1acd12d50a6e149f1c">add_segments</a> (<a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">image</a>, <a class="el" href="structelf__info__t.html">elf_info_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">info</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">Elf64_Ehdr</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ehdr</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">Elf64_Phdr</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">phdrs</a>)</td></tr>
+<tr class="separator:a0555cbcafc5cce1acd12d50a6e149f1c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aceec76d2493084c6b48842407737e699" id="r_aceec76d2493084c6b48842407737e699"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#aceec76d2493084c6b48842407737e699">read_exactly</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="vfs_8h.html#a67140395a336d69db44770e99b6b9d22">vfs_file_ref_t</a> *file, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> size, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> offset)</td></tr>
+<tr class="separator:aceec76d2493084c6b48842407737e699"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a23a660af4af146d3295d2c963d0a2d16" id="r_a23a660af4af146d3295d2c963d0a2d16"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#a23a660af4af146d3295d2c963d0a2d16">read_headers</a> (<a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">image</a>, <a class="el" href="structelf__info__t.html">elf_info_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">info</a>)</td></tr>
+<tr class="separator:a23a660af4af146d3295d2c963d0a2d16"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a739e4d9510584d6ab91a42d22e7940ce" id="r_a739e4d9510584d6ab91a42d22e7940ce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#a739e4d9510584d6ab91a42d22e7940ce">elf_load</a> (<a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> fd, <a class="el" href="structelf__info__t.html">elf_info_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">info</a>, <a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a> **<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">image_out</a>)</td></tr>
+<tr class="memdesc:a739e4d9510584d6ab91a42d22e7940ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check the executable open as <code>fd</code> and read its segments.  <br /></td></tr>
+<tr class="separator:a739e4d9510584d6ab91a42d22e7940ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae4ce78ec5b35004f0846872f378de77c" id="r_ae4ce78ec5b35004f0846872f378de77c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#ae4ce78ec5b35004f0846872f378de77c">elf_image_retain</a> (<a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">image</a>)</td></tr>
 <tr class="separator:ae4ce78ec5b35004f0846872f378de77c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abc341e4c16cec5c8373c8be698b98528" id="r_abc341e4c16cec5c8373c8be698b98528"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#abc341e4c16cec5c8373c8be698b98528">elf_image_release</a> (<a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a> *image)</td></tr>
+<tr class="memitem:abc341e4c16cec5c8373c8be698b98528" id="r_abc341e4c16cec5c8373c8be698b98528"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html#abc341e4c16cec5c8373c8be698b98528">elf_image_release</a> (<a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">image</a>)</td></tr>
 <tr class="separator:abc341e4c16cec5c8373c8be698b98528"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>ELF64 executable loader: validation, PT_LOAD mapping, file or memory copy, user entry. </p>
-<p>Uses <code>vmm_map_range_alloc</code> for anonymous page runs and <code>vfs_read</code> for <code>elf_load_fd</code> (no kernel buffer sized to the whole file). </p>
+<div class="textblock"><p>Reads the headers of ELF64 executables. </p>
+<p>The content stays in the file: <a class="el" href="proc_8c.html" title="Life of a process: clone, exit, waitpid.">proc.c</a> loads each page at its first access. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
-<a id="ad6a2ec668bb3290e664ab1a581e8eaac" name="ad6a2ec668bb3290e664ab1a581e8eaac"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad6a2ec668bb3290e664ab1a581e8eaac">&#9670;&#160;</a></span>elf_copy_to_mapped()</h2>
+<a id="a0555cbcafc5cce1acd12d50a6e149f1c" name="a0555cbcafc5cce1acd12d50a6e149f1c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0555cbcafc5cce1acd12d50a6e149f1c">&#9670;&#160;</a></span>add_segments()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -134,22 +128,28 @@ Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void elf_copy_to_mapped </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> add_segments </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>dst_vaddr</em>, </td>
+          <td class="paramtype"><a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a> *&#160;</td>
+          <td class="paramname"><em>image</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *&#160;</td>
-          <td class="paramname"><em>src</em>, </td>
+          <td class="paramtype"><a class="el" href="structelf__info__t.html">elf_info_t</a> *&#160;</td>
+          <td class="paramname"><em>info</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>size</em>&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">Elf64_Ehdr</a> *&#160;</td>
+          <td class="paramname"><em>ehdr</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">Elf64_Phdr</a> *&#160;</td>
+          <td class="paramname"><em>phdrs</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -166,12 +166,12 @@ Functions</h2></td></tr>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_ad6a2ec668bb3290e664ab1a581e8eaac_cgraph.svg" width="100%" height="477"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="elf_8c_a0555cbcafc5cce1acd12d50a6e149f1c_cgraph.svg" width="312" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_ad6a2ec668bb3290e664ab1a581e8eaac_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="elf_8c_a0555cbcafc5cce1acd12d50a6e149f1c_icgraph.svg" width="570" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -183,7 +183,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void elf_image_release </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> elf_image_release </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a> *&#160;</td>
           <td class="paramname"><em>image</em></td><td>)</td>
@@ -194,12 +194,12 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_abc341e4c16cec5c8373c8be698b98528_cgraph.svg" width="100%" height="438"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_abc341e4c16cec5c8373c8be698b98528_cgraph.svg" width="100%" height="465"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_abc341e4c16cec5c8373c8be698b98528_icgraph.svg" width="100%" height="477"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_abc341e4c16cec5c8373c8be698b98528_icgraph.svg" width="100%" height="439"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -211,7 +211,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void elf_image_retain </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> elf_image_retain </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a> *&#160;</td>
           <td class="paramname"><em>image</em></td><td>)</td>
@@ -219,8 +219,6 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Retain or release executable backing metadata. </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -229,160 +227,14 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="ad4b57f2c151d810ce6cb1cb4f64eb099" name="ad4b57f2c151d810ce6cb1cb4f64eb099"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad4b57f2c151d810ce6cb1cb4f64eb099">&#9670;&#160;</a></span>elf_info_init()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void elf_info_init </td>
-          <td>(</td>
-          <td class="paramtype">const Elf64_Ehdr *&#160;</td>
-          <td class="paramname"><em>ehdr</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structelf__info__t.html">elf_info_t</a> *&#160;</td>
-          <td class="paramname"><em>info</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_ad4b57f2c151d810ce6cb1cb4f64eb099_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="ab9ec509c77bdfedfe64da0e0977797ce" name="ab9ec509c77bdfedfe64da0e0977797ce"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab9ec509c77bdfedfe64da0e0977797ce">&#9670;&#160;</a></span>elf_info_track_segment()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void elf_info_track_segment </td>
-          <td>(</td>
-          <td class="paramtype">const Elf64_Ehdr *&#160;</td>
-          <td class="paramname"><em>ehdr</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const Elf64_Phdr *&#160;</td>
-          <td class="paramname"><em>phdr</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structelf__info__t.html">elf_info_t</a> *&#160;</td>
-          <td class="paramname"><em>info</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_ab9ec509c77bdfedfe64da0e0977797ce_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a32d95081601786965b46c48021ed9d6f" name="a32d95081601786965b46c48021ed9d6f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a32d95081601786965b46c48021ed9d6f">&#9670;&#160;</a></span>elf_load()</h2>
+<a id="a739e4d9510584d6ab91a42d22e7940ce" name="a739e4d9510584d6ab91a42d22e7940ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a739e4d9510584d6ab91a42d22e7940ce">&#9670;&#160;</a></span>elf_load()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int elf_load </td>
-          <td>(</td>
-          <td class="paramtype">const void *&#160;</td>
-          <td class="paramname"><em>data</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>size</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="structelf__info__t.html">elf_info_t</a> *&#160;</td>
-          <td class="paramname"><em>info</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Load an ELF64 executable into memory. </p>
-<p>Load an ELF64 executable into user memory.</p>
-<p>Validates the ELF header, iterates through program headers, allocates and maps physical pages for PT_LOAD segments, copies segment data, and fills the <a class="el" href="structelf__info__t.html" title="Loaded ELF information.">elf_info_t</a> structure with entry point and memory range.</p>
-<p>Must be called while in the target address space.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">data</td><td>Pointer to ELF file data. </td></tr>
-    <tr><td class="paramname">size</td><td>Size of ELF file in bytes. </td></tr>
-    <tr><td class="paramname">info</td><td>Output structure for entry point and memory range. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on failure. </dd></dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_a32d95081601786965b46c48021ed9d6f_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_a32d95081601786965b46c48021ed9d6f_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="acd33dedb3a389175dc7d4e4acc38dfd0" name="acd33dedb3a389175dc7d4e4acc38dfd0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acd33dedb3a389175dc7d4e4acc38dfd0">&#9670;&#160;</a></span>elf_load_fd()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int elf_load_fd </td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> elf_load </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td>
           <td class="paramname"><em>fd</em>, </td>
@@ -407,33 +259,24 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Prepare an ELF image for demand-paged loading from a file descriptor. </p>
-<p>Load an ELF64 executable streaming directly from a file descriptor.</p>
-<p>Reads and validates the ELF and program headers, then retains the backing file and records PT_LOAD metadata. Segment pages are populated on faults.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">fd</td><td>Open VFS file descriptor. </td></tr>
-    <tr><td class="paramname">info</td><td>Output structure for entry point and memory range. </td></tr>
-    <tr><td class="paramname">image_out</td><td>Receives the retained lazy-image metadata. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on failure. </dd></dl>
+<p>Check the executable open as <code>fd</code> and read its segments. </p>
+<p>Maps nothing. The image keeps the file open until its last <a class="el" href="elf_8c.html#abc341e4c16cec5c8373c8be698b98528">elf_image_release</a>.</p>
+<dl class="section return"><dt>Returns</dt><dd>0, <code>-ENOEXEC</code> if the file cannot run, or another negative errno. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_acd33dedb3a389175dc7d4e4acc38dfd0_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_a739e4d9510584d6ab91a42d22e7940ce_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_acd33dedb3a389175dc7d4e4acc38dfd0_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="elf_8c_a739e4d9510584d6ab91a42d22e7940ce_icgraph.svg" width="547" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="ac1396569a9a8edc3e72a606e32adfe98" name="ac1396569a9a8edc3e72a606e32adfe98"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac1396569a9a8edc3e72a606e32adfe98">&#9670;&#160;</a></span>elf_map_segment_pages()</h2>
+<a id="a353ee81805afee43edefd63cb19aad59" name="a353ee81805afee43edefd63cb19aad59"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a353ee81805afee43edefd63cb19aad59">&#9670;&#160;</a></span>is_supported()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -442,16 +285,102 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int elf_map_segment_pages </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> is_supported </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>vaddr</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">Elf64_Ehdr</a> *&#160;</td>
+          <td class="paramname"><em>ehdr</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="elf_8c_a353ee81805afee43edefd63cb19aad59_icgraph.svg" width="558" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ae2f53ebeb7a7366da47da2235b4d0121" name="ae2f53ebeb7a7366da47da2235b4d0121"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae2f53ebeb7a7366da47da2235b4d0121">&#9670;&#160;</a></span>is_valid_segment()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> is_valid_segment </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">Elf64_Phdr</a> *&#160;</td>
+          <td class="paramname"><em>phdr</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>memsz</em>&#160;</td>
+          <td class="paramname"><em>file_size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether a segment fits in the file and below the stack. </p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="elf_8c_ae2f53ebeb7a7366da47da2235b4d0121_icgraph.svg" width="594" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aceec76d2493084c6b48842407737e699" name="aceec76d2493084c6b48842407737e699"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aceec76d2493084c6b48842407737e699">&#9670;&#160;</a></span>read_exactly()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> read_exactly </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="vfs_8h.html#a67140395a336d69db44770e99b6b9d22">vfs_file_ref_t</a> *&#160;</td>
+          <td class="paramname"><em>file</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
+          <td class="paramname"><em>buf</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>size</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>offset</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -468,51 +397,58 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_ac1396569a9a8edc3e72a606e32adfe98_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="elf_8c_aceec76d2493084c6b48842407737e699_cgraph.svg" width="499" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_ac1396569a9a8edc3e72a606e32adfe98_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="elf_8c_aceec76d2493084c6b48842407737e699_icgraph.svg" width="559" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="aa96bf6caa2146da9ef5e8b118c3be087" name="aa96bf6caa2146da9ef5e8b118c3be087"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa96bf6caa2146da9ef5e8b118c3be087">&#9670;&#160;</a></span>elf_validate()</h2>
+<a id="a23a660af4af146d3295d2c963d0a2d16" name="a23a660af4af146d3295d2c963d0a2d16"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a23a660af4af146d3295d2c963d0a2d16">&#9670;&#160;</a></span>read_headers()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool elf_validate </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> read_headers </td>
           <td>(</td>
-          <td class="paramtype">const Elf64_Ehdr *&#160;</td>
-          <td class="paramname"><em>ehdr</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a> *&#160;</td>
+          <td class="paramname"><em>image</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="structelf__info__t.html">elf_info_t</a> *&#160;</td>
+          <td class="paramname"><em>info</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
-
-<p>Validate ELF64 header. </p>
-<p>Validate an ELF64 header.</p>
-<p>Checks ELF magic number, class (64-bit), endianness (little-endian), file type (executable or dynamic), and machine architecture (x86_64).</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">ehdr</td><td>Pointer to ELF header. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>true if valid, false otherwise. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_aa96bf6caa2146da9ef5e8b118c3be087_cgraph.svg" width="100%" height="440"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_a23a660af4af146d3295d2c963d0a2d16_cgraph.svg" width="100%" height="590"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="elf_8c_aa96bf6caa2146da9ef5e8b118c3be087_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="elf_8c_a23a660af4af146d3295d2c963d0a2d16_icgraph.svg" width="539" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

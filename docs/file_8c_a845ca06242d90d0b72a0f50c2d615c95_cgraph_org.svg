@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="blockmap_8c.html#a1edf31213aa3aa87731e42641099f46d" target="_top" xlink:title="Resolve a file&#45;relative block index to an on&#45;disk block number.">
+<g id="a_Node000002"><a xlink:href="blockmap_8c.html#a1edf31213aa3aa87731e42641099f46d" target="_top" xlink:title="Resolve a file&#45;block index into its on&#45;disk block number.">
 <polygon fill="white" stroke="#666666" points="231,-74 140,-74 140,-55 231,-55 231,-74"/>
 <text text-anchor="middle" x="185.5" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">get_block_num</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" target="_top" xlink:title="Free previously allocated memory.">
+<g id="a_Node000005"><a xlink:href="heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" target="_top" xlink:title="Free memory.">
 <polygon fill="#fff0f0" stroke="red" points="473,-93 431,-93 431,-74 473,-74 473,-93"/>
 <text text-anchor="middle" x="452" y="-81" font-family="Helvetica,sans-Serif" font-size="10.00">kfree</text>
 </a>
@@ -89,37 +89,37 @@
 </a>
 </g>
 </g>
-<!-- Node19 -->
-<g id="Node000019" class="node">
-<title>Node19</title>
-<g id="a_Node000019"><a xlink:href="heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" target="_top" xlink:title="Allocate memory from kernel heap.">
+<!-- Node21 -->
+<g id="Node000021" class="node">
+<title>Node21</title>
+<g id="a_Node000021"><a xlink:href="heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" target="_top" xlink:title="Allocate memory.">
 <polygon fill="#fff0f0" stroke="red" points="480,-56 424,-56 424,-37 480,-37 480,-56"/>
 <text text-anchor="middle" x="452" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">kmalloc</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node19 -->
-<g id="edge5_Node000004_Node000019" class="edge">
-<title>Node4&#45;&gt;Node19</title>
-<g id="a_edge5_Node000004_Node000019"><a xlink:title=" ">
+<!-- Node4&#45;&gt;Node21 -->
+<g id="edge5_Node000004_Node000021" class="edge">
+<title>Node4&#45;&gt;Node21</title>
+<g id="a_edge5_Node000004_Node000021"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M371.02,-46.5C385.19,-46.5 400.32,-46.5 413.56,-46.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="413.72,-50 423.71,-46.5 413.71,-43 413.72,-50"/>
 </a>
 </g>
 </g>
-<!-- Node35 -->
-<g id="Node000035" class="node">
-<title>Node35</title>
-<g id="a_Node000035"><a xlink:href="super_8c.html#a0af99b5a1720e9044d8a83f3cbe66d97" target="_top" xlink:title="Read one filesystem block (vol&#45;relative) into buf.">
+<!-- Node38 -->
+<g id="Node000038" class="node">
+<title>Node38</title>
+<g id="a_Node000038"><a xlink:href="super_8c.html#a0af99b5a1720e9044d8a83f3cbe66d97" target="_top" xlink:title="Read one filesystem block (vol&#45;relative) into buf.">
 <polygon fill="#fff0f0" stroke="red" points="497,-19 407,-19 407,0 497,0 497,-19"/>
 <text text-anchor="middle" x="452" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">vol_read_block</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node35 -->
-<g id="edge6_Node000004_Node000035" class="edge">
-<title>Node4&#45;&gt;Node35</title>
-<g id="a_edge6_Node000004_Node000035"><a xlink:title=" ">
+<!-- Node4&#45;&gt;Node38 -->
+<g id="edge6_Node000004_Node000038" class="edge">
+<title>Node4&#45;&gt;Node38</title>
+<g id="a_edge6_Node000004_Node000038"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M353.74,-36.97C369.96,-32.39 389.61,-26.84 406.99,-21.93"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="408.25,-25.21 416.92,-19.12 406.35,-18.47 408.25,-25.21"/>
 </a>

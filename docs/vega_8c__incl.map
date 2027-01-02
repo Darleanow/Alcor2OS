@@ -1,22 +1,29 @@
 <map id="user/sdk/vega/vega.c" name="user/sdk/vega/vega.c">
-<area shape="rect" id="Node000001" title="vega top&#45;level: host registration + lex → parse → execute → free." alt="" coords="221,5,381,31"/>
-<area shape="rect" id="Node000002" href="$ast_8h.html" title="vega abstract syntax tree node types and constructors." alt="" coords="56,152,146,177"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="221,27,160,34,98,45,46,60,26,70,14,80,9,89,8,97,18,114,38,130,62,144,59,149,35,135,14,118,3,98,4,88,10,77,23,65,44,55,97,40,159,29,220,22"/>
-<area shape="rect" id="Node000003" href="$host_8h.html" title="libvega embedding interface." alt="" coords="353,152,452,177"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="311,30,389,139,384,142,307,33"/>
-<area shape="rect" id="Node000006" href="$exec_8h.html" title="vega AST executor." alt="" coords="24,79,178,104"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="270,33,148,76,146,71,268,28"/>
-<area shape="rect" id="Node000007" href="$internal_2host_8h.html" title="libvega&#45;internal access to the registered host ops. Do not include from outside libvega — use &lt;vega/h..." alt="" coords="384,79,536,104"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="328,28,422,71,420,75,325,33"/>
-<area shape="rect" id="Node000008" href="$parse_8h.html" title="vega parser entry point." alt="" coords="202,79,309,104"/>
-<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="296,32,273,69,268,66,291,30"/>
-<area shape="rect" id="Node000009" href="$vega_8h.html" title="vega — Alcor2&#39;s shell scripting language. Public entry points." alt="" coords="560,79,663,104"/>
-<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="351,28,549,73,548,78,350,33"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="310,225,393,251"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="396,179,370,216,366,213,392,176"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="417,225,492,251"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="413,176,440,213,436,216,409,179"/>
-<area shape="poly" id="edge6_Node000006_Node000002" title=" " alt="" coords="104,104,104,138,98,138,98,104"/>
-<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="452,106,422,143,418,139,448,103"/>
-<area shape="poly" id="edge10_Node000008_Node000002" title=" " alt="" coords="232,106,140,149,138,144,230,102"/>
+<area shape="rect" id="Node000001" title="Entry points of the library." alt="" coords="377,5,537,31"/>
+<area shape="rect" id="Node000002" title=" " alt="" coords="5,79,80,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="378,33,249,53,94,81,93,76,248,48,378,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="104,79,171,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="403,33,185,81,184,76,401,28"/>
+<area shape="rect" id="Node000004" href="$exec_8h.html" title="Runs the syntax tree." alt="" coords="619,79,773,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="496,28,645,72,643,77,495,33"/>
+<area shape="rect" id="Node000008" href="$expand_8h.html" title="From the words of the source to their values." alt="" coords="371,79,543,104"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="460,31,460,65,455,65,455,31"/>
+<area shape="rect" id="Node000009" href="$internal_2host_8h.html" title="What the files of the runtime share." alt="" coords="195,79,347,104"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="428,33,315,76,313,71,426,28"/>
+<area shape="rect" id="Node000011" href="$parse_8h.html" title="From the text of a script to its syntax tree." alt="" coords="797,79,904,104"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="521,28,784,75,783,81,520,33"/>
+<area shape="rect" id="Node000012" href="$vega_8h.html" title="vega, the script language of Alcor2. See user/sdk/vega/README.md." alt="" coords="513,152,615,177"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="493,29,528,47,545,61,558,77,569,108,570,138,565,139,564,109,554,80,541,65,525,52,491,33"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="640,152,715,177"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="695,105,686,140,681,138,690,104"/>
+<area shape="rect" id="Node000006" href="$ast_8h.html" title="Syntax tree of a script." alt="" coords="739,152,829,177"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="712,102,761,141,757,145,708,106"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="632,225,715,251"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="768,180,705,220,702,215,765,175"/>
+<area shape="rect" id="Node000010" href="$host_8h.html" title="What a program that runs vega scripts provides." alt="" coords="313,152,412,177"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="287,102,339,141,335,146,284,106"/>
+<area shape="poly" id="edge10_Node000010_Node000007" title=" " alt="" coords="413,175,619,222,618,227,412,180"/>
+<area shape="poly" id="edge13_Node000011_Node000006" title=" " alt="" coords="842,106,806,144,802,140,838,103"/>
+<area shape="poly" id="edge12_Node000011_Node000007" title=" " alt="" coords="856,104,857,140,853,160,843,179,819,202,790,218,759,228,729,235,728,230,757,223,788,213,816,197,839,176,848,159,852,140,850,105"/>
+<area shape="poly" id="edge15_Node000012_Node000007" title=" " alt="" coords="583,175,645,215,642,220,580,180"/>
 </map>

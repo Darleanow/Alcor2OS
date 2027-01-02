@@ -76,7 +76,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Loaded ELF information.  
+<p>What the startup of a program needs to know about its file.  
  <a href="structelf__info__t.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="elf_8h_source.html">elf.h</a>&gt;</code></p>
@@ -85,35 +85,16 @@ $(function() {
 Public Attributes</h2></td></tr>
 <tr class="memitem:aa161fa30ec97331b2276030e24312615" id="r_aa161fa30ec97331b2276030e24312615"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structelf__info__t.html#aa161fa30ec97331b2276030e24312615">entry</a></td></tr>
 <tr class="separator:aa161fa30ec97331b2276030e24312615"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1dff2f8043cba89c76548025df6a4bae" id="r_a1dff2f8043cba89c76548025df6a4bae"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structelf__info__t.html#a1dff2f8043cba89c76548025df6a4bae">base</a></td></tr>
-<tr class="separator:a1dff2f8043cba89c76548025df6a4bae"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ace54e702af36dc72625b6d2eca4f8389" id="r_ace54e702af36dc72625b6d2eca4f8389"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structelf__info__t.html#ace54e702af36dc72625b6d2eca4f8389">end</a></td></tr>
 <tr class="separator:ace54e702af36dc72625b6d2eca4f8389"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:af7b58ce16807d9984b42d52e8c8f522d" id="r_af7b58ce16807d9984b42d52e8c8f522d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structelf__info__t.html#af7b58ce16807d9984b42d52e8c8f522d">phdr</a></td></tr>
 <tr class="separator:af7b58ce16807d9984b42d52e8c8f522d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6819a47478e7ba367d333c5006d440df" id="r_a6819a47478e7ba367d333c5006d440df"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structelf__info__t.html#a6819a47478e7ba367d333c5006d440df">phent</a></td></tr>
-<tr class="separator:a6819a47478e7ba367d333c5006d440df"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a4f550f6c004e4cea28d8de001fdcc78d" id="r_a4f550f6c004e4cea28d8de001fdcc78d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structelf__info__t.html#a4f550f6c004e4cea28d8de001fdcc78d">phnum</a></td></tr>
 <tr class="separator:a4f550f6c004e4cea28d8de001fdcc78d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Loaded ELF information. </p>
+<div class="textblock"><p>What the startup of a program needs to know about its file. </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
-<a id="a1dff2f8043cba89c76548025df6a4bae" name="a1dff2f8043cba89c76548025df6a4bae"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1dff2f8043cba89c76548025df6a4bae">&#9670;&#160;</a></span>base</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> elf_info_t::base</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Load base address. </p>
-
-</div>
-</div>
 <a id="ace54e702af36dc72625b6d2eca4f8389" name="ace54e702af36dc72625b6d2eca4f8389"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ace54e702af36dc72625b6d2eca4f8389">&#9670;&#160;</a></span>end</h2>
 
@@ -125,7 +106,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>End of loaded segments. </p>
+<p>End of the highest segment. </p>
 
 </div>
 </div>
@@ -155,22 +136,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Virtual address of program header table (for AT_PHDR). </p>
-
-</div>
-</div>
-<a id="a6819a47478e7ba367d333c5006d440df" name="a6819a47478e7ba367d333c5006d440df"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6819a47478e7ba367d333c5006d440df">&#9670;&#160;</a></span>phent</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a> elf_info_t::phent</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Size of one program header entry (for AT_PHENT). </p>
+<p>Address of the program headers (AT_PHDR), 0 if not mapped. </p>
 
 </div>
 </div>
@@ -185,7 +151,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Number of program header entries (for AT_PHNUM). </p>
+<p>Number of program headers (AT_PHNUM). </p>
 
 </div>
 </div>

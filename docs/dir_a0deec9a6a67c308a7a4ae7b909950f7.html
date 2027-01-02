@@ -85,7 +85,7 @@ Directory dependency graph for fb_console:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="files" name="files"></a>
 Files</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ansi_8c.html">ansi.c</a></td></tr>
-<tr class="memdesc:ansi_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">ANSI/CSI escape parser, UTF-8 decoder, and SGR/colour resolution for the framebuffer console. <br /></td></tr>
+<tr class="memdesc:ansi_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Escape sequences and UTF-8: turns the bytes into characters. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="api_8c.html">api.c</a></td></tr>
 <tr class="memdesc:api_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runtime framebuffer text console with UTF-8 and ANSI/CSI support. <br /></td></tr>
@@ -94,37 +94,34 @@ Files</h2></td></tr>
 <tr class="memdesc:src_2kernel_2drivers_2fb__console_2atlas_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Glyph atlas lookup + meta validation. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="atlas__install_8c.html">atlas_install.c</a></td></tr>
-<tr class="memdesc:atlas__install_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Userspace atlas submission pipeline for the framebuffer console. <br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="caret_8c.html">caret.c</a></td></tr>
-<tr class="memdesc:caret_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Text caret (blinking block cursor) tracker for the framebuffer console. <br /></td></tr>
+<tr class="memdesc:atlas__install_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Installs the glyph atlas that the shell gives. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cell_8c.html">cell.c</a></td></tr>
-<tr class="memdesc:cell_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell-to-pixel rendering for the framebuffer console. <br /></td></tr>
+<tr class="memdesc:cell_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws a cell, with the atlas of the shell or the built-in font. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html">csi.c</a></td></tr>
-<tr class="memdesc:csi_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> sequence parser and dispatcher. <br /></td></tr>
+<tr class="memdesc:csi_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> sequences: cursor, erase, scroll and modes. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="flush_8c.html">flush.c</a></td></tr>
-<tr class="memdesc:flush_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dirty-cell flush batch + character emission for the framebuffer console. <br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grid_8c.html">grid.c</a></td></tr>
+<tr class="memdesc:grid_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Content of the terminal: the cells, and the history above them. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><a href="src_2kernel_2drivers_2fb__console_2internal_8h_source.html"><span class="icondoc"></span></a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html">internal.h</a></td></tr>
-<tr class="memdesc:src_2kernel_2drivers_2fb__console_2internal_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shared state, types, and hot-path primitives for the fb_console module split. <br /></td></tr>
+<tr class="memdesc:src_2kernel_2drivers_2fb__console_2internal_8h"><td class="mdescLeft">&#160;</td><td class="mdescRight">State and functions shared by the files of the console. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html">mouse.c</a></td></tr>
-<tr class="memdesc:fb__console_2mouse_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Software mouse cursor overlay for the framebuffer console. <br /></td></tr>
+<tr class="memdesc:fb__console_2mouse_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Arrow of the mouse: white, with a black border to be visible on any background. Where it was, the cells are drawn again. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="palette_8c.html">palette.c</a></td></tr>
 <tr class="memdesc:palette_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Catppuccin Mocha ANSI palette and xterm-256 resolution. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pixel_8c.html">pixel.c</a></td></tr>
-<tr class="memdesc:pixel_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raw framebuffer pixel primitives for the fb_console module. <br /></td></tr>
+<tr class="memdesc:pixel_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Pixels of the framebuffer, at any depth. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="scrollback_8c.html">scrollback.c</a></td></tr>
-<tr class="memdesc:scrollback_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scrollback ring + deferred pixel-scroll for the framebuffer console. <br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="render_8c.html">render.c</a></td></tr>
+<tr class="memdesc:render_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws the cells that differ from what the screen shows. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sgr_8c.html">sgr.c</a></td></tr>
-<tr class="memdesc:sgr_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Select Graphic Rendition (SGR) handling — <code>CSI</code> <code>m</code> parsing. <br /></td></tr>
+<tr class="memdesc:sgr_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">CSI m: colours and attributes of the text. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->

@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" target="_top" xlink:title="Disable hardware interrupts (CLI instruction).">
+<g id="a_Node000002"><a xlink:href="cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" target="_top" xlink:title="Disable hardware interrupts (CLI).">
 <polygon fill="white" stroke="#666666" points="276,-56 149,-56 149,-37 276,-37 276,-56"/>
 <text text-anchor="middle" x="212.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">cpu_disable_interrupts</text>
 </a>
@@ -48,7 +48,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" target="_top" xlink:title="Enable hardware interrupts (STI instruction).">
+<g id="a_Node000003"><a xlink:href="cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" target="_top" xlink:title="Enable hardware interrupts (STI).">
 <polygon fill="white" stroke="#666666" points="275,-19 150,-19 150,0 275,0 275,-19"/>
 <text text-anchor="middle" x="212.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">cpu_enable_interrupts</text>
 </a>

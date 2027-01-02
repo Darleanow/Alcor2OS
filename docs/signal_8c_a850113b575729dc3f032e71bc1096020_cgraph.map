@@ -1,0 +1,11 @@
+<map id="proc_has_signal" name="proc_has_signal">
+<area shape="rect" id="Node000001" title="Whether p must stop waiting for a signal. Drops ignored ones." alt="" coords="5,55,132,80"/>
+<area shape="rect" id="Node000002" href="$signal_8c.html#a08789ee977693f2620184f9b78f4bd21" title="Lowest pending signal that is not blocked, 0 if none." alt="" coords="180,55,277,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="132,65,166,65,166,70,132,70"/>
+<area shape="rect" id="Node000003" href="$signal_8c.html#a0584569a789745168718efcf8e1c8ed8" title="Whether a process ignores a signal that it has no handler for." alt="" coords="325,5,460,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="271,52,336,32,337,37,272,57"/>
+<area shape="rect" id="Node000004" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="343,55,442,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="278,65,330,65,330,70,278,70"/>
+<area shape="rect" id="Node000005" href="$signal_8c.html#a66a3c7cdd5ca64cccccd8058f9346895" title=" " alt="" coords="360,104,425,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="272,77,347,100,346,105,271,83"/>
+</map>

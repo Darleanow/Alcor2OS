@@ -1,56 +1,52 @@
 <map id="kstreq" name="kstreq">
-<area shape="rect" id="Node000001" title="Check if strings are equal." alt="" coords="723,225,785,251"/>
-<area shape="rect" id="Node000002" href="$src_2kernel_2main_8c.html#a4cf57e75983bd297b300249f1e299c40" title="Classify boot modules into initfs entries (the /init overlay) and the shell module (PID 1)...." alt="" coords="152,76,279,101"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="747,212,739,178,725,137,704,97,690,79,673,64,629,36,588,18,549,10,511,9,471,13,428,22,327,45,280,60,241,78,238,73,278,55,326,39,427,17,470,8,511,3,550,5,590,13,631,31,676,60,694,75,708,94,730,135,744,176,752,211"/>
-<area shape="rect" id="Node000003" href="$initfs_8c.html#aa643724cb164df58c6432d3e72345ab2" title="Linear lookup in the registered&#45;file list." alt="" coords="580,151,645,176"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="715,221,637,179,639,174,718,216"/>
-<area shape="rect" id="Node000007" href="$src_2kernel_2main_8c.html#a361b3a2c5772decce68f395a53108323" title="Return true when path ends with suffix (case&#45;sensitive)." alt="" coords="551,75,675,100"/>
-<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="734,215,706,179,673,140,630,102,633,98,677,136,711,175,738,212"/>
-<area shape="rect" id="Node000008" href="$ramfs_8c.html#a4e3acc197dd9bee00d37e6e305106e11" title="Walk path from the ramfs root and return the matching node." alt="" coords="557,424,668,449"/>
-<area shape="poly" id="edge9_Node000001_Node000008" title=" " alt="" coords="738,264,625,425,621,422,734,261"/>
-<area shape="rect" id="Node000019" href="$src_2kernel_2main_8c.html#ab6ec631451acb0eed8e92c147115ea34" title="Strip a trailing .elf extension in&#45;place." alt="" coords="553,225,672,251"/>
-<area shape="poly" id="edge19_Node000001_Node000019" title=" " alt="" coords="709,241,673,241,673,235,709,235"/>
-<area shape="rect" id="Node000020" href="$vfs_8c.html#ac4354fc0bb7f7dff4e927b6b2db330d3" title="Mount source at target using the named filesystem driver." alt="" coords="369,276,460,301"/>
-<area shape="poly" id="edge21_Node000001_Node000020" title=" " alt="" coords="711,255,675,265,559,282,461,289,460,284,559,276,674,259,709,250"/>
-<area shape="rect" id="Node000021" href="$vfs_8c.html#accf204077f65d2cb4cf3098f18100985" title="Register a filesystem driver in the type registry." alt="" coords="553,648,672,673"/>
-<area shape="poly" id="edge24_Node000001_Node000021" title=" " alt="" coords="747,265,621,649,616,647,742,263"/>
-<area shape="rect" id="Node000004" href="$initfs_8c.html#a8f527b0cda5d28c2b882c0bedc0a7e96" title="Open the root directory or a registered file." alt="" coords="373,125,456,151"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="566,160,456,146,456,141,567,155"/>
-<area shape="rect" id="Node000005" href="$initfs_8c.html#a7b313c1adfe6feb8320abb829e59cc91" title="Stat a path. The empty/root path resolves to the directory stub." alt="" coords="377,175,452,200"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="567,172,453,186,452,180,566,166"/>
-<area shape="rect" id="Node000006" href="$initfs_8c.html#a295a2283cd260b2ef62cd7c003afafe3" title="Add a virtual file to initfs." alt="" coords="359,76,471,101"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="574,147,502,115,467,104,468,99,504,110,576,142"/>
-<area shape="poly" id="edge6_Node000006_Node000002" title=" " alt="" coords="345,91,279,91,279,86,345,86"/>
-<area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="550,74,502,66,415,60,327,66,262,79,261,73,326,61,415,54,503,61,551,69"/>
-<area shape="rect" id="Node000009" href="$ramfs_8c.html#a30e0ae82a2105bc9a8b929931029145c" title=" " alt="" coords="368,375,461,400"/>
-<area shape="poly" id="edge10_Node000008_Node000009" title=" " alt="" coords="547,423,461,401,462,396,549,418"/>
-<area shape="rect" id="Node000010" href="$ramfs_8c.html#ad7ed46498570f58ce0f21fc5510b240d" title=" " alt="" coords="371,424,458,449"/>
-<area shape="poly" id="edge11_Node000008_Node000010" title=" " alt="" coords="543,439,458,439,458,434,543,434"/>
-<area shape="rect" id="Node000011" href="$ramfs_8c.html#ae151a871071dfc7c887b13188867feda" title=" " alt="" coords="369,473,460,499"/>
-<area shape="poly" id="edge12_Node000008_Node000011" title=" " alt="" coords="548,455,461,477,459,472,547,450"/>
-<area shape="rect" id="Node000012" href="$ramfs_8c.html#a16797e497ebbdc056e25081a8d7da82b" title=" " alt="" coords="375,523,455,548"/>
-<area shape="poly" id="edge13_Node000008_Node000012" title=" " alt="" coords="587,460,549,488,504,514,456,530,454,525,502,509,546,483,584,456"/>
-<area shape="rect" id="Node000013" href="$ramfs_8c.html#a912ad3d60fbcee6e95526e55291aed97" title=" " alt="" coords="367,572,462,597"/>
-<area shape="poly" id="edge14_Node000008_Node000013" title=" " alt="" coords="599,463,560,513,534,540,504,563,463,580,461,575,501,558,530,536,556,510,594,459"/>
-<area shape="rect" id="Node000014" href="$ramfs_8c.html#a9d21ebf7315f835ae07f5d47014a72d0" title="Register a character device under path inside the ramfs tree." alt="" coords="327,325,503,351"/>
-<area shape="poly" id="edge15_Node000008_Node000014" title=" " alt="" coords="583,418,546,391,502,366,468,353,470,348,504,361,549,386,587,413"/>
-<area shape="rect" id="Node000015" href="$dev__nodes_8c.html#ae65ed532860c590d0e567ec0487fee0a" title="Register /dev/null, /dev/zero, /dev/tty, and /dev/fb on the ramfs mounted at /dev." alt="" coords="155,327,275,352"/>
-<area shape="poly" id="edge16_Node000014_Node000015" title=" " alt="" coords="313,341,275,342,275,336,313,336"/>
-<area shape="rect" id="Node000017" href="$mouse_8c.html#aaa387243b8a8817be409b44abf308ac3" title="Initialise the broker: clear the ring, cursor, and waiter slot." alt="" coords="168,376,263,401"/>
-<area shape="poly" id="edge18_Node000014_Node000017" title=" " alt="" coords="351,357,264,379,262,374,350,352"/>
-<area shape="rect" id="Node000016" href="$src_2kernel_2main_8c.html#a5e52bd125ec22329ebd5250747daf2cc" title=" " alt="" coords="5,327,104,352"/>
-<area shape="poly" id="edge17_Node000015_Node000016" title=" " alt="" coords="142,342,104,342,104,337,142,337"/>
-<area shape="poly" id="edge20_Node000019_Node000002" title=" " alt="" coords="539,248,490,249,435,245,379,234,325,214,290,189,260,158,222,103,226,100,264,155,293,185,328,209,380,229,436,239,490,243,539,243"/>
-<area shape="poly" id="edge22_Node000020_Node000002" title=" " alt="" coords="355,276,325,259,287,220,256,176,219,103,224,100,261,173,291,217,328,255,358,271"/>
-<area shape="poly" id="edge23_Node000020_Node000016" title=" " alt="" coords="356,294,260,302,152,317,99,329,98,324,152,311,260,297,355,289"/>
-<area shape="rect" id="Node000022" href="$super_8c.html#a33024e70ff9fc8299e2c55f91fd17a77" title="Initialise the ext2 driver: clear the volume + file pools and register the fs type with the VFS." alt="" coords="176,524,255,549"/>
-<area shape="poly" id="edge25_Node000021_Node000022" title=" " alt="" coords="540,659,437,644,380,631,326,612,271,583,230,552,233,547,274,578,328,608,382,626,438,639,540,653"/>
-<area shape="rect" id="Node000023" href="$initfs_8c.html#a41f86ef438912e9d4f217ec4786b847b" title="Register the initfs driver with the VFS. Idempotent." alt="" coords="373,673,456,699"/>
-<area shape="poly" id="edge27_Node000021_Node000023" title=" " alt="" coords="540,673,457,683,456,678,539,667"/>
-<area shape="rect" id="Node000026" href="$ramfs_8c.html#af637621c8cf4b54bce326f48174772ff" title="Initialise ramfs (idempotent)." alt="" coords="371,723,459,748"/>
-<area shape="poly" id="edge29_Node000021_Node000026" title=" " alt="" coords="576,682,504,714,460,728,458,722,502,709,574,677"/>
-<area shape="poly" id="edge26_Node000022_Node000016" title=" " alt="" coords="193,515,64,354,68,350,197,511"/>
-<area shape="rect" id="Node000024" href="$src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" title="Initialize early boot subsystems." alt="" coords="174,697,257,723"/>
-<area shape="poly" id="edge28_Node000023_Node000024" title=" " alt="" coords="360,695,257,708,257,702,359,690"/>
-<area shape="poly" id="edge30_Node000026_Node000024" title=" " alt="" coords="357,731,257,718,258,713,357,725"/>
+<area shape="rect" id="Node000001" title="Check if strings are equal." alt="" coords="703,187,765,212"/>
+<area shape="rect" id="Node000002" href="$initfs_8c.html#aa643724cb164df58c6432d3e72345ab2" title="Linear lookup in the registered&#45;file list." alt="" coords="563,92,628,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="702,181,614,120,617,115,705,177"/>
+<area shape="rect" id="Node000008" href="$ramfs_8c.html#a4e3acc197dd9bee00d37e6e305106e11" title="Walk path from the ramfs root and return the matching node." alt="" coords="540,428,651,453"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="721,226,606,429,602,426,716,223"/>
+<area shape="rect" id="Node000021" href="$vfs_8c.html#ac4354fc0bb7f7dff4e927b6b2db330d3" title="Mount source at target using the named filesystem driver." alt="" coords="387,155,477,180"/>
+<area shape="poly" id="edge16_Node000001_Node000021" title=" " alt="" coords="689,197,477,175,478,169,689,192"/>
+<area shape="rect" id="Node000023" href="$vfs_8c.html#accf204077f65d2cb4cf3098f18100985" title="Register a filesystem driver." alt="" coords="536,236,655,261"/>
+<area shape="poly" id="edge21_Node000001_Node000023" title=" " alt="" coords="690,217,633,238,631,233,689,212"/>
+<area shape="rect" id="Node000003" href="$initfs_8c.html#a40342de29deab0804a6a348191ffff75" title="Open the root directory or a registered file." alt="" coords="391,5,473,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="561,87,487,44,463,33,465,28,489,40,564,83"/>
+<area shape="rect" id="Node000004" href="$initfs_8c.html#aa39f5646e1c9a9e90a0da139dfc6d3cc" title="Stat a path. The empty/root path resolves to the directory stub." alt="" coords="395,55,469,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="549,97,469,78,470,73,550,92"/>
+<area shape="rect" id="Node000005" href="$initfs_8c.html#a295a2283cd260b2ef62cd7c003afafe3" title="Add a virtual file to initfs." alt="" coords="376,104,488,129"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="549,111,488,115,488,110,549,105"/>
+<area shape="rect" id="Node000006" href="$src_2kernel_2main_8c.html#a15b14deb7be56d4cb2b1a2b90298bccc" title="Put the programs that Limine loaded from /boot/bin on /init." alt="" coords="184,104,296,129"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="362,119,297,119,297,114,362,114"/>
+<area shape="rect" id="Node000009" href="$ramfs_8c.html#ac379e9ac94ddcf8024ae6c15af035615" title="Add a node at path, whose parent has to exist." alt="" coords="389,404,475,429"/>
+<area shape="poly" id="edge7_Node000008_Node000009" title=" " alt="" coords="526,433,475,426,476,420,526,428"/>
+<area shape="rect" id="Node000011" href="$ramfs_8c.html#ad7ed46498570f58ce0f21fc5510b240d" title=" " alt="" coords="11,379,98,404"/>
+<area shape="poly" id="edge12_Node000008_Node000011" title=" " alt="" coords="561,424,526,407,487,394,434,384,379,379,270,376,173,380,99,388,98,383,172,375,270,370,379,373,435,379,489,389,528,402,563,419"/>
+<area shape="rect" id="Node000018" href="$ramfs_8c.html#ae151a871071dfc7c887b13188867feda" title=" " alt="" coords="387,453,477,479"/>
+<area shape="poly" id="edge13_Node000008_Node000018" title=" " alt="" coords="526,454,478,462,477,456,526,449"/>
+<area shape="rect" id="Node000019" href="$ramfs_8c.html#a16797e497ebbdc056e25081a8d7da82b" title=" " alt="" coords="392,503,472,528"/>
+<area shape="poly" id="edge14_Node000008_Node000019" title=" " alt="" coords="557,462,489,494,464,505,462,500,487,489,554,457"/>
+<area shape="rect" id="Node000020" href="$ramfs_8c.html#a912ad3d60fbcee6e95526e55291aed97" title=" " alt="" coords="385,552,479,577"/>
+<area shape="poly" id="edge15_Node000008_Node000020" title=" " alt="" coords="575,466,537,504,489,543,469,554,466,550,487,538,534,501,572,462"/>
+<area shape="rect" id="Node000010" href="$ramfs_8c.html#a151b103d6d69f1cffdd5d7137a409b71" title=" " alt="" coords="192,404,288,429"/>
+<area shape="poly" id="edge8_Node000009_Node000010" title=" " alt="" coords="375,419,288,419,288,414,375,414"/>
+<area shape="rect" id="Node000012" href="$ramfs_8c.html#a30e0ae82a2105bc9a8b929931029145c" title=" " alt="" coords="193,453,287,479"/>
+<area shape="poly" id="edge10_Node000009_Node000012" title=" " alt="" coords="376,434,288,457,286,452,375,428"/>
+<area shape="rect" id="Node000013" href="$ramfs_8c.html#a9d21ebf7315f835ae07f5d47014a72d0" title="Register a character device under path inside the ramfs tree." alt="" coords="152,503,328,528"/>
+<area shape="poly" id="edge11_Node000009_Node000013" title=" " alt="" coords="387,438,378,444,364,457,355,469,345,481,329,494,304,505,302,500,327,489,341,478,350,466,360,453,374,440,384,433"/>
+<area shape="poly" id="edge9_Node000010_Node000011" title=" " alt="" coords="178,411,98,400,99,395,179,406"/>
+<area shape="poly" id="edge17_Node000021_Node000006" title=" " alt="" coords="372,154,288,132,289,127,374,149"/>
+<area shape="rect" id="Node000015" href="$src_2kernel_2main_8c.html#a5e52bd125ec22329ebd5250747daf2cc" title=" " alt="" coords="5,180,104,205"/>
+<area shape="poly" id="edge18_Node000021_Node000015" title=" " alt="" coords="373,174,104,192,104,187,373,169"/>
+<area shape="rect" id="Node000022" href="$src_2kernel_2main_8c.html#aa1432a07dce7a4e94fc45be994def843" title="Mount the disk on /, or the programs of the ISO without one." alt="" coords="191,205,289,231"/>
+<area shape="poly" id="edge19_Node000021_Node000022" title=" " alt="" coords="374,185,289,208,288,203,372,180"/>
+<area shape="poly" id="edge20_Node000022_Node000015" title=" " alt="" coords="178,212,104,202,105,197,178,207"/>
+<area shape="rect" id="Node000024" href="$super_8c.html#a33024e70ff9fc8299e2c55f91fd17a77" title="Initialize the ext2 driver and register it with the VFS." alt="" coords="393,204,471,229"/>
+<area shape="poly" id="edge22_Node000023_Node000024" title=" " alt="" coords="522,237,471,227,472,222,523,232"/>
+<area shape="rect" id="Node000025" href="$initfs_8c.html#a41f86ef438912e9d4f217ec4786b847b" title="Register the initfs driver with the VFS. Idempotent." alt="" coords="391,253,473,279"/>
+<area shape="poly" id="edge24_Node000023_Node000025" title=" " alt="" coords="523,259,474,264,473,259,522,254"/>
+<area shape="rect" id="Node000027" href="$ramfs_8c.html#af637621c8cf4b54bce326f48174772ff" title="Initialise ramfs (idempotent)." alt="" coords="388,303,476,328"/>
+<area shape="poly" id="edge26_Node000023_Node000027" title=" " alt="" coords="552,269,465,305,463,300,550,264"/>
+<area shape="poly" id="edge23_Node000024_Node000022" title=" " alt="" coords="379,220,289,220,289,215,379,214"/>
+<area shape="rect" id="Node000026" href="$src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" title="Start what the rest needs: the console and the memory." alt="" coords="199,279,281,304"/>
+<area shape="poly" id="edge25_Node000025_Node000026" title=" " alt="" coords="377,276,282,289,281,283,377,271"/>
+<area shape="poly" id="edge27_Node000027_Node000026" title=" " alt="" coords="374,311,281,299,282,294,375,306"/>
 </map>

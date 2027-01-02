@@ -1,0 +1,16 @@
+<map id="user_range_writable" name="user_range_writable">
+<area shape="rect" id="Node000001" title="Whether size bytes at ptr can be read and written." alt="" coords="5,81,160,107"/>
+<area shape="rect" id="Node000002" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="208,81,327,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,91,194,91,194,97,160,97"/>
+<area shape="rect" id="Node000003" href="$user_8c.html#ae0792461d4ec7c9df9c52b6427655e79" title=" " alt="" coords="395,56,507,81"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="327,83,381,76,382,81,327,88"/>
+<area shape="rect" id="Node000069" href="$vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" title="Check if range is in user space." alt="" coords="375,105,528,131"/>
+<area shape="poly" id="edge7_Node000002_Node000069" title=" " alt="" coords="327,99,361,104,361,109,327,104"/>
+<area shape="rect" id="Node000004" href="$src_2kernel_2process_2exec_8c.html#a0acb0ee4337dd7c6df34ab5c64feff50" title="Give the page that a user address lacks: executable, stack, lazy mapping, or copy of a page shared by..." alt="" coords="576,5,753,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="505,53,597,31,598,36,506,58"/>
+<area shape="rect" id="Node000059" href="$vmm_8c.html#a79058902336b9774ccdf1efa90360b18" title="Get physical address for virtual address." alt="" coords="801,31,924,56"/>
+<area shape="poly" id="edge5_Node000003_Node000059" title=" " alt="" coords="507,63,788,45,788,51,508,68"/>
+<area shape="rect" id="Node000064" href="$vmm_8c.html#a63b48cdf7b5f7f10506169b476f961eb" title="Whether user code can write to this page without a fault." alt="" coords="580,107,749,132"/>
+<area shape="poly" id="edge6_Node000003_Node000064" title=" " alt="" coords="506,79,598,101,597,106,505,84"/>
+<area shape="poly" id="edge4_Node000004_Node000059" title=" " alt="" coords="754,27,788,31,787,36,753,32"/>
+</map>

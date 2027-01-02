@@ -1,11 +1,17 @@
 <map id="include/alcor2/proc/signal.h" name="include/alcor2/proc/signal.h">
-<area shape="rect" id="Node000001" title="POSIX signal handling infrastructure (Linux x86_64 compatible)." alt="" coords="77,5,222,45"/>
-<area shape="rect" id="Node000002" href="$types_8h.html" title="Common type definitions and macros." alt="" coords="92,93,207,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,46,152,79,147,79,147,46"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="5,167,88,192"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="134,121,76,161,73,156,131,116"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="112,167,187,192"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="152,119,152,153,147,153,147,119"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="211,167,282,192"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="167,117,221,156,218,160,163,121"/>
+<area shape="rect" id="Node000001" title="POSIX signal handling infrastructure (Linux x86_64 compatible)." alt="" coords="103,5,249,45"/>
+<area shape="rect" id="Node000002" href="$cpu_8h.html" title="x86_64 CPU control and state management." alt="" coords="5,93,139,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="152,48,100,87,97,83,149,43"/>
+<area shape="rect" id="Node000003" href="$types_8h.html" title="Common type definitions and macros." alt="" coords="119,167,233,192"/>
+<area shape="poly" id="edge8_Node000001_Node000003" title=" " alt="" coords="179,46,179,153,173,153,173,46"/>
+<area shape="rect" id="Node000007" href="$fpu_8h.html" title="The x87, SSE and AVX registers. The kernel does not use them." alt="" coords="213,93,344,119"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="202,43,254,83,251,87,199,48"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="90,116,149,156,146,161,87,121"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="32,240,115,265"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="161,194,103,234,100,230,158,190"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="139,240,213,265"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="179,192,179,226,173,226,173,192"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="238,240,309,265"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="193,190,248,229,245,234,190,194"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="264,121,206,161,203,156,261,116"/>
 </map>

@@ -76,21 +76,16 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Operations libvega calls back into the host for. All fields are required; hosts with no extra builtins return false from <code>is_builtin</code>.  
- <a href="structvega__host__ops.html#details">More...</a></p>
-
 <p><code>#include &lt;<a class="el" href="host_8h_source.html">host.h</a>&gt;</code></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a6782f43dac1ef9f59cf526951034a778" id="r_a6782f43dac1ef9f59cf526951034a778"><td class="memItemLeft" align="right" valign="top">bool(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvega__host__ops.html#a6782f43dac1ef9f59cf526951034a778">is_builtin</a> )(const char *name)</td></tr>
+<tr class="memitem:a6782f43dac1ef9f59cf526951034a778" id="r_a6782f43dac1ef9f59cf526951034a778"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvega__host__ops.html#a6782f43dac1ef9f59cf526951034a778">is_builtin</a> )(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *name)</td></tr>
 <tr class="separator:a6782f43dac1ef9f59cf526951034a778"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a55d4b4b682793ac819481325b5a41d05" id="r_a55d4b4b682793ac819481325b5a41d05"><td class="memItemLeft" align="right" valign="top">int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvega__host__ops.html#a55d4b4b682793ac819481325b5a41d05">run_builtin</a> )(int argc, char *const argv[])</td></tr>
+<tr class="memitem:a55d4b4b682793ac819481325b5a41d05" id="r_a55d4b4b682793ac819481325b5a41d05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvega__host__ops.html#a55d4b4b682793ac819481325b5a41d05">run_builtin</a> )(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> argc, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> argv[])</td></tr>
 <tr class="separator:a55d4b4b682793ac819481325b5a41d05"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
-<a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Operations libvega calls back into the host for. All fields are required; hosts with no extra builtins return false from <code>is_builtin</code>. </p>
-</div><h2 class="groupheader">Member Data Documentation</h2>
+<h2 class="groupheader">Member Data Documentation</h2>
 <a id="a6782f43dac1ef9f59cf526951034a778" name="a6782f43dac1ef9f59cf526951034a778"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6782f43dac1ef9f59cf526951034a778">&#9670;&#160;</a></span>is_builtin</h2>
 
@@ -98,11 +93,10 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool(* vega_host_ops::is_builtin) (const char *name)</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>(* vega_host_ops::is_builtin) (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *name)</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>True if <code>name</code> names a builtin the host implements. </p>
 
 </div>
 </div>
@@ -113,16 +107,16 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int(* vega_host_ops::run_builtin) (int argc, char *const argv[])</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>(* vega_host_ops::run_builtin) (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> argc, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> argv[])</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Execute a host builtin. argv[0] is the name, argv[argc] is NULL. Returns the builtin's exit status. </p>
+<p>argv[0] is the name, a NULL follows the last argument. </p><dl class="section return"><dt>Returns</dt><dd>The status of the command. </dd></dl>
 
 </div>
 </div>
 <hr/>The documentation for this struct was generated from the following file:<ul>
-<li>user/include/vega/<a class="el" href="host_8h_source.html">host.h</a></li>
+<li>user/sdk/vega/include/vega/<a class="el" href="host_8h_source.html">host.h</a></li>
 </ul>
 </div><!-- contents -->
 <!-- start footer part -->

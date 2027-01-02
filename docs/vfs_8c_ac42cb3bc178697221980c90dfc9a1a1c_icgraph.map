@@ -1,43 +1,22 @@
 <map id="vfs_path_starts_with" name="vfs_path_starts_with">
-<area shape="rect" id="Node000001" title="Return true if path begins with prefix as a path component." alt="" coords="643,253,800,279"/>
-<area shape="rect" id="Node000002" href="$vfs_8c.html#aa3642862a395542eb9bd7c999dcf795f" title="Find the mount whose target is the longest prefix of path." alt="" coords="472,253,595,279"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="629,269,595,269,595,263,629,263"/>
-<area shape="rect" id="Node000003" href="$vfs_8c.html#a01c1203977d3bd65619c0c17a45fa5d1" title="Create a directory at path via the responsible driver." alt="" coords="329,43,416,68"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="514,244,422,117,383,70,387,67,426,114,518,241"/>
-<area shape="rect" id="Node000005" href="$vfs_8c.html#ab5bd80a9a513b26f0163e722c9def638" title="Open or create a file and install a file descriptor." alt="" coords="332,128,413,153"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="503,247,388,155,392,151,507,242"/>
-<area shape="rect" id="Node000013" href="$vfs_8c.html#ad7ec41d06faa2ce0fc58d46873948f75" title="Read the target of the symbolic link at path into buf." alt="" coords="321,315,424,340"/>
-<area shape="poly" id="edge8_Node000002_Node000013" title=" " alt="" coords="487,286,408,317,406,312,486,281"/>
-<area shape="rect" id="Node000015" href="$vfs_8c.html#a9381581b42a850046ecb0593a98bd3af" title="Rename (move) a file, copying across mount points if necessary." alt="" coords="165,203,263,228"/>
-<area shape="poly" id="edge10_Node000002_Node000015" title=" " alt="" coords="469,253,424,243,263,222,264,217,424,238,470,247"/>
-<area shape="rect" id="Node000017" href="$vfs_8c.html#a30b9db50187eccd6bf2e1cd0cef5b7a9" title="Remove the empty directory at path." alt="" coords="331,388,415,413"/>
-<area shape="poly" id="edge12_Node000002_Node000017" title=" " alt="" coords="508,290,391,390,387,386,505,286"/>
-<area shape="rect" id="Node000019" href="$vfs_8c.html#ac63ecbe35faf5ad2dbbddfc026f86428" title="Stat the node at path via the responsible driver." alt="" coords="335,253,410,279"/>
-<area shape="poly" id="edge14_Node000002_Node000019" title=" " alt="" coords="458,269,410,269,410,263,458,263"/>
-<area shape="rect" id="Node000027" href="$vfs_8c.html#ae501b60ae231b75a9b8efbf7cac10324" title="Delete the file at path; fails if it is a directory." alt="" coords="328,485,417,511"/>
-<area shape="poly" id="edge20_Node000002_Node000027" title=" " alt="" coords="518,292,426,426,385,487,381,484,422,423,513,289"/>
-<area shape="rect" id="Node000004" href="$sys__fs_8c.html#ab0692f7c0eb184a9c883778b8ee656cc" title="Create a directory at pathname." alt="" coords="169,5,259,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="315,45,258,31,259,26,316,39"/>
-<area shape="rect" id="Node000006" href="$proc_8c.html#a05d8256bb38d6c73fef205ea13c91871" title="Start the first user process from kernel initialization." alt="" coords="155,104,273,129"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="318,135,273,128,274,123,319,130"/>
-<area shape="rect" id="Node000009" href="$sys__proc_8c.html#a827b355acd43667b34b4d1db5377be4d" title="Replace the calling process image with a new ELF at pathname." alt="" coords="165,153,263,179"/>
-<area shape="poly" id="edge6_Node000005_Node000009" title=" " alt="" coords="319,152,263,161,263,156,318,147"/>
-<area shape="rect" id="Node000010" href="$sys__fs_8c.html#adcd3dedc92d59bac3e8a22803f6d7b8e" title="Open or create a file and return a file descriptor." alt="" coords="173,55,255,80"/>
-<area shape="poly" id="edge7_Node000005_Node000010" title=" " alt="" coords="334,124,272,94,246,83,248,78,274,89,336,119"/>
-<area shape="rect" id="Node000014" href="$sys__fs_8c.html#ac1729b5f524e554c1ba82a19a6aeae05" title="Read the target of a symbolic link at path into buf." alt="" coords="162,400,266,425"/>
-<area shape="poly" id="edge9_Node000013_Node000014" title=" " alt="" coords="342,350,275,390,248,402,246,397,272,385,339,345"/>
-<area shape="rect" id="Node000016" href="$sys__fs_8c.html#a72c1d42f6a448e08ff4ec4ddf6b1a4e3" title="Rename oldpath to newpath, copying across mount points if necessary." alt="" coords="5,203,107,228"/>
-<area shape="poly" id="edge11_Node000015_Node000016" title=" " alt="" coords="151,218,107,218,107,213,151,213"/>
-<area shape="rect" id="Node000018" href="$sys__fs_8c.html#afd8c8e519c3b13da94fe0224b3cf8a32" title="Remove the empty directory at pathname." alt="" coords="171,449,257,475"/>
-<area shape="poly" id="edge13_Node000017_Node000018" title=" " alt="" coords="327,421,249,452,247,447,325,416"/>
-<area shape="poly" id="edge16_Node000019_Node000009" title=" " alt="" coords="345,246,311,219,272,192,249,181,252,176,275,188,315,215,348,242"/>
-<area shape="poly" id="edge19_Node000019_Node000015" title=" " alt="" coords="321,253,254,231,255,226,323,247"/>
-<area shape="rect" id="Node000020" href="$sys__fs_8c.html#ac00f75dace7b43d7bc9d163cc7c4324e" title="Check that path exists and is accessible; always grants access." alt="" coords="167,252,261,277"/>
-<area shape="poly" id="edge15_Node000019_Node000020" title=" " alt="" coords="322,268,261,268,261,262,322,263"/>
-<area shape="rect" id="Node000022" href="$sys__fs_8c.html#afbc7a2f99ef9ba83389499b8a65e4e3b" title="Stat the node at path into a POSIX stat buffer." alt="" coords="176,301,252,327"/>
-<area shape="poly" id="edge17_Node000019_Node000022" title=" " alt="" coords="323,284,253,305,252,300,322,279"/>
-<area shape="rect" id="Node000025" href="$vfs_8c.html#a67bb6451b3cc29b98fdbdba7d9dd1594" title="Change the calling process&#39;s working directory to path." alt="" coords="173,351,255,376"/>
-<area shape="poly" id="edge18_Node000019_Node000025" title=" " alt="" coords="344,289,323,304,300,323,275,340,250,353,247,348,272,336,296,319,320,300,341,285"/>
-<area shape="rect" id="Node000028" href="$sys__fs_8c.html#adad566d662cfea8d303bb495215855e3" title="Delete the file at pathname." alt="" coords="169,499,259,524"/>
-<area shape="poly" id="edge21_Node000027_Node000028" title=" " alt="" coords="315,506,260,510,259,505,314,500"/>
+<area shape="rect" id="Node000001" title="Return true if path begins with prefix as a path component." alt="" coords="611,228,768,253"/>
+<area shape="rect" id="Node000002" href="$vfs_8c.html#aa3642862a395542eb9bd7c999dcf795f" title="Find the mount whose target is the longest prefix of path." alt="" coords="440,228,563,253"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="597,243,563,243,563,238,597,238"/>
+<area shape="rect" id="Node000003" href="$vfs_8c.html#acaac3e1d52b40eda4d50b349996b0686" title="Find the mount that holds path." alt="" coords="303,153,392,179"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="461,224,373,181,376,176,463,219"/>
+<area shape="rect" id="Node000026" href="$vfs_8c.html#a9381581b42a850046ecb0593a98bd3af" title="Rename (move) a file, copying across mount points if necessary." alt="" coords="5,253,104,279"/>
+<area shape="poly" id="edge10_Node000002_Node000026" title=" " alt="" coords="447,260,387,275,313,288,233,296,152,293,97,281,98,276,152,287,232,290,312,283,386,269,446,255"/>
+<area shape="rect" id="Node000004" href="$vfs_8c.html#a01c1203977d3bd65619c0c17a45fa5d1" title="Create a directory at path." alt="" coords="160,5,247,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="330,143,298,94,277,67,253,44,236,33,239,29,256,40,281,64,303,90,335,140"/>
+<area shape="rect" id="Node000006" href="$vfs_8c.html#ab5bd80a9a513b26f0163e722c9def638" title="Open or create a file." alt="" coords="163,55,244,80"/>
+<area shape="poly" id="edge4_Node000003_Node000006" title=" " alt="" coords="321,146,290,120,253,94,233,82,236,78,256,89,293,116,324,142"/>
+<area shape="rect" id="Node000014" href="$vfs_8c.html#ad7ec41d06faa2ce0fc58d46873948f75" title="Read the target of the symbolic link at path." alt="" coords="152,104,255,129"/>
+<area shape="poly" id="edge5_Node000003_Node000014" title=" " alt="" coords="296,151,241,132,242,127,298,146"/>
+<area shape="rect" id="Node000016" href="$vfs_8c.html#a30b9db50187eccd6bf2e1cd0cef5b7a9" title="Remove the empty directory at path." alt="" coords="161,153,245,179"/>
+<area shape="poly" id="edge6_Node000003_Node000016" title=" " alt="" coords="289,169,245,169,245,163,289,163"/>
+<area shape="rect" id="Node000018" href="$vfs_8c.html#ac63ecbe35faf5ad2dbbddfc026f86428" title="Stat the node at path." alt="" coords="166,203,241,228"/>
+<area shape="poly" id="edge7_Node000003_Node000018" title=" " alt="" coords="298,186,242,205,240,200,296,181"/>
+<area shape="rect" id="Node000028" href="$vfs_8c.html#ae501b60ae231b75a9b8efbf7cac10324" title="Delete the file at path (must not be a directory)." alt="" coords="159,252,248,277"/>
+<area shape="poly" id="edge9_Node000003_Node000028" title=" " alt="" coords="323,190,256,242,234,254,231,250,253,237,320,186"/>
+<area shape="poly" id="edge8_Node000018_Node000026" title=" " alt="" coords="154,235,94,256,92,251,152,230"/>
 </map>

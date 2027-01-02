@@ -1,7 +1,9 @@
 <map id="user/init/main.c" name="user/init/main.c">
-<area shape="rect" id="Node000001" title="Userland init process — first Ring 3 program launched by the kernel." alt="" coords="24,5,147,31"/>
+<area shape="rect" id="Node000001" title="The process 1: runs the shell, and reaps the processes without parent." alt="" coords="79,5,201,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,79,72,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,32,56,69,52,66,75,30"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="97,79,167,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="95,30,119,66,115,69,91,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,33,68,73,65,68,122,28"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="96,79,184,104"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="143,31,143,65,137,65,137,31"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="208,79,283,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="158,28,218,69,216,73,155,33"/>
 </map>

@@ -79,57 +79,112 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>vega AST executor.  
+<p>Runs the syntax tree.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;<a class="el" href="ast_8h_source.html">vega/ast.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;unistd.h&gt;</code><br />
+<code>#include &lt;<a class="el" href="ast_8h_source.html">vega/ast.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for exec.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="exec_8h__incl.svg" width="175" height="124"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="exec_8h__incl.svg" width="200" height="198"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="exec_8h__dep__incl.svg" width="355" height="124"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="exec_8h__dep__incl.svg" width="555" height="124"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="exec_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a6f0734bc8531e4020187d8ba193a167c" id="r_a6f0734bc8531e4020187d8ba193a167c"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec_8h.html#a6f0734bc8531e4020187d8ba193a167c">vega_exec</a> (<a class="el" href="ast_8h.html#a09b5eb6fcbe4b4ce80465c57361b7de2">ast_t</a> *node)</td></tr>
-<tr class="memdesc:a6f0734bc8531e4020187d8ba193a167c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Execute <code>node</code> and return its exit status (0 on success, non-zero on failure, 127 if a command was not found).  <br /></td></tr>
-<tr class="separator:a6f0734bc8531e4020187d8ba193a167c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8440486c4fb8ba4817ddc8ff3264b3f4" id="r_a8440486c4fb8ba4817ddc8ff3264b3f4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec_8h.html#a8440486c4fb8ba4817ddc8ff3264b3f4">vega_exec</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="ast_8h.html#ad22a8af2210b2bb4f94c89c5d5d96263">ast_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">node</a>)</td></tr>
+<tr class="separator:a8440486c4fb8ba4817ddc8ff3264b3f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6e5a94fc106a31456382a50dcdea71e9" id="r_a6e5a94fc106a31456382a50dcdea71e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">pid_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec_8h.html#a6e5a94fc106a31456382a50dcdea71e9">exec_fork</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:a6e5a94fc106a31456382a50dcdea71e9"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fork(2)</a>, for a child that runs a part of the script.  <br /></td></tr>
+<tr class="separator:a6e5a94fc106a31456382a50dcdea71e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a71cf8e98c7a6092df88962ce0522c18e" id="r_a71cf8e98c7a6092df88962ce0522c18e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="exec_8h.html#a71cf8e98c7a6092df88962ce0522c18e">exec_clear_interrupt</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:a71cf8e98c7a6092df88962ce0522c18e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forget a previous <a class="el" href="user_2sdk_2vega_2exec_8c.html#a7c34c95e611e48b98a2340e810acadea" title="Stop the script that runs, as soon as its current command ends. Can be called from a signal handler.">vega_interrupt()</a>.  <br /></td></tr>
+<tr class="separator:a71cf8e98c7a6092df88962ce0522c18e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>vega AST executor. </p>
+<div class="textblock"><p>Runs the syntax tree. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
-<a id="a6f0734bc8531e4020187d8ba193a167c" name="a6f0734bc8531e4020187d8ba193a167c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6f0734bc8531e4020187d8ba193a167c">&#9670;&#160;</a></span>vega_exec()</h2>
+<a id="a71cf8e98c7a6092df88962ce0522c18e" name="a71cf8e98c7a6092df88962ce0522c18e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a71cf8e98c7a6092df88962ce0522c18e">&#9670;&#160;</a></span>exec_clear_interrupt()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int vega_exec </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> exec_clear_interrupt </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="ast_8h.html#a09b5eb6fcbe4b4ce80465c57361b7de2">ast_t</a> *&#160;</td>
-          <td class="paramname"><em>node</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Execute <code>node</code> and return its exit status (0 on success, non-zero on failure, 127 if a command was not found). </p>
+<p>Forget a previous <a class="el" href="user_2sdk_2vega_2exec_8c.html#a7c34c95e611e48b98a2340e810acadea" title="Stop the script that runs, as soon as its current command ends. Can be called from a signal handler.">vega_interrupt()</a>. </p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="exec_8h_a71cf8e98c7a6092df88962ce0522c18e_icgraph.svg" width="638" height="236"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a6e5a94fc106a31456382a50dcdea71e9" name="a6e5a94fc106a31456382a50dcdea71e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e5a94fc106a31456382a50dcdea71e9">&#9670;&#160;</a></span>exec_fork()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">pid_t</a> exec_fork </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fork(2)</a>, for a child that runs a part of the script. </p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="exec_8h_a6e5a94fc106a31456382a50dcdea71e9_icgraph.svg" width="579" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a8440486c4fb8ba4817ddc8ff3264b3f4" name="a8440486c4fb8ba4817ddc8ff3264b3f4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8440486c4fb8ba4817ddc8ff3264b3f4">&#9670;&#160;</a></span>vega_exec()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> vega_exec </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="ast_8h.html#ad22a8af2210b2bb4f94c89c5d5d96263">ast_t</a> *&#160;</td>
+          <td class="paramname"><em>node</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<dl class="section return"><dt>Returns</dt><dd>Status of the last command. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="exec_8h_a6f0734bc8531e4020187d8ba193a167c_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="exec_8h_a8440486c4fb8ba4817ddc8ff3264b3f4_cgraph.svg" width="604" height="334"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="exec_8h_a6f0734bc8531e4020187d8ba193a167c_icgraph.svg" width="640" height="431"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="exec_8h_a8440486c4fb8ba4817ddc8ff3264b3f4_icgraph.svg" width="574" height="236"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

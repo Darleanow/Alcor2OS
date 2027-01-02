@@ -80,7 +80,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p><code>CSI</code> sequence parser and dispatcher.  
+<p><code>CSI</code> sequences: cursor, erase, scroll and modes.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="kstdlib_8h_source.html">alcor2/kstdlib.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="types_8h_source.html">alcor2/types.h</a>&gt;</code><br />
@@ -88,88 +88,75 @@ $(function() {
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for csi.c:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c__incl.svg" width="448" height="359"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c__incl.svg" width="530" height="286"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:aa99f9628806ddb86d7e4a50db9ad8fbd" id="r_aa99f9628806ddb86d7e4a50db9ad8fbd"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#aa99f9628806ddb86d7e4a50db9ad8fbd">DEC_PM_MAX_PARAMS</a>&#160;&#160;&#160;4</td></tr>
-<tr class="memdesc:aa99f9628806ddb86d7e4a50db9ad8fbd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Capacity of the DEC private-mode param vector. xterm only ever sends a handful of modes in one sequence; 4 covers every real-world case without growing the kernel stack.  <br /></td></tr>
+<tr class="memitem:aa232a9d9e55cc8270835ac82b83d8886" id="r_aa232a9d9e55cc8270835ac82b83d8886"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#aa232a9d9e55cc8270835ac82b83d8886">CSI_PARAM_MAX</a>&#160;&#160;&#160;9999</td></tr>
+<tr class="memdesc:aa232a9d9e55cc8270835ac82b83d8886"><td class="mdescLeft">&#160;</td><td class="mdescRight">Larger parameters are cut to this, far beyond any screen size.  <br /></td></tr>
+<tr class="separator:aa232a9d9e55cc8270835ac82b83d8886"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa99f9628806ddb86d7e4a50db9ad8fbd" id="r_aa99f9628806ddb86d7e4a50db9ad8fbd"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#aa99f9628806ddb86d7e4a50db9ad8fbd">DEC_PM_MAX_PARAMS</a>&#160;&#160;&#160;4</td></tr>
 <tr class="separator:aa99f9628806ddb86d7e4a50db9ad8fbd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a78314d1eaa429ea62676c154fd28082e" id="r_a78314d1eaa429ea62676c154fd28082e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a78314d1eaa429ea62676c154fd28082e">DEC_PM_MIN_LEN</a>&#160;&#160;&#160;3</td></tr>
-<tr class="memdesc:a78314d1eaa429ea62676c154fd28082e"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>esc_buf</code> length minimum for a valid private-mode sequence: <code></code>? + at least one digit + final byte. Anything shorter is malformed.  <br /></td></tr>
-<tr class="separator:a78314d1eaa429ea62676c154fd28082e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a12726087c8c2716aab2cf78cff0f2a79" id="r_a12726087c8c2716aab2cf78cff0f2a79"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a12726087c8c2716aab2cf78cff0f2a79">csi_params</a> (int *pv, int maxn)</td></tr>
-<tr class="memdesc:a12726087c8c2716aab2cf78cff0f2a79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse up to <code>maxn</code> decimal parameters from <code>esc_buf</code> into <code>pv</code>.  <br /></td></tr>
+<tr class="memitem:a12726087c8c2716aab2cf78cff0f2a79" id="r_a12726087c8c2716aab2cf78cff0f2a79"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a12726087c8c2716aab2cf78cff0f2a79">csi_params</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">pv</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">maxn</a>)</td></tr>
+<tr class="memdesc:a12726087c8c2716aab2cf78cff0f2a79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the numbers of esc_buf. An empty one is 0, as in xterm.  <br /></td></tr>
 <tr class="separator:a12726087c8c2716aab2cf78cff0f2a79"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a37411d42e9b1d6fea496d0d50b99507d" id="r_a37411d42e9b1d6fea496d0d50b99507d"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a37411d42e9b1d6fea496d0d50b99507d">csi_param1</a> (void)</td></tr>
-<tr class="memdesc:a37411d42e9b1d6fea496d0d50b99507d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Convenience for cursor-movement sequences: parse first param, default to 1 when missing or zero.  <br /></td></tr>
+<tr class="memitem:a37411d42e9b1d6fea496d0d50b99507d" id="r_a37411d42e9b1d6fea496d0d50b99507d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a37411d42e9b1d6fea496d0d50b99507d">csi_param1</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:a37411d42e9b1d6fea496d0d50b99507d"><td class="mdescLeft">&#160;</td><td class="mdescRight">First parameter of a sequence, 1 when missing or zero.  <br /></td></tr>
 <tr class="separator:a37411d42e9b1d6fea496d0d50b99507d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9418cb606a7f4ed4c8dcd795fed66ec0" id="r_a9418cb606a7f4ed4c8dcd795fed66ec0"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a9418cb606a7f4ed4c8dcd795fed66ec0">erase_rect</a> (int y0, int x0, int y1, int x1)</td></tr>
-<tr class="memdesc:a9418cb606a7f4ed4c8dcd795fed66ec0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Blank the inclusive rectangle [(y0, x0), (y1, x1)] using the current SGR fg/bg.  <br /></td></tr>
-<tr class="separator:a9418cb606a7f4ed4c8dcd795fed66ec0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abd1966eec2539b71df1491eca3549301" id="r_abd1966eec2539b71df1491eca3549301"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#abd1966eec2539b71df1491eca3549301">csi_cup</a> (void)</td></tr>
-<tr class="memdesc:abd1966eec2539b71df1491eca3549301"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> <code>H</code> / <code>f</code> — cursor position. Row and column are 1-based on the wire; the cell grid is 0-based, so each gets a <code>-1</code>.  <br /></td></tr>
+<tr class="memitem:abd1966eec2539b71df1491eca3549301" id="r_abd1966eec2539b71df1491eca3549301"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#abd1966eec2539b71df1491eca3549301">csi_cup</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:abd1966eec2539b71df1491eca3549301"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa1974503471d82e5a1f8c1f465d20f21" id="r_aa1974503471d82e5a1f8c1f465d20f21"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#aa1974503471d82e5a1f8c1f465d20f21">dec_pm_parse_params</a> (int *pv)</td></tr>
-<tr class="memdesc:aa1974503471d82e5a1f8c1f465d20f21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse the DEC private-mode param list out of <code>esc_buf</code>.  <br /></td></tr>
-<tr class="separator:aa1974503471d82e5a1f8c1f465d20f21"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afb4b84b02d0bdac03d9b1a8cd26cc839" id="r_afb4b84b02d0bdac03d9b1a8cd26cc839"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#afb4b84b02d0bdac03d9b1a8cd26cc839">dec_pm_apply</a> (int mode, bool on)</td></tr>
-<tr class="memdesc:afb4b84b02d0bdac03d9b1a8cd26cc839"><td class="mdescLeft">&#160;</td><td class="mdescRight">Apply one parsed DEC private-mode number with set/reset polarity.  <br /></td></tr>
+<tr class="memitem:afb4b84b02d0bdac03d9b1a8cd26cc839" id="r_afb4b84b02d0bdac03d9b1a8cd26cc839"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#afb4b84b02d0bdac03d9b1a8cd26cc839">dec_pm_apply</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">mode</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">on</a>)</td></tr>
 <tr class="separator:afb4b84b02d0bdac03d9b1a8cd26cc839"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a50732b884398cd74922fd3449bbc73cf" id="r_a50732b884398cd74922fd3449bbc73cf"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a50732b884398cd74922fd3449bbc73cf">csi_dec_private</a> (char cmd)</td></tr>
-<tr class="memdesc:a50732b884398cd74922fd3449bbc73cf"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> <code></code>?N <code>h</code> / <code>CSI</code> <code></code>?N <code>l</code> — DEC private mode set/reset.  <br /></td></tr>
+<tr class="memitem:a50732b884398cd74922fd3449bbc73cf" id="r_a50732b884398cd74922fd3449bbc73cf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a50732b884398cd74922fd3449bbc73cf">csi_dec_private</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> cmd)</td></tr>
 <tr class="separator:a50732b884398cd74922fd3449bbc73cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a054574007ff5c6dea6a9a9806d66829d" id="r_a054574007ff5c6dea6a9a9806d66829d"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a054574007ff5c6dea6a9a9806d66829d">csi_cursor_move</a> (char cmd)</td></tr>
-<tr class="memdesc:a054574007ff5c6dea6a9a9806d66829d"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> <code>A/<code>B/<code>C/<code>D</code> —</code> relative</code> cursor</code> motion, clamped to the grid edge.  <br /></td></tr>
+<tr class="memitem:a054574007ff5c6dea6a9a9806d66829d" id="r_a054574007ff5c6dea6a9a9806d66829d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a054574007ff5c6dea6a9a9806d66829d">csi_cursor_move</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> cmd)</td></tr>
 <tr class="separator:a054574007ff5c6dea6a9a9806d66829d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a622e3df5e2c60fd455043e5a1d8ef75a" id="r_a622e3df5e2c60fd455043e5a1d8ef75a"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a622e3df5e2c60fd455043e5a1d8ef75a">csi_absolute_axis</a> (char cmd)</td></tr>
-<tr class="memdesc:a622e3df5e2c60fd455043e5a1d8ef75a"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> <code>G</code> (CHA) / <code>CSI</code> <code>d</code> (VPA) — absolute column or row positioning. Both are 1-based on the wire and clamped to the grid.  <br /></td></tr>
+<tr class="memitem:a622e3df5e2c60fd455043e5a1d8ef75a" id="r_a622e3df5e2c60fd455043e5a1d8ef75a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a622e3df5e2c60fd455043e5a1d8ef75a">csi_absolute_axis</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> cmd)</td></tr>
 <tr class="separator:a622e3df5e2c60fd455043e5a1d8ef75a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7eae43490b5d98fbf307d2521bc09019" id="r_a7eae43490b5d98fbf307d2521bc09019"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a7eae43490b5d98fbf307d2521bc09019">csi_erase_display</a> (void)</td></tr>
-<tr class="memdesc:a7eae43490b5d98fbf307d2521bc09019"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> <code>J</code> (ED) — erase in display (mode 0/1/2).  <br /></td></tr>
+<tr class="memitem:a7eae43490b5d98fbf307d2521bc09019" id="r_a7eae43490b5d98fbf307d2521bc09019"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a7eae43490b5d98fbf307d2521bc09019">csi_erase_display</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:a7eae43490b5d98fbf307d2521bc09019"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a26848e54b8dcf798b7cb2175e4af9a81" id="r_a26848e54b8dcf798b7cb2175e4af9a81"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a26848e54b8dcf798b7cb2175e4af9a81">csi_erase_line</a> (void)</td></tr>
-<tr class="memdesc:a26848e54b8dcf798b7cb2175e4af9a81"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> <code>K</code> (EL) — erase in line (mode 0/1/2).  <br /></td></tr>
+<tr class="memitem:a26848e54b8dcf798b7cb2175e4af9a81" id="r_a26848e54b8dcf798b7cb2175e4af9a81"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a26848e54b8dcf798b7cb2175e4af9a81">csi_erase_line</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:a26848e54b8dcf798b7cb2175e4af9a81"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a70429ceb320ba5d04cd0d21ea2b0983f" id="r_a70429ceb320ba5d04cd0d21ea2b0983f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a70429ceb320ba5d04cd0d21ea2b0983f">csi_erase_chars</a> (void)</td></tr>
-<tr class="memdesc:a70429ceb320ba5d04cd0d21ea2b0983f"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> <code>X</code> (ECH) — erase Pn chars at the cursor, no cursor move.  <br /></td></tr>
+<tr class="memitem:a70429ceb320ba5d04cd0d21ea2b0983f" id="r_a70429ceb320ba5d04cd0d21ea2b0983f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a70429ceb320ba5d04cd0d21ea2b0983f">csi_erase_chars</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:a70429ceb320ba5d04cd0d21ea2b0983f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aea7df9ad907206a5740ca9e5fefd790a" id="r_aea7df9ad907206a5740ca9e5fefd790a"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#aea7df9ad907206a5740ca9e5fefd790a">csi_set_scroll_region</a> (void)</td></tr>
-<tr class="memdesc:aea7df9ad907206a5740ca9e5fefd790a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the scrolling margins with CSI r (DECSTBM).  <br /></td></tr>
+<tr class="memitem:aea7df9ad907206a5740ca9e5fefd790a" id="r_aea7df9ad907206a5740ca9e5fefd790a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#aea7df9ad907206a5740ca9e5fefd790a">csi_set_scroll_region</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:aea7df9ad907206a5740ca9e5fefd790a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac0c59ee1deb45644fb12d51870311700" id="r_ac0c59ee1deb45644fb12d51870311700"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#ac0c59ee1deb45644fb12d51870311700">mark_rows_dirty</a> (int r0, int r1)</td></tr>
-<tr class="memdesc:ac0c59ee1deb45644fb12d51870311700"><td class="mdescLeft">&#160;</td><td class="mdescRight">Grow the batch row range to cover <code></code>[r0, r1] and mark every cell in those rows dirty.  <br /></td></tr>
-<tr class="separator:ac0c59ee1deb45644fb12d51870311700"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adda5433d65dd14ab767b6198142fa43c" id="r_adda5433d65dd14ab767b6198142fa43c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#adda5433d65dd14ab767b6198142fa43c">scroll_region_down</a> (void)</td></tr>
-<tr class="memdesc:adda5433d65dd14ab767b6198142fa43c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scroll the DECSTBM region down by one row.  <br /></td></tr>
-<tr class="separator:adda5433d65dd14ab767b6198142fa43c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad42bbb59c7c71ffa0102b5612db175a5" id="r_ad42bbb59c7c71ffa0102b5612db175a5"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#ad42bbb59c7c71ffa0102b5612db175a5">csi_insert_lines</a> (void)</td></tr>
-<tr class="memdesc:ad42bbb59c7c71ffa0102b5612db175a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert blank lines at the cursor with CSI L (IL).  <br /></td></tr>
-<tr class="separator:ad42bbb59c7c71ffa0102b5612db175a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2b42d30fbcee9d32e81093422b3d7c85" id="r_a2b42d30fbcee9d32e81093422b3d7c85"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a2b42d30fbcee9d32e81093422b3d7c85">csi_delete_lines</a> (void)</td></tr>
-<tr class="memdesc:a2b42d30fbcee9d32e81093422b3d7c85"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete lines at the cursor with CSI M (DL).  <br /></td></tr>
-<tr class="separator:a2b42d30fbcee9d32e81093422b3d7c85"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7db7ffbb34457f15e761ac21391d95f5" id="r_a7db7ffbb34457f15e761ac21391d95f5"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a7db7ffbb34457f15e761ac21391d95f5">csi_repeat</a> (void)</td></tr>
-<tr class="memdesc:a7db7ffbb34457f15e761ac21391d95f5"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> <code>b</code> (REP) — repeat the last emitted codepoint Pn times.  <br /></td></tr>
+<tr class="memitem:a9e5215c3dde2e72447daa0486ee50aaf" id="r_a9e5215c3dde2e72447daa0486ee50aaf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a9e5215c3dde2e72447daa0486ee50aaf">csi_move_lines</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">direction</a>)</td></tr>
+<tr class="separator:a9e5215c3dde2e72447daa0486ee50aaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7db7ffbb34457f15e761ac21391d95f5" id="r_a7db7ffbb34457f15e761ac21391d95f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a7db7ffbb34457f15e761ac21391d95f5">csi_repeat</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:a7db7ffbb34457f15e761ac21391d95f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae66d416fcb919f2a3ed00390e69035d7" id="r_ae66d416fcb919f2a3ed00390e69035d7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#ae66d416fcb919f2a3ed00390e69035d7">csi_save_cursor</a> (void)</td></tr>
-<tr class="memdesc:ae66d416fcb919f2a3ed00390e69035d7"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> <code>s</code> — save cursor (paired with <code>CSI</code> <code>u</code>).  <br /></td></tr>
+<tr class="memitem:ae66d416fcb919f2a3ed00390e69035d7" id="r_ae66d416fcb919f2a3ed00390e69035d7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#ae66d416fcb919f2a3ed00390e69035d7">csi_save_cursor</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:ae66d416fcb919f2a3ed00390e69035d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a27a30c06a6b813a9cd83a4d8b2d73800" id="r_a27a30c06a6b813a9cd83a4d8b2d73800"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a27a30c06a6b813a9cd83a4d8b2d73800">csi_restore_cursor</a> (void)</td></tr>
-<tr class="memdesc:a27a30c06a6b813a9cd83a4d8b2d73800"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> <code>u</code> — restore cursor saved by <code>CSI</code> <code>s</code>.  <br /></td></tr>
+<tr class="memitem:a27a30c06a6b813a9cd83a4d8b2d73800" id="r_a27a30c06a6b813a9cd83a4d8b2d73800"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a27a30c06a6b813a9cd83a4d8b2d73800">csi_restore_cursor</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:a27a30c06a6b813a9cd83a4d8b2d73800"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a13481ca709daa8398739bba14a24f240" id="r_a13481ca709daa8398739bba14a24f240"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a13481ca709daa8398739bba14a24f240">handle_csi</a> (void)</td></tr>
-<tr class="memdesc:a13481ca709daa8398739bba14a24f240"><td class="mdescLeft">&#160;</td><td class="mdescRight">Final-byte dispatcher for the assembled CSI sequence.  <br /></td></tr>
+<tr class="memitem:a13481ca709daa8398739bba14a24f240" id="r_a13481ca709daa8398739bba14a24f240"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="csi_8c.html#a13481ca709daa8398739bba14a24f240">handle_csi</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:a13481ca709daa8398739bba14a24f240"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run the sequence that is in esc_buf.  <br /></td></tr>
 <tr class="separator:a13481ca709daa8398739bba14a24f240"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p><code>CSI</code> sequence parser and dispatcher. </p>
-<p>Owns the <code>CSI</code> param parser shared with <code><a class="el" href="sgr_8c.html" title="Select Graphic Rendition (SGR) handling — CSI m parsing.">sgr.c</a></code>, the per-final-byte command helpers (cursor movement, erase, save/restore, REP, DEC private modes), and the <a class="el" href="csi_8c.html#a13481ca709daa8398739bba14a24f240">handle_csi</a> switch that drives them. The complementary UTF-8 / ESC state machine and SGR colour handling live in <code><a class="el" href="ansi_8c.html" title="ANSI/CSI escape parser, UTF-8 decoder, and SGR/colour resolution for the framebuffer console.">ansi.c</a></code> and <code><a class="el" href="sgr_8c.html" title="Select Graphic Rendition (SGR) handling — CSI m parsing.">sgr.c</a></code> respectively. </p>
+<div class="textblock"><p><code>CSI</code> sequences: cursor, erase, scroll and modes. </p>
+<p>Colours are in <a class="el" href="sgr_8c.html" title="CSI m: colours and attributes of the text.">sgr.c</a>, the rest of the parser in <a class="el" href="ansi_8c.html" title="Escape sequences and UTF-8: turns the bytes into characters.">ansi.c</a>. </p>
 </div><h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="aa232a9d9e55cc8270835ac82b83d8886" name="aa232a9d9e55cc8270835ac82b83d8886"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa232a9d9e55cc8270835ac82b83d8886">&#9670;&#160;</a></span>CSI_PARAM_MAX</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> CSI_PARAM_MAX&#160;&#160;&#160;9999</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Larger parameters are cut to this, far beyond any screen size. </p>
+
+</div>
+</div>
 <a id="aa99f9628806ddb86d7e4a50db9ad8fbd" name="aa99f9628806ddb86d7e4a50db9ad8fbd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa99f9628806ddb86d7e4a50db9ad8fbd">&#9670;&#160;</a></span>DEC_PM_MAX_PARAMS</h2>
 
@@ -177,28 +164,10 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define DEC_PM_MAX_PARAMS&#160;&#160;&#160;4</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> DEC_PM_MAX_PARAMS&#160;&#160;&#160;4</td>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Capacity of the DEC private-mode param vector. xterm only ever sends a handful of modes in one sequence; 4 covers every real-world case without growing the kernel stack. </p>
-
-</div>
-</div>
-<a id="a78314d1eaa429ea62676c154fd28082e" name="a78314d1eaa429ea62676c154fd28082e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a78314d1eaa429ea62676c154fd28082e">&#9670;&#160;</a></span>DEC_PM_MIN_LEN</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define DEC_PM_MIN_LEN&#160;&#160;&#160;3</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p><code>esc_buf</code> length minimum for a valid private-mode sequence: <code></code>? + at least one digit + final byte. Anything shorter is malformed. </p>
 
 </div>
 </div>
@@ -213,9 +182,9 @@ Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void csi_absolute_axis </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> csi_absolute_axis </td>
           <td>(</td>
-          <td class="paramtype">char&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a>&#160;</td>
           <td class="paramname"><em>cmd</em></td><td>)</td>
           <td></td>
         </tr>
@@ -226,14 +195,6 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>CSI</code> <code>G</code> (CHA) / <code>CSI</code> <code>d</code> (VPA) — absolute column or row positioning. Both are 1-based on the wire and clamped to the grid. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">cmd</td><td>Final byte: <code>G</code> for column, <code>d</code> for row. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -257,9 +218,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void csi_cup </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> csi_cup </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -270,8 +231,6 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>CSI</code> <code>H</code> / <code>f</code> — cursor position. Row and column are 1-based on the wire; the cell grid is 0-based, so each gets a <code>-1</code>. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -295,9 +254,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void csi_cursor_move </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> csi_cursor_move </td>
           <td>(</td>
-          <td class="paramtype">char&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a>&#160;</td>
           <td class="paramname"><em>cmd</em></td><td>)</td>
           <td></td>
         </tr>
@@ -308,15 +267,6 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>CSI</code> <code>A/<code>B/<code>C/<code>D</code> —</code> relative</code> cursor</code> motion, clamped to the grid edge. </p>
-<p>One function for all four because they only differ in axis and sign; the clamp logic is identical and easy to get wrong if duplicated.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">cmd</td><td>Final byte, one of <code>A</code> / <code>B</code> / <code>C</code> / <code>D</code>. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -340,9 +290,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void csi_dec_private </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> csi_dec_private </td>
           <td>(</td>
-          <td class="paramtype">char&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a>&#160;</td>
           <td class="paramname"><em>cmd</em></td><td>)</td>
           <td></td>
         </tr>
@@ -353,63 +303,15 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>CSI</code> <code></code>?N <code>h</code> / <code>CSI</code> <code></code>?N <code>l</code> — DEC private mode set/reset. </p>
-<p>Parse-then-apply split: <a class="el" href="csi_8c.html#aa1974503471d82e5a1f8c1f465d20f21">dec_pm_parse_params</a> extracts the param list, <a class="el" href="csi_8c.html#afb4b84b02d0bdac03d9b1a8cd26cc839">dec_pm_apply</a> consumes one entry. Done this way so the parser does not need to know which modes the renderer cares about, and the apply step does not need to know how the param list was buffered.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">cmd</td><td><code>'h'</code> for set, <code>'l'</code> for reset. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a50732b884398cd74922fd3449bbc73cf_cgraph.svg" width="354" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a50732b884398cd74922fd3449bbc73cf_cgraph.svg" width="298" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a50732b884398cd74922fd3449bbc73cf_icgraph.svg" width="567" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a2b42d30fbcee9d32e81093422b3d7c85" name="a2b42d30fbcee9d32e81093422b3d7c85"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2b42d30fbcee9d32e81093422b3d7c85">&#9670;&#160;</a></span>csi_delete_lines()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void csi_delete_lines </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Delete lines at the cursor with CSI M (DL). </p>
-<p>Shift the remaining rows up and fill the space at the bottom margin with the current background colour. Ignore the command outside the region. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="csi_8c_a2b42d30fbcee9d32e81093422b3d7c85_cgraph.svg" width="100%" height="513"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a2b42d30fbcee9d32e81093422b3d7c85_icgraph.svg" width="571" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -424,9 +326,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void csi_erase_chars </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> csi_erase_chars </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -437,12 +339,10 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>CSI</code> <code>X</code> (ECH) — erase Pn chars at the cursor, no cursor move. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a70429ceb320ba5d04cd0d21ea2b0983f_cgraph.svg" width="583" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a70429ceb320ba5d04cd0d21ea2b0983f_cgraph.svg" width="426" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -462,9 +362,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void csi_erase_display </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> csi_erase_display </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -475,13 +375,10 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>CSI</code> <code>J</code> (ED) — erase in display (mode 0/1/2). </p>
-<p>Empty param defaults to mode 0 (cursor → end of display). Unknown modes drop silently so an obscure mode 3 (scrollback clear) doesn't burn output. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a7eae43490b5d98fbf307d2521bc09019_cgraph.svg" width="571" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a7eae43490b5d98fbf307d2521bc09019_cgraph.svg" width="428" height="110"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -501,9 +398,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void csi_erase_line </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> csi_erase_line </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -514,13 +411,10 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>CSI</code> <code>K</code> (EL) — erase in line (mode 0/1/2). </p>
-<p>Same default + drop-unknown rule as <a class="el" href="csi_8c.html#a7eae43490b5d98fbf307d2521bc09019">csi_erase_display</a>. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a26848e54b8dcf798b7cb2175e4af9a81_cgraph.svg" width="548" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a26848e54b8dcf798b7cb2175e4af9a81_cgraph.svg" width="406" height="110"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -530,8 +424,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="ad42bbb59c7c71ffa0102b5612db175a5" name="ad42bbb59c7c71ffa0102b5612db175a5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad42bbb59c7c71ffa0102b5612db175a5">&#9670;&#160;</a></span>csi_insert_lines()</h2>
+<a id="a9e5215c3dde2e72447daa0486ee50aaf" name="a9e5215c3dde2e72447daa0486ee50aaf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9e5215c3dde2e72447daa0486ee50aaf">&#9670;&#160;</a></span>csi_move_lines()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -540,10 +434,10 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void csi_insert_lines </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> csi_move_lines </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>direction</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -553,18 +447,15 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Insert blank lines at the cursor with CSI L (IL). </p>
-<p>Shift rows down within the scrolling region and discard rows that cross the bottom margin. Blank lines use the current background colour. Ignore the command when the cursor is outside the region. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="csi_8c_ad42bbb59c7c71ffa0102b5612db175a5_cgraph.svg" width="100%" height="513"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a9e5215c3dde2e72447daa0486ee50aaf_cgraph.svg" width="559" height="187"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_ad42bbb59c7c71ffa0102b5612db175a5_icgraph.svg" width="567" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a9e5215c3dde2e72447daa0486ee50aaf_icgraph.svg" width="567" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -579,9 +470,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int csi_param1 </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> csi_param1 </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -593,9 +484,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Convenience for cursor-movement sequences: parse first param, default to 1 when missing or zero. </p>
-<p>Matches CSI semantics for <code>CUU/<code>CUD/<code>CUF/<code>CUB</code> and</code> friends</code> —</code> a missing or zero count means "move by 1", not "move by 0". Returning 1 directly here keeps the <a class="el" href="csi_8c.html#a13481ca709daa8398739bba14a24f240">handle_csi</a> switch arms tiny.</p>
-<dl class="section return"><dt>Returns</dt><dd>First parameter or 1. </dd></dl>
+<p>First parameter of a sequence, 1 when missing or zero. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -604,7 +493,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a37411d42e9b1d6fea496d0d50b99507d_icgraph.svg" width="592" height="283"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a37411d42e9b1d6fea496d0d50b99507d_icgraph.svg" width="592" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -616,15 +505,15 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int csi_params </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> csi_params </td>
           <td>(</td>
-          <td class="paramtype">int *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> *&#160;</td>
           <td class="paramname"><em>pv</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>maxn</em>&#160;</td>
         </tr>
         <tr>
@@ -635,16 +524,8 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Parse up to <code>maxn</code> decimal parameters from <code>esc_buf</code> into <code>pv</code>. </p>
-<p>Empty fields default to 0 so a sequence like <code>CSI<code></code>;5<code>m</code> parses</code> as (0, 5) — matches xterm so SGR's "reset" semantics survive an empty first param. Stops before the final byte; <a class="el" href="csi_8c.html#a13481ca709daa8398739bba14a24f240">handle_csi</a> consumes it after.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">pv</td><td>Destination buffer for parsed params. </td></tr>
-    <tr><td class="paramname">maxn</td><td>Capacity of <code>pv</code>. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Number of params parsed. </dd></dl>
+<p>Read the numbers of esc_buf. An empty one is 0, as in xterm. </p>
+<dl class="section return"><dt>Returns</dt><dd>How many there are. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -663,9 +544,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void csi_repeat </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> csi_repeat </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -676,13 +557,10 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>CSI</code> <code>b</code> (REP) — repeat the last emitted codepoint Pn times. </p>
-<p>No-op when no codepoint has been emitted yet — there is nothing to repeat. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a7db7ffbb34457f15e761ac21391d95f5_cgraph.svg" width="587" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="csi_8c_a7db7ffbb34457f15e761ac21391d95f5_cgraph.svg" width="100%" height="441"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -702,9 +580,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void csi_restore_cursor </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> csi_restore_cursor </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -715,8 +593,6 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>CSI</code> <code>u</code> — restore cursor saved by <code>CSI</code> <code>s</code>. </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -735,9 +611,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void csi_save_cursor </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> csi_save_cursor </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -748,8 +624,6 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p><code>CSI</code> <code>s</code> — save cursor (paired with <code>CSI</code> <code>u</code>). </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -768,9 +642,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void csi_set_scroll_region </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> csi_set_scroll_region </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -781,9 +655,6 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Set the scrolling margins with CSI r (DECSTBM). </p>
-<p>Terminal rows start at 1 and both margins are inclusive. Omitted margins default to the screen edges. Invalid regions reset to full screen. The cursor returns to the origin. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -807,15 +678,15 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void dec_pm_apply </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> dec_pm_apply </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>mode</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td>
           <td class="paramname"><em>on</em>&#160;</td>
         </tr>
         <tr>
@@ -830,131 +701,10 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Apply one parsed DEC private-mode number with set/reset polarity. </p>
-<p>Only the modes the renderer honours are tracked: cursor visibility (25) and application cursor keys (1). Mode <code></code>?1049 (alt screen) is intentionally ignored — we draw into the live grid and accept the cosmetic mismatch in exchange for simpler state.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">mode</td><td>DEC private-mode number. </td></tr>
-    <tr><td class="paramname">on</td><td><code>true</code> for <code>h</code> (set), <code>false</code> for <code>l</code> (reset). </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_afb4b84b02d0bdac03d9b1a8cd26cc839_icgraph.svg" width="596" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="aa1974503471d82e5a1f8c1f465d20f21" name="aa1974503471d82e5a1f8c1f465d20f21"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa1974503471d82e5a1f8c1f465d20f21">&#9670;&#160;</a></span>dec_pm_parse_params()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static int dec_pm_parse_params </td>
-          <td>(</td>
-          <td class="paramtype">int *&#160;</td>
-          <td class="paramname"><em>pv</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Parse the DEC private-mode param list out of <code>esc_buf</code>. </p>
-<p><code>esc_buf</code> starts with <code></code>? followed by semicolon-separated decimals and then the final byte. Skips empty params (one stray <code></code>; doesn't add a zero), which matches xterm's quiet handling of malformed sequences.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">pv</td><td>Destination buffer, sized to <a class="el" href="csi_8c.html#aa99f9628806ddb86d7e4a50db9ad8fbd">DEC_PM_MAX_PARAMS</a>. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Number of params parsed. </dd></dl>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_aa1974503471d82e5a1f8c1f465d20f21_icgraph.svg" width="652" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a9418cb606a7f4ed4c8dcd795fed66ec0" name="a9418cb606a7f4ed4c8dcd795fed66ec0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9418cb606a7f4ed4c8dcd795fed66ec0">&#9670;&#160;</a></span>erase_rect()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void erase_rect </td>
-          <td>(</td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>y0</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>x0</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>y1</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>x1</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Blank the inclusive rectangle [(y0, x0), (y1, x1)] using the current SGR fg/bg. </p>
-<p>Skips cells that already match the target state — every CSI <code>K</code> (erase line) on a clean line would otherwise mark hundreds of unchanged cells dirty and waste VRAM bandwidth. Bounds-clamp per cell rather than per call so partially-off-screen rectangles still erase the visible region.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">y0</td><td>Top row (inclusive). </td></tr>
-    <tr><td class="paramname">x0</td><td>Left column (inclusive). </td></tr>
-    <tr><td class="paramname">y1</td><td>Bottom row (inclusive). </td></tr>
-    <tr><td class="paramname">x1</td><td>Right column (inclusive). </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a9418cb606a7f4ed4c8dcd795fed66ec0_cgraph.svg" width="587" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="csi_8c_a9418cb606a7f4ed4c8dcd795fed66ec0_icgraph.svg" width="100%" height="512"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -966,18 +716,16 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void handle_csi </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> handle_csi </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Final-byte dispatcher for the assembled CSI sequence. </p>
-<p><code>CSI</code> dispatcher — final-byte switch for a buffered CSI sequence. Defined in <code><a class="el" href="csi_8c.html" title="CSI sequence parser and dispatcher.">csi.c</a></code>; called from <code><a class="el" href="ansi_8c.html" title="ANSI/CSI escape parser, UTF-8 decoder, and SGR/colour resolution for the framebuffer console.">ansi.c</a>'s</code> state machine when <code>esc_buf</code> is complete.</p>
-<p>The DEC private-mode prefix (<code></code>?) is detected up-front and routed to <a class="el" href="csi_8c.html#a50732b884398cd74922fd3449bbc73cf">csi_dec_private</a>. Each remaining final byte hands off to a small per-command helper. Unknown final bytes are dropped silently — the modern terminal protocol is full of obscure sequences and erroring out would burn legitimate output to the screen. </p>
+<p>Run the sequence that is in esc_buf. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -986,83 +734,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a13481ca709daa8398739bba14a24f240_icgraph.svg" width="607" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="ac0c59ee1deb45644fb12d51870311700" name="ac0c59ee1deb45644fb12d51870311700"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac0c59ee1deb45644fb12d51870311700">&#9670;&#160;</a></span>mark_rows_dirty()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void mark_rows_dirty </td>
-          <td>(</td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>r0</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>r1</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Grow the batch row range to cover <code></code>[r0, r1] and mark every cell in those rows dirty. </p>
-<p>Row copies bypass the per-cell dirty flags. Mark the destination rows so the next <a class="el" href="flush_8c.html#ae697d8dd44245a3287fe4df39c1873fb">flush_batch</a> repaints them. </p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="csi_8c_ac0c59ee1deb45644fb12d51870311700_icgraph.svg" width="100%" height="401"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="adda5433d65dd14ab767b6198142fa43c" name="adda5433d65dd14ab767b6198142fa43c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adda5433d65dd14ab767b6198142fa43c">&#9670;&#160;</a></span>scroll_region_down()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void scroll_region_down </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Scroll the DECSTBM region down by one row. </p>
-<p>Scroll the current DECSTBM region down by one row (reverse-index semantics): rows <code></code>[scroll_top, scroll_bot-1] move to <code></code>[scroll_top+1, scroll_bot], and the top row of the region is blanked with the current SGR background. Cells outside the region are untouched. Used by the <code>ESC<code>M</code> </code>(RI) handler to satisfy ncurses' line-insert sequence.</p>
-<p>Shared by <code>ESC<code>M</code> </code>(RI) and any future scroll-on-RI logic. The shift is bottom-up so source rows are read before overwrite. Cells outside the region are untouched. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="csi_8c_adda5433d65dd14ab767b6198142fa43c_cgraph.svg" width="100%" height="476"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_adda5433d65dd14ab767b6198142fa43c_icgraph.svg" width="667" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="csi_8c_a13481ca709daa8398739bba14a24f240_icgraph.svg" width="576" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

@@ -1,7 +1,10 @@
 <map id="user/core/vega/include/vega/internal/lexer.h" name="user/core/vega/include/vega/internal/lexer.h">
-<area shape="rect" id="Node000001" title="vega tokenizer." alt="" coords="11,5,181,45"/>
-<area shape="rect" id="Node000002" title=" " alt="" coords="5,93,80,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,47,61,83,56,80,81,44"/>
-<area shape="rect" id="Node000003" href="$ast_8h.html" title="vega abstract syntax tree node types and constructors." alt="" coords="104,93,195,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="111,44,136,80,131,83,107,47"/>
+<area shape="rect" id="Node000001" title="Splits a script into tokens." alt="" coords="5,5,175,45"/>
+<area shape="rect" id="Node000002" href="$parse_8h.html" title="From the text of a script to its syntax tree." alt="" coords="37,93,143,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,46,93,79,87,79,87,46"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="49,240,131,265"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="88,119,79,152,77,192,84,226,79,227,71,192,74,151,83,118"/>
+<area shape="rect" id="Node000004" href="$ast_8h.html" title="Syntax tree of a script." alt="" coords="86,167,177,192"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="99,118,120,153,115,156,95,120"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="127,194,106,229,101,227,122,191"/>
 </map>

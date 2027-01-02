@@ -1,18 +1,7 @@
 <map id="ata_drive" name="ata_drive">
-<area shape="rect" id="Node000001" title="ATA drive descriptor." alt="" coords="278,288,361,313"/>
-<area shape="rect" id="Node000002" href="$structata__channel.html" title="ATA channel descriptor (primary or secondary)." alt="" coords="269,200,370,225"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="322,239,322,287,317,287,317,239"/>
-<area shape="rect" id="Node000003" href="$structproc.html" title="Process Control Block." alt="" coords="209,95,259,121"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="255,130,312,198,308,201,251,133"/>
-<area shape="poly" id="edge3_Node000003_Node000003" title=" " alt="" coords="274,98,282,101,286,108,277,117,260,119,259,114,275,113,281,108,279,105,272,103"/>
-<area shape="rect" id="Node000004" href="$structelf__image.html" title=" " alt="" coords="5,5,92,31"/>
-<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="71,38,110,67,162,88,209,100,208,105,160,93,107,72,68,42"/>
-<area shape="rect" id="Node000007" href="$structk__sigaction__t.html" title="Kernel&#45;side sigaction (Linux x86_64 ABI compatible)." alt="" coords="116,5,224,31"/>
-<area shape="poly" id="edge5_Node000003_Node000007" title=" " alt="" coords="180,43,193,68,220,93,216,97,189,71,176,45"/>
-<area shape="rect" id="Node000008" href="$structk__termios__t.html" title="Kernel mirror of musl&#39;s struct termios." alt="" coords="249,5,347,31"/>
-<area shape="poly" id="edge6_Node000003_Node000008" title=" " alt="" coords="288,45,271,71,248,97,244,93,267,68,283,42"/>
-<area shape="rect" id="Node000009" href="$structsyscall__frame.html" title="Saved registers on syscall entry (x86_64 System V layout)." alt="" coords="372,5,485,31"/>
-<area shape="poly" id="edge7_Node000003_Node000009" title=" " alt="" coords="400,40,340,72,261,101,259,96,338,67,398,35"/>
-<area shape="rect" id="Node000010" href="$structPACKED.html" title="Linear framebuffer description (fixed layout for syscall ABI)." alt="" coords="369,95,443,121"/>
-<area shape="poly" id="edge8_Node000002_Node000010" title=" " alt="" coords="401,135,392,157,377,178,346,202,342,198,373,174,387,154,396,133"/>
+<area shape="rect" id="Node000001" title="ATA drive descriptor." alt="" coords="15,181,97,207"/>
+<area shape="rect" id="Node000002" href="$structata__channel.html" title="ATA channel descriptor (primary or secondary)." alt="" coords="5,93,107,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,133,59,181,53,181,53,133"/>
+<area shape="rect" id="Node000003" href="$structPACKED.html" title="Linear framebuffer description (fixed layout for syscall ABI)." alt="" coords="19,5,93,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="59,45,59,93,53,93,53,45"/>
 </map>

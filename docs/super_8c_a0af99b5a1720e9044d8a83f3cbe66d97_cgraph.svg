@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Read one ext2 block worth of bytes into buf.">
+<g id="a_Node000001"><a xlink:title="Read one filesystem block (vol&#45;relative) into buf.">
 <polygon fill="#999999" stroke="#666666" points="90,-19 0,-19 0,0 90,0 90,-19"/>
 <text text-anchor="middle" x="45" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">vol_read_block</text>
 </a>

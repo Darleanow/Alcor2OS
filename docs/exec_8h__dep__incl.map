@@ -1,7 +1,9 @@
 <map id="user/sdk/vega/include/vega/internal/exec.h" name="user/sdk/vega/include/vega/internal/exec.h">
-<area shape="rect" id="Node000001" title="vega AST executor." alt="" coords="95,5,259,45"/>
-<area shape="rect" id="Node000002" href="$exec_8c.html" title="Walks vega AST nodes and runs them." alt="" coords="5,93,164,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="146,56,100,95,97,91,142,52"/>
-<area shape="rect" id="Node000003" href="$vega_8c.html" title="vega top&#45;level: host registration + lex → parse → execute → free." alt="" coords="189,93,349,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="211,52,257,91,253,95,208,56"/>
+<area shape="rect" id="Node000001" title="Runs the syntax tree." alt="" coords="195,5,359,45"/>
+<area shape="rect" id="Node000002" href="$user_2sdk_2vega_2exec_8c.html" title="Runs the syntax tree." alt="" coords="5,93,164,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="219,53,114,96,112,91,217,48"/>
+<area shape="rect" id="Node000003" href="$expand_8c.html" title="Variables, quotes and $ in the words." alt="" coords="189,93,365,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="279,59,279,93,274,93,274,59"/>
+<area shape="rect" id="Node000004" href="$vega_8c.html" title="Entry points of the library." alt="" coords="389,93,549,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="336,48,441,91,439,96,334,53"/>
 </map>

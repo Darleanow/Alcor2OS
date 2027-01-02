@@ -1,36 +1,21 @@
 <map id="cpu_invlpg" name="cpu_invlpg">
-<area shape="rect" id="Node000001" title="Invalidate a single page in the TLB." alt="" coords="832,228,924,253"/>
-<area shape="rect" id="Node000002" href="$vmm_8c.html#ae21b8be99797e7a1be0d7a5b328ef934" title="Map a virtual page to a physical page in the current address space." alt="" coords="651,104,743,129"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="846,222,715,132,718,127,849,218"/>
-<area shape="rect" id="Node000141" href="$vmm_8c.html#a6244b5d7fe137846a4daf0e46f73cac0" title="Allocate and map a range of consecutive virtual pages." alt="" coords="609,228,784,253"/>
-<area shape="poly" id="edge9_Node000001_Node000141" title=" " alt="" coords="818,243,784,243,784,238,818,238"/>
-<area shape="rect" id="Node000145" href="$vmm_8c.html#aeaa0c698c155c448ca914e36088c2e23" title="Unmap a virtual page from the current address space." alt="" coords="643,277,751,303"/>
-<area shape="poly" id="edge14_Node000001_Node000145" title=" " alt="" coords="819,259,745,280,744,275,818,254"/>
-<area shape="rect" id="Node000003" href="$sys__mm_8c.html#a7da07ec899f677a888d630e40f1635c2" title=" " alt="" coords="174,5,301,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="666,98,618,69,561,45,492,29,423,21,301,17,301,12,423,15,493,24,562,39,620,64,668,94"/>
-<area shape="rect" id="Node000005" href="$heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c" title="Expand heap by allocating and mapping new physical pages." alt="" coords="414,55,523,80"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="636,106,523,82,524,76,637,101"/>
-<area shape="rect" id="Node000139" href="$sys__mm_8c.html#acc8203bee043d8868e52505da29de6c0" title=" " alt="" coords="433,104,505,129"/>
-<area shape="poly" id="edge7_Node000002_Node000139" title=" " alt="" coords="637,119,505,119,505,114,637,114"/>
-<area shape="rect" id="Node000140" href="$sys__mm_8c.html#a4f2de5317a7c9ae2d00c06fb97664e30" title=" " alt="" coords="413,153,524,179"/>
-<area shape="poly" id="edge8_Node000002_Node000140" title=" " alt="" coords="637,132,525,157,524,152,636,127"/>
-<area shape="rect" id="Node000004" href="$sys__mm_8c.html#acad864e33862a96e5affd8f9f1003117" title=" " alt="" coords="5,253,99,279"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="163,34,148,44,126,68,107,96,80,156,64,213,57,254,52,253,59,212,75,154,102,93,122,65,145,40,160,30"/>
-<area shape="rect" id="Node000006" href="$heap_8c.html#a7e7a6625a49b6a560a47ae7575575264" title="Initialize the kernel heap allocator." alt="" coords="196,55,279,80"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="400,70,279,70,279,65,400,65"/>
-<area shape="rect" id="Node000009" href="$heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" title="Allocate memory from kernel heap." alt="" coords="200,104,275,129"/>
-<area shape="poly" id="edge6_Node000005_Node000009" title=" " alt="" coords="401,84,275,111,274,106,400,79"/>
-<area shape="rect" id="Node000142" href="$elf_8c.html#ac1396569a9a8edc3e72a606e32adfe98" title=" " alt="" coords="376,203,561,228"/>
-<area shape="poly" id="edge10_Node000141_Node000142" title=" " alt="" coords="595,232,561,228,562,223,596,227"/>
-<area shape="rect" id="Node000144" href="$sys__mm_8c.html#abdac42378ec121cb3f3b48c5af03ded3" title=" " alt="" coords="147,253,328,279"/>
-<area shape="poly" id="edge12_Node000141_Node000144" title=" " alt="" coords="596,249,328,264,328,258,595,244"/>
-<area shape="rect" id="Node000143" href="$elf_8c.html#a32d95081601786965b46c48021ed9d6f" title="Load an ELF64 executable into memory." alt="" coords="200,203,275,228"/>
-<area shape="poly" id="edge11_Node000142_Node000143" title=" " alt="" coords="362,218,275,218,275,213,362,213"/>
-<area shape="poly" id="edge13_Node000144_Node000004" title=" " alt="" coords="133,269,99,269,99,263,133,263"/>
-<area shape="rect" id="Node000146" href="$sys__mm_8c.html#a4a9a3125254665467fbc3e506c768b9a" title=" " alt="" coords="381,304,556,329"/>
-<area shape="poly" id="edge15_Node000145_Node000146" title=" " alt="" coords="629,301,556,309,556,304,628,295"/>
-<area shape="poly" id="edge17_Node000146_Node000004" title=" " alt="" coords="367,316,260,309,146,294,93,281,94,276,147,289,261,303,368,311"/>
-<area shape="poly" id="edge16_Node000146_Node000144" title=" " alt="" coords="396,304,295,281,297,276,397,298"/>
-<area shape="rect" id="Node000147" href="$sys__mm_8c.html#a02c0e569b4291ae0b76ce7e51f2afd9f" title=" " alt="" coords="183,355,292,380"/>
-<area shape="poly" id="edge18_Node000146_Node000147" title=" " alt="" coords="397,335,293,358,291,353,396,330"/>
+<area shape="rect" id="Node000001" title="Invalidate a single page in the TLB." alt="" coords="592,79,684,104"/>
+<area shape="rect" id="Node000002" href="$vmm_8c.html#a16690165d77625ceab31ba41b4f2e4a6" title="Give the page of a lazy mapping, or copy a shared page on a write." alt="" coords="395,29,539,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="579,77,512,57,513,52,581,72"/>
+<area shape="rect" id="Node000083" href="$vmm_8c.html#a90ec6741ec6ac2d18ff724fc7063a544" title="Allow or forbid writes to the mapped pages of a range." alt="" coords="391,79,544,104"/>
+<area shape="poly" id="edge5_Node000001_Node000083" title=" " alt="" coords="578,94,544,94,544,89,578,89"/>
+<area shape="rect" id="Node000085" href="$vmm_8c.html#a2e550a4036434955bccb7322a5728b4d" title="Unmap pages of the current address space and give up their memory." alt="" coords="391,128,543,153"/>
+<area shape="poly" id="edge7_Node000001_Node000085" title=" " alt="" coords="581,111,513,130,512,125,579,105"/>
+<area shape="rect" id="Node000003" href="$src_2kernel_2process_2exec_8c.html#a0acb0ee4337dd7c6df34ab5c64feff50" title="Give the page that a user address lacks: executable, stack, lazy mapping, or copy of a page shared by..." alt="" coords="165,29,343,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="382,45,343,45,343,39,382,39"/>
+<area shape="rect" id="Node000004" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="30,5,93,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="151,32,93,24,93,19,152,27"/>
+<area shape="rect" id="Node000005" href="$user_8c.html#ae0792461d4ec7c9df9c52b6427655e79" title=" " alt="" coords="5,55,117,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="152,58,118,63,117,57,151,53"/>
+<area shape="rect" id="Node000084" href="$sys__mm_8c.html#a1ae9787435c880b3ee1beb558a0879a8" title=" " alt="" coords="199,79,309,104"/>
+<area shape="poly" id="edge6_Node000083_Node000084" title=" " alt="" coords="377,94,310,94,310,89,377,89"/>
+<area shape="rect" id="Node000086" href="$sys__mm_8c.html#acad864e33862a96e5affd8f9f1003117" title=" " alt="" coords="207,128,301,153"/>
+<area shape="poly" id="edge8_Node000085_Node000086" title=" " alt="" coords="378,143,301,143,301,138,378,138"/>
+<area shape="rect" id="Node000087" href="$sys__mm_8c.html#a9662d1dc1a148541280d5799b9a36a59" title=" " alt="" coords="199,177,309,203"/>
+<area shape="poly" id="edge9_Node000085_Node000087" title=" " alt="" coords="399,159,309,180,308,175,398,154"/>
 </map>

@@ -1,21 +1,24 @@
 <map id="src/drivers/console/console.c" name="src/drivers/console/console.c">
-<area shape="rect" id="Node000001" title="Boot/panic logger on the linear framebuffer." alt="" coords="209,5,353,45"/>
+<area shape="rect" id="Node000001" title="Messages of the boot and of the panics, on the screen and in the log." alt="" coords="326,5,470,45"/>
 <area shape="rect" id="Node000002" href="$font_8h.html" title=" " alt="" coords="45,93,105,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="232,48,119,91,118,86,231,43"/>
-<area shape="rect" id="Node000004" href="$types_8h.html" title="Common type definitions and macros." alt="" coords="198,240,313,265"/>
-<area shape="poly" id="edge10_Node000001_Node000004" title=" " alt="" coords="264,47,221,98,200,132,185,168,182,180,184,191,201,213,222,231,219,235,197,217,180,193,176,180,179,166,195,129,217,95,260,44"/>
-<area shape="rect" id="Node000008" href="$io_8h.html" title="x86 I/O port access functions." alt="" coords="194,167,317,192"/>
-<area shape="poly" id="edge4_Node000001_Node000008" title=" " alt="" coords="280,46,262,153,257,153,275,45"/>
-<area shape="rect" id="Node000009" href="$console_8h.html" title="Kernel boot/panic logger on the linear framebuffer." alt="" coords="341,167,519,192"/>
-<area shape="poly" id="edge6_Node000001_Node000009" title=" " alt="" coords="290,44,307,80,333,117,362,140,392,158,389,163,359,145,329,120,302,83,285,47"/>
-<area shape="rect" id="Node000010" href="$kstdlib_8h.html" title="Kernel micro standard library." alt="" coords="343,93,466,119"/>
-<area shape="poly" id="edge8_Node000001_Node000010" title=" " alt="" coords="312,43,376,84,373,88,309,48"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="490,93,565,119"/>
-<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="341,43,479,87,478,92,339,48"/>
-<area shape="rect" id="Node000003" href="$font__bitmap_8h.html" title="8x16 monospace bitmap atlases used by the kernel boot logger." alt="" coords="5,167,119,192"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="327,47,119,97,118,92,325,41"/>
+<area shape="rect" id="Node000004" href="$types_8h.html" title="Common type definitions and macros." alt="" coords="226,240,341,265"/>
+<area shape="poly" id="edge12_Node000001_Node000004" title=" " alt="" coords="342,48,300,67,256,93,215,126,184,168,181,178,182,187,192,205,213,220,237,232,235,237,210,225,188,208,176,189,176,177,180,165,211,123,253,88,297,62,340,43"/>
+<area shape="rect" id="Node000008" href="$console_8h.html" title="Messages of the kernel on the screen, until the terminal of the programs (fb_console...." alt="" coords="195,167,372,192"/>
+<area shape="poly" id="edge4_Node000001_Node000008" title=" " alt="" coords="364,48,336,68,311,95,297,124,289,154,284,153,292,122,306,92,332,64,361,43"/>
+<area shape="rect" id="Node000009" href="$klog_8h.html" title="Log of the kernel on the debug port, which QEMU writes to a file." alt="" coords="321,93,475,119"/>
+<area shape="poly" id="edge6_Node000001_Node000009" title=" " alt="" coords="401,46,401,79,395,79,395,46"/>
+<area shape="rect" id="Node000010" title=" " alt="" coords="397,167,471,192"/>
+<area shape="poly" id="edge13_Node000001_Node000010" title=" " alt="" coords="440,43,468,64,490,92,493,111,488,129,463,159,459,156,483,127,488,111,485,94,464,68,436,48"/>
+<area shape="rect" id="Node000011" href="$pixel_8h.html" title="Pixels of a framebuffer, in the formats that we support." alt="" coords="496,167,655,192"/>
+<area shape="poly" id="edge8_Node000001_Node000011" title=" " alt="" coords="437,43,473,64,509,91,539,123,563,154,558,157,535,126,506,95,470,69,434,48"/>
+<area shape="rect" id="Node000012" href="$kstdlib_8h.html" title="Kernel micro standard library." alt="" coords="618,93,741,119"/>
+<area shape="poly" id="edge10_Node000001_Node000012" title=" " alt="" coords="466,43,626,87,625,92,465,48"/>
+<area shape="rect" id="Node000003" href="$font__bitmap_8h.html" title="8x16 monospace ISO Latin&#45;1 font (kbd lat1&#45;16.psfu), indexed by code point U+0000&#45;U+00FF." alt="" coords="5,167,119,192"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="76,119,69,154,64,153,71,119"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="94,190,212,233,210,238,92,195"/>
-<area shape="poly" id="edge5_Node000008_Node000004" title=" " alt="" coords="258,192,258,226,253,226,253,192"/>
-<area shape="poly" id="edge7_Node000009_Node000004" title=" " alt="" coords="403,194,298,237,296,232,401,190"/>
-<area shape="poly" id="edge9_Node000010_Node000004" title=" " alt="" coords="452,116,488,129,520,145,532,156,539,167,540,180,533,194,520,205,500,215,448,231,387,242,327,249,327,243,386,236,446,225,498,210,517,201,529,190,535,179,534,169,528,159,517,150,486,134,450,121"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="98,189,236,233,234,238,97,195"/>
+<area shape="poly" id="edge5_Node000008_Node000004" title=" " alt="" coords="286,192,286,226,281,226,281,192"/>
+<area shape="poly" id="edge7_Node000009_Node000010" title=" " alt="" coords="406,118,424,153,420,156,402,120"/>
+<area shape="poly" id="edge9_Node000011_Node000004" title=" " alt="" coords="529,195,344,239,343,234,528,189"/>
+<area shape="poly" id="edge11_Node000012_Node000004" title=" " alt="" coords="684,119,685,155,681,176,669,194,647,209,615,221,532,239,439,248,354,253,354,247,439,243,531,233,614,216,644,204,665,190,676,174,680,155,679,119"/>
 </map>

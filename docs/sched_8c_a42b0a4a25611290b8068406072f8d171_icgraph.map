@@ -1,0 +1,32 @@
+<map id="proc_switch" name="proc_switch">
+<area shape="rect" id="Node000001" title="Switch to a process (called by scheduler or exec)." alt="" coords="719,197,817,223"/>
+<area shape="rect" id="Node000002" href="$sched_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run." alt="" coords="554,147,669,172"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="714,195,651,175,652,170,716,190"/>
+<area shape="rect" id="Node000068" href="$proc_8c.html#af48ef070397b1d4b5ec6de39f59295bd" title="Start the process 1." alt="" coords="552,221,671,247"/>
+<area shape="poly" id="edge15_Node000001_Node000068" title=" " alt="" coords="705,222,671,228,671,222,705,217"/>
+<area shape="rect" id="Node000003" href="$sched_8c.html#ae82260def3c053c895a522d59223af06" title="Syscall exit hook: run scheduler if proc_tick flagged preemption." alt="" coords="351,20,504,45"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="587,138,549,102,503,67,464,48,466,43,505,62,553,98,590,134"/>
+<area shape="rect" id="Node000006" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="386,121,469,147"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="540,152,469,142,469,137,540,147"/>
+<area shape="rect" id="Node000007" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title=" " alt="" coords="175,72,301,97"/>
+<area shape="poly" id="edge10_Node000002_Node000007" title=" " alt="" coords="576,142,542,125,503,111,451,100,397,92,301,87,302,81,398,87,452,94,505,106,544,120,578,138"/>
+<area shape="rect" id="Node000013" href="$sched_8c.html#ad3b5a11d3481f67c37712f8c07c04dab" title=" " alt="" coords="387,171,467,196"/>
+<area shape="poly" id="edge11_Node000002_Node000013" title=" " alt="" coords="541,171,468,181,467,175,540,166"/>
+<area shape="rect" id="Node000067" href="$sys__misc_8c.html#a5e3471c1de95c74948860ce6cac4d5ea" title=" " alt="" coords="363,220,491,245"/>
+<area shape="poly" id="edge14_Node000002_Node000067" title=" " alt="" coords="574,181,505,211,473,222,471,217,503,206,572,176"/>
+<area shape="rect" id="Node000004" href="$sched_8c.html#a85e42547090547fe92f2337caed4cdf9" title="Before an interrupt returns to user code: run another process if one was woken or if the time is over..." alt="" coords="5,23,125,48"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="355,20,302,13,238,8,174,13,110,25,109,20,173,7,238,3,303,7,356,15"/>
+<area shape="rect" id="Node000005" href="$sys__dispatch_8c.html#a95f2b068e142b45d49e5ee46268e9c95" title="Syscall dispatcher (called from ASM entry)." alt="" coords="173,23,303,48"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="337,37,303,37,303,32,337,31"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="372,123,287,100,288,95,374,117"/>
+<area shape="rect" id="Node000012" href="$sys__proc_8c.html#a090eb454e5e775be070239617ab682a6" title="Terminate the calling process with status." alt="" coords="200,121,276,147"/>
+<area shape="poly" id="edge9_Node000006_Node000012" title=" " alt="" coords="372,137,276,137,276,131,372,131"/>
+<area shape="poly" id="edge8_Node000007_Node000004" title=" " alt="" coords="179,71,110,51,112,46,181,66"/>
+<area shape="rect" id="Node000010" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="34,147,97,172"/>
+<area shape="poly" id="edge7_Node000007_Node000010" title=" " alt="" coords="190,105,174,111,93,149,91,144,172,106,188,100"/>
+<area shape="rect" id="Node000014" href="$sched_8c.html#ad87e123df83fe7bdfc4b0be4cd6a8d22" title="Sleep until proc_wakeup is called on channel." alt="" coords="192,171,284,196"/>
+<area shape="poly" id="edge12_Node000013_Node000014" title=" " alt="" coords="374,186,284,186,284,181,374,181"/>
+<area shape="rect" id="Node000045" href="$sched_8c.html#aa32a56df588e36a4e7c640d70ff71455" title="Like proc_sleep, but also returns &#45;ERESTART on a signal." alt="" coords="195,220,281,245"/>
+<area shape="poly" id="edge13_Node000013_Node000045" title=" " alt="" coords="375,200,282,224,281,219,374,194"/>
+<area shape="poly" id="edge16_Node000068_Node000010" title=" " alt="" coords="558,253,480,271,383,285,330,287,276,284,223,276,172,260,140,243,112,219,73,174,77,170,116,215,143,238,174,256,224,271,277,279,330,282,382,280,479,266,556,248"/>
+</map>

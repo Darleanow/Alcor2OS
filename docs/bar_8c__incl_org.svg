@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Top / bottom one&#45;row bars (status, header).">
+<g id="a_Node000001"><a xlink:title="Status bar on the last row of the screen.">
 <polygon fill="#999999" stroke="#666666" points="318.5,-184 204.5,-184 204.5,-165 318.5,-165 318.5,-184"/>
 <text text-anchor="middle" x="261.5" y="-172" font-family="Helvetica,sans-Serif" font-size="10.00">user/lib/spazer/bar.c</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="user_2lib_2spazer_2internal_8h.html" target="_top" xlink:title="Translation&#45;unit&#45;local helpers shared between spazer modules.">
+<g id="a_Node000002"><a xlink:href="user_2lib_2spazer_2internal_8h.html" target="_top" xlink:title="Shared by the files of spazer, not public.">
 <polygon fill="white" stroke="#666666" points="255,-129 192,-129 192,-110 255,-110 255,-129"/>
 <text text-anchor="middle" x="223.5" y="-117" font-family="Helvetica,sans-Serif" font-size="10.00">internal.h</text>
 </a>
@@ -164,7 +164,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="palette_8h.html" target="_top" xlink:title="Spazer palette — re&#45;exports theme.h and boxdraw.h.">
+<g id="a_Node000008"><a xlink:href="palette_8h.html" target="_top" xlink:title="Spazer palette &#45; re&#45;exports theme.h and boxdraw.h.">
 <polygon fill="#fff0f0" stroke="red" points="389,-19 294,-19 294,0 389,0 389,-19"/>
 <text text-anchor="middle" x="341.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">spazer/palette.h</text>
 </a>

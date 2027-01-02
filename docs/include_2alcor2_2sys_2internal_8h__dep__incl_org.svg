@@ -21,7 +21,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="proc_8c.html" target="_top" xlink:title="Process lifecycle, scheduling, fork/exec/exit, and context switching.">
+<g id="a_Node000002"><a xlink:href="proc_8c.html" target="_top" xlink:title="Life of a process: clone, exit, waitpid.">
 <polygon fill="white" stroke="#666666" points="104,-30 0,-30 0,0 104,0 104,-30"/>
 <text text-anchor="start" x="8" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/process</text>
 <text text-anchor="middle" x="52" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/proc.c</text>
@@ -77,7 +77,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="sys__fs_8c.html" target="_top" xlink:title="Filesystem syscalls: open, close, stat, seek, rename, chdir, …">
+<g id="a_Node000005"><a xlink:href="sys__fs_8c.html" target="_top" xlink:title="Filesystem syscalls: open, close, stat, seek, rename, chdir, ...">
 <polygon fill="white" stroke="#666666" points="513.5,-24.5 388.5,-24.5 388.5,-5.5 513.5,-5.5 513.5,-24.5"/>
 <text text-anchor="middle" x="451" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/sys/sys_fs.c</text>
 </a>

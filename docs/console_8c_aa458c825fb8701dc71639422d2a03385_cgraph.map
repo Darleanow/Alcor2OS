@@ -1,11 +1,9 @@
 <map id="console_clear" name="console_clear">
-<area shape="rect" id="Node000001" title="Clear the console screen." alt="" coords="5,31,116,56"/>
-<area shape="rect" id="Node000002" href="$console_8c.html#a2b43e87d614b0efffcde543dfa509e53" title="Fill rows [y0, y1) with ctx.bg, fast&#45;path on 32 bpp." alt="" coords="164,31,307,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,41,150,41,150,46,116,46"/>
-<area shape="rect" id="Node000003" href="$console_8c.html#ae9c3b5db44210cdbd47ac966f140000d" title="Paint one pixel at (x, y) honoring the framebuffer&#39;s bpp." alt="" coords="355,31,456,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="307,41,341,41,341,46,307,46"/>
-<area shape="rect" id="Node000004" href="$console_8c.html#ae3f4f5ee0dd478d1795f578e759a9e17" title="Write a 16bpp pixel by reducing c to RGB565." alt="" coords="504,5,595,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="456,32,490,26,491,31,457,37"/>
-<area shape="rect" id="Node000005" href="$console_8c.html#acc49ff20a10272e2bf3e806ae3d6e37c" title="Write a 24bpp pixel as B,G,R in little&#45;endian order." alt="" coords="504,55,595,80"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="457,49,491,55,490,60,456,54"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,116,31"/>
+<area shape="rect" id="Node000002" href="$console_8c.html#aba57aaa6e57f9ae9b526eb009b4ebc3d" title=" " alt="" coords="164,5,256,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,15,150,15,150,21,116,21"/>
+<area shape="rect" id="Node000003" href="$console_8c.html#a4a7e00e03273ce6cca15c60fe35cb607" title=" " alt="" coords="304,5,385,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="256,15,290,15,290,21,256,21"/>
+<area shape="rect" id="Node000004" href="$pixel_8h.html#a001d926ba83f13f88314613098caa74b" title="Write the color 0xRRGGBB in a pixel of bytes bytes." alt="" coords="433,5,527,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="385,15,420,15,420,21,385,21"/>
 </map>

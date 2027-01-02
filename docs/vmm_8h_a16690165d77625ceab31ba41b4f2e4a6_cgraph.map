@@ -1,0 +1,35 @@
+<map id="vmm_handle_fault" name="vmm_handle_fault">
+<area shape="rect" id="Node000001" title="Give the page of a lazy mapping, or copy a shared page on a write." alt="" coords="5,207,149,232"/>
+<area shape="rect" id="Node000002" href="$cpu_8c.html#a79c2518c5bb9a861f616254c974685b4" title="Invalidate a single page in the TLB." alt="" coords="214,5,306,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="82,205,97,172,122,128,155,81,196,40,202,35,205,39,199,44,159,85,126,131,102,175,86,207"/>
+<area shape="rect" id="Node000003" href="$cpu_8c.html#ad54396d8de90b403e89f908d3ea11421" title="Get the current CR3 (PML4) value." alt="" coords="206,55,314,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="87,205,132,155,162,125,196,97,216,84,219,89,199,101,166,129,135,158,91,208"/>
+<area shape="rect" id="Node000004" href="$vmm_8c.html#a3c0f3faa10107d91645fcff63193906d" title=" " alt="" coords="217,156,303,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="123,204,203,182,204,187,125,209"/>
+<area shape="rect" id="Node000009" href="$vmm_8h.html#acfde1af0ea5a7f8a4a36bf179efeeab8" title="Convert physical address to virtual (HHDM)." alt="" coords="732,156,835,181"/>
+<area shape="poly" id="edge13_Node000001_Node000009" title=" " alt="" coords="91,204,136,170,165,153,197,141,268,122,330,111,386,107,438,108,547,121,684,141,730,150,729,155,684,146,546,126,438,113,386,112,331,117,270,127,198,146,167,158,138,175,94,209"/>
+<area shape="rect" id="Node000011" href="$pmm_8c.html#aaf1cb4d4ed39fc7c0f16f239076e2817" title="Allocate a single 4K page." alt="" coords="736,231,831,256"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="150,224,371,239,563,243,722,242,722,247,563,248,371,245,149,229"/>
+<area shape="rect" id="Node000014" href="$vmm_8c.html#a843524bb881a1861ac8c9b86eacf77a5" title=" " alt="" coords="371,205,493,231"/>
+<area shape="poly" id="edge10_Node000001_Node000014" title=" " alt="" coords="149,216,357,216,357,221,149,222"/>
+<area shape="rect" id="Node000015" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="217,308,303,333"/>
+<area shape="poly" id="edge12_Node000001_Node000015" title=" " alt="" coords="101,230,199,286,223,299,220,304,196,291,99,234"/>
+<area shape="rect" id="Node000016" href="$pmm_8c.html#a1748abf05ac6d0d75cca5c6152b9005e" title="Give up a page. It is free once its last owner gives it up." alt="" coords="215,357,305,383"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="90,230,133,283,164,315,199,342,210,349,207,353,196,347,161,319,129,287,86,234"/>
+<area shape="rect" id="Node000019" href="$pmm_8c.html#aeee6b6e9b91f22c4c7559bba68943174" title="Whether a page has several owners." alt="" coords="197,407,323,432"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="87,231,127,306,159,352,199,392,207,398,204,402,196,396,155,355,122,309,82,233"/>
+<area shape="rect" id="Node000005" href="$vmm_8c.html#afb3f6dcb9e6d9562a4a010600a2ebe8d" title="Entry of virt in the table of a level: 1 for its page, 2 for the table that holds this entry." alt="" coords="389,156,475,181"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="304,166,375,166,375,171,304,171"/>
+<area shape="rect" id="Node000006" href="$vmm_8c.html#a71690566f6b6c5db5018fc1c6d79af12" title=" " alt="" coords="541,205,684,231"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="476,178,553,199,552,204,474,183"/>
+<area shape="rect" id="Node000013" href="$vmm_8c.html#adc131f125c0a181f2a1c14417bf6ffeb" title=" " alt="" coords="561,156,664,181"/>
+<area shape="poly" id="edge8_Node000005_Node000013" title=" " alt="" coords="475,166,548,166,548,171,475,171"/>
+<area shape="poly" id="edge6_Node000006_Node000009" title=" " alt="" coords="657,203,724,183,726,188,658,208"/>
+<area shape="poly" id="edge7_Node000006_Node000011" title=" " alt="" coords="685,226,723,232,722,237,684,231"/>
+<area shape="poly" id="edge9_Node000013_Node000009" title=" " alt="" coords="664,166,718,166,718,171,664,171"/>
+<area shape="poly" id="edge11_Node000014_Node000006" title=" " alt="" coords="494,215,528,215,528,221,494,221"/>
+<area shape="rect" id="Node000017" href="$pmm_8c.html#a78d3f361acde9530698abc462b604bd1" title=" " alt="" coords="379,332,485,357"/>
+<area shape="poly" id="edge16_Node000016_Node000017" title=" " alt="" coords="305,361,364,352,365,357,305,366"/>
+<area shape="rect" id="Node000018" href="$pmm_8c.html#a4f500963d3ac59e31b3e3cae70359e3a" title=" " alt="" coords="382,381,482,407"/>
+<area shape="poly" id="edge17_Node000016_Node000018" title=" " alt="" coords="305,374,369,383,368,388,305,379"/>
+</map>

@@ -80,7 +80,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>High-level directory operations — readdir, mkdir, unlink, rmdir.  
+<p>High-level directory operations - readdir, mkdir, unlink, rmdir.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="errno_8h_source.html">alcor2/errno.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="ext2_8h_source.html">alcor2/fs/ext2.h</a>&gt;</code><br />
@@ -97,49 +97,51 @@ Include dependency graph for dir.c:</div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a3e69961a705942983f926276c85ea61e" id="r_a3e69961a705942983f926276c85ea61e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#a3e69961a705942983f926276c85ea61e">EXT2_DEFAULT_DIR_MODE</a>&#160;&#160;&#160;0755</td></tr>
-<tr class="memdesc:a3e69961a705942983f926276c85ea61e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default Unix mode for new directories — drwxr-xr-x.  <br /></td></tr>
+<tr class="memitem:a3e69961a705942983f926276c85ea61e" id="r_a3e69961a705942983f926276c85ea61e"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#a3e69961a705942983f926276c85ea61e">EXT2_DEFAULT_DIR_MODE</a>&#160;&#160;&#160;0755</td></tr>
+<tr class="memdesc:a3e69961a705942983f926276c85ea61e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default Unix mode for new directories - drwxr-xr-x.  <br /></td></tr>
 <tr class="separator:a3e69961a705942983f926276c85ea61e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae45e081ad3ffc609d16423f3ccb91cf2" id="r_ae45e081ad3ffc609d16423f3ccb91cf2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#ae45e081ad3ffc609d16423f3ccb91cf2">EXT2_DOT_DIRENT_LEN</a>&#160;&#160;&#160;12u</td></tr>
+<tr class="memitem:ae45e081ad3ffc609d16423f3ccb91cf2" id="r_ae45e081ad3ffc609d16423f3ccb91cf2"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#ae45e081ad3ffc609d16423f3ccb91cf2">EXT2_DOT_DIRENT_LEN</a>&#160;&#160;&#160;12u</td></tr>
 <tr class="memdesc:ae45e081ad3ffc609d16423f3ccb91cf2"><td class="mdescLeft">&#160;</td><td class="mdescRight">On-disk size of a "." dirent: 8-byte header + 1 name byte aligned to <a class="el" href="dir__entry_8c.html#a25c6d3ae6bd3590b0c8b30f23b8520d0">EXT2_DIRENT_ALIGN</a> (4 bytes).  <br /></td></tr>
 <tr class="separator:ae45e081ad3ffc609d16423f3ccb91cf2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a0a495f5d7948e5b9f28ff42b63a59979" id="r_a0a495f5d7948e5b9f28ff42b63a59979"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#a0a495f5d7948e5b9f28ff42b63a59979">fill_entry_from_dirent</a> (const <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, const ext2_dirent_t *de, <a class="el" href="structext2__entry__t.html">ext2_entry_t</a> *entry)</td></tr>
-<tr class="memdesc:a0a495f5d7948e5b9f28ff42b63a59979"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill <code>entry</code> with the public-facing view of a dirent.  <br /></td></tr>
-<tr class="separator:a0a495f5d7948e5b9f28ff42b63a59979"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ababeb4e8c776d2b2c367e0f49234c2f9" id="r_ababeb4e8c776d2b2c367e0f49234c2f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#ababeb4e8c776d2b2c367e0f49234c2f9">ext2_readdir</a> (<a class="el" href="structext2__file__t.html">ext2_file_t</a> *dir, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> index, <a class="el" href="structext2__entry__t.html">ext2_entry_t</a> *entry)</td></tr>
-<tr class="memdesc:ababeb4e8c776d2b2c367e0f49234c2f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the entry at <code>index</code> from an open directory.  <br /></td></tr>
+<tr class="memitem:a67895808709345c100e3139efe8ef797" id="r_a67895808709345c100e3139efe8ef797"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#a67895808709345c100e3139efe8ef797">fill_entry</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_dirent_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">de</a>, <a class="el" href="structext2__entry__t.html">ext2_entry_t</a> *entry)</td></tr>
+<tr class="separator:a67895808709345c100e3139efe8ef797"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ababeb4e8c776d2b2c367e0f49234c2f9" id="r_ababeb4e8c776d2b2c367e0f49234c2f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#ababeb4e8c776d2b2c367e0f49234c2f9">ext2_readdir</a> (<a class="el" href="structext2__file__t.html">ext2_file_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">dir</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">index</a>, <a class="el" href="structext2__entry__t.html">ext2_entry_t</a> *entry)</td></tr>
+<tr class="memdesc:ababeb4e8c776d2b2c367e0f49234c2f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read a directory entry, without its size.  <br /></td></tr>
 <tr class="separator:ababeb4e8c776d2b2c367e0f49234c2f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a50965d840027273bd97786f78aab5010" id="r_a50965d840027273bd97786f78aab5010"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#a50965d840027273bd97786f78aab5010">init_directory_inode</a> (ext2_inode_t *inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> block_size)</td></tr>
+<tr class="memitem:a50965d840027273bd97786f78aab5010" id="r_a50965d840027273bd97786f78aab5010"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#a50965d840027273bd97786f78aab5010">init_directory_inode</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> block_size)</td></tr>
 <tr class="memdesc:a50965d840027273bd97786f78aab5010"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise the in-memory new-directory inode.  <br /></td></tr>
 <tr class="separator:a50965d840027273bd97786f78aab5010"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac8168e91870d7204651f2225f36f612e" id="r_ac8168e91870d7204651f2225f36f612e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#ac8168e91870d7204651f2225f36f612e">seed_dot_dotdot</a> (<a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *block_buf, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> block_size, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> self_ino, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> parent_ino)</td></tr>
+<tr class="memitem:ac8168e91870d7204651f2225f36f612e" id="r_ac8168e91870d7204651f2225f36f612e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#ac8168e91870d7204651f2225f36f612e">seed_dot_dotdot</a> (<a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">block_buf</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> block_size, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">self_ino</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">parent_ino</a>)</td></tr>
 <tr class="memdesc:ac8168e91870d7204651f2225f36f612e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Populate <code>block_buf</code> with the <code></code>. and <code></code>.. dirents.  <br /></td></tr>
 <tr class="separator:ac8168e91870d7204651f2225f36f612e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae8b1d460d057e6b7e793044f392a1274" id="r_ae8b1d460d057e6b7e793044f392a1274"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#ae8b1d460d057e6b7e793044f392a1274">mkdir_seed_first_block</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> self_ino, ext2_inode_t *inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> parent_ino, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> preferred_grp)</td></tr>
+<tr class="memitem:ae8b1d460d057e6b7e793044f392a1274" id="r_ae8b1d460d057e6b7e793044f392a1274"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#ae8b1d460d057e6b7e793044f392a1274">mkdir_seed_first_block</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">self_ino</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">parent_ino</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">preferred_grp</a>)</td></tr>
 <tr class="memdesc:ae8b1d460d057e6b7e793044f392a1274"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate the first data block, seed it with ./.., persist it, and wire it into <code>inode</code>.  <br /></td></tr>
 <tr class="separator:ae8b1d460d057e6b7e793044f392a1274"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a040966dd0c8ee506f6df4f40a6729ad2" id="r_a040966dd0c8ee506f6df4f40a6729ad2"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#a040966dd0c8ee506f6df4f40a6729ad2">mkdir_validate_target</a> (const <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, const char *path, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> *out_parent_ino, ext2_inode_t *out_parent_inode, char *out_name)</td></tr>
-<tr class="memdesc:a040966dd0c8ee506f6df4f40a6729ad2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Validate the path-target / split-name / resolve-parent triple.  <br /></td></tr>
-<tr class="separator:a040966dd0c8ee506f6df4f40a6729ad2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a458de0420c3306a94856dd0c8d688879" id="r_a458de0420c3306a94856dd0c8d688879"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#a458de0420c3306a94856dd0c8d688879">mkdir_finalize_or_rollback</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> new_ino, ext2_inode_t *new_inode, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> parent_ino, ext2_inode_t *parent_inode, const char *dirname, <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> seed_ret)</td></tr>
+<tr class="memitem:a7b57fb2e3b865cc7da7501a5fae58bcb" id="r_a7b57fb2e3b865cc7da7501a5fae58bcb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#a7b57fb2e3b865cc7da7501a5fae58bcb">resolve_new_entry</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out_parent_ino</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out_parent_inode</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out_name</a>)</td></tr>
+<tr class="memdesc:a7b57fb2e3b865cc7da7501a5fae58bcb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find where to create <code>path</code>, that must not exist.  <br /></td></tr>
+<tr class="separator:a7b57fb2e3b865cc7da7501a5fae58bcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a458de0420c3306a94856dd0c8d688879" id="r_a458de0420c3306a94856dd0c8d688879"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#a458de0420c3306a94856dd0c8d688879">mkdir_finalize_or_rollback</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">new_ino</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">new_inode</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">parent_ino</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">parent_inode</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">dirname</a>, <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">seed_ret</a>)</td></tr>
 <tr class="memdesc:a458de0420c3306a94856dd0c8d688879"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persist the new directory or roll back its allocations.  <br /></td></tr>
 <tr class="separator:a458de0420c3306a94856dd0c8d688879"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a28d0deef2247c3e0c95faa3a132818cb" id="r_a28d0deef2247c3e0c95faa3a132818cb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#a28d0deef2247c3e0c95faa3a132818cb">ext2_mkdir</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, const char *path)</td></tr>
-<tr class="memdesc:a28d0deef2247c3e0c95faa3a132818cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a directory on an ext2 volume.  <br /></td></tr>
+<tr class="memitem:a28d0deef2247c3e0c95faa3a132818cb" id="r_a28d0deef2247c3e0c95faa3a132818cb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#a28d0deef2247c3e0c95faa3a132818cb">ext2_mkdir</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td></tr>
+<tr class="memdesc:a28d0deef2247c3e0c95faa3a132818cb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a new directory.  <br /></td></tr>
 <tr class="separator:a28d0deef2247c3e0c95faa3a132818cb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab2db24d7e702d63816085153ecf3eef7" id="r_ab2db24d7e702d63816085153ecf3eef7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#ab2db24d7e702d63816085153ecf3eef7">ext2_unlink</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, const char *path)</td></tr>
+<tr class="memitem:a7d57a9caac205bf96f6b29568457f669" id="r_a7d57a9caac205bf96f6b29568457f669"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#a7d57a9caac205bf96f6b29568457f669">drop_inode_link</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> ino, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *inode)</td></tr>
+<tr class="memdesc:a7d57a9caac205bf96f6b29568457f669"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drop one link, freeing the inode if it was the last.  <br /></td></tr>
+<tr class="separator:a7d57a9caac205bf96f6b29568457f669"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab2db24d7e702d63816085153ecf3eef7" id="r_ab2db24d7e702d63816085153ecf3eef7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#ab2db24d7e702d63816085153ecf3eef7">ext2_unlink</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td></tr>
 <tr class="memdesc:ab2db24d7e702d63816085153ecf3eef7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a file from an ext2 volume.  <br /></td></tr>
 <tr class="separator:ab2db24d7e702d63816085153ecf3eef7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa4c996b297c8e722153eb3b32cd065ca" id="r_aa4c996b297c8e722153eb3b32cd065ca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#aa4c996b297c8e722153eb3b32cd065ca">ext2_rmdir</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, const char *path)</td></tr>
-<tr class="memdesc:aa4c996b297c8e722153eb3b32cd065ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove an empty directory from an ext2 volume.  <br /></td></tr>
+<tr class="memitem:aa4c996b297c8e722153eb3b32cd065ca" id="r_aa4c996b297c8e722153eb3b32cd065ca"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="dir_8c.html#aa4c996b297c8e722153eb3b32cd065ca">ext2_rmdir</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td></tr>
+<tr class="memdesc:aa4c996b297c8e722153eb3b32cd065ca"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove an empty directory.  <br /></td></tr>
 <tr class="separator:aa4c996b297c8e722153eb3b32cd065ca"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>High-level directory operations — readdir, mkdir, unlink, rmdir. </p>
-<p>Sits on top of the on-disk dirent primitives in <code><a class="el" href="dir__entry_8c.html" title="On-disk directory entry primitives — lookup, insert, remove, emptiness check.">dir_entry.c</a></code> (<code>dir_find_entry</code> / <code>dir_add_entry</code> / <code>dir_remove_entry</code> / <code>dir_is_empty</code>) and the path/inode/block-allocation layers. The separation keeps the rec_len byte arithmetic in one file so the VFS- facing ops here read as policy (link-count rules, free-on-zero-links, empty-on-rmdir) rather than dirent layout details. </p>
+<div class="textblock"><p>High-level directory operations - readdir, mkdir, unlink, rmdir. </p>
+<p>Sits on top of the on-disk dirent primitives in <code><a class="el" href="dir__entry_8c.html" title="On-disk directory entry primitives - lookup, insert, remove, emptiness check.">dir_entry.c</a></code> (<code>dir_find_entry</code> / <code>dir_add_entry</code> / <code>dir_remove_entry</code> / <code>dir_is_empty</code>) and the path/inode/block-allocation layers. </p>
 </div><h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="a3e69961a705942983f926276c85ea61e" name="a3e69961a705942983f926276c85ea61e"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3e69961a705942983f926276c85ea61e">&#9670;&#160;</a></span>EXT2_DEFAULT_DIR_MODE</h2>
@@ -148,12 +150,12 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define EXT2_DEFAULT_DIR_MODE&#160;&#160;&#160;0755</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> EXT2_DEFAULT_DIR_MODE&#160;&#160;&#160;0755</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Default Unix mode for new directories — drwxr-xr-x. </p>
+<p>Default Unix mode for new directories - drwxr-xr-x. </p>
 
 </div>
 </div>
@@ -164,18 +166,64 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define EXT2_DOT_DIRENT_LEN&#160;&#160;&#160;12u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> EXT2_DOT_DIRENT_LEN&#160;&#160;&#160;12u</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>On-disk size of a "." dirent: 8-byte header + 1 name byte aligned to <a class="el" href="dir__entry_8c.html#a25c6d3ae6bd3590b0c8b30f23b8520d0">EXT2_DIRENT_ALIGN</a> (4 bytes). </p>
-<p>Named so the <code>rec_len</code> math in <a class="el" href="dir_8c.html#ac8168e91870d7204651f2225f36f612e">seed_dot_dotdot</a> reads as "size of
-the dot entry" rather than the literal <code>12</code> it computes to. </p>
 
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
+<a id="a7d57a9caac205bf96f6b29568457f669" name="a7d57a9caac205bf96f6b29568457f669"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d57a9caac205bf96f6b29568457f669">&#9670;&#160;</a></span>drop_inode_link()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> drop_inode_link </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
+          <td class="paramname"><em>vol</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
+          <td class="paramname"><em>ino</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *&#160;</td>
+          <td class="paramname"><em>inode</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Drop one link, freeing the inode if it was the last. </p>
+<p>Drop one link from a non-directory inode, freeing it if unused.</p>
+<p>If a handle is still open, <a class="el" href="file_8c.html#ab3496119d1da698296609134293d2a0a">ext2_close</a> frees it instead. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="dir_8c_a7d57a9caac205bf96f6b29568457f669_cgraph.svg" width="100%" height="549"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="dir_8c_a7d57a9caac205bf96f6b29568457f669_icgraph.svg" width="459" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="a28d0deef2247c3e0c95faa3a132818cb" name="a28d0deef2247c3e0c95faa3a132818cb"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a28d0deef2247c3e0c95faa3a132818cb">&#9670;&#160;</a></span>ext2_mkdir()</h2>
 
@@ -191,7 +239,7 @@ the dot entry" rather than the literal <code>12</code> it computes to. </p>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>path</em>&#160;</td>
         </tr>
         <tr>
@@ -202,17 +250,8 @@ the dot entry" rather than the literal <code>12</code> it computes to. </p>
       </table>
 </div><div class="memdoc">
 
-<p>Create a directory on an ext2 volume. </p>
-<p>Create a new directory.</p>
-<p>Linear bring-up with rollback delegated to <a class="el" href="dir_8c.html#a458de0420c3306a94856dd0c8d688879">mkdir_finalize_or_rollback</a>.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume handle. </td></tr>
-    <tr><td class="paramname">path</td><td>Path for the new directory. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, negative errno on error. </dd></dl>
+<p>Create a new directory. </p>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, negative on error. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -258,22 +297,18 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Read the entry at <code>index</code> from an open directory. </p>
-<p>Read next directory entry.</p>
-<p>Walks the directory's data blocks from the start each call, counting non-deleted entries until it reaches <code>index</code>. Linear scan is the correct choice here: dir entries are variable-length, so a "seek to N" is meaningless on disk; the only authoritative way to find entry N is to walk N entries. Callers (readdir loops) just increment <code>index</code>.</p>
+<p>Read a directory entry, without its size. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">dir</td><td>Open directory handle. </td></tr>
-    <tr><td class="paramname">index</td><td>Zero-based entry index to fetch. </td></tr>
-    <tr><td class="paramname">entry</td><td>Output entry structure. </td></tr>
+    <tr><td class="paramname">index</td><td>Entry to read. Fast for the one after the previous call. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>1 if an entry was read, 0 at end, or negative errno on error. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>1 if entry read, 0 if end, negative on error. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="dir_8c_ababeb4e8c776d2b2c367e0f49234c2f9_cgraph.svg" width="100%" height="534"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="dir_8c_ababeb4e8c776d2b2c367e0f49234c2f9_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -298,7 +333,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>path</em>&#160;</td>
         </tr>
         <tr>
@@ -309,17 +344,14 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Remove an empty directory from an ext2 volume. </p>
-<p>Remove an empty directory.</p>
-<p>Refuses non-empty directories (-ENOTEMPTY) and the root (-EINVAL) up front so the destructive frees only run on cases that genuinely collapse to "no longer reachable".</p>
+<p>Remove an empty directory. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume handle. </td></tr>
-    <tr><td class="paramname">path</td><td>Path to the directory. </td></tr>
+    <tr><td class="paramname">path</td><td>Path to the directory to remove. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, negative errno on error. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, negative on error. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -348,7 +380,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>path</em>&#160;</td>
         </tr>
         <tr>
@@ -361,7 +393,7 @@ Here is the caller graph for this function:</div>
 
 <p>Remove a file from an ext2 volume. </p>
 <p>Delete a file from the filesystem.</p>
-<p>Decrements the link count; frees blocks/inode only when it reaches zero — preserves hard-link semantics even though the rest of the driver doesn't expose link/2.</p>
+<p>Decrements the link count; frees blocks/inode only when it reaches zero (hard links).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">vol</td><td>Volume handle. </td></tr>
@@ -383,8 +415,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a0a495f5d7948e5b9f28ff42b63a59979" name="a0a495f5d7948e5b9f28ff42b63a59979"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0a495f5d7948e5b9f28ff42b63a59979">&#9670;&#160;</a></span>fill_entry_from_dirent()</h2>
+<a id="a67895808709345c100e3139efe8ef797" name="a67895808709345c100e3139efe8ef797"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a67895808709345c100e3139efe8ef797">&#9670;&#160;</a></span>fill_entry()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -393,15 +425,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void fill_entry_from_dirent </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fill_entry </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
-          <td class="paramname"><em>vol</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const ext2_dirent_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_dirent_t</a> *&#160;</td>
           <td class="paramname"><em>de</em>, </td>
         </tr>
         <tr>
@@ -422,26 +448,15 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Fill <code>entry</code> with the public-facing view of a dirent. </p>
-<p>Copies the name (truncating to <a class="el" href="ext2_8h.html#a6ad00a92c201cbaaa173f97184714942">EXT2_NAME_MAX</a>), type, inode number, then resolves the target inode to surface its size — the size is a read-only summary, not authoritative state, so a stale-on-disk inode silently produces size=0 rather than failing the readdir.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume. </td></tr>
-    <tr><td class="paramname">de</td><td>Source dirent. </td></tr>
-    <tr><td class="paramname">entry</td><td>Output entry. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="dir_8c_a0a495f5d7948e5b9f28ff42b63a59979_cgraph.svg" width="664" height="283"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="dir_8c_a67895808709345c100e3139efe8ef797_cgraph.svg" width="224" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="dir_8c_a0a495f5d7948e5b9f28ff42b63a59979_icgraph.svg" width="508" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="dir_8c_a67895808709345c100e3139efe8ef797_icgraph.svg" width="424" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -456,9 +471,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void init_directory_inode </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> init_directory_inode </td>
           <td>(</td>
-          <td class="paramtype">ext2_inode_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *&#160;</td>
           <td class="paramname"><em>inode</em>, </td>
         </tr>
         <tr>
@@ -485,7 +500,7 @@ Here is the caller graph for this function:</div>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">inode</td><td>Inode (zeroed and then populated). </td></tr>
-    <tr><td class="paramname">block_size</td><td>Block size — the seed block is one full block. </td></tr>
+    <tr><td class="paramname">block_size</td><td>Block size - the seed block is one full block. </td></tr>
   </table>
   </dd>
 </dl>
@@ -512,7 +527,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> mkdir_finalize_or_rollback </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> mkdir_finalize_or_rollback </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em>, </td>
@@ -526,7 +541,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">ext2_inode_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *&#160;</td>
           <td class="paramname"><em>new_inode</em>, </td>
         </tr>
         <tr>
@@ -538,13 +553,13 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">ext2_inode_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *&#160;</td>
           <td class="paramname"><em>parent_inode</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>dirname</em>, </td>
         </tr>
         <tr>
@@ -604,7 +619,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> mkdir_seed_first_block </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> mkdir_seed_first_block </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em>, </td>
@@ -618,7 +633,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">ext2_inode_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *&#160;</td>
           <td class="paramname"><em>inode</em>, </td>
         </tr>
         <tr>
@@ -647,7 +662,6 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Allocate the first data block, seed it with ./.., persist it, and wire it into <code>inode</code>. </p>
-<p>Owns the buffer / block-alloc lifecycle so <a class="el" href="dir_8c.html#a28d0deef2247c3e0c95faa3a132818cb">ext2_mkdir</a> reads as a linear policy chain rather than carrying the alloc-rollback in line.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">vol</td><td>Volume. </td></tr>
@@ -672,25 +686,22 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a040966dd0c8ee506f6df4f40a6729ad2" name="a040966dd0c8ee506f6df4f40a6729ad2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a040966dd0c8ee506f6df4f40a6729ad2">&#9670;&#160;</a></span>mkdir_validate_target()</h2>
+<a id="a7b57fb2e3b865cc7da7501a5fae58bcb" name="a7b57fb2e3b865cc7da7501a5fae58bcb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7b57fb2e3b865cc7da7501a5fae58bcb">&#9670;&#160;</a></span>resolve_new_entry()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> mkdir_validate_target </td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> resolve_new_entry </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>path</em>, </td>
         </tr>
         <tr>
@@ -702,13 +713,13 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">ext2_inode_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_inode_t</a> *&#160;</td>
           <td class="paramname"><em>out_parent_inode</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>out_name</em>&#160;</td>
         </tr>
         <tr>
@@ -717,35 +728,25 @@ Here is the caller graph for this function:</div>
           <td></td><td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>Validate the path-target / split-name / resolve-parent triple. </p>
-<p>Same shape as <code>ext2_create's</code> parent validation but called out here because mkdir also needs the "not already an entry" check (vs. create which routes existing paths to open).</p>
+<p>Find where to create <code>path</code>, that must not exist. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume. </td></tr>
-    <tr><td class="paramname">path</td><td>Path to create. </td></tr>
-    <tr><td class="paramname">out_parent_ino</td><td>Output parent inode number. </td></tr>
-    <tr><td class="paramname">out_parent_inode</td><td>Output parent inode struct. </td></tr>
-    <tr><td class="paramname">out_name</td><td>Output basename (≥ <code>EXT2_NAME_MAX+1</code> bytes). </td></tr>
+    <tr><td class="paramname">out_name</td><td>Its last component, <code>EXT2_NAME_MAX</code> + 1 bytes. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, negative errno on validation failure. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, <code>-EEXIST</code>, or another negative errno. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="dir_8c_a040966dd0c8ee506f6df4f40a6729ad2_cgraph.svg" width="100%" height="499"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="dir_8c_a7b57fb2e3b865cc7da7501a5fae58bcb_cgraph.svg" width="100%" height="475"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="dir_8c_a040966dd0c8ee506f6df4f40a6729ad2_icgraph.svg" width="496" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="dir_8c_a7b57fb2e3b865cc7da7501a5fae58bcb_icgraph.svg" width="480" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -760,7 +761,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void seed_dot_dotdot </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> seed_dot_dotdot </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *&#160;</td>
           <td class="paramname"><em>block_buf</em>, </td>

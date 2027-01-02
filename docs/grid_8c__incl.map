@@ -1,0 +1,34 @@
+<map id="src/kernel/drivers/fb_console/grid.c" name="src/kernel/drivers/fb_console/grid.c">
+<area shape="rect" id="Node000001" title="Content of the terminal: the cells, and the history above them." alt="" coords="131,5,267,45"/>
+<area shape="rect" id="Node000002" href="$fb__console_8h.html" title="Kernel framebuffer text console." alt="" coords="326,93,523,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="254,43,379,86,378,91,252,48"/>
+<area shape="rect" id="Node000006" href="$types_8h.html" title="Common type definitions and macros." alt="" coords="156,255,271,280"/>
+<area shape="poly" id="edge16_Node000001_Node000006" title=" " alt="" coords="154,48,98,77,43,115,23,137,11,159,9,182,20,205,45,229,75,246,109,256,143,262,142,267,108,261,73,251,41,233,16,208,4,183,6,157,19,133,40,111,95,72,152,43"/>
+<area shape="rect" id="Node000009" href="$kstdlib_8h.html" title="Kernel micro standard library." alt="" coords="30,174,152,199"/>
+<area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="170,47,143,68,120,95,105,128,97,161,92,160,100,126,115,92,139,65,166,43"/>
+<area shape="rect" id="Node000010" href="$heap_8h.html" title="Kernel heap allocator." alt="" coords="129,93,269,119"/>
+<area shape="poly" id="edge14_Node000001_Node000010" title=" " alt="" coords="202,46,202,79,196,79,196,46"/>
+<area shape="rect" id="Node000011" href="$src_2kernel_2drivers_2fb__console_2internal_8h.html" title="State and functions shared by the files of the console." alt="" coords="540,167,725,207"/>
+<area shape="poly" id="edge17_Node000001_Node000011" title=" " alt="" coords="267,27,327,32,396,44,468,63,536,91,578,121,611,154,608,158,575,125,534,96,466,68,395,49,326,38,267,32"/>
+<area shape="rect" id="Node000003" href="$fb__console__ioctl_8h.html" title="Userspace&#45;facing ioctl interface for the framebuffer console." alt="" coords="296,255,478,280"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="428,119,429,159,422,207,405,244,400,242,416,206,423,158,423,119"/>
+<area shape="rect" id="Node000005" href="$ktermios_8h.html" title="musl&#45;compatible termios blob (60 bytes): settings of the terminal." alt="" coords="227,174,363,199"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="407,121,327,169,324,164,404,117"/>
+<area shape="poly" id="edge9_Node000002_Node000006" title=" " alt="" coords="424,120,409,162,395,187,377,209,333,237,285,255,283,250,330,232,373,205,391,184,404,160,419,118"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="475,328,558,353"/>
+<area shape="poly" id="edge10_Node000002_Node000007" title=" " alt="" coords="433,118,460,176,494,254,512,314,507,315,489,256,456,178,428,120"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="595,328,670,353"/>
+<area shape="poly" id="edge11_Node000002_Node000008" title=" " alt="" coords="524,110,588,117,652,127,705,143,726,153,740,165,751,186,752,208,746,230,733,251,698,291,662,322,658,318,695,287,729,248,741,227,747,207,746,187,736,168,723,158,703,148,650,133,587,122,523,115"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="265,328,336,353"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="375,282,327,321,323,317,371,278"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="285,201,237,247,234,243,281,198"/>
+<area shape="poly" id="edge8_Node000006_Node000004" title=" " alt="" coords="229,278,277,317,274,321,226,282"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="263,277,462,324,461,329,262,283"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="272,275,570,325,582,327,581,333,569,331,271,281"/>
+<area shape="poly" id="edge13_Node000009_Node000006" title=" " alt="" coords="111,197,186,245,183,249,108,202"/>
+<area shape="poly" id="edge15_Node000010_Node000006" title=" " alt="" coords="203,118,214,240,209,241,197,119"/>
+<area shape="poly" id="edge18_Node000011_Node000003" title=" " alt="" coords="574,209,436,253,435,248,573,204"/>
+<area shape="poly" id="edge19_Node000011_Node000006" title=" " alt="" coords="540,208,286,255,285,250,539,203"/>
+<area shape="poly" id="edge20_Node000011_Node000007" title=" " alt="" coords="620,209,536,318,532,315,616,206"/>
+<area shape="poly" id="edge21_Node000011_Node000008" title=" " alt="" coords="635,207,635,314,630,314,630,207"/>
+</map>

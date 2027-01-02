@@ -1,17 +1,13 @@
 <map id="vega_setvar" name="vega_setvar">
-<area shape="rect" id="Node000001" title="Assign value to vega variable name." alt="" coords="859,5,961,31"/>
-<area shape="rect" id="Node000002" href="$exec_8c.html#af380c909e0c9b94aa47bb10f1e682d9f" title=" " alt="" coords="705,31,811,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="846,31,812,37,811,32,845,26"/>
-<area shape="rect" id="Node000005" href="$exec_8c.html#a6f0734bc8531e4020187d8ba193a167c" title="Execute node and return its exit status (0 on success, non&#45;zero on failure, 127 if a command was not ..." alt="" coords="205,31,296,56"/>
-<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="845,17,623,13,484,17,344,27,297,35,296,30,344,22,484,11,623,8,845,12"/>
-<area shape="rect" id="Node000003" href="$exec_8c.html#ab7dead3657ee4c8808e9366db9a0e5f6" title=" " alt="" coords="479,56,657,81"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="692,55,658,59,657,54,691,50"/>
-<area shape="rect" id="Node000006" href="$exec_8c.html#ad8c357e186435f9520d738f6271e9cf9" title=" " alt="" coords="5,81,157,107"/>
-<area shape="poly" id="edge8_Node000002_Node000006" title=" " alt="" coords="728,66,695,83,658,97,591,110,521,118,383,123,258,118,157,108,158,102,258,112,383,118,521,113,590,104,657,91,693,78,726,61"/>
-<area shape="rect" id="Node000004" href="$exec_8c.html#ae80adbc2156956a944b33f5d1be0cc55" title=" " alt="" coords="344,56,431,81"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="465,71,431,71,431,66,465,66"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="330,61,296,54,297,49,331,56"/>
-<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="310,41,705,41,705,46,310,46"/>
-<area shape="poly" id="edge7_Node000005_Node000005" title=" " alt="" coords="274,19,267,12,251,9,237,11,229,16,228,22,232,29,227,32,223,22,225,13,235,6,251,4,269,7,278,16"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="195,63,125,84,124,79,194,57"/>
+<area shape="rect" id="Node000001" title="Set a variable, for the scripts that run next." alt="" coords="457,55,560,80"/>
+<area shape="rect" id="Node000002" href="$user_2sdk_2vega_2exec_8c.html#a67e8c0a229987eaec78de9e3d87b24de" title=" " alt="" coords="304,5,409,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="455,53,396,33,398,28,457,48"/>
+<area shape="rect" id="Node000007" href="$user_2sdk_2vega_2exec_8c.html#af33e5bb4029b694d060b4530e59a4f9a" title=" " alt="" coords="318,55,395,80"/>
+<area shape="poly" id="edge4_Node000001_Node000007" title=" " alt="" coords="444,70,395,70,395,65,444,65"/>
+<area shape="rect" id="Node000019" href="$user_2sdk_2vega_2exec_8c.html#a0f3a65cbd9d9ad792857cdeba58f7d4b" title=" " alt="" coords="319,104,395,129"/>
+<area shape="poly" id="edge5_Node000001_Node000019" title=" " alt="" coords="457,87,396,107,394,102,455,82"/>
+<area shape="rect" id="Node000003" href="$user_2sdk_2vega_2exec_8c.html#a5d18febc35fe9725c0046e3a4dd407d8" title=" " alt="" coords="177,5,256,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="290,21,256,21,256,15,290,15"/>
+<area shape="rect" id="Node000004" href="$user_2sdk_2vega_2exec_8c.html#a6832d7dec09ab56e9c0853025636309e" title=" " alt="" coords="5,5,129,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="164,21,129,21,129,15,164,15"/>
 </map>

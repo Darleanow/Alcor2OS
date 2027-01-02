@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Alcor2OS: user/include/vega/host.h File Reference</title>
+<title>Alcor2OS: user/sdk/vega/include/vega/host.h File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -69,7 +69,7 @@ $(function() {
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_111cd2f11cffd6d6d28d89ee0389ee9e.html">user</a></li><li class="navelem"><a class="el" href="dir_5880318873dbba54eaeafe8b295b00fd.html">include</a></li><li class="navelem"><a class="el" href="dir_78fdd7761d1018856c88f757f42e501f.html">vega</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_111cd2f11cffd6d6d28d89ee0389ee9e.html">user</a></li><li class="navelem"><a class="el" href="dir_553bc79b0279b1414f6ec8242130ec8b.html">sdk</a></li><li class="navelem"><a class="el" href="dir_c6fdad6cdf7b7eb9c80b6698a81c0efa.html">vega</a></li><li class="navelem"><a class="el" href="dir_aa364d9a9b38e729279990596a1b1512.html">include</a></li><li class="navelem"><a class="el" href="dir_17941d011b627f915e43bcded66c31e4.html">vega</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
@@ -82,19 +82,18 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>libvega embedding interface.  
+<p>What a program that runs vega scripts provides.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
-<code>#include &lt;stddef.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for host.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="host_8h__incl.svg" width="194" height="110"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="host_8h__incl.svg" width="175" height="124"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="host_8h__dep__incl.svg" width="100%" height="448"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="host_8h__dep__incl.svg" width="100%" height="459"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="host_8h_source.html">Go to the source code of this file.</a></p>
@@ -102,33 +101,27 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structvega__host__ops.html">vega_host_ops</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operations libvega calls back into the host for. All fields are required; hosts with no extra builtins return false from <code>is_builtin</code>.  <a href="structvega__host__ops.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:ab99ded389af74001a6298fc9e44e74e5" id="r_ab99ded389af74001a6298fc9e44e74e5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="host_8h.html#ab99ded389af74001a6298fc9e44e74e5">MAX_PATH</a>&#160;&#160;&#160;256</td></tr>
+<tr class="memitem:ab99ded389af74001a6298fc9e44e74e5" id="r_ab99ded389af74001a6298fc9e44e74e5"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="host_8h.html#ab99ded389af74001a6298fc9e44e74e5">MAX_PATH</a>&#160;&#160;&#160;256</td></tr>
+<tr class="memdesc:ab99ded389af74001a6298fc9e44e74e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Longest path of a program.  <br /></td></tr>
 <tr class="separator:ab99ded389af74001a6298fc9e44e74e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:ae4286a2cbc703118f89bcfea778bd9f5" id="r_ae4286a2cbc703118f89bcfea778bd9f5"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structvega__host__ops.html">vega_host_ops</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a></td></tr>
-<tr class="memdesc:ae4286a2cbc703118f89bcfea778bd9f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Operations libvega calls back into the host for. All fields are required; hosts with no extra builtins return false from <code>is_builtin</code>.  <br /></td></tr>
+<tr class="memitem:ae4286a2cbc703118f89bcfea778bd9f5" id="r_ae4286a2cbc703118f89bcfea778bd9f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structvega__host__ops.html">vega_host_ops</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a></td></tr>
 <tr class="separator:ae4286a2cbc703118f89bcfea778bd9f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:af032a348a0968cfde27fd6601005274a" id="r_af032a348a0968cfde27fd6601005274a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="host_8h.html#af032a348a0968cfde27fd6601005274a">vega_init</a> (const <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> *ops)</td></tr>
-<tr class="memdesc:af032a348a0968cfde27fd6601005274a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register the host operations table. Must be called once before any <a class="el" href="vega_8h.html#a95d9a07c640e9123954c98285e304307" title="Parse and execute one line of vega input.">vega_run()</a> / <a class="el" href="expand_8c.html#a8d600c1ad95fcb65708123c14c09769b" title="Assign value to vega variable name.">vega_setvar()</a> call. The pointer is held; <code>ops</code> must outlive the lifetime of any vega call.  <br /></td></tr>
+<tr class="memitem:af032a348a0968cfde27fd6601005274a" id="r_af032a348a0968cfde27fd6601005274a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="host_8h.html#af032a348a0968cfde27fd6601005274a">vega_init</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> *ops)</td></tr>
+<tr class="memdesc:af032a348a0968cfde27fd6601005274a"><td class="mdescLeft">&#160;</td><td class="mdescRight">To call first. <code>ops</code> is kept, not copied.  <br /></td></tr>
 <tr class="separator:af032a348a0968cfde27fd6601005274a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>libvega embedding interface. </p>
-<p>The kernel framebuffer console handles glyph rendering, ANSI parsing, and blink — so libvega doesn't intercept output. The host only needs to provide a handful of things the language itself can't decide:</p>
-<ul>
-<li>which builtin commands are available in this host (shell has cd/pwd/..., CLI has none).</li>
-</ul>
-<p>Everything else (stdout, filesystem queries, etc.) libvega does through plain musl. </p>
+<div class="textblock"><p>What a program that runs vega scripts provides. </p>
 </div><h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="ab99ded389af74001a6298fc9e44e74e5" name="ab99ded389af74001a6298fc9e44e74e5"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab99ded389af74001a6298fc9e44e74e5">&#9670;&#160;</a></span>MAX_PATH</h2>
@@ -137,11 +130,12 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MAX_PATH&#160;&#160;&#160;256</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> MAX_PATH&#160;&#160;&#160;256</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Cap on path-string buffers used inside libvega (cwd, redir targets, …). </p>
+
+<p>Longest path of a program. </p>
 
 </div>
 </div>
@@ -153,12 +147,10 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">typedef struct <a class="el" href="structvega__host__ops.html">vega_host_ops</a> <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a></td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structvega__host__ops.html">vega_host_ops</a> <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Operations libvega calls back into the host for. All fields are required; hosts with no extra builtins return false from <code>is_builtin</code>. </p>
 
 </div>
 </div>
@@ -170,16 +162,16 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void vega_init </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> vega_init </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> *&#160;</td>
           <td class="paramname"><em>ops</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Register the host operations table. Must be called once before any <a class="el" href="vega_8h.html#a95d9a07c640e9123954c98285e304307" title="Parse and execute one line of vega input.">vega_run()</a> / <a class="el" href="expand_8c.html#a8d600c1ad95fcb65708123c14c09769b" title="Assign value to vega variable name.">vega_setvar()</a> call. The pointer is held; <code>ops</code> must outlive the lifetime of any vega call. </p>
+<p>To call first. <code>ops</code> is kept, not copied. </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">

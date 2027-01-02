@@ -1,0 +1,24 @@
+<map id="free_table" name="free_table">
+<area shape="rect" id="Node000001" title="Free what the user part of a table maps, but not the table." alt="" coords="699,56,787,81"/>
+<area shape="poly" id="edge1_Node000001_Node000001" title=" " alt="" coords="778,46,768,38,743,35,721,37,710,41,708,47,714,54,710,57,703,48,706,38,720,32,743,29,771,33,782,42"/>
+<area shape="rect" id="Node000002" href="$vmm_8c.html#ade320027ce15064748033ecf56abe4f5" title="Free the user pages and tables but keep the address space, for execve()." alt="" coords="441,19,642,44"/>
+<area shape="poly" id="edge2_Node000001_Node000002" title=" " alt="" coords="685,61,610,47,611,41,686,55"/>
+<area shape="rect" id="Node000008" href="$vmm_8c.html#a8966edc063e975473a71b57a1b39c886" title="Free an address space: user pages, tables and PML4." alt="" coords="432,80,651,105"/>
+<area shape="poly" id="edge5_Node000001_Node000008" title=" " alt="" coords="685,78,648,83,647,77,685,73"/>
+<area shape="rect" id="Node000003" href="$src_2kernel_2process_2exec_8c.html#a63689961b7588a6cc8cc892cbee9c482" title="Replace the memory of the current process with a program." alt="" coords="227,5,339,31"/>
+<area shape="poly" id="edge3_Node000002_Node000003" title=" " alt="" coords="427,28,340,24,340,18,427,23"/>
+<area shape="rect" id="Node000004" href="$src_2kernel_2process_2exec_8c.html#a1f9519ca3355a435d06b73e0fdd09c8e" title="Replace the program of the current process." alt="" coords="27,5,113,31"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="213,21,114,21,114,15,213,15"/>
+<area shape="rect" id="Node000009" href="$proc_8c.html#a2221252260e8112f7074204eb9a56eb5" title="Start a process that only runs body, in the kernel. body never returns." alt="" coords="210,55,357,80"/>
+<area shape="poly" id="edge6_Node000008_Node000009" title=" " alt="" coords="418,83,357,77,357,72,418,78"/>
+<area shape="rect" id="Node000014" href="$proc_8c.html#a9e1fe028dda8e66d56b65cec7ee5b1a6" title=" " alt="" coords="239,104,328,129"/>
+<area shape="poly" id="edge8_Node000008_Node000014" title=" " alt="" coords="419,107,328,115,328,110,418,101"/>
+<area shape="rect" id="Node000017" href="$vmm_8c.html#aca93d0285bf352c3551ae24b92a73744" title="Clone user mappings for fork." alt="" coords="183,153,384,179"/>
+<area shape="poly" id="edge10_Node000008_Node000017" title=" " alt="" coords="488,112,385,143,337,156,336,151,383,138,487,107"/>
+<area shape="rect" id="Node000010" href="$block__cache_8c.html#ae474aa5d05b86ec0403aadc7bf8d52a6" title=" " alt="" coords="20,55,120,80"/>
+<area shape="poly" id="edge7_Node000009_Node000010" title=" " alt="" coords="196,70,120,70,120,65,196,65"/>
+<area shape="rect" id="Node000015" href="$proc_8c.html#a6915d539f11de3b93e8316c67f23301b" title="Wait for any child or specific child process." alt="" coords="17,104,123,129"/>
+<area shape="poly" id="edge9_Node000014_Node000015" title=" " alt="" coords="225,119,123,119,123,114,225,114"/>
+<area shape="rect" id="Node000018" href="$proc_8c.html#a59cca7fd10aee8370f556558bd992481" title=" " alt="" coords="5,153,135,179"/>
+<area shape="poly" id="edge11_Node000017_Node000018" title=" " alt="" coords="169,169,135,169,135,163,169,163"/>
+</map>

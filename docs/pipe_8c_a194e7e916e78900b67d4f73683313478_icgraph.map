@@ -1,0 +1,28 @@
+<map id="pipe_changed" name="pipe_changed">
+<area shape="rect" id="Node000001" title=" " alt="" coords="648,125,760,150"/>
+<area shape="rect" id="Node000002" href="$pipe_8c.html#a3f713f3b75c2019088bf3d961dfba35b" title=" " alt="" coords="477,74,600,99"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="648,123,580,102,582,97,649,118"/>
+<area shape="rect" id="Node000036" href="$pipe_8c.html#a0808e79c1f5d4088525ea36f30518d10" title="Read up to count bytes from the pipe&#39;s read end." alt="" coords="482,125,595,150"/>
+<area shape="poly" id="edge9_Node000001_Node000036" title=" " alt="" coords="634,140,596,140,596,135,634,135"/>
+<area shape="rect" id="Node000040" href="$pipe_8c.html#a3d67b2d86535ddef90ead670bbe53f10" title="Write up to count bytes to the pipe&#39;s write end." alt="" coords="480,174,597,199"/>
+<area shape="poly" id="edge12_Node000001_Node000040" title=" " alt="" coords="649,157,583,176,582,171,647,151"/>
+<area shape="rect" id="Node000003" href="$pipe_8c.html#a91679a09e4a3fe0a9bc4eb5d3c1f9c24" title="Release the read end of a pipe." alt="" coords="303,23,428,49"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="480,73,409,51,410,46,482,67"/>
+<area shape="rect" id="Node000035" href="$pipe_8c.html#a8f9deba8f5510c36623e8c756c5517f5" title="Release the write end of a pipe." alt="" coords="301,74,429,99"/>
+<area shape="poly" id="edge6_Node000002_Node000035" title=" " alt="" coords="464,89,430,89,430,84,464,84"/>
+<area shape="rect" id="Node000004" href="$sys__fs_8c.html#a1361807f14bd5e1589c54913d1a5cda5" title=" " alt="" coords="5,23,84,49"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="306,23,253,13,193,8,132,13,81,26,80,21,132,8,193,3,254,8,307,18"/>
+<area shape="rect" id="Node000006" href="$vfs_8c.html#a717a1fb6f59873ee3957f52bbb945bc7" title="Decrement the refcount of OFT slot idx." alt="" coords="132,23,253,49"/>
+<area shape="poly" id="edge4_Node000003_Node000006" title=" " alt="" coords="289,39,254,39,254,33,289,33"/>
+<area shape="poly" id="edge5_Node000006_Node000004" title=" " alt="" coords="118,39,84,39,84,33,118,33"/>
+<area shape="poly" id="edge7_Node000035_Node000004" title=" " alt="" coords="287,84,212,75,131,63,84,51,85,46,133,57,212,70,288,78"/>
+<area shape="poly" id="edge8_Node000035_Node000006" title=" " alt="" coords="307,73,236,51,238,46,309,67"/>
+<area shape="rect" id="Node000037" href="$vfs_8c.html#aa43ccf694fc49a889902be97e38e32db" title="Read up to count bytes from fd into buf." alt="" coords="326,125,405,150"/>
+<area shape="poly" id="edge10_Node000036_Node000037" title=" " alt="" coords="468,140,405,140,405,135,468,135"/>
+<area shape="rect" id="Node000038" href="$sys__io_8c.html#ab38ca8a12d444d422110e6cf01668b6f" title="Read up to count bytes from fd into buf." alt="" coords="153,125,233,150"/>
+<area shape="poly" id="edge11_Node000037_Node000038" title=" " alt="" coords="312,140,233,140,233,135,312,135"/>
+<area shape="rect" id="Node000041" href="$vfs_8c.html#a802e2397ea43dd94acf2feae98d44cba" title="Write count bytes from buf to fd." alt="" coords="324,174,407,199"/>
+<area shape="poly" id="edge13_Node000040_Node000041" title=" " alt="" coords="466,189,407,189,407,184,466,184"/>
+<area shape="rect" id="Node000042" href="$sys__io_8c.html#a6c066ed23573cca047ccb7a21372fe56" title="Write count bytes from buf to fd." alt="" coords="151,174,235,199"/>
+<area shape="poly" id="edge14_Node000041_Node000042" title=" " alt="" coords="310,189,235,189,235,184,310,184"/>
+</map>

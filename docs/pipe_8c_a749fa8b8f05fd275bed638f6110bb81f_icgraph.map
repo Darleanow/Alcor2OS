@@ -1,0 +1,25 @@
+<map id="pipe_used" name="pipe_used">
+<area shape="rect" id="Node000001" title=" " alt="" coords="651,55,739,80"/>
+<area shape="rect" id="Node000002" href="$pipe_8c.html#a8a7c640c534f1e043f4b654728210bc4" title="Check whether a read would return data immediately." alt="" coords="441,5,603,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="637,54,567,33,568,28,638,49"/>
+<area shape="rect" id="Node000009" href="$pipe_8c.html#a0808e79c1f5d4088525ea36f30518d10" title="Read up to count bytes from the pipe&#39;s read end." alt="" coords="465,55,579,80"/>
+<area shape="poly" id="edge4_Node000001_Node000009" title=" " alt="" coords="637,70,579,70,579,65,637,65"/>
+<area shape="rect" id="Node000013" href="$pipe_8c.html#af67ebd528636487167d0a9d522643b6e" title=" " alt="" coords="475,104,569,129"/>
+<area shape="poly" id="edge7_Node000001_Node000013" title=" " alt="" coords="638,86,568,106,567,101,637,81"/>
+<area shape="rect" id="Node000003" href="$vfs_8c.html#ad9f22619a86ca604e464d7a1def4ce1f" title="Check whether fd has data available without blocking." alt="" coords="225,5,393,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="428,21,394,21,394,15,428,15"/>
+<area shape="rect" id="Node000004" href="$sys__io_8c.html#a8db5c97966f8c11296f9880f4ca2e004" title="Return positive if fd has data available, 0 if not, negative on error." alt="" coords="31,5,152,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="211,21,152,21,152,15,211,15"/>
+<area shape="rect" id="Node000010" href="$vfs_8c.html#aa43ccf694fc49a889902be97e38e32db" title="Read up to count bytes from fd into buf." alt="" coords="270,55,349,80"/>
+<area shape="poly" id="edge5_Node000009_Node000010" title=" " alt="" coords="451,70,349,70,349,65,451,65"/>
+<area shape="rect" id="Node000011" href="$sys__io_8c.html#ab38ca8a12d444d422110e6cf01668b6f" title="Read up to count bytes from fd into buf." alt="" coords="51,55,131,80"/>
+<area shape="poly" id="edge6_Node000010_Node000011" title=" " alt="" coords="256,70,131,70,131,65,256,65"/>
+<area shape="rect" id="Node000014" href="$pipe_8c.html#a3e977e6e6cea9b381b0aa855f8634955" title="Check whether a write would proceed without blocking." alt="" coords="227,104,392,129"/>
+<area shape="poly" id="edge8_Node000013_Node000014" title=" " alt="" coords="461,119,392,119,392,114,461,114"/>
+<area shape="rect" id="Node000017" href="$pipe_8c.html#a3d67b2d86535ddef90ead670bbe53f10" title="Write up to count bytes to the pipe&#39;s write end." alt="" coords="251,153,368,179"/>
+<area shape="poly" id="edge10_Node000013_Node000017" title=" " alt="" coords="462,133,365,156,364,151,461,128"/>
+<area shape="rect" id="Node000015" href="$vfs_8c.html#ada46d60f30b8d948b3d2c6892ce9b9cf" title="Check whether fd can accept a write without blocking." alt="" coords="5,104,177,129"/>
+<area shape="poly" id="edge9_Node000014_Node000015" title=" " alt="" coords="213,119,177,119,177,114,213,114"/>
+<area shape="rect" id="Node000018" href="$vfs_8c.html#a802e2397ea43dd94acf2feae98d44cba" title="Write count bytes from buf to fd." alt="" coords="50,153,133,179"/>
+<area shape="poly" id="edge11_Node000017_Node000018" title=" " alt="" coords="237,169,133,169,133,163,237,163"/>
+</map>

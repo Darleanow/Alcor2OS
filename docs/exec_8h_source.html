@@ -85,14 +85,22 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifndef VEGA_EXEC_H</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#define VEGA_EXEC_H</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;<a class="code" href="ast_8h.html">vega/ast.h</a>&gt;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span><span class="keywordtype">int</span> <a class="code hl_function" href="exec_8h.html#a6f0734bc8531e4020187d8ba193a167c">vega_exec</a>(<a class="code hl_struct" href="structast__node.html">ast_t</a> *node);</div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#endif </span><span class="comment">/* VEGA_EXEC_H */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="aast_8h_html"><div class="ttname"><a href="ast_8h.html">ast.h</a></div><div class="ttdoc">vega abstract syntax tree node types and constructors.</div></div>
-<div class="ttc" id="aexec_8h_html_a6f0734bc8531e4020187d8ba193a167c"><div class="ttname"><a href="exec_8h.html#a6f0734bc8531e4020187d8ba193a167c">vega_exec</a></div><div class="ttdeci">int vega_exec(ast_t *node)</div><div class="ttdoc">Execute node and return its exit status (0 on success, non-zero on failure, 127 if a command was not ...</div><div class="ttdef"><b>Definition</b> exec.c:519</div></div>
-<div class="ttc" id="astructast__node_html"><div class="ttname"><a href="structast__node.html">ast_node</a></div><div class="ttdoc">AST node. CMD nodes own a heap argv and an optional redir list; binary nodes own their two children....</div><div class="ttdef"><b>Definition</b> ast.h:64</div></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;unistd.h&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;<a class="code" href="ast_8h.html">vega/ast.h</a>&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span><span class="keywordtype">int</span> <a class="code hl_function" href="exec_8h.html#a8440486c4fb8ba4817ddc8ff3264b3f4">vega_exec</a>(<span class="keyword">const</span> <a class="code hl_struct" href="structast.html">ast_t</a> *<a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">node</a>);</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno">   14</span> </div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">pid_t</a> <a class="code hl_function" href="exec_8h.html#a6e5a94fc106a31456382a50dcdea71e9">exec_fork</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
+<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="keywordtype">void</span> <a class="code hl_function" href="exec_8h.html#a71cf8e98c7a6092df88962ce0522c18e">exec_clear_interrupt</a>(<span class="keywordtype">void</span>);</div>
+<div class="line"><a id="l00020" name="l00020"></a><span class="lineno">   20</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="preprocessor">#endif </span><span class="comment">/* VEGA_EXEC_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="aast_8h_html"><div class="ttname"><a href="ast_8h.html">ast.h</a></div><div class="ttdoc">Syntax tree of a script.</div></div>
+<div class="ttc" id="ablock__cache_8c_html_a07b25f8e81c55781f782985b6b5ed802"><div class="ttname"><a href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">BLOCK_SECTORS</a></div><div class="ttdeci">#define BLOCK_SECTORS</div><div class="ttdef"><b>Definition</b> block_cache.c:21</div></div>
+<div class="ttc" id="aexec_8h_html_a6e5a94fc106a31456382a50dcdea71e9"><div class="ttname"><a href="exec_8h.html#a6e5a94fc106a31456382a50dcdea71e9">exec_fork</a></div><div class="ttdeci">pid_t exec_fork(void)</div><div class="ttdoc">fork(2), for a child that runs a part of the script.</div><div class="ttdef"><b>Definition</b> exec.c:61</div></div>
+<div class="ttc" id="aexec_8h_html_a71cf8e98c7a6092df88962ce0522c18e"><div class="ttname"><a href="exec_8h.html#a71cf8e98c7a6092df88962ce0522c18e">exec_clear_interrupt</a></div><div class="ttdeci">void exec_clear_interrupt(void)</div><div class="ttdoc">Forget a previous vega_interrupt().</div><div class="ttdef"><b>Definition</b> exec.c:48</div></div>
+<div class="ttc" id="aexec_8h_html_a8440486c4fb8ba4817ddc8ff3264b3f4"><div class="ttname"><a href="exec_8h.html#a8440486c4fb8ba4817ddc8ff3264b3f4">vega_exec</a></div><div class="ttdeci">int vega_exec(const ast_t *node)</div><div class="ttdef"><b>Definition</b> exec.c:442</div></div>
+<div class="ttc" id="astructast_html"><div class="ttname"><a href="structast.html">ast</a></div><div class="ttdoc">A node. The body of a block is NULL when it is empty.</div><div class="ttdef"><b>Definition</b> ast.h:68</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

@@ -1,0 +1,21 @@
+<map id="cpu_read_msr" name="cpu_read_msr">
+<area shape="rect" id="Node000001" title=" " alt="" coords="627,55,740,80"/>
+<area shape="rect" id="Node000002" href="$cpu_8c.html#a18a6945bd70a07d34d7133848b6fb519" title="Get the current FS base MSR value." alt="" coords="447,5,577,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="624,53,556,33,558,28,626,48"/>
+<area shape="rect" id="Node000072" href="$cpu_8c.html#a1a8d8cf7231c3f673e8d373d24496d29" title="Get the current GS base MSR value." alt="" coords="445,55,579,80"/>
+<area shape="poly" id="edge7_Node000001_Node000072" title=" " alt="" coords="613,70,579,70,579,65,613,65"/>
+<area shape="rect" id="Node000073" href="$syscall__arch_8c.html#a797876702ac4b3a53fa69839f02642f4" title="Initialize syscall mechanism (set MSRs)." alt="" coords="293,105,387,131"/>
+<area shape="poly" id="edge9_Node000001_Node000073" title=" " alt="" coords="620,86,579,94,477,108,388,117,387,112,476,103,578,89,619,81"/>
+<area shape="rect" id="Node000003" href="$sched_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a process (called by scheduler or exec)." alt="" coords="291,5,389,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="433,21,390,21,390,15,433,15"/>
+<area shape="rect" id="Node000071" href="$sys__proc_8c.html#a37d3d706252b0b830da2b891b0e2f903" title=" " alt="" coords="283,55,397,80"/>
+<area shape="poly" id="edge6_Node000002_Node000071" title=" " alt="" coords="455,37,386,57,385,52,454,32"/>
+<area shape="rect" id="Node000004" href="$sched_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run." alt="" coords="118,5,233,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="277,21,233,21,233,15,277,15"/>
+<area shape="rect" id="Node000070" href="$proc_8c.html#af48ef070397b1d4b5ec6de39f59295bd" title="Start the process 1." alt="" coords="116,55,235,80"/>
+<area shape="poly" id="edge4_Node000003_Node000070" title=" " alt="" coords="285,37,220,57,218,52,283,32"/>
+<area shape="rect" id="Node000012" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="5,80,68,105"/>
+<area shape="poly" id="edge5_Node000070_Node000012" title=" " alt="" coords="103,83,69,90,68,84,102,78"/>
+<area shape="poly" id="edge8_Node000072_Node000071" title=" " alt="" coords="432,70,398,70,398,65,432,65"/>
+<area shape="poly" id="edge10_Node000073_Node000012" title=" " alt="" coords="279,116,68,98,69,93,279,110"/>
+</map>

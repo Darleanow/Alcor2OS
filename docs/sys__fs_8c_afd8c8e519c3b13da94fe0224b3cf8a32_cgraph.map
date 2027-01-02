@@ -1,31 +1,17 @@
 <map id="sys_rmdir" name="sys_rmdir">
 <area shape="rect" id="Node000001" title="Remove the empty directory at pathname." alt="" coords="5,31,92,56"/>
-<area shape="rect" id="Node000002" href="$sys__fs_8c.html#a2b62b386a750a6392a02d67953da3095" title="Return true if ptr is a valid, non&#45;NULL user&#45;space pointer." alt="" coords="140,5,244,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,33,126,27,127,32,93,38"/>
-<area shape="rect" id="Node000004" href="$vfs_8c.html#a30b9db50187eccd6bf2e1cd0cef5b7a9" title="Remove the empty directory at path." alt="" coords="150,55,234,80"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="93,48,137,56,136,61,92,53"/>
-<area shape="rect" id="Node000003" href="$vmm_8c.html#ae8c1a22dcc48b0b427c8272d84b88ca0" title="Check if a pointer is in user space." alt="" coords="299,5,433,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="244,15,285,15,285,21,244,21"/>
-<area shape="rect" id="Node000005" href="$vfs_8c.html#aa3642862a395542eb9bd7c999dcf795f" title="Find the mount whose target is the longest prefix of path." alt="" coords="305,55,427,80"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="234,65,291,65,291,70,234,70"/>
-<area shape="rect" id="Node000009" href="$vfs_8c.html#a51d7bce96d1618609b4420f3aa8146b7" title="Build an absolute, normalised path in out." alt="" coords="292,207,440,232"/>
-<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="210,78,342,195,338,199,206,82"/>
-<area shape="rect" id="Node000006" href="$kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" title="Get the length of a null&#45;terminated string." alt="" coords="699,80,766,105"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="408,52,457,41,517,32,582,30,646,39,678,52,706,69,703,74,676,57,645,45,581,35,517,37,458,46,409,57"/>
-<area shape="rect" id="Node000007" href="$vfs_8c.html#ac42cb3bc178697221980c90dfc9a1a1c" title="Return true if path begins with prefix as a path component." alt="" coords="488,55,645,80"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="428,65,474,65,474,70,428,70"/>
-<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="646,77,686,83,685,88,645,82"/>
-<area shape="poly" id="edge11_Node000009_Node000006" title=" " alt="" coords="382,204,428,172,487,141,539,123,592,110,685,95,686,100,593,115,540,128,489,146,430,177,385,209"/>
-<area shape="rect" id="Node000010" href="$kstdlib_8c.html#a60bff60a47ea068c9e7014bc077d7d91" title="Bounded strcat (BSD strlcat semantics)." alt="" coords="531,156,602,181"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="417,204,517,178,518,183,418,209"/>
-<area shape="rect" id="Node000011" href="$kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" title="Copy a string with a size limit." alt="" coords="693,281,772,307"/>
-<area shape="poly" id="edge12_Node000009_Node000011" title=" " alt="" coords="441,215,539,221,593,229,646,242,677,255,704,271,701,276,674,260,644,247,592,234,539,226,440,220"/>
-<area shape="rect" id="Node000012" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="515,257,618,283"/>
-<area shape="poly" id="edge13_Node000009_Node000012" title=" " alt="" coords="418,230,503,251,502,257,417,235"/>
-<area shape="rect" id="Node000013" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="517,307,616,332"/>
-<area shape="poly" id="edge14_Node000009_Node000013" title=" " alt="" coords="386,230,432,260,489,292,509,300,507,305,487,296,429,265,384,234"/>
-<area shape="rect" id="Node000014" href="$vfs_8c.html#a5d0202f169a3d00d5e2ecc92c208b621" title="Normalise an absolute path in&#45;place." alt="" coords="509,356,624,381"/>
-<area shape="poly" id="edge15_Node000009_Node000014" title=" " alt="" coords="378,230,422,284,454,316,489,342,500,348,498,353,487,347,450,320,418,288,374,234"/>
-<area shape="poly" id="edge10_Node000010_Node000006" title=" " alt="" coords="600,153,644,134,694,109,697,114,646,139,602,158"/>
-<area shape="poly" id="edge16_Node000014_Node000011" title=" " alt="" coords="614,353,644,342,700,312,702,317,646,347,616,358"/>
+<area shape="rect" id="Node000002" href="$user_8c.html#a9a56c61044a4b733416aafbd669ac473" title="Whether ptr is a string of less than 4096 bytes." alt="" coords="140,5,257,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,33,126,28,127,33,93,39"/>
+<area shape="rect" id="Node000072" href="$vfs_8c.html#a30b9db50187eccd6bf2e1cd0cef5b7a9" title="Remove the empty directory at path." alt="" coords="157,55,241,80"/>
+<area shape="poly" id="edge4_Node000001_Node000072" title=" " alt="" coords="93,48,143,56,143,61,92,53"/>
+<area shape="rect" id="Node000003" href="$user_8c.html#a6b6058c70ffe2fb9cefb432244dafa13" title="Whether size bytes at ptr can be read." alt="" coords="305,5,423,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="257,15,292,15,292,21,257,21"/>
+<area shape="rect" id="Node000004" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="485,5,604,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="423,15,472,15,472,21,423,21"/>
+<area shape="rect" id="Node000073" href="$vfs_8c.html#acaac3e1d52b40eda4d50b349996b0686" title="Find the mount that holds path." alt="" coords="319,55,409,80"/>
+<area shape="poly" id="edge5_Node000072_Node000073" title=" " alt="" coords="241,65,305,65,305,70,241,70"/>
+<area shape="rect" id="Node000074" href="$vfs_8c.html#aa3642862a395542eb9bd7c999dcf795f" title="Find the mount whose target is the longest prefix of path." alt="" coords="483,55,606,80"/>
+<area shape="poly" id="edge6_Node000073_Node000074" title=" " alt="" coords="409,65,470,65,470,70,409,70"/>
+<area shape="rect" id="Node000078" href="$vfs_8c.html#a6d56c786d5d25eaf848022a887715497" title="Build an absolute, normalised path in out." alt="" coords="471,104,619,129"/>
+<area shape="poly" id="edge7_Node000073_Node000078" title=" " alt="" coords="410,77,485,98,484,103,408,82"/>
 </map>

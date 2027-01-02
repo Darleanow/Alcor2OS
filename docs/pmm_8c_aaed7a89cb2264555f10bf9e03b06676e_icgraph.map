@@ -1,62 +1,46 @@
 <map id="bitmap_set" name="bitmap_set">
-<area shape="rect" id="Node000001" title="Mark page as allocated in bitmap." alt="" coords="1079,496,1173,521"/>
-<area shape="rect" id="Node000002" href="$pmm_8c.html#aaf1cb4d4ed39fc7c0f16f239076e2817" title="Allocate a single 4KB physical page." alt="" coords="913,296,1008,321"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1103,486,970,323,975,320,1107,483"/>
-<area shape="rect" id="Node000174" href="$pmm_8c.html#abbcb83f4f3be161d39d232b00050e6f6" title="Allocate multiple contiguous physical pages." alt="" coords="891,645,1031,671"/>
-<area shape="poly" id="edge32_Node000001_Node000174" title=" " alt="" coords="1102,533,978,647,974,643,1099,529"/>
-<area shape="rect" id="Node000003" href="$vmm_8c.html#a9edcd8664adaa1d5febbd974756ca760" title="Get or create next page table level." alt="" coords="694,396,813,421"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="922,330,782,398,780,393,919,325"/>
-<area shape="rect" id="Node000159" href="$sys__mm_8c.html#acc8203bee043d8868e52505da29de6c0" title=" " alt="" coords="257,544,329,569"/>
-<area shape="poly" id="edge23_Node000002_Node000159" title=" " alt="" coords="943,334,901,384,844,436,786,481,738,513,686,538,617,559,537,572,457,575,385,571,329,565,329,560,385,566,457,570,536,567,615,554,685,533,736,509,783,477,841,432,897,380,939,331"/>
-<area shape="rect" id="Node000162" href="$vmm_8c.html#aca93d0285bf352c3551ae24b92a73744" title="Clone an address space for fork()." alt="" coords="192,165,393,191"/>
-<area shape="poly" id="edge24_Node000002_Node000162" title=" " alt="" coords="935,288,894,252,841,216,782,187,733,168,682,157,616,146,529,138,442,146,387,155,337,168,336,163,386,150,441,141,529,133,616,141,683,151,734,163,784,182,844,212,897,247,939,284"/>
-<area shape="rect" id="Node000164" href="$vmm_8c.html#a6244b5d7fe137846a4daf0e46f73cac0" title="Allocate and map a range of consecutive virtual pages." alt="" coords="441,321,616,347"/>
-<area shape="poly" id="edge31_Node000002_Node000164" title=" " alt="" coords="900,315,616,332,616,326,899,310"/>
-<area shape="rect" id="Node000167" href="$ata_8c.html#a28e51cbdfc72a78f22af56e7efe44236" title="Detect and configure PCI IDE Bus Master for DMA." alt="" coords="714,620,793,645"/>
-<area shape="poly" id="edge15_Node000002_Node000167" title=" " alt="" coords="959,336,948,391,928,462,894,537,872,572,844,603,820,619,794,629,792,624,818,614,841,599,867,568,890,534,923,460,943,390,953,335"/>
-<area shape="rect" id="Node000169" href="$proc_8c.html#a744e5b5cb2c34818312aa0e4f775548f" title=" " alt="" coords="664,271,843,296"/>
-<area shape="poly" id="edge17_Node000002_Node000169" title=" " alt="" coords="899,304,843,297,843,292,900,299"/>
-<area shape="rect" id="Node000170" href="$file__cache_8c.html#ad770ac70c381170be959c920ede91fab" title=" " alt="" coords="698,5,809,31"/>
-<area shape="poly" id="edge21_Node000002_Node000170" title=" " alt="" coords="953,283,942,233,921,168,888,102,866,72,841,45,825,35,808,28,810,23,828,30,844,41,871,68,893,99,926,166,947,231,958,282"/>
-<area shape="rect" id="Node000172" href="$vmm_8c.html#ab321838b3005bc8babeab2f24daeb3d2" title="Create a new address space (PML4) for a process." alt="" coords="447,155,610,195"/>
-<area shape="poly" id="edge25_Node000002_Node000172" title=" " alt="" coords="919,293,842,262,721,225,610,196,611,191,722,220,844,257,921,288"/>
-<area shape="rect" id="Node000173" href="$vmm_8c.html#ad88914a67f0dc1a691e35e81f47751fb" title="Initialize the virtual memory manager." alt="" coords="711,55,795,80"/>
-<area shape="poly" id="edge29_Node000002_Node000173" title=" " alt="" coords="949,284,934,244,912,195,881,145,841,101,819,87,795,78,796,73,821,83,844,97,885,142,916,192,939,242,954,282"/>
-<area shape="rect" id="Node000004" href="$vmm_8c.html#a79058902336b9774ccdf1efa90360b18" title="Translate virtual address to physical address in current address space." alt="" coords="467,420,590,445"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="681,419,591,429,590,424,680,414"/>
-<area shape="rect" id="Node000033" href="$vmm_8c.html#ae21b8be99797e7a1be0d7a5b328ef934" title="Map a virtual page to a physical page in the current address space." alt="" coords="483,519,575,544"/>
-<area shape="poly" id="edge4_Node000003_Node000033" title=" " alt="" coords="729,433,680,472,617,510,576,525,574,520,615,505,677,467,726,428"/>
-<area shape="rect" id="Node000160" href="$vmm_8c.html#a8558a335feee5b72f59e28085c1716d7" title="Map a page in a specific address space." alt="" coords="473,469,584,495"/>
-<area shape="poly" id="edge7_Node000003_Node000160" title=" " alt="" coords="707,429,617,461,579,472,577,467,615,455,705,424"/>
-<area shape="poly" id="edge13_Node000003_Node000164" title=" " alt="" coords="705,394,615,362,574,349,576,344,617,357,707,389"/>
-<area shape="rect" id="Node000166" href="$vmm_8c.html#aeaa0c698c155c448ca914e36088c2e23" title="Unmap a virtual page from the current address space." alt="" coords="475,371,583,396"/>
-<area shape="poly" id="edge14_Node000003_Node000166" title=" " alt="" coords="680,403,583,392,583,387,680,398"/>
-<area shape="rect" id="Node000034" href="$heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c" title="Expand heap by allocating and mapping new physical pages." alt="" coords="238,644,347,669"/>
-<area shape="poly" id="edge5_Node000033_Node000034" title=" " alt="" coords="493,553,319,646,316,642,490,548"/>
-<area shape="poly" id="edge6_Node000033_Node000159" title=" " alt="" coords="469,540,329,556,329,550,468,535"/>
-<area shape="rect" id="Node000090" href="$proc_8c.html#a0acb0ee4337dd7c6df34ab5c64feff50" title="Resolve a fault in a demand&#45;paged ELF segment or user stack." alt="" coords="204,271,381,296"/>
-<area shape="poly" id="edge8_Node000160_Node000090" title=" " alt="" coords="459,470,440,460,391,421,350,374,319,330,299,298,303,295,323,327,355,371,395,417,443,456,461,465"/>
-<area shape="rect" id="Node000009" href="$proc_8c.html#ae492ca9b3388c1829a98e7108c497153" title="Create a new process from an ELF binary." alt="" coords="222,469,363,495"/>
-<area shape="poly" id="edge9_Node000160_Node000009" title=" " alt="" coords="460,485,363,485,363,479,460,479"/>
-<area shape="poly" id="edge11_Node000160_Node000162" title=" " alt="" coords="459,473,439,460,421,435,411,411,408,387,409,363,410,314,404,288,391,261,375,240,355,221,315,193,319,189,358,217,379,236,396,258,409,286,415,313,414,363,414,387,417,410,425,433,443,456,462,469"/>
-<area shape="rect" id="Node000010" href="$proc_8c.html#afec7a3067e9c51948cc32acb1f590b54" title="Common path: allocate slot, load ELF from memory buffer or open fd." alt="" coords="5,341,144,367"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="257,465,96,369,99,364,260,460"/>
-<area shape="rect" id="Node000163" href="$proc_8c.html#ae0b5ff2cf0f82c1541d94579692c0e84" title=" " alt="" coords="10,140,139,165"/>
-<area shape="poly" id="edge12_Node000162_Node000163" title=" " alt="" coords="178,167,139,163,140,157,179,162"/>
-<area shape="rect" id="Node000168" href="$ata_8c.html#a687db33b35dda1041206085d69c0e4dc" title="Initialize the ATA subsystem (channels, drives, IRQs, DMA)." alt="" coords="493,620,564,645"/>
-<area shape="poly" id="edge16_Node000167_Node000168" title=" " alt="" coords="700,635,564,635,564,630,700,630"/>
-<area shape="poly" id="edge20_Node000169_Node000090" title=" " alt="" coords="650,286,382,286,382,281,650,281"/>
-<area shape="rect" id="Node000089" href="$proc_8c.html#a010971c2c432ef17b1956bf310367d92" title=" " alt="" coords="460,220,597,245"/>
-<area shape="poly" id="edge18_Node000169_Node000089" title=" " alt="" coords="682,270,585,248,586,243,684,265"/>
-<area shape="poly" id="edge19_Node000089_Node000090" title=" " alt="" coords="456,251,353,273,352,268,455,246"/>
-<area shape="rect" id="Node000171" href="$file__cache_8c.html#aec67447be73e098babfc3e7c716f6b68" title=" " alt="" coords="479,5,578,31"/>
-<area shape="poly" id="edge22_Node000170_Node000171" title=" " alt="" coords="684,21,578,21,578,15,684,15"/>
-<area shape="poly" id="edge26_Node000172_Node000010" title=" " alt="" coords="434,199,287,234,193,262,162,280,133,302,90,343,86,339,130,298,159,276,191,257,286,229,433,194"/>
-<area shape="poly" id="edge28_Node000172_Node000162" title=" " alt="" coords="434,179,393,180,393,174,433,174"/>
-<area shape="poly" id="edge27_Node000172_Node000163" title=" " alt="" coords="433,161,393,157,257,151,139,153,139,147,257,146,394,151,434,156"/>
-<area shape="rect" id="Node000036" href="$src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" title="Initialize early boot subsystems." alt="" coords="487,55,570,80"/>
-<area shape="poly" id="edge30_Node000173_Node000036" title=" " alt="" coords="698,70,570,70,570,65,698,65"/>
-<area shape="poly" id="edge33_Node000174_Node000034" title=" " alt="" coords="922,679,885,693,843,705,731,722,642,727,554,720,441,705,378,690,325,672,326,667,380,685,442,699,554,715,642,721,730,717,842,699,883,688,920,674"/>
-<area shape="poly" id="edge35_Node000174_Node000009" title=" " alt="" coords="877,672,764,683,637,690,575,689,520,684,474,675,440,660,425,646,416,631,411,600,408,567,402,551,391,534,364,512,333,497,335,492,367,508,395,531,407,548,413,566,417,599,421,630,429,643,443,656,475,670,521,679,575,684,637,684,764,678,876,666"/>
-<area shape="poly" id="edge34_Node000174_Node000167" title=" " alt="" coords="877,650,793,640,793,635,877,645"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="1024,492,1119,517"/>
+<area shape="rect" id="Node000002" href="$pmm_8c.html#aaf1cb4d4ed39fc7c0f16f239076e2817" title="Allocate a single 4K page." alt="" coords="859,441,953,467"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1015,490,948,469,949,464,1017,485"/>
+<area shape="rect" id="Node000227" href="$pmm_8c.html#abbcb83f4f3be161d39d232b00050e6f6" title=" " alt="" coords="836,516,976,541"/>
+<area shape="poly" id="edge23_Node000001_Node000227" title=" " alt="" coords="1011,516,976,521,976,516,1010,511"/>
+<area shape="rect" id="Node000003" href="$src_2kernel_2process_2exec_8c.html#a71690566f6b6c5db5018fc1c6d79af12" title=" " alt="" coords="439,55,581,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="891,430,849,350,819,302,786,257,740,203,701,163,657,129,596,94,569,83,572,78,599,89,660,125,705,159,744,199,790,254,824,299,854,347,896,427"/>
+<area shape="rect" id="Node000085" href="$vmm_8c.html#a71690566f6b6c5db5018fc1c6d79af12" title=" " alt="" coords="645,268,788,293"/>
+<area shape="poly" id="edge6_Node000002_Node000085" title=" " alt="" coords="879,434,730,295,734,291,882,430"/>
+<area shape="rect" id="Node000209" href="$vmm_8c.html#a16690165d77625ceab31ba41b4f2e4a6" title="Give the page of a lazy mapping, or copy a shared page on a write." alt="" coords="231,129,375,155"/>
+<area shape="poly" id="edge22_Node000002_Node000209" title=" " alt="" coords="845,461,741,466,616,467,555,463,500,457,454,446,421,431,388,401,362,365,342,326,327,285,309,209,302,156,307,155,314,208,332,283,347,324,367,363,392,398,424,426,456,441,501,452,556,458,616,461,740,461,845,456"/>
+<area shape="rect" id="Node000218" href="$ata_8c.html#a28e51cbdfc72a78f22af56e7efe44236" title="Detect and configure PCI IDE Bus Master for DMA." alt="" coords="677,541,756,567"/>
+<area shape="poly" id="edge16_Node000002_Node000218" title=" " alt="" coords="879,477,837,505,789,532,757,545,755,540,787,528,835,500,876,473"/>
+<area shape="rect" id="Node000220" href="$file__cache_8c.html#ad770ac70c381170be959c920ede91fab" title=" " alt="" coords="661,492,772,517"/>
+<area shape="poly" id="edge18_Node000002_Node000220" title=" " alt="" coords="846,473,766,495,764,489,845,468"/>
+<area shape="rect" id="Node000222" href="$block__cache_8c.html#afbe47b8d84fa9043a6f358184338f665" title="Take a new block, or the oldest clean one. NULL if all are dirty." alt="" coords="671,47,763,72"/>
+<area shape="poly" id="edge20_Node000002_Node000222" title=" " alt="" coords="897,428,883,372,860,296,828,213,786,133,759,100,732,74,736,70,763,96,790,130,832,211,865,295,888,370,902,427"/>
+<area shape="rect" id="Node000004" href="$src_2kernel_2process_2exec_8c.html#acae80a923d7e2fccbe20309efae2026f" title="Get the page of an executable at address page." alt="" coords="234,80,371,105"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="425,80,372,87,371,82,425,75"/>
+<area shape="rect" id="Node000005" href="$src_2kernel_2process_2exec_8c.html#a0acb0ee4337dd7c6df34ab5c64feff50" title="Give the page that a user address lacks: executable, stack, lazy mapping, or copy of a page shared by..." alt="" coords="5,80,183,105"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="425,66,331,65,231,70,151,83,150,77,230,65,331,60,425,61"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="220,95,183,95,183,90,220,90"/>
+<area shape="rect" id="Node000086" href="$vmm_8c.html#a969e731f6526de4b815223562904474c" title="Copy the user part of a table. The pages get a second owner." alt="" coords="461,341,559,367"/>
+<area shape="poly" id="edge7_Node000085_Node000086" title=" " alt="" coords="668,301,548,344,546,339,666,296"/>
+<area shape="rect" id="Node000089" href="$vmm_8c.html#afb3f6dcb9e6d9562a4a010600a2ebe8d" title="Entry of virt in the table of a level: 1 for its page, 2 for the table that holds this entry." alt="" coords="467,391,553,416"/>
+<area shape="poly" id="edge9_Node000085_Node000089" title=" " alt="" coords="696,306,653,344,599,382,554,398,552,393,596,377,650,340,692,302"/>
+<area shape="rect" id="Node000215" href="$vmm_8c.html#a843524bb881a1861ac8c9b86eacf77a5" title=" " alt="" coords="449,104,571,129"/>
+<area shape="poly" id="edge10_Node000085_Node000215" title=" " alt="" coords="699,258,657,200,628,170,596,144,570,132,572,127,599,140,632,166,661,197,703,255"/>
+<area shape="rect" id="Node000216" href="$vmm_8c.html#ab321838b3005bc8babeab2f24daeb3d2" title="Create a new address space (new PML4)." alt="" coords="429,154,591,194"/>
+<area shape="poly" id="edge13_Node000085_Node000216" title=" " alt="" coords="685,262,644,235,596,208,569,197,571,192,599,204,646,231,688,258"/>
+<area shape="rect" id="Node000217" href="$vmm_8c.html#ad88914a67f0dc1a691e35e81f47751fb" title="Initialize the virtual memory manager." alt="" coords="468,219,552,244"/>
+<area shape="poly" id="edge14_Node000085_Node000217" title=" " alt="" coords="649,267,551,244,553,239,650,262"/>
+<area shape="rect" id="Node000092" href="$vmm_8c.html#a6244b5d7fe137846a4daf0e46f73cac0" title="Map zeroed pages in the current address space." alt="" coords="423,268,597,293"/>
+<area shape="poly" id="edge15_Node000085_Node000092" title=" " alt="" coords="632,283,598,283,598,278,632,278"/>
+<area shape="poly" id="edge8_Node000086_Node000086" title=" " alt="" coords="547,332,536,323,510,320,488,322,477,327,474,332,480,340,476,343,469,333,473,323,487,317,510,315,539,318,550,327"/>
+<area shape="poly" id="edge11_Node000215_Node000209" title=" " alt="" coords="435,128,375,136,374,131,435,123"/>
+<area shape="poly" id="edge12_Node000209_Node000005" title=" " alt="" coords="234,129,148,108,149,103,236,124"/>
+<area shape="rect" id="Node000219" href="$ata_8c.html#a687db33b35dda1041206085d69c0e4dc" title="Initialize ATA subsystem and detect drives." alt="" coords="475,541,545,567"/>
+<area shape="poly" id="edge17_Node000218_Node000219" title=" " alt="" coords="663,557,545,557,545,551,663,551"/>
+<area shape="rect" id="Node000221" href="$file__cache_8c.html#aec67447be73e098babfc3e7c716f6b68" title=" " alt="" coords="461,492,559,517"/>
+<area shape="poly" id="edge19_Node000220_Node000221" title=" " alt="" coords="648,507,559,507,559,502,648,502"/>
+<area shape="rect" id="Node000223" href="$block__cache_8c.html#a63202c75260ee3de6ee0e8fddea34b74" title="Find or add a block. A new one has any content. NULL on error." alt="" coords="467,5,553,31"/>
+<area shape="poly" id="edge21_Node000222_Node000223" title=" " alt="" coords="657,50,552,29,553,24,658,45"/>
+<area shape="poly" id="edge24_Node000227_Node000218" title=" " alt="" coords="823,542,757,551,756,546,822,537"/>
 </map>

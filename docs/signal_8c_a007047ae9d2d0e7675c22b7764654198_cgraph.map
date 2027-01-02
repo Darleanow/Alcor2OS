@@ -1,0 +1,26 @@
+<map id="sys_rt_sigreturn" name="sys_rt_sigreturn">
+<area shape="rect" id="Node000001" title="End a signal handler: the stack points to the sig_context_t." alt="" coords="5,129,132,155"/>
+<area shape="rect" id="Node000002" href="$fpu_8c.html#ab30a5fba2f56f8c02e8c9197701f0620" title=" " alt="" coords="206,5,302,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,127,120,85,148,61,179,40,192,33,194,38,181,44,151,65,124,89,83,131"/>
+<area shape="rect" id="Node000003" href="$fpu_8c.html#ac41c8f9518cac01ba1d19dc37072b5ab" title="Make a state written by a program safe for fpu_restore()." alt="" coords="183,55,325,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="94,127,179,89,198,82,199,87,181,94,97,132"/>
+<area shape="rect" id="Node000006" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="211,104,297,129"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="132,131,196,122,197,127,133,136"/>
+<area shape="rect" id="Node000007" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="384,184,487,209"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="133,149,371,184,370,190,132,154"/>
+<area shape="rect" id="Node000008" href="$sys__dispatch_8c.html#a1d6ccbb408625c796ebdef967f3a3337" title="Return the syscall_frame_t for the currently executing syscall." alt="" coords="180,205,328,245"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="99,152,197,196,195,201,97,157"/>
+<area shape="rect" id="Node000009" href="$user_8c.html#a6b6058c70ffe2fb9cefb432244dafa13" title="Whether size bytes at ptr can be read." alt="" coords="195,269,313,295"/>
+<area shape="poly" id="edge9_Node000001_Node000009" title=" " alt="" coords="81,153,121,202,150,230,181,254,195,262,192,266,179,259,146,234,117,206,77,157"/>
+<area shape="rect" id="Node000004" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero memory region." alt="" coords="406,55,465,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="325,65,392,65,392,70,325,70"/>
+<area shape="rect" id="Node000005" href="$kstdlib_8c.html#a53f4ad004ca51ec3d2aa9dbe906a23c0" title="Set memory to value." alt="" coords="577,55,661,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="465,65,564,65,564,70,465,70"/>
+<area shape="poly" id="edge8_Node000008_Node000007" title=" " alt="" coords="328,211,370,204,371,209,328,216"/>
+<area shape="rect" id="Node000010" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="376,269,495,295"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="313,279,362,279,362,285,313,285"/>
+<area shape="rect" id="Node000011" href="$user_8c.html#ae0792461d4ec7c9df9c52b6427655e79" title=" " alt="" coords="563,244,675,269"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="495,271,549,264,550,269,495,276"/>
+<area shape="rect" id="Node000074" href="$vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" title="Check if range is in user space." alt="" coords="543,293,696,319"/>
+<area shape="poly" id="edge12_Node000010_Node000074" title=" " alt="" coords="495,287,529,292,529,297,495,292"/>
+</map>

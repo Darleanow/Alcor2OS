@@ -1,5 +1,13 @@
 <map id="proc_handle_page_fault" name="proc_handle_page_fault">
-<area shape="rect" id="Node000001" title="Resolve a fault in a demand&#45;paged ELF segment or user stack." alt="" coords="201,5,379,31"/>
-<area shape="rect" id="Node000002" href="$src_2kernel_2main_8c.html#af2a6510459a9078c19de386e065e36dd" title=" " alt="" coords="5,5,153,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="188,21,154,21,154,15,188,15"/>
+<area shape="rect" id="Node000001" title="Give the page that a user address lacks: executable, stack, lazy mapping, or copy of a page shared by..." alt="" coords="535,31,712,56"/>
+<area shape="rect" id="Node000002" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="399,5,462,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="521,32,462,25,463,19,521,27"/>
+<area shape="rect" id="Node000003" href="$user_8c.html#ae0792461d4ec7c9df9c52b6427655e79" title=" " alt="" coords="375,55,487,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="521,59,487,63,487,58,521,53"/>
+<area shape="rect" id="Node000004" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="208,55,327,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="361,70,327,70,327,65,361,65"/>
+<area shape="rect" id="Node000005" href="$user_8c.html#a6b6058c70ffe2fb9cefb432244dafa13" title="Whether size bytes at ptr can be read." alt="" coords="24,29,141,55"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="194,60,141,53,142,47,195,55"/>
+<area shape="rect" id="Node000048" href="$user_8c.html#a361f38522cfac5d166f37be7bcfa38b0" title="Whether size bytes at ptr can be read and written." alt="" coords="5,79,160,104"/>
+<area shape="poly" id="edge5_Node000004_Node000048" title=" " alt="" coords="195,79,160,84,160,79,194,74"/>
 </map>

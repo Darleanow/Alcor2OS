@@ -1,0 +1,35 @@
+<map id="set_mode" name="set_mode">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,129,92,155"/>
+<area shape="rect" id="Node000002" href="$user_8c.html#a8333a41b6d78c0eecb228ce1c40cd9e9" title=" " alt="" coords="141,55,267,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,127,163,84,166,88,77,132"/>
+<area shape="rect" id="Node000072" href="$proc_8c.html#a261f1cb195290087853784688bff5789" title="Turn modes on for the current process, or off. A mode stays on as long as a process that asked for it..." alt="" coords="140,203,268,228"/>
+<area shape="poly" id="edge5_Node000001_Node000072" title=" " alt="" coords="78,152,165,194,162,199,75,157"/>
+<area shape="rect" id="Node000003" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="362,5,449,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="256,52,348,29,349,34,257,57"/>
+<area shape="rect" id="Node000004" href="$user_8c.html#a6b6058c70ffe2fb9cefb432244dafa13" title="Whether size bytes at ptr can be read." alt="" coords="347,55,464,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="268,65,333,65,333,70,268,70"/>
+<area shape="rect" id="Node000005" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="568,55,687,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="464,65,554,65,554,70,464,70"/>
+<area shape="rect" id="Node000073" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after fb_console_yield; repaints the full cell grid." alt="" coords="331,104,479,129"/>
+<area shape="poly" id="edge6_Node000072_Node000073" title=" " alt="" coords="219,200,261,169,315,138,333,131,335,136,317,143,264,174,222,205"/>
+<area shape="rect" id="Node000108" href="$api_8c.html#a460f3f181a121f95a380c7768036f825" title="Yield the framebuffer to a userspace process for raw pixel access (games, graphics demos)...." alt="" coords="340,153,471,179"/>
+<area shape="poly" id="edge9_Node000072_Node000108" title=" " alt="" coords="256,200,339,179,340,185,257,205"/>
+<area shape="rect" id="Node000109" href="$kbd__layout_8c.html#a00b1c813a1bcb350df46f9d55810696a" title="Turn on or off the \x00&lt;char&gt; sent when a character key goes up." alt="" coords="316,203,495,228"/>
+<area shape="poly" id="edge10_Node000072_Node000109" title=" " alt="" coords="268,213,302,213,302,218,268,218"/>
+<area shape="rect" id="Node000110" href="$mouse_8c.html#abf17473a267e0d4c04fe3d6e89835775" title="Enable or disable relative mode (cursor pinned to centre, raw deltas passed through)...." alt="" coords="330,252,481,277"/>
+<area shape="poly" id="edge11_Node000072_Node000110" title=" " alt="" coords="257,225,340,246,339,251,256,231"/>
+<area shape="rect" id="Node000113" href="$pit_8c.html#a1fa2544090eef3d62fc723f67b0b3c67" title="Change the tick rate, clamped to what the PIT can do." alt="" coords="336,301,475,327"/>
+<area shape="poly" id="edge14_Node000072_Node000113" title=" " alt="" coords="223,226,264,256,317,286,338,295,336,300,315,291,261,260,220,230"/>
+<area shape="rect" id="Node000060" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="356,351,455,376"/>
+<area shape="poly" id="edge16_Node000072_Node000060" title=" " alt="" coords="215,226,255,280,284,311,317,337,344,349,342,354,315,342,280,315,251,284,211,230"/>
+<area shape="rect" id="Node000074" href="$render_8c.html#ac707fe48c2b7c2a32b470c8ad4351f3d" title="Clear the pixels, and draw everything at the next render." alt="" coords="572,104,683,129"/>
+<area shape="poly" id="edge7_Node000073_Node000074" title=" " alt="" coords="480,114,558,114,558,119,480,119"/>
+<area shape="rect" id="Node000080" href="$render_8c.html#a6765cdcebe5c8445969d5f76345df457" title="Draw what changed since the last call." alt="" coords="595,153,659,179"/>
+<area shape="poly" id="edge8_Node000073_Node000080" title=" " alt="" coords="464,127,582,153,581,159,463,132"/>
+<area shape="rect" id="Node000111" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI)." alt="" coords="543,203,712,228"/>
+<area shape="poly" id="edge12_Node000110_Node000111" title=" " alt="" coords="463,249,555,228,557,234,464,255"/>
+<area shape="rect" id="Node000112" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI)." alt="" coords="544,252,711,277"/>
+<area shape="poly" id="edge13_Node000110_Node000112" title=" " alt="" coords="481,262,530,262,530,267,481,267"/>
+<area shape="rect" id="Node000038" href="$io_8h.html#a6932901bf7ae9a3e81166b99b36b6ecf" title="Write a byte to an I/O port." alt="" coords="602,301,653,327"/>
+<area shape="poly" id="edge15_Node000113_Node000038" title=" " alt="" coords="475,311,588,311,588,317,475,317"/>
+</map>

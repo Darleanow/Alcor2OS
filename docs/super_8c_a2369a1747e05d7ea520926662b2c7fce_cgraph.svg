@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Write one ext2 block worth of bytes from buf.">
+<g id="a_Node000001"><a xlink:title="Companion of vol_read_block for writes.">
 <polygon fill="#999999" stroke="#666666" points="93,-19 0,-19 0,0 93,0 93,-19"/>
 <text text-anchor="middle" x="46.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">vol_write_block</text>
 </a>

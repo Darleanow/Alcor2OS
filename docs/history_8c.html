@@ -84,37 +84,36 @@ $(function() {
 <p>Bounded history ring for the shell's line editor.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="shell_8h_source.html">shell/shell.h</a>&gt;</code><br />
+<code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for history.c:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="history_8c__incl.svg" width="494" height="198"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="history_8c__incl.svg" width="343" height="198"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a9a2f1621bf644fcac0c99b80f9492942" id="r_a9a2f1621bf644fcac0c99b80f9492942"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="history_8c.html#a9a2f1621bf644fcac0c99b80f9492942">HIST_MAX</a>&#160;&#160;&#160;128</td></tr>
+<tr class="memitem:a9a2f1621bf644fcac0c99b80f9492942" id="r_a9a2f1621bf644fcac0c99b80f9492942"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="history_8c.html#a9a2f1621bf644fcac0c99b80f9492942">HIST_MAX</a>&#160;&#160;&#160;128</td></tr>
 <tr class="separator:a9a2f1621bf644fcac0c99b80f9492942"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af8335ab1a59f29547cc647637a43399b" id="r_af8335ab1a59f29547cc647637a43399b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="history_8c.html#af8335ab1a59f29547cc647637a43399b">LINE_MAX_LEN</a>&#160;&#160;&#160;<a class="el" href="shell_8h.html#a1eb73c104b484cf18752169509cebfe2">MAX_CMD_LEN</a></td></tr>
-<tr class="separator:af8335ab1a59f29547cc647637a43399b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a6d9678664cc38ad9d98f4b6cd7c6708b" id="r_a6d9678664cc38ad9d98f4b6cd7c6708b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="history_8c.html#a6d9678664cc38ad9d98f4b6cd7c6708b">sh_hist_push</a> (const char *line)</td></tr>
+<tr class="memitem:a6d9678664cc38ad9d98f4b6cd7c6708b" id="r_a6d9678664cc38ad9d98f4b6cd7c6708b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="history_8c.html#a6d9678664cc38ad9d98f4b6cd7c6708b">sh_hist_push</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="tty_8c.html#a0561c92158478e77e62e403e15186924">line</a>)</td></tr>
 <tr class="memdesc:a6d9678664cc38ad9d98f4b6cd7c6708b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Append <code>line</code> to history.  <br /></td></tr>
 <tr class="separator:a6d9678664cc38ad9d98f4b6cd7c6708b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab7cb53e6f1fc98abca0bbdd95a9bfd56" id="r_ab7cb53e6f1fc98abca0bbdd95a9bfd56"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="history_8c.html#ab7cb53e6f1fc98abca0bbdd95a9bfd56">sh_hist_count</a> (void)</td></tr>
+<tr class="memitem:ab7cb53e6f1fc98abca0bbdd95a9bfd56" id="r_ab7cb53e6f1fc98abca0bbdd95a9bfd56"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="history_8c.html#ab7cb53e6f1fc98abca0bbdd95a9bfd56">sh_hist_count</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="memdesc:ab7cb53e6f1fc98abca0bbdd95a9bfd56"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the number of entries currently held.  <br /></td></tr>
 <tr class="separator:ab7cb53e6f1fc98abca0bbdd95a9bfd56"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a49968f00b1bd25fd8f6652c451d82f36" id="r_a49968f00b1bd25fd8f6652c451d82f36"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="history_8c.html#a49968f00b1bd25fd8f6652c451d82f36">sh_hist_at</a> (int idx)</td></tr>
+<tr class="memitem:a49968f00b1bd25fd8f6652c451d82f36" id="r_a49968f00b1bd25fd8f6652c451d82f36"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="history_8c.html#a49968f00b1bd25fd8f6652c451d82f36">sh_hist_at</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">idx</a>)</td></tr>
 <tr class="memdesc:a49968f00b1bd25fd8f6652c451d82f36"><td class="mdescLeft">&#160;</td><td class="mdescRight">Look up history entry at <code>idx</code> (0 = oldest).  <br /></td></tr>
 <tr class="separator:a49968f00b1bd25fd8f6652c451d82f36"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a8f4e5d85f04bbbdf687e2a6ae98d535d" id="r_a8f4e5d85f04bbbdf687e2a6ae98d535d"><td class="memItemLeft" align="right" valign="top">static char&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="history_8c.html#a8f4e5d85f04bbbdf687e2a6ae98d535d">history</a> [<a class="el" href="history_8c.html#a9a2f1621bf644fcac0c99b80f9492942">HIST_MAX</a>][<a class="el" href="user_2apps_2shell_2main_8c.html#af8335ab1a59f29547cc647637a43399b">LINE_MAX_LEN</a>]</td></tr>
-<tr class="separator:a8f4e5d85f04bbbdf687e2a6ae98d535d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a94e0e82d69a8392a794141709942dc50" id="r_a94e0e82d69a8392a794141709942dc50"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="history_8c.html#a94e0e82d69a8392a794141709942dc50">hist_count</a> = 0</td></tr>
+<tr class="memitem:a057861575dd0af71012b37dc1be8d97f" id="r_a057861575dd0af71012b37dc1be8d97f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="history_8c.html#a057861575dd0af71012b37dc1be8d97f">history</a> [<a class="el" href="history_8c.html#a9a2f1621bf644fcac0c99b80f9492942">HIST_MAX</a>]</td></tr>
+<tr class="separator:a057861575dd0af71012b37dc1be8d97f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a94e0e82d69a8392a794141709942dc50" id="r_a94e0e82d69a8392a794141709942dc50"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="history_8c.html#a94e0e82d69a8392a794141709942dc50">hist_count</a> = 0</td></tr>
 <tr class="separator:a94e0e82d69a8392a794141709942dc50"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -128,21 +127,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define HIST_MAX&#160;&#160;&#160;128</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="af8335ab1a59f29547cc647637a43399b" name="af8335ab1a59f29547cc647637a43399b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af8335ab1a59f29547cc647637a43399b">&#9670;&#160;</a></span>LINE_MAX_LEN</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define LINE_MAX_LEN&#160;&#160;&#160;<a class="el" href="shell_8h.html#a1eb73c104b484cf18752169509cebfe2">MAX_CMD_LEN</a></td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> HIST_MAX&#160;&#160;&#160;128</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -157,9 +142,9 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const char * sh_hist_at </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> * sh_hist_at </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>idx</em></td><td>)</td>
           <td></td>
         </tr>
@@ -167,17 +152,11 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Look up history entry at <code>idx</code> (0 = oldest). </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">idx</td><td>Zero-based index. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to internal storage (valid until next <a class="el" href="history_8c.html#a6d9678664cc38ad9d98f4b6cd7c6708b" title="Append line to history.">sh_hist_push</a>), or <code>NULL</code> if <code>idx</code> is out of range. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to internal storage (valid until next <a class="el" href="shell_8h.html#a6d9678664cc38ad9d98f4b6cd7c6708b" title="Append line to history.">sh_hist_push</a>), or <code>NULL</code> if <code>idx</code> is out of range. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="history_8c_a49968f00b1bd25fd8f6652c451d82f36_icgraph.svg" width="616" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="history_8c_a49968f00b1bd25fd8f6652c451d82f36_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -189,9 +168,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int sh_hist_count </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> sh_hist_count </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -199,11 +178,11 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Return the number of entries currently held. </p>
-<dl class="section return"><dt>Returns</dt><dd>Entry count in <code></code>[0, HIST_MAX]. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Entry count in [0, HIST_MAX]. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="history_8c_ab7cb53e6f1fc98abca0bbdd95a9bfd56_icgraph.svg" width="639" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="history_8c_ab7cb53e6f1fc98abca0bbdd95a9bfd56_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -215,9 +194,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void sh_hist_push </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> sh_hist_push </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>line</em></td><td>)</td>
           <td></td>
         </tr>
@@ -225,10 +204,10 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Append <code>line</code> to history. </p>
-<p>No-op when <code>line</code> is empty or duplicates the most recent entry. Oldest entry is dropped (shift-left) once the ring fills.</p>
+<p>No-op when <code>line</code> is empty or duplicates the most recent entry.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">line</td><td>Line to record (must outlive the call; copied into the ring). </td></tr>
+    <tr><td class="paramname">line</td><td>Line to record; copied into the ring (need not outlive call). </td></tr>
   </table>
   </dd>
 </dl>
@@ -256,7 +235,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int hist_count = 0</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> hist_count = 0</td>
         </tr>
       </table>
   </td>
@@ -268,8 +247,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a8f4e5d85f04bbbdf687e2a6ae98d535d" name="a8f4e5d85f04bbbdf687e2a6ae98d535d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8f4e5d85f04bbbdf687e2a6ae98d535d">&#9670;&#160;</a></span>history</h2>
+<a id="a057861575dd0af71012b37dc1be8d97f" name="a057861575dd0af71012b37dc1be8d97f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a057861575dd0af71012b37dc1be8d97f">&#9670;&#160;</a></span>history</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -278,7 +257,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">char history[<a class="el" href="history_8c.html#a9a2f1621bf644fcac0c99b80f9492942">HIST_MAX</a>][<a class="el" href="user_2apps_2shell_2main_8c.html#af8335ab1a59f29547cc647637a43399b">LINE_MAX_LEN</a>]</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a>* history[<a class="el" href="history_8c.html#a9a2f1621bf644fcac0c99b80f9492942">HIST_MAX</a>]</td>
         </tr>
       </table>
   </td>

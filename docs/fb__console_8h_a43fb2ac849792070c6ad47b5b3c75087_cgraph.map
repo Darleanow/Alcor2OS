@@ -1,0 +1,51 @@
+<map id="fb_console_tick" name="fb_console_tick">
+<area shape="rect" id="Node000001" title="Draw what is late, blink, scroll and follow the mouse. Called by the timer interrupt." alt="" coords="5,131,128,156"/>
+<area shape="rect" id="Node000002" href="$grid_8c.html#a1bb4cf2659a58637dc2479297ece7fcf" title="Scroll as the keyboard asked since the last call." alt="" coords="176,5,332,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="78,128,119,90,175,48,202,34,204,38,177,52,123,94,82,132"/>
+<area shape="rect" id="Node000003" href="$fb__console_2mouse_8c.html#ab37c3208a32ff3861dfc4b084b5ae68f" title="Whether the arrow is not where the mouse is." alt="" coords="561,152,672,177"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="102,128,174,107,271,87,325,80,380,78,436,81,490,91,545,114,590,142,587,146,542,119,489,97,435,87,380,84,325,86,271,92,175,112,104,133"/>
+<area shape="rect" id="Node000006" href="$pit_8c.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes." alt="" coords="209,255,299,280"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="81,154,121,196,148,219,177,240,198,249,195,254,175,244,145,224,117,200,77,158"/>
+<area shape="rect" id="Node000007" href="$render_8c.html#a6765cdcebe5c8445969d5f76345df457" title="Draw what changed since the last call." alt="" coords="222,205,286,231"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="101,154,210,198,208,203,99,159"/>
+<area shape="rect" id="Node000004" href="$mouse_8c.html#a5fac1665f6a22d0d0c8f82978394a7e5" title="Get the rendered cursor position (the centre in relative mode)." alt="" coords="747,203,889,228"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="669,175,754,197,753,202,667,180"/>
+<area shape="rect" id="Node000005" href="$mouse_8c.html#a6811e40dadb781c9dd066da379b89db8" title="Whether the pointer has moved at least once since boot." alt="" coords="744,152,892,177"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="672,162,730,162,730,167,672,167"/>
+<area shape="rect" id="Node000008" href="$fb__console_2mouse_8c.html#a8c6f4c879881d4fbd252c1ebd0a13ad6" title="Before the cells are drawn: erase the arrow if the mouse moved." alt="" coords="383,255,486,280"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="287,224,375,248,374,254,286,229"/>
+<area shape="rect" id="Node000014" href="$fb__console_2mouse_8c.html#ab44ff16aa1c874917d98572895188bc6" title="Whether the arrow is over a part of a cell." alt="" coords="380,304,489,329"/>
+<area shape="poly" id="edge13_Node000007_Node000014" title=" " alt="" coords="287,221,310,229,333,240,349,252,359,264,368,277,382,289,391,295,388,300,378,293,364,280,354,268,345,256,331,244,308,234,286,227"/>
+<area shape="rect" id="Node000015" href="$fb__console_2mouse_8c.html#a7f582fd109f65d70ec0f28b11bc48b24" title=" " alt="" coords="385,355,484,380"/>
+<area shape="poly" id="edge15_Node000007_Node000015" title=" " alt="" coords="287,219,311,227,334,240,353,265,360,290,366,314,382,339,390,345,386,349,378,342,361,316,354,291,348,267,330,244,309,231,285,224"/>
+<area shape="rect" id="Node000017" href="$src_2kernel_2drivers_2fb__console_2internal_8h.html#aa9821065fc7a59bd910ef78881617ecf" title="Cell of the screen. Negative rows are in the history. The cells of a row follow each other." alt="" coords="402,107,467,132"/>
+<area shape="poly" id="edge18_Node000007_Node000017" title=" " alt="" coords="274,203,379,141,390,136,392,140,381,146,277,207"/>
+<area shape="rect" id="Node000018" href="$cell_8c.html#a158607966570d6c2804a52b2c7881002" title="Draw a cell. Blink and reverse are for the caller." alt="" coords="393,505,477,531"/>
+<area shape="poly" id="edge19_Node000007_Node000018" title=" " alt="" coords="287,218,311,226,334,240,349,258,359,276,368,310,372,347,383,391,424,492,419,494,377,392,367,348,363,311,354,278,345,261,330,244,309,230,285,223"/>
+<area shape="rect" id="Node000034" href="$render_8c.html#ab481b963784cae5aeab67c68bda0e654" title=" " alt="" coords="391,156,479,181"/>
+<area shape="poly" id="edge26_Node000007_Node000034" title=" " alt="" coords="286,207,376,182,378,187,287,212"/>
+<area shape="rect" id="Node000035" href="$render_8c.html#aa48422935c3c8615c40ebfe828f574f2" title="What to draw for a cell: blink, reverse and caret are resolved." alt="" coords="387,205,482,231"/>
+<area shape="poly" id="edge27_Node000007_Node000035" title=" " alt="" coords="286,215,374,215,374,221,286,221"/>
+<area shape="poly" id="edge11_Node000008_Node000003" title=" " alt="" coords="466,252,488,240,511,217,536,194,563,180,565,185,539,199,515,221,491,244,469,257"/>
+<area shape="poly" id="edge12_Node000008_Node000004" title=" " alt="" coords="477,252,537,238,639,224,733,217,734,222,639,230,538,243,479,257"/>
+<area shape="rect" id="Node000009" href="$fb__console_2mouse_8c.html#a4cf546f350d7e6ee506491e6bf0337ff" title=" " alt="" coords="565,253,668,279"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="486,264,552,264,552,269,486,270"/>
+<area shape="rect" id="Node000010" href="$fb__console_2mouse_8c.html#aa1835e394f82b989b305aebb8994f0db" title="Cell column or row of a pixel, or one outside of the grid." alt="" coords="785,279,851,304"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="668,270,772,283,771,288,668,275"/>
+<area shape="rect" id="Node000011" href="$pixel_8c.html#a11b082fd47841feddf059650f8e1e7f4" title="Write a pixel. Nothing happens outside of the screen." alt="" coords="767,431,869,456"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="634,277,794,419,790,423,631,281"/>
+<area shape="poly" id="edge14_Node000014_Node000010" title=" " alt="" coords="490,310,771,292,772,297,490,316"/>
+<area shape="poly" id="edge17_Node000015_Node000011" title=" " alt="" coords="485,377,538,389,754,430,753,435,537,394,484,382"/>
+<area shape="rect" id="Node000016" href="$fb__console_2mouse_8c.html#acc7b565443144b8f73deb03d66d54f16" title="Whether the arrow has this pixel. It has none outside of its rows and columns." alt="" coords="573,355,660,380"/>
+<area shape="poly" id="edge16_Node000015_Node000016" title=" " alt="" coords="484,365,560,365,560,370,484,370"/>
+<area shape="rect" id="Node000019" href="$cell_8c.html#a76a1cb6c2160e1f074f5bde03938e21f" title=" " alt="" coords="552,505,681,531"/>
+<area shape="poly" id="edge20_Node000018_Node000019" title=" " alt="" coords="477,515,538,515,538,521,477,521"/>
+<area shape="rect" id="Node000031" href="$cell_8c.html#a5ecdedf2d8a6a2752ca5cc4fd1b4ba56" title="Same for the other depths, pixel by pixel." alt="" coords="557,555,676,580"/>
+<area shape="poly" id="edge21_Node000018_Node000031" title=" " alt="" coords="477,527,557,548,555,554,476,532"/>
+<area shape="rect" id="Node000032" href="$cell_8c.html#a4ec6d38569f5f050e4ef30bad1cfaff9" title="Built&#45;in Latin&#45;1 font, centred in the cell." alt="" coords="547,456,686,481"/>
+<area shape="poly" id="edge23_Node000018_Node000032" title=" " alt="" coords="476,504,555,482,557,488,477,509"/>
+<area shape="rect" id="Node000033" href="$cell_8c.html#ac1adb8444a03e98de1fb26701b28a36d" title=" " alt="" coords="537,604,696,629"/>
+<area shape="poly" id="edge25_Node000018_Node000033" title=" " alt="" coords="452,529,490,559,539,590,553,597,551,602,536,595,486,564,448,533"/>
+<area shape="poly" id="edge22_Node000031_Node000011" title=" " alt="" coords="668,552,695,541,749,503,793,464,796,468,753,508,697,546,671,557"/>
+<area shape="poly" id="edge24_Node000032_Node000011" title=" " alt="" coords="686,457,753,449,754,454,687,463"/>
+</map>

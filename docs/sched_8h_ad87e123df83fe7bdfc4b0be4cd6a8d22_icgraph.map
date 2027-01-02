@@ -1,0 +1,60 @@
+<map id="proc_sleep" name="proc_sleep">
+<area shape="rect" id="Node000001" title="Sleep until proc_wakeup is called on channel." alt="" coords="1333,204,1425,229"/>
+<area shape="rect" id="Node000002" href="$block__cache_8c.html#a39e57a696f98eb357e48c775a9b4ec31" title=" " alt="" coords="750,5,821,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1358,194,1326,156,1284,119,1225,85,1162,59,1096,41,1030,29,909,18,821,18,821,13,910,13,1031,23,1097,36,1164,54,1228,80,1287,115,1330,152,1362,190"/>
+<area shape="rect" id="Node000006" href="$block__cache_8c.html#ac5bdd6971752a04235ca0a672bceeb92" title="Body of the kernel thread that writes the delayed blocks." alt="" coords="307,203,367,228"/>
+<area shape="poly" id="edge35_Node000001_Node000006" title=" " alt="" coords="1322,235,1286,243,1172,264,1121,268,1056,270,653,270,571,265,490,253,366,226,367,221,491,248,572,260,653,265,1056,265,1121,263,1171,258,1285,238,1320,230"/>
+<area shape="rect" id="Node000017" href="$ata_8c.html#a68e6896893fbe98c8eccac60438be274" title="Acquire exclusive access to a channel, waiting for the others." alt="" coords="1157,204,1285,229"/>
+<area shape="poly" id="edge15_Node000001_Node000017" title=" " alt="" coords="1319,219,1285,219,1285,214,1319,214"/>
+<area shape="rect" id="Node000025" href="$proc_8c.html#a7c40b6ae57090e6129b798be475c9a28" title="Clone the task like fork, but the child resumes with user RSP child_stack when non&#45;zero (musl posix_s..." alt="" coords="1175,305,1267,331"/>
+<area shape="poly" id="edge24_Node000001_Node000025" title=" " alt="" coords="1353,241,1287,288,1251,308,1249,303,1284,284,1350,236"/>
+<area shape="rect" id="Node000029" href="$ata_8c.html#a8b4d3c021710bacc1b78076d406b7f48" title="Wait for ATA command completion." alt="" coords="1184,129,1259,155"/>
+<area shape="poly" id="edge28_Node000001_Node000029" title=" " alt="" coords="1338,200,1248,157,1250,152,1340,196"/>
+<area shape="rect" id="Node000003" href="$block__cache_8c.html#a9085a92d8fe41384884f4b97b666fd55" title="Write everything to the disk." alt="" coords="425,153,565,179"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="751,40,746,44,722,68,698,91,659,112,619,130,546,156,544,151,617,125,657,108,694,87,719,64,742,40,747,36"/>
+<area shape="rect" id="Node000012" href="$block__cache_8c.html#ab1a031f917c839ad1198e7518cd5122d" title="Read block number and some of the next ones." alt="" coords="311,52,362,77"/>
+<area shape="poly" id="edge6_Node000002_Node000012" title=" " alt="" coords="736,20,596,24,511,31,426,42,363,59,361,54,425,37,510,25,596,19,736,15"/>
+<area shape="rect" id="Node000015" href="$block__cache_8c.html#a0634a9148c3504f5871b0d78df2b7a9a" title="Write one run of dirty blocks." alt="" coords="613,52,696,77"/>
+<area shape="poly" id="edge9_Node000002_Node000015" title=" " alt="" coords="738,38,692,54,690,49,736,33"/>
+<area shape="rect" id="Node000004" href="$sys__fs_8c.html#ab7f9db59b284daec8a68f6028558dcbf" title="Write the delayed disk blocks now." alt="" coords="296,153,377,179"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="412,169,377,169,377,163,412,163"/>
+<area shape="poly" id="edge4_Node000003_Node000006" title=" " alt="" coords="442,185,368,209,366,204,440,180"/>
+<area shape="rect" id="Node000007" href="$block__cache_8c.html#ae474aa5d05b86ec0403aadc7bf8d52a6" title=" " alt="" coords="5,77,105,103"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="293,199,152,136,83,105,86,100,154,132,295,195"/>
+<area shape="rect" id="Node000013" href="$block__cache_8c.html#a97d19abd6a85cfd1ad12c1b79158009e" title="Block number with its content, read if needed." alt="" coords="153,52,248,77"/>
+<area shape="poly" id="edge7_Node000012_Node000013" title=" " alt="" coords="297,67,248,67,248,62,297,62"/>
+<area shape="poly" id="edge8_Node000013_Node000007" title=" " alt="" coords="140,78,106,84,105,79,139,73"/>
+<area shape="poly" id="edge10_Node000015_Node000003" title=" " alt="" coords="624,87,518,156,515,151,621,83"/>
+<area shape="poly" id="edge11_Node000015_Node000007" title=" " alt="" coords="604,51,565,42,449,25,358,16,268,20,154,42,111,59,76,80,73,75,109,54,153,37,267,15,358,11,450,20,566,37,606,46"/>
+<area shape="rect" id="Node000016" href="$block__cache_8c.html#a63202c75260ee3de6ee0e8fddea34b74" title="Find or add a block. A new one has any content. NULL on error." alt="" coords="453,52,538,77"/>
+<area shape="poly" id="edge12_Node000015_Node000016" title=" " alt="" coords="600,67,539,67,539,62,600,62"/>
+<area shape="poly" id="edge13_Node000016_Node000007" title=" " alt="" coords="439,81,378,91,303,97,229,98,106,95,106,90,229,93,303,91,377,86,438,76"/>
+<area shape="poly" id="edge14_Node000016_Node000012" title=" " alt="" coords="439,67,362,67,362,62,439,62"/>
+<area shape="rect" id="Node000018" href="$ata_8c.html#a107ba74042f83fcba548956f7e7a7fac" title="Move count sectors, with as many commands as needed." alt="" coords="877,104,950,129"/>
+<area shape="poly" id="edge16_Node000017_Node000018" title=" " alt="" coords="1143,221,1072,214,1034,205,999,192,976,179,955,163,923,131,927,128,958,159,979,175,1001,188,1036,200,1073,208,1144,216"/>
+<area shape="poly" id="edge17_Node000018_Node000002" title=" " alt="" coords="887,96,825,44,808,33,811,29,828,40,891,92"/>
+<area shape="rect" id="Node000019" href="$ata_8c.html#a86b1650d02a0245f1c6671a9489ae671" title="Read sectors from drive." alt="" coords="746,104,825,129"/>
+<area shape="poly" id="edge18_Node000018_Node000019" title=" " alt="" coords="863,119,825,119,825,114,863,114"/>
+<area shape="rect" id="Node000021" href="$ata_8c.html#a14eec1963cfa48aff8940f77398f1e93" title="Write sectors to drive." alt="" coords="744,55,827,80"/>
+<area shape="poly" id="edge19_Node000018_Node000021" title=" " alt="" coords="866,101,818,83,820,78,868,96"/>
+<area shape="rect" id="Node000023" href="$block__cache_8c.html#a609c959725cdad9af9ab870a51260750" title=" " alt="" coords="750,153,821,179"/>
+<area shape="poly" id="edge20_Node000018_Node000023" title=" " alt="" coords="868,137,820,156,818,151,866,132"/>
+<area shape="poly" id="edge21_Node000023_Node000003" title=" " alt="" coords="737,181,696,187,627,188,562,181,563,176,627,183,696,182,736,175"/>
+<area shape="poly" id="edge22_Node000023_Node000012" title=" " alt="" coords="736,159,596,130,425,91,361,74,363,69,426,86,597,125,737,154"/>
+<area shape="poly" id="edge23_Node000023_Node000015" title=" " alt="" coords="749,148,742,143,694,99,671,80,674,75,698,95,746,139,752,143"/>
+<area shape="rect" id="Node000026" href="$proc_8c.html#a343bbb181246db8a2491f82d14f9d26e" title="Fork the current process." alt="" coords="1013,305,1096,331"/>
+<area shape="poly" id="edge25_Node000025_Node000026" title=" " alt="" coords="1161,321,1096,321,1096,315,1161,315"/>
+<area shape="rect" id="Node000028" href="$sys__proc_8c.html#acbae89b6a5dc8dd359022e01be250846" title="Duplicate the calling process (clone)." alt="" coords="1011,355,1098,380"/>
+<area shape="poly" id="edge27_Node000025_Node000028" title=" " alt="" coords="1165,337,1099,357,1097,352,1164,332"/>
+<area shape="rect" id="Node000027" href="$sys__proc_8c.html#a1050a069212acb811e55de2720748580" title="Duplicate the calling process (fork)." alt="" coords="875,305,952,331"/>
+<area shape="poly" id="edge26_Node000026_Node000027" title=" " alt="" coords="1000,321,952,321,952,315,1000,315"/>
+<area shape="rect" id="Node000030" href="$ata_8c.html#af5df8b58e0e16175a37f55bacaeacd00" title="DMA read/write through bounce buffer with retries." alt="" coords="1000,55,1109,80"/>
+<area shape="poly" id="edge29_Node000029_Node000030" title=" " alt="" coords="1179,126,1108,94,1083,82,1085,78,1110,89,1181,121"/>
+<area shape="rect" id="Node000031" href="$ata_8c.html#a86b888e981bed8edbc644d872c9139a9" title="Read sectors using PIO." alt="" coords="1015,104,1094,129"/>
+<area shape="poly" id="edge31_Node000029_Node000031" title=" " alt="" coords="1170,137,1094,125,1094,120,1171,132"/>
+<area shape="rect" id="Node000032" href="$ata_8c.html#ad23c5f0ba707314019c13a32973d6c0d" title="Write sectors using PIO with cache flush." alt="" coords="1013,153,1096,179"/>
+<area shape="poly" id="edge33_Node000029_Node000032" title=" " alt="" coords="1171,152,1097,163,1096,157,1170,147"/>
+<area shape="poly" id="edge30_Node000030_Node000018" title=" " alt="" coords="1006,87,951,107,949,101,1004,82"/>
+<area shape="poly" id="edge32_Node000031_Node000018" title=" " alt="" coords="1001,119,950,119,950,114,1001,114"/>
+<area shape="poly" id="edge34_Node000032_Node000018" title=" " alt="" coords="1004,151,949,132,951,127,1006,146"/>
+</map>

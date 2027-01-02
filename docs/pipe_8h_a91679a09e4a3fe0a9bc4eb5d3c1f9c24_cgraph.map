@@ -1,0 +1,18 @@
+<map id="pipe_rd_release" name="pipe_rd_release">
+<area shape="rect" id="Node000001" title="Release the read end of a pipe." alt="" coords="5,80,131,105"/>
+<area shape="rect" id="Node000002" href="$pipe_8c.html#a3f713f3b75c2019088bf3d961dfba35b" title=" " alt="" coords="179,80,301,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="131,90,165,90,165,95,131,95"/>
+<area shape="rect" id="Node000003" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free memory." alt="" coords="377,55,433,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="301,81,363,71,364,76,302,86"/>
+<area shape="rect" id="Node000019" href="$pipe_8c.html#a194e7e916e78900b67d4f73683313478" title=" " alt="" coords="349,104,461,129"/>
+<area shape="poly" id="edge5_Node000002_Node000019" title=" " alt="" coords="302,99,336,104,335,109,301,104"/>
+<area shape="rect" id="Node000004" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title=" " alt="" coords="511,5,621,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="433,56,510,32,512,37,434,62"/>
+<area shape="rect" id="Node000014" href="$heap_8c.html#a1bd465302cbb1c97c4e1799f66c8d3fa" title="Free a block, merged with the free blocks around it." alt="" coords="531,55,601,80"/>
+<area shape="poly" id="edge4_Node000003_Node000014" title=" " alt="" coords="433,65,517,65,517,70,433,70"/>
+<area shape="rect" id="Node000020" href="$sched_8c.html#af8f3f5035ec10e028284cbb3207f3dd1" title="Tell the waiting processes that a file became ready. Safe from IRQ." alt="" coords="509,104,623,129"/>
+<area shape="poly" id="edge6_Node000019_Node000020" title=" " alt="" coords="461,114,495,114,495,119,461,119"/>
+<area shape="rect" id="Node000021" href="$sched_8c.html#a26d1a4bc7237cf451b99db084047f695" title="Wake every process that sleeps on channel. Safe from IRQ." alt="" coords="671,129,777,155"/>
+<area shape="poly" id="edge8_Node000019_Node000021" title=" " alt="" coords="449,127,510,139,586,144,656,143,657,149,585,150,509,145,448,132"/>
+<area shape="poly" id="edge7_Node000020_Node000021" title=" " alt="" coords="623,123,658,129,657,134,623,128"/>
+</map>

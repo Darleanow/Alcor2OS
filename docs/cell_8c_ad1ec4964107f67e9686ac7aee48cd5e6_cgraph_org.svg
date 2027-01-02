@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Bg&#45;fill every framebuffer row inside the cell at (px_x, px_y).">
+<g id="a_Node000001"><a xlink:title=" ">
 <polygon fill="#999999" stroke="#666666" points="104,-37 0,-37 0,-18 104,-18 104,-37"/>
 <text text-anchor="middle" x="52" y="-25" font-family="Helvetica,sans-Serif" font-size="10.00">fill_cell_bg_32bpp</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="cell_8c.html#ade3086a7926e6d075655c612091a204d" target="_top" xlink:title="Pointer to the start of pixel&#45;x px_x on framebuffer row y in the 32&#45;bpp fast path.">
+<g id="a_Node000002"><a xlink:href="cell_8c.html#ade3086a7926e6d075655c612091a204d" target="_top" xlink:title="Address of a pixel, 32 bpp only.">
 <polygon fill="white" stroke="#666666" points="205,-56 140,-56 140,-37 205,-37 205,-56"/>
 <text text-anchor="middle" x="172.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">fb_row_at</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="src_2kernel_2drivers_2fb__console_2internal_8h.html#af20729b3f28f794e0ac0570ac8ef9c9d" target="_top" xlink:title="32&#45;bit splat using rep stosl. Inlined across every TU that touches pixels because the call overhead d...">
+<g id="a_Node000003"><a xlink:href="src_2kernel_2drivers_2fb__console_2internal_8h.html#af20729b3f28f794e0ac0570ac8ef9c9d" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="193,-19 152,-19 152,0 193,0 193,-19"/>
 <text text-anchor="middle" x="172.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">fill32</text>
 </a>

@@ -83,7 +83,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Single-header CLI parsing library for Alcor2 userland.  
+<p>Command line parsing for the programs of Alcor2.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stddef.h&gt;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
@@ -103,74 +103,56 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgr__opt.html">gr_opt</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descriptor for one command-line option.  <a href="structgr__opt.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One option, built with the macros below. <a class="el" href="group__gr__macros.html#ga0d11684e807d19f33ad38d5568ff99b9" title="Sentinel that terminates a gr_opt array.">GR_END</a> ends the table.  <a href="structgr__opt.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgr__spec.html">gr_spec</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parsing context passed to <a class="el" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse command-line arguments according to spec.">gr_parse</a>.  <a href="structgr__spec.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parsing context passed to <a class="el" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse the options of argv and gather the other arguments.">gr_parse</a>.  <a href="structgr__spec.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgr__rest.html">gr_rest</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Positional arguments collected by <a class="el" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse command-line arguments according to spec.">gr_parse</a>.  <a href="structgr__rest.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgr__cmd.html">gr_cmd</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Node in the subcommand tree.  <a href="structgr__cmd.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structgr__app.html">gr_app</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Application root descriptor passed to <a class="el" href="grendizer_8h.html#a7f04d2a8ddb69baa1d282de4c9d8ff0e" title="Dispatch main arguments through the subcommand tree.">gr_dispatch</a>.  <a href="structgr__app.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Positional arguments collected by <a class="el" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse the options of argv and gather the other arguments.">gr_parse</a>.  <a href="structgr__rest.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:ga116771b5fabbee021bd872c2234257d6" id="r_ga116771b5fabbee021bd872c2234257d6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__rc.html#ga116771b5fabbee021bd872c2234257d6">GR_OK</a>&#160;&#160;&#160;0</td></tr>
+<tr class="memitem:ga116771b5fabbee021bd872c2234257d6" id="r_ga116771b5fabbee021bd872c2234257d6"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__rc.html#ga116771b5fabbee021bd872c2234257d6">GR_OK</a>&#160;&#160;&#160;0</td></tr>
 <tr class="separator:ga116771b5fabbee021bd872c2234257d6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga3dd61941ff66422ec250bd4c17f2fbee" id="r_ga3dd61941ff66422ec250bd4c17f2fbee"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__rc.html#ga3dd61941ff66422ec250bd4c17f2fbee">GR_HELP</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memitem:ga3dd61941ff66422ec250bd4c17f2fbee" id="r_ga3dd61941ff66422ec250bd4c17f2fbee"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__rc.html#ga3dd61941ff66422ec250bd4c17f2fbee">GR_HELP</a>&#160;&#160;&#160;1</td></tr>
 <tr class="separator:ga3dd61941ff66422ec250bd4c17f2fbee"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga00d8d0c951be527d860c1f658df3bf8a" id="r_ga00d8d0c951be527d860c1f658df3bf8a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__rc.html#ga00d8d0c951be527d860c1f658df3bf8a">GR_ERR</a>&#160;&#160;&#160;(-1)</td></tr>
+<tr class="memitem:ga00d8d0c951be527d860c1f658df3bf8a" id="r_ga00d8d0c951be527d860c1f658df3bf8a"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__rc.html#ga00d8d0c951be527d860c1f658df3bf8a">GR_ERR</a>&#160;&#160;&#160;(-1)</td></tr>
 <tr class="separator:ga00d8d0c951be527d860c1f658df3bf8a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gae35a579bbc9ba375544a4035c105939f" id="r_gae35a579bbc9ba375544a4035c105939f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__macros.html#gae35a579bbc9ba375544a4035c105939f">GR_FLAG</a>(short,  long,  storage,  help)&#160;&#160;&#160;  {(short), (long), (storage), NULL, (help), <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8af4ac34474b19878edfa445269083cb02">GR_KIND_FLAG</a>}</td></tr>
+<tr class="memitem:gae35a579bbc9ba375544a4035c105939f" id="r_gae35a579bbc9ba375544a4035c105939f"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__macros.html#gae35a579bbc9ba375544a4035c105939f">GR_FLAG</a>(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">short</a>,  <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">long</a>,  storage,  help)&#160;&#160;&#160;  {(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">short</a>), (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">long</a>), (storage), <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">NULL</a>, (help), <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8af4ac34474b19878edfa445269083cb02">GR_KIND_FLAG</a>}</td></tr>
 <tr class="memdesc:gae35a579bbc9ba375544a4035c105939f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Declare a <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8af4ac34474b19878edfa445269083cb02">GR_KIND_FLAG</a> option.  <br /></td></tr>
 <tr class="separator:gae35a579bbc9ba375544a4035c105939f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga727aca9c3c785b75d069f7acf2f4f450" id="r_ga727aca9c3c785b75d069f7acf2f4f450"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__macros.html#ga727aca9c3c785b75d069f7acf2f4f450">GR_COUNT</a>(short,  long,  storage,  help)&#160;&#160;&#160;  {(short), (long), (storage), NULL, (help), <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8a17620ffc5b1435639e6b3f2bacb8f23d">GR_KIND_COUNT</a>}</td></tr>
+<tr class="memitem:ga727aca9c3c785b75d069f7acf2f4f450" id="r_ga727aca9c3c785b75d069f7acf2f4f450"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__macros.html#ga727aca9c3c785b75d069f7acf2f4f450">GR_COUNT</a>(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">short</a>,  <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">long</a>,  storage,  help)&#160;&#160;&#160;  {(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">short</a>), (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">long</a>), (storage), <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">NULL</a>, (help), <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8a17620ffc5b1435639e6b3f2bacb8f23d">GR_KIND_COUNT</a>}</td></tr>
 <tr class="memdesc:ga727aca9c3c785b75d069f7acf2f4f450"><td class="mdescLeft">&#160;</td><td class="mdescRight">Declare a <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8a17620ffc5b1435639e6b3f2bacb8f23d">GR_KIND_COUNT</a> option.  <br /></td></tr>
 <tr class="separator:ga727aca9c3c785b75d069f7acf2f4f450"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gaf672b9539626ae8159aa4a2e9e1e30c6" id="r_gaf672b9539626ae8159aa4a2e9e1e30c6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__macros.html#gaf672b9539626ae8159aa4a2e9e1e30c6">GR_STR</a>(short,  long,  storage,  hint,  help)&#160;&#160;&#160;  {(short), (long), (storage), (hint), (help), <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8af3571f6ced3f7034646c431819d3dfdc">GR_KIND_STR</a>}</td></tr>
+<tr class="memitem:gaf672b9539626ae8159aa4a2e9e1e30c6" id="r_gaf672b9539626ae8159aa4a2e9e1e30c6"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__macros.html#gaf672b9539626ae8159aa4a2e9e1e30c6">GR_STR</a>(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">short</a>,  <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">long</a>,  storage,  <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">hint</a>,  help)&#160;&#160;&#160;  {(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">short</a>), (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">long</a>), (storage), (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">hint</a>), (help), <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8af3571f6ced3f7034646c431819d3dfdc">GR_KIND_STR</a>}</td></tr>
 <tr class="memdesc:gaf672b9539626ae8159aa4a2e9e1e30c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Declare a <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8af3571f6ced3f7034646c431819d3dfdc">GR_KIND_STR</a> option.  <br /></td></tr>
 <tr class="separator:gaf672b9539626ae8159aa4a2e9e1e30c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga52cdbf4ca355dd1b6bd5501e598ea209" id="r_ga52cdbf4ca355dd1b6bd5501e598ea209"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__macros.html#ga52cdbf4ca355dd1b6bd5501e598ea209">GR_INT</a>(short,  long,  storage,  hint,  help)&#160;&#160;&#160;  {(short), (long), (storage), (hint), (help), <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8a0893fc57083c68969f6730c8c7026962">GR_KIND_INT</a>}</td></tr>
+<tr class="memitem:ga52cdbf4ca355dd1b6bd5501e598ea209" id="r_ga52cdbf4ca355dd1b6bd5501e598ea209"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__macros.html#ga52cdbf4ca355dd1b6bd5501e598ea209">GR_INT</a>(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">short</a>,  <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">long</a>,  storage,  <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">hint</a>,  help)&#160;&#160;&#160;  {(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">short</a>), (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">long</a>), (storage), (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">hint</a>), (help), <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8a0893fc57083c68969f6730c8c7026962">GR_KIND_INT</a>}</td></tr>
 <tr class="memdesc:ga52cdbf4ca355dd1b6bd5501e598ea209"><td class="mdescLeft">&#160;</td><td class="mdescRight">Declare a <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8a0893fc57083c68969f6730c8c7026962">GR_KIND_INT</a> option.  <br /></td></tr>
 <tr class="separator:ga52cdbf4ca355dd1b6bd5501e598ea209"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga40c9f5db333b42af83eb24ad2e7b412e" id="r_ga40c9f5db333b42af83eb24ad2e7b412e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__macros.html#ga40c9f5db333b42af83eb24ad2e7b412e">GR_UINT</a>(short,  long,  storage,  hint,  help)&#160;&#160;&#160;  {(short), (long), (storage), (hint), (help), <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8acb6669c513f7a3252f9917b3ba9673e2">GR_KIND_UINT</a>}</td></tr>
+<tr class="memitem:ga40c9f5db333b42af83eb24ad2e7b412e" id="r_ga40c9f5db333b42af83eb24ad2e7b412e"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__macros.html#ga40c9f5db333b42af83eb24ad2e7b412e">GR_UINT</a>(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">short</a>,  <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">long</a>,  storage,  <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">hint</a>,  help)&#160;&#160;&#160;  {(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">short</a>), (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">long</a>), (storage), (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">hint</a>), (help), <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8acb6669c513f7a3252f9917b3ba9673e2">GR_KIND_UINT</a>}</td></tr>
 <tr class="memdesc:ga40c9f5db333b42af83eb24ad2e7b412e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Declare a <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8acb6669c513f7a3252f9917b3ba9673e2">GR_KIND_UINT</a> option.  <br /></td></tr>
 <tr class="separator:ga40c9f5db333b42af83eb24ad2e7b412e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:gaf7a625495cc76170a5b72630dee00d63" id="r_gaf7a625495cc76170a5b72630dee00d63"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__macros.html#gaf7a625495cc76170a5b72630dee00d63">GR_FLOAT</a>(short,  long,  storage,  hint,  help)&#160;&#160;&#160;  {(short), (long), (storage), (hint), (help), <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8a267dd9ee6de1889d6c2205a471228da5">GR_KIND_FLOAT</a>}</td></tr>
+<tr class="memitem:gaf7a625495cc76170a5b72630dee00d63" id="r_gaf7a625495cc76170a5b72630dee00d63"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__macros.html#gaf7a625495cc76170a5b72630dee00d63">GR_FLOAT</a>(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">short</a>,  <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">long</a>,  storage,  <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">hint</a>,  help)&#160;&#160;&#160;  {(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">short</a>), (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">long</a>), (storage), (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">hint</a>), (help), <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8a267dd9ee6de1889d6c2205a471228da5">GR_KIND_FLOAT</a>}</td></tr>
 <tr class="memdesc:gaf7a625495cc76170a5b72630dee00d63"><td class="mdescLeft">&#160;</td><td class="mdescRight">Declare a <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8a267dd9ee6de1889d6c2205a471228da5">GR_KIND_FLOAT</a> option.  <br /></td></tr>
 <tr class="separator:gaf7a625495cc76170a5b72630dee00d63"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ga0d11684e807d19f33ad38d5568ff99b9" id="r_ga0d11684e807d19f33ad38d5568ff99b9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__macros.html#ga0d11684e807d19f33ad38d5568ff99b9">GR_END</a>&#160;&#160;&#160;{0, NULL, NULL, NULL, NULL, <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8a9d022f89168508e5ab654419148fc52a">GR_KIND_END</a>}</td></tr>
-<tr class="memdesc:ga0d11684e807d19f33ad38d5568ff99b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sentinel that terminates a <a class="el" href="structgr__opt.html" title="Descriptor for one command-line option.">gr_opt</a> array.  <br /></td></tr>
+<tr class="memitem:ga0d11684e807d19f33ad38d5568ff99b9" id="r_ga0d11684e807d19f33ad38d5568ff99b9"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__gr__macros.html#ga0d11684e807d19f33ad38d5568ff99b9">GR_END</a>&#160;&#160;&#160;{0, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">NULL</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">NULL</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">NULL</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">NULL</a>, <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8a9d022f89168508e5ab654419148fc52a">GR_KIND_END</a>}</td></tr>
+<tr class="memdesc:ga0d11684e807d19f33ad38d5568ff99b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sentinel that terminates a <a class="el" href="structgr__opt.html" title="One option, built with the macros below. GR_END ends the table.">gr_opt</a> array.  <br /></td></tr>
 <tr class="separator:ga0d11684e807d19f33ad38d5568ff99b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a93b030d830f670880dda9d9ae4ab2dfe" id="r_a93b030d830f670880dda9d9ae4ab2dfe"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#a93b030d830f670880dda9d9ae4ab2dfe">GR_CMD_END</a>&#160;&#160;&#160;{NULL, NULL, NULL, NULL, NULL, 0}</td></tr>
-<tr class="memdesc:a93b030d830f670880dda9d9ae4ab2dfe"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sentinel that terminates a <a class="el" href="structgr__cmd.html" title="Node in the subcommand tree.">gr_cmd</a> array.  <br /></td></tr>
-<tr class="separator:a93b030d830f670880dda9d9ae4ab2dfe"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:a1e6fe209c92a0c97d9d075bc96a2cd44" id="r_a1e6fe209c92a0c97d9d075bc96a2cd44"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structgr__opt.html">gr_opt</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#a1e6fe209c92a0c97d9d075bc96a2cd44">gr_opt</a></td></tr>
-<tr class="memdesc:a1e6fe209c92a0c97d9d075bc96a2cd44"><td class="mdescLeft">&#160;</td><td class="mdescRight">Descriptor for one command-line option.  <br /></td></tr>
+<tr class="memitem:a1e6fe209c92a0c97d9d075bc96a2cd44" id="r_a1e6fe209c92a0c97d9d075bc96a2cd44"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structgr__opt.html">gr_opt</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#a1e6fe209c92a0c97d9d075bc96a2cd44">gr_opt</a></td></tr>
+<tr class="memdesc:a1e6fe209c92a0c97d9d075bc96a2cd44"><td class="mdescLeft">&#160;</td><td class="mdescRight">One option, built with the macros below. <a class="el" href="group__gr__macros.html#ga0d11684e807d19f33ad38d5568ff99b9" title="Sentinel that terminates a gr_opt array.">GR_END</a> ends the table.  <br /></td></tr>
 <tr class="separator:a1e6fe209c92a0c97d9d075bc96a2cd44"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3e56816f8f46ce50fa85e464f8a1f1b1" id="r_a3e56816f8f46ce50fa85e464f8a1f1b1"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structgr__spec.html">gr_spec</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#a3e56816f8f46ce50fa85e464f8a1f1b1">gr_spec</a></td></tr>
-<tr class="memdesc:a3e56816f8f46ce50fa85e464f8a1f1b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parsing context passed to <a class="el" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse command-line arguments according to spec.">gr_parse</a>.  <br /></td></tr>
+<tr class="memitem:a3e56816f8f46ce50fa85e464f8a1f1b1" id="r_a3e56816f8f46ce50fa85e464f8a1f1b1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structgr__spec.html">gr_spec</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#a3e56816f8f46ce50fa85e464f8a1f1b1">gr_spec</a></td></tr>
+<tr class="memdesc:a3e56816f8f46ce50fa85e464f8a1f1b1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parsing context passed to <a class="el" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse the options of argv and gather the other arguments.">gr_parse</a>.  <br /></td></tr>
 <tr class="separator:a3e56816f8f46ce50fa85e464f8a1f1b1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeb87fa8dab4b363894f078fb8f1d962a" id="r_aeb87fa8dab4b363894f078fb8f1d962a"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structgr__rest.html">gr_rest</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#aeb87fa8dab4b363894f078fb8f1d962a">gr_rest</a></td></tr>
-<tr class="memdesc:aeb87fa8dab4b363894f078fb8f1d962a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Positional arguments collected by <a class="el" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse command-line arguments according to spec.">gr_parse</a>.  <br /></td></tr>
+<tr class="memitem:aeb87fa8dab4b363894f078fb8f1d962a" id="r_aeb87fa8dab4b363894f078fb8f1d962a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structgr__rest.html">gr_rest</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#aeb87fa8dab4b363894f078fb8f1d962a">gr_rest</a></td></tr>
+<tr class="memdesc:aeb87fa8dab4b363894f078fb8f1d962a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Positional arguments collected by <a class="el" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse the options of argv and gather the other arguments.">gr_parse</a>.  <br /></td></tr>
 <tr class="separator:aeb87fa8dab4b363894f078fb8f1d962a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a01e0f1e3ac671a2b0aabf72025b6dc9a" id="r_a01e0f1e3ac671a2b0aabf72025b6dc9a"><td class="memItemLeft" align="right" valign="top">typedef int(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#a01e0f1e3ac671a2b0aabf72025b6dc9a">gr_cmd_fn</a>) (void *userdata, int argc, char **argv)</td></tr>
-<tr class="memdesc:a01e0f1e3ac671a2b0aabf72025b6dc9a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Leaf handler called after the subcommand path is resolved.  <br /></td></tr>
-<tr class="separator:a01e0f1e3ac671a2b0aabf72025b6dc9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adb245cac6c0f3177adca0d2cfebeeab7" id="r_adb245cac6c0f3177adca0d2cfebeeab7"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structgr__cmd.html">gr_cmd</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#adb245cac6c0f3177adca0d2cfebeeab7">gr_cmd</a></td></tr>
-<tr class="memdesc:adb245cac6c0f3177adca0d2cfebeeab7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Node in the subcommand tree.  <br /></td></tr>
-<tr class="separator:adb245cac6c0f3177adca0d2cfebeeab7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4d93052d53a54b5b4d783b162afae289" id="r_a4d93052d53a54b5b4d783b162afae289"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structgr__app.html">gr_app</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#a4d93052d53a54b5b4d783b162afae289">gr_app</a></td></tr>
-<tr class="memdesc:a4d93052d53a54b5b4d783b162afae289"><td class="mdescLeft">&#160;</td><td class="mdescRight">Application root descriptor passed to <a class="el" href="grendizer_8h.html#a7f04d2a8ddb69baa1d282de4c9d8ff0e" title="Dispatch main arguments through the subcommand tree.">gr_dispatch</a>.  <br /></td></tr>
-<tr class="separator:a4d93052d53a54b5b4d783b162afae289"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
 Enumerations</h2></td></tr>
@@ -185,151 +167,50 @@ Enumerations</h2></td></tr>
 , <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8a267dd9ee6de1889d6c2205a471228da5">GR_KIND_FLOAT</a>
 <br />
  }</td></tr>
-<tr class="memdesc:ad0d22a9e506d2c184985e8b87136d1e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kind of a single <a class="el" href="structgr__opt.html" title="Descriptor for one command-line option.">gr_opt</a> entry.  <a href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8">More...</a><br /></td></tr>
+<tr class="memdesc:ad0d22a9e506d2c184985e8b87136d1e8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kind of a single <a class="el" href="structgr__opt.html" title="One option, built with the macros below. GR_END ends the table.">gr_opt</a> entry.  <a href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8">More...</a><br /></td></tr>
 <tr class="separator:ad0d22a9e506d2c184985e8b87136d1e8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a856ce27279fc9ff59cc800cb6b638444" id="r_a856ce27279fc9ff59cc800cb6b638444"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444">gr_parse</a> (const <a class="el" href="structgr__spec.html">gr_spec</a> *spec, int argc, char **argv, <a class="el" href="structgr__rest.html">gr_rest</a> *rest, char *errbuf, size_t errcap)</td></tr>
-<tr class="memdesc:a856ce27279fc9ff59cc800cb6b638444"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse command-line arguments according to <code>spec</code>.  <br /></td></tr>
+<tr class="memitem:a856ce27279fc9ff59cc800cb6b638444" id="r_a856ce27279fc9ff59cc800cb6b638444"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444">gr_parse</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structgr__spec.html">gr_spec</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">spec</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> argc, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> **argv, <a class="el" href="structgr__rest.html">gr_rest</a> *rest, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">errbuf</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">errcap</a>)</td></tr>
+<tr class="memdesc:a856ce27279fc9ff59cc800cb6b638444"><td class="mdescLeft">&#160;</td><td class="mdescRight">Parse the options of <code>argv</code> and gather the other arguments.  <br /></td></tr>
 <tr class="separator:a856ce27279fc9ff59cc800cb6b638444"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae8d1395c4aff81c99dce0b92a2f27f79" id="r_ae8d1395c4aff81c99dce0b92a2f27f79"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#ae8d1395c4aff81c99dce0b92a2f27f79">gr_usage</a> (const <a class="el" href="structgr__spec.html">gr_spec</a> *spec, FILE *stream)</td></tr>
-<tr class="memdesc:ae8d1395c4aff81c99dce0b92a2f27f79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emit formatted usage text for <code>spec</code> to <code>stream</code>.  <br /></td></tr>
+<tr class="memitem:ae8d1395c4aff81c99dce0b92a2f27f79" id="r_ae8d1395c4aff81c99dce0b92a2f27f79"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#ae8d1395c4aff81c99dce0b92a2f27f79">gr_usage</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structgr__spec.html">gr_spec</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">spec</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">FILE</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">stream</a>)</td></tr>
+<tr class="memdesc:ae8d1395c4aff81c99dce0b92a2f27f79"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print the help of <code>spec</code> to <code>stream</code>, stdout if <code>NULL</code>.  <br /></td></tr>
 <tr class="separator:ae8d1395c4aff81c99dce0b92a2f27f79"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7f04d2a8ddb69baa1d282de4c9d8ff0e" id="r_a7f04d2a8ddb69baa1d282de4c9d8ff0e"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#a7f04d2a8ddb69baa1d282de4c9d8ff0e">gr_dispatch</a> (const <a class="el" href="structgr__app.html">gr_app</a> *app, int argc, char **argv)</td></tr>
-<tr class="memdesc:a7f04d2a8ddb69baa1d282de4c9d8ff0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Dispatch <code>main</code> arguments through the subcommand tree.  <br /></td></tr>
-<tr class="separator:a7f04d2a8ddb69baa1d282de4c9d8ff0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aad247c28ce169443517be658bf2fb06d" id="r_aad247c28ce169443517be658bf2fb06d"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#aad247c28ce169443517be658bf2fb06d">gr_basename</a> (const char *path)</td></tr>
-<tr class="memdesc:aad247c28ce169443517be658bf2fb06d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return the filename component of <code>path</code> (the part after the last <code>'/'</code> ).  <br /></td></tr>
+<tr class="memitem:aad247c28ce169443517be658bf2fb06d" id="r_aad247c28ce169443517be658bf2fb06d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="grendizer_8h.html#aad247c28ce169443517be658bf2fb06d">gr_basename</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td></tr>
+<tr class="memdesc:aad247c28ce169443517be658bf2fb06d"><td class="mdescLeft">&#160;</td><td class="mdescRight">The part of <code>path</code> after the last '/', without a copy.  <br /></td></tr>
 <tr class="separator:aad247c28ce169443517be658bf2fb06d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Single-header CLI parsing library for Alcor2 userland. </p>
-<p>Grendizer is a zero-dependency, freestanding-compatible C library that provides structured command-line argument parsing and optional subcommand routing. It is designed for the Alcor2 userland and compiled against musl.</p>
-<dl class="section user"><dt>Design principles</dt><dd><ul>
-<li>Declarative, zero-allocation API: all state lives in caller-owned structs.</li>
-<li>Options are declared with a sentinel-terminated array of <a class="el" href="structgr__opt.html" title="Descriptor for one command-line option.">gr_opt</a>.</li>
-<li>Short options (<code>-x</code> ) and long options (<code>--name</code> ) are supported.</li>
-<li>Value-taking options accept <code>--name</code> VALUE or <code>--name=VALUE</code> .</li>
-<li>Short flags may be clustered: <code>-xvz</code> expands to <code>-x</code> <code>-v</code> <code>-z</code> .</li>
-<li>A bare <code>--</code> ends option scanning; everything after becomes positional.</li>
-<li>Built-in <code>--help</code> / <code>-h</code> handler calls <a class="el" href="grendizer_8h.html#ae8d1395c4aff81c99dce0b92a2f27f79" title="Emit formatted usage text for spec to stream.">gr_usage</a> and returns <a class="el" href="group__gr__rc.html#ga3dd61941ff66422ec250bd4c17f2fbee">GR_HELP</a> when neither is defined by the caller.</li>
-<li>Positional arguments are collected into a slice; the original <code>argv</code> array is reordered in-place so <code>argv</code>[1..positional_count] form a contiguous block on return.</li>
-</ul>
-</dd></dl>
-<dl class="section user"><dt>Subcommands</dt><dd>Declare a sentinel-terminated <a class="el" href="structgr__cmd.html" title="Node in the subcommand tree.">gr_cmd</a> array and call <a class="el" href="grendizer_8h.html#a7f04d2a8ddb69baa1d282de4c9d8ff0e" title="Dispatch main arguments through the subcommand tree.">gr_dispatch</a>. Subcommands may be nested arbitrarily deep. <code>help</code> and <code>--help</code> are handled automatically at every level.</dd></dl>
-<dl class="section user"><dt>Quick start</dt><dd><div class="fragment"><div class="line"><span class="preprocessor">#include &lt;<a class="code" href="grendizer_8h.html">grendizer.h</a>&gt;</span></div>
-<div class="line"> </div>
-<div class="line"><span class="keywordtype">int</span> <a class="code hl_function" href="fleed_2src_2main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a>(<span class="keywordtype">int</span> argc, <span class="keywordtype">char</span> **argv) {</div>
-<div class="line">    <span class="keywordtype">int</span> verbose   = 0;</div>
-<div class="line">    <span class="keyword">const</span> <span class="keywordtype">char</span> *output = NULL;</div>
-<div class="line"> </div>
-<div class="line">    <a class="code hl_struct" href="structgr__opt.html">gr_opt</a> opts[] = {</div>
-<div class="line">        <a class="code hl_define" href="group__gr__macros.html#gae35a579bbc9ba375544a4035c105939f">GR_FLAG</a>(<span class="charliteral">&#39;v&#39;</span>, <span class="stringliteral">&quot;verbose&quot;</span>, &amp;verbose,       <span class="stringliteral">&quot;Enable verbose output&quot;</span>),</div>
-<div class="line">        <a class="code hl_define" href="group__gr__macros.html#gaf672b9539626ae8159aa4a2e9e1e30c6">GR_STR</a> (<span class="charliteral">&#39;o&#39;</span>, <span class="stringliteral">&quot;output&quot;</span>,  &amp;output, <span class="stringliteral">&quot;PATH&quot;</span>,<span class="stringliteral">&quot;Write output to PATH&quot;</span>),</div>
-<div class="line">        <a class="code hl_define" href="group__gr__macros.html#ga0d11684e807d19f33ad38d5568ff99b9">GR_END</a></div>
-<div class="line">    };</div>
-<div class="line">    <a class="code hl_struct" href="structgr__spec.html">gr_spec</a> spec = { <span class="stringliteral">&quot;mytool&quot;</span>, <span class="stringliteral">&quot;mytool [options] &lt;input&gt;&quot;</span>, opts, NULL };</div>
-<div class="line">    <a class="code hl_struct" href="structgr__rest.html">gr_rest</a> rest;</div>
-<div class="line"> </div>
-<div class="line">    <span class="keywordtype">int</span> rc = <a class="code hl_function" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444">gr_parse</a>(&amp;spec, argc, argv, &amp;rest, NULL, 0);</div>
-<div class="line">    <span class="keywordflow">if</span> (rc != <a class="code hl_define" href="group__gr__rc.html#ga116771b5fabbee021bd872c2234257d6">GR_OK</a>) <span class="keywordflow">return</span> rc == <a class="code hl_define" href="group__gr__rc.html#ga3dd61941ff66422ec250bd4c17f2fbee">GR_HELP</a> ? 0 : 1;</div>
-<div class="line"> </div>
-<div class="line">    <span class="comment">// rest.argv[0..rest.argc-1] = positional args</span></div>
-<div class="line">}</div>
-<div class="ttc" id="afleed_2src_2main_8cpp_html_a3c04138a5bfe5d72780bb7e82a18e627"><div class="ttname"><a href="fleed_2src_2main_8cpp.html#a3c04138a5bfe5d72780bb7e82a18e627">main</a></div><div class="ttdeci">int main(int argc, char **argv)</div><div class="ttdoc">Parse the file argument and run one editing session.</div><div class="ttdef"><b>Definition</b> main.cpp:18</div></div>
-<div class="ttc" id="agrendizer_8h_html"><div class="ttname"><a href="grendizer_8h.html">grendizer.h</a></div><div class="ttdoc">Single-header CLI parsing library for Alcor2 userland.</div></div>
-<div class="ttc" id="agrendizer_8h_html_a856ce27279fc9ff59cc800cb6b638444"><div class="ttname"><a href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444">gr_parse</a></div><div class="ttdeci">int gr_parse(const gr_spec *spec, int argc, char **argv, gr_rest *rest, char *errbuf, size_t errcap)</div><div class="ttdoc">Parse command-line arguments according to spec.</div><div class="ttdef"><b>Definition</b> grendizer.c:364</div></div>
-<div class="ttc" id="agroup__gr__macros_html_ga0d11684e807d19f33ad38d5568ff99b9"><div class="ttname"><a href="group__gr__macros.html#ga0d11684e807d19f33ad38d5568ff99b9">GR_END</a></div><div class="ttdeci">#define GR_END</div><div class="ttdoc">Sentinel that terminates a gr_opt array.</div><div class="ttdef"><b>Definition</b> grendizer.h:213</div></div>
-<div class="ttc" id="agroup__gr__macros_html_gae35a579bbc9ba375544a4035c105939f"><div class="ttname"><a href="group__gr__macros.html#gae35a579bbc9ba375544a4035c105939f">GR_FLAG</a></div><div class="ttdeci">#define GR_FLAG(short, long, storage, help)</div><div class="ttdoc">Declare a GR_KIND_FLAG option.</div><div class="ttdef"><b>Definition</b> grendizer.h:189</div></div>
-<div class="ttc" id="agroup__gr__macros_html_gaf672b9539626ae8159aa4a2e9e1e30c6"><div class="ttname"><a href="group__gr__macros.html#gaf672b9539626ae8159aa4a2e9e1e30c6">GR_STR</a></div><div class="ttdeci">#define GR_STR(short, long, storage, hint, help)</div><div class="ttdoc">Declare a GR_KIND_STR option.</div><div class="ttdef"><b>Definition</b> grendizer.h:197</div></div>
-<div class="ttc" id="agroup__gr__rc_html_ga116771b5fabbee021bd872c2234257d6"><div class="ttname"><a href="group__gr__rc.html#ga116771b5fabbee021bd872c2234257d6">GR_OK</a></div><div class="ttdeci">#define GR_OK</div><div class="ttdef"><b>Definition</b> grendizer.h:77</div></div>
-<div class="ttc" id="agroup__gr__rc_html_ga3dd61941ff66422ec250bd4c17f2fbee"><div class="ttname"><a href="group__gr__rc.html#ga3dd61941ff66422ec250bd4c17f2fbee">GR_HELP</a></div><div class="ttdeci">#define GR_HELP</div><div class="ttdef"><b>Definition</b> grendizer.h:83</div></div>
-<div class="ttc" id="astructgr__opt_html"><div class="ttname"><a href="structgr__opt.html">gr_opt</a></div><div class="ttdoc">Descriptor for one command-line option.</div><div class="ttdef"><b>Definition</b> grendizer.h:156</div></div>
-<div class="ttc" id="astructgr__rest_html"><div class="ttname"><a href="structgr__rest.html">gr_rest</a></div><div class="ttdoc">Positional arguments collected by gr_parse.</div><div class="ttdef"><b>Definition</b> grendizer.h:257</div></div>
-<div class="ttc" id="astructgr__spec_html"><div class="ttname"><a href="structgr__spec.html">gr_spec</a></div><div class="ttdoc">Parsing context passed to gr_parse.</div><div class="ttdef"><b>Definition</b> grendizer.h:223</div></div>
-</div><!-- fragment --></dd></dl>
-<dl class="section user"><dt>Linking</dt><dd><div class="fragment"><div class="line">$(CC) ... -lgrendizer -lc</div>
-</div><!-- fragment --></dd></dl>
-<dl class="section user"><dt>Thread safety</dt><dd>This library uses no global mutable state. Concurrent calls with independent <code><a class="el" href="structgr__spec.html" title="Parsing context passed to gr_parse.">gr_spec</a></code> / <code><a class="el" href="structgr__rest.html" title="Positional arguments collected by gr_parse.">gr_rest</a></code> objects are safe. </dd></dl>
-</div><h2 class="groupheader">Macro Definition Documentation</h2>
-<a id="a93b030d830f670880dda9d9ae4ab2dfe" name="a93b030d830f670880dda9d9ae4ab2dfe"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a93b030d830f670880dda9d9ae4ab2dfe">&#9670;&#160;</a></span>GR_CMD_END</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define GR_CMD_END&#160;&#160;&#160;{NULL, NULL, NULL, NULL, NULL, 0}</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Sentinel that terminates a <a class="el" href="structgr__cmd.html" title="Node in the subcommand tree.">gr_cmd</a> array. </p>
-
-</div>
-</div>
-<h2 class="groupheader">Typedef Documentation</h2>
-<a id="a4d93052d53a54b5b4d783b162afae289" name="a4d93052d53a54b5b4d783b162afae289"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4d93052d53a54b5b4d783b162afae289">&#9670;&#160;</a></span>gr_app</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">typedef struct <a class="el" href="structgr__app.html">gr_app</a> <a class="el" href="structgr__app.html">gr_app</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Application root descriptor passed to <a class="el" href="grendizer_8h.html#a7f04d2a8ddb69baa1d282de4c9d8ff0e" title="Dispatch main arguments through the subcommand tree.">gr_dispatch</a>. </p>
-
-</div>
-</div>
-<a id="adb245cac6c0f3177adca0d2cfebeeab7" name="adb245cac6c0f3177adca0d2cfebeeab7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adb245cac6c0f3177adca0d2cfebeeab7">&#9670;&#160;</a></span>gr_cmd</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">typedef struct <a class="el" href="structgr__cmd.html">gr_cmd</a> <a class="el" href="structgr__cmd.html">gr_cmd</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Node in the subcommand tree. </p>
-<p>Leaf nodes have <code>children</code> == <code>NULL</code> and <code>child_count</code> == 0 , and must supply a non-NULL <code>run</code> handler.</p>
-<p>Group nodes have <code>child_count</code> &gt; 0 and <code>run</code> == <code>NULL</code> .</p>
-<p>Terminate a sibling array with <a class="el" href="grendizer_8h.html#a93b030d830f670880dda9d9ae4ab2dfe" title="Sentinel that terminates a gr_cmd array.">GR_CMD_END</a> . </p>
-
-</div>
-</div>
-<a id="a01e0f1e3ac671a2b0aabf72025b6dc9a" name="a01e0f1e3ac671a2b0aabf72025b6dc9a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a01e0f1e3ac671a2b0aabf72025b6dc9a">&#9670;&#160;</a></span>gr_cmd_fn</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">typedef int(* gr_cmd_fn) (void *userdata, int argc, char **argv)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Leaf handler called after the subcommand path is resolved. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">userdata</td><td>Arbitrary pointer forwarded from <a class="el" href="structgr__app.html" title="Application root descriptor passed to gr_dispatch.">gr_app</a>. </td></tr>
-    <tr><td class="paramname">argc</td><td>Remaining argument count (not including the subcommand token). </td></tr>
-    <tr><td class="paramname">argv</td><td>Remaining argument vector.</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Conventional process exit code; 0 means success. </dd></dl>
-
-</div>
-</div>
+<div class="textblock"><p>Command line parsing for the programs of Alcor2. </p>
+<div class="fragment"><div class="line"><span class="keywordtype">int</span>         <a class="code hl_variable" href="rmdir_8c.html#a0b2caeb4b6f130be43e5a2f0267dd453">verbose</a> = 0;</div>
+<div class="line"><span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">output</a>  = <a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">NULL</a>;</div>
+<div class="line"><a class="code hl_struct" href="structgr__opt.html">gr_opt</a>      <a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">opts</a>[]  = {</div>
+<div class="line">    <a class="code hl_define" href="group__gr__macros.html#gae35a579bbc9ba375544a4035c105939f">GR_FLAG</a>(<span class="charliteral">&#39;v&#39;</span>, <span class="stringliteral">&quot;verbose&quot;</span>, &amp;<a class="code hl_variable" href="rmdir_8c.html#a0b2caeb4b6f130be43e5a2f0267dd453">verbose</a>, <span class="stringliteral">&quot;Enable verbose output&quot;</span>),</div>
+<div class="line">    <a class="code hl_define" href="group__gr__macros.html#gaf672b9539626ae8159aa4a2e9e1e30c6">GR_STR</a>(<span class="charliteral">&#39;o&#39;</span>, <span class="stringliteral">&quot;output&quot;</span>, &amp;<a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">output</a>, <span class="stringliteral">&quot;PATH&quot;</span>, <span class="stringliteral">&quot;Write output to PATH&quot;</span>),</div>
+<div class="line">    <a class="code hl_define" href="group__gr__macros.html#ga0d11684e807d19f33ad38d5568ff99b9">GR_END</a></div>
+<div class="line">};</div>
+<div class="line"><a class="code hl_struct" href="structgr__spec.html">gr_spec</a> <a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">spec</a> = {.<a class="code hl_variable" href="structgr__spec.html#a05920ddd841a280d5e0c36ff4474c240">program</a> = <span class="stringliteral">&quot;mytool&quot;</span>, .usage = <span class="stringliteral">&quot;[options] &lt;input&gt;&quot;</span>,</div>
+<div class="line">                .options = <a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">opts</a>};</div>
+<div class="line"><a class="code hl_struct" href="structgr__rest.html">gr_rest</a> rest;</div>
+<div class="line"><span class="keywordtype">int</span>     <a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">rc</a> = <a class="code hl_function" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444">gr_parse</a>(&amp;<a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">spec</a>, argc, argv, &amp;rest, <a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">NULL</a>, 0);</div>
+<div class="line"><span class="keywordflow">if</span>(<a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">rc</a> != <a class="code hl_define" href="group__gr__rc.html#ga116771b5fabbee021bd872c2234257d6">GR_OK</a>)</div>
+<div class="line">  <span class="keywordflow">return</span> <a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">rc</a> == <a class="code hl_define" href="group__gr__rc.html#ga3dd61941ff66422ec250bd4c17f2fbee">GR_HELP</a> ? 0 : 1;</div>
+<div class="ttc" id="ablock__cache_8c_html_a07b25f8e81c55781f782985b6b5ed802"><div class="ttname"><a href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">BLOCK_SECTORS</a></div><div class="ttdeci">#define BLOCK_SECTORS</div><div class="ttdef"><b>Definition</b> block_cache.c:21</div></div>
+<div class="ttc" id="agrendizer_8h_html_a856ce27279fc9ff59cc800cb6b638444"><div class="ttname"><a href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444">gr_parse</a></div><div class="ttdeci">int gr_parse(const gr_spec *spec, int argc, char **argv, gr_rest *rest, char *errbuf, size_t errcap)</div><div class="ttdoc">Parse the options of argv and gather the other arguments.</div><div class="ttdef"><b>Definition</b> grendizer.c:239</div></div>
+<div class="ttc" id="agroup__gr__macros_html_ga0d11684e807d19f33ad38d5568ff99b9"><div class="ttname"><a href="group__gr__macros.html#ga0d11684e807d19f33ad38d5568ff99b9">GR_END</a></div><div class="ttdeci">#define GR_END</div><div class="ttdoc">Sentinel that terminates a gr_opt array.</div><div class="ttdef"><b>Definition</b> grendizer.h:147</div></div>
+<div class="ttc" id="agroup__gr__macros_html_gae35a579bbc9ba375544a4035c105939f"><div class="ttname"><a href="group__gr__macros.html#gae35a579bbc9ba375544a4035c105939f">GR_FLAG</a></div><div class="ttdeci">#define GR_FLAG(short, long, storage, help)</div><div class="ttdoc">Declare a GR_KIND_FLAG option.</div><div class="ttdef"><b>Definition</b> grendizer.h:123</div></div>
+<div class="ttc" id="agroup__gr__macros_html_gaf672b9539626ae8159aa4a2e9e1e30c6"><div class="ttname"><a href="group__gr__macros.html#gaf672b9539626ae8159aa4a2e9e1e30c6">GR_STR</a></div><div class="ttdeci">#define GR_STR(short, long, storage, hint, help)</div><div class="ttdoc">Declare a GR_KIND_STR option.</div><div class="ttdef"><b>Definition</b> grendizer.h:131</div></div>
+<div class="ttc" id="agroup__gr__rc_html_ga116771b5fabbee021bd872c2234257d6"><div class="ttname"><a href="group__gr__rc.html#ga116771b5fabbee021bd872c2234257d6">GR_OK</a></div><div class="ttdeci">#define GR_OK</div><div class="ttdef"><b>Definition</b> grendizer.h:43</div></div>
+<div class="ttc" id="agroup__gr__rc_html_ga3dd61941ff66422ec250bd4c17f2fbee"><div class="ttname"><a href="group__gr__rc.html#ga3dd61941ff66422ec250bd4c17f2fbee">GR_HELP</a></div><div class="ttdeci">#define GR_HELP</div><div class="ttdef"><b>Definition</b> grendizer.h:49</div></div>
+<div class="ttc" id="armdir_8c_html_a0b2caeb4b6f130be43e5a2f0267dd453"><div class="ttname"><a href="rmdir_8c.html#a0b2caeb4b6f130be43e5a2f0267dd453">verbose</a></div><div class="ttdeci">static int verbose</div><div class="ttdef"><b>Definition</b> rmdir.c:14</div></div>
+<div class="ttc" id="astructgr__opt_html"><div class="ttname"><a href="structgr__opt.html">gr_opt</a></div><div class="ttdoc">One option, built with the macros below. GR_END ends the table.</div><div class="ttdef"><b>Definition</b> grendizer.h:90</div></div>
+<div class="ttc" id="astructgr__rest_html"><div class="ttname"><a href="structgr__rest.html">gr_rest</a></div><div class="ttdoc">Positional arguments collected by gr_parse.</div><div class="ttdef"><b>Definition</b> grendizer.h:191</div></div>
+<div class="ttc" id="astructgr__spec_html"><div class="ttname"><a href="structgr__spec.html">gr_spec</a></div><div class="ttdoc">Parsing context passed to gr_parse.</div><div class="ttdef"><b>Definition</b> grendizer.h:157</div></div>
+<div class="ttc" id="astructgr__spec_html_a05920ddd841a280d5e0c36ff4474c240"><div class="ttname"><a href="structgr__spec.html#a05920ddd841a280d5e0c36ff4474c240">gr_spec::program</a></div><div class="ttdeci">const char * program</div><div class="ttdef"><b>Definition</b> grendizer.h:162</div></div>
+</div><!-- fragment --><p>Short flags may be grouped (-xvz), a value is glued or the next argument (-oPATH, &ndash;output=PATH, &ndash;output PATH) and "--" ends the options. &ndash;help and -h are built in. </p>
+</div><h2 class="groupheader">Typedef Documentation</h2>
 <a id="a1e6fe209c92a0c97d9d075bc96a2cd44" name="a1e6fe209c92a0c97d9d075bc96a2cd44"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1e6fe209c92a0c97d9d075bc96a2cd44">&#9670;&#160;</a></span>gr_opt</h2>
 
@@ -337,19 +218,12 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">typedef struct <a class="el" href="structgr__opt.html">gr_opt</a> <a class="el" href="structgr__opt.html">gr_opt</a></td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structgr__opt.html">gr_opt</a> <a class="el" href="structgr__opt.html">gr_opt</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Descriptor for one command-line option. </p>
-<p>Build option tables with the helper macros and terminate with <a class="el" href="group__gr__macros.html#ga0d11684e807d19f33ad38d5568ff99b9" title="Sentinel that terminates a gr_opt array.">GR_END</a> : </p><div class="fragment"><div class="line"><a class="code hl_struct" href="structgr__opt.html">gr_opt</a> opts[] = {</div>
-<div class="line">    <a class="code hl_define" href="group__gr__macros.html#gae35a579bbc9ba375544a4035c105939f">GR_FLAG</a>(<span class="charliteral">&#39;q&#39;</span>, <span class="stringliteral">&quot;quiet&quot;</span>,  &amp;quiet_flag, <span class="stringliteral">&quot;Suppress informational output&quot;</span>),</div>
-<div class="line">    <a class="code hl_define" href="group__gr__macros.html#ga52cdbf4ca355dd1b6bd5501e598ea209">GR_INT</a> (<span class="charliteral">&#39;n&#39;</span>, <span class="stringliteral">&quot;count&quot;</span>,  &amp;count_val,  <span class="stringliteral">&quot;N&quot;</span>, <span class="stringliteral">&quot;Repeat N times&quot;</span>),</div>
-<div class="line">    <a class="code hl_define" href="group__gr__macros.html#ga0d11684e807d19f33ad38d5568ff99b9">GR_END</a></div>
-<div class="line">};</div>
-<div class="ttc" id="agroup__gr__macros_html_ga52cdbf4ca355dd1b6bd5501e598ea209"><div class="ttname"><a href="group__gr__macros.html#ga52cdbf4ca355dd1b6bd5501e598ea209">GR_INT</a></div><div class="ttdeci">#define GR_INT(short, long, storage, hint, help)</div><div class="ttdoc">Declare a GR_KIND_INT option.</div><div class="ttdef"><b>Definition</b> grendizer.h:201</div></div>
-</div><!-- fragment --><p>Fields <code>short_name</code> and <code>long_name</code> may independently be <code>0</code> / <code>NULL</code> , but at least one must be non-empty for the option to be usable. </p>
+<p>One option, built with the macros below. <a class="el" href="group__gr__macros.html#ga0d11684e807d19f33ad38d5568ff99b9" title="Sentinel that terminates a gr_opt array.">GR_END</a> ends the table. </p>
 
 </div>
 </div>
@@ -360,12 +234,12 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">typedef struct <a class="el" href="structgr__rest.html">gr_rest</a> <a class="el" href="structgr__rest.html">gr_rest</a></td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structgr__rest.html">gr_rest</a> <a class="el" href="structgr__rest.html">gr_rest</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Positional arguments collected by <a class="el" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse command-line arguments according to spec.">gr_parse</a>. </p>
+<p>Positional arguments collected by <a class="el" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse the options of argv and gather the other arguments.">gr_parse</a>. </p>
 <p>On success, <code>argv</code>[0..argc-1] point into the original <code>argv</code> memory. The slice is valid as long as the original <code>argv</code> is in scope. </p>
 
 </div>
@@ -377,12 +251,12 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">typedef struct <a class="el" href="structgr__spec.html">gr_spec</a> <a class="el" href="structgr__spec.html">gr_spec</a></td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structgr__spec.html">gr_spec</a> <a class="el" href="structgr__spec.html">gr_spec</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Parsing context passed to <a class="el" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse command-line arguments according to spec.">gr_parse</a>. </p>
+<p>Parsing context passed to <a class="el" href="grendizer_8h.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse the options of argv and gather the other arguments.">gr_parse</a>. </p>
 <p>All fields except <code>options</code> are optional (may be <code>NULL</code> or zero). </p>
 
 </div>
@@ -395,27 +269,27 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">enum <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8">gr_kind</a></td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">enum</a> <a class="el" href="grendizer_8h.html#ad0d22a9e506d2c184985e8b87136d1e8">gr_kind</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Kind of a single <a class="el" href="structgr__opt.html" title="Descriptor for one command-line option.">gr_opt</a> entry. </p>
-<p>Select the appropriate kind when declaring options with <a class="el" href="structgr__opt.html" title="Descriptor for one command-line option.">gr_opt</a> or the helper macros (<a class="el" href="group__gr__macros.html#gae35a579bbc9ba375544a4035c105939f" title="Declare a GR_KIND_FLAG option.">GR_FLAG</a>, <a class="el" href="group__gr__macros.html#gaf672b9539626ae8159aa4a2e9e1e30c6" title="Declare a GR_KIND_STR option.">GR_STR</a>, ...). </p>
+<p>Kind of a single <a class="el" href="structgr__opt.html" title="One option, built with the macros below. GR_END ends the table.">gr_opt</a> entry. </p>
+<p>Select the appropriate kind when declaring options with <a class="el" href="structgr__opt.html" title="One option, built with the macros below. GR_END ends the table.">gr_opt</a> or the helper macros (<a class="el" href="group__gr__macros.html#gae35a579bbc9ba375544a4035c105939f" title="Declare a GR_KIND_FLAG option.">GR_FLAG</a>, <a class="el" href="group__gr__macros.html#gaf672b9539626ae8159aa4a2e9e1e30c6" title="Declare a GR_KIND_STR option.">GR_STR</a>, ...). </p>
 <table class="fieldtable">
-<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ad0d22a9e506d2c184985e8b87136d1e8a9d022f89168508e5ab654419148fc52a" name="ad0d22a9e506d2c184985e8b87136d1e8a9d022f89168508e5ab654419148fc52a"></a>GR_KIND_END&#160;</td><td class="fielddoc"><p>Sentinel: terminates a <a class="el" href="structgr__opt.html" title="Descriptor for one command-line option.">gr_opt</a> array. Use <a class="el" href="group__gr__macros.html#ga0d11684e807d19f33ad38d5568ff99b9" title="Sentinel that terminates a gr_opt array.">GR_END</a> . </p>
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="ad0d22a9e506d2c184985e8b87136d1e8a9d022f89168508e5ab654419148fc52a" name="ad0d22a9e506d2c184985e8b87136d1e8a9d022f89168508e5ab654419148fc52a"></a>GR_KIND_END&#160;</td><td class="fielddoc"><p>Sentinel: terminates a <a class="el" href="structgr__opt.html" title="One option, built with the macros below. GR_END ends the table.">gr_opt</a> array. Use <a class="el" href="group__gr__macros.html#ga0d11684e807d19f33ad38d5568ff99b9" title="Sentinel that terminates a gr_opt array.">GR_END</a> . </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad0d22a9e506d2c184985e8b87136d1e8af4ac34474b19878edfa445269083cb02" name="ad0d22a9e506d2c184985e8b87136d1e8af4ac34474b19878edfa445269083cb02"></a>GR_KIND_FLAG&#160;</td><td class="fielddoc"><p>Boolean presence flag. <code>storage</code> must point to an <code>int</code> ; it is set to <code>1</code> on the first occurrence. Repeated occurrences are silently accepted and keep the value at <code>1</code> . </p>
+<tr><td class="fieldname"><a id="ad0d22a9e506d2c184985e8b87136d1e8af4ac34474b19878edfa445269083cb02" name="ad0d22a9e506d2c184985e8b87136d1e8af4ac34474b19878edfa445269083cb02"></a>GR_KIND_FLAG&#160;</td><td class="fielddoc"><p><code>int</code> set to 1. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad0d22a9e506d2c184985e8b87136d1e8a17620ffc5b1435639e6b3f2bacb8f23d" name="ad0d22a9e506d2c184985e8b87136d1e8a17620ffc5b1435639e6b3f2bacb8f23d"></a>GR_KIND_COUNT&#160;</td><td class="fielddoc"><p>Accumulating counter. <code>storage</code> must point to an <code>int</code> that is incremented once per occurrence. Useful for verbosity levels (<code>-v</code> <code>-v</code> <code>-v</code> or <code>-vvv</code> ). </p>
+<tr><td class="fieldname"><a id="ad0d22a9e506d2c184985e8b87136d1e8a17620ffc5b1435639e6b3f2bacb8f23d" name="ad0d22a9e506d2c184985e8b87136d1e8a17620ffc5b1435639e6b3f2bacb8f23d"></a>GR_KIND_COUNT&#160;</td><td class="fielddoc"><p><code>int</code> incremented each time (-vvv). </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad0d22a9e506d2c184985e8b87136d1e8af3571f6ced3f7034646c431819d3dfdc" name="ad0d22a9e506d2c184985e8b87136d1e8af3571f6ced3f7034646c431819d3dfdc"></a>GR_KIND_STR&#160;</td><td class="fielddoc"><p>String value. <code>storage</code> must point to a <code>const</code> <code>char*</code> ; it is made to point into the original <code>argv</code> slice (no heap). </p>
+<tr><td class="fieldname"><a id="ad0d22a9e506d2c184985e8b87136d1e8af3571f6ced3f7034646c431819d3dfdc" name="ad0d22a9e506d2c184985e8b87136d1e8af3571f6ced3f7034646c431819d3dfdc"></a>GR_KIND_STR&#160;</td><td class="fielddoc"><p><code>const</code> <code>char*</code> that points into <code>argv</code>. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad0d22a9e506d2c184985e8b87136d1e8a0893fc57083c68969f6730c8c7026962" name="ad0d22a9e506d2c184985e8b87136d1e8a0893fc57083c68969f6730c8c7026962"></a>GR_KIND_INT&#160;</td><td class="fielddoc"><p>Signed decimal integer. <code>storage</code> must point to a <code>long</code> . </p>
+<tr><td class="fieldname"><a id="ad0d22a9e506d2c184985e8b87136d1e8a0893fc57083c68969f6730c8c7026962" name="ad0d22a9e506d2c184985e8b87136d1e8a0893fc57083c68969f6730c8c7026962"></a>GR_KIND_INT&#160;</td><td class="fielddoc"><p><code>long</code>, in decimal. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad0d22a9e506d2c184985e8b87136d1e8acb6669c513f7a3252f9917b3ba9673e2" name="ad0d22a9e506d2c184985e8b87136d1e8acb6669c513f7a3252f9917b3ba9673e2"></a>GR_KIND_UINT&#160;</td><td class="fielddoc"><p>Unsigned decimal integer. <code>storage</code> must point to an <code>unsigned</code> <code>long</code> . A leading minus sign is rejected. </p>
+<tr><td class="fieldname"><a id="ad0d22a9e506d2c184985e8b87136d1e8acb6669c513f7a3252f9917b3ba9673e2" name="ad0d22a9e506d2c184985e8b87136d1e8acb6669c513f7a3252f9917b3ba9673e2"></a>GR_KIND_UINT&#160;</td><td class="fielddoc"><p><code>unsigned</code> <code>long</code>, in decimal. </p>
 </td></tr>
-<tr><td class="fieldname"><a id="ad0d22a9e506d2c184985e8b87136d1e8a267dd9ee6de1889d6c2205a471228da5" name="ad0d22a9e506d2c184985e8b87136d1e8a267dd9ee6de1889d6c2205a471228da5"></a>GR_KIND_FLOAT&#160;</td><td class="fielddoc"><p>Floating-point value. <code>storage</code> must point to a <code>double</code> . Supported: <code>-1.5</code> , <code>3.14e+2</code> (hand-rolled; no <code>strtod</code> dependency). </p>
+<tr><td class="fieldname"><a id="ad0d22a9e506d2c184985e8b87136d1e8a267dd9ee6de1889d6c2205a471228da5" name="ad0d22a9e506d2c184985e8b87136d1e8a267dd9ee6de1889d6c2205a471228da5"></a>GR_KIND_FLOAT&#160;</td><td class="fielddoc"><p><code>double</code>, as <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">strtod()</a> reads it. </p>
 </td></tr>
 </table>
 
@@ -429,79 +303,21 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const char * gr_basename </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> * gr_basename </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>path</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Return the filename component of <code>path</code> (the part after the last <code>'/'</code> ). </p>
-<p>The returned pointer points into the original <code>path</code> string; no memory is allocated. When <code>path</code> is <code>NULL</code>, empty, or ends with <code>'/'</code> the function returns <code>"."</code> .</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">path</td><td>Source path string (may be <code>NULL</code>). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to the basename within <code>path</code>. </dd></dl>
+<p>The part of <code>path</code> after the last '/', without a copy. </p>
+<dl class="section return"><dt>Returns</dt><dd>"." if <code>path</code> is <code>NULL</code>, empty or ends with '/'. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="grendizer_8h_aad247c28ce169443517be658bf2fb06d_icgraph.svg" width="595" height="110"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a7f04d2a8ddb69baa1d282de4c9d8ff0e" name="a7f04d2a8ddb69baa1d282de4c9d8ff0e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7f04d2a8ddb69baa1d282de4c9d8ff0e">&#9670;&#160;</a></span>gr_dispatch()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int gr_dispatch </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="structgr__app.html">gr_app</a> *&#160;</td>
-          <td class="paramname"><em>app</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>argc</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char **&#160;</td>
-          <td class="paramname"><em>argv</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Dispatch <code>main</code> arguments through the subcommand tree. </p>
-<p>Resolves the subcommand path (e.g. <code>tool</code> <code>schema</code> <code>dump</code> <code></code>... ), handles <code>help</code> and <code>--help</code> at every level, and delegates to the matching leaf handler.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">app</td><td>Application descriptor (non-NULL). </td></tr>
-    <tr><td class="paramname">argc</td><td><code>main</code> <code>argc</code> . </td></tr>
-    <tr><td class="paramname">argv</td><td><code>main</code> <code>argv</code> .</td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>The leaf handler's return value, <code>0</code> after help output, or <code>2</code> on usage errors. </dd></dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="grendizer_8h_a7f04d2a8ddb69baa1d282de4c9d8ff0e_cgraph.svg" width="100%" height="519"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="grendizer_8h_aad247c28ce169443517be658bf2fb06d_icgraph.svg" width="514" height="111"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -513,21 +329,21 @@ Here is the call graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int gr_parse </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> gr_parse </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structgr__spec.html">gr_spec</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structgr__spec.html">gr_spec</a> *&#160;</td>
           <td class="paramname"><em>spec</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>argc</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char **&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> **&#160;</td>
           <td class="paramname"><em>argv</em>, </td>
         </tr>
         <tr>
@@ -539,13 +355,13 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>errbuf</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a>&#160;</td>
           <td class="paramname"><em>errcap</em>&#160;</td>
         </tr>
         <tr>
@@ -556,22 +372,16 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Parse command-line arguments according to <code>spec</code>. </p>
-<p>On success the function returns <a class="el" href="group__gr__rc.html#ga116771b5fabbee021bd872c2234257d6">GR_OK</a> and populates <code>rest</code> with the slice of positional arguments found after option processing.</p>
-<p>Built-in help is printed and <a class="el" href="group__gr__rc.html#ga3dd61941ff66422ec250bd4c17f2fbee">GR_HELP</a> is returned when <code>--help</code> or <code>-h</code> is encountered and the caller has not defined an option with that name in <code>spec.options</code> .</p>
-<p>On error the function writes a NUL-terminated human-readable message into <code>errbuf</code> (if non-NULL and <code>errcap</code> &gt; 0) and returns <a class="el" href="group__gr__rc.html#ga00d8d0c951be527d860c1f658df3bf8a">GR_ERR</a> . The message is always terminated correctly; it is truncated with <code>"..."</code> when it exceeds the buffer capacity.</p>
+<p>Parse the options of <code>argv</code> and gather the other arguments. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">spec</td><td>Parsing specification (non-NULL). </td></tr>
-    <tr><td class="paramname">argc</td><td><code>main</code> <code>argc</code> . </td></tr>
-    <tr><td class="paramname">argv</td><td><code>main</code> <code>argv</code> ; reordered in place on return. </td></tr>
-    <tr><td class="paramname">rest</td><td>Filled with the positional slice (non-NULL). </td></tr>
-    <tr><td class="paramname">errbuf</td><td>Optional buffer for error messages. </td></tr>
-    <tr><td class="paramname">errcap</td><td>Capacity of <code>errbuf</code> in bytes, including the NUL terminator.</td></tr>
+    <tr><td class="paramname">argv</td><td>Reordered: the positional arguments come first. </td></tr>
+    <tr><td class="paramname">rest</td><td>Filled with the positional arguments. </td></tr>
+    <tr><td class="paramname">errbuf</td><td>Receives the error message, cut to <code>errcap</code> bytes. Without it the message goes to stderr. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__gr__rc.html#ga116771b5fabbee021bd872c2234257d6">GR_OK</a>, <a class="el" href="group__gr__rc.html#ga3dd61941ff66422ec250bd4c17f2fbee">GR_HELP</a>, or <a class="el" href="group__gr__rc.html#ga00d8d0c951be527d860c1f658df3bf8a">GR_ERR</a>. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd><a class="el" href="group__gr__rc.html#ga116771b5fabbee021bd872c2234257d6">GR_OK</a>, <a class="el" href="group__gr__rc.html#ga3dd61941ff66422ec250bd4c17f2fbee">GR_HELP</a> (the help was printed) or <a class="el" href="group__gr__rc.html#ga00d8d0c951be527d860c1f658df3bf8a">GR_ERR</a>. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -592,15 +402,15 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void gr_usage </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> gr_usage </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structgr__spec.html">gr_spec</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structgr__spec.html">gr_spec</a> *&#160;</td>
           <td class="paramname"><em>spec</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">FILE *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">FILE</a> *&#160;</td>
           <td class="paramname"><em>stream</em>&#160;</td>
         </tr>
         <tr>
@@ -611,19 +421,11 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Emit formatted usage text for <code>spec</code> to <code>stream</code>. </p>
-<p>Produces a usage line, an aligned options table, and the optional epilog. Suitable for custom <code>--help</code> handlers.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">spec</td><td>Specification to describe (non-NULL). </td></tr>
-    <tr><td class="paramname">stream</td><td>Destination stream; uses <code>stdout</code> when <code>NULL</code>. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Print the help of <code>spec</code> to <code>stream</code>, stdout if <code>NULL</code>. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="grendizer_8h_ae8d1395c4aff81c99dce0b92a2f27f79_cgraph.svg" width="271" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="grendizer_8h_ae8d1395c4aff81c99dce0b92a2f27f79_cgraph.svg" width="438" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>

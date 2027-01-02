@@ -80,44 +80,38 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Debugcon-only kernel log. See <code><a class="el" href="klog_8h.html" title="Sideband kernel log channel that bypasses the framebuffer.">include/alcor2/drivers/klog.h</a></code>.  
+<p>Formatted messages, and the log on the debug port.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="io_8h_source.html">alcor2/arch/io.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="klog_8h_source.html">alcor2/drivers/klog.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="types_8h_source.html">alcor2/types.h</a>&gt;</code><br />
-<code>#include &lt;stdarg.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for klog.c:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c__incl.svg" width="495" height="271"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c__incl.svg" width="398" height="271"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a4667822ae395d90b35ba57a38be53438" id="r_a4667822ae395d90b35ba57a38be53438"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="klog_8c.html#a4667822ae395d90b35ba57a38be53438">DEBUGCON_PORT</a>&#160;&#160;&#160;0xE9</td></tr>
-<tr class="memdesc:a4667822ae395d90b35ba57a38be53438"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sideband debug-console port — sinks bytes to the host backend when one is attached, discards them otherwise.  <br /></td></tr>
+<tr class="memitem:a4667822ae395d90b35ba57a38be53438" id="r_a4667822ae395d90b35ba57a38be53438"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="klog_8c.html#a4667822ae395d90b35ba57a38be53438">DEBUGCON_PORT</a>&#160;&#160;&#160;0xE9</td></tr>
 <tr class="separator:a4667822ae395d90b35ba57a38be53438"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a84403189353e810c4c948c32d95fa9d0" id="r_a84403189353e810c4c948c32d95fa9d0"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="klog_8c.html#a84403189353e810c4c948c32d95fa9d0">klog_putc</a> (char c)</td></tr>
-<tr class="memdesc:a84403189353e810c4c948c32d95fa9d0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emit a single byte to debugcon.  <br /></td></tr>
-<tr class="separator:a84403189353e810c4c948c32d95fa9d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9c348d5c2d6195c2e02d0aba3a33ca69" id="r_a9c348d5c2d6195c2e02d0aba3a33ca69"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="klog_8c.html#a9c348d5c2d6195c2e02d0aba3a33ca69">klog_puts</a> (const char *s)</td></tr>
-<tr class="memdesc:a9c348d5c2d6195c2e02d0aba3a33ca69"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emit a NUL-terminated string to debugcon.  <br /></td></tr>
-<tr class="separator:a9c348d5c2d6195c2e02d0aba3a33ca69"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af9caf386809c0d688fc5ab03d7ba1b5f" id="r_af9caf386809c0d688fc5ab03d7ba1b5f"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="klog_8c.html#af9caf386809c0d688fc5ab03d7ba1b5f">klog_putuint</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> v, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="console_8c.html#a1461e783b0d336cee6387a07be146fc9">base</a>)</td></tr>
-<tr class="memdesc:af9caf386809c0d688fc5ab03d7ba1b5f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emit an unsigned integer in base <code>base</code>.  <br /></td></tr>
-<tr class="separator:af9caf386809c0d688fc5ab03d7ba1b5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7d467ec8cd33c46253b8833bafaf9e51" id="r_a7d467ec8cd33c46253b8833bafaf9e51"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="klog_8c.html#a7d467ec8cd33c46253b8833bafaf9e51">klog_putint</a> (<a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> v)</td></tr>
-<tr class="memdesc:a7d467ec8cd33c46253b8833bafaf9e51"><td class="mdescLeft">&#160;</td><td class="mdescRight">Emit a signed integer in base 10.  <br /></td></tr>
-<tr class="separator:a7d467ec8cd33c46253b8833bafaf9e51"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aea21daace6c756e7867a08fa2e9fc03a" id="r_aea21daace6c756e7867a08fa2e9fc03a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="klog_8c.html#aea21daace6c756e7867a08fa2e9fc03a">klogf</a> (const char *fmt,...)</td></tr>
-<tr class="memdesc:aea21daace6c756e7867a08fa2e9fc03a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format a message to the kernel debug log (debugcon).  <br /></td></tr>
+<tr class="memitem:ac18689946f40b3ad705591e979be1825" id="r_ac18689946f40b3ad705591e979be1825"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="klog_8c.html#ac18689946f40b3ad705591e979be1825">klog_putc</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">c</a>)</td></tr>
+<tr class="separator:ac18689946f40b3ad705591e979be1825"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a581700029c9c5c0d36866042c15ad564" id="r_a581700029c9c5c0d36866042c15ad564"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="klog_8c.html#a581700029c9c5c0d36866042c15ad564">put_string</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>(*<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">put</a>)(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">c</a>), <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">s</a>)</td></tr>
+<tr class="separator:a581700029c9c5c0d36866042c15ad564"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0de6fea930e5e172213cd40194c979b2" id="r_a0de6fea930e5e172213cd40194c979b2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="klog_8c.html#a0de6fea930e5e172213cd40194c979b2">put_number</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>(*<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">put</a>)(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">c</a>), <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> value, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="console_8c.html#a1461e783b0d336cee6387a07be146fc9">base</a>)</td></tr>
+<tr class="separator:a0de6fea930e5e172213cd40194c979b2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa37352c1a997e72274e16f9e965fb109" id="r_aa37352c1a997e72274e16f9e965fb109"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="klog_8c.html#aa37352c1a997e72274e16f9e965fb109">kvprintf</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>(*<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">put</a>)(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">c</a>), <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fmt</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">va_list</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">args</a>)</td></tr>
+<tr class="memdesc:aa37352c1a997e72274e16f9e965fb109"><td class="mdescLeft">&#160;</td><td class="mdescRight">Format a message, one character at a time. Knows s c d u x %% and the modifier l, without widths.  <br /></td></tr>
+<tr class="separator:aa37352c1a997e72274e16f9e965fb109"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aea21daace6c756e7867a08fa2e9fc03a" id="r_aea21daace6c756e7867a08fa2e9fc03a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="klog_8c.html#aea21daace6c756e7867a08fa2e9fc03a">klogf</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fmt</a>,...)</td></tr>
 <tr class="separator:aea21daace6c756e7867a08fa2e9fc03a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Debugcon-only kernel log. See <code><a class="el" href="klog_8h.html" title="Sideband kernel log channel that bypasses the framebuffer.">include/alcor2/drivers/klog.h</a></code>. </p>
+<div class="textblock"><p>Formatted messages, and the log on the debug port. </p>
 </div><h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="a4667822ae395d90b35ba57a38be53438" name="a4667822ae395d90b35ba57a38be53438"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4667822ae395d90b35ba57a38be53438">&#9670;&#160;</a></span>DEBUGCON_PORT</h2>
@@ -126,150 +120,128 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define DEBUGCON_PORT&#160;&#160;&#160;0xE9</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> DEBUGCON_PORT&#160;&#160;&#160;0xE9</td>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Sideband debug-console port — sinks bytes to the host backend when one is attached, discards them otherwise. </p>
 
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="a84403189353e810c4c948c32d95fa9d0" name="a84403189353e810c4c948c32d95fa9d0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a84403189353e810c4c948c32d95fa9d0">&#9670;&#160;</a></span>klog_putc()</h2>
+<a id="ac18689946f40b3ad705591e979be1825" name="ac18689946f40b3ad705591e979be1825"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac18689946f40b3ad705591e979be1825">&#9670;&#160;</a></span>klog_putc()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void klog_putc </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> klog_putc </td>
           <td>(</td>
-          <td class="paramtype">char&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a>&#160;</td>
           <td class="paramname"><em>c</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
-
-<p>Emit a single byte to debugcon. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">c</td><td>Byte to write. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c_a84403189353e810c4c948c32d95fa9d0_cgraph.svg" width="195" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c_ac18689946f40b3ad705591e979be1825_cgraph.svg" width="195" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="klog_8c_a84403189353e810c4c948c32d95fa9d0_icgraph.svg" width="100%" height="422"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="klog_8c_ac18689946f40b3ad705591e979be1825_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="a7d467ec8cd33c46253b8833bafaf9e51" name="a7d467ec8cd33c46253b8833bafaf9e51"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7d467ec8cd33c46253b8833bafaf9e51">&#9670;&#160;</a></span>klog_putint()</h2>
+<a id="aea21daace6c756e7867a08fa2e9fc03a" name="aea21daace6c756e7867a08fa2e9fc03a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aea21daace6c756e7867a08fa2e9fc03a">&#9670;&#160;</a></span>klogf()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void klog_putint </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> klogf </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td>
-          <td class="paramname"><em>v</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>fmt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype">&#160;</td>
+          <td class="paramname"><em>...</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
-
-<p>Emit a signed integer in base 10. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">v</td><td>Value to print. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c_a7d467ec8cd33c46253b8833bafaf9e51_cgraph.svg" width="488" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c_aea21daace6c756e7867a08fa2e9fc03a_cgraph.svg" width="347" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c_a7d467ec8cd33c46253b8833bafaf9e51_icgraph.svg" width="386" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c_aea21daace6c756e7867a08fa2e9fc03a_icgraph.svg" width="243" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="a9c348d5c2d6195c2e02d0aba3a33ca69" name="a9c348d5c2d6195c2e02d0aba3a33ca69"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9c348d5c2d6195c2e02d0aba3a33ca69">&#9670;&#160;</a></span>klog_puts()</h2>
+<a id="aa37352c1a997e72274e16f9e965fb109" name="aa37352c1a997e72274e16f9e965fb109"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa37352c1a997e72274e16f9e965fb109">&#9670;&#160;</a></span>kvprintf()</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void klog_puts </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> kvprintf </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>s</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>(*)(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">c</a>)&#160;</td>
+          <td class="paramname"><em>put</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>fmt</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">va_list</a>&#160;</td>
+          <td class="paramname"><em>args</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
-<p>Emit a NUL-terminated string to debugcon. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">s</td><td>String to write; <code>NULL</code> prints "(null)". </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Format a message, one character at a time. Knows s c d u x %% and the modifier l, without widths. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c_a9c348d5c2d6195c2e02d0aba3a33ca69_cgraph.svg" width="328" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c_aa37352c1a997e72274e16f9e965fb109_cgraph.svg" width="232" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c_a9c348d5c2d6195c2e02d0aba3a33ca69_icgraph.svg" width="376" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="klog_8c_aa37352c1a997e72274e16f9e965fb109_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="af9caf386809c0d688fc5ab03d7ba1b5f" name="af9caf386809c0d688fc5ab03d7ba1b5f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af9caf386809c0d688fc5ab03d7ba1b5f">&#9670;&#160;</a></span>klog_putuint()</h2>
+<a id="a0de6fea930e5e172213cd40194c979b2" name="a0de6fea930e5e172213cd40194c979b2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0de6fea930e5e172213cd40194c979b2">&#9670;&#160;</a></span>put_number()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -278,10 +250,16 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void klog_putuint </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> put_number </td>
           <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>(*)(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">c</a>)&#160;</td>
+          <td class="paramname"><em>put</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>v</em>, </td>
+          <td class="paramname"><em>value</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -301,45 +279,34 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Emit an unsigned integer in base <code>base</code>. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">v</td><td>Value to print. </td></tr>
-    <tr><td class="paramname">base</td><td>Radix (10 or 16 supported). </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c_af9caf386809c0d688fc5ab03d7ba1b5f_cgraph.svg" width="346" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c_af9caf386809c0d688fc5ab03d7ba1b5f_icgraph.svg" width="536" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="klog_8c_a0de6fea930e5e172213cd40194c979b2_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="aea21daace6c756e7867a08fa2e9fc03a" name="aea21daace6c756e7867a08fa2e9fc03a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aea21daace6c756e7867a08fa2e9fc03a">&#9670;&#160;</a></span>klogf()</h2>
+<a id="a581700029c9c5c0d36866042c15ad564" name="a581700029c9c5c0d36866042c15ad564"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a581700029c9c5c0d36866042c15ad564">&#9670;&#160;</a></span>put_string()</h2>
 
 <div class="memitem">
 <div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">void klogf </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> put_string </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>fmt</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>(*)(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">c</a>)&#160;</td>
+          <td class="paramname"><em>put</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">&#160;</td>
-          <td class="paramname"><em>...</em>&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>s</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -347,24 +314,16 @@ Here is the caller graph for this function:</div>
           <td></td><td></td>
         </tr>
       </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
 </div><div class="memdoc">
-
-<p>Format a message to the kernel debug log (debugcon). </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">fmt</td><td>printf-style format string. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c_aea21daace6c756e7867a08fa2e9fc03a_cgraph.svg" width="591" height="162"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="klog_8c_aea21daace6c756e7867a08fa2e9fc03a_icgraph.svg" width="243" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="klog_8c_a581700029c9c5c0d36866042c15ad564_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

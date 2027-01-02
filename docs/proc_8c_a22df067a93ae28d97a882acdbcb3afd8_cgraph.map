@@ -1,0 +1,12 @@
+<map id="notify_parent" name="notify_parent">
+<area shape="rect" id="Node000001" title="Wake a process that can be in waitpid." alt="" coords="5,55,113,80"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html#a83048efe1b9806dbf8041cf77680cae6" title="Get process by PID." alt="" coords="316,5,395,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="105,52,161,39,302,20,303,25,162,45,107,57"/>
+<area shape="rect" id="Node000003" href="$signal_8c.html#a7074927000ae63eff0dbe4b580f4036e" title="Asynchronously deliver a signal to a process." alt="" coords="167,55,263,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="114,65,153,65,153,70,114,70"/>
+<area shape="rect" id="Node000005" href="$sched_8c.html#a26d1a4bc7237cf451b99db084047f695" title="Wake every process that sleeps on channel. Safe from IRQ." alt="" coords="161,104,268,129"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="101,78,162,97,160,102,99,83"/>
+<area shape="poly" id="edge3_Node000003_Node000002" title=" " alt="" coords="251,52,304,33,306,38,252,57"/>
+<area shape="rect" id="Node000004" href="$signal_8c.html#a66a3c7cdd5ca64cccccd8058f9346895" title=" " alt="" coords="323,55,388,80"/>
+<area shape="poly" id="edge4_Node000003_Node000004" title=" " alt="" coords="263,65,309,65,309,70,263,70"/>
+</map>

@@ -1,0 +1,15 @@
+<map id="draw_cell" name="draw_cell">
+<area shape="rect" id="Node000001" title="Draw a cell. Blink and reverse are for the caller." alt="" coords="520,80,604,105"/>
+<area shape="rect" id="Node000002" href="$render_8c.html#a6765cdcebe5c8445969d5f76345df457" title="Draw what changed since the last call." alt="" coords="408,80,472,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="506,95,472,95,472,90,506,90"/>
+<area shape="rect" id="Node000003" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after fb_console_yield; repaints the full cell grid." alt="" coords="212,55,360,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="394,88,360,82,361,77,395,83"/>
+<area shape="rect" id="Node000019" href="$api_8c.html#a43fb2ac849792070c6ad47b5b3c75087" title="Draw what is late, blink, scroll and follow the mouse. Called by the timer interrupt." alt="" coords="225,104,347,129"/>
+<area shape="poly" id="edge5_Node000002_Node000019" title=" " alt="" coords="395,102,348,110,347,104,394,97"/>
+<area shape="rect" id="Node000004" href="$atlas__install_8c.html#aa893c0530d1ff8368c0154a908c544c3" title="Register a userspace glyph atlas; subsequent renders use Fira." alt="" coords="5,5,164,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="220,54,137,33,138,28,221,49"/>
+<area shape="rect" id="Node000008" href="$proc_8c.html#a261f1cb195290087853784688bff5789" title="Turn modes on for the current process, or off. A mode stays on as long as a process that asked for it..." alt="" coords="21,55,149,80"/>
+<area shape="poly" id="edge4_Node000003_Node000008" title=" " alt="" coords="198,70,149,70,149,65,198,65"/>
+<area shape="rect" id="Node000020" href="$pit_8c.html#a8d432f6484dd2bc7a0c33d459efe3ac0" title=" " alt="" coords="25,104,144,129"/>
+<area shape="poly" id="edge6_Node000019_Node000020" title=" " alt="" coords="211,119,144,119,144,114,211,114"/>
+</map>

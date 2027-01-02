@@ -1,16 +1,10 @@
 <map id="spz_clamp" name="spz_clamp">
-<area shape="rect" id="Node000001" title="Clamp val to [0, max] inclusive." alt="" coords="567,107,657,132"/>
-<area shape="rect" id="Node000002" href="$pad_8c.html#af6378d9ad20231f33233201a27d4dde1" title="Slide the viewport so the cursor is visible, then clamp to bounds." alt="" coords="395,5,505,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="583,100,517,52,480,33,483,28,520,48,587,96"/>
+<area shape="rect" id="Node000001" title="Clamp val to [0, max] inclusive." alt="" coords="539,31,629,56"/>
+<area shape="rect" id="Node000002" href="$pad_8c.html#af6378d9ad20231f33233201a27d4dde1" title="Slide the viewport so the cursor is visible, then clamp to bounds." alt="" coords="381,5,491,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="525,36,491,30,492,25,525,31"/>
 <area shape="rect" id="Node000003" href="$pad_8c.html#a673bde35baecfd9104b828b0fe87eac1" title="Set the cursor in pad&#45;virtual coordinates and slide the viewport so the cursor stays visible." alt="" coords="184,31,333,56"/>
-<area shape="poly" id="edge6_Node000001_Node000003" title=" " alt="" coords="553,105,518,97,332,59,333,53,519,91,554,100"/>
-<area shape="rect" id="Node000007" href="$menu_8c.html#a3bfacae6f0cc88048d2eacad9047593e" title="Run a modal menu." alt="" coords="392,107,508,132"/>
-<area shape="poly" id="edge4_Node000001_Node000007" title=" " alt="" coords="553,122,508,122,508,117,553,117"/>
-<area shape="rect" id="Node000008" href="$pad_8c.html#a52e817596846995b0395b1c635559e95" title="Set the top&#45;left viewport offset into the pad." alt="" coords="381,156,519,181"/>
-<area shape="poly" id="edge5_Node000001_Node000008" title=" " alt="" coords="557,139,494,158,492,153,556,134"/>
-<area shape="rect" id="Node000009" href="$widgets_8c.html#a788a90f8f21e9365ae5ab4f71d04d7c1" title="Render a horizontal progress bar width cells wide." alt="" coords="397,205,503,231"/>
-<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="589,143,557,170,520,195,493,208,490,203,517,190,554,165,586,139"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="382,30,334,36,333,31,381,24"/>
+<area shape="poly" id="edge4_Node000001_Node000003" title=" " alt="" coords="525,46,334,46,334,41,525,41"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="368,30,334,35,333,30,368,25"/>
 <area shape="rect" id="Node000004" href="$classfleed_1_1Ui.html#a062022e83470cdd28800b35b22a787b2" title="Display pending edits and bring the cursor into view." alt="" coords="5,31,136,56"/>
 <area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="170,46,137,46,137,41,170,41"/>
 </map>

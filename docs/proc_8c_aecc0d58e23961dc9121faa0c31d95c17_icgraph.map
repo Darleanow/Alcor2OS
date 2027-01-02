@@ -1,0 +1,28 @@
+<map id="user_word_ok" name="user_word_ok">
+<area shape="rect" id="Node000001" title=" " alt="" coords="716,231,828,256"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="565,205,647,231"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="702,235,647,227,648,222,703,230"/>
+<area shape="rect" id="Node000010" href="$proc_8c.html#a51be5d455a88417d0f6b53890a4b1f19" title=" " alt="" coords="544,255,668,280"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="703,256,669,261,668,256,702,251"/>
+<area shape="rect" id="Node000003" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title=" " alt="" coords="369,132,496,157"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="561,202,463,160,465,155,564,197"/>
+<area shape="rect" id="Node000009" href="$sys__proc_8c.html#a090eb454e5e775be070239617ab682a6" title="Terminate the calling process with status." alt="" coords="395,205,471,231"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="551,221,471,221,471,215,551,215"/>
+<area shape="rect" id="Node000004" href="$signal_8c.html#a1bf7dcec74fbb549ff48036688d47de2" title="Run a handler at the end of the syscall." alt="" coords="205,5,317,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="406,124,367,89,320,52,288,33,290,29,323,48,370,84,410,120"/>
+<area shape="rect" id="Node000005" href="$signal_8c.html#a7e0b77477f2eea338812adde5f60a1c7" title="Check for deliverable signals and set up signal frame if needed." alt="" coords="5,31,153,56"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="394,128,320,98,234,74,153,58,154,52,236,69,322,93,396,123"/>
+<area shape="rect" id="Node000006" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="230,107,293,132"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="355,136,293,127,294,121,356,131"/>
+<area shape="rect" id="Node000007" href="$sched_8c.html#a85e42547090547fe92f2337caed4cdf9" title="Before an interrupt returns to user code: run another process if one was woken or if the time is over..." alt="" coords="201,156,321,181"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="356,158,322,163,321,158,355,153"/>
+<area shape="rect" id="Node000008" href="$sys__proc_8c.html#a3a960f502b95bbd9930948635f492e79" title="Terminate all threads in the current process group." alt="" coords="201,205,321,231"/>
+<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="392,165,322,196,295,208,293,203,320,192,390,161"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="192,30,154,36,153,30,192,25"/>
+<area shape="rect" id="Node000011" href="$proc_8c.html#a7c40b6ae57090e6129b798be475c9a28" title="Clone the task like fork, but the child resumes with user RSP child_stack when non&#45;zero (musl posix_s..." alt="" coords="387,255,479,280"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="530,270,479,270,479,265,530,265"/>
+<area shape="rect" id="Node000012" href="$proc_8c.html#a343bbb181246db8a2491f82d14f9d26e" title="Fork the current process." alt="" coords="220,255,303,280"/>
+<area shape="poly" id="edge12_Node000011_Node000012" title=" " alt="" coords="373,270,303,270,303,265,373,265"/>
+<area shape="rect" id="Node000014" href="$sys__proc_8c.html#acbae89b6a5dc8dd359022e01be250846" title="Duplicate the calling process (clone)." alt="" coords="218,304,305,329"/>
+<area shape="poly" id="edge13_Node000011_Node000014" title=" " alt="" coords="376,286,306,307,304,302,374,281"/>
+</map>

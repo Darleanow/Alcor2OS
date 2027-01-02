@@ -137,21 +137,21 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:acf74c26bd38943cf9e413233a9860776" id="r_acf74c26bd38943cf9e413233a9860776"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structfleed_1_1KeyAction.html">KeyAction</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefleed.html#acf74c26bd38943cf9e413233a9860776">classify</a> (const <a class="el" href="structspz__event__t.html">spz_event_t</a> &amp;ev, <a class="el" href="namespacefleed.html#ab9ca0a938a15c582b1d23485d144f921">Mode</a> mode)</td></tr>
+<tr class="memitem:acf74c26bd38943cf9e413233a9860776" id="r_acf74c26bd38943cf9e413233a9860776"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structfleed_1_1KeyAction.html">KeyAction</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefleed.html#acf74c26bd38943cf9e413233a9860776">classify</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structspz__event__t.html">spz_event_t</a> &amp;<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ev</a>, <a class="el" href="namespacefleed.html#ab9ca0a938a15c582b1d23485d144f921">Mode</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">mode</a>)</td></tr>
 <tr class="memdesc:acf74c26bd38943cf9e413233a9860776"><td class="mdescLeft">&#160;</td><td class="mdescRight">Map a Spazer event to an action without changing editor state.  <br /></td></tr>
 <tr class="separator:acf74c26bd38943cf9e413233a9860776"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ab304186f5aad3ea7aaee86c6918a649e" id="r_ab304186f5aad3ea7aaee86c6918a649e"><td class="memItemLeft" align="right" valign="top">constexpr <a class="el" href="structfleed_1_1Binding.html">Binding</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefleed.html#ab304186f5aad3ea7aaee86c6918a649e">commands</a> []</td></tr>
+<tr class="memitem:ab304186f5aad3ea7aaee86c6918a649e" id="r_ab304186f5aad3ea7aaee86c6918a649e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">constexpr</a> <a class="el" href="structfleed_1_1Binding.html">Binding</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="namespacefleed.html#ab304186f5aad3ea7aaee86c6918a649e">commands</a> []</td></tr>
 <tr class="memdesc:ab304186f5aad3ea7aaee86c6918a649e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bindings shared by the command panel and <a class="el" href="namespacefleed.html#acf74c26bd38943cf9e413233a9860776">classify</a>.  <br /></td></tr>
 <tr class="separator:ab304186f5aad3ea7aaee86c6918a649e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Terminal editor for Alcor2. </p>
 <p>Run <code>fleed</code> with the path of an existing file. The editor starts in <a class="el" href="namespacefleed.html#ab9ca0a938a15c582b1d23485d144f921aa458be0f08b7e4ff3c0f633c100176c0">Mode::Insert</a>. Press Escape to navigate, then Space to open the command panel. Press <code>s</code> to save or <code>q</code> to quit without saving. Escape dismisses the panel. Press Escape again to resume typing.</p>
-<dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefleed.html#ab304186f5aad3ea7aaee86c6918a649e" title="Bindings shared by the command panel and classify.">commands</a> for adding shortcuts.</dd></dl>
-<dl class="section user"><dt>Testing on the host</dt><dd>From <code>user/apps/fleed</code>, run <code>make</code> <code>test</code> with C++17, POSIX and the ncursesw development files installed. The session tests use the xterm-256color terminfo entry and a temporary directory per test. Use <code>test-unit</code> for the buffer and key mapping tests, or <code>test-ui</code> for sessions that exercise Spazer, ncurses and the editor together. </dd></dl>
+<dl class="section see"><dt>See also</dt><dd><a class="el" href="namespacefleed.html#ab304186f5aad3ea7aaee86c6918a649e" title="Bindings shared by the command panel and classify.">commands</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">for</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">adding</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">shortcuts</a>.</dd></dl>
+<dl class="section user"><dt>Testing on the host</dt><dd><code>xmake</code> <code>test</code> runs the buffer and key tests, then drives the editor in a terminal. </dd></dl>
 </div><h2 class="groupheader">Enumeration Type Documentation</h2>
 <a id="a7c1baea512a3d69c41def9b5a01f61e9" name="a7c1baea512a3d69c41def9b5a01f61e9"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a7c1baea512a3d69c41def9b5a01f61e9">&#9670;&#160;</a></span>Command</h2>
@@ -163,7 +163,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum class <a class="el" href="namespacefleed.html#a7c1baea512a3d69c41def9b5a01f61e9">fleed::Command</a> : std::uint8_t</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">enum</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">class</a> <a class="el" href="namespacefleed.html#a7c1baea512a3d69c41def9b5a01f61e9">fleed::Command</a> : std::uint8_t</td>
         </tr>
       </table>
   </td>
@@ -221,7 +221,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">enum class <a class="el" href="namespacefleed.html#ab9ca0a938a15c582b1d23485d144f921">fleed::Mode</a> : std::uint8_t</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">enum</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">class</a> <a class="el" href="namespacefleed.html#ab9ca0a938a15c582b1d23485d144f921">fleed::Mode</a> : std::uint8_t</td>
         </tr>
       </table>
   </td>
@@ -253,7 +253,7 @@ Variables</h2></td></tr>
         <tr>
           <td class="memname"><a class="el" href="structfleed_1_1KeyAction.html">KeyAction</a> fleed::classify </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structspz__event__t.html">spz_event_t</a> &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structspz__event__t.html">spz_event_t</a> &amp;&#160;</td>
           <td class="paramname"><em>ev</em>, </td>
         </tr>
         <tr>
@@ -298,7 +298,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">constexpr <a class="el" href="structfleed_1_1Binding.html">Binding</a> fleed::commands[]</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">constexpr</a> <a class="el" href="structfleed_1_1Binding.html">Binding</a> fleed::commands[]</td>
         </tr>
       </table>
   </td>

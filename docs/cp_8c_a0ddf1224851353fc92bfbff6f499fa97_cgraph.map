@@ -2,44 +2,41 @@
 <area shape="rect" id="Node000001" title=" " alt="" coords="5,56,60,81"/>
 <area shape="rect" id="Node000002" href="$cp_8c.html#a590c15fc0628ad27cc671df3a1674599" title=" " alt="" coords="108,5,188,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,54,105,34,107,39,61,59"/>
-<area shape="rect" id="Node000004" href="$grendizer_8c.html#aad247c28ce169443517be658bf2fb06d" title="Return the filename component of path (the part after the last &#39;/&#39; )." alt="" coords="591,81,701,107"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="60,67,577,89,577,94,60,72"/>
-<area shape="rect" id="Node000005" href="$grendizer_8c.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse command&#45;line arguments according to spec." alt="" coords="109,380,187,405"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="41,80,140,366,135,368,36,82"/>
-<area shape="rect" id="Node000003" href="$cp_8c.html#aea2d0eebdac1b7008b26851618496761" title=" " alt="" coords="255,5,345,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="188,15,242,15,242,21,188,21"/>
-<area shape="rect" id="Node000006" href="$grendizer_8c.html#aa797faea2bca5a766903925a39cb8257" title="Increment the accumulating counter storage." alt="" coords="413,405,541,431"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="188,393,400,409,399,415,187,398"/>
-<area shape="rect" id="Node000007" href="$grendizer_8c.html#a567dd32fb181a8127afb574abb37fb6b" title="Write a formatted diagnostic to buf or fallback stream. Truncates with &quot;...&quot; when buf is too small; f..." alt="" coords="610,305,682,331"/>
-<area shape="poly" id="edge19_Node000005_Node000007" title=" " alt="" coords="176,403,243,430,336,456,388,463,441,464,492,458,541,441,571,421,596,395,631,341,635,344,601,398,575,425,544,446,494,463,441,470,388,468,335,461,241,435,174,408"/>
-<area shape="rect" id="Node000010" href="$grendizer_8c.html#ad77dd2a004746af8d162015d09c07540" title="Set the boolean flag storage to 1." alt="" coords="419,556,535,581"/>
-<area shape="poly" id="edge7_Node000005_Node000010" title=" " alt="" coords="153,405,158,444,172,496,197,550,215,573,237,592,261,604,287,610,313,612,340,611,392,600,437,584,438,589,394,605,341,616,313,618,286,615,259,609,235,596,211,577,193,553,167,498,153,445,148,406"/>
-<area shape="rect" id="Node000011" href="$grendizer_8c.html#a7cd7ff450550ead6f6dea5d440874db8" title="Dispatch value parsing to the correct typed handler for o." alt="" coords="236,255,364,280"/>
-<area shape="poly" id="edge9_Node000005_Node000011" title=" " alt="" coords="155,378,186,335,209,311,234,289,243,284,246,288,238,293,213,315,190,339,159,382"/>
-<area shape="rect" id="Node000015" href="$grendizer_8c.html#a8c5930904c98c02e2c149425638d7a85" title="Find an option descriptor by long name, length&#45;bounded (no NUL required)." alt="" coords="250,507,350,532"/>
-<area shape="poly" id="edge17_Node000005_Node000015" title=" " alt="" coords="161,404,193,443,238,485,257,498,254,502,234,489,189,446,157,407"/>
-<area shape="rect" id="Node000016" href="$grendizer_8c.html#a5a02919a2bacd3e11e6c11c25f421f81" title="Find an option descriptor by its short character key." alt="" coords="247,556,353,581"/>
-<area shape="poly" id="edge18_Node000005_Node000016" title=" " alt="" coords="156,405,183,470,207,509,238,543,243,547,240,551,234,547,203,512,179,472,151,407"/>
-<area shape="rect" id="Node000017" href="$grendizer_8c.html#a5ad67079ff756c8f59550116192284db" title="Return non&#45;zero if the option kind requires a value token." alt="" coords="412,356,543,381"/>
-<area shape="poly" id="edge20_Node000005_Node000017" title=" " alt="" coords="187,387,398,372,399,377,188,393"/>
-<area shape="rect" id="Node000018" href="$grendizer_8c.html#a8dc5a5bb6f608ade07c04cc6d3028ac5" title="Resolve the display program name from spec and argv0." alt="" coords="243,156,357,181"/>
-<area shape="poly" id="edge21_Node000005_Node000018" title=" " alt="" coords="153,378,186,318,234,240,275,190,279,193,238,244,190,320,158,381"/>
-<area shape="rect" id="Node000020" href="$grendizer_8c.html#ae8d1395c4aff81c99dce0b92a2f27f79" title="Emit formatted usage text for spec to stream." alt="" coords="259,304,341,329"/>
-<area shape="poly" id="edge24_Node000005_Node000020" title=" " alt="" coords="173,378,260,333,263,338,176,382"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="517,403,541,392,583,365,618,338,621,342,586,369,544,396,519,408"/>
-<area shape="poly" id="edge8_Node000010_Node000007" title=" " alt="" coords="487,554,540,486,590,408,629,342,633,344,595,410,545,489,492,557"/>
-<area shape="poly" id="edge10_Node000011_Node000007" title=" " alt="" coords="355,277,412,289,510,302,596,311,596,317,510,308,412,294,354,283"/>
-<area shape="rect" id="Node000012" href="$grendizer_8c.html#a0eae8d348350684f2fa1b77435cd0c0e" title="Parse a floating&#45;point value from text into out. Hand&#45;rolled to avoid a strtod dependency in freestan..." alt="" coords="417,156,538,181"/>
-<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="316,252,358,222,411,190,424,184,426,189,413,195,361,227,319,257"/>
-<area shape="rect" id="Node000013" href="$grendizer_8c.html#a91c2a6ae03cea75ee7262316b3c395f2" title="Parse a signed decimal integer from text into out." alt="" coords="423,205,532,231"/>
-<area shape="poly" id="edge13_Node000011_Node000013" title=" " alt="" coords="346,252,417,232,418,237,347,257"/>
-<area shape="rect" id="Node000014" href="$grendizer_8c.html#a8e70c9e2b4b39959c3a210f3aae769ce" title="Parse an unsigned decimal integer from text into out." alt="" coords="419,255,536,280"/>
-<area shape="poly" id="edge15_Node000011_Node000014" title=" " alt="" coords="364,265,405,265,405,270,364,270"/>
-<area shape="poly" id="edge12_Node000012_Node000007" title=" " alt="" coords="524,179,544,190,572,214,596,241,633,292,628,295,592,245,568,218,541,195,521,184"/>
-<area shape="poly" id="edge14_Node000013_Node000007" title=" " alt="" coords="519,228,544,240,586,267,621,294,618,298,583,271,541,244,517,233"/>
-<area shape="poly" id="edge16_Node000014_Node000007" title=" " alt="" coords="521,278,597,301,596,306,520,283"/>
-<area shape="rect" id="Node000019" href="$grendizer_8c.html#a4d249c789c4f5a7161db904ba8844fe5" title="Return the filename component of path (after the last &#39;/&#39;)." alt="" coords="419,107,536,132"/>
-<area shape="poly" id="edge22_Node000018_Node000019" title=" " alt="" coords="346,153,417,133,418,138,347,159"/>
-<area shape="poly" id="edge23_Node000019_Node000004" title=" " alt="" coords="536,108,577,102,578,107,537,113"/>
-<area shape="poly" id="edge25_Node000020_Node000017" title=" " alt="" coords="342,326,421,349,419,355,340,331"/>
+<area shape="rect" id="Node000004" href="$grendizer_8c.html#aad247c28ce169443517be658bf2fb06d" title="The part of path after the last &#39;/&#39;, without a copy." alt="" coords="427,81,538,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="61,68,414,88,414,93,60,73"/>
+<area shape="rect" id="Node000005" href="$grendizer_8c.html#a856ce27279fc9ff59cc800cb6b638444" title="Parse the options of argv and gather the other arguments." alt="" coords="109,208,187,233"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="46,80,131,195,127,199,41,83"/>
+<area shape="rect" id="Node000003" href="$cp_8c.html#aea2d0eebdac1b7008b26851618496761" title=" " alt="" coords="260,5,349,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="188,15,246,15,246,21,188,21"/>
+<area shape="rect" id="Node000006" href="$grendizer_8c.html#a1d3f2de99609b2e33413d580f9f8bc1b" title="Report &quot;program: message&quot;." alt="" coords="620,259,691,284"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="187,214,255,209,344,206,444,210,545,223,584,235,619,250,617,255,582,240,543,229,444,215,344,211,255,214,188,219"/>
+<area shape="rect" id="Node000010" href="$grendizer_8c.html#ac922c1e7730d4eba40864d0f27790523" title="Parse &quot;&#45;&#45;name&quot;, &quot;&#45;&#45;name=value&quot; or &quot;&#45;&#45;name value&quot;." alt="" coords="242,259,367,284"/>
+<area shape="poly" id="edge8_Node000005_Node000010" title=" " alt="" coords="188,231,253,252,251,257,187,236"/>
+<area shape="rect" id="Node000014" href="$grendizer_8c.html#a0f7e226def1e32e66675ffd44df70a53" title="name if it is set, else the one of argv0." alt="" coords="247,107,362,132"/>
+<area shape="poly" id="edge14_Node000005_Node000014" title=" " alt="" coords="162,206,194,178,235,149,259,136,261,140,237,154,197,183,165,210"/>
+<area shape="rect" id="Node000015" href="$grendizer_8c.html#a946e3bef71b0cfdc0686aab485ad3675" title="Parse &quot;&#45;abc&quot;, &quot;&#45;ovalue&quot; or &quot;&#45;o value&quot;, see gr__long_option." alt="" coords="236,359,373,384"/>
+<area shape="poly" id="edge16_Node000005_Node000015" title=" " alt="" coords="164,232,283,347,279,351,161,235"/>
+<area shape="rect" id="Node000017" href="$grendizer_8c.html#ae8d1395c4aff81c99dce0b92a2f27f79" title="Print the help of spec to stream, stdout if NULL." alt="" coords="264,484,345,509"/>
+<area shape="poly" id="edge21_Node000005_Node000017" title=" " alt="" coords="158,233,190,302,238,394,288,471,284,474,234,397,185,305,153,235"/>
+<area shape="rect" id="Node000007" href="$compiler__abi_8c.html#a2a109329562dd58501331877767b1188" title=" " alt="" coords="767,233,845,259"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="691,263,752,252,753,258,691,268"/>
+<area shape="rect" id="Node000009" href="$ls_8c.html#a3f83bb7effa60b3ab4294be70c05dab8" title=" " alt="" coords="780,283,832,308"/>
+<area shape="poly" id="edge7_Node000006_Node000009" title=" " alt="" coords="691,274,767,286,766,292,691,280"/>
+<area shape="poly" id="edge10_Node000010_Node000006" title=" " alt="" coords="352,256,421,243,483,239,544,243,607,255,606,260,544,249,483,244,422,249,353,261"/>
+<area shape="rect" id="Node000011" href="$grendizer_8c.html#a8c5930904c98c02e2c149425638d7a85" title=" " alt="" coords="433,259,533,284"/>
+<area shape="poly" id="edge9_Node000010_Node000011" title=" " alt="" coords="368,269,419,269,419,274,368,274"/>
+<area shape="rect" id="Node000012" href="$grendizer_8c.html#a49d8fa1e4fa95bc9ebe7466674324656" title="Store val, which the user gave to the option called name." alt="" coords="441,308,524,333"/>
+<area shape="poly" id="edge11_Node000010_Node000012" title=" " alt="" coords="352,281,429,303,427,308,350,287"/>
+<area shape="rect" id="Node000013" href="$grendizer_8c.html#a4619ccda8fe0f6b4fdc2140d54b4e24e" title=" " alt="" coords="592,460,719,485"/>
+<area shape="poly" id="edge13_Node000010_Node000013" title=" " alt="" coords="327,282,423,342,619,451,616,456,420,347,324,286"/>
+<area shape="poly" id="edge12_Node000012_Node000006" title=" " alt="" coords="524,306,606,282,608,288,525,312"/>
+<area shape="poly" id="edge15_Node000014_Node000004" title=" " alt="" coords="362,109,413,101,414,106,363,114"/>
+<area shape="poly" id="edge18_Node000015_Node000006" title=" " alt="" coords="373,370,456,363,500,355,543,342,589,319,627,291,631,295,592,323,545,347,502,360,457,368,374,375"/>
+<area shape="poly" id="edge19_Node000015_Node000012" title=" " alt="" coords="350,356,428,333,429,339,351,361"/>
+<area shape="poly" id="edge20_Node000015_Node000013" title=" " alt="" coords="324,382,367,411,422,438,502,458,579,467,578,473,501,463,420,443,364,416,321,386"/>
+<area shape="rect" id="Node000016" href="$grendizer_8c.html#a5a02919a2bacd3e11e6c11c25f421f81" title=" " alt="" coords="430,511,535,536"/>
+<area shape="poly" id="edge17_Node000015_Node000016" title=" " alt="" coords="318,382,361,432,391,462,423,489,442,502,439,506,420,493,387,466,357,436,314,386"/>
+<area shape="rect" id="Node000018" href="$grendizer_8c.html#a9f2e186c3840cd6f586cd7f56190d300" title="Write &quot;&#45;o, &#45;&#45;output PATH&quot;." alt="" coords="421,560,544,585"/>
+<area shape="poly" id="edge22_Node000017_Node000018" title=" " alt="" coords="334,507,422,546,437,552,435,557,420,551,332,512"/>
+<area shape="poly" id="edge23_Node000018_Node000013" title=" " alt="" coords="518,558,543,546,587,519,625,492,629,496,590,524,545,551,521,562"/>
 </map>

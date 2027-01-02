@@ -1,0 +1,38 @@
+<map id="fb_ioctl" name="fb_ioctl">
+<area shape="rect" id="Node000001" title="ioctl on /dev/fb &#45; forwards FB_CONSOLE_YIELD, FB_CONSOLE_RECLAIM, and FB_CONSOLE_SET_ATLAS." alt="" coords="5,351,76,376"/>
+<area shape="rect" id="Node000002" href="$dev__nodes_8c.html#a6ad4b8e0a1ef2f0c0a833751c453da3e" title="Forward an ioctl request to fb_console." alt="" coords="124,351,308,376"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,361,110,361,110,366,76,366"/>
+<area shape="rect" id="Node000003" href="$user_8c.html#a8333a41b6d78c0eecb228ce1c40cd9e9" title=" " alt="" coords="589,499,715,524"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="251,374,387,424,563,485,589,492,587,497,562,490,385,429,249,379"/>
+<area shape="rect" id="Node000073" href="$atlas__install_8c.html#aa893c0530d1ff8368c0154a908c544c3" title="Register a userspace glyph atlas; subsequent renders use Fira." alt="" coords="356,351,515,376"/>
+<area shape="poly" id="edge5_Node000002_Node000073" title=" " alt="" coords="309,361,342,361,342,366,309,366"/>
+<area shape="rect" id="Node000121" href="$proc_8c.html#a261f1cb195290087853784688bff5789" title="Turn modes on for the current process, or off. A mode stays on as long as a process that asked for it..." alt="" coords="371,153,499,179"/>
+<area shape="poly" id="edge13_Node000002_Node000121" title=" " alt="" coords="230,348,408,186,411,190,233,352"/>
+<area shape="rect" id="Node000004" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="805,388,891,413"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="712,496,740,485,786,455,823,422,826,426,789,459,743,490,714,501"/>
+<area shape="rect" id="Node000005" href="$user_8c.html#a6b6058c70ffe2fb9cefb432244dafa13" title="Whether size bytes at ptr can be read." alt="" coords="789,475,907,500"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="715,501,775,493,776,499,716,506"/>
+<area shape="rect" id="Node000074" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after fb_console_yield; repaints the full cell grid." alt="" coords="578,252,726,277"/>
+<area shape="poly" id="edge6_Node000073_Node000074" title=" " alt="" coords="453,348,501,318,562,286,581,279,583,284,564,291,504,322,456,353"/>
+<area shape="rect" id="Node000109" href="$atlas__install_8c.html#a54262a79f9deda2b5141bea67af7ce4f" title="Copy the atlas: the program that gave it can end." alt="" coords="572,351,732,376"/>
+<area shape="poly" id="edge7_Node000073_Node000109" title=" " alt="" coords="515,361,558,361,558,366,515,366"/>
+<area shape="rect" id="Node000110" href="$group_8c.html#aa22e3da99e1e9e37ab34f672214545cb" title="Deliver signum to every process, but not to the kernel threads." alt="" coords="569,400,735,425"/>
+<area shape="poly" id="edge9_Node000073_Node000110" title=" " alt="" coords="492,373,583,394,582,400,491,379"/>
+<area shape="rect" id="Node000115" href="$atlas__install_8c.html#a71d659ad29efcff918c1d53668fe4bfc" title="Resize the grid when the cells of the new atlas have another size." alt="" coords="573,301,731,327"/>
+<area shape="poly" id="edge10_Node000073_Node000115" title=" " alt="" coords="491,348,582,327,583,332,492,353"/>
+<area shape="rect" id="Node000119" href="$atlas__install_8c.html#aad80a470b407d9bcef3f961c50f593f2" title="Check the sizes and the addresses, before anything is allocated." alt="" coords="575,449,729,475"/>
+<area shape="poly" id="edge11_Node000073_Node000119" title=" " alt="" coords="456,374,504,404,564,436,583,443,581,448,562,440,501,409,453,378"/>
+<area shape="poly" id="edge8_Node000109_Node000004" title=" " alt="" coords="720,373,792,387,791,393,719,379"/>
+<area shape="poly" id="edge12_Node000119_Node000005" title=" " alt="" coords="730,469,776,475,775,481,729,475"/>
+<area shape="poly" id="edge14_Node000121_Node000074" title=" " alt="" coords="457,176,504,206,564,237,586,245,584,250,562,242,501,211,454,181"/>
+<area shape="rect" id="Node000122" href="$api_8c.html#a460f3f181a121f95a380c7768036f825" title="Yield the framebuffer to a userspace process for raw pixel access (games, graphics demos)...." alt="" coords="587,153,717,179"/>
+<area shape="poly" id="edge15_Node000121_Node000122" title=" " alt="" coords="500,163,573,163,573,169,500,169"/>
+<area shape="rect" id="Node000123" href="$kbd__layout_8c.html#a00b1c813a1bcb350df46f9d55810696a" title="Turn on or off the \x00&lt;char&gt; sent when a character key goes up." alt="" coords="563,203,741,228"/>
+<area shape="poly" id="edge16_Node000121_Node000123" title=" " alt="" coords="492,176,583,197,582,202,491,181"/>
+<area shape="rect" id="Node000124" href="$mouse_8c.html#abf17473a267e0d4c04fe3d6e89835775" title="Enable or disable relative mode (cursor pinned to centre, raw deltas passed through)...." alt="" coords="577,5,727,31"/>
+<area shape="poly" id="edge17_Node000121_Node000124" title=" " alt="" coords="444,152,490,98,524,66,561,40,574,33,577,38,564,44,527,71,494,101,448,155"/>
+<area shape="rect" id="Node000127" href="$pit_8c.html#a1fa2544090eef3d62fc723f67b0b3c67" title="Change the tick rate, clamped to what the PIT can do." alt="" coords="583,55,721,80"/>
+<area shape="poly" id="edge18_Node000121_Node000127" title=" " alt="" coords="453,151,501,120,562,89,581,82,583,87,564,94,504,125,456,155"/>
+<area shape="rect" id="Node000061" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="603,104,701,129"/>
+<area shape="poly" id="edge19_Node000121_Node000061" title=" " alt="" coords="491,151,589,128,590,133,492,156"/>
+</map>

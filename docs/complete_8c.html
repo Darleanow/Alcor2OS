@@ -79,41 +79,38 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Tab-completion engine for the vega shell.  
+<p>Finds the commands and the files that start with some text.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;<a class="el" href="shell_8h_source.html">shell/shell.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;dirent.h&gt;</code><br />
+<code>#include &lt;<a class="el" href="shell_8h_source.html">shell/shell.h</a>&gt;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
+<code>#include &lt;sys/stat.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for complete.c:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c__incl.svg" width="494" height="198"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c__incl.svg" width="504" height="198"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a622c44c54e814a2b4a3e7575b069aa62" id="r_a622c44c54e814a2b4a3e7575b069aa62"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="complete_8c.html#a622c44c54e814a2b4a3e7575b069aa62">try_add</a> (<a class="el" href="structcomp__result__t.html">comp_result_t</a> *out, const char *name, const char *prefix, size_t plen)</td></tr>
-<tr class="memdesc:a622c44c54e814a2b4a3e7575b069aa62"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a candidate to <code>out</code> if it matches <code>prefix</code> and isn't a duplicate.  <br /></td></tr>
-<tr class="separator:a622c44c54e814a2b4a3e7575b069aa62"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a098b0148d9bc1cb0deca349abb5b98a2" id="r_a098b0148d9bc1cb0deca349abb5b98a2"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="complete_8c.html#a098b0148d9bc1cb0deca349abb5b98a2">scan_cmd_dir</a> (<a class="el" href="structcomp__result__t.html">comp_result_t</a> *out, const char *dir, const char *prefix, size_t plen)</td></tr>
-<tr class="memdesc:a098b0148d9bc1cb0deca349abb5b98a2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scan a directory for command-name entries matching <code>prefix</code>.  <br /></td></tr>
-<tr class="separator:a098b0148d9bc1cb0deca349abb5b98a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa61f9f2bc47d14007ed6b24c853a44bd" id="r_aa61f9f2bc47d14007ed6b24c853a44bd"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="complete_8c.html#aa61f9f2bc47d14007ed6b24c853a44bd">scan_path_dir</a> (<a class="el" href="structcomp__result__t.html">comp_result_t</a> *out, const char *dir, const char *entry_prefix, const char *name_prefix, size_t nplen, const char *full_prefix, size_t fplen)</td></tr>
-<tr class="memdesc:aa61f9f2bc47d14007ed6b24c853a44bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scan a directory for path-completion entries matching <code>name_prefix</code>.  <br /></td></tr>
-<tr class="separator:aa61f9f2bc47d14007ed6b24c853a44bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afe1c4a00bc178d85024f218962e226da" id="r_afe1c4a00bc178d85024f218962e226da"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="complete_8c.html#afe1c4a00bc178d85024f218962e226da">compute_common</a> (<a class="el" href="structcomp__result__t.html">comp_result_t</a> *out)</td></tr>
-<tr class="memdesc:afe1c4a00bc178d85024f218962e226da"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute the longest common prefix across all entries in <code>out</code>.  <br /></td></tr>
-<tr class="separator:afe1c4a00bc178d85024f218962e226da"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a95e6a6a7a934dd84cddf2a15ac83b1c8" id="r_a95e6a6a7a934dd84cddf2a15ac83b1c8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="complete_8c.html#a95e6a6a7a934dd84cddf2a15ac83b1c8">sh_complete</a> (const char *prefix, bool is_command, <a class="el" href="structcomp__result__t.html">comp_result_t</a> *out)</td></tr>
-<tr class="memdesc:a95e6a6a7a934dd84cddf2a15ac83b1c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute tab-completion candidates for <code>prefix</code>.  <br /></td></tr>
+<tr class="memitem:adc64804576182128d93219efdd017608" id="r_adc64804576182128d93219efdd017608"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="complete_8c.html#adc64804576182128d93219efdd017608">add</a> (<a class="el" href="structcomp__result__t.html">comp_result_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *name)</td></tr>
+<tr class="separator:adc64804576182128d93219efdd017608"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a32c0ad214431f2fd7326893587c229eb" id="r_a32c0ad214431f2fd7326893587c229eb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="complete_8c.html#a32c0ad214431f2fd7326893587c229eb">add_files</a> (<a class="el" href="structcomp__result__t.html">comp_result_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">dir</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *shown, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">prefix</a>)</td></tr>
+<tr class="separator:a32c0ad214431f2fd7326893587c229eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeba4e2f89af37c5503af35e3c9a7e07c" id="r_aeba4e2f89af37c5503af35e3c9a7e07c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="complete_8c.html#aeba4e2f89af37c5503af35e3c9a7e07c">add_commands</a> (<a class="el" href="structcomp__result__t.html">comp_result_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">prefix</a>)</td></tr>
+<tr class="separator:aeba4e2f89af37c5503af35e3c9a7e07c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5aec4ed9f7a86ab1738eb4351a58150c" id="r_a5aec4ed9f7a86ab1738eb4351a58150c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="complete_8c.html#a5aec4ed9f7a86ab1738eb4351a58150c">add_paths</a> (<a class="el" href="structcomp__result__t.html">comp_result_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">prefix</a>)</td></tr>
+<tr class="separator:a5aec4ed9f7a86ab1738eb4351a58150c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a95e6a6a7a934dd84cddf2a15ac83b1c8" id="r_a95e6a6a7a934dd84cddf2a15ac83b1c8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="complete_8c.html#a95e6a6a7a934dd84cddf2a15ac83b1c8">sh_complete</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">prefix</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">is_command</a>, <a class="el" href="structcomp__result__t.html">comp_result_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out</a>)</td></tr>
+<tr class="memdesc:a95e6a6a7a934dd84cddf2a15ac83b1c8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Compute completions for <code>prefix</code>.  <br /></td></tr>
 <tr class="separator:a95e6a6a7a934dd84cddf2a15ac83b1c8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Tab-completion engine for the vega shell. </p>
-<p>Provides command completion (builtins + executables in /init, /bin, /usr/bin) and path completion (directory entries matching a prefix). Results include the longest common prefix for single-tab insertion and the full candidate list for double-tab display. </p>
+<div class="textblock"><p>Finds the commands and the files that start with some text. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
-<a id="afe1c4a00bc178d85024f218962e226da" name="afe1c4a00bc178d85024f218962e226da"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afe1c4a00bc178d85024f218962e226da">&#9670;&#160;</a></span>compute_common()</h2>
+<a id="adc64804576182128d93219efdd017608" name="adc64804576182128d93219efdd017608"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc64804576182128d93219efdd017608">&#9670;&#160;</a></span>add()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -122,46 +119,7 @@ Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void compute_common </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structcomp__result__t.html">comp_result_t</a> *&#160;</td>
-          <td class="paramname"><em>out</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Compute the longest common prefix across all entries in <code>out</code>. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">out</td><td>Result set; out-&gt;common is filled on return. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_afe1c4a00bc178d85024f218962e226da_icgraph.svg" width="602" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a098b0148d9bc1cb0deca349abb5b98a2" name="a098b0148d9bc1cb0deca349abb5b98a2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a098b0148d9bc1cb0deca349abb5b98a2">&#9670;&#160;</a></span>scan_cmd_dir()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void scan_cmd_dir </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> add </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structcomp__result__t.html">comp_result_t</a> *&#160;</td>
           <td class="paramname"><em>out</em>, </td>
@@ -169,20 +127,8 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>dir</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>prefix</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>plen</em>&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>name</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -196,33 +142,21 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Scan a directory for command-name entries matching <code>prefix</code>. </p>
-<p>Used for command completion — entries are bare filenames (no path prefix).</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">out</td><td>Result accumulator. </td></tr>
-    <tr><td class="paramname">dir</td><td>Directory path to scan. </td></tr>
-    <tr><td class="paramname">prefix</td><td>Filename prefix to match. </td></tr>
-    <tr><td class="paramname">plen</td><td>Length of <code>prefix</code>. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_a098b0148d9bc1cb0deca349abb5b98a2_cgraph.svg" width="264" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_adc64804576182128d93219efdd017608_cgraph.svg" width="319" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_a098b0148d9bc1cb0deca349abb5b98a2_icgraph.svg" width="570" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_adc64804576182128d93219efdd017608_icgraph.svg" width="643" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="aa61f9f2bc47d14007ed6b24c853a44bd" name="aa61f9f2bc47d14007ed6b24c853a44bd"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa61f9f2bc47d14007ed6b24c853a44bd">&#9670;&#160;</a></span>scan_path_dir()</h2>
+<a id="aeba4e2f89af37c5503af35e3c9a7e07c" name="aeba4e2f89af37c5503af35e3c9a7e07c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeba4e2f89af37c5503af35e3c9a7e07c">&#9670;&#160;</a></span>add_commands()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -231,7 +165,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void scan_path_dir </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> add_commands </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structcomp__result__t.html">comp_result_t</a> *&#160;</td>
           <td class="paramname"><em>out</em>, </td>
@@ -239,38 +173,8 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>dir</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>entry_prefix</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>name_prefix</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>nplen</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>full_prefix</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>fplen</em>&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>prefix</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -284,30 +188,119 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Scan a directory for path-completion entries matching <code>name_prefix</code>. </p>
-<p>Each matching entry is stored as <code>entry_prefix</code> + filename (with trailing <code>/</code> for directories) so the common-prefix math in the caller includes the directory portion.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">out</td><td>Result accumulator. </td></tr>
-    <tr><td class="paramname">dir</td><td>Absolute or relative directory to scan. </td></tr>
-    <tr><td class="paramname">entry_prefix</td><td>String prepended to each entry name (e.g. <code>"bin/"</code>). </td></tr>
-    <tr><td class="paramname">name_prefix</td><td>Filename prefix to match inside <code>dir</code>. </td></tr>
-    <tr><td class="paramname">nplen</td><td>Length of <code>name_prefix</code>. </td></tr>
-    <tr><td class="paramname">full_prefix</td><td>The original user-typed prefix (for try_add matching). </td></tr>
-    <tr><td class="paramname">fplen</td><td>Length of <code>full_prefix</code>. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_aa61f9f2bc47d14007ed6b24c853a44bd_cgraph.svg" width="266" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_aeba4e2f89af37c5503af35e3c9a7e07c_cgraph.svg" width="652" height="111"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_aa61f9f2bc47d14007ed6b24c853a44bd_icgraph.svg" width="571" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_aeba4e2f89af37c5503af35e3c9a7e07c_icgraph.svg" width="420" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a32c0ad214431f2fd7326893587c229eb" name="a32c0ad214431f2fd7326893587c229eb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a32c0ad214431f2fd7326893587c229eb">&#9670;&#160;</a></span>add_files()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> add_files </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structcomp__result__t.html">comp_result_t</a> *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>dir</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>shown</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>prefix</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_a32c0ad214431f2fd7326893587c229eb_cgraph.svg" width="447" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_a32c0ad214431f2fd7326893587c229eb_icgraph.svg" width="548" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a5aec4ed9f7a86ab1738eb4351a58150c" name="a5aec4ed9f7a86ab1738eb4351a58150c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5aec4ed9f7a86ab1738eb4351a58150c">&#9670;&#160;</a></span>add_paths()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> add_paths </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="structcomp__result__t.html">comp_result_t</a> *&#160;</td>
+          <td class="paramname"><em>out</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>prefix</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_a5aec4ed9f7a86ab1738eb4351a58150c_cgraph.svg" width="450" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_a5aec4ed9f7a86ab1738eb4351a58150c_icgraph.svg" width="384" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -319,15 +312,15 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void sh_complete </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> sh_complete </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>prefix</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">bool&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td>
           <td class="paramname"><em>is_command</em>, </td>
         </tr>
         <tr>
@@ -344,90 +337,23 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Compute tab-completion candidates for <code>prefix</code>. </p>
-<p>Compute completions for <code>prefix</code>.</p>
-<p>When <code>is_command</code> is true, matches against shell builtins and executables in <code>/init</code>, <code>/bin</code>, <code>/usr/bin</code>. Otherwise matches filesystem entries under the directory implied by <code>prefix</code> (or CWD when <code>prefix</code> has no slash). Directories get a trailing <code>/</code> in their entry name.</p>
+<p>Compute completions for <code>prefix</code>. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">prefix</td><td>Partial word typed so far. </td></tr>
-    <tr><td class="paramname">is_command</td><td>true for command-position completion (first word on the line), false for path completion. </td></tr>
-    <tr><td class="paramname">out</td><td>Result accumulator; zeroed on entry, filled with candidates and the longest common prefix on return. </td></tr>
+    <tr><td class="paramname">is_command</td><td>true if completing a command name (first word), false for path completion. </td></tr>
+    <tr><td class="paramname">out</td><td>Filled with matching entries and the longest common prefix. </td></tr>
   </table>
   </dd>
 </dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_a95e6a6a7a934dd84cddf2a15ac83b1c8_cgraph.svg" width="450" height="384"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="complete_8c_a95e6a6a7a934dd84cddf2a15ac83b1c8_cgraph.svg" width="100%" height="460"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="complete_8c_a95e6a6a7a934dd84cddf2a15ac83b1c8_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a622c44c54e814a2b4a3e7575b069aa62" name="a622c44c54e814a2b4a3e7575b069aa62"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a622c44c54e814a2b4a3e7575b069aa62">&#9670;&#160;</a></span>try_add()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void try_add </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="structcomp__result__t.html">comp_result_t</a> *&#160;</td>
-          <td class="paramname"><em>out</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>name</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>prefix</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>plen</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Add a candidate to <code>out</code> if it matches <code>prefix</code> and isn't a duplicate. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">out</td><td>Result accumulator. </td></tr>
-    <tr><td class="paramname">name</td><td>Candidate name. </td></tr>
-    <tr><td class="paramname">prefix</td><td>Prefix to match against. </td></tr>
-    <tr><td class="paramname">plen</td><td>Length of <code>prefix</code>. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_a622c44c54e814a2b4a3e7575b069aa62_icgraph.svg" width="538" height="138"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="complete_8c_a95e6a6a7a934dd84cddf2a15ac83b1c8_icgraph.svg" width="247" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

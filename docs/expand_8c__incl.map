@@ -1,23 +1,43 @@
 <map id="user/sdk/vega/expand.c" name="user/sdk/vega/expand.c">
-<area shape="rect" id="Node000001" title="vega expansion: $&#45;syntax in words, special vars, user vars." alt="" coords="310,5,486,31"/>
+<area shape="rect" id="Node000001" title="Variables, quotes and $ in the words." alt="" coords="533,5,709,31"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,79,76,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="334,33,90,81,89,76,333,28"/>
-<area shape="rect" id="Node000003" title=" " alt="" coords="100,79,171,104"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="356,33,185,80,183,74,355,28"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="195,79,283,104"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="374,33,279,75,277,71,371,28"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="307,79,382,104"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="391,33,364,69,359,66,387,29"/>
-<area shape="rect" id="Node000006" href="$ast_8h.html" title="vega abstract syntax tree node types and constructors." alt="" coords="406,79,497,104"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="409,29,437,66,432,69,405,33"/>
-<area shape="rect" id="Node000007" href="$host_8h.html" title="libvega embedding interface." alt="" coords="521,79,619,104"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="427,28,530,71,528,76,425,33"/>
-<area shape="rect" id="Node000010" href="$expand_8h.html" title="Sdk&#45;internal expansion helpers. vega_setvar lives in &lt;vega/vega.h&gt; because hosts implement let agains..." alt="" coords="644,79,816,104"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="452,28,664,73,662,78,451,33"/>
-<area shape="rect" id="Node000011" href="$vega_8h.html" title="vega — Alcor2&#39;s shell scripting language. Public entry points." alt="" coords="840,79,943,104"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="486,28,827,76,826,81,486,33"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="477,152,559,177"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="564,106,537,142,532,139,559,103"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="583,152,658,177"/>
-<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="581,103,607,139,602,142,576,106"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="533,29,332,50,96,81,91,82,90,77,95,76,332,44,532,24"/>
+<area shape="rect" id="Node000003" title=" " alt="" coords="1009,299,1091,324"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="533,23,400,29,261,42,203,53,160,67,146,75,138,83,137,92,142,102,166,127,201,149,244,170,294,189,410,222,540,249,673,270,800,286,995,304,995,309,800,291,673,275,539,254,409,228,292,194,241,175,198,154,163,131,137,106,131,93,133,81,142,71,157,62,201,48,260,37,400,24,532,18"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="151,79,218,104"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="533,33,395,53,232,81,231,76,395,47,532,28"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="243,79,313,104"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="561,33,328,81,327,76,560,28"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="337,79,408,104"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="582,33,422,79,421,74,580,28"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="433,79,521,104"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="599,33,514,75,511,70,596,28"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="815,152,890,177"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="641,29,823,142,821,147,638,33"/>
+<area shape="rect" id="Node000009" href="$exec_8h.html" title="Runs the syntax tree." alt="" coords="969,79,1123,104"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="689,28,964,74,964,79,689,33"/>
+<area shape="rect" id="Node000011" href="$expand_8h.html" title="From the words of the source to their values." alt="" coords="772,79,944,104"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="660,28,807,72,806,77,658,33"/>
+<area shape="rect" id="Node000012" href="$internal_2host_8h.html" title="What the files of the runtime share." alt="" coords="545,79,697,104"/>
+<area shape="poly" id="edge13_Node000001_Node000012" title=" " alt="" coords="623,31,623,65,618,65,618,31"/>
+<area shape="rect" id="Node000014" href="$lexer_8h.html" title="Splits a script into tokens." alt="" coords="1147,79,1302,104"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="709,27,1134,76,1134,81,709,32"/>
+<area shape="rect" id="Node000016" href="$mem_8h.html" title="Allocations. Like in other shells, the program ends when there is no memory: nothing has to check." alt="" coords="1327,79,1485,104"/>
+<area shape="poly" id="edge20_Node000001_Node000016" title=" " alt="" coords="709,23,975,44,1313,76,1313,81,974,50,709,28"/>
+<area shape="rect" id="Node000018" href="$vega_8h.html" title="vega, the script language of Alcor2. See user/sdk/vega/README.md." alt="" coords="1321,225,1424,251"/>
+<area shape="poly" id="edge22_Node000001_Node000018" title=" " alt="" coords="709,16,914,17,1163,24,1281,32,1382,43,1458,57,1484,66,1500,77,1511,96,1512,117,1504,137,1489,157,1449,192,1407,220,1404,216,1446,188,1486,153,1499,134,1507,116,1506,98,1496,81,1482,71,1457,62,1382,48,1281,37,1163,30,914,22,709,21"/>
+<area shape="poly" id="edge9_Node000009_Node000008" title=" " alt="" coords="1016,107,898,150,896,145,1014,102"/>
+<area shape="rect" id="Node000010" href="$ast_8h.html" title="Syntax tree of a script." alt="" coords="1005,225,1095,251"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="1049,104,1052,212,1047,212,1044,105"/>
+<area shape="poly" id="edge11_Node000010_Node000003" title=" " alt="" coords="1053,251,1053,285,1047,285,1047,251"/>
+<area shape="rect" id="Node000013" href="$host_8h.html" title="What a program that runs vega scripts provides." alt="" coords="727,225,826,251"/>
+<area shape="poly" id="edge14_Node000012_Node000013" title=" " alt="" coords="635,102,756,214,752,218,632,106"/>
+<area shape="poly" id="edge15_Node000013_Node000003" title=" " alt="" coords="821,248,996,293,995,298,820,253"/>
+<area shape="rect" id="Node000015" href="$parse_8h.html" title="From the text of a script to its syntax tree." alt="" coords="1083,152,1190,177"/>
+<area shape="poly" id="edge17_Node000014_Node000015" title=" " alt="" coords="1212,106,1163,145,1160,141,1209,102"/>
+<area shape="poly" id="edge18_Node000015_Node000003" title=" " alt="" coords="1137,178,1127,212,1110,252,1076,291,1072,288,1105,249,1122,211,1132,177"/>
+<area shape="poly" id="edge19_Node000015_Node000010" title=" " alt="" coords="1124,179,1076,219,1073,214,1121,175"/>
+<area shape="rect" id="Node000017" title=" " alt="" coords="1369,152,1443,177"/>
+<area shape="poly" id="edge21_Node000016_Node000017" title=" " alt="" coords="1409,104,1409,138,1403,138,1403,104"/>
+<area shape="poly" id="edge23_Node000018_Node000003" title=" " alt="" coords="1322,253,1105,301,1104,295,1321,248"/>
 </map>

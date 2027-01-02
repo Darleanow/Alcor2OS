@@ -1,0 +1,29 @@
+<map id="pit_set_frequency" name="pit_set_frequency">
+<area shape="rect" id="Node000001" title="Change the tick rate, clamped to what the PIT can do." alt="" coords="699,80,837,105"/>
+<area shape="rect" id="Node000002" href="$pit_8c.html#aad83f0d07314d8845558b13050011b0d" title="Program the PIT and install the timer IRQ handler." alt="" coords="553,29,620,55"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="708,79,619,54,621,49,709,74"/>
+<area shape="rect" id="Node000005" href="$proc_8c.html#a261f1cb195290087853784688bff5789" title="Turn modes on for the current process, or off. A mode stays on as long as a process that asked for it..." alt="" coords="523,104,651,129"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="686,106,652,111,651,106,685,101"/>
+<area shape="rect" id="Node000003" href="$src_2kernel_2main_8c.html#a9cf4a417b66a038c3dd1e074be9fde2e" title=" " alt="" coords="123,5,236,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="540,42,236,24,236,19,540,37"/>
+<area shape="rect" id="Node000004" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="5,80,68,105"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="130,38,117,44,57,82,54,78,115,40,128,33"/>
+<area shape="rect" id="Node000006" href="$dev__nodes_8c.html#a6ad4b8e0a1ef2f0c0a833751c453da3e" title="Forward an ioctl request to fb_console." alt="" coords="291,55,475,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="520,103,435,83,437,77,521,98"/>
+<area shape="rect" id="Node000009" href="$mouse_8c.html#a0455689d52eba32138beecb02dfcce03" title=" " alt="" coords="317,104,449,129"/>
+<area shape="poly" id="edge8_Node000005_Node000009" title=" " alt="" coords="509,119,449,119,449,114,509,114"/>
+<area shape="rect" id="Node000010" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="341,203,424,228"/>
+<area shape="poly" id="edge9_Node000005_Node000010" title=" " alt="" coords="561,140,522,168,476,194,425,210,423,205,474,189,519,163,557,136"/>
+<area shape="rect" id="Node000017" href="$dev__nodes_8c.html#a36e72604f09330e0af99a31dfc4fed16" title=" " alt="" coords="339,153,426,179"/>
+<area shape="poly" id="edge13_Node000005_Node000017" title=" " alt="" coords="521,135,427,158,426,153,520,130"/>
+<area shape="rect" id="Node000007" href="$dev__nodes_8c.html#ad86e74f833e539d78ad7204e53b4ed5e" title="ioctl on /dev/fb &#45; forwards FB_CONSOLE_YIELD, FB_CONSOLE_RECLAIM, and FB_CONSOLE_SET_ATLAS." alt="" coords="144,55,215,80"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="277,70,215,70,215,65,277,65"/>
+<area shape="rect" id="Node000008" href="$dev__nodes_8c.html#a475c713fe8b7cdbf2aff48af0a9e8669" title="ioctl on /dev/tty &#45; handles termios, winsize, keyboard layout, and fb_console controls." alt="" coords="126,104,233,129"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="317,86,233,107,232,101,316,81"/>
+<area shape="rect" id="Node000011" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title=" " alt="" coords="116,153,243,179"/>
+<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="328,205,232,181,233,176,329,200"/>
+<area shape="rect" id="Node000016" href="$sys__proc_8c.html#a090eb454e5e775be070239617ab682a6" title="Terminate the calling process with status." alt="" coords="141,203,217,228"/>
+<area shape="poly" id="edge12_Node000010_Node000016" title=" " alt="" coords="327,218,217,218,217,213,327,213"/>
+<area shape="poly" id="edge11_Node000011_Node000004" title=" " alt="" coords="128,150,115,144,55,108,57,103,117,140,130,146"/>
+<area shape="poly" id="edge14_Node000017_Node000008" title=" " alt="" coords="326,155,232,132,233,127,327,150"/>
+</map>

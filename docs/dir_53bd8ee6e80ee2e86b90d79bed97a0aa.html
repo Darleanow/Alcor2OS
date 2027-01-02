@@ -85,35 +85,30 @@ Directory dependency graph for platform:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="files" name="files"></a>
 Files</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html">atlas.c</a></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="atlas__stub_8c.html">atlas_stub.c</a></td></tr>
-<tr class="memdesc:atlas__stub_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stub used when FreeType isn't built. Kernel keeps the CP437 bitmap fallback when atlas_submit returns -1. <br /></td></tr>
+<tr class="memdesc:user_2apps_2shell_2platform_2atlas_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draws the characters of the font and gives them to the console. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="builtins_8c.html">builtins.c</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="complete_8c.html">complete.c</a></td></tr>
-<tr class="memdesc:complete_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tab-completion engine for the vega shell. <br /></td></tr>
+<tr class="memdesc:complete_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Finds the commands and the files that start with some text. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="edit_8c.html">edit.c</a></td></tr>
-<tr class="memdesc:edit_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Single-line interactive editor: cursor motion, history navigation, tab completion display, UTF-8-aware glyph counting. <br /></td></tr>
+<tr class="memdesc:edit_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Editor of the command line: cursor, history and completion. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="history_8c.html">history.c</a></td></tr>
 <tr class="memdesc:history_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bounded history ring for the shell's line editor. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="io_8c.html">io.c</a></td></tr>
-<tr class="memdesc:io_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shell I/O helpers: character output and string writing. <br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="apps_2shell_2platform_2parse_8c.html">parse.c</a></td></tr>
-<tr class="memdesc:apps_2shell_2platform_2parse_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Multi-line statement accumulator: brace/quote/heredoc-aware test for whether the buffer is a complete vega statement, and the loop that keeps reading continuation lines until it is. <br /></td></tr>
+<tr class="memdesc:io_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Output of the shell itself, written straight to the terminal. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="prompt_8c.html">prompt.c</a></td></tr>
 <tr class="memdesc:prompt_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shell prompt rendering: decorative header (cwd) and one-line input prompt with rounded box-drawing accents. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sys_8c.html">sys.c</a></td></tr>
-<tr class="memdesc:sys_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Thin syscall wrappers that back the shell platform interface. <br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="statement_8c.html">statement.c</a></td></tr>
+<tr class="memdesc:statement_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads lines until they are a complete vega statement. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="vconf_8c.html">vconf.c</a></td></tr>
-<tr class="memdesc:vconf_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Source <code>/home/</code>.vconf (or any path) as a vega script on startup. <br /></td></tr>
+<tr class="memdesc:vconf_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Runs the configuration script, without showing what it prints. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->

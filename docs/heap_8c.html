@@ -74,6 +74,8 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#nested-classes">Classes</a> &#124;
+<a href="#define-members">Macros</a> &#124;
 <a href="#func-members">Functions</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">heap.c File Reference</div></div>
@@ -94,55 +96,113 @@ Include dependency graph for heap.c:</div>
 <div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="heap_8c__incl.svg" width="100%" height="547"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
+Classes</h2></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfree__links__t.html">free_links_t</a></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Content of a free block.  <a href="structfree__links__t.html#details">More...</a><br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:aec39871e07452ac4bed17bb19de8a887" id="r_aec39871e07452ac4bed17bb19de8a887"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#aec39871e07452ac4bed17bb19de8a887">HEAP_EXPAND_PAGES</a>&#160;&#160;&#160;16</td></tr>
+<tr class="memdesc:aec39871e07452ac4bed17bb19de8a887"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fewest pages added at once.  <br /></td></tr>
+<tr class="separator:aec39871e07452ac4bed17bb19de8a887"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acef65a9f9237f2d586070930562813e9" id="r_acef65a9f9237f2d586070930562813e9"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#acef65a9f9237f2d586070930562813e9">HEAP_MAX_ALLOC</a>&#160;&#160;&#160;(1<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ULL</a> &lt;&lt; 30)</td></tr>
+<tr class="memdesc:acef65a9f9237f2d586070930562813e9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Largest allocation, so that the size fits in the header.  <br /></td></tr>
+<tr class="separator:acef65a9f9237f2d586070930562813e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a8985c8323224b4f211c0f852ac4cfb2c" id="r_a8985c8323224b4f211c0f852ac4cfb2c"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c">heap_expand</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pages)</td></tr>
-<tr class="memdesc:a8985c8323224b4f211c0f852ac4cfb2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expand heap by allocating and mapping new physical pages.  <br /></td></tr>
+<tr class="memitem:a444ce2ebe88bbb90fa5b2cd7dfbcb830" id="r_a444ce2ebe88bbb90fa5b2cd7dfbcb830"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="structfree__links__t.html">free_links_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a444ce2ebe88bbb90fa5b2cd7dfbcb830">free_links</a> (<a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *<a class="el" href="structblock.html">block</a>)</td></tr>
+<tr class="separator:a444ce2ebe88bbb90fa5b2cd7dfbcb830"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2fb5592af3b4b1516acf785d047aae1b" id="r_a2fb5592af3b4b1516acf785d047aae1b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a2fb5592af3b4b1516acf785d047aae1b">add_free</a> (<a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *<a class="el" href="structblock.html">block</a>)</td></tr>
+<tr class="separator:a2fb5592af3b4b1516acf785d047aae1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae0d89055f99521cfc89f534f2e7c7e7c" id="r_ae0d89055f99521cfc89f534f2e7c7e7c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#ae0d89055f99521cfc89f534f2e7c7e7c">remove_free</a> (<a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *<a class="el" href="structblock.html">block</a>)</td></tr>
+<tr class="separator:ae0d89055f99521cfc89f534f2e7c7e7c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8985c8323224b4f211c0f852ac4cfb2c" id="r_a8985c8323224b4f211c0f852ac4cfb2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c">heap_expand</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">pages</a>)</td></tr>
+<tr class="memdesc:a8985c8323224b4f211c0f852ac4cfb2c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add <code>pages</code> pages to the heap, as one free block.  <br /></td></tr>
 <tr class="separator:a8985c8323224b4f211c0f852ac4cfb2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a80a00553c707307fbe9a99e6bd049c93" id="r_a80a00553c707307fbe9a99e6bd049c93"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a80a00553c707307fbe9a99e6bd049c93">find_free_block</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> size)</td></tr>
-<tr class="memdesc:a80a00553c707307fbe9a99e6bd049c93"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find first free block that fits requested size.  <br /></td></tr>
+<tr class="memitem:a80a00553c707307fbe9a99e6bd049c93" id="r_a80a00553c707307fbe9a99e6bd049c93"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a80a00553c707307fbe9a99e6bd049c93">find_free_block</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> size)</td></tr>
 <tr class="separator:a80a00553c707307fbe9a99e6bd049c93"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a15c68711db9e68012ef973207327d37e" id="r_a15c68711db9e68012ef973207327d37e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a15c68711db9e68012ef973207327d37e">split_block</a> (<a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *block, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> size)</td></tr>
+<tr class="memitem:a15c68711db9e68012ef973207327d37e" id="r_a15c68711db9e68012ef973207327d37e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a15c68711db9e68012ef973207327d37e">split_block</a> (<a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *<a class="el" href="structblock.html">block</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> size)</td></tr>
 <tr class="memdesc:a15c68711db9e68012ef973207327d37e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Split block if remaining space is sufficient.  <br /></td></tr>
 <tr class="separator:a15c68711db9e68012ef973207327d37e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a22e8b9bfac2a832aee6c31062daba8e7" id="r_a22e8b9bfac2a832aee6c31062daba8e7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a22e8b9bfac2a832aee6c31062daba8e7">coalesce</a> (<a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *block)</td></tr>
-<tr class="memdesc:a22e8b9bfac2a832aee6c31062daba8e7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Merge block with adjacent free blocks.  <br /></td></tr>
-<tr class="separator:a22e8b9bfac2a832aee6c31062daba8e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7e7a6625a49b6a560a47ae7575575264" id="r_a7e7a6625a49b6a560a47ae7575575264"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a7e7a6625a49b6a560a47ae7575575264">heap_init</a> (void)</td></tr>
-<tr class="memdesc:a7e7a6625a49b6a560a47ae7575575264"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the kernel heap allocator.  <br /></td></tr>
+<tr class="memitem:a07b36dbb171d6229a777c82ff72d9a46" id="r_a07b36dbb171d6229a777c82ff72d9a46"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a07b36dbb171d6229a777c82ff72d9a46">absorb_next</a> (<a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *<a class="el" href="structblock.html">block</a>)</td></tr>
+<tr class="memdesc:a07b36dbb171d6229a777c82ff72d9a46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add the block that follows <code>block</code> to it.  <br /></td></tr>
+<tr class="separator:a07b36dbb171d6229a777c82ff72d9a46"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bd465302cbb1c97c4e1799f66c8d3fa" id="r_a1bd465302cbb1c97c4e1799f66c8d3fa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a1bd465302cbb1c97c4e1799f66c8d3fa">release</a> (<a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *<a class="el" href="structblock.html">block</a>)</td></tr>
+<tr class="memdesc:a1bd465302cbb1c97c4e1799f66c8d3fa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free a block, merged with the free blocks around it.  <br /></td></tr>
+<tr class="separator:a1bd465302cbb1c97c4e1799f66c8d3fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e7a6625a49b6a560a47ae7575575264" id="r_a7e7a6625a49b6a560a47ae7575575264"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a7e7a6625a49b6a560a47ae7575575264">heap_init</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:a7e7a6625a49b6a560a47ae7575575264"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the kernel heap.  <br /></td></tr>
 <tr class="separator:a7e7a6625a49b6a560a47ae7575575264"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad228097e37d00d3d57eae3f5f44bc9eb" id="r_ad228097e37d00d3d57eae3f5f44bc9eb"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb">kmalloc</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> size)</td></tr>
-<tr class="memdesc:ad228097e37d00d3d57eae3f5f44bc9eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate memory from kernel heap.  <br /></td></tr>
+<tr class="memitem:ad228097e37d00d3d57eae3f5f44bc9eb" id="r_ad228097e37d00d3d57eae3f5f44bc9eb"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb">kmalloc</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> size)</td></tr>
+<tr class="memdesc:ad228097e37d00d3d57eae3f5f44bc9eb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate memory.  <br /></td></tr>
 <tr class="separator:ad228097e37d00d3d57eae3f5f44bc9eb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4d46efddfad41d6c402283b85b3b15b6" id="r_a4d46efddfad41d6c402283b85b3b15b6"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a4d46efddfad41d6c402283b85b3b15b6">kzalloc</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> size)</td></tr>
-<tr class="memdesc:a4d46efddfad41d6c402283b85b3b15b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate zeroed memory from kernel heap.  <br /></td></tr>
+<tr class="memitem:a4d46efddfad41d6c402283b85b3b15b6" id="r_a4d46efddfad41d6c402283b85b3b15b6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a4d46efddfad41d6c402283b85b3b15b6">kzalloc</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> size)</td></tr>
+<tr class="memdesc:a4d46efddfad41d6c402283b85b3b15b6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate zeroed memory.  <br /></td></tr>
 <tr class="separator:a4d46efddfad41d6c402283b85b3b15b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a069f85a5001d71bc44d8be6532a4e432" id="r_a069f85a5001d71bc44d8be6532a4e432"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a> (void *ptr)</td></tr>
-<tr class="memdesc:a069f85a5001d71bc44d8be6532a4e432"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free previously allocated memory.  <br /></td></tr>
+<tr class="memitem:a069f85a5001d71bc44d8be6532a4e432" id="r_a069f85a5001d71bc44d8be6532a4e432"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a069f85a5001d71bc44d8be6532a4e432">kfree</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ptr</a>)</td></tr>
+<tr class="memdesc:a069f85a5001d71bc44d8be6532a4e432"><td class="mdescLeft">&#160;</td><td class="mdescRight">Free memory.  <br /></td></tr>
 <tr class="separator:a069f85a5001d71bc44d8be6532a4e432"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0b322937da07dbce348b90ac2952b1d4" id="r_a0b322937da07dbce348b90ac2952b1d4"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a0b322937da07dbce348b90ac2952b1d4">krealloc</a> (void *ptr, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> new_size)</td></tr>
-<tr class="memdesc:a0b322937da07dbce348b90ac2952b1d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reallocate memory to a new size.  <br /></td></tr>
+<tr class="memitem:a0b322937da07dbce348b90ac2952b1d4" id="r_a0b322937da07dbce348b90ac2952b1d4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a0b322937da07dbce348b90ac2952b1d4">krealloc</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ptr</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">new_size</a>)</td></tr>
+<tr class="memdesc:a0b322937da07dbce348b90ac2952b1d4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reallocate memory.  <br /></td></tr>
 <tr class="separator:a0b322937da07dbce348b90ac2952b1d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a99d7c1b0de32ecbabc81ed29cd195b27" id="r_a99d7c1b0de32ecbabc81ed29cd195b27"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a99d7c1b0de32ecbabc81ed29cd195b27">heap_start</a> = NULL</td></tr>
+<tr class="memitem:a99d7c1b0de32ecbabc81ed29cd195b27" id="r_a99d7c1b0de32ecbabc81ed29cd195b27"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a99d7c1b0de32ecbabc81ed29cd195b27">heap_start</a> = <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">NULL</a></td></tr>
 <tr class="separator:a99d7c1b0de32ecbabc81ed29cd195b27"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1bc8fa39d89ffc5f683a34a35b1d7264" id="r_a1bc8fa39d89ffc5f683a34a35b1d7264"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a1bc8fa39d89ffc5f683a34a35b1d7264">heap_end</a> = NULL</td></tr>
+<tr class="memitem:a1bc8fa39d89ffc5f683a34a35b1d7264" id="r_a1bc8fa39d89ffc5f683a34a35b1d7264"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a1bc8fa39d89ffc5f683a34a35b1d7264">heap_end</a> = <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">NULL</a></td></tr>
 <tr class="separator:a1bc8fa39d89ffc5f683a34a35b1d7264"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeaff101f0f85e53162faf241a6dcdd2c" id="r_aeaff101f0f85e53162faf241a6dcdd2c"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#aeaff101f0f85e53162faf241a6dcdd2c">heap_size</a> = 0</td></tr>
+<tr class="memitem:af667b6b99e88544a665c5465806da99e" id="r_af667b6b99e88544a665c5465806da99e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#af667b6b99e88544a665c5465806da99e">free_blocks</a> = <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">NULL</a></td></tr>
+<tr class="separator:af667b6b99e88544a665c5465806da99e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeaff101f0f85e53162faf241a6dcdd2c" id="r_aeaff101f0f85e53162faf241a6dcdd2c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#aeaff101f0f85e53162faf241a6dcdd2c">heap_size</a> = 0</td></tr>
 <tr class="separator:aeaff101f0f85e53162faf241a6dcdd2c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a46b9943bc5128cedd7a0577f695c0e72" id="r_a46b9943bc5128cedd7a0577f695c0e72"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a46b9943bc5128cedd7a0577f695c0e72">heap_used</a> = 0</td></tr>
+<tr class="memitem:a46b9943bc5128cedd7a0577f695c0e72" id="r_a46b9943bc5128cedd7a0577f695c0e72"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#a46b9943bc5128cedd7a0577f695c0e72">heap_used</a> = 0</td></tr>
 <tr class="separator:a46b9943bc5128cedd7a0577f695c0e72"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad3b71bc4b4ce808629fb7002a846e278" id="r_ad3b71bc4b4ce808629fb7002a846e278"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#ad3b71bc4b4ce808629fb7002a846e278">heap_next_va</a> = <a class="el" href="memory__layout_8h.html#a75b788f53a0d45523a0c9b1ab96c28a4">KERNEL_HEAP_BASE</a></td></tr>
+<tr class="memitem:ad3b71bc4b4ce808629fb7002a846e278" id="r_ad3b71bc4b4ce808629fb7002a846e278"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="heap_8c.html#ad3b71bc4b4ce808629fb7002a846e278">heap_next_va</a> = <a class="el" href="memory__layout_8h.html#a75b788f53a0d45523a0c9b1ab96c28a4">KERNEL_HEAP_BASE</a></td></tr>
 <tr class="separator:ad3b71bc4b4ce808629fb7002a846e278"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Kernel heap allocator implementation. </p>
-<p>First-fit allocator with block coalescing, backed by PMM pages. </p>
-</div><h2 class="groupheader">Function Documentation</h2>
-<a id="a22e8b9bfac2a832aee6c31062daba8e7" name="a22e8b9bfac2a832aee6c31062daba8e7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a22e8b9bfac2a832aee6c31062daba8e7">&#9670;&#160;</a></span>coalesce()</h2>
+<p>First-fit allocator with block coalescing. All the blocks are in a list ordered by address, the free ones are also in a second list. </p>
+</div><h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="aec39871e07452ac4bed17bb19de8a887" name="aec39871e07452ac4bed17bb19de8a887"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aec39871e07452ac4bed17bb19de8a887">&#9670;&#160;</a></span>HEAP_EXPAND_PAGES</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> HEAP_EXPAND_PAGES&#160;&#160;&#160;16</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Fewest pages added at once. </p>
+
+</div>
+</div>
+<a id="acef65a9f9237f2d586070930562813e9" name="acef65a9f9237f2d586070930562813e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acef65a9f9237f2d586070930562813e9">&#9670;&#160;</a></span>HEAP_MAX_ALLOC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> HEAP_MAX_ALLOC&#160;&#160;&#160;(1<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ULL</a> &lt;&lt; 30)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Largest allocation, so that the size fits in the header. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a07b36dbb171d6229a777c82ff72d9a46" name="a07b36dbb171d6229a777c82ff72d9a46"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a07b36dbb171d6229a777c82ff72d9a46">&#9670;&#160;</a></span>absorb_next()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -151,7 +211,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void coalesce </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> absorb_next </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *&#160;</td>
           <td class="paramname"><em>block</em></td><td>)</td>
@@ -165,17 +225,47 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Merge block with adjacent free blocks. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">block</td><td>Block to coalesce. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Add the block that follows <code>block</code> to it. </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="heap_8c_a22e8b9bfac2a832aee6c31062daba8e7_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="heap_8c_a07b36dbb171d6229a777c82ff72d9a46_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a2fb5592af3b4b1516acf785d047aae1b" name="a2fb5592af3b4b1516acf785d047aae1b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2fb5592af3b4b1516acf785d047aae1b">&#9670;&#160;</a></span>add_free()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> add_free </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *&#160;</td>
+          <td class="paramname"><em>block</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="heap_8c_a2fb5592af3b4b1516acf785d047aae1b_cgraph.svg" width="224" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="heap_8c_a2fb5592af3b4b1516acf785d047aae1b_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -190,7 +280,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> * find_free_block </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> * find_free_block </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
           <td class="paramname"><em>size</em></td><td>)</td>
@@ -203,19 +293,46 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Find first free block that fits requested size. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">size</td><td>Minimum size needed. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to block or NULL. </dd></dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="heap_8c_a80a00553c707307fbe9a99e6bd049c93_cgraph.svg" width="267" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="heap_8c_a80a00553c707307fbe9a99e6bd049c93_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a444ce2ebe88bbb90fa5b2cd7dfbcb830" name="a444ce2ebe88bbb90fa5b2cd7dfbcb830"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a444ce2ebe88bbb90fa5b2cd7dfbcb830">&#9670;&#160;</a></span>free_links()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="structfree__links__t.html">free_links_t</a> * free_links </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *&#160;</td>
+          <td class="paramname"><em>block</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="heap_8c_a444ce2ebe88bbb90fa5b2cd7dfbcb830_icgraph.svg" width="555" height="190"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -230,7 +347,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int heap_expand </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> heap_expand </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
           <td class="paramname"><em>pages</em></td><td>)</td>
@@ -244,18 +361,11 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Expand heap by allocating and mapping new physical pages. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">pages</td><td>Number of 4KB pages to add. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, negative on failure. </dd></dl>
+<p>Add <code>pages</code> pages to the heap, as one free block. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="heap_8c_a8985c8323224b4f211c0f852ac4cfb2c_cgraph.svg" width="100%" height="439"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="heap_8c_a8985c8323224b4f211c0f852ac4cfb2c_cgraph.svg" width="100%" height="438"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -272,18 +382,16 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void heap_init </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> heap_init </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Initialize the kernel heap allocator. </p>
-<p>Initialize the kernel heap.</p>
-<p>Expands the heap by the initial page count and sets up the first free block. </p>
+<p>Initialize the kernel heap. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -304,28 +412,20 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void kfree </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> kfree </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>ptr</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Free previously allocated memory. </p>
-<p>Free memory.</p>
-<p>Returns memory to the free list and attempts to coalesce with adjacent free blocks. Performs validation checks for double-free and corruption.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">ptr</td><td>Pointer previously returned by kmalloc/kzalloc, or NULL (ignored). </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Free memory. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="heap_8c_a069f85a5001d71bc44d8be6532a4e432_cgraph.svg" width="100%" height="440"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="heap_8c_a069f85a5001d71bc44d8be6532a4e432_cgraph.svg" width="546" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -342,7 +442,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void * kmalloc </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> * kmalloc </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
           <td class="paramname"><em>size</em></td><td>)</td>
@@ -351,12 +451,10 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Allocate memory from kernel heap. </p>
-<p>Allocate memory.</p>
-<p>Uses first-fit algorithm to find a suitable free block. If no block is large enough, expands the heap by allocating more physical pages. Blocks are automatically split if significantly larger than needed.</p>
+<p>Allocate memory. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">size</td><td>Number of bytes to allocate (automatically aligned to 16 bytes). </td></tr>
+    <tr><td class="paramname">size</td><td>Bytes to allocate. </td></tr>
   </table>
   </dd>
 </dl>
@@ -364,7 +462,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="heap_8c_ad228097e37d00d3d57eae3f5f44bc9eb_cgraph.svg" width="100%" height="494"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="heap_8c_ad228097e37d00d3d57eae3f5f44bc9eb_cgraph.svg" width="656" height="236"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -381,9 +479,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void * krealloc </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> * krealloc </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>ptr</em>, </td>
         </tr>
         <tr>
@@ -400,12 +498,10 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Reallocate memory to a new size. </p>
-<p>Reallocate memory.</p>
-<p>If ptr is NULL, equivalent to kmalloc(new_size). If new_size is 0, equivalent to kfree(ptr) and returns NULL. If current block is large enough, returns the same pointer. Otherwise, allocates new block, copies data, and frees old block.</p>
+<p>Reallocate memory. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">ptr</td><td>Pointer to previously allocated memory, or NULL. </td></tr>
+    <tr><td class="paramname">ptr</td><td>Existing pointer (or NULL). </td></tr>
     <tr><td class="paramname">new_size</td><td>New size in bytes. </td></tr>
   </table>
   </dd>
@@ -414,12 +510,12 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="heap_8c_a0b322937da07dbce348b90ac2952b1d4_cgraph.svg" width="578" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="heap_8c_a0b322937da07dbce348b90ac2952b1d4_cgraph.svg" width="100%" height="514"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="heap_8c_a0b322937da07dbce348b90ac2952b1d4_icgraph.svg" width="222" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="heap_8c_a0b322937da07dbce348b90ac2952b1d4_icgraph.svg" width="379" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -431,7 +527,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void * kzalloc </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> * kzalloc </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
           <td class="paramname"><em>size</em></td><td>)</td>
@@ -440,12 +536,10 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Allocate zeroed memory from kernel heap. </p>
-<p>Allocate zeroed memory.</p>
-<p>Same as <a class="el" href="heap_8h.html#ad228097e37d00d3d57eae3f5f44bc9eb" title="Allocate memory.">kmalloc()</a> but clears the allocated memory to zero.</p>
+<p>Allocate zeroed memory. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">size</td><td>Number of bytes to allocate. </td></tr>
+    <tr><td class="paramname">size</td><td>Bytes to allocate. </td></tr>
   </table>
   </dd>
 </dl>
@@ -453,12 +547,86 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="heap_8c_a4d46efddfad41d6c402283b85b3b15b6_cgraph.svg" width="559" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="heap_8c_a4d46efddfad41d6c402283b85b3b15b6_cgraph.svg" width="100%" height="439"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="heap_8c_a4d46efddfad41d6c402283b85b3b15b6_icgraph.svg" width="662" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="heap_8c_a4d46efddfad41d6c402283b85b3b15b6_icgraph.svg" width="100%" height="587"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a1bd465302cbb1c97c4e1799f66c8d3fa" name="a1bd465302cbb1c97c4e1799f66c8d3fa"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bd465302cbb1c97c4e1799f66c8d3fa">&#9670;&#160;</a></span>release()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> release </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *&#160;</td>
+          <td class="paramname"><em>block</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Free a block, merged with the free blocks around it. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="heap_8c_a1bd465302cbb1c97c4e1799f66c8d3fa_cgraph.svg" width="370" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="heap_8c_a1bd465302cbb1c97c4e1799f66c8d3fa_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ae0d89055f99521cfc89f534f2e7c7e7c" name="ae0d89055f99521cfc89f534f2e7c7e7c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae0d89055f99521cfc89f534f2e7c7e7c">&#9670;&#160;</a></span>remove_free()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> remove_free </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *&#160;</td>
+          <td class="paramname"><em>block</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="heap_8c_ae0d89055f99521cfc89f534f2e7c7e7c_cgraph.svg" width="251" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="heap_8c_ae0d89055f99521cfc89f534f2e7c7e7c_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -473,7 +641,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void split_block </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> split_block </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a> *&#160;</td>
           <td class="paramname"><em>block</em>, </td>
@@ -498,13 +666,11 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Split block if remaining space is sufficient. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">block</td><td>Block to split. </td></tr>
-    <tr><td class="paramname">size</td><td>Size for first part. </td></tr>
-  </table>
-  </dd>
-</dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="heap_8c_a15c68711db9e68012ef973207327d37e_cgraph.svg" width="364" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -514,6 +680,28 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <h2 class="groupheader">Variable Documentation</h2>
+<a id="af667b6b99e88544a665c5465806da99e" name="af667b6b99e88544a665c5465806da99e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af667b6b99e88544a665c5465806da99e">&#9670;&#160;</a></span>free_blocks</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a>* free_blocks = <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">NULL</a></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a1bc8fa39d89ffc5f683a34a35b1d7264" name="a1bc8fa39d89ffc5f683a34a35b1d7264"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1bc8fa39d89ffc5f683a34a35b1d7264">&#9670;&#160;</a></span>heap_end</h2>
 
@@ -524,7 +712,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a>* heap_end = NULL</td>
+          <td class="memname"><a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a>* heap_end = <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">NULL</a></td>
         </tr>
       </table>
   </td>
@@ -590,7 +778,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a>* heap_start = NULL</td>
+          <td class="memname"><a class="el" href="heap_8h.html#ac55bee70dc7f011b42c1e5532ffe9c51">heap_block_t</a>* heap_start = <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">NULL</a></td>
         </tr>
       </table>
   </td>

@@ -1,36 +1,40 @@
 <map id="sys_pipe2" name="sys_pipe2">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,116,92,142"/>
-<area shape="rect" id="Node000002" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="481,15,583,40"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="66,114,149,61,206,34,266,13,318,5,372,3,467,12,467,17,372,8,319,10,267,18,208,38,151,66,69,118"/>
-<area shape="rect" id="Node000003" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="483,116,581,142"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="92,126,469,126,469,132,92,132"/>
-<area shape="rect" id="Node000004" href="$sys__fs_8c.html#a1361807f14bd5e1589c54913d1a5cda5" title=" " alt="" coords="140,243,219,268"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="65,140,157,231,153,235,61,144"/>
-<area shape="poly" id="edge10_Node000004_Node000002" title=" " alt="" coords="179,242,185,204,199,151,224,96,243,71,265,51,288,37,313,26,367,14,420,11,467,14,467,19,420,16,367,19,315,31,291,41,268,55,247,75,229,99,204,153,190,205,184,243"/>
-<area shape="poly" id="edge11_Node000004_Node000003" title=" " alt="" coords="198,241,229,221,266,202,372,165,468,139,470,145,373,170,268,207,231,226,200,245"/>
-<area shape="rect" id="Node000005" href="$pipe_8c.html#adb0edb6e17dfb3d1b33d1bb0959cc573" title="Allocate a fresh pipe object with both ends open." alt="" coords="286,218,401,243"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="218,247,272,238,273,244,219,252"/>
-<area shape="rect" id="Node000009" href="$pipe_8c.html#a7d66e396964519ed6952f9c60577644f" title="Release the read end of a pipe." alt="" coords="469,295,595,320"/>
-<area shape="poly" id="edge6_Node000004_Node000009" title=" " alt="" coords="219,259,456,294,455,299,218,264"/>
-<area shape="rect" id="Node000011" href="$pipe_8c.html#ac2e75fc6920fc0eca44b783714aa1544" title="Release the write end of a pipe." alt="" coords="468,344,596,370"/>
-<area shape="poly" id="edge8_Node000004_Node000011" title=" " alt="" coords="189,267,219,312,241,335,268,353,316,369,366,375,416,374,461,369,461,374,416,379,366,380,314,374,266,358,238,339,214,315,185,270"/>
-<area shape="rect" id="Node000012" href="$vfs_8c.html#af1e90ca12131ca668303e7b23f903842" title="Install a new fd in the calling process pointing at OFT slot oft_idx." alt="" coords="289,66,398,91"/>
-<area shape="poly" id="edge12_Node000004_Node000012" title=" " alt="" coords="190,241,265,159,319,99,323,103,269,163,194,244"/>
-<area shape="rect" id="Node000013" href="$vfs_8c.html#a1978511048c4f6a6460e749b3f9e63bc" title="Allocate an OFT entry for one end of a pipe and set its kind." alt="" coords="274,420,413,446"/>
-<area shape="poly" id="edge15_Node000004_Node000013" title=" " alt="" coords="187,267,216,329,239,366,268,399,288,412,285,417,265,403,235,369,211,332,183,269"/>
-<area shape="rect" id="Node000015" href="$vfs_8c.html#a717a1fb6f59873ee3957f52bbb945bc7" title="Decrement the OFT refcount for slot idx." alt="" coords="283,319,404,344"/>
-<area shape="poly" id="edge17_Node000004_Node000015" title=" " alt="" coords="206,266,268,297,299,311,297,316,266,302,203,271"/>
-<area shape="rect" id="Node000016" href="$vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" title="Check if a memory range is entirely in user space." alt="" coords="267,470,420,495"/>
-<area shape="poly" id="edge20_Node000004_Node000016" title=" " alt="" coords="185,268,192,305,207,356,232,410,248,435,268,456,274,461,270,465,265,460,244,438,227,412,202,358,187,306,180,269"/>
-<area shape="rect" id="Node000006" href="$pipe_8c.html#ac9ccbd4c1701eb8aa9c65517dfa693c5" title="Find a free pipe slot, zero it, and mark both ends open." alt="" coords="488,218,576,243"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="401,228,474,228,474,233,401,233"/>
-<area shape="rect" id="Node000010" href="$proc_8c.html#ac88ca3415dfbf7f7ceac9528d43b4951" title="Wake p if it is blocked (set state to READY). Safe from IRQ." alt="" coords="644,320,735,346"/>
-<area shape="poly" id="edge7_Node000009_Node000010" title=" " alt="" coords="595,315,631,321,630,326,594,320"/>
-<area shape="poly" id="edge9_Node000011_Node000010" title=" " alt="" coords="596,344,630,339,631,344,597,350"/>
-<area shape="poly" id="edge13_Node000012_Node000002" title=" " alt="" coords="391,63,470,41,471,46,392,68"/>
-<area shape="poly" id="edge14_Node000012_Node000003" title=" " alt="" coords="392,88,471,110,470,115,391,94"/>
-<area shape="rect" id="Node000014" href="$vfs_8c.html#a7a6905322835d34f51e6b34bd87075da" title="Allocate and zero a free OFT slot; refcount is initialised to 1." alt="" coords="493,420,571,446"/>
-<area shape="poly" id="edge16_Node000013_Node000014" title=" " alt="" coords="413,430,480,430,480,436,413,436"/>
-<area shape="poly" id="edge18_Node000015_Node000009" title=" " alt="" coords="404,321,455,315,456,320,404,327"/>
-<area shape="poly" id="edge19_Node000015_Node000011" title=" " alt="" coords="404,337,455,344,454,349,404,342"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,251,92,276"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="655,49,758,75"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="56,249,84,206,131,148,192,88,228,62,266,41,312,22,354,10,391,4,428,3,503,12,598,27,659,42,658,47,597,33,503,17,427,8,392,9,355,15,314,27,268,46,230,66,196,92,135,151,89,209,60,252"/>
+<area shape="rect" id="Node000003" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="657,352,756,377"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="60,275,87,319,133,380,162,411,194,441,229,467,268,488,357,520,396,529,433,532,469,529,508,521,596,488,627,468,654,442,691,388,695,391,658,445,631,472,599,492,509,526,470,535,433,537,395,534,356,526,266,492,227,472,191,445,158,415,129,383,83,322,55,278"/>
+<area shape="rect" id="Node000004" href="$sys__fs_8c.html#a1361807f14bd5e1589c54913d1a5cda5" title=" " alt="" coords="140,251,219,276"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="92,261,126,261,126,266,92,266"/>
+<area shape="poly" id="edge10_Node000004_Node000002" title=" " alt="" coords="180,250,187,215,202,170,227,123,245,102,265,85,311,61,360,44,411,34,463,29,561,33,642,44,641,50,560,38,463,35,412,39,361,49,313,66,268,90,248,106,232,126,207,172,192,217,185,251"/>
+<area shape="poly" id="edge11_Node000004_Node000003" title=" " alt="" coords="206,274,267,298,369,322,472,340,644,358,643,363,472,345,368,327,266,303,204,279"/>
+<area shape="rect" id="Node000005" href="$pipe_8c.html#adb0edb6e17dfb3d1b33d1bb0959cc573" title="Allocate a fresh pipe object with both ends open." alt="" coords="287,100,401,125"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="184,249,213,194,236,162,265,135,273,129,276,134,268,139,240,166,217,197,188,252"/>
+<area shape="rect" id="Node000026" href="$pipe_8c.html#a91679a09e4a3fe0a9bc4eb5d3c1f9c24" title="Release the read end of a pipe." alt="" coords="471,276,596,301"/>
+<area shape="poly" id="edge6_Node000004_Node000026" title=" " alt="" coords="218,273,267,285,366,292,457,291,457,296,366,297,266,290,217,279"/>
+<area shape="rect" id="Node000044" href="$pipe_8c.html#a8f9deba8f5510c36623e8c756c5517f5" title="Release the write end of a pipe." alt="" coords="469,227,597,252"/>
+<area shape="poly" id="edge8_Node000004_Node000044" title=" " alt="" coords="215,248,266,235,365,228,456,230,455,236,365,234,267,241,216,253"/>
+<area shape="rect" id="Node000045" href="$user_8c.html#a361f38522cfac5d166f37be7bcfa38b0" title="Whether size bytes at ptr can be read and written." alt="" coords="267,403,421,428"/>
+<area shape="poly" id="edge12_Node000004_Node000045" title=" " alt="" coords="189,275,219,326,242,355,268,381,290,395,287,399,265,385,238,359,215,329,185,278"/>
+<area shape="rect" id="Node000080" href="$vfs_8c.html#af1e90ca12131ca668303e7b23f903842" title="Install a new fd pointing to an existing OFT slot." alt="" coords="289,149,399,175"/>
+<area shape="poly" id="edge14_Node000004_Node000080" title=" " alt="" coords="193,248,225,221,265,192,293,178,295,182,268,196,228,225,196,252"/>
+<area shape="rect" id="Node000082" href="$vfs_8c.html#a1978511048c4f6a6460e749b3f9e63bc" title="Allocate an OFT entry for one end of a pipe." alt="" coords="275,452,413,477"/>
+<area shape="poly" id="edge18_Node000004_Node000082" title=" " alt="" coords="186,275,194,308,210,352,235,399,250,420,268,439,274,443,271,447,265,443,246,423,230,402,205,354,189,310,181,277"/>
+<area shape="rect" id="Node000084" href="$vfs_8c.html#a717a1fb6f59873ee3957f52bbb945bc7" title="Decrement the refcount of OFT slot idx." alt="" coords="283,251,405,276"/>
+<area shape="poly" id="edge20_Node000004_Node000084" title=" " alt="" coords="219,261,269,261,269,266,219,266"/>
+<area shape="rect" id="Node000006" href="$heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" title="Allocate memory." alt="" coords="496,100,571,125"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="401,110,482,110,482,115,401,115"/>
+<area shape="rect" id="Node000027" href="$pipe_8c.html#a3f713f3b75c2019088bf3d961dfba35b" title=" " alt="" coords="645,252,768,277"/>
+<area shape="poly" id="edge7_Node000026_Node000027" title=" " alt="" coords="596,277,631,272,632,278,597,283"/>
+<area shape="poly" id="edge9_Node000044_Node000027" title=" " alt="" coords="598,246,632,251,631,256,597,251"/>
+<area shape="rect" id="Node000046" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="474,403,593,428"/>
+<area shape="poly" id="edge13_Node000045_Node000046" title=" " alt="" coords="422,413,460,413,460,418,422,418"/>
+<area shape="rect" id="Node000081" href="$vfs_8c.html#a241e95388a95469cc20514423a9b1102" title="Put an open file in the first free descriptor from min on." alt="" coords="473,149,593,175"/>
+<area shape="poly" id="edge15_Node000080_Node000081" title=" " alt="" coords="399,159,460,159,460,165,399,165"/>
+<area shape="poly" id="edge16_Node000081_Node000002" title=" " alt="" coords="569,147,596,134,639,108,677,81,680,85,642,112,599,139,572,152"/>
+<area shape="poly" id="edge17_Node000081_Node000003" title=" " alt="" coords="555,173,599,212,625,249,648,287,688,339,683,342,643,290,620,252,595,216,551,177"/>
+<area shape="rect" id="Node000083" href="$vfs_8c.html#a7a6905322835d34f51e6b34bd87075da" title="Allocate and zero a free OFT slot; refcount is initialised to 1." alt="" coords="495,452,572,477"/>
+<area shape="poly" id="edge19_Node000082_Node000083" title=" " alt="" coords="414,462,481,462,481,467,414,467"/>
+<area shape="poly" id="edge21_Node000084_Node000026" title=" " alt="" coords="405,269,457,276,456,281,405,274"/>
+<area shape="poly" id="edge22_Node000084_Node000044" title=" " alt="" coords="405,253,455,246,456,252,405,258"/>
 </map>

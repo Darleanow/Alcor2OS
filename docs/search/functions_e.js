@@ -1,10 +1,14 @@
 var searchData=
 [
-  ['oft_5falloc_0',['oft_alloc',['../vfs_8c.html#a7a6905322835d34f51e6b34bd87075da',1,'vfs.c']]],
-  ['operator_3d_1',['operator=',['../classfleed_1_1Ui.html#a8a42ed7e1e859476767bee959774696e',1,'fleed::Ui']]],
-  ['out_5fpend_5fpush_2',['out_pend_push',['../kbd__layout_8c.html#a021bcda8746ce32783a0c2cfa9774a50',1,'kbd_layout.c']]],
-  ['out_5fpend_5ftake_3',['out_pend_take',['../kbd__layout_8c.html#a8d5d5b0adb2ce783da6d8075494ceac0',1,'kbd_layout.c']]],
-  ['outb_4',['outb',['../io_8h.html#a6932901bf7ae9a3e81166b99b36b6ecf',1,'io.h']]],
-  ['outl_5',['outl',['../io_8h.html#afc646bf3a7c97a44d32ec4f9b4ab2984',1,'io.h']]],
-  ['outw_6',['outw',['../io_8h.html#ac7ad7ccd7e2309e1e53372e06d10606e',1,'io.h']]]
+  ['new_5fline_0',['new_line',['../tty_8c.html#a639697fb6749fcbed3c23c5c3cc71db1',1,'tty.c']]],
+  ['newline_1',['newLine',['../classfleed_1_1Buffer.html#aa207e852679680be20b612f9e1207013',1,'fleed::Buffer']]],
+  ['next_5fbyte_2',['next_byte',['../tty_8c.html#a78b9d964786d17ae02cd35c6a47e4161',1,'tty.c']]],
+  ['next_5fchar_3',['next_char',['../edit_8c.html#a4737edaed04b68f6b49392173600fdd7',1,'edit.c']]],
+  ['next_5fcomponent_4',['next_component',['../path_8c.html#a37203894c241b65a2cb9a559119c0ad6',1,'path.c']]],
+  ['next_5fdirty_5',['next_dirty',['../block__cache_8c.html#aad75a27c0feaa817e4b2654da9cb9f0c',1,'block_cache.c']]],
+  ['next_5fentry_6',['next_entry',['../vmm_8c.html#afcccd8df17b57d71aab22afbb16c06e3',1,'vmm.c']]],
+  ['next_5fsignal_7',['next_signal',['../signal_8c.html#a08789ee977693f2620184f9b78f4bd21',1,'signal.c']]],
+  ['notify_5fparent_8',['notify_parent',['../proc_8c.html#a22df067a93ae28d97a882acdbcb3afd8',1,'proc.c']]],
+  ['null_5fread_9',['null_read',['../dev__nodes_8c.html#ab422a50335508524e85ac427f4efdd58',1,'dev_nodes.c']]],
+  ['null_5fwrite_10',['null_write',['../dev__nodes_8c.html#ae3081e3ab9fbe98a2affe3c7b23f8d8c',1,'dev_nodes.c']]]
 ];

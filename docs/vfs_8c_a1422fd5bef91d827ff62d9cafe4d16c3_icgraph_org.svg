@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Overwrite the open flags for fd (used by fcntl F_SETFL).">
+<g id="a_Node000001"><a xlink:title="Change O_APPEND and O_NONBLOCK of fd, the others stay.">
 <polygon fill="#999999" stroke="#666666" points="176,-19 96,-19 96,0 176,0 176,-19"/>
 <text text-anchor="middle" x="136" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">vfs_set_flags</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="sys__fs_8c.html#a6223f2ac2734bd07fbc86a18d95bb9bf" target="_top" xlink:title="Perform a file&#45;control operation on fd.">
+<g id="a_Node000002"><a xlink:href="sys__fs_8c.html#a6223f2ac2734bd07fbc86a18d95bb9bf" target="_top" xlink:title="Read or change what is attached to the descriptor fd.">
 <polygon fill="white" stroke="#666666" points="60,-19 0,-19 0,0 60,0 60,-19"/>
 <text text-anchor="middle" x="30" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sys_fcntl</text>
 </a>

@@ -1,42 +1,38 @@
 <map id="proc_waitpid" name="proc_waitpid">
-<area shape="rect" id="Node000001" title="Wait for child process(es) to change state." alt="" coords="5,376,111,401"/>
-<area shape="rect" id="Node000002" href="$proc_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next ready process to run." alt="" coords="159,301,273,327"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,373,175,330,177,335,87,378"/>
-<area shape="rect" id="Node000028" href="$proc_8c.html#a9e1fe028dda8e66d56b65cec7ee5b1a6" title=" " alt="" coords="171,400,261,425"/>
-<area shape="poly" id="edge16_Node000001_Node000028" title=" " alt="" coords="111,394,158,401,157,406,111,399"/>
-<area shape="rect" id="Node000003" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI instruction)." alt="" coords="346,301,515,327"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="274,311,332,311,332,317,274,317"/>
-<area shape="rect" id="Node000004" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI instruction)." alt="" coords="588,5,755,31"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="224,299,262,248,289,217,320,188,388,136,446,101,507,73,587,40,606,32,608,37,589,44,509,77,448,106,391,140,323,192,293,220,266,251,228,303"/>
-<area shape="rect" id="Node000005" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free previously allocated memory." alt="" coords="403,400,459,425"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="246,324,391,392,389,397,243,329"/>
-<area shape="rect" id="Node000019" href="$proc_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a different process." alt="" coords="381,203,480,228"/>
-<area shape="poly" id="edge7_Node000002_Node000019" title=" " alt="" coords="243,299,388,231,391,236,246,304"/>
-<area shape="rect" id="Node000006" href="$heap_8c.html#a22e8b9bfac2a832aee6c31062daba8e7" title="Merge block with adjacent free blocks." alt="" coords="632,449,711,475"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="459,416,619,449,618,454,458,421"/>
-<area shape="rect" id="Node000007" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title="Write a null&#45;terminated string to the console." alt="" coords="617,400,726,425"/>
-<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="459,410,603,410,603,415,459,415"/>
-<area shape="poly" id="edge9_Node000019_Node000004" title=" " alt="" coords="445,201,488,161,538,108,551,89,559,72,569,56,586,40,595,34,598,39,590,44,573,59,564,75,556,92,542,112,492,164,449,204"/>
-<area shape="rect" id="Node000020" href="$proc_8c.html#a2b49e9b247efbece339a2f95a191ef64" title="Low&#45;level context switch function." alt="" coords="611,301,731,327"/>
-<area shape="poly" id="edge8_Node000019_Node000020" title=" " alt="" coords="458,226,517,255,589,286,613,295,611,300,587,291,515,260,455,230"/>
-<area shape="rect" id="Node000021" href="$cpu_8c.html#a18a6945bd70a07d34d7133848b6fb519" title="Get the current FS base MSR value." alt="" coords="606,351,737,376"/>
-<area shape="poly" id="edge10_Node000019_Node000021" title=" " alt="" coords="455,226,496,253,542,287,565,313,575,324,589,336,604,343,601,348,587,340,571,328,561,316,538,291,493,257,452,230"/>
-<area shape="rect" id="Node000022" href="$cpu_8c.html#a1c5d89ceee7d8c90e90526e6fec26e6f" title="Set the FS base MSR for thread&#45;local storage." alt="" coords="607,55,736,80"/>
-<area shape="poly" id="edge11_Node000019_Node000022" title=" " alt="" coords="443,200,502,147,542,116,587,89,602,82,604,87,589,94,545,120,505,151,446,204"/>
-<area shape="rect" id="Node000023" href="$proc_8c.html#a127e9c56565a94811cdd26384944c72b" title=" " alt="" coords="623,104,719,129"/>
-<area shape="poly" id="edge12_Node000019_Node000023" title=" " alt="" coords="455,200,514,170,587,138,609,131,611,136,589,143,516,175,457,205"/>
-<area shape="rect" id="Node000024" href="$proc_8c.html#a5c36746cbaf305d8d87e1b126e57b411" title=" " alt="" coords="631,153,712,179"/>
-<area shape="poly" id="edge13_Node000019_Node000024" title=" " alt="" coords="480,203,617,174,618,180,481,208"/>
-<area shape="rect" id="Node000025" href="$gdt_8c.html#af95c2c00bd26bfbb9016f228e3daaa26" title="Update the TSS ring&#45;0 stack pointer." alt="" coords="620,203,723,228"/>
-<area shape="poly" id="edge14_Node000019_Node000025" title=" " alt="" coords="480,213,606,213,606,218,480,218"/>
-<area shape="rect" id="Node000026" href="$vmm_8c.html#ab55265f7043436d4b146780d748143dd" title="Switch to a different page table." alt="" coords="619,252,724,277"/>
-<area shape="poly" id="edge15_Node000019_Node000026" title=" " alt="" coords="481,223,606,249,605,254,480,228"/>
-<area shape="poly" id="edge17_Node000028_Node000005" title=" " alt="" coords="261,410,388,410,388,415,261,415"/>
-<area shape="rect" id="Node000029" href="$vmm_8c.html#a8966edc063e975473a71b57a1b39c886" title="Destroy all user mappings in an address space." alt="" coords="321,500,540,525"/>
-<area shape="poly" id="edge18_Node000028_Node000029" title=" " alt="" coords="246,423,391,492,389,496,243,428"/>
-<area shape="rect" id="Node000030" href="$pmm_8c.html#a1748abf05ac6d0d75cca5c6152b9005e" title="Free a single physical page." alt="" coords="803,529,892,555"/>
-<area shape="poly" id="edge19_Node000029_Node000030" title=" " alt="" coords="540,518,789,535,789,541,540,523"/>
-<area shape="rect" id="Node000033" href="$vmm_8c.html#a3eadd86d1ef97e747a31e69e7f5f834f" title="Walk the user half (PML4 entries 0..255) of pml4_phys and free every leaf page plus every PT/PD/PDPT ..." alt="" coords="592,550,751,590"/>
-<area shape="poly" id="edge20_Node000029_Node000033" title=" " alt="" coords="485,523,579,545,578,550,484,528"/>
-<area shape="poly" id="edge21_Node000033_Node000030" title=" " alt="" coords="750,555,789,549,790,554,751,560"/>
+<area shape="rect" id="Node000001" title="Wait for any child or specific child process." alt="" coords="5,207,111,232"/>
+<area shape="rect" id="Node000002" href="$sched_8c.html#aa32a56df588e36a4e7c640d70ff71455" title="Like proc_sleep, but also returns &#45;ERESTART on a signal." alt="" coords="161,156,246,181"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,204,152,183,154,188,96,209"/>
+<area shape="rect" id="Node000042" href="$proc_8c.html#a9e1fe028dda8e66d56b65cec7ee5b1a6" title=" " alt="" coords="159,295,248,320"/>
+<area shape="poly" id="edge10_Node000001_Node000042" title=" " alt="" coords="82,230,171,285,168,290,79,235"/>
+<area shape="rect" id="Node000052" href="$proc_8c.html#ad8f9239d0aade7e0494289bc35399e45" title="Whether the argument pid of waitpid(2) means child." alt="" coords="162,207,245,232"/>
+<area shape="poly" id="edge19_Node000001_Node000052" title=" " alt="" coords="111,217,148,217,148,222,111,222"/>
+<area shape="rect" id="Node000003" href="$signal_8c.html#a850113b575729dc3f032e71bc1096020" title="Whether p must stop waiting for a signal. Drops ignored ones." alt="" coords="342,156,469,181"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="246,166,328,166,328,171,246,171"/>
+<area shape="rect" id="Node000008" href="$sched_8c.html#ad3b5a11d3481f67c37712f8c07c04dab" title=" " alt="" coords="365,80,445,105"/>
+<area shape="poly" id="edge5_Node000002_Node000008" title=" " alt="" coords="237,153,357,108,359,113,239,158"/>
+<area shape="rect" id="Node000004" href="$signal_8c.html#a08789ee977693f2620184f9b78f4bd21" title="Lowest pending signal that is not blocked, 0 if none." alt="" coords="571,156,669,181"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="469,166,558,166,558,171,469,171"/>
+<area shape="rect" id="Node000006" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="761,181,859,207"/>
+<area shape="poly" id="edge4_Node000004_Node000006" title=" " alt="" coords="669,172,747,183,747,188,669,178"/>
+<area shape="rect" id="Node000009" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI)." alt="" coords="725,56,895,81"/>
+<area shape="poly" id="edge6_Node000008_Node000009" title=" " alt="" coords="446,92,550,94,677,89,734,81,735,86,678,94,551,99,446,97"/>
+<area shape="rect" id="Node000010" href="$pit_8c.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes." alt="" coords="575,55,665,80"/>
+<area shape="poly" id="edge7_Node000008_Node000010" title=" " alt="" coords="445,85,561,71,562,77,446,91"/>
+<area shape="rect" id="Node000011" href="$sched_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run." alt="" coords="563,5,677,31"/>
+<area shape="poly" id="edge8_Node000008_Node000011" title=" " alt="" coords="442,77,569,33,571,38,444,82"/>
+<area shape="poly" id="edge9_Node000011_Node000009" title=" " alt="" coords="669,28,749,50,748,55,668,33"/>
+<area shape="rect" id="Node000014" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free memory." alt="" coords="377,344,433,369"/>
+<area shape="poly" id="edge11_Node000042_Node000014" title=" " alt="" coords="249,317,297,330,365,346,363,351,295,335,248,322"/>
+<area shape="rect" id="Node000043" href="$vmm_8c.html#a8966edc063e975473a71b57a1b39c886" title="Free an address space: user pages, tables and PML4." alt="" coords="296,295,515,320"/>
+<area shape="poly" id="edge12_Node000042_Node000043" title=" " alt="" coords="248,305,282,305,282,310,248,310"/>
+<area shape="rect" id="Node000044" href="$vmm_8c.html#adc131f125c0a181f2a1c14417bf6ffeb" title=" " alt="" coords="759,357,861,383"/>
+<area shape="poly" id="edge13_Node000043_Node000044" title=" " alt="" coords="481,318,516,330,531,340,540,351,549,360,564,368,609,379,657,383,745,378,745,384,657,388,609,384,562,372,546,364,536,354,527,344,513,335,479,323"/>
+<area shape="rect" id="Node000047" href="$vmm_8c.html#ae377f67c943efd38426a9809c0f7db8c" title="Free what the user part of a table maps, but not the table." alt="" coords="576,332,664,357"/>
+<area shape="poly" id="edge14_Node000043_Node000047" title=" " alt="" coords="479,317,563,332,562,337,479,323"/>
+<area shape="rect" id="Node000049" href="$pmm_8c.html#a1748abf05ac6d0d75cca5c6152b9005e" title="Give up a page. It is free once its last owner gives it up." alt="" coords="765,308,855,333"/>
+<area shape="poly" id="edge18_Node000043_Node000049" title=" " alt="" coords="515,293,595,290,678,293,753,305,752,310,677,298,595,295,515,298"/>
+<area shape="poly" id="edge15_Node000047_Node000044" title=" " alt="" coords="665,348,745,359,745,364,664,353"/>
+<area shape="poly" id="edge16_Node000047_Node000047" title=" " alt="" coords="589,333,582,324,586,314,599,308,620,305,646,309,657,318,654,322,644,314,620,311,600,313,589,317,587,323,593,330"/>
+<area shape="poly" id="edge17_Node000047_Node000049" title=" " alt="" coords="664,337,752,325,752,331,665,342"/>
+<area shape="poly" id="edge20_Node000052_Node000006" title=" " alt="" coords="245,215,747,194,747,199,245,220"/>
 </map>

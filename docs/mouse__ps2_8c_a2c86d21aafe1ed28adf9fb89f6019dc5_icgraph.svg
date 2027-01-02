@@ -45,19 +45,19 @@
 </a>
 </g>
 </g>
-<!-- Node6 -->
-<g id="Node000006" class="node">
-<title>Node6</title>
-<g id="a_Node000006"><a xlink:href="mouse__ps2_8c.html#a67fb73771a785ab88414bf6622c194c3" target="_top" xlink:title="Send a data byte to the controller (port 0x60).">
+<!-- Node7 -->
+<g id="Node000007" class="node">
+<title>Node7</title>
+<g id="a_Node000007"><a xlink:href="mouse__ps2_8c.html#a67fb73771a785ab88414bf6622c194c3" target="_top" xlink:title="Send a data byte to the controller (port 0x60).">
 <polygon fill="white" stroke="#666666" points="332,-19 241,-19 241,0 332,0 332,-19"/>
 <text text-anchor="middle" x="286.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">ps2_write_data</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node6 -->
-<g id="edge5_Node000001_Node000006" class="edge">
-<title>Node1&#45;&gt;Node6</title>
-<g id="a_edge5_Node000001_Node000006"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node7 -->
+<g id="edge5_Node000001_Node000007" class="edge">
+<title>Node1&#45;&gt;Node7</title>
+<g id="a_edge5_Node000001_Node000007"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M358.02,-18.63C349.19,-17.49 340.34,-16.34 332.04,-15.27"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="357.59,-22.11 367.95,-19.92 358.49,-15.16 357.59,-22.11"/>
 </a>
@@ -84,7 +84,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="mouse__ps2_8c.html#aae1fe78162e3f9185c9c26d7deffa668" target="_top" xlink:title="Enable the AUX port, configure IRQs/clocks, start data reporting.">
+<g id="a_Node000004"><a xlink:href="mouse__ps2_8c.html#aae1fe78162e3f9185c9c26d7deffa668" target="_top" xlink:title="Initialise the PS/2 mouse on the i8042 second port.">
 <polygon fill="#fff0f0" stroke="red" points="93,-38 0,-38 0,-19 93,-19 93,-38"/>
 <text text-anchor="middle" x="46.5" y="-26" font-family="Helvetica,sans-Serif" font-size="10.00">mouse_ps2_init</text>
 </a>
@@ -108,19 +108,19 @@
 </a>
 </g>
 </g>
-<!-- Node6&#45;&gt;Node3 -->
-<g id="edge6_Node000006_Node000003" class="edge">
-<title>Node6&#45;&gt;Node3</title>
-<g id="a_edge6_Node000006_Node000003"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node3 -->
+<g id="edge6_Node000007_Node000003" class="edge">
+<title>Node7&#45;&gt;Node3</title>
+<g id="a_edge6_Node000007_Node000003"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M230.75,-18.35C222.16,-19.74 213.45,-21.15 205.37,-22.46"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="231.43,-21.79 240.74,-16.74 230.31,-14.88 231.43,-21.79"/>
 </a>
 </g>
 </g>
-<!-- Node6&#45;&gt;Node4 -->
-<g id="edge7_Node000006_Node000004" class="edge">
-<title>Node6&#45;&gt;Node4</title>
-<g id="a_edge7_Node000006_Node000004"><a xlink:title=" ">
+<!-- Node7&#45;&gt;Node4 -->
+<g id="edge7_Node000007_Node000004" class="edge">
+<title>Node7&#45;&gt;Node4</title>
+<g id="a_edge7_Node000007_Node000004"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M230.53,-6.44C200.44,-5.53 162.56,-5.64 129,-9.5 112.83,-11.36 95.21,-15.23 80.51,-18.99"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="230.71,-9.95 240.82,-6.8 230.95,-2.95 230.71,-9.95"/>
 </a>

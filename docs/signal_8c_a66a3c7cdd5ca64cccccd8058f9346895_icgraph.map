@@ -1,0 +1,42 @@
+<map id="sig_bit" name="sig_bit">
+<area shape="rect" id="Node000001" title=" " alt="" coords="625,141,691,167"/>
+<area shape="rect" id="Node000002" href="$signal_8c.html#a1bf7dcec74fbb549ff48036688d47de2" title="Run a handler at the end of the syscall." alt="" coords="446,24,558,49"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="633,133,576,81,528,52,530,47,579,77,637,129"/>
+<area shape="rect" id="Node000004" href="$signal_8c.html#a08789ee977693f2620184f9b78f4bd21" title="Lowest pending signal that is not blocked, 0 if none." alt="" coords="453,92,551,117"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="611,142,542,120,544,115,613,137"/>
+<area shape="rect" id="Node000030" href="$signal_8c.html#a7074927000ae63eff0dbe4b580f4036e" title="Asynchronously deliver a signal to a process." alt="" coords="454,165,550,191"/>
+<area shape="poly" id="edge9_Node000001_Node000030" title=" " alt="" coords="612,164,551,173,550,168,611,158"/>
+<area shape="rect" id="Node000055" href="$signal_8c.html#a26bbdd2f368acfdd0dd38b8ae5e4f405" title="Examine and change the blocked signal mask." alt="" coords="427,215,577,240"/>
+<area shape="poly" id="edge21_Node000001_Node000055" title=" " alt="" coords="628,177,578,204,546,217,544,212,576,200,625,172"/>
+<area shape="rect" id="Node000003" href="$signal_8c.html#a7e0b77477f2eea338812adde5f60a1c7" title="Check for deliverable signals and set up signal frame if needed." alt="" coords="221,5,369,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="432,33,369,27,370,22,433,28"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="466,88,378,44,345,33,347,28,380,40,468,83"/>
+<area shape="rect" id="Node000005" href="$signal_8c.html#ad1eb7e875daeb8006ab7ee7f374149a5" title="The pending signal that kills p by default, 0 if none." alt="" coords="229,104,362,129"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="440,111,362,115,362,110,439,106"/>
+<area shape="rect" id="Node000007" href="$signal_8c.html#a850113b575729dc3f032e71bc1096020" title="Whether p must stop waiting for a signal. Drops ignored ones." alt="" coords="232,55,359,80"/>
+<area shape="poly" id="edge7_Node000004_Node000007" title=" " alt="" coords="439,96,358,81,359,76,440,91"/>
+<area shape="rect" id="Node000006" href="$sched_8c.html#a85e42547090547fe92f2337caed4cdf9" title="Before an interrupt returns to user code: run another process if one was woken or if the time is over..." alt="" coords="25,104,145,129"/>
+<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="215,119,145,119,145,114,215,114"/>
+<area shape="rect" id="Node000008" href="$sched_8c.html#aa32a56df588e36a4e7c640d70ff71455" title="Like proc_sleep, but also returns &#45;ERESTART on a signal." alt="" coords="42,55,127,80"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="218,70,128,70,128,65,218,65"/>
+<area shape="rect" id="Node000031" href="$proc_8c.html#a22df067a93ae28d97a882acdbcb3afd8" title="Wake a process that can be in waitpid." alt="" coords="241,327,349,352"/>
+<area shape="poly" id="edge10_Node000030_Node000031" title=" " alt="" coords="443,195,428,204,411,224,404,245,397,267,381,290,354,313,326,329,323,324,351,308,377,287,392,264,399,243,407,222,425,200,440,190"/>
+<area shape="rect" id="Node000037" href="$group_8c.html#aa22e3da99e1e9e37ab34f672214545cb" title="Deliver signum to every process, but not to the kernel threads." alt="" coords="212,203,379,228"/>
+<area shape="poly" id="edge12_Node000030_Node000037" title=" " alt="" coords="441,192,367,205,366,200,440,186"/>
+<area shape="rect" id="Node000043" href="$group_8c.html#aeac6d8dc8c5b075d5fea5a1d85ff5758" title="Deliver signum to a process group, 0 only checks that it exists." alt="" coords="225,252,365,277"/>
+<area shape="poly" id="edge15_Node000030_Node000043" title=" " alt="" coords="442,198,428,204,404,223,380,242,349,254,347,249,377,237,401,219,425,200,440,193"/>
+<area shape="rect" id="Node000052" href="$signal_8c.html#aefa1cd51b1b083b9e91d5d5ff345136d" title="Send a signal to a process or a thread, 0 only checks it exists." alt="" coords="249,153,341,179"/>
+<area shape="poly" id="edge18_Node000030_Node000052" title=" " alt="" coords="440,177,341,171,342,166,440,172"/>
+<area shape="rect" id="Node000032" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="43,351,126,376"/>
+<area shape="poly" id="edge11_Node000031_Node000032" title=" " alt="" coords="228,350,127,361,126,356,227,344"/>
+<area shape="rect" id="Node000038" href="$atlas__install_8c.html#aa893c0530d1ff8368c0154a908c544c3" title="Register a userspace glyph atlas; subsequent renders use Fira." alt="" coords="5,203,164,228"/>
+<area shape="poly" id="edge13_Node000037_Node000038" title=" " alt="" coords="198,218,164,218,164,213,198,213"/>
+<area shape="rect" id="Node000042" href="$signal_8c.html#a2b1fff3da4a8f4995959a08568516566" title="Send a signal to a process, a group or everyone." alt="" coords="49,252,120,277"/>
+<area shape="poly" id="edge14_Node000037_Node000042" title=" " alt="" coords="228,234,121,259,120,254,227,229"/>
+<area shape="poly" id="edge16_Node000043_Node000042" title=" " alt="" coords="212,267,120,267,120,262,212,262"/>
+<area shape="rect" id="Node000044" href="$tty_8c.html#ab1595e46369640a602d285cd4bc93a45" title="Queue one input byte. Called from the keyboard interrupt." alt="" coords="45,301,125,327"/>
+<area shape="poly" id="edge17_Node000043_Node000044" title=" " alt="" coords="228,283,126,307,124,302,227,278"/>
+<area shape="poly" id="edge19_Node000052_Node000042" title=" " alt="" coords="237,181,213,192,199,204,190,216,181,229,165,242,121,260,119,255,163,237,177,225,186,213,195,200,211,188,235,176"/>
+<area shape="rect" id="Node000053" href="$signal_8c.html#a09fcf106cfcfa439848f6966a4cafb98" title=" " alt="" coords="47,153,123,179"/>
+<area shape="poly" id="edge20_Node000052_Node000053" title=" " alt="" coords="235,169,123,169,123,163,235,163"/>
+</map>

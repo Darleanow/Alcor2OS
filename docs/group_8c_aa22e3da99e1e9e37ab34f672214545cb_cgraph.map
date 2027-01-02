@@ -1,0 +1,11 @@
+<map id="proc_signal_broadcast" name="proc_signal_broadcast">
+<area shape="rect" id="Node000001" title="Deliver signum to every process, but not to the kernel threads." alt="" coords="5,31,172,56"/>
+<area shape="rect" id="Node000002" href="$group_8c.html#a14fa25260602fb7fece5d4ba16b3b06a" title="Whether p is a process: not a thread, nor a part of the kernel." alt="" coords="223,5,313,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="172,29,209,24,209,29,173,34"/>
+<area shape="rect" id="Node000003" href="$signal_8c.html#a7074927000ae63eff0dbe4b580f4036e" title="Asynchronously deliver a signal to a process." alt="" coords="220,55,316,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="172,52,207,56,206,62,172,57"/>
+<area shape="rect" id="Node000004" href="$proc_8c.html#a83048efe1b9806dbf8041cf77680cae6" title="Get process by PID." alt="" coords="364,29,443,55"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="316,56,350,49,351,54,317,61"/>
+<area shape="rect" id="Node000005" href="$signal_8c.html#a66a3c7cdd5ca64cccccd8058f9346895" title=" " alt="" coords="371,79,436,104"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="317,73,358,81,357,86,316,78"/>
+</map>

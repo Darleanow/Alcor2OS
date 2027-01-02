@@ -1,0 +1,15 @@
+<map id="channel_reset" name="channel_reset">
+<area shape="rect" id="Node000001" title="Abort the command that did not finish." alt="" coords="407,55,520,80"/>
+<area shape="rect" id="Node000002" href="$ata_8c.html#a8b4d3c021710bacc1b78076d406b7f48" title="Wait for ATA command completion." alt="" coords="284,55,359,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="393,70,359,70,359,65,393,65"/>
+<area shape="rect" id="Node000003" href="$ata_8c.html#af5df8b58e0e16175a37f55bacaeacd00" title="DMA read/write through bounce buffer with retries." alt="" coords="127,5,236,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="271,52,217,33,219,28,273,47"/>
+<area shape="rect" id="Node000026" href="$ata_8c.html#a86b888e981bed8edbc644d872c9139a9" title="Read sectors using PIO." alt="" coords="142,55,221,80"/>
+<area shape="poly" id="edge4_Node000002_Node000026" title=" " alt="" coords="270,70,221,70,221,65,270,65"/>
+<area shape="rect" id="Node000027" href="$ata_8c.html#ad23c5f0ba707314019c13a32973d6c0d" title="Write sectors using PIO with cache flush." alt="" coords="140,104,223,129"/>
+<area shape="poly" id="edge6_Node000002_Node000027" title=" " alt="" coords="273,87,219,106,217,101,271,82"/>
+<area shape="rect" id="Node000004" href="$ata_8c.html#a107ba74042f83fcba548956f7e7a7fac" title="Move count sectors, with as many commands as needed." alt="" coords="5,55,79,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="133,38,80,57,78,52,131,33"/>
+<area shape="poly" id="edge5_Node000026_Node000004" title=" " alt="" coords="128,70,79,70,79,65,128,65"/>
+<area shape="poly" id="edge7_Node000027_Node000004" title=" " alt="" coords="131,102,78,83,80,78,133,97"/>
+</map>

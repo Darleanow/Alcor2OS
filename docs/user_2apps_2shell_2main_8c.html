@@ -81,12 +81,14 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Shell entry point: bring up ncurses input, atlas, termios snapshot, source <code>/home/</code>.vconf, then run the REPL forever (read a complete vega statement, hand it to <a class="el" href="vega_8h.html#a95d9a07c640e9123954c98285e304307">vega_run</a>, restart).  
+<p>Shell entry point: bring up ncurses input, atlas, termios snapshot, source <code>/home/</code>.vconf, then run the REPL forever (read a complete vega statement, hand it to <a class="el" href="vega_8h.html#ab3a7a367e5c8a1934ed5545a507ddd26">vega_run</a>, restart).  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="boxdraw_8h_source.html">boxdraw.h</a>&gt;</code><br />
 <code>#include &lt;curses.h&gt;</code><br />
+<code>#include &lt;fcntl.h&gt;</code><br />
 <code>#include &lt;<a class="el" href="atlas_8h_source.html">shell/atlas.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="shell_8h_source.html">shell/shell.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="signal_8h_source.html">signal.h</a>&gt;</code><br />
 <code>#include &lt;stddef.h&gt;</code><br />
 <code>#include &lt;stdint.h&gt;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
@@ -100,35 +102,35 @@ $(function() {
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for main.c:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2main_8c__incl.svg" width="100%" height="437"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2main_8c__incl.svg" width="100%" height="547"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a90c252ad65c8a0f36d84572ebeff7d89" id="r_a90c252ad65c8a0f36d84572ebeff7d89"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2main_8c.html#a90c252ad65c8a0f36d84572ebeff7d89">VEGA_VERSION</a>&#160;&#160;&#160;&quot;1.0.0&quot;</td></tr>
-<tr class="separator:a90c252ad65c8a0f36d84572ebeff7d89"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af8335ab1a59f29547cc647637a43399b" id="r_af8335ab1a59f29547cc647637a43399b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2main_8c.html#af8335ab1a59f29547cc647637a43399b">LINE_MAX_LEN</a>&#160;&#160;&#160;<a class="el" href="shell_8h.html#a1eb73c104b484cf18752169509cebfe2">MAX_CMD_LEN</a></td></tr>
+<tr class="memitem:af8335ab1a59f29547cc647637a43399b" id="r_af8335ab1a59f29547cc647637a43399b"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2main_8c.html#af8335ab1a59f29547cc647637a43399b">LINE_MAX_LEN</a>&#160;&#160;&#160;<a class="el" href="shell_8h.html#a1eb73c104b484cf18752169509cebfe2">MAX_CMD_LEN</a></td></tr>
 <tr class="separator:af8335ab1a59f29547cc647637a43399b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3d18df120b9385a0c189598a659c1c6c" id="r_a3d18df120b9385a0c189598a659c1c6c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2main_8c.html#a3d18df120b9385a0c189598a659c1c6c">BNR_H34</a></td></tr>
+<tr class="memitem:a3d18df120b9385a0c189598a659c1c6c" id="r_a3d18df120b9385a0c189598a659c1c6c"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2main_8c.html#a3d18df120b9385a0c189598a659c1c6c">BNR_H34</a></td></tr>
 <tr class="separator:a3d18df120b9385a0c189598a659c1c6c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a0ddf1224851353fc92bfbff6f499fa97" id="r_a0ddf1224851353fc92bfbff6f499fa97"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2main_8c.html#a0ddf1224851353fc92bfbff6f499fa97">main</a> (int argc, char *argv[])</td></tr>
+<tr class="memitem:a0ac9b322921ed31213444d8574eea4c3" id="r_a0ac9b322921ed31213444d8574eea4c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2main_8c.html#a0ac9b322921ed31213444d8574eea4c3">on_interrupt</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">signum</a>)</td></tr>
+<tr class="separator:a0ac9b322921ed31213444d8574eea4c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ddf1224851353fc92bfbff6f499fa97" id="r_a0ddf1224851353fc92bfbff6f499fa97"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2main_8c.html#a0ddf1224851353fc92bfbff6f499fa97">main</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> argc, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *argv[])</td></tr>
 <tr class="separator:a0ddf1224851353fc92bfbff6f499fa97"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a54c9d8be4b050b2596014d2b0c12a63d" id="r_a54c9d8be4b050b2596014d2b0c12a63d"><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2main_8c.html#a54c9d8be4b050b2596014d2b0c12a63d">shell_host</a></td></tr>
+<tr class="memitem:a54c9d8be4b050b2596014d2b0c12a63d" id="r_a54c9d8be4b050b2596014d2b0c12a63d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2main_8c.html#a54c9d8be4b050b2596014d2b0c12a63d">shell_host</a></td></tr>
 <tr class="separator:a54c9d8be4b050b2596014d2b0c12a63d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a770ebb192c899627bfec6a3b01e235bc" id="r_a770ebb192c899627bfec6a3b01e235bc"><td class="memItemLeft" align="right" valign="top">static struct termios&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2main_8c.html#a770ebb192c899627bfec6a3b01e235bc">s_raw_t</a></td></tr>
+<tr class="memitem:a770ebb192c899627bfec6a3b01e235bc" id="r_a770ebb192c899627bfec6a3b01e235bc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="tty_8c.html#a93be39b25281ae76190a41c78736e4fa">termios</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2main_8c.html#a770ebb192c899627bfec6a3b01e235bc">s_raw_t</a></td></tr>
 <tr class="separator:a770ebb192c899627bfec6a3b01e235bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae1e3954654b23ba421b0b3203a5ddb46" id="r_ae1e3954654b23ba421b0b3203a5ddb46"><td class="memItemLeft" align="right" valign="top">static struct termios&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2main_8c.html#ae1e3954654b23ba421b0b3203a5ddb46">s_cooked_t</a></td></tr>
+<tr class="memitem:ae1e3954654b23ba421b0b3203a5ddb46" id="r_ae1e3954654b23ba421b0b3203a5ddb46"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="tty_8c.html#a93be39b25281ae76190a41c78736e4fa">termios</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_2apps_2shell_2main_8c.html#ae1e3954654b23ba421b0b3203a5ddb46">s_cooked_t</a></td></tr>
 <tr class="separator:ae1e3954654b23ba421b0b3203a5ddb46"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Shell entry point: bring up ncurses input, atlas, termios snapshot, source <code>/home/</code>.vconf, then run the REPL forever (read a complete vega statement, hand it to <a class="el" href="vega_8h.html#a95d9a07c640e9123954c98285e304307">vega_run</a>, restart). </p>
-<p>The actual line editor lives in <code><a class="el" href="edit_8c.html" title="Single-line interactive editor: cursor motion, history navigation, tab completion display,...">platform/edit.c</a></code>, history in <code><a class="el" href="history_8c.html" title="Bounded history ring for the shell&#39;s line editor.">platform/history.c</a></code>, prompt rendering in <code><a class="el" href="prompt_8c.html" title="Shell prompt rendering: decorative header (cwd) and one-line input prompt with rounded box-drawing ac...">platform/prompt.c</a></code>, the brace/quote/heredoc-aware statement reader in <code><a class="el" href="apps_2shell_2platform_2parse_8c.html" title="Multi-line statement accumulator: brace/quote/heredoc-aware test for whether the buffer is a complete...">platform/parse.c</a></code>, and the config-file sourcing in <code><a class="el" href="vconf_8c.html" title="Source /home/.vconf (or any path) as a vega script on startup.">platform/vconf.c</a></code>. This file just sequences them. </p>
+<div class="textblock"><p>Shell entry point: bring up ncurses input, atlas, termios snapshot, source <code>/home/</code>.vconf, then run the REPL forever (read a complete vega statement, hand it to <a class="el" href="vega_8h.html#ab3a7a367e5c8a1934ed5545a507ddd26">vega_run</a>, restart). </p>
+<p>The actual line editor lives in <code><a class="el" href="edit_8c.html" title="Editor of the command line: cursor, history and completion.">platform/edit.c</a></code>, history in <code><a class="el" href="history_8c.html" title="Bounded history ring for the shell&#39;s line editor.">platform/history.c</a></code>, prompt rendering in <code><a class="el" href="prompt_8c.html" title="Shell prompt rendering: decorative header (cwd) and one-line input prompt with rounded box-drawing ac...">platform/prompt.c</a></code>, the brace/quote/heredoc-aware statement reader in <code><a class="el" href="statement_8c.html" title="Reads lines until they are a complete vega statement.">platform/statement.c</a></code>, and the config-file sourcing in <code><a class="el" href="vconf_8c.html" title="Runs the configuration script, without showing what it prints.">platform/vconf.c</a></code>. This file just sequences them. </p>
 </div><h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="a3d18df120b9385a0c189598a659c1c6c" name="a3d18df120b9385a0c189598a659c1c6c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a3d18df120b9385a0c189598a659c1c6c">&#9670;&#160;</a></span>BNR_H34</h2>
@@ -137,13 +139,14 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define BNR_H34</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> BNR_H34</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<b>Value:</b><div class="fragment"><div class="line">  <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> BD_H   \</div>
-<div class="line">      BD_H <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> BD_H    \</div>
-<div class="line">          BD_H <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a></div>
+<b>Value:</b><div class="fragment"><div class="line">  <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">BD_H   \</a></div>
+<div class="line"><a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">      BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">BD_H    \</a></div>
+<div class="line"><a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">          BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a> <a class="code hl_define" href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a></div>
+<div class="ttc" id="ablock__cache_8c_html_a07b25f8e81c55781f782985b6b5ed802"><div class="ttname"><a href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">BLOCK_SECTORS</a></div><div class="ttdeci">#define BLOCK_SECTORS</div><div class="ttdef"><b>Definition</b> block_cache.c:21</div></div>
 <div class="ttc" id="aboxdraw_8h_html_ab921a682b2624fe87998ba37c07cf52c"><div class="ttname"><a href="boxdraw_8h.html#ab921a682b2624fe87998ba37c07cf52c">BD_H</a></div><div class="ttdeci">#define BD_H</div><div class="ttdef"><b>Definition</b> boxdraw.h:11</div></div>
 </div><!-- fragment -->
 </div>
@@ -155,21 +158,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define LINE_MAX_LEN&#160;&#160;&#160;<a class="el" href="shell_8h.html#a1eb73c104b484cf18752169509cebfe2">MAX_CMD_LEN</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a90c252ad65c8a0f36d84572ebeff7d89" name="a90c252ad65c8a0f36d84572ebeff7d89"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a90c252ad65c8a0f36d84572ebeff7d89">&#9670;&#160;</a></span>VEGA_VERSION</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define VEGA_VERSION&#160;&#160;&#160;&quot;1.0.0&quot;</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> LINE_MAX_LEN&#160;&#160;&#160;<a class="el" href="shell_8h.html#a1eb73c104b484cf18752169509cebfe2">MAX_CMD_LEN</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -184,15 +173,15 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int main </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> main </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>argc</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>argv</em>[]&#160;</td>
         </tr>
         <tr>
@@ -210,6 +199,42 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
+<a id="a0ac9b322921ed31213444d8574eea4c3" name="a0ac9b322921ed31213444d8574eea4c3"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0ac9b322921ed31213444d8574eea4c3">&#9670;&#160;</a></span>on_interrupt()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> on_interrupt </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>signum</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2main_8c_a0ac9b322921ed31213444d8574eea4c3_cgraph.svg" width="278" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="user_2apps_2shell_2main_8c_a0ac9b322921ed31213444d8574eea4c3_icgraph.svg" width="215" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <h2 class="groupheader">Variable Documentation</h2>
 <a id="ae1e3954654b23ba421b0b3203a5ddb46" name="ae1e3954654b23ba421b0b3203a5ddb46"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae1e3954654b23ba421b0b3203a5ddb46">&#9670;&#160;</a></span>s_cooked_t</h2>
@@ -221,7 +246,7 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">struct termios s_cooked_t</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="tty_8c.html#a93be39b25281ae76190a41c78736e4fa">termios</a> s_cooked_t</td>
         </tr>
       </table>
   </td>
@@ -243,7 +268,7 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">struct termios s_raw_t</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="tty_8c.html#a93be39b25281ae76190a41c78736e4fa">termios</a> s_raw_t</td>
         </tr>
       </table>
   </td>
@@ -265,7 +290,7 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> shell_host</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> shell_host</td>
         </tr>
       </table>
   </td>
@@ -278,8 +303,8 @@ Here is the call graph for this function:</div>
 <div class="line">    .is_builtin  = <a class="code hl_function" href="shell_8h.html#a5b73f750ec71785dbb59ed54f6532e8c">sh_is_builtin</a>,</div>
 <div class="line">    .run_builtin = <a class="code hl_function" href="shell_8h.html#ab1947aa01143b8cc05b36952bfacbac4">sh_run_builtin</a>,</div>
 <div class="line">}</div>
-<div class="ttc" id="ashell_8h_html_a5b73f750ec71785dbb59ed54f6532e8c"><div class="ttname"><a href="shell_8h.html#a5b73f750ec71785dbb59ed54f6532e8c">sh_is_builtin</a></div><div class="ttdeci">bool sh_is_builtin(const char *name)</div><div class="ttdoc">Check whether name is a shell builtin command.</div><div class="ttdef"><b>Definition</b> builtins.c:64</div></div>
-<div class="ttc" id="ashell_8h_html_ab1947aa01143b8cc05b36952bfacbac4"><div class="ttname"><a href="shell_8h.html#ab1947aa01143b8cc05b36952bfacbac4">sh_run_builtin</a></div><div class="ttdeci">int sh_run_builtin(int argc, char *const argv[])</div><div class="ttdoc">Execute a shell builtin.</div><div class="ttdef"><b>Definition</b> builtins.c:91</div></div>
+<div class="ttc" id="ashell_8h_html_a5b73f750ec71785dbb59ed54f6532e8c"><div class="ttname"><a href="shell_8h.html#a5b73f750ec71785dbb59ed54f6532e8c">sh_is_builtin</a></div><div class="ttdeci">bool sh_is_builtin(const char *name)</div><div class="ttdoc">Check whether name is a shell builtin command.</div><div class="ttdef"><b>Definition</b> builtins.c:59</div></div>
+<div class="ttc" id="ashell_8h_html_ab1947aa01143b8cc05b36952bfacbac4"><div class="ttname"><a href="shell_8h.html#ab1947aa01143b8cc05b36952bfacbac4">sh_run_builtin</a></div><div class="ttdeci">int sh_run_builtin(int argc, char *const argv[])</div><div class="ttdoc">Execute a shell builtin.</div><div class="ttdef"><b>Definition</b> builtins.c:73</div></div>
 </div><!-- fragment -->
 </div>
 </div>

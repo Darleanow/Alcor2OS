@@ -1,4 +1,4 @@
 var searchData=
 [
-  ['ops_2ec_0',['ops.c',['../ops_8c.html',1,'']]]
+  ['ncurses_2ddemo_2ec_0',['ncurses-demo.c',['../ncurses-demo_8c.html',1,'']]]
 ];

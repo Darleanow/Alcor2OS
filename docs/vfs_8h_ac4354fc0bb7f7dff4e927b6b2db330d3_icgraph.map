@@ -1,7 +1,13 @@
 <map id="vfs_mount" name="vfs_mount">
-<area shape="rect" id="Node000001" title="Mount source at target using the named filesystem driver." alt="" coords="180,31,271,56"/>
-<area shape="rect" id="Node000002" href="$src_2kernel_2main_8c.html#a4cf57e75983bd297b300249f1e299c40" title="Classify boot modules into initfs entries (the /init overlay) and the shell module (PID 1)...." alt="" coords="5,5,132,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="166,37,132,31,133,26,167,31"/>
-<area shape="rect" id="Node000003" href="$src_2kernel_2main_8c.html#a5e52bd125ec22329ebd5250747daf2cc" title=" " alt="" coords="19,55,118,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="167,55,119,62,118,57,166,50"/>
+<area shape="rect" id="Node000001" title="Mount source at target using the named filesystem driver." alt="" coords="421,55,512,80"/>
+<area shape="rect" id="Node000002" href="$src_2kernel_2main_8c.html#a15b14deb7be56d4cb2b1a2b90298bccc" title="Put the programs that Limine loaded from /boot/bin on /init." alt="" coords="116,5,228,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="407,58,373,51,228,28,229,23,374,46,408,53"/>
+<area shape="rect" id="Node000004" href="$src_2kernel_2main_8c.html#a5e52bd125ec22329ebd5250747daf2cc" title=" " alt="" coords="123,55,221,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="407,70,222,70,222,65,407,65"/>
+<area shape="rect" id="Node000005" href="$src_2kernel_2main_8c.html#aa1432a07dce7a4e94fc45be994def843" title="Mount the disk on /, or the programs of the ISO without one." alt="" coords="276,105,373,131"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="418,87,362,108,360,103,416,82"/>
+<area shape="rect" id="Node000003" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="5,31,68,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="103,34,69,40,68,35,102,28"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="109,59,68,51,69,46,109,54"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="272,103,210,83,212,78,274,98"/>
 </map>

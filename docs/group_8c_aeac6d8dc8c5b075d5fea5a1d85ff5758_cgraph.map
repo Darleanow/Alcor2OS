@@ -1,0 +1,11 @@
+<map id="proc_signal_group" name="proc_signal_group">
+<area shape="rect" id="Node000001" title="Deliver signum to a process group, 0 only checks that it exists." alt="" coords="5,31,145,56"/>
+<area shape="rect" id="Node000002" href="$group_8c.html#a14fa25260602fb7fece5d4ba16b3b06a" title="Whether p is a process: not a thread, nor a part of the kernel." alt="" coords="196,5,287,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="145,30,182,24,183,30,146,35"/>
+<area shape="rect" id="Node000003" href="$signal_8c.html#a7074927000ae63eff0dbe4b580f4036e" title="Asynchronously deliver a signal to a process." alt="" coords="193,55,289,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="146,51,180,56,179,61,145,56"/>
+<area shape="rect" id="Node000004" href="$proc_8c.html#a83048efe1b9806dbf8041cf77680cae6" title="Get process by PID." alt="" coords="337,29,416,55"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="289,56,323,49,324,54,290,61"/>
+<area shape="rect" id="Node000005" href="$signal_8c.html#a66a3c7cdd5ca64cccccd8058f9346895" title=" " alt="" coords="344,79,409,104"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="290,73,331,81,330,86,289,78"/>
+</map>

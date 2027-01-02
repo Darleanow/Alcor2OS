@@ -1,24 +1,32 @@
 <map id="reap_child" name="reap_child">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,80,95,105"/>
-<area shape="rect" id="Node000002" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free previously allocated memory." alt="" coords="224,55,280,80"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="95,84,210,70,210,75,95,90"/>
-<area shape="rect" id="Node000016" href="$vmm_8c.html#a8966edc063e975473a71b57a1b39c886" title="Destroy all user mappings in an address space." alt="" coords="143,105,361,131"/>
-<area shape="poly" id="edge5_Node000001_Node000016" title=" " alt="" coords="95,96,138,101,137,106,95,101"/>
-<area shape="rect" id="Node000003" href="$heap_8c.html#a22e8b9bfac2a832aee6c31062daba8e7" title="Merge block with adjacent free blocks." alt="" coords="449,5,528,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="280,59,435,26,436,31,281,64"/>
-<area shape="rect" id="Node000004" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title="Write a null&#45;terminated string to the console." alt="" coords="434,55,543,80"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="280,65,420,65,420,70,280,70"/>
-<area shape="rect" id="Node000005" href="$console_8c.html#ac156aa97dae8b45e5aea8f6534d38946" title="Write a single character to the console." alt="" coords="616,55,744,80"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="544,65,603,65,603,70,544,70"/>
-<area shape="rect" id="Node000017" href="$pmm_8c.html#a1748abf05ac6d0d75cca5c6152b9005e" title="Free a single physical page." alt="" coords="635,109,725,135"/>
-<area shape="poly" id="edge6_Node000016_Node000017" title=" " alt="" coords="362,116,621,119,621,124,362,122"/>
-<area shape="rect" id="Node000020" href="$vmm_8c.html#a3eadd86d1ef97e747a31e69e7f5f834f" title="Walk the user half (PML4 entries 0..255) of pml4_phys and free every leaf page plus every PT/PD/PDPT ..." alt="" coords="409,155,568,195"/>
-<area shape="poly" id="edge9_Node000016_Node000020" title=" " alt="" coords="306,128,397,150,396,156,305,133"/>
-<area shape="rect" id="Node000018" href="$pmm_8c.html#a78d3f361acde9530698abc462b604bd1" title="Mark page as free in bitmap." alt="" coords="792,85,899,111"/>
-<area shape="poly" id="edge7_Node000017_Node000018" title=" " alt="" coords="725,113,778,105,779,110,725,118"/>
-<area shape="rect" id="Node000019" href="$pmm_8c.html#a4f500963d3ac59e31b3e3cae70359e3a" title="Test if page is allocated." alt="" coords="795,135,895,160"/>
-<area shape="poly" id="edge8_Node000017_Node000019" title=" " alt="" coords="725,126,782,135,781,140,725,131"/>
-<area shape="poly" id="edge11_Node000020_Node000017" title=" " alt="" coords="560,153,621,135,623,141,562,158"/>
-<area shape="rect" id="Node000021" href="$vmm_8h.html#acfde1af0ea5a7f8a4a36bf179efeeab8" title="Convert physical address to virtual (HHDM)." alt="" coords="629,163,731,188"/>
-<area shape="poly" id="edge10_Node000020_Node000021" title=" " alt="" coords="568,173,615,173,615,178,568,178"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,177,95,203"/>
+<area shape="rect" id="Node000002" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free memory." alt="" coords="224,104,280,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,175,210,129,212,134,87,180"/>
+<area shape="rect" id="Node000018" href="$vmm_8c.html#a8966edc063e975473a71b57a1b39c886" title="Free an address space: user pages, tables and PML4." alt="" coords="143,213,361,239"/>
+<area shape="poly" id="edge8_Node000001_Node000018" title=" " alt="" coords="96,195,168,208,167,214,95,201"/>
+<area shape="rect" id="Node000003" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title=" " alt="" coords="409,31,519,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="279,105,413,58,414,63,281,110"/>
+<area shape="rect" id="Node000013" href="$heap_8c.html#a1bd465302cbb1c97c4e1799f66c8d3fa" title="Free a block, merged with the free blocks around it." alt="" coords="429,104,499,129"/>
+<area shape="poly" id="edge4_Node000002_Node000013" title=" " alt="" coords="280,114,415,114,415,119,280,119"/>
+<area shape="rect" id="Node000004" href="$console_8c.html#ac156aa97dae8b45e5aea8f6534d38946" title="Write a character: Latin&#45;1, or one of &#160;&#160;\r \t ." alt="" coords="567,5,695,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="519,32,553,27,553,32,519,38"/>
+<area shape="rect" id="Node000014" href="$heap_8c.html#a07b36dbb171d6229a777c82ff72d9a46" title="Add the block that follows block to it." alt="" coords="579,55,682,80"/>
+<area shape="poly" id="edge5_Node000013_Node000014" title=" " alt="" coords="499,104,573,81,575,87,500,109"/>
+<area shape="rect" id="Node000015" href="$heap_8c.html#a2fb5592af3b4b1516acf785d047aae1b" title=" " alt="" coords="591,104,670,129"/>
+<area shape="poly" id="edge6_Node000013_Node000015" title=" " alt="" coords="500,114,577,114,577,119,500,119"/>
+<area shape="rect" id="Node000017" href="$heap_8c.html#ae0d89055f99521cfc89f534f2e7c7e7c" title=" " alt="" coords="578,153,683,179"/>
+<area shape="poly" id="edge7_Node000013_Node000017" title=" " alt="" coords="500,124,575,147,573,152,499,130"/>
+<area shape="rect" id="Node000019" href="$vmm_8c.html#adc131f125c0a181f2a1c14417bf6ffeb" title=" " alt="" coords="579,203,682,228"/>
+<area shape="poly" id="edge9_Node000018_Node000019" title=" " alt="" coords="361,214,409,211,519,211,565,212,565,217,519,217,409,217,362,219"/>
+<area shape="rect" id="Node000022" href="$vmm_8c.html#ae377f67c943efd38426a9809c0f7db8c" title="Free what the user part of a table maps, but not the table." alt="" coords="420,251,508,276"/>
+<area shape="poly" id="edge11_Node000018_Node000022" title=" " alt="" coords="325,236,407,251,406,256,324,241"/>
+<area shape="rect" id="Node000024" href="$pmm_8c.html#a1748abf05ac6d0d75cca5c6152b9005e" title="Give up a page. It is free once its last owner gives it up." alt="" coords="586,301,675,327"/>
+<area shape="poly" id="edge16_Node000018_Node000024" title=" " alt="" coords="280,236,339,262,410,286,494,302,572,309,572,314,494,307,409,291,337,267,278,241"/>
+<area shape="rect" id="Node000020" href="$vmm_8h.html#acfde1af0ea5a7f8a4a36bf179efeeab8" title="Convert physical address to virtual (HHDM)." alt="" coords="743,203,845,228"/>
+<area shape="poly" id="edge10_Node000019_Node000020" title=" " alt="" coords="682,213,729,213,729,218,682,218"/>
+<area shape="poly" id="edge12_Node000022_Node000019" title=" " alt="" coords="508,248,572,229,574,234,509,253"/>
+<area shape="poly" id="edge13_Node000022_Node000022" title=" " alt="" coords="436,252,430,242,434,233,445,226,464,224,487,227,496,236,493,240,484,232,464,229,447,231,438,236,436,242,441,249"/>
+<area shape="rect" id="Node000023" href="$vmm_8c.html#a7a672bb6431d2f6b06969ec03fa97d7e" title=" " alt="" coords="583,252,678,277"/>
+<area shape="poly" id="edge14_Node000022_Node000023" title=" " alt="" coords="508,261,569,262,569,267,508,266"/>
+<area shape="poly" id="edge15_Node000022_Node000024" title=" " alt="" coords="508,274,575,295,574,300,506,279"/>
 </map>

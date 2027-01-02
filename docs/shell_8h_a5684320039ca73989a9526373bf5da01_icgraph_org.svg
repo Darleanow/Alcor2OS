@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Clear the terminal screen with an ANSI erase&#45;display sequence.">
+<g id="a_Node000001"><a xlink:title="Clear the terminal and move the cursor to the top left.">
 <polygon fill="#999999" stroke="#666666" points="331,-37 274,-37 274,-18 331,-18 331,-37"/>
 <text text-anchor="middle" x="302.5" y="-25" font-family="Helvetica,sans-Serif" font-size="10.00">sh_clear</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="apps_2shell_2platform_2parse_8c.html#a0107f87d69a64a4bf1e2b32eb36a24ca" target="_top" xlink:title="Read input lines into buf until they form a complete statement.">
+<g id="a_Node000002"><a xlink:href="statement_8c.html#a0107f87d69a64a4bf1e2b32eb36a24ca" target="_top" xlink:title="Read input lines into buf until they form a complete statement.">
 <polygon fill="white" stroke="#666666" points="238,-56 77,-56 77,-37 238,-37 238,-56"/>
 <text text-anchor="middle" x="157.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">sh_read_complete_statement</text>
 </a>

@@ -1,0 +1,7 @@
+<map id="proc_vfork_wake_parent" name="proc_vfork_wake_parent">
+<area shape="rect" id="Node000001" title="Resume the parent that vfork holds until child lets it go." alt="" coords="5,31,187,56"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html#a83048efe1b9806dbf8041cf77680cae6" title="Get process by PID." alt="" coords="249,5,327,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="187,29,234,22,235,28,187,34"/>
+<area shape="rect" id="Node000003" href="$sched_8c.html#a26d1a4bc7237cf451b99db084047f695" title="Wake every process that sleeps on channel. Safe from IRQ." alt="" coords="235,55,341,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="187,52,221,56,221,62,187,57"/>
+</map>

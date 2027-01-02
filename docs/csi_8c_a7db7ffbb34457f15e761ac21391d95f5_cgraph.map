@@ -1,17 +1,20 @@
 <map id="csi_repeat" name="csi_repeat">
-<area shape="rect" id="Node000001" title="CSI b (REP) — repeat the last emitted codepoint Pn times." alt="" coords="5,31,95,56"/>
-<area shape="rect" id="Node000002" href="$csi_8c.html#a37411d42e9b1d6fea496d0d50b99507d" title="Convenience for cursor&#45;movement sequences: parse first param, default to 1 when missing or zero." alt="" coords="160,5,257,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,34,146,25,147,31,95,39"/>
-<area shape="rect" id="Node000004" href="$flush_8c.html#a44a71e48febb7915140c21fe215037ec" title="Emit one codepoint at the cell cursor and advance, wrapping or scrolling as needed." alt="" coords="143,55,275,80"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="95,47,130,53,129,58,94,53"/>
-<area shape="rect" id="Node000003" href="$csi_8c.html#a12726087c8c2716aab2cf78cff0f2a79" title="Parse up to maxn decimal parameters from esc_buf into pv." alt="" coords="336,5,432,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="258,15,322,15,322,21,258,21"/>
-<area shape="rect" id="Node000005" href="$flush_8c.html#acbd1d56bd93968c876236a4f9db5bcc2" title="Commit cp with the live SGR state into c and either mark dirty (batch mode) or blit immediately." alt="" coords="323,55,445,80"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="275,65,309,65,309,70,275,70"/>
-<area shape="rect" id="Node000028" href="$flush_8c.html#a29200e8da98ef3a5bb44b516480c7ee7" title="Wrap the cursor to the next line, scrolling the grid when at the bottom." alt="" coords="333,104,435,129"/>
-<area shape="poly" id="edge6_Node000004_Node000028" title=" " alt="" coords="255,77,325,98,324,103,254,83"/>
-<area shape="rect" id="Node000006" href="$cell_8c.html#a7d59eeeb30ee24818187cc25c9b4ea85" title="Render the cell at the live grid position (col, row)." alt="" coords="501,55,574,80"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="446,65,487,65,487,70,446,70"/>
-<area shape="rect" id="Node000029" href="$scrollback_8c.html#a20a43904baf76078b5399667db4f67d3" title="Move the top row off the grid into the scrollback ring and shift every remaining row up...." alt="" coords="493,104,581,129"/>
-<area shape="poly" id="edge7_Node000028_Node000029" title=" " alt="" coords="435,114,479,114,479,119,435,119"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,32,95,57"/>
+<area shape="rect" id="Node000002" href="$csi_8c.html#a37411d42e9b1d6fea496d0d50b99507d" title="First parameter of a sequence, 1 when missing or zero." alt="" coords="160,7,257,32"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,35,146,27,147,32,95,40"/>
+<area shape="rect" id="Node000004" href="$grid_8c.html#a44a71e48febb7915140c21fe215037ec" title="Write a character at the cursor and advance, with wrapping." alt="" coords="143,56,275,81"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="95,49,130,54,129,59,94,54"/>
+<area shape="rect" id="Node000003" href="$csi_8c.html#a12726087c8c2716aab2cf78cff0f2a79" title="Read the numbers of esc_buf. An empty one is 0, as in xterm." alt="" coords="323,5,419,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="257,16,309,16,309,21,257,22"/>
+<area shape="rect" id="Node000005" href="$src_2kernel_2drivers_2fb__console_2internal_8h.html#aa9821065fc7a59bd910ef78881617ecf" title="Cell of the screen. Negative rows are in the history. The cells of a row follow each other." alt="" coords="751,107,816,132"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="275,64,468,67,586,75,703,91,738,100,737,106,702,97,585,81,467,72,275,69"/>
+<area shape="rect" id="Node000006" href="$grid_8c.html#a96c4b4604c4d42139c96b05f33e92e28" title="Move the cursor down, or scroll its region when it is at the end." alt="" coords="329,107,412,132"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="251,79,317,100,315,105,249,84"/>
+<area shape="rect" id="Node000007" href="$grid_8c.html#a263da9baf21b5fac1921389df64e739e" title="Blank the cells from (x0, y0) to (x1, y1), both included, with the current background...." alt="" coords="612,107,703,132"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="412,117,598,117,598,122,412,122"/>
+<area shape="rect" id="Node000009" href="$grid_8c.html#a7b1c18eebe42fae090763c5cccf5718f" title="Move rows top to bot by n, down when positive, and blank the ones it uncovers. The rows that leave th..." alt="" coords="467,157,564,183"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="409,130,466,150,465,155,407,135"/>
+<area shape="poly" id="edge7_Node000007_Node000005" title=" " alt="" coords="703,117,737,117,737,122,703,122"/>
+<area shape="poly" id="edge9_Node000009_Node000005" title=" " alt="" coords="564,163,630,155,702,142,737,132,738,138,703,147,630,160,564,168"/>
+<area shape="poly" id="edge10_Node000009_Node000007" title=" " alt="" coords="551,155,607,134,609,139,553,160"/>
 </map>

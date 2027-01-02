@@ -1,0 +1,33 @@
+<map id="pipe_write_obj" name="pipe_write_obj">
+<area shape="rect" id="Node000001" title="Write up to count bytes to the pipe&#39;s write end." alt="" coords="5,107,123,132"/>
+<area shape="rect" id="Node000002" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="183,8,270,33"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,104,119,75,169,42,179,37,182,42,172,47,122,79,83,109"/>
+<area shape="rect" id="Node000003" href="$pipe_8c.html#a194e7e916e78900b67d4f73683313478" title=" " alt="" coords="171,57,283,83"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="106,104,170,84,171,89,107,109"/>
+<area shape="rect" id="Node000006" href="$pipe_8c.html#af67ebd528636487167d0a9d522643b6e" title=" " alt="" coords="179,107,274,132"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="123,117,166,117,166,122,123,122"/>
+<area shape="rect" id="Node000008" href="$sched_8c.html#aa32a56df588e36a4e7c640d70ff71455" title="Like proc_sleep, but also returns &#45;ERESTART on a signal." alt="" coords="184,156,269,181"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="107,129,171,149,170,154,106,135"/>
+<area shape="rect" id="Node000047" href="$pipe_8c.html#a4dca1af1a843f0f09446b535f37fa145" title="Bytes of a transfer that fit before the end of the ring." alt="" coords="181,205,272,231"/>
+<area shape="poly" id="edge16_Node000001_Node000047" title=" " alt="" coords="83,130,123,159,172,190,185,197,182,202,169,195,120,163,80,134"/>
+<area shape="rect" id="Node000004" href="$sched_8c.html#af8f3f5035ec10e028284cbb3207f3dd1" title="Tell the waiting processes that a file became ready. Safe from IRQ." alt="" coords="337,5,451,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="267,55,338,32,340,37,269,60"/>
+<area shape="rect" id="Node000005" href="$sched_8c.html#a26d1a4bc7237cf451b99db084047f695" title="Wake every process that sleeps on channel. Safe from IRQ." alt="" coords="509,31,616,56"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="282,63,495,46,495,51,283,68"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="451,24,496,31,495,36,451,29"/>
+<area shape="rect" id="Node000007" href="$pipe_8c.html#a749fa8b8f05fd275bed638f6110bb81f" title=" " alt="" coords="350,107,438,132"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="274,117,336,117,336,122,274,122"/>
+<area shape="rect" id="Node000009" href="$signal_8c.html#a850113b575729dc3f032e71bc1096020" title="Whether p must stop waiting for a signal. Drops ignored ones." alt="" coords="331,156,457,181"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="270,166,317,166,317,171,270,171"/>
+<area shape="rect" id="Node000014" href="$sched_8c.html#ad3b5a11d3481f67c37712f8c07c04dab" title=" " alt="" coords="354,219,434,244"/>
+<area shape="poly" id="edge11_Node000008_Node000014" title=" " alt="" coords="262,179,347,211,345,216,260,184"/>
+<area shape="rect" id="Node000010" href="$signal_8c.html#a08789ee977693f2620184f9b78f4bd21" title="Lowest pending signal that is not blocked, 0 if none." alt="" coords="514,143,611,168"/>
+<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="457,161,500,158,500,163,458,166"/>
+<area shape="rect" id="Node000015" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI)." alt="" coords="668,244,837,269"/>
+<area shape="poly" id="edge12_Node000014_Node000015" title=" " alt="" coords="434,226,519,224,620,229,685,239,684,244,620,234,519,230,434,232"/>
+<area shape="rect" id="Node000016" href="$pit_8c.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes." alt="" coords="518,244,607,269"/>
+<area shape="poly" id="edge13_Node000014_Node000016" title=" " alt="" coords="435,235,505,245,504,251,434,240"/>
+<area shape="rect" id="Node000017" href="$sched_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run." alt="" coords="505,293,620,319"/>
+<area shape="poly" id="edge14_Node000014_Node000017" title=" " alt="" coords="423,242,506,280,520,285,518,290,504,284,421,246"/>
+<area shape="poly" id="edge15_Node000017_Node000015" title=" " alt="" coords="612,291,689,270,690,276,613,296"/>
+</map>

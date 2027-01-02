@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="dir__entry_8c.html#a846f948811faccd55e96a7bcf1eb8747" target="_top" xlink:title="Check if a directory is empty.">
+<g id="a_Node000002"><a xlink:href="dir__entry_8c.html#a846f948811faccd55e96a7bcf1eb8747" target="_top" xlink:title="Check whether dir_inode contains anything beyond . and ..">
 <polygon fill="white" stroke="#666666" points="314,-19 234,-19 234,0 314,0 314,-19"/>
 <text text-anchor="middle" x="274" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">dir_is_empty</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="dir_8c.html#aa4c996b297c8e722153eb3b32cd065ca" target="_top" xlink:title="Remove an empty directory from an ext2 volume.">
+<g id="a_Node000003"><a xlink:href="dir_8c.html#aa4c996b297c8e722153eb3b32cd065ca" target="_top" xlink:title="Remove an empty directory.">
 <polygon fill="white" stroke="#666666" points="198,-19 128,-19 128,0 198,0 198,-19"/>
 <text text-anchor="middle" x="163" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">ext2_rmdir</text>
 </a>

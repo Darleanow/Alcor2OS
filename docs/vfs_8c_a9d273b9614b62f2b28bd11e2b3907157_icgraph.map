@@ -1,11 +1,9 @@
 <map id="vfs_file_ref_create" name="vfs_file_ref_create">
-<area shape="rect" id="Node000001" title="Retain a regular file independently of its process descriptor." alt="" coords="576,31,719,56"/>
-<area shape="rect" id="Node000002" href="$elf_8c.html#acd33dedb3a389175dc7d4e4acc38dfd0" title="Prepare an ELF image for demand&#45;paged loading from a file descriptor." alt="" coords="433,31,528,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="563,46,528,46,528,41,563,41"/>
-<area shape="rect" id="Node000003" href="$proc_8c.html#ae492ca9b3388c1829a98e7108c497153" title="Create a new process from an ELF binary." alt="" coords="244,31,385,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="419,46,386,46,386,41,419,41"/>
-<area shape="rect" id="Node000004" href="$proc_8c.html#afec7a3067e9c51948cc32acb1f590b54" title="Common path: allocate slot, load ELF from memory buffer or open fd." alt="" coords="31,5,170,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="230,36,170,29,171,24,230,31"/>
-<area shape="rect" id="Node000009" href="$proc_8c.html#a9e54e9500784e83d9e222135c963b730" title="POSIX&#45;style exec: replace p&#39;s user image with the ELF read from elf_fd. Tears down the current user m..." alt="" coords="5,55,196,80"/>
-<area shape="poly" id="edge4_Node000003_Node000009" title=" " alt="" coords="230,55,197,59,196,54,230,50"/>
+<area shape="rect" id="Node000001" title="Retain a regular file independently of its process descriptor." alt="" coords="423,5,565,31"/>
+<area shape="rect" id="Node000002" href="$elf_8c.html#a739e4d9510584d6ab91a42d22e7940ce" title="Check the executable open as fd and read its segments." alt="" coords="300,5,375,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="409,21,375,21,375,15,409,15"/>
+<area shape="rect" id="Node000003" href="$src_2kernel_2process_2exec_8c.html#a63689961b7588a6cc8cc892cbee9c482" title="Replace the memory of the current process with a program." alt="" coords="140,5,252,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="286,21,252,21,252,15,286,15"/>
+<area shape="rect" id="Node000004" href="$src_2kernel_2process_2exec_8c.html#a1f9519ca3355a435d06b73e0fdd09c8e" title="Replace the program of the current process." alt="" coords="5,5,92,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="126,21,92,21,92,15,126,15"/>
 </map>

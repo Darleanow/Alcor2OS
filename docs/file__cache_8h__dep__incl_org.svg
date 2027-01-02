@@ -39,7 +39,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="src_2kernel_2main_8c.html" target="_top" xlink:title="Kernel entry point and bring&#45;up sequence.">
+<g id="a_Node000003"><a xlink:href="src_2kernel_2main_8c.html" target="_top" xlink:title="Kernel entry point: start every subsystem, then the first program.">
 <polygon fill="white" stroke="#666666" points="221.5,-24.5 121.5,-24.5 121.5,-5.5 221.5,-5.5 221.5,-24.5"/>
 <text text-anchor="middle" x="171.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/main.c</text>
 </a>
@@ -57,10 +57,10 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="proc_8c.html" target="_top" xlink:title="Process lifecycle, scheduling, fork/exec/exit, and context switching.">
+<g id="a_Node000004"><a xlink:href="src_2kernel_2process_2exec_8c.html" target="_top" xlink:title="Programs: start one in a process, load its pages on demand.">
 <polygon fill="white" stroke="#666666" points="343.5,-30 239.5,-30 239.5,0 343.5,0 343.5,-30"/>
 <text text-anchor="start" x="247.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/process</text>
-<text text-anchor="middle" x="291.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/proc.c</text>
+<text text-anchor="middle" x="291.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/exec.c</text>
 </a>
 </g>
 </g>

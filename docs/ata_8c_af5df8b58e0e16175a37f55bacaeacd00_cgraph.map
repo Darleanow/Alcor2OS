@@ -1,51 +1,54 @@
 <map id="dma_transfer" name="dma_transfer">
-<area shape="rect" id="Node000001" title="DMA read/write through bounce buffer with retries." alt="" coords="5,183,115,208"/>
-<area shape="rect" id="Node000002" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory from src to dst." alt="" coords="185,5,271,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,181,101,119,128,82,161,48,180,35,183,39,164,52,132,85,105,122,70,184"/>
-<area shape="rect" id="Node000003" href="$io_8h.html#a6932901bf7ae9a3e81166b99b36b6ecf" title="Write a byte to an I/O port." alt="" coords="563,107,614,132"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="71,181,109,146,134,127,162,113,214,96,268,86,324,82,378,82,477,92,551,107,550,112,476,98,378,88,324,87,269,91,215,101,164,118,137,132,112,150,75,184"/>
-<area shape="rect" id="Node000004" href="$ata_8c.html#a524deb7a3ef94ba3b772585b0e311c54" title="Prepare a channel for IRQ&#45;driven command completion." alt="" coords="163,256,293,281"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="88,206,164,241,182,249,180,253,162,246,86,210"/>
-<area shape="rect" id="Node000007" href="$ata_8c.html#aac0ce9774302791de96fdba30cfbc3b9" title=" " alt="" coords="357,107,440,132"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="80,180,117,160,162,142,209,131,257,124,343,117,344,122,258,129,210,136,163,147,119,165,83,185"/>
-<area shape="rect" id="Node000008" href="$ata_8c.html#ad40ebb2a3659dfbd39dca2fc63914a08" title="Program task&#45;file registers for LBA28." alt="" coords="177,157,279,183"/>
-<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="115,184,164,177,164,182,115,190"/>
-<area shape="rect" id="Node000012" href="$ata_8c.html#a9cbc0b43bfa6357113351d33bb77583e" title="Program task&#45;file registers for LBA48 (HOB first)." alt="" coords="177,207,279,232"/>
-<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="115,200,164,208,164,213,115,206"/>
-<area shape="rect" id="Node000013" href="$ata_8c.html#a4047066faa8d5af5cda5f5be40eb03bf" title="Describe the bounce buffer without crossing a 64 KiB PRD boundary." alt="" coords="183,584,273,609"/>
-<area shape="poly" id="edge15_Node000001_Node000013" title=" " alt="" coords="68,207,105,317,165,470,215,571,210,573,160,472,100,318,63,209"/>
-<area shape="rect" id="Node000015" href="$ata_8c.html#a8b4d3c021710bacc1b78076d406b7f48" title="Wait for ATA command completion." alt="" coords="191,435,265,460"/>
-<area shape="poly" id="edge17_Node000001_Node000015" title=" " alt="" coords="72,207,213,422,208,424,68,210"/>
-<area shape="rect" id="Node000005" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI instruction)." alt="" coords="504,311,673,336"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="268,253,307,244,355,236,406,234,457,242,487,253,516,268,563,300,560,304,513,273,485,258,455,247,406,240,355,241,308,249,269,259"/>
-<area shape="rect" id="Node000006" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="347,257,450,283"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="294,267,333,267,333,272,294,272"/>
-<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="440,117,550,117,550,122,440,122"/>
-<area shape="poly" id="edge11_Node000008_Node000007" title=" " alt="" coords="271,155,343,133,345,138,272,160"/>
-<area shape="rect" id="Node000009" href="$ata_8c.html#a19176aed0b71563bf7d030583c5865b1" title=" " alt="" coords="347,156,451,181"/>
-<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="279,167,333,167,333,172,279,172"/>
-<area shape="rect" id="Node000010" href="$ata_8c.html#a210a41152ac79a3588f1869164b196f2" title=" " alt="" coords="545,208,632,233"/>
-<area shape="poly" id="edge10_Node000009_Node000010" title=" " alt="" coords="447,179,533,203,531,208,445,184"/>
-<area shape="poly" id="edge14_Node000012_Node000007" title=" " alt="" coords="268,204,292,192,306,179,315,167,325,154,340,141,348,136,351,141,343,145,329,158,320,170,310,183,295,196,271,209"/>
-<area shape="poly" id="edge13_Node000012_Node000009" title=" " alt="" coords="271,204,341,183,343,188,272,209"/>
-<area shape="rect" id="Node000014" href="$io_8h.html#afc646bf3a7c97a44d32ec4f9b4ab2984" title="Write a dword to an I/O port." alt="" coords="375,660,422,685"/>
-<area shape="poly" id="edge16_Node000013_Node000014" title=" " alt="" coords="258,607,342,646,363,655,361,660,340,651,255,612"/>
-<area shape="poly" id="edge21_Node000015_Node000003" title=" " alt="" coords="240,432,282,391,340,345,372,329,400,321,427,312,454,292,472,268,480,246,487,221,502,194,529,163,557,138,561,142,533,167,506,197,492,223,485,247,476,271,458,296,429,317,402,326,374,334,343,350,285,395,243,436"/>
-<area shape="poly" id="edge19_Node000015_Node000005" title=" " alt="" coords="265,441,354,424,406,409,455,388,469,378,478,367,488,356,503,345,517,338,519,343,505,350,491,360,482,371,472,382,457,392,407,414,355,429,266,446"/>
-<area shape="poly" id="edge18_Node000015_Node000010" title=" " alt="" coords="253,432,340,389,399,365,424,355,454,337,562,241,566,245,458,341,427,359,401,370,342,394,255,437"/>
-<area shape="rect" id="Node000016" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI instruction)." alt="" coords="721,460,888,485"/>
-<area shape="poly" id="edge20_Node000015_Node000016" title=" " alt="" coords="252,458,293,478,342,494,393,502,446,507,552,507,650,498,730,485,731,491,650,503,552,512,446,512,393,508,341,499,291,483,250,463"/>
-<area shape="rect" id="Node000017" href="$pit_8c.html#ac61ebc963a51ac1c203c1a8cd918babf" title="Raw tick count since init." alt="" coords="346,561,451,587"/>
-<area shape="poly" id="edge22_Node000015_Node000017" title=" " alt="" coords="245,458,287,496,343,540,362,552,360,557,340,544,284,500,241,462"/>
-<area shape="rect" id="Node000018" href="$proc_8c.html#a7252d4cb0ebec561f76091963a6dbe6a" title="Block p (set state to BLOCKED). Call before proc_schedule()." alt="" coords="353,611,445,636"/>
-<area shape="poly" id="edge23_Node000015_Node000018" title=" " alt="" coords="238,459,277,524,307,563,343,597,349,602,346,606,340,601,303,566,273,527,233,461"/>
-<area shape="rect" id="Node000019" href="$proc_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next ready process to run." alt="" coords="341,460,456,485"/>
-<area shape="poly" id="edge24_Node000015_Node000019" title=" " alt="" coords="266,450,328,459,327,465,265,455"/>
-<area shape="poly" id="edge25_Node000019_Node000005" title=" " alt="" coords="428,458,454,439,470,415,476,392,483,368,502,345,509,340,512,345,506,349,488,371,481,393,474,417,458,443,431,462"/>
-<area shape="poly" id="edge26_Node000019_Node000016" title=" " alt="" coords="456,470,707,470,707,475,456,475"/>
-<area shape="rect" id="Node000020" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free previously allocated memory." alt="" coords="561,409,617,435"/>
-<area shape="poly" id="edge27_Node000019_Node000020" title=" " alt="" coords="447,457,547,430,548,435,448,462"/>
-<area shape="rect" id="Node000032" href="$proc_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a different process." alt="" coords="539,360,638,385"/>
-<area shape="poly" id="edge28_Node000019_Node000032" title=" " alt="" coords="424,458,454,439,477,416,487,405,503,394,525,384,527,389,505,399,491,409,481,419,458,443,427,462"/>
-<area shape="poly" id="edge29_Node000032_Node000016" title=" " alt="" coords="639,382,674,394,729,422,775,450,772,455,726,426,672,399,637,387"/>
+<area shape="rect" id="Node000001" title="DMA read/write through bounce buffer with retries." alt="" coords="5,180,115,205"/>
+<area shape="rect" id="Node000002" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="170,5,257,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,178,100,114,128,75,161,40,167,36,170,40,164,44,132,79,104,117,69,181"/>
+<area shape="rect" id="Node000003" href="$io_8h.html#a6932901bf7ae9a3e81166b99b36b6ecf" title="Write a byte to an I/O port." alt="" coords="567,205,617,231"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="115,193,553,214,552,219,115,198"/>
+<area shape="rect" id="Node000004" href="$ata_8c.html#a524deb7a3ef94ba3b772585b0e311c54" title="Call before sending a command that wait_irq waits for." alt="" coords="527,607,657,632"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="67,205,89,279,108,331,134,390,168,449,208,505,257,555,284,575,313,593,362,612,414,622,466,626,513,625,513,631,466,631,413,628,361,617,311,598,281,580,253,559,204,509,163,452,130,392,103,333,84,280,62,206"/>
+<area shape="rect" id="Node000006" href="$ata_8c.html#aac0ce9774302791de96fdba30cfbc3b9" title=" " alt="" coords="354,155,437,180"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="115,186,340,169,341,174,115,191"/>
+<area shape="rect" id="Node000007" href="$ata_8c.html#ad40ebb2a3659dfbd39dca2fc63914a08" title="Program task&#45;file registers for LBA28." alt="" coords="163,55,264,80"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="70,178,108,136,161,89,168,85,171,89,164,93,112,139,74,181"/>
+<area shape="rect" id="Node000011" href="$ata_8c.html#a9cbc0b43bfa6357113351d33bb77583e" title="Program task&#45;file registers for LBA48 (HOB first)." alt="" coords="163,104,264,129"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="85,178,173,133,176,138,88,182"/>
+<area shape="rect" id="Node000012" href="$ata_8c.html#a4047066faa8d5af5cda5f5be40eb03bf" title="Describe the bounce buffer without crossing a 64 KiB PRD boundary." alt="" coords="168,659,259,684"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="64,205,65,276,76,389,88,452,106,517,131,580,165,638,175,649,171,652,161,641,127,582,101,519,83,453,71,389,59,277,58,205"/>
+<area shape="rect" id="Node000014" href="$ata_8c.html#a8b4d3c021710bacc1b78076d406b7f48" title="Wait for ATA command completion." alt="" coords="176,381,251,407"/>
+<area shape="poly" id="edge16_Node000001_Node000014" title=" " alt="" coords="73,204,196,369,192,372,69,207"/>
+<area shape="rect" id="Node000005" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI)." alt="" coords="705,581,875,607"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="657,608,691,604,692,609,658,614"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="438,175,554,206,552,211,436,180"/>
+<area shape="poly" id="edge10_Node000007_Node000006" title=" " alt="" coords="243,78,265,89,363,145,360,150,263,94,241,83"/>
+<area shape="rect" id="Node000008" href="$ata_8c.html#a19176aed0b71563bf7d030583c5865b1" title=" " alt="" coords="540,131,644,156"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="265,71,364,87,479,109,538,124,536,129,478,114,363,92,264,77"/>
+<area shape="rect" id="Node000009" href="$ata_8c.html#a210a41152ac79a3588f1869164b196f2" title=" " alt="" coords="747,244,833,269"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="617,154,756,235,754,239,614,158"/>
+<area shape="poly" id="edge13_Node000011_Node000006" title=" " alt="" coords="261,127,341,150,340,155,259,132"/>
+<area shape="poly" id="edge12_Node000011_Node000008" title=" " alt="" coords="264,118,526,136,526,141,264,123"/>
+<area shape="rect" id="Node000013" href="$io_8h.html#afc646bf3a7c97a44d32ec4f9b4ab2984" title="Write a dword to an I/O port." alt="" coords="372,659,419,684"/>
+<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="259,669,359,669,359,674,259,674"/>
+<area shape="poly" id="edge17_Node000014_Node000009" title=" " alt="" coords="250,385,353,366,478,339,616,304,733,271,734,276,617,309,479,345,354,371,251,390"/>
+<area shape="rect" id="Node000015" href="$ata_8c.html#a1389bbc24d5db0c9d2d7a0aeb60c95db" title="Abort the command that did not finish." alt="" coords="339,256,452,281"/>
+<area shape="poly" id="edge18_Node000014_Node000015" title=" " alt="" coords="222,379,257,336,282,311,311,290,324,283,327,288,313,295,286,315,261,339,226,383"/>
+<area shape="rect" id="Node000019" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title=" " alt="" coords="341,456,450,481"/>
+<area shape="poly" id="edge22_Node000014_Node000019" title=" " alt="" coords="237,404,313,442,333,449,331,454,311,447,235,409"/>
+<area shape="rect" id="Node000027" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI)." alt="" coords="312,305,479,331"/>
+<area shape="poly" id="edge24_Node000014_Node000027" title=" " alt="" coords="241,379,311,348,347,333,349,338,313,352,243,384"/>
+<area shape="rect" id="Node000028" href="$pit_8c.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes." alt="" coords="745,519,835,544"/>
+<area shape="poly" id="edge25_Node000014_Node000028" title=" " alt="" coords="225,405,259,450,284,473,313,492,347,503,393,512,508,523,630,528,732,529,732,535,630,533,508,528,393,517,346,508,311,496,281,477,255,453,221,409"/>
+<area shape="rect" id="Node000029" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="344,407,447,432"/>
+<area shape="poly" id="edge26_Node000014_Node000029" title=" " alt="" coords="251,396,331,408,330,413,251,402"/>
+<area shape="rect" id="Node000030" href="$sched_8c.html#ad87e123df83fe7bdfc4b0be4cd6a8d22" title="Sleep until proc_wakeup is called on channel." alt="" coords="349,557,441,583"/>
+<area shape="poly" id="edge27_Node000014_Node000030" title=" " alt="" coords="223,406,256,468,282,504,314,536,338,550,335,555,310,540,278,507,251,470,218,408"/>
+<area shape="poly" id="edge20_Node000015_Node000003" title=" " alt="" coords="445,253,553,225,554,230,446,258"/>
+<area shape="poly" id="edge19_Node000015_Node000008" title=" " alt="" coords="415,254,558,161,561,166,418,258"/>
+<area shape="rect" id="Node000016" href="$ata_8c.html#ab080ebc34772e3b0ce3cc2ee637005ac" title="Poll until BSY clears." alt="" coords="554,256,630,281"/>
+<area shape="poly" id="edge21_Node000015_Node000016" title=" " alt="" coords="452,266,540,266,540,271,452,271"/>
+<area shape="rect" id="Node000020" href="$console_8c.html#ac156aa97dae8b45e5aea8f6534d38946" title="Write a character: Latin&#45;1, or one of &#160;&#160;\r \t ." alt="" coords="528,456,656,481"/>
+<area shape="poly" id="edge23_Node000019_Node000020" title=" " alt="" coords="450,466,514,466,514,471,450,471"/>
+<area shape="rect" id="Node000031" href="$sched_8c.html#ad3b5a11d3481f67c37712f8c07c04dab" title=" " alt="" coords="552,557,632,583"/>
+<area shape="poly" id="edge28_Node000030_Node000031" title=" " alt="" coords="442,567,538,567,538,573,442,573"/>
+<area shape="poly" id="edge29_Node000031_Node000005" title=" " alt="" coords="633,572,692,579,691,585,632,577"/>
+<area shape="poly" id="edge30_Node000031_Node000028" title=" " alt="" coords="632,560,732,540,733,545,633,565"/>
 </map>

@@ -1,6 +1,22 @@
 var searchData=
 [
-  ['theme_2eh_0',['theme.h',['../theme_8h.html',1,'']]],
-  ['touch_2ec_1',['touch.c',['../touch_8c.html',1,'']]],
-  ['types_2eh_2',['types.h',['../types_8h.html',1,'']]]
+  ['sched_2ec_0',['sched.c',['../sched_8c.html',1,'']]],
+  ['sched_2eh_1',['sched.h',['../sched_8h.html',1,'']]],
+  ['sgr_2ec_2',['sgr.c',['../sgr_8c.html',1,'']]],
+  ['shell_2eh_3',['shell.h',['../shell_8h.html',1,'']]],
+  ['signal_2ec_4',['signal.c',['../signal_8c.html',1,'']]],
+  ['signal_2eh_5',['signal.h',['../signal_8h.html',1,'']]],
+  ['simple_2ec_6',['simple.c',['../simple_8c.html',1,'']]],
+  ['spazer_2eh_7',['spazer.h',['../spazer_8h.html',1,'']]],
+  ['statement_2ec_8',['statement.c',['../statement_8c.html',1,'']]],
+  ['super_2ec_9',['super.c',['../super_8c.html',1,'']]],
+  ['sys_5fdispatch_2ec_10',['sys_dispatch.c',['../sys__dispatch_8c.html',1,'']]],
+  ['sys_5ffb_2ec_11',['sys_fb.c',['../sys__fb_8c.html',1,'']]],
+  ['sys_5ffs_2ec_12',['sys_fs.c',['../sys__fs_8c.html',1,'']]],
+  ['sys_5fio_2ec_13',['sys_io.c',['../sys__io_8c.html',1,'']]],
+  ['sys_5fmisc_2ec_14',['sys_misc.c',['../sys__misc_8c.html',1,'']]],
+  ['sys_5fmm_2ec_15',['sys_mm.c',['../sys__mm_8c.html',1,'']]],
+  ['sys_5fproc_2ec_16',['sys_proc.c',['../sys__proc_8c.html',1,'']]],
+  ['syscall_2eh_17',['syscall.h',['../syscall_8h.html',1,'']]],
+  ['syscall_5farch_2ec_18',['syscall_arch.c',['../syscall__arch_8c.html',1,'']]]
 ];

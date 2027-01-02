@@ -1,0 +1,17 @@
+<map id="clear_framebuffer" name="clear_framebuffer">
+<area shape="rect" id="Node000001" title="Fill the screen, margins included, with the default background." alt="" coords="567,80,705,105"/>
+<area shape="rect" id="Node000002" href="$render_8c.html#ac707fe48c2b7c2a32b470c8ad4351f3d" title="Clear the pixels, and draw everything at the next render." alt="" coords="408,80,519,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="553,95,519,95,519,90,553,90"/>
+<area shape="rect" id="Node000003" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after fb_console_yield; repaints the full cell grid." alt="" coords="212,55,360,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="394,85,360,81,361,75,395,80"/>
+<area shape="rect" id="Node000019" href="$api_8c.html#aded4c255c4f1f8e44ae3f666ca54aae8" title="Print UTF&#45;8 text with ANSI escape sequences. Not for interrupts. The timer draws it,..." alt="" coords="220,104,352,129"/>
+<area shape="poly" id="edge5_Node000002_Node000019" title=" " alt="" coords="394,105,352,110,352,105,394,99"/>
+<area shape="rect" id="Node000004" href="$atlas__install_8c.html#aa893c0530d1ff8368c0154a908c544c3" title="Register a userspace glyph atlas; subsequent renders use Fira." alt="" coords="5,5,164,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="220,54,137,33,138,28,221,49"/>
+<area shape="rect" id="Node000008" href="$proc_8c.html#a261f1cb195290087853784688bff5789" title="Turn modes on for the current process, or off. A mode stays on as long as a process that asked for it..." alt="" coords="21,55,149,80"/>
+<area shape="poly" id="edge4_Node000003_Node000008" title=" " alt="" coords="198,70,149,70,149,65,198,65"/>
+<area shape="rect" id="Node000020" href="$tty_8c.html#aec830cc9037a35135d1735c37bebf34b" title=" " alt="" coords="58,104,111,129"/>
+<area shape="poly" id="edge6_Node000019_Node000020" title=" " alt="" coords="206,119,111,119,111,114,206,114"/>
+<area shape="rect" id="Node000028" href="$dev__nodes_8c.html#ac66cd86cdad0d7d680fd6e9b90e9fa97" title="Write to /dev/tty &#45; delegates to fb_console." alt="" coords="45,153,125,179"/>
+<area shape="poly" id="edge7_Node000019_Node000028" title=" " alt="" coords="221,135,126,159,124,154,220,130"/>
+</map>

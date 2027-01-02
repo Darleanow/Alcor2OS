@@ -1,0 +1,14 @@
+<map id="ata_irq_secondary" name="ata_irq_secondary">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,54,147,79"/>
+<area shape="rect" id="Node000002" href="$ata_8c.html#abde118a713492fc92ec9f7b6258933db" title="IRQ handler (called from IDT stub)." alt="" coords="195,54,261,79"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="147,64,181,64,181,69,147,69"/>
+<area shape="rect" id="Node000003" href="$io_8h.html#a72469337290ae306e228d538970aef1d" title="Read a byte from an I/O port." alt="" coords="464,53,507,78"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="242,51,272,31,308,13,338,6,363,3,387,5,417,13,442,25,463,41,460,45,439,30,415,18,386,10,363,8,339,11,310,18,274,35,246,56"/>
+<area shape="rect" id="Node000004" href="$io_8h.html#a6932901bf7ae9a3e81166b99b36b6ecf" title="Write a byte to an I/O port." alt="" coords="337,29,388,54"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="261,58,323,46,324,51,262,63"/>
+<area shape="rect" id="Node000005" href="$sched_8c.html#a26d1a4bc7237cf451b99db084047f695" title="Wake every process that sleeps on channel. Safe from IRQ." alt="" coords="309,78,416,103"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="262,70,296,76,295,81,261,75"/>
+<area shape="rect" id="Node000006" href="$ata_8c.html#a2e42765bdca6c8d40cafe008a9c35e7e" title=" " alt="" coords="323,127,402,153"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="251,77,311,112,323,119,321,124,308,117,248,82"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="391,125,415,112,455,84,459,89,417,117,394,129"/>
+</map>

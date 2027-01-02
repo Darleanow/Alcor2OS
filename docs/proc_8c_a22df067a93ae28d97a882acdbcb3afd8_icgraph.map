@@ -1,0 +1,20 @@
+<map id="notify_parent" name="notify_parent">
+<area shape="rect" id="Node000001" title="Wake a process that can be in waitpid." alt="" coords="675,132,783,157"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="544,132,627,157"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="661,147,627,147,627,142,661,142"/>
+<area shape="rect" id="Node000003" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title=" " alt="" coords="369,107,496,132"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="530,138,496,132,497,127,531,133"/>
+<area shape="rect" id="Node000009" href="$sys__proc_8c.html#a090eb454e5e775be070239617ab682a6" title="Terminate the calling process with status." alt="" coords="395,156,471,181"/>
+<area shape="poly" id="edge9_Node000002_Node000009" title=" " alt="" coords="531,156,471,165,470,160,530,151"/>
+<area shape="rect" id="Node000004" href="$signal_8c.html#a1bf7dcec74fbb549ff48036688d47de2" title="Run a handler at the end of the syscall." alt="" coords="205,5,317,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="399,101,320,52,286,33,288,28,323,48,402,97"/>
+<area shape="rect" id="Node000005" href="$signal_8c.html#a7e0b77477f2eea338812adde5f60a1c7" title="Check for deliverable signals and set up signal frame if needed." alt="" coords="5,31,153,56"/>
+<area shape="poly" id="edge6_Node000003_Node000005" title=" " alt="" coords="363,106,321,97,142,59,143,53,322,91,364,101"/>
+<area shape="rect" id="Node000006" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="230,107,293,132"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="355,122,293,122,293,117,355,117"/>
+<area shape="rect" id="Node000007" href="$sched_8c.html#a85e42547090547fe92f2337caed4cdf9" title="Before an interrupt returns to user code: run another process if one was woken or if the time is over..." alt="" coords="201,156,321,181"/>
+<area shape="poly" id="edge7_Node000003_Node000007" title=" " alt="" coords="375,139,307,158,306,153,374,133"/>
+<area shape="rect" id="Node000008" href="$sys__proc_8c.html#a3a960f502b95bbd9930948635f492e79" title="Terminate all threads in the current process group." alt="" coords="201,205,321,231"/>
+<area shape="poly" id="edge8_Node000003_Node000008" title=" " alt="" coords="380,140,371,146,357,158,347,169,338,182,323,195,300,207,297,203,320,190,334,178,343,166,353,154,368,141,377,136"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="192,30,154,36,153,30,192,25"/>
+</map>

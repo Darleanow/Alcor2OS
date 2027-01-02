@@ -1,63 +1,48 @@
 <map id="vmm_switch" name="vmm_switch">
-<area shape="rect" id="Node000001" title="Switch to a different page table." alt="" coords="809,425,915,451"/>
-<area shape="rect" id="Node000002" href="$proc_8c.html#a9382454e4fe9be13896104207460f064" title=" " alt="" coords="621,105,761,131"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="857,412,850,357,835,285,822,247,806,210,785,175,760,144,744,133,747,129,763,140,789,172,810,207,827,245,840,283,856,356,862,411"/>
-<area shape="rect" id="Node000012" href="$proc_8c.html#ae492ca9b3388c1829a98e7108c497153" title="Create a new process from an ELF binary." alt="" coords="620,155,761,180"/>
-<area shape="poly" id="edge8_Node000001_Node000012" title=" " alt="" coords="843,415,698,182,702,179,848,412"/>
-<area shape="rect" id="Node000015" href="$proc_8c.html#a05d8256bb38d6c73fef205ea13c91871" title="Start the first user process from kernel initialization." alt="" coords="9,475,128,500"/>
-<area shape="poly" id="edge13_Node000001_Node000015" title=" " alt="" coords="840,462,763,531,644,623,573,671,497,716,417,754,334,785,290,798,253,807,218,804,178,784,145,754,119,717,100,677,86,634,71,555,67,501,73,500,77,555,91,633,105,675,124,715,149,751,182,780,219,799,253,801,289,793,332,779,415,750,494,711,570,666,641,619,759,527,836,458"/>
-<area shape="rect" id="Node000018" href="$proc_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a different process." alt="" coords="641,425,740,451"/>
-<area shape="poly" id="edge14_Node000001_Node000018" title=" " alt="" coords="795,441,740,441,740,435,795,435"/>
-<area shape="rect" id="Node000062" href="$vmm_8c.html#ad88914a67f0dc1a691e35e81f47751fb" title="Initialize the virtual memory manager." alt="" coords="649,847,733,872"/>
-<area shape="poly" id="edge30_Node000001_Node000062" title=" " alt="" coords="864,464,861,534,848,630,836,683,818,735,794,784,763,829,750,841,734,850,731,845,747,837,759,826,790,781,813,733,831,681,843,629,856,534,859,464"/>
-<area shape="rect" id="Node000003" href="$proc_8c.html#a9e54e9500784e83d9e222135c963b730" title="POSIX&#45;style exec: replace p&#39;s user image with the ELF read from elf_fd. Tears down the current user m..." alt="" coords="381,105,572,131"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="607,121,572,121,572,115,607,115"/>
-<area shape="rect" id="Node000005" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="215,55,298,80"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="624,105,572,95,421,79,298,72,299,66,421,74,572,90,625,100"/>
-<area shape="rect" id="Node000004" href="$sys__proc_8c.html#a827b355acd43667b34b4d1db5377be4d" title="Replace the calling process image with a new ELF at pathname." alt="" coords="20,5,117,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="445,100,394,70,333,45,276,31,218,24,118,19,118,14,218,18,277,26,334,39,396,65,447,95"/>
-<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="201,56,117,33,118,28,203,51"/>
-<area shape="rect" id="Node000006" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title="Exit the current process with the given exit code." alt="" coords="5,55,132,80"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="201,70,132,70,132,65,201,65"/>
-<area shape="rect" id="Node000011" href="$sys__proc_8c.html#af0b72e7bd7c7689eb96c83b2ecad335f" title="Terminate the calling process with status." alt="" coords="31,104,107,129"/>
-<area shape="poly" id="edge7_Node000005_Node000011" title=" " alt="" coords="203,84,108,109,106,104,201,79"/>
-<area shape="poly" id="edge12_Node000012_Node000003" title=" " alt="" coords="621,154,532,133,533,128,622,149"/>
-<area shape="rect" id="Node000013" href="$proc_8c.html#afec7a3067e9c51948cc32acb1f590b54" title="Common path: allocate slot, load ELF from memory buffer or open fd." alt="" coords="407,155,546,180"/>
-<area shape="poly" id="edge9_Node000012_Node000013" title=" " alt="" coords="606,170,546,170,546,165,606,165"/>
-<area shape="rect" id="Node000014" href="$proc_8c.html#af54f572ae171e2176cb67d7b16b30f50" title="Create a process from an ELF image held in kernel memory." alt="" coords="187,104,326,129"/>
-<area shape="poly" id="edge10_Node000013_Node000014" title=" " alt="" coords="407,154,312,132,313,127,408,149"/>
-<area shape="poly" id="edge11_Node000014_Node000015" title=" " alt="" coords="186,139,182,143,149,183,124,228,105,277,91,326,77,415,73,475,67,474,71,415,86,325,100,275,119,226,145,180,178,139,183,135"/>
-<area shape="rect" id="Node000019" href="$proc_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next ready process to run." alt="" coords="419,425,534,451"/>
-<area shape="poly" id="edge15_Node000018_Node000019" title=" " alt="" coords="627,441,534,441,534,435,627,435"/>
-<area shape="poly" id="edge23_Node000019_Node000005" title=" " alt="" coords="463,413,390,228,353,136,331,93,316,83,297,76,299,71,318,78,335,90,358,134,395,226,468,411"/>
-<area shape="rect" id="Node000020" href="$ata_8c.html#a68e6896893fbe98c8eccac60438be274" title="Acquire exclusive access to a channel (blocks if busy)." alt="" coords="193,203,321,228"/>
-<area shape="poly" id="edge16_Node000019_Node000020" title=" " alt="" coords="462,414,442,376,413,329,376,282,332,242,311,230,314,226,335,237,380,278,417,326,446,373,466,411"/>
-<area shape="rect" id="Node000027" href="$kbd__layout_8c.html#a16444d2bcad1c95d52d0d2393000abc3" title=" " alt="" coords="200,252,313,277"/>
-<area shape="poly" id="edge17_Node000019_Node000027" title=" " alt="" coords="457,416,405,353,370,320,332,291,309,280,311,275,335,286,374,316,409,350,461,412"/>
-<area shape="rect" id="Node000031" href="$mouse_8c.html#a6362117f962512857d60ae1344e0f756" title="Block until one event is available, then dequeue it." alt="" coords="185,301,329,327"/>
-<area shape="poly" id="edge18_Node000019_Node000031" title=" " alt="" coords="448,419,396,379,332,340,304,329,306,324,335,336,399,375,452,414"/>
-<area shape="rect" id="Node000032" href="$pipe_8c.html#ac067fb884c8b5856f687b5777b88f5c1" title="Read up to count bytes from the pipe&#39;s read end." alt="" coords="200,351,313,376"/>
-<area shape="poly" id="edge19_Node000019_Node000032" title=" " alt="" coords="427,423,332,390,298,379,300,373,334,385,429,418"/>
-<area shape="rect" id="Node000039" href="$pipe_8c.html#a5c16a89b7c4822d4587cee68c0f93c49" title="Write up to count bytes to the pipe&#39;s write end." alt="" coords="198,400,315,425"/>
-<area shape="poly" id="edge20_Node000019_Node000039" title=" " alt="" coords="405,432,315,422,316,417,406,427"/>
-<area shape="rect" id="Node000044" href="$proc_8c.html#ae82260def3c053c895a522d59223af06" title="If a timer tick requested preemption, run the process scheduler." alt="" coords="180,449,333,475"/>
-<area shape="poly" id="edge21_Node000019_Node000044" title=" " alt="" coords="405,448,334,456,333,451,405,443"/>
-<area shape="rect" id="Node000046" href="$proc_8c.html#a7c40b6ae57090e6129b798be475c9a28" title="Clone the task like fork, but the child resumes with user RSP child_stack when non&#45;zero (musl posix_s..." alt="" coords="211,499,303,524"/>
-<area shape="poly" id="edge22_Node000019_Node000046" title=" " alt="" coords="426,458,334,489,297,501,295,496,332,483,424,453"/>
-<area shape="rect" id="Node000050" href="$proc_8c.html#a6a505a763018bb704b23f24074faf131" title="Wait for a child process to exit." alt="" coords="214,548,299,573"/>
-<area shape="poly" id="edge24_Node000019_Node000050" title=" " alt="" coords="451,462,398,500,335,538,300,551,298,547,332,533,396,495,447,457"/>
-<area shape="rect" id="Node000051" href="$proc_8c.html#a6915d539f11de3b93e8316c67f23301b" title="Wait for child process(es) to change state." alt="" coords="204,597,309,623"/>
-<area shape="poly" id="edge25_Node000019_Node000051" title=" " alt="" coords="460,464,408,525,373,558,335,587,308,600,306,595,332,582,370,554,404,521,456,460"/>
-<area shape="rect" id="Node000053" href="$sys__io_8c.html#acb10234426dd92c5d297320fd5f3aebb" title="Yield the CPU for one ~10 ms timer tick, then yield to any other READY user proc." alt="" coords="205,647,308,672"/>
-<area shape="poly" id="edge26_Node000019_Node000053" title=" " alt="" coords="466,465,446,503,416,549,379,596,335,636,310,650,307,645,332,632,375,592,412,546,441,500,461,462"/>
-<area shape="rect" id="Node000056" href="$sys__misc_8c.html#a12083668cc3022ede84483a1b6193c79" title=" " alt="" coords="214,696,299,721"/>
-<area shape="poly" id="edge27_Node000019_Node000056" title=" " alt="" coords="470,465,452,511,424,571,385,632,362,660,335,685,318,696,300,703,298,698,316,691,332,681,358,657,381,629,419,568,447,509,465,463"/>
-<area shape="rect" id="Node000057" href="$sys__misc_8c.html#aea67d7e16c735675c01b94b37f573e35" title=" " alt="" coords="193,745,321,771"/>
-<area shape="poly" id="edge28_Node000019_Node000057" title=" " alt="" coords="473,465,458,520,431,593,391,669,365,704,335,735,315,748,312,743,332,731,361,700,386,666,426,591,453,519,467,463"/>
-<area shape="rect" id="Node000058" href="$ata_8c.html#a8b4d3c021710bacc1b78076d406b7f48" title="Wait for ATA command completion." alt="" coords="219,153,294,179"/>
-<area shape="poly" id="edge29_Node000019_Node000058" title=" " alt="" coords="465,413,448,366,420,306,381,245,358,217,332,192,313,181,293,174,295,169,316,176,335,188,362,213,386,242,425,303,453,363,470,411"/>
-<area shape="rect" id="Node000063" href="$src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" title="Initialize early boot subsystems." alt="" coords="435,847,518,872"/>
-<area shape="poly" id="edge31_Node000062_Node000063" title=" " alt="" coords="635,862,518,862,518,857,635,857"/>
-<area shape="rect" id="Node000017" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Kernel main entry point." alt="" coords="225,847,288,872"/>
-<area shape="poly" id="edge32_Node000063_Node000017" title=" " alt="" coords="421,862,288,862,288,857,421,857"/>
+<area shape="rect" id="Node000001" title="Switch to a different page table." alt="" coords="919,154,1024,179"/>
+<area shape="rect" id="Node000002" href="$src_2kernel_2process_2exec_8c.html#a9e41908e08e3c9848e406818a99a75c6" title="Give a vfork child its own memory, never the one of its parent." alt="" coords="683,128,857,154"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="904,161,857,155,858,149,905,155"/>
+<area shape="rect" id="Node000005" href="$proc_8c.html#af48ef070397b1d4b5ec6de39f59295bd" title="Start the process 1." alt="" coords="120,103,239,128"/>
+<area shape="poly" id="edge10_Node000001_Node000005" title=" " alt="" coords="953,144,918,102,896,82,870,67,787,37,715,18,649,9,586,10,523,17,455,30,291,68,243,84,202,105,200,101,241,80,290,62,454,25,522,12,586,4,649,4,716,13,789,32,872,63,899,78,922,98,957,141"/>
+<area shape="rect" id="Node000015" href="$sched_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a process (called by scheduler or exec)." alt="" coords="721,179,819,204"/>
+<area shape="poly" id="edge11_Node000001_Node000015" title=" " alt="" coords="905,177,820,188,819,183,905,172"/>
+<area shape="rect" id="Node000074" href="$vmm_8c.html#ade320027ce15064748033ecf56abe4f5" title="Free the user pages and tables but keep the address space, for execve()." alt="" coords="669,78,871,103"/>
+<area shape="poly" id="edge19_Node000001_Node000074" title=" " alt="" coords="935,149,870,118,830,106,831,101,872,113,938,144"/>
+<area shape="rect" id="Node000075" href="$vmm_8c.html#aca93d0285bf352c3551ae24b92a73744" title="Clone user mappings for fork." alt="" coords="669,430,871,455"/>
+<area shape="poly" id="edge21_Node000001_Node000075" title=" " alt="" coords="957,192,873,319,784,431,780,428,869,315,953,189"/>
+<area shape="rect" id="Node000077" href="$vmm_8c.html#ad88914a67f0dc1a691e35e81f47751fb" title="Initialize the virtual memory manager." alt="" coords="728,279,812,304"/>
+<area shape="poly" id="edge24_Node000001_Node000077" title=" " alt="" coords="939,189,793,281,790,277,937,184"/>
+<area shape="rect" id="Node000003" href="$src_2kernel_2process_2exec_8c.html#a63689961b7588a6cc8cc892cbee9c482" title="Replace the memory of the current process with a program." alt="" coords="501,78,613,103"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="702,128,610,106,611,100,703,122"/>
+<area shape="rect" id="Node000008" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="326,179,409,204"/>
+<area shape="poly" id="edge6_Node000002_Node000008" title=" " alt="" coords="669,156,409,189,409,184,668,151"/>
+<area shape="rect" id="Node000004" href="$src_2kernel_2process_2exec_8c.html#a1f9519ca3355a435d06b73e0fdd09c8e" title="Replace the program of the current process." alt="" coords="324,78,411,103"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="487,93,411,93,411,88,487,88"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="311,101,239,110,238,105,310,95"/>
+<area shape="rect" id="Node000006" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="5,279,68,304"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="150,139,118,168,75,229,47,280,42,277,70,226,114,165,147,135"/>
+<area shape="rect" id="Node000009" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title=" " alt="" coords="116,279,243,304"/>
+<area shape="poly" id="edge7_Node000008_Node000009" title=" " alt="" coords="314,209,292,218,239,250,198,281,195,277,236,246,289,213,312,204"/>
+<area shape="rect" id="Node000014" href="$sys__proc_8c.html#a090eb454e5e775be070239617ab682a6" title="Terminate the calling process with status." alt="" coords="141,179,217,204"/>
+<area shape="poly" id="edge9_Node000008_Node000014" title=" " alt="" coords="312,194,218,194,218,189,312,189"/>
+<area shape="poly" id="edge8_Node000009_Node000006" title=" " alt="" coords="102,294,68,294,68,289,102,289"/>
+<area shape="poly" id="edge18_Node000015_Node000005" title=" " alt="" coords="707,186,239,126,239,121,708,181"/>
+<area shape="rect" id="Node000016" href="$sched_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run." alt="" coords="499,254,614,279"/>
+<area shape="poly" id="edge12_Node000015_Node000016" title=" " alt="" coords="720,212,595,256,593,251,719,207"/>
+<area shape="poly" id="edge14_Node000016_Node000008" title=" " alt="" coords="516,250,443,218,408,206,410,201,445,213,518,245"/>
+<area shape="poly" id="edge15_Node000016_Node000009" title=" " alt="" coords="522,288,486,305,445,318,387,325,328,323,273,316,228,307,229,302,274,311,328,318,386,320,443,313,484,300,520,283"/>
+<area shape="rect" id="Node000017" href="$sched_8c.html#ae82260def3c053c895a522d59223af06" title="Syscall exit hook: run scheduler if proc_tick flagged preemption." alt="" coords="291,379,444,404"/>
+<area shape="poly" id="edge13_Node000016_Node000017" title=" " alt="" coords="534,291,494,326,445,362,406,381,403,377,443,357,491,322,531,287"/>
+<area shape="rect" id="Node000019" href="$sched_8c.html#ad3b5a11d3481f67c37712f8c07c04dab" title=" " alt="" coords="327,228,407,254"/>
+<area shape="poly" id="edge16_Node000016_Node000019" title=" " alt="" coords="485,260,407,249,408,244,486,254"/>
+<area shape="rect" id="Node000073" href="$sys__misc_8c.html#a5e3471c1de95c74948860ce6cac4d5ea" title=" " alt="" coords="303,278,431,303"/>
+<area shape="poly" id="edge17_Node000016_Node000073" title=" " alt="" coords="486,278,432,285,431,280,486,273"/>
+<area shape="poly" id="edge20_Node000074_Node000003" title=" " alt="" coords="655,93,613,93,613,88,655,88"/>
+<area shape="rect" id="Node000076" href="$proc_8c.html#a59cca7fd10aee8370f556558bd992481" title=" " alt="" coords="492,480,621,506"/>
+<area shape="poly" id="edge22_Node000075_Node000076" title=" " alt="" coords="703,461,611,483,610,478,702,456"/>
+<area shape="rect" id="Node000043" href="$proc_8c.html#a7c40b6ae57090e6129b798be475c9a28" title="Clone the task like fork, but the child resumes with user RSP child_stack when non&#45;zero (musl posix_s..." alt="" coords="321,480,413,506"/>
+<area shape="poly" id="edge23_Node000076_Node000043" title=" " alt="" coords="478,496,414,496,414,490,478,490"/>
+<area shape="rect" id="Node000078" href="$src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" title="Start what the rest needs: the console and the memory." alt="" coords="138,354,221,379"/>
+<area shape="poly" id="edge25_Node000077_Node000078" title=" " alt="" coords="734,313,608,370,528,399,445,420,367,430,333,428,290,420,241,403,200,382,202,377,243,398,291,414,334,422,367,425,443,414,526,393,606,365,731,308"/>
+<area shape="poly" id="edge26_Node000078_Node000006" title=" " alt="" coords="140,349,61,307,63,302,143,345"/>
 </map>

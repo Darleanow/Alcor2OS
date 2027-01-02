@@ -1,0 +1,13 @@
+<map id="take_block" name="take_block">
+<area shape="rect" id="Node000001" title="Take a new block, or the oldest clean one. NULL if all are dirty." alt="" coords="5,55,97,80"/>
+<area shape="rect" id="Node000002" href="$vmm_8h.html#acfde1af0ea5a7f8a4a36bf179efeeab8" title="Convert physical address to virtual (HHDM)." alt="" coords="145,5,248,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,52,144,33,146,38,90,57"/>
+<area shape="rect" id="Node000004" href="$pmm_8c.html#aaf1cb4d4ed39fc7c0f16f239076e2817" title="Allocate a single 4K page." alt="" coords="149,55,244,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="97,65,136,65,136,70,97,70"/>
+<area shape="rect" id="Node000006" href="$block__cache_8c.html#a82d358dec9c5e02164eb1c5262e943be" title=" " alt="" coords="150,104,243,129"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="90,78,146,97,144,102,89,83"/>
+<area shape="rect" id="Node000003" href="$vmm_8c.html#ab76ee5d33dce15d1c5c60ba558dffd77" title="Get the higher&#45;half direct map offset." alt="" coords="296,5,424,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="248,15,282,15,282,21,248,21"/>
+<area shape="rect" id="Node000005" href="$pmm_8c.html#aaed7a89cb2264555f10bf9e03b06676e" title=" " alt="" coords="313,55,407,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="244,65,299,65,299,70,244,70"/>
+</map>

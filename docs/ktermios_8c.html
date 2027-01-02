@@ -79,7 +79,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Default termios (canonical + echo) for new processes.  
+<p>Default termios (canonical + echo).  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="kstdlib_8h_source.html">alcor2/kstdlib.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="ktermios_8h_source.html">alcor2/ktermios.h</a>&gt;</code><br />
@@ -91,12 +91,12 @@ Include dependency graph for ktermios.c:</div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a1a9811c2c69a777da120ed3d4dd28520" id="r_a1a9811c2c69a777da120ed3d4dd28520"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ktermios_8c.html#a1a9811c2c69a777da120ed3d4dd28520">ktermios_init_default</a> (<a class="el" href="structk__termios__t.html">k_termios_t</a> *t)</td></tr>
-<tr class="memdesc:a1a9811c2c69a777da120ed3d4dd28520"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset <code>t</code> to the cooked-TTY defaults a freshly forked PID would expect (ICRNL|ONLCR|CS8|CREAD|CLOCAL|ISIG|ICANON|ECHO|IEXTEN, B38400, the standard control-char table).  <br /></td></tr>
+<tr class="memitem:a1a9811c2c69a777da120ed3d4dd28520" id="r_a1a9811c2c69a777da120ed3d4dd28520"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ktermios_8c.html#a1a9811c2c69a777da120ed3d4dd28520">ktermios_init_default</a> (<a class="el" href="structk__termios__t.html">k_termios_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">t</a>)</td></tr>
+<tr class="memdesc:a1a9811c2c69a777da120ed3d4dd28520"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset <code>t</code> to the defaults of a terminal (ICRNL|ONLCR|CS8|CREAD|CLOCAL|ISIG|ICANON|ECHO|IEXTEN, B38400, the standard control-char table).  <br /></td></tr>
 <tr class="separator:a1a9811c2c69a777da120ed3d4dd28520"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Default termios (canonical + echo) for new processes. </p>
+<div class="textblock"><p>Default termios (canonical + echo). </p>
 </div><h2 class="groupheader">Function Documentation</h2>
 <a id="a1a9811c2c69a777da120ed3d4dd28520" name="a1a9811c2c69a777da120ed3d4dd28520"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1a9811c2c69a777da120ed3d4dd28520">&#9670;&#160;</a></span>ktermios_init_default()</h2>
@@ -105,7 +105,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ktermios_init_default </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> ktermios_init_default </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structk__termios__t.html">k_termios_t</a> *&#160;</td>
           <td class="paramname"><em>t</em></td><td>)</td>
@@ -114,11 +114,10 @@ Functions</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Reset <code>t</code> to the cooked-TTY defaults a freshly forked PID would expect (ICRNL|ONLCR|CS8|CREAD|CLOCAL|ISIG|ICANON|ECHO|IEXTEN, B38400, the standard control-char table). </p>
-<p>Exists so callers do not duplicate the default bit-soup — keeping the initialiser in one place means a future ABI tweak only edits one file.</p>
+<p>Reset <code>t</code> to the defaults of a terminal (ICRNL|ONLCR|CS8|CREAD|CLOCAL|ISIG|ICANON|ECHO|IEXTEN, B38400, the standard control-char table). </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">t</td><td>Destination termios. Caller-owned, no NULL guard (a NULL here is a kernel logic bug — fail fast via crash). </td></tr>
+    <tr><td class="paramname">t</td><td>Destination termios. Caller-owned, no NULL guard (a NULL here is a kernel logic bug). </td></tr>
   </table>
   </dd>
 </dl>
@@ -130,7 +129,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="ktermios_8c_a1a9811c2c69a777da120ed3d4dd28520_icgraph.svg" width="100%" height="401"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="ktermios_8c_a1a9811c2c69a777da120ed3d4dd28520_icgraph.svg" width="603" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

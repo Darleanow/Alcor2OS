@@ -1,0 +1,21 @@
+<map id="extended_key" name="extended_key">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,119,80"/>
+<area shape="rect" id="Node000002" href="$grid_8c.html#a81d1fb9846695e15207aab71a96d8ff9" title="Show lines newer rows, at the next tick. Safe from IRQ." alt="" coords="167,5,373,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="114,52,166,39,200,31,202,36,167,45,115,57"/>
+<area shape="rect" id="Node000003" href="$grid_8c.html#a8a8b369ad40c10e99dc55ebc36ced5b9" title="Show lines older rows, at the next tick. Safe from IRQ." alt="" coords="176,55,364,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="119,65,162,65,162,70,119,70"/>
+<area shape="rect" id="Node000004" href="$kbd__layout_8c.html#aa97b17afa98c529295c09619c1abe862" title=" " alt="" coords="209,104,331,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="117,77,203,98,202,103,116,83"/>
+<area shape="rect" id="Node000005" href="$api_8c.html#acb3341aad43b4d1cf1c2121189cf2cc2" title="DECCKM state. When true the keyboard layer emits SS3 (OA) for cursor keys instead of CSI ([A)...." alt="" coords="421,79,628,104"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="331,108,407,100,408,106,332,113"/>
+<area shape="rect" id="Node000006" href="$tty_8c.html#ab1595e46369640a602d285cd4bc93a45" title="Queue one input byte. Called from the keyboard interrupt." alt="" coords="485,128,565,153"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="332,120,471,133,471,138,331,125"/>
+<area shape="rect" id="Node000007" href="$tty_8c.html#a3cb2d17fd82b8314f57fb846e4f8d724" title=" " alt="" coords="701,53,791,79"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="564,131,627,113,651,101,675,88,691,81,693,86,677,92,653,105,629,118,566,136"/>
+<area shape="rect" id="Node000008" href="$tty_8c.html#a23fdf59d71f048a4a0a05d52a76cd2cf" title="Signal of an interrupt key, 0 for the others." alt="" coords="701,103,791,128"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="565,133,687,119,687,125,565,139"/>
+<area shape="rect" id="Node000009" href="$sched_8c.html#af8f3f5035ec10e028284cbb3207f3dd1" title="Tell the waiting processes that a file became ready. Safe from IRQ." alt="" coords="689,152,803,177"/>
+<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="565,142,676,154,675,160,565,148"/>
+<area shape="rect" id="Node000011" href="$group_8c.html#aeac6d8dc8c5b075d5fea5a1d85ff5758" title="Deliver signum to a process group, 0 only checks that it exists." alt="" coords="676,201,816,227"/>
+<area shape="poly" id="edge9_Node000006_Node000011" title=" " alt="" coords="565,151,695,194,693,199,563,156"/>
+</map>

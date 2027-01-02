@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Clone an address space for fork().">
+<g id="a_Node000001"><a xlink:title="Clone user mappings for fork.">
 <polygon fill="#999999" stroke="#666666" points="490,-37 339,-37 339,-18 490,-18 490,-37"/>
 <text text-anchor="middle" x="414.5" y="-25" font-family="Helvetica,sans-Serif" font-size="10.00">vmm_clone_address_space</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="proc_8c.html#ae0b5ff2cf0f82c1541d94579692c0e84" target="_top" xlink:title=" ">
+<g id="a_Node000002"><a xlink:href="proc_8c.html#a59cca7fd10aee8370f556558bd992481" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="303,-37 206,-37 206,-18 303,-18 303,-37"/>
 <text text-anchor="middle" x="254.5" y="-25" font-family="Helvetica,sans-Serif" font-size="10.00">setup_child_mm</text>
 </a>
@@ -84,7 +84,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="sys__proc_8c.html#abb73ea77ef1d8ed5f068ab9d52210cb6" target="_top" xlink:title="Duplicate the calling process (clone).">
+<g id="a_Node000006"><a xlink:href="sys__proc_8c.html#acbae89b6a5dc8dd359022e01be250846" target="_top" xlink:title="Duplicate the calling process (clone).">
 <polygon fill="white" stroke="#666666" points="65,-19 0,-19 0,0 65,0 65,-19"/>
 <text text-anchor="middle" x="32.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sys_clone</text>
 </a>

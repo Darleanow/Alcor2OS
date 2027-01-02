@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="alloc_8c.html" target="_top" xlink:title="Block + inode allocation bitmap operations.">
+<g id="a_Node000002"><a xlink:href="alloc_8c.html" target="_top" xlink:title="Allocation of the blocks and the inodes.">
 <polygon fill="white" stroke="#666666" points="102,-19 0,-19 0,0 102,0 102,-19"/>
 <text text-anchor="middle" x="51" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">src/fs/ext2/alloc.c</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="dir_8c.html" target="_top" xlink:title="High&#45;level directory operations — readdir, mkdir, unlink, rmdir.">
+<g id="a_Node000005"><a xlink:href="dir_8c.html" target="_top" xlink:title="High&#45;level directory operations &#45; readdir, mkdir, unlink, rmdir.">
 <polygon fill="white" stroke="#666666" points="481.5,-19 390.5,-19 390.5,0 481.5,0 481.5,-19"/>
 <text text-anchor="middle" x="436" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">src/fs/ext2/dir.c</text>
 </a>
@@ -92,7 +92,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="dir__entry_8c.html" target="_top" xlink:title="On&#45;disk directory entry primitives — lookup, insert, remove, emptiness check.">
+<g id="a_Node000006"><a xlink:href="dir__entry_8c.html" target="_top" xlink:title="On&#45;disk directory entry primitives &#45; lookup, insert, remove, emptiness check.">
 <polygon fill="white" stroke="#666666" points="620.5,-19 499.5,-19 499.5,0 620.5,0 620.5,-19"/>
 <text text-anchor="middle" x="560" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">src/fs/ext2/dir_entry.c</text>
 </a>
@@ -110,7 +110,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="file_8c.html" target="_top" xlink:title="File open / close / read / write / truncate / flush — the public ext2 byte&#45;oriented API.">
+<g id="a_Node000007"><a xlink:href="file_8c.html" target="_top" xlink:title="File open / close / read / write / truncate / flush &#45; the public ext2 byte&#45;oriented API.">
 <polygon fill="white" stroke="#666666" points="733,-19 639,-19 639,0 733,0 733,-19"/>
 <text text-anchor="middle" x="686" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">src/fs/ext2/file.c</text>
 </a>

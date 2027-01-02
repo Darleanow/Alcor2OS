@@ -76,7 +76,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Linked list of file redirections attached to an AST_CMD. The target string is heap-owned. Multiple redirs targeting the same fd apply in order (last one wins, matching bash).  
+<p>Redirections of a command, applied in the order of the source.  
  <a href="structredir.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="ast_8h_source.html">ast.h</a>&gt;</code></p>
@@ -90,13 +90,13 @@ Collaboration diagram for redir:</div>
 Public Attributes</h2></td></tr>
 <tr class="memitem:aa797fb6cbbad82ee0ace87ab255964b7" id="r_aa797fb6cbbad82ee0ace87ab255964b7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="ast_8h.html#a1136dbd6576f933f85392c6f67f785c9">redir_kind_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structredir.html#aa797fb6cbbad82ee0ace87ab255964b7">kind</a></td></tr>
 <tr class="separator:aa797fb6cbbad82ee0ace87ab255964b7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a69334ba17c9bca76b49afb64fbfe2459" id="r_a69334ba17c9bca76b49afb64fbfe2459"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structredir.html#a69334ba17c9bca76b49afb64fbfe2459">target</a></td></tr>
+<tr class="memitem:a69334ba17c9bca76b49afb64fbfe2459" id="r_a69334ba17c9bca76b49afb64fbfe2459"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structredir.html#a69334ba17c9bca76b49afb64fbfe2459">target</a></td></tr>
 <tr class="separator:a69334ba17c9bca76b49afb64fbfe2459"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abc9693a3ea79446228c25554bf0f0f6a" id="r_abc9693a3ea79446228c25554bf0f0f6a"><td class="memItemLeft" align="right" valign="top">struct <a class="el" href="structredir.html">redir</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structredir.html#abc9693a3ea79446228c25554bf0f0f6a">next</a></td></tr>
+<tr class="memitem:abc9693a3ea79446228c25554bf0f0f6a" id="r_abc9693a3ea79446228c25554bf0f0f6a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structredir.html">redir</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structredir.html#abc9693a3ea79446228c25554bf0f0f6a">next</a></td></tr>
 <tr class="separator:abc9693a3ea79446228c25554bf0f0f6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Linked list of file redirections attached to an AST_CMD. The target string is heap-owned. Multiple redirs targeting the same fd apply in order (last one wins, matching bash). </p>
+<div class="textblock"><p>Redirections of a command, applied in the order of the source. </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="aa797fb6cbbad82ee0ace87ab255964b7" name="aa797fb6cbbad82ee0ace87ab255964b7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa797fb6cbbad82ee0ace87ab255964b7">&#9670;&#160;</a></span>kind</h2>
@@ -119,7 +119,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">struct <a class="el" href="structredir.html">redir</a>* redir::next</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structredir.html">redir</a>* redir::next</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -133,7 +133,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">char* redir::target</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a>* redir::target</td>
         </tr>
       </table>
 </div><div class="memdoc">

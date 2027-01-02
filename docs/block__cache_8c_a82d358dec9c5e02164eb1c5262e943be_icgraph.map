@@ -1,0 +1,20 @@
+<map id="unlink_age" name="unlink_age">
+<area shape="rect" id="Node000001" title=" " alt="" coords="847,5,940,31"/>
+<area shape="rect" id="Node000002" href="$block__cache_8c.html#a97d19abd6a85cfd1ad12c1b79158009e" title="Block number with its content, read if needed." alt="" coords="332,31,427,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="833,16,671,11,573,14,475,22,422,33,421,28,474,17,573,8,671,6,833,11"/>
+<area shape="rect" id="Node000009" href="$block__cache_8c.html#afbe47b8d84fa9043a6f358184338f665" title="Take a new block, or the oldest clean one. NULL if all are dirty." alt="" coords="707,31,799,56"/>
+<area shape="poly" id="edge6_Node000001_Node000009" title=" " alt="" coords="834,31,800,38,799,32,833,26"/>
+<area shape="rect" id="Node000003" href="$block__cache_8c.html#a8ae009cc365467a311f6306c42e8a33d" title=" " alt="" coords="186,31,282,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="318,46,282,46,282,41,318,41"/>
+<area shape="rect" id="Node000008" href="$block__cache_8c.html#ae474aa5d05b86ec0403aadc7bf8d52a6" title=" " alt="" coords="184,80,284,105"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="329,63,273,82,272,77,327,58"/>
+<area shape="rect" id="Node000004" href="$block__cache_8c.html#abc3920f95883aea0a40d0e15fb693c4c" title="Put the cache in front of a disk. There is a single one." alt="" coords="5,56,136,81"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="173,55,137,61,136,56,172,50"/>
+<area shape="poly" id="edge5_Node000008_Node000004" title=" " alt="" coords="170,86,136,81,137,76,171,81"/>
+<area shape="rect" id="Node000010" href="$block__cache_8c.html#a63202c75260ee3de6ee0e8fddea34b74" title="Find or add a block. A new one has any content. NULL on error." alt="" coords="573,31,659,56"/>
+<area shape="poly" id="edge7_Node000009_Node000010" title=" " alt="" coords="693,46,659,46,659,41,693,41"/>
+<area shape="poly" id="edge8_Node000010_Node000008" title=" " alt="" coords="564,62,526,71,395,88,285,94,284,89,395,82,525,66,562,57"/>
+<area shape="rect" id="Node000011" href="$block__cache_8c.html#ab1a031f917c839ad1198e7518cd5122d" title="Read block number and some of the next ones." alt="" coords="475,31,525,56"/>
+<area shape="poly" id="edge9_Node000010_Node000011" title=" " alt="" coords="559,46,526,46,526,41,559,41"/>
+<area shape="poly" id="edge10_Node000011_Node000002" title=" " alt="" coords="461,46,427,46,427,41,461,41"/>
+</map>

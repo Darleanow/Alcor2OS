@@ -1,0 +1,40 @@
+<map id="proc_wait" name="proc_wait">
+<area shape="rect" id="Node000001" title="Like proc_sleep, but also returns &#45;ERESTART on a signal." alt="" coords="468,129,553,155"/>
+<area shape="rect" id="Node000002" href="$sys__misc_8c.html#ab2527cbb52a201bd50253447b846184b" title=" " alt="" coords="315,5,406,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="491,120,460,82,418,44,399,33,401,29,422,40,463,78,495,116"/>
+<area shape="rect" id="Node000004" href="$pipe_8c.html#a0808e79c1f5d4088525ea36f30518d10" title="Read up to count bytes from the pipe&#39;s read end." alt="" coords="304,55,417,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="475,124,419,94,394,83,396,78,421,89,478,120"/>
+<area shape="rect" id="Node000008" href="$pipe_8c.html#a3d67b2d86535ddef90ead670bbe53f10" title="Write up to count bytes to the pipe&#39;s write end." alt="" coords="302,104,419,129"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="454,135,419,129,420,124,455,130"/>
+<area shape="rect" id="Node000012" href="$sched_8c.html#a4d2e3ad87b9a4133b6b4d47913574871" title="Wait for the next proc_io_event." alt="" coords="309,153,413,179"/>
+<area shape="poly" id="edge9_Node000001_Node000012" title=" " alt="" coords="455,154,414,160,413,155,454,148"/>
+<area shape="rect" id="Node000020" href="$proc_8c.html#a6915d539f11de3b93e8316c67f23301b" title="Wait for any child or specific child process." alt="" coords="308,203,413,228"/>
+<area shape="poly" id="edge17_Node000001_Node000020" title=" " alt="" coords="476,164,421,192,393,205,391,200,419,188,474,159"/>
+<area shape="rect" id="Node000022" href="$sys__io_8c.html#a6bf00aba4d72f8897ce7d0fbc2621da9" title="Sleep for req, a struct timespec. rem gets what is left when a signal ends the sleep." alt="" coords="301,252,420,277"/>
+<area shape="poly" id="edge19_Node000001_Node000022" title=" " alt="" coords="494,167,463,205,422,242,399,254,396,250,418,237,459,201,490,164"/>
+<area shape="rect" id="Node000003" href="$sys__misc_8c.html#a977b9239daf6dcc3ace0cdbea1429a32" title=" " alt="" coords="156,5,241,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="302,21,241,21,241,15,302,15"/>
+<area shape="rect" id="Node000005" href="$vfs_8c.html#aa43ccf694fc49a889902be97e38e32db" title="Read up to count bytes from fd into buf." alt="" coords="159,55,238,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="290,70,238,70,238,65,290,65"/>
+<area shape="rect" id="Node000006" href="$sys__io_8c.html#ab38ca8a12d444d422110e6cf01668b6f" title="Read up to count bytes from fd into buf." alt="" coords="11,55,91,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="146,70,91,70,91,65,146,65"/>
+<area shape="rect" id="Node000009" href="$vfs_8c.html#a802e2397ea43dd94acf2feae98d44cba" title="Write count bytes from buf to fd." alt="" coords="157,104,240,129"/>
+<area shape="poly" id="edge7_Node000008_Node000009" title=" " alt="" coords="288,119,240,119,240,114,288,114"/>
+<area shape="rect" id="Node000010" href="$sys__io_8c.html#a6c066ed23573cca047ccb7a21372fe56" title="Write count bytes from buf to fd." alt="" coords="9,104,93,129"/>
+<area shape="poly" id="edge8_Node000009_Node000010" title=" " alt="" coords="144,119,93,119,93,114,144,114"/>
+<area shape="rect" id="Node000013" href="$tty_8c.html#ad1c508f51dbb00bb83d753bf592bbd46" title=" " alt="" coords="157,153,240,179"/>
+<area shape="poly" id="edge10_Node000012_Node000013" title=" " alt="" coords="295,169,240,169,240,163,295,163"/>
+<area shape="rect" id="Node000016" href="$tty_8c.html#a66e1401ae04bc0ca9edc223b264c7936" title=" " alt="" coords="157,203,240,228"/>
+<area shape="poly" id="edge12_Node000012_Node000016" title=" " alt="" coords="306,185,241,205,240,200,305,180"/>
+<area shape="rect" id="Node000017" href="$sys__io_8c.html#a7d1fd21a94349bd9cc8c0076d9cf4a3e" title="Wait for a file event. Returns 1 to check again, 0 once the time is over, or &#45;EINTR." alt="" coords="144,252,253,277"/>
+<area shape="poly" id="edge14_Node000012_Node000017" title=" " alt="" coords="311,187,303,192,289,204,279,216,270,228,255,241,233,254,230,250,252,237,266,225,275,213,285,201,300,188,308,183"/>
+<area shape="rect" id="Node000014" href="$tty_8c.html#ab7cb5c6c9e3033cd4698d28093c3f426" title="read(2) on the terminal." alt="" coords="13,165,89,191"/>
+<area shape="poly" id="edge11_Node000013_Node000014" title=" " alt="" coords="144,173,89,178,89,172,144,168"/>
+<area shape="poly" id="edge13_Node000016_Node000014" title=" " alt="" coords="144,204,88,190,90,185,145,199"/>
+<area shape="rect" id="Node000018" href="$sys__io_8c.html#a317de752ab6b3f4fd07dd4a017d28a91" title="Wait until one of nfds_u files is ready (poll)." alt="" coords="13,239,88,264"/>
+<area shape="poly" id="edge15_Node000017_Node000018" title=" " alt="" coords="130,261,88,257,89,252,130,256"/>
+<area shape="rect" id="Node000019" href="$sys__io_8c.html#a9f0e777d863beaf769738e14a7bc6e20" title="Wait until a file of the sets is ready (select)." alt="" coords="5,288,96,313"/>
+<area shape="poly" id="edge16_Node000017_Node000019" title=" " alt="" coords="133,283,97,292,95,287,132,278"/>
+<area shape="rect" id="Node000021" href="$sys__proc_8c.html#af13fb92f015012135dc7807a1c69d9ca" title="Wait for a child process to change state (wait4)." alt="" coords="155,301,242,327"/>
+<area shape="poly" id="edge18_Node000020_Node000021" title=" " alt="" coords="311,237,303,241,289,254,279,265,270,278,255,291,233,304,230,299,252,287,266,274,275,262,285,250,300,237,308,232"/>
+</map>

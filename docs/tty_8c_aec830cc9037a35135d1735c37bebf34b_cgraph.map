@@ -1,0 +1,26 @@
+<map id="echo" name="echo">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,251,59,276"/>
+<area shape="rect" id="Node000002" href="$api_8c.html#aded4c255c4f1f8e44ae3f666ca54aae8" title="Print UTF&#45;8 text with ANSI escape sequences. Not for interrupts. The timer draws it,..." alt="" coords="107,251,239,276"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="59,261,93,261,93,266,59,266"/>
+<area shape="rect" id="Node000003" href="$ansi_8c.html#aed57f05021fc0a714155c4f892ef5cee" title="Entry of the parser." alt="" coords="299,104,385,129"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="187,248,314,137,318,141,191,252"/>
+<area shape="rect" id="Node000042" href="$render_8c.html#ac707fe48c2b7c2a32b470c8ad4351f3d" title="Clear the pixels, and draw everything at the next render." alt="" coords="287,251,397,276"/>
+<area shape="poly" id="edge8_Node000002_Node000042" title=" " alt="" coords="239,261,273,261,273,266,239,266"/>
+<area shape="rect" id="Node000049" href="$pit_8c.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes." alt="" coords="297,300,387,325"/>
+<area shape="poly" id="edge12_Node000002_Node000049" title=" " alt="" coords="218,273,285,293,283,298,216,279"/>
+<area shape="rect" id="Node000004" href="$ansi_8c.html#a7fd1926dc1bcdd98794488807df72221" title="Byte after ESC ( or ESC ): 0 is DEC Special Graphics." alt="" coords="445,5,588,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="357,101,395,71,444,40,458,33,460,38,447,44,398,75,360,106"/>
+<area shape="rect" id="Node000005" href="$ansi_8c.html#a02fc143e65dd6786ede77f13e0d80641" title="Byte of a CSI sequence: the first that is not a parameter ends it." alt="" coords="461,55,573,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="385,102,457,81,458,87,386,107"/>
+<area shape="rect" id="Node000036" href="$ansi_8c.html#a862bec20ffdb4a79ec0e9b93ed56c94a" title="Byte after ESC. The sequences that we do not know are dropped." alt="" coords="459,104,575,129"/>
+<area shape="poly" id="edge5_Node000003_Node000036" title=" " alt="" coords="385,114,444,114,444,119,385,119"/>
+<area shape="rect" id="Node000037" href="$ansi_8c.html#a95caeb62a209e7d835114c4b18ef080b" title=" " alt="" coords="475,177,559,203"/>
+<area shape="poly" id="edge6_Node000003_Node000037" title=" " alt="" coords="374,127,474,169,472,174,372,132"/>
+<area shape="poly" id="edge7_Node000037_Node000037" title=" " alt="" coords="488,179,482,169,485,159,497,153,517,151,541,154,551,163,547,167,538,159,517,156,498,158,489,163,487,168,492,176"/>
+<area shape="rect" id="Node000043" href="$fb__console_2mouse_8c.html#a55a0b83e9948eaeea27b58c3ca51a018" title="The pixels of the arrow were overwritten." alt="" coords="464,227,569,252"/>
+<area shape="poly" id="edge9_Node000042_Node000043" title=" " alt="" coords="397,253,450,246,450,251,398,258"/>
+<area shape="rect" id="Node000044" href="$pixel_8c.html#ac70d955867a9b201dcb047d17e3712dd" title="Fill the screen, margins included, with the default background." alt="" coords="447,276,586,301"/>
+<area shape="poly" id="edge10_Node000042_Node000044" title=" " alt="" coords="398,269,434,274,433,279,397,274"/>
+<area shape="rect" id="Node000048" href="$render_8c.html#ab4510e56340c082064c14195daaf2a48" title="Draw cells again at the next render: their pixels were overwritten. The limits are included and can b..." alt="" coords="467,325,566,351"/>
+<area shape="poly" id="edge11_Node000042_Node000048" title=" " alt="" coords="374,274,399,285,446,310,465,318,463,323,444,315,396,290,372,279"/>
+</map>

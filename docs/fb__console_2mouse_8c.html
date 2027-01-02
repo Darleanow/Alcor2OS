@@ -74,7 +74,6 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
-<a href="#nested-classes">Classes</a> &#124;
 <a href="#define-members">Macros</a> &#124;
 <a href="#func-members">Functions</a> &#124;
 <a href="#var-members">Variables</a>  </div>
@@ -82,7 +81,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Software mouse cursor overlay for the framebuffer console.  
+<p>Arrow of the mouse: white, with a black border to be visible on any background. Where it was, the cells are drawn again.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="drivers_2mouse_8h_source.html">alcor2/drivers/mouse.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="types_8h_source.html">alcor2/types.h</a>&gt;</code><br />
@@ -90,70 +89,66 @@ $(function() {
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for mouse.c:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c__incl.svg" width="100%" height="569"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c__incl.svg" width="574" height="359"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><table class="memberdecls">
-<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
-Classes</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structmouse__cur__state.html">mouse_cur_state</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Position and paint-state of the software mouse cursor.  <a href="structmouse__cur__state.html#details">More...</a><br /></td></tr>
-<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:ab43fd1a78c72986c94577fac7ca6127b" id="r_ab43fd1a78c72986c94577fac7ca6127b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#ab43fd1a78c72986c94577fac7ca6127b">MOUSE_CURSOR_W</a>&#160;&#160;&#160;12</td></tr>
-<tr class="memdesc:ab43fd1a78c72986c94577fac7ca6127b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Width of the <a class="el" href="fb__console_2mouse_8c.html#a8b23c3e97049987ae2b236577d4f2f33">cursor_bitmap</a> in pixels.  <br /></td></tr>
+<tr class="memitem:ab43fd1a78c72986c94577fac7ca6127b" id="r_ab43fd1a78c72986c94577fac7ca6127b"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#ab43fd1a78c72986c94577fac7ca6127b">MOUSE_CURSOR_W</a>&#160;&#160;&#160;12</td></tr>
 <tr class="separator:ab43fd1a78c72986c94577fac7ca6127b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a033279b73ca2f0501652f190b95848e0" id="r_a033279b73ca2f0501652f190b95848e0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a033279b73ca2f0501652f190b95848e0">MOUSE_CURSOR_H</a>&#160;&#160;&#160;19</td></tr>
-<tr class="memdesc:a033279b73ca2f0501652f190b95848e0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Height of the <a class="el" href="fb__console_2mouse_8c.html#a8b23c3e97049987ae2b236577d4f2f33">cursor_bitmap</a> in pixels.  <br /></td></tr>
+<tr class="memitem:a033279b73ca2f0501652f190b95848e0" id="r_a033279b73ca2f0501652f190b95848e0"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a033279b73ca2f0501652f190b95848e0">MOUSE_CURSOR_H</a>&#160;&#160;&#160;19</td></tr>
 <tr class="separator:a033279b73ca2f0501652f190b95848e0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adc7fd6b88549a62c7f5196d3e93d0aeb" id="r_adc7fd6b88549a62c7f5196d3e93d0aeb"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#adc7fd6b88549a62c7f5196d3e93d0aeb">MOUSE_CURSOR_FILL</a>&#160;&#160;&#160;0xFFFFFFu</td></tr>
-<tr class="memdesc:adc7fd6b88549a62c7f5196d3e93d0aeb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill (white) colour for the cursor body.  <br /></td></tr>
+<tr class="memitem:adc7fd6b88549a62c7f5196d3e93d0aeb" id="r_adc7fd6b88549a62c7f5196d3e93d0aeb"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#adc7fd6b88549a62c7f5196d3e93d0aeb">MOUSE_CURSOR_FILL</a>&#160;&#160;&#160;0xFFFFFFu</td></tr>
 <tr class="separator:adc7fd6b88549a62c7f5196d3e93d0aeb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad9c3068d07a63d842740d256589cb775" id="r_ad9c3068d07a63d842740d256589cb775"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#ad9c3068d07a63d842740d256589cb775">MOUSE_CURSOR_HALO</a>&#160;&#160;&#160;0x000000u</td></tr>
-<tr class="memdesc:ad9c3068d07a63d842740d256589cb775"><td class="mdescLeft">&#160;</td><td class="mdescRight">Halo (black) colour painted around the body for contrast.  <br /></td></tr>
+<tr class="memitem:ad9c3068d07a63d842740d256589cb775" id="r_ad9c3068d07a63d842740d256589cb775"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#ad9c3068d07a63d842740d256589cb775">MOUSE_CURSOR_HALO</a>&#160;&#160;&#160;0x000000u</td></tr>
 <tr class="separator:ad9c3068d07a63d842740d256589cb775"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab66a27f222bc6827906cddf1c395f9f4" id="r_ab66a27f222bc6827906cddf1c395f9f4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#ab66a27f222bc6827906cddf1c395f9f4">BIT_MSB_16</a>&#160;&#160;&#160;0x8000u</td></tr>
-<tr class="memdesc:ab66a27f222bc6827906cddf1c395f9f4"><td class="mdescLeft">&#160;</td><td class="mdescRight">MSB of a 16-bit bitmap row — used as the seed for the left-to-right column scan via <code></code>(BIT_MSB_16 &gt;&gt; col). Named so the shift in <a class="el" href="fb__console_2mouse_8c.html#acc7b565443144b8f73deb03d66d54f16">cursor_bit</a> reads as a sweep, not a magic constant.  <br /></td></tr>
+<tr class="memitem:ab66a27f222bc6827906cddf1c395f9f4" id="r_ab66a27f222bc6827906cddf1c395f9f4"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#ab66a27f222bc6827906cddf1c395f9f4">BIT_MSB_16</a>&#160;&#160;&#160;0x8000u</td></tr>
 <tr class="separator:ab66a27f222bc6827906cddf1c395f9f4"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:acc7b565443144b8f73deb03d66d54f16" id="r_acc7b565443144b8f73deb03d66d54f16"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#acc7b565443144b8f73deb03d66d54f16">cursor_bit</a> (int row, int col)</td></tr>
-<tr class="memdesc:acc7b565443144b8f73deb03d66d54f16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Test whether the (row, col) of the arrow bitmap is set.  <br /></td></tr>
+<tr class="memitem:acc7b565443144b8f73deb03d66d54f16" id="r_acc7b565443144b8f73deb03d66d54f16"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#acc7b565443144b8f73deb03d66d54f16">cursor_bit</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> row, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> col)</td></tr>
+<tr class="memdesc:acc7b565443144b8f73deb03d66d54f16"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the arrow has this pixel. It has none outside of its rows and columns.  <br /></td></tr>
 <tr class="separator:acc7b565443144b8f73deb03d66d54f16"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8ae650740465d27698738640e0836a96" id="r_a8ae650740465d27698738640e0836a96"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a8ae650740465d27698738640e0836a96">mouse_cursor_paint</a> (<a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> cx, <a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> cy)</td></tr>
-<tr class="memdesc:a8ae650740465d27698738640e0836a96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paint the arrow at (<code>cx</code>, <code>cy</code>) in two passes.  <br /></td></tr>
-<tr class="separator:a8ae650740465d27698738640e0836a96"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5c8ae3f66b1a4b466f8f05de69c72cff" id="r_a5c8ae3f66b1a4b466f8f05de69c72cff"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a5c8ae3f66b1a4b466f8f05de69c72cff">fill_cursor_footprint_bg</a> (int x0, int y0, int x1, int y1)</td></tr>
-<tr class="memdesc:a5c8ae3f66b1a4b466f8f05de69c72cff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wipe the arrow's footprint and restore the cells beneath.  <br /></td></tr>
-<tr class="separator:a5c8ae3f66b1a4b466f8f05de69c72cff"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a906bc8eb5537d1c6fac0db66df2dad8e" id="r_a906bc8eb5537d1c6fac0db66df2dad8e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a906bc8eb5537d1c6fac0db66df2dad8e">reblit_cells_under_footprint</a> (int x0, int y0, int x1, int y1)</td></tr>
-<tr class="memdesc:a906bc8eb5537d1c6fac0db66df2dad8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Re-blit every cell that the cursor footprint touched, restoring the characters under it.  <br /></td></tr>
-<tr class="separator:a906bc8eb5537d1c6fac0db66df2dad8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a05afd0ea2119945dc3b079c2b5b99a66" id="r_a05afd0ea2119945dc3b079c2b5b99a66"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a05afd0ea2119945dc3b079c2b5b99a66">mouse_cursor_erase</a> (<a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> cx, <a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> cy)</td></tr>
-<tr class="separator:a05afd0ea2119945dc3b079c2b5b99a66"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a261a735182368be5acb1566346962626" id="r_a261a735182368be5acb1566346962626"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a261a735182368be5acb1566346962626">mouse_cursor_render</a> (void)</td></tr>
-<tr class="memdesc:a261a735182368be5acb1566346962626"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paint or move the software mouse cursor to the current PS/2 position.  <br /></td></tr>
-<tr class="separator:a261a735182368be5acb1566346962626"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a677e4373c35c0f708dfa5c99ce5051ba" id="r_a677e4373c35c0f708dfa5c99ce5051ba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a677e4373c35c0f708dfa5c99ce5051ba">mouse_cursor_invalidate_for_scroll</a> (void)</td></tr>
-<tr class="memdesc:a677e4373c35c0f708dfa5c99ce5051ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Erase the cursor (if drawn) so an imminent scrollback pixel-move doesn't kmemcpy a stale arrow into a new row.  <br /></td></tr>
-<tr class="separator:a677e4373c35c0f708dfa5c99ce5051ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae5f0507a92c6c100661c22cd379e2caa" id="r_ae5f0507a92c6c100661c22cd379e2caa"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#ae5f0507a92c6c100661c22cd379e2caa">mouse_cursor_drop</a> (void)</td></tr>
-<tr class="memdesc:ae5f0507a92c6c100661c22cd379e2caa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Forget the painted-at position without touching pixels.  <br /></td></tr>
-<tr class="separator:ae5f0507a92c6c100661c22cd379e2caa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7f582fd109f65d70ec0f28b11bc48b24" id="r_a7f582fd109f65d70ec0f28b11bc48b24"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a7f582fd109f65d70ec0f28b11bc48b24">arrow_draw</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="separator:a7f582fd109f65d70ec0f28b11bc48b24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa1835e394f82b989b305aebb8994f0db" id="r_aa1835e394f82b989b305aebb8994f0db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#aa1835e394f82b989b305aebb8994f0db">cell_of</a> (<a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">pixel</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">cell_size</a>)</td></tr>
+<tr class="memdesc:aa1835e394f82b989b305aebb8994f0db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell column or row of a pixel, or one outside of the grid.  <br /></td></tr>
+<tr class="separator:aa1835e394f82b989b305aebb8994f0db"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4cf546f350d7e6ee506491e6bf0337ff" id="r_a4cf546f350d7e6ee506491e6bf0337ff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a4cf546f350d7e6ee506491e6bf0337ff">arrow_erase</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="separator:a4cf546f350d7e6ee506491e6bf0337ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab37c3208a32ff3861dfc4b084b5ae68f" id="r_ab37c3208a32ff3861dfc4b084b5ae68f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#ab37c3208a32ff3861dfc4b084b5ae68f">arrow_moved</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:ab37c3208a32ff3861dfc4b084b5ae68f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the arrow is not where the mouse is.  <br /></td></tr>
+<tr class="separator:ab37c3208a32ff3861dfc4b084b5ae68f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8c6f4c879881d4fbd252c1ebd0a13ad6" id="r_a8c6f4c879881d4fbd252c1ebd0a13ad6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a8c6f4c879881d4fbd252c1ebd0a13ad6">arrow_begin</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:a8c6f4c879881d4fbd252c1ebd0a13ad6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Before the cells are drawn: erase the arrow if the mouse moved.  <br /></td></tr>
+<tr class="separator:a8c6f4c879881d4fbd252c1ebd0a13ad6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab44ff16aa1c874917d98572895188bc6" id="r_ab44ff16aa1c874917d98572895188bc6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#ab44ff16aa1c874917d98572895188bc6">arrow_covers</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> col, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> row)</td></tr>
+<tr class="memdesc:ab44ff16aa1c874917d98572895188bc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the arrow is over a part of a cell.  <br /></td></tr>
+<tr class="separator:ab44ff16aa1c874917d98572895188bc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a55a0b83e9948eaeea27b58c3ca51a018" id="r_a55a0b83e9948eaeea27b58c3ca51a018"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a55a0b83e9948eaeea27b58c3ca51a018">arrow_forget</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:a55a0b83e9948eaeea27b58c3ca51a018"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pixels of the arrow were overwritten.  <br /></td></tr>
+<tr class="separator:a55a0b83e9948eaeea27b58c3ca51a018"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a8b23c3e97049987ae2b236577d4f2f33" id="r_a8b23c3e97049987ae2b236577d4f2f33"><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a8b23c3e97049987ae2b236577d4f2f33">cursor_bitmap</a> [19]</td></tr>
-<tr class="memdesc:a8b23c3e97049987ae2b236577d4f2f33"><td class="mdescLeft">&#160;</td><td class="mdescRight">Opaque arrow cursor bitmap, <a class="el" href="fb__console_2mouse_8c.html#ab43fd1a78c72986c94577fac7ca6127b">MOUSE_CURSOR_W</a> wide x <a class="el" href="fb__console_2mouse_8c.html#a033279b73ca2f0501652f190b95848e0">MOUSE_CURSOR_H</a> tall.  <br /></td></tr>
+<tr class="memitem:a8b23c3e97049987ae2b236577d4f2f33" id="r_a8b23c3e97049987ae2b236577d4f2f33"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a8b23c3e97049987ae2b236577d4f2f33">cursor_bitmap</a> [19]</td></tr>
+<tr class="memdesc:a8b23c3e97049987ae2b236577d4f2f33"><td class="mdescLeft">&#160;</td><td class="mdescRight">One row per entry, the most significant bit on the left.  <br /></td></tr>
 <tr class="separator:a8b23c3e97049987ae2b236577d4f2f33"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7467f15fd275dcd7366269ad48ba7ee1" id="r_a7467f15fd275dcd7366269ad48ba7ee1"><td class="memItemLeft" align="right" valign="top">static struct <a class="el" href="structmouse__cur__state.html">mouse_cur_state</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a7467f15fd275dcd7366269ad48ba7ee1">mouse_cur</a></td></tr>
-<tr class="separator:a7467f15fd275dcd7366269ad48ba7ee1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48d637caef28b53e63f8aec635f850a5" id="r_a48d637caef28b53e63f8aec635f850a5"><td class="memItemLeft" >struct {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4e1bcbbce26b3bd408c4988cfa224719" id="r_a4e1bcbbce26b3bd408c4988cfa224719"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;&#160;&#160;<a class="el" href="fb__console_2mouse_8c.html#a8d91e25a674104ae23d71b57da4718d2">drawn</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a4e1bcbbce26b3bd408c4988cfa224719"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adcc51081e163c4b7a425b6083f3d2a9c" id="r_adcc51081e163c4b7a425b6083f3d2a9c"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a>&#160;&#160;&#160;<a class="el" href="fb__console_2mouse_8c.html#af59ec92c1930b63ed6067ba4ef04b409">x</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:adcc51081e163c4b7a425b6083f3d2a9c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9670532f471d45d025a32919abcd98a3" id="r_a9670532f471d45d025a32919abcd98a3"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a>&#160;&#160;&#160;<a class="el" href="fb__console_2mouse_8c.html#a3ee2230b581a3bb430260bf3ef74820d">y</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a9670532f471d45d025a32919abcd98a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a48d637caef28b53e63f8aec635f850a5" id="r_a48d637caef28b53e63f8aec635f850a5"><td class="memItemLeft" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_2mouse_8c.html#a48d637caef28b53e63f8aec635f850a5">arrow</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memdesc:a48d637caef28b53e63f8aec635f850a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Where the arrow is on the screen.  <br /></td></tr>
+<tr class="separator:a48d637caef28b53e63f8aec635f850a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Software mouse cursor overlay for the framebuffer console. </p>
-<p>12×19 white arrow with a one-pixel black halo so the pointer stays legible on any background. Erase is destructive: it paints the framebuffer default-bg over the cursor footprint and re-blits the cells underneath, which is correct as long as the underlying cells are still valid (the scroll path calls <a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#a677e4373c35c0f708dfa5c99ce5051ba">mouse_cursor_invalidate_for_scroll</a> before moving pixels so a stale copy never gets dragged along). </p>
+<div class="textblock"><p>Arrow of the mouse: white, with a black border to be visible on any background. Where it was, the cells are drawn again. </p>
 </div><h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="ab66a27f222bc6827906cddf1c395f9f4" name="ab66a27f222bc6827906cddf1c395f9f4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ab66a27f222bc6827906cddf1c395f9f4">&#9670;&#160;</a></span>BIT_MSB_16</h2>
@@ -162,12 +157,10 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define BIT_MSB_16&#160;&#160;&#160;0x8000u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> BIT_MSB_16&#160;&#160;&#160;0x8000u</td>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>MSB of a 16-bit bitmap row — used as the seed for the left-to-right column scan via <code></code>(BIT_MSB_16 &gt;&gt; col). Named so the shift in <a class="el" href="fb__console_2mouse_8c.html#acc7b565443144b8f73deb03d66d54f16">cursor_bit</a> reads as a sweep, not a magic constant. </p>
 
 </div>
 </div>
@@ -178,12 +171,10 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MOUSE_CURSOR_FILL&#160;&#160;&#160;0xFFFFFFu</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> MOUSE_CURSOR_FILL&#160;&#160;&#160;0xFFFFFFu</td>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Fill (white) colour for the cursor body. </p>
 
 </div>
 </div>
@@ -194,12 +185,10 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MOUSE_CURSOR_H&#160;&#160;&#160;19</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> MOUSE_CURSOR_H&#160;&#160;&#160;19</td>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Height of the <a class="el" href="fb__console_2mouse_8c.html#a8b23c3e97049987ae2b236577d4f2f33">cursor_bitmap</a> in pixels. </p>
 
 </div>
 </div>
@@ -210,12 +199,10 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MOUSE_CURSOR_HALO&#160;&#160;&#160;0x000000u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> MOUSE_CURSOR_HALO&#160;&#160;&#160;0x000000u</td>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Halo (black) colour painted around the body for contrast. </p>
 
 </div>
 </div>
@@ -226,16 +213,247 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MOUSE_CURSOR_W&#160;&#160;&#160;12</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> MOUSE_CURSOR_W&#160;&#160;&#160;12</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Width of the <a class="el" href="fb__console_2mouse_8c.html#a8b23c3e97049987ae2b236577d4f2f33">cursor_bitmap</a> in pixels. </p>
-
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
+<a id="a8c6f4c879881d4fbd252c1ebd0a13ad6" name="a8c6f4c879881d4fbd252c1ebd0a13ad6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8c6f4c879881d4fbd252c1ebd0a13ad6">&#9670;&#160;</a></span>arrow_begin()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> arrow_begin </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Before the cells are drawn: erase the arrow if the mouse moved. </p>
+<dl class="section return"><dt>Returns</dt><dd>Whether to call <a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#a7f582fd109f65d70ec0f28b11bc48b24">arrow_draw()</a> after them. </dd></dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a8c6f4c879881d4fbd252c1ebd0a13ad6_cgraph.svg" width="610" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a8c6f4c879881d4fbd252c1ebd0a13ad6_icgraph.svg" width="628" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="ab44ff16aa1c874917d98572895188bc6" name="ab44ff16aa1c874917d98572895188bc6"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab44ff16aa1c874917d98572895188bc6">&#9670;&#160;</a></span>arrow_covers()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> arrow_covers </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>col</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>row</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether the arrow is over a part of a cell. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_ab44ff16aa1c874917d98572895188bc6_cgraph.svg" width="234" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_ab44ff16aa1c874917d98572895188bc6_icgraph.svg" width="635" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a7f582fd109f65d70ec0f28b11bc48b24" name="a7f582fd109f65d70ec0f28b11bc48b24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f582fd109f65d70ec0f28b11bc48b24">&#9670;&#160;</a></span>arrow_draw()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> arrow_draw </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a7f582fd109f65d70ec0f28b11bc48b24_cgraph.svg" width="400" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a7f582fd109f65d70ec0f28b11bc48b24_icgraph.svg" width="624" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a4cf546f350d7e6ee506491e6bf0337ff" name="a4cf546f350d7e6ee506491e6bf0337ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4cf546f350d7e6ee506491e6bf0337ff">&#9670;&#160;</a></span>arrow_erase()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> arrow_erase </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a4cf546f350d7e6ee506491e6bf0337ff_cgraph.svg" width="404" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a4cf546f350d7e6ee506491e6bf0337ff_icgraph.svg" width="572" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a55a0b83e9948eaeea27b58c3ca51a018" name="a55a0b83e9948eaeea27b58c3ca51a018"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a55a0b83e9948eaeea27b58c3ca51a018">&#9670;&#160;</a></span>arrow_forget()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> arrow_forget </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The pixels of the arrow were overwritten. </p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a55a0b83e9948eaeea27b58c3ca51a018_icgraph.svg" width="100%" height="438"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ab37c3208a32ff3861dfc4b084b5ae68f" name="ab37c3208a32ff3861dfc4b084b5ae68f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab37c3208a32ff3861dfc4b084b5ae68f">&#9670;&#160;</a></span>arrow_moved()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> arrow_moved </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether the arrow is not where the mouse is. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_ab37c3208a32ff3861dfc4b084b5ae68f_cgraph.svg" width="318" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_ab37c3208a32ff3861dfc4b084b5ae68f_icgraph.svg" width="580" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="aa1835e394f82b989b305aebb8994f0db" name="aa1835e394f82b989b305aebb8994f0db"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aa1835e394f82b989b305aebb8994f0db">&#9670;&#160;</a></span>cell_of()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> cell_of </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a>&#160;</td>
+          <td class="paramname"><em>pixel</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>cell_size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Cell column or row of a pixel, or one outside of the grid. </p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_aa1835e394f82b989b305aebb8994f0db_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
 <a id="acc7b565443144b8f73deb03d66d54f16" name="acc7b565443144b8f73deb03d66d54f16"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acc7b565443144b8f73deb03d66d54f16">&#9670;&#160;</a></span>cursor_bit()</h2>
 
@@ -246,15 +464,15 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static bool cursor_bit </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> cursor_bit </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>row</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>col</em>&#160;</td>
         </tr>
         <tr>
@@ -270,367 +488,32 @@ Variables</h2></td></tr>
 </table>
 </div><div class="memdoc">
 
-<p>Test whether the (row, col) of the arrow bitmap is set. </p>
-<p>Out-of-range coordinates return false so the halo loop can probe one cell past every edge without bounds-checking the bitmap itself — that one negative result is what gives the cursor its one-pixel outline.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">row</td><td>Row index (may be negative for halo probing). </td></tr>
-    <tr><td class="paramname">col</td><td>Column index (may be negative for halo probing). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> when the bitmap bit is set, <code>false</code> otherwise. </dd></dl>
+<p>Whether the arrow has this pixel. It has none outside of its rows and columns. </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_acc7b565443144b8f73deb03d66d54f16_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a5c8ae3f66b1a4b466f8f05de69c72cff" name="a5c8ae3f66b1a4b466f8f05de69c72cff"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5c8ae3f66b1a4b466f8f05de69c72cff">&#9670;&#160;</a></span>fill_cursor_footprint_bg()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void fill_cursor_footprint_bg </td>
-          <td>(</td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>x0</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>y0</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>x1</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>y1</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Wipe the arrow's footprint and restore the cells beneath. </p>
-<p>bg-fills first so margin pixels (outside the cell grid) get cleaned — <a class="el" href="cell_8c.html#a7d59eeeb30ee24818187cc25c9b4ea85">blit_cell</a> only repaints whole cells, so an arrow that overhangs the margin would otherwise leave a residual rectangle there.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">cx</td><td>Last-painted cursor x. </td></tr>
-    <tr><td class="paramname">cy</td><td>Last-painted cursor y.</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>Bg-fill the cursor footprint plus the one-pixel halo border.</p>
-<p>Clamps against the framebuffer because the halo extends one pixel past each side of the cursor, and a cursor right at the edge can reach into negative or out-of-bounds coordinates that <a class="el" href="console_8c.html#ae9c3b5db44210cdbd47ac966f140000d">fb_put_pixel</a> would silently drop. Doing the clamp here keeps the inner loop branch-free.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">x0</td><td>Inclusive left-edge of the footprint, post-clamp. </td></tr>
-    <tr><td class="paramname">y0</td><td>Inclusive top-edge of the footprint, post-clamp. </td></tr>
-    <tr><td class="paramname">x1</td><td>Inclusive right-edge of the footprint, post-clamp. </td></tr>
-    <tr><td class="paramname">y1</td><td>Inclusive bottom-edge of the footprint, post-clamp. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a5c8ae3f66b1a4b466f8f05de69c72cff_cgraph.svg" width="470" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a5c8ae3f66b1a4b466f8f05de69c72cff_icgraph.svg" width="100%" height="376"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="ae5f0507a92c6c100661c22cd379e2caa" name="ae5f0507a92c6c100661c22cd379e2caa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae5f0507a92c6c100661c22cd379e2caa">&#9670;&#160;</a></span>mouse_cursor_drop()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void mouse_cursor_drop </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Forget the painted-at position without touching pixels. </p>
-<p>Forget the painted-at position without erasing pixels. Used by paths that are about to repaint the whole framebuffer themselves (yield, reclaim, blink-driven re-blit) — the cursor's pixels will be overwritten anyway, so the next <a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#a261a735182368be5acb1566346962626">mouse_cursor_render</a> must redraw rather than skip-as-unchanged.</p>
-<p>For paths that are about to overwrite the framebuffer themselves (yield, reclaim, blink-driven full re-blit): erasing first would just be extra work, but the next <a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#a261a735182368be5acb1566346962626">mouse_cursor_render</a> still needs to redraw rather than skip-as-unchanged. </p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_ae5f0507a92c6c100661c22cd379e2caa_icgraph.svg" width="100%" height="410"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a05afd0ea2119945dc3b079c2b5b99a66" name="a05afd0ea2119945dc3b079c2b5b99a66"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a05afd0ea2119945dc3b079c2b5b99a66">&#9670;&#160;</a></span>mouse_cursor_erase()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void mouse_cursor_erase </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a>&#160;</td>
-          <td class="paramname"><em>cx</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a>&#160;</td>
-          <td class="paramname"><em>cy</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a05afd0ea2119945dc3b079c2b5b99a66_cgraph.svg" width="100%" height="410"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a05afd0ea2119945dc3b079c2b5b99a66_icgraph.svg" width="100%" height="376"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a677e4373c35c0f708dfa5c99ce5051ba" name="a677e4373c35c0f708dfa5c99ce5051ba"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a677e4373c35c0f708dfa5c99ce5051ba">&#9670;&#160;</a></span>mouse_cursor_invalidate_for_scroll()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void mouse_cursor_invalidate_for_scroll </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Erase the cursor (if drawn) so an imminent scrollback pixel-move doesn't kmemcpy a stale arrow into a new row. </p>
-<p>Erase the software mouse cursor if it is painted, so the scrollback pixel-move does not drag a stale copy along. Called by <a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#a5eb39721ae7c9e68a54d078fc0fa6033">flush_pending_scroll</a> just before the kmemcpy.</p>
-<p>Called by <a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#a5eb39721ae7c9e68a54d078fc0fa6033">flush_pending_scroll</a> before its scroll-region kmemcpy. The <code>drawn</code> flag is cleared so the next <a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#a261a735182368be5acb1566346962626">mouse_cursor_render</a> does a fresh paint rather than skipping as "already where it should be". </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a677e4373c35c0f708dfa5c99ce5051ba_cgraph.svg" width="100%" height="376"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a677e4373c35c0f708dfa5c99ce5051ba_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a8ae650740465d27698738640e0836a96" name="a8ae650740465d27698738640e0836a96"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8ae650740465d27698738640e0836a96">&#9670;&#160;</a></span>mouse_cursor_paint()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void mouse_cursor_paint </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a>&#160;</td>
-          <td class="paramname"><em>cx</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a>&#160;</td>
-          <td class="paramname"><em>cy</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Paint the arrow at (<code>cx</code>, <code>cy</code>) in two passes. </p>
-<p>The halo pass paints each unset cell that has at least one set neighbour, giving a one-pixel black outline; the fill pass paints the set cells white. Doing it as two passes (rather than one with branch-per-pixel) keeps both loops branch-light and lets the inner halo loop bail early once a single neighbour is found.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">cx</td><td>Cursor x in framebuffer coordinates (top-left of the arrow). </td></tr>
-    <tr><td class="paramname">cy</td><td>Cursor y in framebuffer coordinates. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a8ae650740465d27698738640e0836a96_cgraph.svg" width="452" height="110"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a8ae650740465d27698738640e0836a96_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a261a735182368be5acb1566346962626" name="a261a735182368be5acb1566346962626"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a261a735182368be5acb1566346962626">&#9670;&#160;</a></span>mouse_cursor_render()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void mouse_cursor_render </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Paint or move the software mouse cursor to the current PS/2 position. </p>
-<p>Paint or move the software mouse cursor. Early-outs when the pointer has not moved since the last call, so this is free at rest and as smooth as the tick rate in motion. Called from the PIT tick path.</p>
-<p>Early-outs in two stages so the PIT tick path stays cheap at rest: first before any work when the user has never moved the mouse (avoids a stray cursor at boot), then after fetching the position when it matches the already-painted location. Erases both the old AND new positions before painting so a fast move past a scroll race can't leave a stale halo. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a261a735182368be5acb1566346962626_cgraph.svg" width="100%" height="487"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a261a735182368be5acb1566346962626_icgraph.svg" width="626" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a906bc8eb5537d1c6fac0db66df2dad8e" name="a906bc8eb5537d1c6fac0db66df2dad8e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a906bc8eb5537d1c6fac0db66df2dad8e">&#9670;&#160;</a></span>reblit_cells_under_footprint()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void reblit_cells_under_footprint </td>
-          <td>(</td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>x0</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>y0</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>x1</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>y1</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Re-blit every cell that the cursor footprint touched, restoring the characters under it. </p>
-<p>The bg-fill before this would otherwise leave a default-bg rectangle behind — the cell repaint puts the underlying text back. <code>cell_w</code> / <code>cell_h</code> fall back to 1 so a degenerate boot-time state doesn't divide by zero.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">x0</td><td>Inclusive left-edge of the footprint, post-clamp. </td></tr>
-    <tr><td class="paramname">y0</td><td>Inclusive top-edge of the footprint, post-clamp. </td></tr>
-    <tr><td class="paramname">x1</td><td>Inclusive right-edge of the footprint, post-clamp. </td></tr>
-    <tr><td class="paramname">y1</td><td>Inclusive bottom-edge of the footprint, post-clamp. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a906bc8eb5537d1c6fac0db66df2dad8e_cgraph.svg" width="634" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_a906bc8eb5537d1c6fac0db66df2dad8e_icgraph.svg" width="100%" height="376"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_2mouse_8c_acc7b565443144b8f73deb03d66d54f16_icgraph.svg" width="552" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
 <h2 class="groupheader">Variable Documentation</h2>
+<a id="a48d637caef28b53e63f8aec635f850a5" name="a48d637caef28b53e63f8aec635f850a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a48d637caef28b53e63f8aec635f850a5">&#9670;&#160;</a></span>[struct]</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct  { ... }  arrow</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Where the arrow is on the screen. </p>
+
+</div>
+</div>
 <a id="a8b23c3e97049987ae2b236577d4f2f33" name="a8b23c3e97049987ae2b236577d4f2f33"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8b23c3e97049987ae2b236577d4f2f33">&#9670;&#160;</a></span>cursor_bitmap</h2>
 
@@ -641,7 +524,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a> cursor_bitmap[19]</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a> cursor_bitmap[19]</td>
         </tr>
       </table>
   </td>
@@ -672,29 +555,48 @@ Here is the caller graph for this function:</div>
 <div class="line">    0x0100, </div>
 <div class="line">}</div>
 </div><!-- fragment -->
-<p>Opaque arrow cursor bitmap, <a class="el" href="fb__console_2mouse_8c.html#ab43fd1a78c72986c94577fac7ca6127b">MOUSE_CURSOR_W</a> wide x <a class="el" href="fb__console_2mouse_8c.html#a033279b73ca2f0501652f190b95848e0">MOUSE_CURSOR_H</a> tall. </p>
-<p>Each <code>u16</code> is one row of the cursor; bit <code></code>(BIT_MSB_16 <code>&gt;&gt;</code> <code>col</code>) is set when that pixel is part of the white body. The halo pass in <a class="el" href="fb__console_2mouse_8c.html#a8ae650740465d27698738640e0836a96">mouse_cursor_paint</a> walks one cell past every edge so an unset cell with a set neighbour gets painted black first, then the body pass overpaints the set cells white. Two-pass to keep both inner loops branch-light. </p>
+<p>One row per entry, the most significant bit on the left. </p>
 
 </div>
 </div>
-<a id="a7467f15fd275dcd7366269ad48ba7ee1" name="a7467f15fd275dcd7366269ad48ba7ee1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7467f15fd275dcd7366269ad48ba7ee1">&#9670;&#160;</a></span>mouse_cur</h2>
+<a id="a8d91e25a674104ae23d71b57da4718d2" name="a8d91e25a674104ae23d71b57da4718d2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d91e25a674104ae23d71b57da4718d2">&#9670;&#160;</a></span>drawn</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">struct <a class="el" href="structmouse__cur__state.html">mouse_cur_state</a> mouse_cur</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> drawn</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af59ec92c1930b63ed6067ba4ef04b409" name="af59ec92c1930b63ed6067ba4ef04b409"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af59ec92c1930b63ed6067ba4ef04b409">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3ee2230b581a3bb430260bf3ef74820d" name="a3ee2230b581a3bb430260bf3ef74820d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3ee2230b581a3bb430260bf3ef74820d">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> y</td>
+        </tr>
+      </table>
 </div><div class="memdoc">
 
 </div>

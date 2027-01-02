@@ -1,0 +1,26 @@
+<map id="sys_kill" name="sys_kill">
+<area shape="rect" id="Node000001" title="Send a signal to a process, a group or everyone." alt="" coords="5,107,76,132"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="156,5,259,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="53,105,83,77,123,48,152,33,154,38,125,52,86,81,56,109"/>
+<area shape="rect" id="Node000003" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="339,55,437,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="76,104,123,91,230,75,325,67,325,73,230,81,125,97,77,110"/>
+<area shape="rect" id="Node000004" href="$group_8c.html#aa22e3da99e1e9e37ab34f672214545cb" title="Deliver signum to every process, but not to the kernel threads." alt="" coords="124,205,291,231"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="55,130,85,161,125,192,139,198,136,203,123,196,81,165,51,134"/>
+<area shape="rect" id="Node000009" href="$group_8c.html#aeac6d8dc8c5b075d5fea5a1d85ff5758" title="Deliver signum to a process group, 0 only checks that it exists." alt="" coords="137,156,277,181"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="77,127,151,149,150,155,76,132"/>
+<area shape="rect" id="Node000010" href="$signal_8c.html#aefa1cd51b1b083b9e91d5d5ff345136d" title="Send a signal to a process or a thread, 0 only checks it exists." alt="" coords="161,107,253,132"/>
+<area shape="poly" id="edge11_Node000001_Node000010" title=" " alt="" coords="76,117,147,117,147,122,76,122"/>
+<area shape="rect" id="Node000005" href="$group_8c.html#a14fa25260602fb7fece5d4ba16b3b06a" title="Whether p is a process: not a thread, nor a part of the kernel." alt="" coords="343,205,433,231"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="291,215,329,215,329,221,291,221"/>
+<area shape="rect" id="Node000006" href="$signal_8c.html#a7074927000ae63eff0dbe4b580f4036e" title="Asynchronously deliver a signal to a process." alt="" coords="340,156,436,181"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="254,203,326,183,328,188,255,208"/>
+<area shape="rect" id="Node000007" href="$proc_8c.html#a83048efe1b9806dbf8041cf77680cae6" title="Get process by PID." alt="" coords="485,107,564,132"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="423,153,475,134,477,139,425,158"/>
+<area shape="rect" id="Node000008" href="$signal_8c.html#a66a3c7cdd5ca64cccccd8058f9346895" title=" " alt="" coords="492,156,557,181"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="436,166,478,166,478,171,436,171"/>
+<area shape="poly" id="edge9_Node000009_Node000005" title=" " alt="" coords="255,179,330,200,328,205,254,184"/>
+<area shape="poly" id="edge10_Node000009_Node000006" title=" " alt="" coords="277,166,326,166,326,171,277,171"/>
+<area shape="poly" id="edge13_Node000010_Node000003" title=" " alt="" coords="251,104,329,81,331,86,253,109"/>
+<area shape="poly" id="edge14_Node000010_Node000006" title=" " alt="" coords="254,129,328,150,327,155,253,134"/>
+<area shape="poly" id="edge12_Node000010_Node000007" title=" " alt="" coords="253,117,472,117,472,122,253,122"/>
+</map>

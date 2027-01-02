@@ -1,11 +1,13 @@
 <map id="sys_ftruncate" name="sys_ftruncate">
 <area shape="rect" id="Node000001" title="Truncate the file open as fd to exactly length bytes." alt="" coords="5,31,115,56"/>
-<area shape="rect" id="Node000002" href="$vfs_8c.html#a4535fe94909a8928746ddae8c0081991" title="Truncate fd to exactly length bytes via the driver." alt="" coords="163,31,269,56"/>
+<area shape="rect" id="Node000002" href="$vfs_8c.html#a4535fe94909a8928746ddae8c0081991" title="Truncate fd to exactly length bytes." alt="" coords="163,31,269,56"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="115,41,149,41,149,46,115,46"/>
-<area shape="rect" id="Node000003" href="$vfs_8c.html#afedf0b113f1d413c09f139d8012346f1" title="Translate a process fd number to its OFT index." alt="" coords="317,31,396,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="270,41,304,41,304,46,270,46"/>
-<area shape="rect" id="Node000004" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="444,5,547,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="396,34,430,27,431,32,397,39"/>
-<area shape="rect" id="Node000005" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="446,55,545,80"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="397,47,433,54,432,59,396,53"/>
+<area shape="rect" id="Node000003" href="$vfs_8c.html#aeda51a60810d459d3189c009702f8942" title=" " alt="" coords="317,5,403,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="269,31,303,25,304,30,270,37"/>
+<area shape="rect" id="Node000004" href="$vfs_8c.html#afedf0b113f1d413c09f139d8012346f1" title="Translate a process fd number to its OFT index." alt="" coords="321,55,399,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="270,50,307,56,307,61,269,55"/>
+<area shape="rect" id="Node000005" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="451,29,553,55"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="399,58,437,51,438,56,400,63"/>
+<area shape="rect" id="Node000006" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="453,79,551,104"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="400,71,439,78,438,83,399,77"/>
 </map>

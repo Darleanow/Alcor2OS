@@ -1,5 +1,5 @@
 <map id="spz_shutdown" name="spz_shutdown">
-<area shape="rect" id="Node000001" title="Tear down the ncurses context." alt="" coords="535,31,649,56"/>
+<area shape="rect" id="Node000001" title="Forget spz_init(). The caller still calls endwin()." alt="" coords="535,31,649,56"/>
 <area shape="rect" id="Node000002" href="$classfleed_1_1Ui.html#a97fd7f33da4779fbf1f3e4eb6c8e87fe" title="Clear the editor and return the shell cursor to the top left. Safe to call again after shutdown or a ..." alt="" coords="340,31,487,56"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="521,46,487,46,487,41,521,41"/>
 <area shape="rect" id="Node000003" href="$classfleed_1_1Ui.html#a7b1cb93337432e7672ba536088cf2f75" title="Bring up ncurses and create the editor pad." alt="" coords="185,5,290,31"/>

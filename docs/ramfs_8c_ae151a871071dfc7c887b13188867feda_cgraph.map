@@ -1,17 +1,23 @@
 <map id="ram_rmdir" name="ram_rmdir">
-<area shape="rect" id="Node000001" title=" " alt="" coords="5,80,96,105"/>
-<area shape="rect" id="Node000002" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free previously allocated memory." alt="" coords="171,55,227,80"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,82,157,72,158,77,97,88"/>
-<area shape="rect" id="Node000016" href="$ramfs_8c.html#a4e3acc197dd9bee00d37e6e305106e11" title="Walk path from the ramfs root and return the matching node." alt="" coords="144,104,255,129"/>
-<area shape="poly" id="edge5_Node000001_Node000016" title=" " alt="" coords="97,97,131,103,130,108,96,103"/>
-<area shape="rect" id="Node000003" href="$heap_8c.html#a22e8b9bfac2a832aee6c31062daba8e7" title="Merge block with adjacent free blocks." alt="" coords="318,5,397,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="227,56,304,32,305,37,228,61"/>
-<area shape="rect" id="Node000004" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title="Write a null&#45;terminated string to the console." alt="" coords="303,55,412,80"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="227,65,289,65,289,70,227,70"/>
-<area shape="rect" id="Node000005" href="$console_8c.html#ac156aa97dae8b45e5aea8f6534d38946" title="Write a single character to the console." alt="" coords="460,55,588,80"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="412,65,446,65,446,70,412,70"/>
-<area shape="rect" id="Node000017" href="$kstdlib_8c.html#a13f97656a8217c7abb73091bfb616684" title="Check if two strings are equal." alt="" coords="326,104,389,129"/>
-<area shape="poly" id="edge6_Node000016_Node000017" title=" " alt="" coords="255,114,312,114,312,119,255,119"/>
-<area shape="rect" id="Node000018" href="$kstdlib_8c.html#ac76d947802db6f4391f575d987f48b06" title="Compare two strings lexicographically." alt="" coords="487,104,561,129"/>
-<area shape="poly" id="edge7_Node000017_Node000018" title=" " alt="" coords="389,114,473,114,473,119,389,119"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,141,96,167"/>
+<area shape="rect" id="Node000002" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free memory." alt="" coords="171,104,227,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="96,140,157,124,158,130,97,145"/>
+<area shape="rect" id="Node000018" href="$ramfs_8c.html#a4e3acc197dd9bee00d37e6e305106e11" title="Walk path from the ramfs root and return the matching node." alt="" coords="144,165,255,191"/>
+<area shape="poly" id="edge8_Node000001_Node000018" title=" " alt="" coords="97,159,131,164,130,169,96,164"/>
+<area shape="rect" id="Node000003" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title=" " alt="" coords="303,31,412,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="226,102,316,59,318,64,229,106"/>
+<area shape="rect" id="Node000013" href="$heap_8c.html#a1bd465302cbb1c97c4e1799f66c8d3fa" title="Free a block, merged with the free blocks around it." alt="" coords="322,104,393,129"/>
+<area shape="poly" id="edge4_Node000002_Node000013" title=" " alt="" coords="227,114,308,114,308,119,227,119"/>
+<area shape="rect" id="Node000004" href="$console_8c.html#ac156aa97dae8b45e5aea8f6534d38946" title="Write a character: Latin&#45;1, or one of &#160;&#160;\r \t ." alt="" coords="460,5,588,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="412,32,446,27,447,32,413,38"/>
+<area shape="rect" id="Node000014" href="$heap_8c.html#a07b36dbb171d6229a777c82ff72d9a46" title="Add the block that follows block to it." alt="" coords="473,55,575,80"/>
+<area shape="poly" id="edge5_Node000013_Node000014" title=" " alt="" coords="392,104,467,81,468,87,394,109"/>
+<area shape="rect" id="Node000015" href="$heap_8c.html#a2fb5592af3b4b1516acf785d047aae1b" title=" " alt="" coords="485,104,563,129"/>
+<area shape="poly" id="edge6_Node000013_Node000015" title=" " alt="" coords="393,114,471,114,471,119,393,119"/>
+<area shape="rect" id="Node000017" href="$heap_8c.html#ae0d89055f99521cfc89f534f2e7c7e7c" title=" " alt="" coords="471,153,577,179"/>
+<area shape="poly" id="edge7_Node000013_Node000017" title=" " alt="" coords="394,124,468,147,467,152,392,130"/>
+<area shape="rect" id="Node000019" href="$kstdlib_8c.html#a13f97656a8217c7abb73091bfb616684" title="Check if strings are equal." alt="" coords="326,189,389,215"/>
+<area shape="poly" id="edge9_Node000018_Node000019" title=" " alt="" coords="255,184,313,193,312,198,255,189"/>
+<area shape="rect" id="Node000020" href="$kstdlib_8c.html#ac76d947802db6f4391f575d987f48b06" title="Compare two strings." alt="" coords="487,203,561,228"/>
+<area shape="poly" id="edge10_Node000019_Node000020" title=" " alt="" coords="389,202,473,209,473,214,389,207"/>
 </map>

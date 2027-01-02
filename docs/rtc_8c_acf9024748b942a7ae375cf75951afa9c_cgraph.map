@@ -1,0 +1,18 @@
+<map id="rtc_init" name="rtc_init">
+<area shape="rect" id="Node000001" title="Read the clock. Call it when pit_get_ns() starts to count." alt="" coords="5,81,72,107"/>
+<area shape="rect" id="Node000002" href="$rtc_8c.html#af7f08db98ffb86188c35c6b595566ad5" title=" " alt="" coords="303,31,396,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="53,79,82,58,119,41,163,32,208,28,289,32,289,37,208,34,164,37,121,46,85,63,56,83"/>
+<area shape="rect" id="Node000005" href="$rtc_8c.html#aedd4e3e3fc4b26d31c6a022a4136ea2f" title=" " alt="" coords="120,56,235,81"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="72,85,106,79,107,84,73,91"/>
+<area shape="rect" id="Node000006" href="$rtc_8c.html#a54fe080d8d8489f014150b948191adf1" title=" " alt="" coords="130,105,225,131"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="73,97,117,105,116,110,72,102"/>
+<area shape="rect" id="Node000007" href="$rtc_8c.html#aa9197efbaaeecedfbbe10df9e795b81d" title="Seconds since 1970, 0 if there is no valid date." alt="" coords="130,155,225,180"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="61,105,121,141,132,147,130,151,119,146,58,109"/>
+<area shape="rect" id="Node000003" href="$io_8h.html#a72469337290ae306e228d538970aef1d" title="Read a byte from an I/O port." alt="" coords="468,5,511,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="396,32,454,22,455,27,396,38"/>
+<area shape="rect" id="Node000004" href="$io_8h.html#a6932901bf7ae9a3e81166b99b36b6ecf" title="Write a byte to an I/O port." alt="" coords="464,55,515,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="396,49,451,58,450,63,396,54"/>
+<area shape="poly" id="edge5_Node000005_Node000002" title=" " alt="" coords="235,58,289,50,289,55,235,63"/>
+<area shape="rect" id="Node000008" href="$rtc_8c.html#ab3aed290add82085aaaae5cb08ad32dc" title="Days from 1970&#45;01&#45;01 to a date of the years 2000 to 2099." alt="" coords="283,155,416,180"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="225,165,269,165,269,170,225,170"/>
+</map>

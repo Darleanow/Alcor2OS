@@ -1,0 +1,39 @@
+<map id="get_loaded" name="get_loaded">
+<area shape="rect" id="Node000001" title="Block number with its content, read if needed." alt="" coords="5,331,100,356"/>
+<area shape="rect" id="Node000002" href="$block__cache_8c.html#a4fe182f6304d9fa136bd176dfb8d8ef0" title=" " alt="" coords="553,5,600,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="58,329,82,284,122,220,177,150,210,118,245,90,309,54,379,33,465,19,539,15,540,20,466,24,381,38,311,59,248,95,213,122,181,154,127,223,86,287,62,332"/>
+<area shape="rect" id="Node000003" href="$block__cache_8c.html#a8834d0e49a07a2aced6a31b983b3b1e3" title=" " alt="" coords="380,279,480,304"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="100,334,366,297,366,303,101,340"/>
+<area shape="rect" id="Node000004" href="$block__cache_8c.html#ab1a031f917c839ad1198e7518cd5122d" title="Read block number and some of the next ones." alt="" coords="148,205,199,231"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="64,329,149,239,153,242,68,332"/>
+<area shape="rect" id="Node000071" href="$block__cache_8c.html#a82d358dec9c5e02164eb1c5262e943be" title=" " alt="" coords="530,404,623,429"/>
+<area shape="poly" id="edge23_Node000001_Node000071" title=" " alt="" coords="101,347,517,406,516,411,100,352"/>
+<area shape="poly" id="edge7_Node000004_Node000002" title=" " alt="" coords="181,203,207,168,245,132,322,89,404,57,480,35,539,22,540,27,481,40,406,62,325,94,248,136,211,172,185,206"/>
+<area shape="rect" id="Node000005" href="$block__cache_8c.html#a39e57a696f98eb357e48c775a9b4ec31" title=" " alt="" coords="541,205,612,231"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="192,228,241,263,313,301,354,315,396,324,438,324,479,313,503,299,525,280,558,240,562,244,529,284,507,303,481,318,439,329,395,329,352,320,311,306,238,267,189,233"/>
+<area shape="rect" id="Node000065" href="$block__cache_8c.html#a63202c75260ee3de6ee0e8fddea34b74" title="Find or add a block. A new one has any content. NULL on error." alt="" coords="247,205,332,231"/>
+<area shape="poly" id="edge8_Node000004_Node000065" title=" " alt="" coords="199,215,233,215,233,221,199,221"/>
+<area shape="rect" id="Node000023" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="533,329,620,355"/>
+<area shape="poly" id="edge20_Node000004_Node000023" title=" " alt="" coords="182,229,206,272,225,295,248,313,281,329,316,341,389,353,459,354,519,349,520,354,460,359,388,358,315,346,279,334,245,318,221,298,202,275,178,232"/>
+<area shape="rect" id="Node000078" href="$block__cache_8c.html#a609c959725cdad9af9ab870a51260750" title=" " alt="" coords="541,107,612,132"/>
+<area shape="poly" id="edge21_Node000004_Node000078" title=" " alt="" coords="186,203,212,182,246,162,321,139,398,125,469,118,528,116,528,121,470,123,398,130,322,144,248,167,215,186,189,207"/>
+<area shape="rect" id="Node000079" href="$block__cache_8c.html#a4416503218a1699adab89ac1cb6311ea" title="Sectors of a run of blocks, less at the very end of the disk." alt="" coords="528,156,625,181"/>
+<area shape="poly" id="edge22_Node000004_Node000079" title=" " alt="" coords="198,206,246,190,312,174,380,165,430,163,480,165,514,165,514,170,480,170,430,168,380,170,313,179,247,195,200,211"/>
+<area shape="rect" id="Node000006" href="$sched_8c.html#ad87e123df83fe7bdfc4b0be4cd6a8d22" title="Sleep until proc_wakeup is called on channel." alt="" coords="673,205,765,231"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="612,215,659,215,659,221,612,221"/>
+<area shape="rect" id="Node000041" href="$ata_8c.html#a107ba74042f83fcba548956f7e7a7fac" title="Move count sectors, with as many commands as needed." alt="" coords="683,132,756,157"/>
+<area shape="poly" id="edge6_Node000005_Node000041" title=" " alt="" coords="601,203,680,161,683,166,604,208"/>
+<area shape="poly" id="edge9_Node000065_Node000002" title=" " alt="" coords="307,203,545,36,548,41,310,207"/>
+<area shape="poly" id="edge10_Node000065_Node000003" title=" " alt="" coords="315,228,381,264,393,270,391,275,379,268,313,233"/>
+<area shape="rect" id="Node000066" href="$block__cache_8c.html#afbe47b8d84fa9043a6f358184338f665" title="Take a new block, or the oldest clean one. NULL if all are dirty." alt="" coords="384,229,476,255"/>
+<area shape="poly" id="edge11_Node000065_Node000066" title=" " alt="" coords="333,223,371,229,370,235,332,228"/>
+<area shape="rect" id="Node000072" href="$block__cache_8c.html#a0634a9148c3504f5871b0d78df2b7a9a" title="Write one run of dirty blocks." alt="" coords="389,180,471,205"/>
+<area shape="poly" id="edge13_Node000065_Node000072" title=" " alt="" coords="332,208,374,200,375,205,333,213"/>
+<area shape="poly" id="edge12_Node000066_Node000071" title=" " alt="" coords="466,253,482,264,501,289,509,313,516,337,530,365,554,392,550,396,526,367,511,339,504,315,496,292,478,268,463,257"/>
+<area shape="poly" id="edge15_Node000072_Node000002" title=" " alt="" coords="453,178,478,159,512,111,557,41,562,44,517,114,482,163,457,182"/>
+<area shape="poly" id="edge14_Node000072_Node000005" title=" " alt="" coords="472,197,528,207,527,212,471,202"/>
+<area shape="poly" id="edge16_Node000072_Node000023" title=" " alt="" coords="464,203,482,215,507,239,530,266,564,316,559,319,526,269,503,243,478,219,461,208"/>
+<area shape="poly" id="edge17_Node000072_Node000078" title=" " alt="" coords="455,177,527,141,537,136,539,141,529,146,458,182"/>
+<area shape="poly" id="edge19_Node000072_Node000079" title=" " alt="" coords="471,183,514,176,515,181,472,189"/>
+<area shape="poly" id="edge18_Node000078_Node000041" title=" " alt="" coords="613,123,670,133,669,138,612,128"/>
+</map>

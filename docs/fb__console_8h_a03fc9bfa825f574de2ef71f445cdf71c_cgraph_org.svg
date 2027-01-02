@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="api_8c.html#a5c057f90ed9057e3beacb7d7f8b31849" target="_top" xlink:title="Read the live cell grid dimensions.">
+<g id="a_Node000002"><a xlink:href="api_8c.html#a5c057f90ed9057e3beacb7d7f8b31849" target="_top" xlink:title="Cell grid dimensions in cells (not pixels). Both pointers may be NULL. Used by TIOCGWINSZ so userspac...">
 <polygon fill="white" stroke="#666666" points="279,-19 164,-19 164,0 279,0 279,-19"/>
 <text text-anchor="middle" x="221.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">fb_console_get_size</text>
 </a>

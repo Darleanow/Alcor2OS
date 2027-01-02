@@ -1,0 +1,33 @@
+<map id="sys_read" name="sys_read">
+<area shape="rect" id="Node000001" title="Read up to count bytes from fd into buf." alt="" coords="5,105,85,131"/>
+<area shape="rect" id="Node000002" href="$user_8c.html#a361f38522cfac5d166f37be7bcfa38b0" title="Whether size bytes at ptr can be read and written." alt="" coords="133,68,288,93"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="85,106,140,94,141,99,86,112"/>
+<area shape="rect" id="Node000071" href="$vfs_8c.html#aa43ccf694fc49a889902be97e38e32db" title="Read up to count bytes from fd into buf." alt="" coords="171,129,250,155"/>
+<area shape="poly" id="edge5_Node000001_Node000071" title=" " alt="" coords="86,121,158,132,158,137,85,126"/>
+<area shape="rect" id="Node000003" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="336,55,455,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="288,72,322,70,323,75,288,78"/>
+<area shape="rect" id="Node000004" href="$user_8c.html#ae0792461d4ec7c9df9c52b6427655e79" title=" " alt="" coords="523,5,635,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="443,52,517,32,518,37,444,57"/>
+<area shape="rect" id="Node000070" href="$vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" title="Check if range is in user space." alt="" coords="503,55,656,80"/>
+<area shape="poly" id="edge4_Node000003_Node000070" title=" " alt="" coords="455,65,489,65,489,70,455,70"/>
+<area shape="rect" id="Node000072" href="$vfs_8c.html#a6904f0df3ab5a194acff333d864bf92d" title=" " alt="" coords="355,104,436,129"/>
+<area shape="poly" id="edge6_Node000071_Node000072" title=" " alt="" coords="250,134,341,121,342,127,251,139"/>
+<area shape="rect" id="Node000073" href="$vfs_8c.html#afedf0b113f1d413c09f139d8012346f1" title="Translate a process fd number to its OFT index." alt="" coords="356,153,435,179"/>
+<area shape="poly" id="edge7_Node000071_Node000073" title=" " alt="" coords="251,144,343,157,342,162,250,150"/>
+<area shape="rect" id="Node000075" href="$pipe_8c.html#a0808e79c1f5d4088525ea36f30518d10" title="Read up to count bytes from the pipe&#39;s read end." alt="" coords="339,276,452,301"/>
+<area shape="poly" id="edge10_Node000071_Node000075" title=" " alt="" coords="230,153,369,265,366,269,226,157"/>
+<area shape="rect" id="Node000074" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="528,104,631,129"/>
+<area shape="poly" id="edge8_Node000073_Node000074" title=" " alt="" coords="434,153,518,130,519,136,435,158"/>
+<area shape="rect" id="Node000059" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="530,153,629,179"/>
+<area shape="poly" id="edge9_Node000073_Node000059" title=" " alt="" coords="435,163,516,163,516,169,435,169"/>
+<area shape="rect" id="Node000020" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="536,203,623,228"/>
+<area shape="poly" id="edge11_Node000075_Node000020" title=" " alt="" coords="420,274,502,237,522,230,524,235,504,242,423,278"/>
+<area shape="rect" id="Node000076" href="$pipe_8c.html#a194e7e916e78900b67d4f73683313478" title=" " alt="" coords="523,252,635,277"/>
+<area shape="poly" id="edge12_Node000075_Node000076" title=" " alt="" coords="452,279,509,271,510,276,452,284"/>
+<area shape="rect" id="Node000079" href="$pipe_8c.html#a749fa8b8f05fd275bed638f6110bb81f" title=" " alt="" coords="535,301,623,327"/>
+<area shape="poly" id="edge13_Node000075_Node000079" title=" " alt="" coords="452,294,522,303,521,309,452,299"/>
+<area shape="rect" id="Node000080" href="$sched_8c.html#aa32a56df588e36a4e7c640d70ff71455" title="Like proc_sleep, but also returns &#45;ERESTART on a signal." alt="" coords="537,351,622,376"/>
+<area shape="poly" id="edge14_Node000075_Node000080" title=" " alt="" coords="423,299,504,336,525,344,523,349,502,340,421,304"/>
+<area shape="rect" id="Node000103" href="$pipe_8c.html#a4dca1af1a843f0f09446b535f37fa145" title="Bytes of a transfer that fit before the end of the ring." alt="" coords="534,400,625,425"/>
+<area shape="poly" id="edge15_Node000075_Node000103" title=" " alt="" coords="409,300,448,341,475,365,504,385,523,394,520,399,501,390,472,369,445,345,405,303"/>
+</map>

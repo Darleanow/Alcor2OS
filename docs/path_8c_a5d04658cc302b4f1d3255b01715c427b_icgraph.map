@@ -1,0 +1,37 @@
+<map id="resolve" name="resolve">
+<area shape="rect" id="Node000001" title=" " alt="" coords="711,129,781,155"/>
+<area shape="rect" id="Node000002" href="$path_8c.html#af61379faa3b7a6fbbe0eb946aa120140" title="Like resolve_path, but a link at the end of the path is the result instead of what it points to." alt="" coords="559,104,660,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="697,136,660,129,661,123,698,130"/>
+<area shape="rect" id="Node000015" href="$path_8c.html#a52cd8a353f2fd5f102cc93c1c54edc15" title="Resolve a full path to an inode number + inode struct." alt="" coords="556,153,663,179"/>
+<area shape="poly" id="edge12_Node000001_Node000015" title=" " alt="" coords="698,153,663,159,663,154,697,148"/>
+<area shape="rect" id="Node000003" href="$path_8c.html#a26da330aa71fa2bf5d5c8c70862c4030" title="Read symlink target (final path component only). Path is mount&#45;relative (e.g. &quot;bin/clang&quot;),..." alt="" coords="380,5,491,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="582,97,548,70,507,44,481,33,483,28,509,40,551,66,585,93"/>
+<area shape="rect" id="Node000005" href="$dir_8c.html#aa4c996b297c8e722153eb3b32cd065ca" title="Remove an empty directory." alt="" coords="389,55,482,80"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="550,103,480,83,482,78,552,98"/>
+<area shape="rect" id="Node000007" href="$dir_8c.html#ab2db24d7e702d63816085153ecf3eef7" title="Remove a file from an ext2 volume." alt="" coords="386,104,485,129"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="545,119,485,119,485,114,545,114"/>
+<area shape="rect" id="Node000009" href="$dir_8c.html#a7b57fb2e3b865cc7da7501a5fae58bcb" title="Find where to create path, that must not exist." alt="" coords="363,153,508,179"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="552,136,482,156,480,151,550,131"/>
+<area shape="rect" id="Node000004" href="$ops_8c.html#a2fc366e280a85e6ef6f5b18663c7d6c5" title=" " alt="" coords="173,5,315,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="366,21,315,21,315,15,366,15"/>
+<area shape="rect" id="Node000006" href="$ops_8c.html#ac522aded5a92cdfd53591e3881498544" title="fs_ops_t.rmdir shim." alt="" coords="183,55,305,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="374,70,306,70,306,65,374,65"/>
+<area shape="rect" id="Node000008" href="$ops_8c.html#a80c49e4d95295031cd2604075a37d7ce" title=" " alt="" coords="180,104,308,129"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="372,119,308,119,308,114,372,114"/>
+<area shape="rect" id="Node000010" href="$file_8c.html#a93dba0625842f0a18359cd5290d49b2b" title="Create an empty file." alt="" coords="195,203,293,228"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="373,185,294,205,293,200,372,180"/>
+<area shape="rect" id="Node000013" href="$dir_8c.html#a28d0deef2247c3e0c95faa3a132818cb" title="Create a new directory." alt="" coords="196,153,292,179"/>
+<area shape="poly" id="edge11_Node000009_Node000013" title=" " alt="" coords="348,169,292,169,292,163,348,163"/>
+<area shape="rect" id="Node000012" href="$ops_8c.html#a595f6c9fe7f4bf9922cc86d06469caa5" title=" " alt="" coords="5,228,125,253"/>
+<area shape="poly" id="edge10_Node000010_Node000012" title=" " alt="" coords="181,227,126,235,125,230,181,222"/>
+<area shape="poly" id="edge15_Node000015_Node000005" title=" " alt="" coords="564,149,554,143,540,129,530,117,521,105,507,94,481,81,483,77,509,89,525,102,535,114,544,126,558,139,567,145"/>
+<area shape="poly" id="edge18_Node000015_Node000007" title=" " alt="" coords="550,152,480,132,482,127,552,147"/>
+<area shape="poly" id="edge19_Node000015_Node000009" title=" " alt="" coords="542,169,508,169,508,163,542,163"/>
+<area shape="rect" id="Node000016" href="$file_8c.html#a44480ce10fd065fd4b2284bdcf226743" title="Open a file or directory." alt="" coords="390,228,481,253"/>
+<area shape="poly" id="edge13_Node000015_Node000016" title=" " alt="" coords="567,187,467,230,465,226,565,182"/>
+<area shape="rect" id="Node000017" href="$path_8c.html#aecf245e7de6ece833406905140c35e24" title="Get file/directory info." alt="" coords="394,277,477,303"/>
+<area shape="poly" id="edge16_Node000015_Node000017" title=" " alt="" coords="592,191,556,229,509,267,478,282,476,277,507,262,552,226,588,187"/>
+<area shape="poly" id="edge14_Node000016_Node000012" title=" " alt="" coords="376,243,126,243,126,238,376,238"/>
+<area shape="rect" id="Node000018" href="$ops_8c.html#ab0bb1a8ce17f5f904d45fe5b02f347df" title="fs_ops_t.stat shim &#45; path&#45;based stat." alt="" coords="187,304,301,329"/>
+<area shape="poly" id="edge17_Node000017_Node000018" title=" " alt="" coords="381,300,301,311,300,306,380,295"/>
+</map>

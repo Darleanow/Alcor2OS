@@ -1,11 +1,11 @@
 <map id="syscall_get_current_frame" name="syscall_get_current_frame">
 <area shape="rect" id="Node000001" title="Return the syscall_frame_t for the currently executing syscall." alt="" coords="180,73,328,113"/>
-<area shape="rect" id="Node000002" href="$sys__proc_8c.html#abb73ea77ef1d8ed5f068ab9d52210cb6" title="Duplicate the calling process (clone)." alt="" coords="25,5,112,31"/>
+<area shape="rect" id="Node000002" href="$sys__proc_8c.html#acbae89b6a5dc8dd359022e01be250846" title="Duplicate the calling process (clone)." alt="" coords="25,5,112,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="192,70,131,44,103,33,105,28,133,40,194,65"/>
-<area shape="rect" id="Node000003" href="$sys__proc_8c.html#a827b355acd43667b34b4d1db5377be4d" title="Replace the calling process image with a new ELF at pathname." alt="" coords="20,55,117,80"/>
+<area shape="rect" id="Node000003" href="$sys__proc_8c.html#aff57529deb872615714a892dfa6ab7bb" title="Run the program at pathname in place of the current one." alt="" coords="20,55,117,80"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="166,83,117,77,118,71,167,78"/>
-<area shape="rect" id="Node000004" href="$sys__proc_8c.html#a94d8af8fc8ae857d5816d6ca7ab73bca" title="Duplicate the calling process (fork)." alt="" coords="30,104,107,129"/>
+<area shape="rect" id="Node000004" href="$sys__proc_8c.html#a1050a069212acb811e55de2720748580" title="Duplicate the calling process (fork)." alt="" coords="30,104,107,129"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="167,107,108,114,107,109,166,101"/>
-<area shape="rect" id="Node000005" href="$signal_8c.html#a372a073fc367e2608f716c50176d628c" title="Return from a signal handler by restoring saved register context." alt="" coords="5,153,132,179"/>
+<area shape="rect" id="Node000005" href="$signal_8c.html#a007047ae9d2d0e7675c22b7764654198" title="End a signal handler: the stack points to the sig_context_t." alt="" coords="5,153,132,179"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="191,120,103,156,101,151,189,115"/>
 </map>

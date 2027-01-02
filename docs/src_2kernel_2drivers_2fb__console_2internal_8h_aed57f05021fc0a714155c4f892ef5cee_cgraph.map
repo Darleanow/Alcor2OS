@@ -1,80 +1,59 @@
 <map id="feed_byte" name="feed_byte">
-<area shape="rect" id="Node000001" title="Push one byte through the ANSI/CSI/charset state machine." alt="" coords="5,352,92,377"/>
-<area shape="rect" id="Node000002" href="$ansi_8c.html#a7fd1926dc1bcdd98794488807df72221" title="Handle one byte while the parser is waiting for a G0 charset designator after ESC(/)." alt="" coords="140,277,283,303"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,350,139,312,155,305,157,310,141,316,71,354"/>
-<area shape="rect" id="Node000003" href="$ansi_8c.html#a02fc143e65dd6786ede77f13e0d80641" title="Handle one byte while the parser is accumulating a CSI sequence." alt="" coords="155,376,267,401"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="92,368,142,376,141,381,92,374"/>
-<area shape="rect" id="Node000062" href="$ansi_8c.html#a862bec20ffdb4a79ec0e9b93ed56c94a" title="Handle one byte while the parser is in the ESC&#45;was&#45;just&#45;seen state." alt="" coords="153,327,269,352"/>
-<area shape="poly" id="edge31_Node000001_Node000062" title=" " alt="" coords="92,355,139,348,140,353,92,361"/>
-<area shape="rect" id="Node000064" href="$ansi_8c.html#a95caeb62a209e7d835114c4b18ef080b" title="Stream one byte through the UTF&#45;8 decoder; emit a codepoint when a sequence completes." alt="" coords="334,797,418,823"/>
-<area shape="poly" id="edge37_Node000001_Node000064" title=" " alt="" coords="62,376,359,784,355,788,57,379"/>
-<area shape="rect" id="Node000004" href="$csi_8c.html#a13481ca709daa8398739bba14a24f240" title="Final&#45;byte dispatcher for the assembled CSI sequence." alt="" coords="331,376,421,401"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="268,386,317,386,317,391,268,391"/>
-<area shape="rect" id="Node000005" href="$csi_8c.html#a622e3df5e2c60fd455043e5a1d8ef75a" title="CSI G (CHA) / CSI d (VPA) — absolute column or row positioning. Both are 1&#45;based on the wire and clam..." alt="" coords="479,55,617,80"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="377,375,410,229,436,145,451,112,467,90,472,85,476,89,471,93,456,115,441,147,415,231,382,376"/>
-<area shape="rect" id="Node000008" href="$csi_8c.html#abd1966eec2539b71df1491eca3549301" title="CSI H / f — cursor position. Row and column are 1&#45;based on the wire; the cell grid is 0&#45;based,..." alt="" coords="513,104,583,129"/>
-<area shape="poly" id="edge5_Node000004_Node000008" title=" " alt="" coords="376,375,381,331,396,267,423,199,443,167,468,139,482,128,498,122,500,126,485,133,471,143,447,170,428,201,401,269,387,332,381,376"/>
-<area shape="rect" id="Node000009" href="$csi_8c.html#a054574007ff5c6dea6a9a9806d66829d" title="CSI A/B/C/D — relative cursor motion, clamped to the grid edge." alt="" coords="483,153,613,179"/>
-<area shape="poly" id="edge6_Node000004_Node000009" title=" " alt="" coords="377,375,385,339,402,288,429,235,447,210,468,188,473,184,477,188,471,192,451,213,433,237,407,290,391,340,382,376"/>
-<area shape="rect" id="Node000010" href="$csi_8c.html#a50732b884398cd74922fd3449bbc73cf" title="CSI ?N h / CSI ?N l — DEC private mode set/reset." alt="" coords="487,203,609,228"/>
-<area shape="poly" id="edge7_Node000004_Node000010" title=" " alt="" coords="379,375,409,309,435,271,468,237,475,232,478,236,471,241,439,274,414,312,384,377"/>
-<area shape="rect" id="Node000013" href="$csi_8c.html#a2b42d30fbcee9d32e81093422b3d7c85" title="Delete lines at the cursor with CSI M (DL)." alt="" coords="485,301,611,327"/>
-<area shape="poly" id="edge8_Node000004_Node000013" title=" " alt="" coords="396,374,468,336,487,328,489,333,470,340,399,378"/>
-<area shape="rect" id="Node000039" href="$csi_8c.html#a70429ceb320ba5d04cd0d21ea2b0983f" title="CSI X (ECH) — erase Pn chars at the cursor, no cursor move." alt="" coords="485,449,611,475"/>
-<area shape="poly" id="edge14_Node000004_Node000039" title=" " alt="" coords="400,399,470,434,492,442,490,447,468,439,398,404"/>
-<area shape="rect" id="Node000040" href="$csi_8c.html#a7eae43490b5d98fbf307d2521bc09019" title="CSI J (ED) — erase in display (mode 0/1/2)." alt="" coords="479,351,617,376"/>
-<area shape="poly" id="edge16_Node000004_Node000040" title=" " alt="" coords="421,379,465,373,466,378,422,385"/>
-<area shape="rect" id="Node000041" href="$csi_8c.html#a26848e54b8dcf798b7cb2175e4af9a81" title="CSI K (EL) — erase in line (mode 0/1/2)." alt="" coords="491,400,605,425"/>
-<area shape="poly" id="edge18_Node000004_Node000041" title=" " alt="" coords="422,392,477,400,476,405,421,398"/>
-<area shape="rect" id="Node000042" href="$csi_8c.html#ad42bbb59c7c71ffa0102b5612db175a5" title="Insert blank lines at the cursor with CSI L (IL)." alt="" coords="487,252,609,277"/>
-<area shape="poly" id="edge20_Node000004_Node000042" title=" " alt="" coords="384,374,417,331,441,307,468,286,479,280,482,285,471,291,444,311,421,335,388,378"/>
-<area shape="rect" id="Node000043" href="$csi_8c.html#a7db7ffbb34457f15e761ac21391d95f5" title="CSI b (REP) — repeat the last emitted codepoint Pn times." alt="" coords="503,696,593,721"/>
-<area shape="poly" id="edge25_Node000004_Node000043" title=" " alt="" coords="380,401,383,452,396,528,407,569,423,610,444,648,471,681,492,695,489,700,468,685,440,651,418,612,402,570,390,529,378,453,375,402"/>
-<area shape="rect" id="Node000051" href="$csi_8c.html#a27a30c06a6b813a9cd83a4d8b2d73800" title="CSI u — restore cursor saved by CSI s." alt="" coords="478,499,618,524"/>
-<area shape="poly" id="edge27_Node000004_Node000051" title=" " alt="" coords="389,400,422,441,445,464,471,484,484,491,482,496,468,488,442,468,418,445,384,404"/>
-<area shape="rect" id="Node000052" href="$csi_8c.html#ae66d416fcb919f2a3ed00390e69035d7" title="CSI s — save cursor (paired with CSI u)." alt="" coords="485,548,611,573"/>
-<area shape="poly" id="edge28_Node000004_Node000052" title=" " alt="" coords="384,400,414,464,439,501,471,533,481,540,478,544,468,537,435,504,409,466,379,402"/>
-<area shape="rect" id="Node000053" href="$csi_8c.html#aea7df9ad907206a5740ca9e5fefd790a" title="Set the scrolling margins with CSI r (DECSTBM)." alt="" coords="469,597,627,623"/>
-<area shape="poly" id="edge29_Node000004_Node000053" title=" " alt="" coords="382,401,391,437,408,486,434,538,451,562,471,583,479,589,476,593,468,587,447,565,429,541,403,488,386,439,377,402"/>
-<area shape="rect" id="Node000054" href="$sgr_8c.html#ac4f95099e325c3abc02d3bb6dba97b98" title="CSI m — Select Graphic Rendition. Defined in sgr.c; called from csi.c&#39;s handle_csi switch." alt="" coords="515,647,581,672"/>
-<area shape="poly" id="edge30_Node000004_Node000054" title=" " alt="" coords="381,401,387,445,402,507,429,574,448,605,471,632,486,642,502,649,500,654,483,647,468,636,443,608,424,576,396,508,382,446,376,402"/>
-<area shape="rect" id="Node000014" href="$cell_8c.html#a7d59eeeb30ee24818187cc25c9b4ea85" title="Render the cell at the live grid position (col, row)." alt="" coords="855,276,928,301"/>
-<area shape="poly" id="edge9_Node000013_Node000014" title=" " alt="" coords="611,307,841,290,841,295,612,312"/>
-<area shape="rect" id="Node000036" href="$csi_8c.html#a9418cb606a7f4ed4c8dcd795fed66ec0" title="Blank the inclusive rectangle [(y0, x0), (y1, x1)] using the current SGR fg/bg." alt="" coords="695,352,786,377"/>
-<area shape="poly" id="edge10_Node000013_Node000036" title=" " alt="" coords="598,324,683,347,681,352,597,329"/>
-<area shape="rect" id="Node000037" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory from src to dst." alt="" coords="697,200,784,225"/>
-<area shape="poly" id="edge12_Node000013_Node000037" title=" " alt="" coords="594,299,625,286,671,260,711,232,714,236,674,264,628,291,596,304"/>
-<area shape="rect" id="Node000038" href="$csi_8c.html#ac0c59ee1deb45644fb12d51870311700" title="Grow the batch row range to cover [r0, r1] and mark every cell in those rows dirty." alt="" coords="675,151,806,176"/>
-<area shape="poly" id="edge13_Node000013_Node000038" title=" " alt="" coords="605,299,625,287,636,275,642,263,648,238,654,212,661,198,673,185,678,181,682,185,677,189,666,202,659,214,654,239,647,265,640,278,628,291,608,303"/>
-<area shape="poly" id="edge11_Node000036_Node000014" title=" " alt="" coords="767,349,805,330,853,305,855,310,808,335,770,354"/>
-<area shape="poly" id="edge15_Node000039_Node000036" title=" " alt="" coords="594,447,626,434,670,409,710,383,712,388,673,414,628,439,596,452"/>
-<area shape="poly" id="edge17_Node000040_Node000036" title=" " alt="" coords="617,361,682,362,682,367,617,366"/>
-<area shape="poly" id="edge19_Node000041_Node000036" title=" " alt="" coords="599,397,681,377,683,382,600,403"/>
-<area shape="poly" id="edge21_Node000042_Node000014" title=" " alt="" coords="610,266,841,283,841,288,609,272"/>
-<area shape="poly" id="edge22_Node000042_Node000036" title=" " alt="" coords="599,275,628,286,674,313,714,341,711,345,672,318,626,291,597,280"/>
-<area shape="poly" id="edge23_Node000042_Node000037" title=" " alt="" coords="595,249,683,225,685,230,597,255"/>
-<area shape="poly" id="edge24_Node000042_Node000038" title=" " alt="" coords="599,250,625,237,640,225,649,212,658,199,673,185,683,179,685,184,676,189,662,202,653,215,644,228,628,242,602,254"/>
-<area shape="rect" id="Node000044" href="$flush_8c.html#a44a71e48febb7915140c21fe215037ec" title="Emit one codepoint at the cell cursor and advance, wrapping or scrolling as needed." alt="" coords="675,747,807,772"/>
-<area shape="poly" id="edge26_Node000043_Node000044" title=" " alt="" coords="594,718,679,740,678,746,592,723"/>
-<area shape="rect" id="Node000063" href="$csi_8c.html#adda5433d65dd14ab767b6198142fa43c" title="Scroll the DECSTBM region down by one row." alt="" coords="475,5,621,31"/>
-<area shape="poly" id="edge32_Node000062_Node000063" title=" " alt="" coords="259,324,281,312,317,278,342,244,359,210,373,176,387,142,404,107,430,73,468,40,477,34,479,39,471,44,434,77,409,110,391,144,378,178,364,213,346,247,321,282,284,316,262,329"/>
-<area shape="poly" id="edge33_Node000063_Node000014" title=" " alt="" coords="602,28,650,44,704,67,759,97,809,136,834,167,855,201,884,262,879,264,851,203,830,170,805,140,756,102,702,71,648,49,600,33"/>
-<area shape="poly" id="edge34_Node000063_Node000036" title=" " alt="" coords="613,29,629,40,647,64,658,87,663,110,665,132,665,180,669,206,677,236,702,292,727,339,722,341,697,294,672,238,664,208,660,180,659,132,658,110,653,89,643,67,625,44,610,33"/>
-<area shape="poly" id="edge35_Node000063_Node000037" title=" " alt="" coords="612,29,629,40,643,59,651,77,654,114,657,150,664,168,677,186,687,194,683,198,673,189,659,170,652,151,649,114,645,79,638,61,625,44,609,33"/>
-<area shape="poly" id="edge36_Node000063_Node000038" title=" " alt="" coords="605,28,628,40,674,83,722,139,718,142,670,86,625,44,602,33"/>
-<area shape="poly" id="edge44_Node000064_Node000044" title=" " alt="" coords="418,795,469,783,569,769,661,761,661,766,569,775,470,789,419,800"/>
-<area shape="poly" id="edge41_Node000064_Node000064" title=" " alt="" coords="349,799,343,789,346,779,357,773,376,771,398,774,408,783,404,787,396,779,376,776,359,778,350,783,348,788,353,796"/>
-<area shape="rect" id="Node000065" href="$ansi_8c.html#ae17d9b8bddeae69976a74a6dc8e2202d" title="Emit a single ASCII byte to the cursor, applying DEC ACS translation when the G0 set is the special&#45;g..." alt="" coords="503,797,593,823"/>
-<area shape="poly" id="edge38_Node000064_Node000065" title=" " alt="" coords="418,807,490,807,490,813,418,813"/>
-<area shape="rect" id="Node000067" href="$ansi_8c.html#a18c6ecf4c578965fdd84b8b25849cb88" title="Apply one C0 control character to the cursor/grid state." alt="" coords="489,847,607,872"/>
-<area shape="poly" id="edge42_Node000064_Node000067" title=" " alt="" coords="419,819,490,840,489,845,418,825"/>
-<area shape="rect" id="Node000068" href="$ansi_8c.html#aef6dd46fa5dd672eab286e30d562a4ce" title="Try to start a UTF&#45;8 multi&#45;byte sequence based on the high bits of b." alt="" coords="493,896,603,921"/>
-<area shape="poly" id="edge45_Node000064_Node000068" title=" " alt="" coords="392,821,426,852,471,882,484,889,482,894,468,887,422,856,388,825"/>
-<area shape="poly" id="edge40_Node000065_Node000044" title=" " alt="" coords="592,796,678,773,679,778,594,801"/>
-<area shape="rect" id="Node000066" href="$ansi_8c.html#af0a0a81bd1368dfe474da441d7d4d3fb" title="Translate a DEC ACS (Special Graphics) printable ASCII byte to its Unicode equivalent." alt="" coords="679,797,802,823"/>
-<area shape="poly" id="edge39_Node000065_Node000066" title=" " alt="" coords="593,807,666,807,666,813,593,813"/>
-<area shape="rect" id="Node000047" href="$scrollback_8c.html#a20a43904baf76078b5399667db4f67d3" title="Move the top row off the grid into the scrollback ring and shift every remaining row up...." alt="" coords="697,847,785,872"/>
-<area shape="poly" id="edge43_Node000067_Node000047" title=" " alt="" coords="607,857,683,857,683,862,607,862"/>
-<area shape="rect" id="Node000069" href="$ansi_8c.html#abe5d0937fa54ec7f4b665fb7a7a514ba" title="Begin a multi&#45;byte UTF&#45;8 sequence: store the lead bits and remaining continuation&#45;byte count,..." alt="" coords="695,896,786,921"/>
-<area shape="poly" id="edge46_Node000068_Node000069" title=" " alt="" coords="604,906,681,906,681,911,604,911"/>
+<area shape="rect" id="Node000001" title="Entry of the parser." alt="" coords="5,701,92,727"/>
+<area shape="rect" id="Node000002" href="$ansi_8c.html#a7fd1926dc1bcdd98794488807df72221" title="Byte after ESC ( or ESC ): 0 is DEC Special Graphics." alt="" coords="140,627,283,652"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="69,699,139,661,155,654,157,659,141,666,71,704"/>
+<area shape="rect" id="Node000003" href="$ansi_8c.html#a02fc143e65dd6786ede77f13e0d80641" title="Byte of a CSI sequence: the first that is not a parameter ends it." alt="" coords="155,676,267,701"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="92,705,141,697,142,702,92,710"/>
+<area shape="rect" id="Node000034" href="$ansi_8c.html#a862bec20ffdb4a79ec0e9b93ed56c94a" title="Byte after ESC. The sequences that we do not know are dropped." alt="" coords="855,777,971,803"/>
+<area shape="poly" id="edge21_Node000001_Node000034" title=" " alt="" coords="67,725,115,762,189,808,232,829,278,847,326,859,375,863,549,863,636,857,722,842,800,823,862,804,863,810,801,828,723,848,637,863,549,869,375,869,325,864,277,852,230,834,186,813,112,766,63,729"/>
+<area shape="rect" id="Node000035" href="$ansi_8c.html#a95caeb62a209e7d835114c4b18ef080b" title=" " alt="" coords="334,727,418,752"/>
+<area shape="poly" id="edge23_Node000001_Node000035" title=" " alt="" coords="93,715,321,732,320,738,92,720"/>
+<area shape="rect" id="Node000004" href="$csi_8c.html#a13481ca709daa8398739bba14a24f240" title="Run the sequence that is in esc_buf." alt="" coords="331,327,421,352"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="264,674,281,661,307,627,328,588,344,547,356,505,369,426,372,366,378,366,374,426,361,506,349,548,333,590,312,630,285,665,267,678"/>
+<area shape="rect" id="Node000005" href="$csi_8c.html#a622e3df5e2c60fd455043e5a1d8ef75a" title=" " alt="" coords="479,5,617,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="375,326,378,274,390,198,401,156,418,114,439,75,467,40,472,36,476,40,471,44,444,78,422,116,407,157,395,199,383,275,380,327"/>
+<area shape="rect" id="Node000008" href="$csi_8c.html#abd1966eec2539b71df1491eca3549301" title=" " alt="" coords="513,55,583,80"/>
+<area shape="poly" id="edge5_Node000004_Node000008" title=" " alt="" coords="376,326,381,281,396,218,423,150,443,117,468,89,482,79,498,72,500,77,485,84,471,93,447,121,428,152,401,220,387,282,381,327"/>
+<area shape="rect" id="Node000009" href="$csi_8c.html#a054574007ff5c6dea6a9a9806d66829d" title=" " alt="" coords="483,104,613,129"/>
+<area shape="poly" id="edge6_Node000004_Node000009" title=" " alt="" coords="377,326,385,289,402,239,429,185,447,160,468,139,473,134,477,138,471,143,451,164,433,188,407,241,391,291,382,327"/>
+<area shape="rect" id="Node000010" href="$csi_8c.html#a50732b884398cd74922fd3449bbc73cf" title=" " alt="" coords="487,153,609,179"/>
+<area shape="poly" id="edge7_Node000004_Node000010" title=" " alt="" coords="379,325,409,260,435,221,468,188,475,183,478,187,471,192,439,225,414,263,384,327"/>
+<area shape="rect" id="Node000012" href="$csi_8c.html#a70429ceb320ba5d04cd0d21ea2b0983f" title=" " alt="" coords="485,203,611,228"/>
+<area shape="poly" id="edge8_Node000004_Node000012" title=" " alt="" coords="384,325,417,282,441,258,468,237,479,231,482,236,471,242,444,262,421,286,388,328"/>
+<area shape="rect" id="Node000016" href="$csi_8c.html#a7eae43490b5d98fbf307d2521bc09019" title=" " alt="" coords="479,252,617,277"/>
+<area shape="poly" id="edge9_Node000004_Node000016" title=" " alt="" coords="396,324,468,286,487,279,489,284,470,291,399,329"/>
+<area shape="rect" id="Node000017" href="$csi_8c.html#a26848e54b8dcf798b7cb2175e4af9a81" title=" " alt="" coords="491,301,605,327"/>
+<area shape="poly" id="edge10_Node000004_Node000017" title=" " alt="" coords="421,330,476,322,477,327,422,335"/>
+<area shape="rect" id="Node000018" href="$csi_8c.html#a9e5215c3dde2e72447daa0486ee50aaf" title=" " alt="" coords="679,477,802,503"/>
+<area shape="poly" id="edge11_Node000004_Node000018" title=" " alt="" coords="422,339,519,352,575,366,628,388,656,405,682,425,722,465,718,469,678,429,653,409,625,392,573,371,518,357,421,344"/>
+<area shape="rect" id="Node000021" href="$csi_8c.html#a7db7ffbb34457f15e761ac21391d95f5" title=" " alt="" coords="503,403,593,428"/>
+<area shape="poly" id="edge13_Node000004_Node000021" title=" " alt="" coords="404,350,470,381,504,395,501,400,468,386,402,354"/>
+<area shape="rect" id="Node000024" href="$csi_8c.html#a27a30c06a6b813a9cd83a4d8b2d73800" title=" " alt="" coords="478,452,618,477"/>
+<area shape="poly" id="edge17_Node000004_Node000024" title=" " alt="" coords="388,350,421,393,444,417,471,437,484,444,481,449,468,442,441,421,417,396,384,354"/>
+<area shape="rect" id="Node000025" href="$csi_8c.html#ae66d416fcb919f2a3ed00390e69035d7" title=" " alt="" coords="485,501,611,527"/>
+<area shape="poly" id="edge18_Node000004_Node000025" title=" " alt="" coords="384,351,414,416,439,454,471,487,481,493,478,497,468,491,435,457,409,418,379,353"/>
+<area shape="rect" id="Node000026" href="$csi_8c.html#aea7df9ad907206a5740ca9e5fefd790a" title=" " alt="" coords="469,551,627,576"/>
+<area shape="poly" id="edge19_Node000004_Node000026" title=" " alt="" coords="382,352,391,388,407,437,434,490,451,515,471,536,479,542,476,546,468,540,447,518,429,493,402,440,386,389,377,353"/>
+<area shape="rect" id="Node000027" href="$sgr_8c.html#ac4f95099e325c3abc02d3bb6dba97b98" title=" " alt="" coords="515,600,581,625"/>
+<area shape="poly" id="edge20_Node000004_Node000027" title=" " alt="" coords="381,352,387,396,401,459,428,527,447,558,471,585,486,596,502,603,500,608,483,600,468,589,443,561,424,529,396,460,382,397,376,353"/>
+<area shape="rect" id="Node000019" href="$grid_8c.html#a7b1c18eebe42fae090763c5cccf5718f" title="Move rows top to bot by n, down when positive, and blank the ones it uncovers. The rows that leave th..." alt="" coords="1019,703,1116,728"/>
+<area shape="poly" id="edge12_Node000018_Node000019" title=" " alt="" coords="762,501,1038,692,1035,697,759,505"/>
+<area shape="rect" id="Node000022" href="$grid_8c.html#a44a71e48febb7915140c21fe215037ec" title="Write a character at the cursor and advance, with wrapping." alt="" coords="675,652,807,677"/>
+<area shape="poly" id="edge14_Node000021_Node000022" title=" " alt="" coords="594,420,612,427,629,437,648,467,677,523,731,638,726,641,672,525,644,470,625,441,610,431,592,425"/>
+<area shape="rect" id="Node000023" href="$grid_8c.html#a96c4b4604c4d42139c96b05f33e92e28" title="Move the cursor down, or scroll its region when it is at the end." alt="" coords="871,703,954,728"/>
+<area shape="poly" id="edge15_Node000022_Node000023" title=" " alt="" coords="785,675,858,697,857,702,784,680"/>
+<area shape="poly" id="edge16_Node000023_Node000019" title=" " alt="" coords="954,713,1005,713,1005,718,954,718"/>
+<area shape="poly" id="edge22_Node000034_Node000019" title=" " alt="" coords="939,775,1027,732,1029,736,941,780"/>
+<area shape="poly" id="edge30_Node000035_Node000022" title=" " alt="" coords="394,724,427,704,468,686,518,674,568,666,661,661,661,666,568,672,519,679,470,691,430,709,396,729"/>
+<area shape="poly" id="edge27_Node000035_Node000035" title=" " alt="" coords="349,728,343,718,346,709,357,702,376,700,398,703,408,712,404,716,396,708,376,705,359,707,350,712,348,718,353,725"/>
+<area shape="rect" id="Node000036" href="$ansi_8c.html#ae17d9b8bddeae69976a74a6dc8e2202d" title=" " alt="" coords="503,701,593,727"/>
+<area shape="poly" id="edge24_Node000035_Node000036" title=" " alt="" coords="418,731,489,720,490,725,419,736"/>
+<area shape="rect" id="Node000038" href="$ansi_8c.html#a18c6ecf4c578965fdd84b8b25849cb88" title=" " alt="" coords="681,752,800,777"/>
+<area shape="poly" id="edge28_Node000035_Node000038" title=" " alt="" coords="418,740,667,757,667,762,418,745"/>
+<area shape="rect" id="Node000039" href="$ansi_8c.html#aef6dd46fa5dd672eab286e30d562a4ce" title=" " alt="" coords="493,803,603,828"/>
+<area shape="poly" id="edge31_Node000035_Node000039" title=" " alt="" coords="404,750,470,781,504,795,501,800,468,786,402,754"/>
+<area shape="poly" id="edge26_Node000036_Node000022" title=" " alt="" coords="592,700,676,678,678,683,594,705"/>
+<area shape="rect" id="Node000037" href="$ansi_8c.html#af0a0a81bd1368dfe474da441d7d4d3fb" title="DEC Special Graphics: the line drawing letters of ncurses." alt="" coords="679,701,802,727"/>
+<area shape="poly" id="edge25_Node000036_Node000037" title=" " alt="" coords="593,711,666,711,666,717,593,717"/>
+<area shape="poly" id="edge29_Node000038_Node000023" title=" " alt="" coords="785,749,857,728,858,734,786,755"/>
 </map>

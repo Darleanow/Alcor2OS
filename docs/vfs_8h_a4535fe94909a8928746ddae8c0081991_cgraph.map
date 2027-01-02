@@ -1,9 +1,11 @@
 <map id="vfs_ftruncate" name="vfs_ftruncate">
 <area shape="rect" id="Node000001" title="Truncate fd to exactly length bytes." alt="" coords="5,31,112,56"/>
-<area shape="rect" id="Node000002" href="$vfs_8c.html#afedf0b113f1d413c09f139d8012346f1" title="Translate a process fd number to its OFT index." alt="" coords="160,31,239,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,41,146,41,146,46,112,46"/>
-<area shape="rect" id="Node000003" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="287,5,389,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="238,34,273,27,274,32,239,39"/>
-<area shape="rect" id="Node000004" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="289,55,387,80"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="239,47,276,54,275,59,238,53"/>
+<area shape="rect" id="Node000002" href="$vfs_8c.html#aeda51a60810d459d3189c009702f8942" title=" " alt="" coords="160,5,245,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,31,146,25,147,30,113,37"/>
+<area shape="rect" id="Node000003" href="$vfs_8c.html#afedf0b113f1d413c09f139d8012346f1" title="Translate a process fd number to its OFT index." alt="" coords="163,55,242,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="113,50,150,56,149,61,112,55"/>
+<area shape="rect" id="Node000004" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="293,29,396,55"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="242,58,279,51,280,56,243,63"/>
+<area shape="rect" id="Node000005" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="295,79,394,104"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="243,71,282,78,281,83,242,77"/>
 </map>

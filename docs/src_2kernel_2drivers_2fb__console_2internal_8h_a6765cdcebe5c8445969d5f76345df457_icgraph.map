@@ -1,0 +1,24 @@
+<map id="render" name="render">
+<area shape="rect" id="Node000001" title="Draw what changed since the last call." alt="" coords="640,117,704,143"/>
+<area shape="rect" id="Node000002" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after fb_console_yield; repaints the full cell grid." alt="" coords="444,80,592,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="626,122,571,108,572,103,627,117"/>
+<area shape="rect" id="Node000018" href="$api_8c.html#a43fb2ac849792070c6ad47b5b3c75087" title="Draw what is late, blink, scroll and follow the mouse. Called by the timer interrupt." alt="" coords="457,141,579,167"/>
+<area shape="poly" id="edge9_Node000001_Node000018" title=" " alt="" coords="627,140,580,147,579,142,626,134"/>
+<area shape="rect" id="Node000003" href="$atlas__install_8c.html#aa893c0530d1ff8368c0154a908c544c3" title="Register a userspace glyph atlas; subsequent renders use Fira." alt="" coords="237,19,396,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="462,79,358,47,360,41,463,73"/>
+<area shape="rect" id="Node000007" href="$proc_8c.html#a261f1cb195290087853784688bff5789" title="Turn modes on for the current process, or off. A mode stays on as long as a process that asked for it..." alt="" coords="253,80,381,105"/>
+<area shape="poly" id="edge4_Node000002_Node000007" title=" " alt="" coords="430,95,381,95,381,90,430,90"/>
+<area shape="rect" id="Node000004" href="$dev__nodes_8c.html#a6ad4b8e0a1ef2f0c0a833751c453da3e" title="Forward an ioctl request to fb_console." alt="" coords="5,5,189,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="223,28,190,26,190,21,224,23"/>
+<area shape="poly" id="edge5_Node000007_Node000004" title=" " alt="" coords="273,77,188,45,150,33,152,28,190,39,275,72"/>
+<area shape="rect" id="Node000008" href="$mouse_8c.html#a0455689d52eba32138beecb02dfcce03" title=" " alt="" coords="31,55,163,80"/>
+<area shape="poly" id="edge6_Node000007_Node000008" title=" " alt="" coords="239,86,163,78,164,72,240,81"/>
+<area shape="rect" id="Node000009" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="56,104,139,129"/>
+<area shape="poly" id="edge7_Node000007_Node000009" title=" " alt="" coords="239,104,140,115,139,110,239,98"/>
+<area shape="rect" id="Node000017" href="$dev__nodes_8c.html#a36e72604f09330e0af99a31dfc4fed16" title=" " alt="" coords="54,153,141,179"/>
+<area shape="poly" id="edge8_Node000007_Node000017" title=" " alt="" coords="272,113,190,143,142,158,140,153,188,138,270,108"/>
+<area shape="rect" id="Node000019" href="$pit_8c.html#a8d432f6484dd2bc7a0c33d459efe3ac0" title=" " alt="" coords="257,165,376,191"/>
+<area shape="poly" id="edge10_Node000018_Node000019" title=" " alt="" coords="443,166,377,174,376,168,443,160"/>
+<area shape="rect" id="Node000020" href="$pit_8c.html#aad83f0d07314d8845558b13050011b0d" title="Program the PIT and install the timer IRQ handler." alt="" coords="64,203,131,228"/>
+<area shape="poly" id="edge11_Node000019_Node000020" title=" " alt="" coords="245,193,131,212,130,207,244,188"/>
+</map>

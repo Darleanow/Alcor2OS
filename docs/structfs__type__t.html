@@ -76,7 +76,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Filesystem type descriptor — registered once, instantiated per mount.  
+<p>Filesystem type descriptor - registered once, instantiated per mount.  
  <a href="structfs__type__t.html#details">More...</a></p>
 
 <p><code>#include &lt;<a class="el" href="vfs_8h_source.html">vfs.h</a>&gt;</code></p>
@@ -88,16 +88,16 @@ Collaboration diagram for fs_type_t:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a5cfc780fc12b09eddfd43260ea2a1612" id="r_a5cfc780fc12b09eddfd43260ea2a1612"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__type__t.html#a5cfc780fc12b09eddfd43260ea2a1612">name</a></td></tr>
+<tr class="memitem:a5cfc780fc12b09eddfd43260ea2a1612" id="r_a5cfc780fc12b09eddfd43260ea2a1612"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__type__t.html#a5cfc780fc12b09eddfd43260ea2a1612">name</a></td></tr>
 <tr class="separator:a5cfc780fc12b09eddfd43260ea2a1612"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab8c547b42e188de266b654f836b9a799" id="r_ab8c547b42e188de266b654f836b9a799"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structfs__ops__t.html">fs_ops_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__type__t.html#ab8c547b42e188de266b654f836b9a799">ops</a></td></tr>
+<tr class="memitem:ab8c547b42e188de266b654f836b9a799" id="r_ab8c547b42e188de266b654f836b9a799"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structfs__ops__t.html">fs_ops_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__type__t.html#ab8c547b42e188de266b654f836b9a799">ops</a></td></tr>
 <tr class="separator:ab8c547b42e188de266b654f836b9a799"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1a03616249c452285696e256a675c26b" id="r_a1a03616249c452285696e256a675c26b"><td class="memItemLeft" align="right" valign="top">void *(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__type__t.html#a1a03616249c452285696e256a675c26b">mount</a> )(const char *source, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> flags)</td></tr>
+<tr class="memitem:a1a03616249c452285696e256a675c26b" id="r_a1a03616249c452285696e256a675c26b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__type__t.html#a1a03616249c452285696e256a675c26b">mount</a> )(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">source</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> flags)</td></tr>
 <tr class="memdesc:a1a03616249c452285696e256a675c26b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mount a volume and return its private state.  <br /></td></tr>
 <tr class="separator:a1a03616249c452285696e256a675c26b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Filesystem type descriptor — registered once, instantiated per mount. </p>
+<div class="textblock"><p>Filesystem type descriptor - registered once, instantiated per mount. </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="a1a03616249c452285696e256a675c26b" name="a1a03616249c452285696e256a675c26b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a1a03616249c452285696e256a675c26b">&#9670;&#160;</a></span>mount</h2>
@@ -106,7 +106,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void *(* fs_type_t::mount) (const char *source, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> flags)</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *(* fs_type_t::mount) (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">source</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> flags)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -131,7 +131,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const char* fs_type_t::name</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a>* fs_type_t::name</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -146,7 +146,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="structfs__ops__t.html">fs_ops_t</a>* fs_type_t::ops</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structfs__ops__t.html">fs_ops_t</a>* fs_type_t::ops</td>
         </tr>
       </table>
 </div><div class="memdoc">

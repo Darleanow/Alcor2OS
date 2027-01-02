@@ -1,0 +1,29 @@
+<map id="sys_wait4" name="sys_wait4">
+<area shape="rect" id="Node000001" title="Wait for a child process to change state (wait4)." alt="" coords="5,104,92,129"/>
+<area shape="rect" id="Node000002" href="$user_8c.html#aa3f13a1e0c82b4d9b47b63dd1da9588d" title=" " alt="" coords="140,55,248,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="86,101,142,82,143,87,88,106"/>
+<area shape="rect" id="Node000072" href="$proc_8c.html#a6915d539f11de3b93e8316c67f23301b" title="Wait for any child or specific child process." alt="" coords="141,128,247,153"/>
+<area shape="poly" id="edge5_Node000001_Node000072" title=" " alt="" coords="92,121,128,127,127,132,92,126"/>
+<area shape="rect" id="Node000003" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="330,5,417,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="240,52,316,31,317,36,242,57"/>
+<area shape="rect" id="Node000004" href="$user_8c.html#a361f38522cfac5d166f37be7bcfa38b0" title="Whether size bytes at ptr can be read and written." alt="" coords="296,55,451,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="248,65,282,65,282,70,248,70"/>
+<area shape="rect" id="Node000005" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="549,17,667,43"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="451,52,535,39,535,44,452,58"/>
+<area shape="rect" id="Node000073" href="$sched_8c.html#aa32a56df588e36a4e7c640d70ff71455" title="Like proc_sleep, but also returns &#45;ERESTART on a signal." alt="" coords="331,116,416,141"/>
+<area shape="poly" id="edge6_Node000072_Node000073" title=" " alt="" coords="247,135,317,130,317,135,247,140"/>
+<area shape="rect" id="Node000096" href="$proc_8c.html#a9e1fe028dda8e66d56b65cec7ee5b1a6" title=" " alt="" coords="329,165,418,191"/>
+<area shape="poly" id="edge9_Node000072_Node000096" title=" " alt="" coords="247,149,316,163,315,169,246,154"/>
+<area shape="rect" id="Node000100" href="$proc_8c.html#ad8f9239d0aade7e0494289bc35399e45" title="Whether the argument pid of waitpid(2) means child." alt="" coords="332,239,415,264"/>
+<area shape="poly" id="edge12_Node000072_Node000100" title=" " alt="" coords="217,151,341,229,339,234,214,156"/>
+<area shape="rect" id="Node000074" href="$signal_8c.html#a850113b575729dc3f032e71bc1096020" title="Whether p must stop waiting for a signal. Drops ignored ones." alt="" coords="545,67,671,92"/>
+<area shape="poly" id="edge7_Node000073_Node000074" title=" " alt="" coords="416,117,533,92,534,98,417,122"/>
+<area shape="rect" id="Node000078" href="$sched_8c.html#ad3b5a11d3481f67c37712f8c07c04dab" title=" " alt="" coords="568,116,648,141"/>
+<area shape="poly" id="edge8_Node000073_Node000078" title=" " alt="" coords="416,126,554,126,554,131,416,131"/>
+<area shape="rect" id="Node000031" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free memory." alt="" coords="580,165,636,191"/>
+<area shape="poly" id="edge10_Node000096_Node000031" title=" " alt="" coords="418,175,566,175,566,181,418,181"/>
+<area shape="rect" id="Node000097" href="$vmm_8c.html#a8966edc063e975473a71b57a1b39c886" title="Free an address space: user pages, tables and PML4." alt="" coords="499,215,717,240"/>
+<area shape="poly" id="edge11_Node000096_Node000097" title=" " alt="" coords="419,185,534,209,533,214,418,190"/>
+<area shape="rect" id="Node000060" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="559,264,657,289"/>
+<area shape="poly" id="edge13_Node000100_Node000060" title=" " alt="" coords="415,253,545,267,545,273,415,258"/>
+</map>

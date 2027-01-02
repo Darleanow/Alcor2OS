@@ -1,54 +1,99 @@
 <map id="include/alcor2/arch/cpu.h" name="include/alcor2/arch/cpu.h">
-<area shape="rect" id="Node000001" title="x86_64 CPU control and state management." alt="" coords="1685,5,1830,45"/>
-<area shape="rect" id="Node000002" href="$syscall_8h.html" title="x86_64 syscall interface and definitions." alt="" coords="969,93,1108,133"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1671,40,1108,106,1108,101,1671,34"/>
-<area shape="rect" id="Node000007" href="$proc_8c.html" title="Process lifecycle, scheduling, fork/exec/exit, and context switching." alt="" coords="373,269,512,309"/>
-<area shape="poly" id="edge25_Node000001_Node000007" title=" " alt="" coords="1671,29,1533,31,1355,41,1156,61,1056,77,958,96,817,135,682,184,566,233,482,272,480,267,564,228,680,179,816,130,957,91,1055,71,1155,56,1354,36,1533,26,1671,23"/>
-<area shape="rect" id="Node000011" href="$sys__io_8c.html" title="I/O syscalls: read, readv, write, writev, lseek, ioctl, nanosleep, select, poll." alt="" coords="1449,277,1615,302"/>
-<area shape="poly" id="edge26_Node000001_Node000011" title=" " alt="" coords="1672,37,1609,45,1547,57,1494,74,1475,84,1462,95,1450,117,1448,142,1453,168,1464,193,1494,241,1522,274,1518,278,1489,244,1459,196,1448,169,1443,142,1445,116,1458,92,1472,80,1492,69,1545,52,1609,40,1671,32"/>
-<area shape="rect" id="Node000014" href="$sys__proc_8c.html" title="Process syscalls: PID queries, fork, exec, wait, clone, identity." alt="" coords="1639,269,1777,309"/>
-<area shape="poly" id="edge27_Node000001_Node000014" title=" " alt="" coords="1671,38,1614,47,1558,60,1511,76,1494,85,1482,95,1474,109,1469,122,1472,148,1488,172,1513,196,1546,217,1582,237,1653,267,1651,272,1580,241,1543,222,1510,200,1484,176,1467,149,1464,121,1469,106,1478,92,1490,81,1508,71,1556,54,1613,42,1670,33"/>
-<area shape="rect" id="Node000015" href="$src_2kernel_2main_8c.html" title="Kernel entry point and bring&#45;up sequence." alt="" coords="1233,189,1367,214"/>
-<area shape="poly" id="edge24_Node000001_Node000015" title=" " alt="" coords="1671,38,1511,60,1437,76,1387,96,1360,117,1337,143,1308,190,1303,187,1333,140,1356,113,1384,91,1436,71,1510,55,1670,32"/>
-<area shape="rect" id="Node000017" href="$cpu_8c.html" title="CPU control and management implementation." alt="" coords="1492,101,1655,126"/>
-<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="1706,54,1599,103,1597,98,1703,49"/>
-<area shape="rect" id="Node000018" href="$idt_8c.html" title="Interrupt Descriptor Table and exception handlers." alt="" coords="1679,101,1835,126"/>
-<area shape="poly" id="edge18_Node000001_Node000018" title=" " alt="" coords="1760,59,1760,100,1755,100,1755,59"/>
-<area shape="rect" id="Node000019" href="$syscall__arch_8c.html" title="Syscall hardware setup (STAR/LSTAR/SFMASK MSRs, syscall_init)." alt="" coords="1860,93,2033,133"/>
-<area shape="poly" id="edge19_Node000001_Node000019" title=" " alt="" coords="1812,49,1906,91,1904,96,1810,53"/>
-<area shape="rect" id="Node000020" href="$ata_8c.html" title="ATA/IDE disk driver (DMA + PIO fallback, LBA28/48)." alt="" coords="2058,101,2209,126"/>
-<area shape="poly" id="edge20_Node000001_Node000020" title=" " alt="" coords="1844,44,2083,98,2082,103,1843,49"/>
-<area shape="rect" id="Node000021" href="$keyboard_8c.html" title="PS/2 keyboard driver with scancode translation." alt="" coords="2233,93,2388,133"/>
-<area shape="poly" id="edge21_Node000001_Node000021" title=" " alt="" coords="1844,35,2019,59,2222,91,2234,93,2233,98,2221,96,2018,64,1843,40"/>
-<area shape="rect" id="Node000022" href="$mouse_8c.html" title="Kernel mouse broker." alt="" coords="2413,93,2547,133"/>
-<area shape="poly" id="edge22_Node000001_Node000022" title=" " alt="" coords="1844,29,2094,51,2247,68,2400,91,2413,93,2412,98,2400,96,2247,74,2094,56,1843,35"/>
-<area shape="rect" id="Node000023" href="$kbd__layout_8c.html" title="PS/2 scancode translator: layout mapping, line discipline, and TTY I/O." alt="" coords="2571,93,2722,133"/>
-<area shape="poly" id="edge23_Node000001_Node000023" title=" " alt="" coords="1844,28,2160,47,2360,66,2560,91,2572,92,2571,98,2560,96,2359,71,2160,53,1843,33"/>
-<area shape="rect" id="Node000024" href="$vmm_8c.html" title="x86_64 virtual memory manager (PML4 → PT, address&#45;space clone, tear down user maps)." alt="" coords="2747,101,2867,126"/>
-<area shape="poly" id="edge28_Node000001_Node000024" title=" " alt="" coords="1844,25,2009,28,2231,39,2482,58,2610,73,2735,91,2769,98,2768,103,2734,96,2609,78,2482,64,2231,44,2009,34,1844,30"/>
-<area shape="rect" id="Node000003" href="$alcor__fb__user_8h.html" title="Userland helpers for the Alcor2 custom framebuffer syscalls." alt="" coords="193,181,343,221"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="956,127,343,194,342,189,955,121"/>
-<area shape="rect" id="Node000006" href="$include_2alcor2_2sys_2internal_8h.html" title="Kernel&#45;only syscall layer declarations, not a public API." alt="" coords="881,181,1020,221"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="1011,145,972,183,968,179,1007,141"/>
-<area shape="rect" id="Node000008" href="$sys__dispatch_8c.html" title="Numbered syscall lookup and dispatch." alt="" coords="537,269,674,309"/>
-<area shape="poly" id="edge16_Node000002_Node000008" title=" " alt="" coords="979,141,870,184,653,272,651,267,868,179,977,136"/>
-<area shape="poly" id="edge14_Node000002_Node000015" title=" " alt="" coords="1110,135,1266,186,1264,191,1108,140"/>
-<area shape="rect" id="Node000016" href="$signal_8c.html" title="POSIX signal system calls and delivery mechanism." alt="" coords="1044,189,1209,214"/>
-<area shape="poly" id="edge15_Node000002_Node000016" title=" " alt="" coords="1070,141,1116,186,1113,190,1066,145"/>
-<area shape="rect" id="Node000004" href="$font-demo_2main_8cpp.html" title=" " alt="" coords="5,269,163,309"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="216,230,125,272,123,267,214,225"/>
-<area shape="rect" id="Node000005" href="$dg__alcor_8c.html" title="doomgeneric platform backend for Alcor2OS." alt="" coords="187,269,349,309"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="271,235,271,269,265,269,265,235"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="868,216,709,240,524,272,513,274,512,269,524,267,708,235,868,211"/>
-<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="869,226,675,274,673,268,867,220"/>
-<area shape="rect" id="Node000009" href="$sys__fb_8c.html" title="Syscalls: framebuffer info + mmap (userspace drawing / font stacks)." alt="" coords="1065,277,1233,302"/>
-<area shape="poly" id="edge8_Node000006_Node000009" title=" " alt="" coords="1008,224,1124,274,1122,279,1006,229"/>
-<area shape="rect" id="Node000010" href="$sys__fs_8c.html" title="Filesystem syscalls: open, close, stat, seek, rename, chdir, …" alt="" coords="1258,277,1425,302"/>
-<area shape="poly" id="edge9_Node000006_Node000010" title=" " alt="" coords="1034,219,1288,274,1287,279,1033,224"/>
-<area shape="poly" id="edge10_Node000006_Node000011" title=" " alt="" coords="1034,219,1148,235,1237,244,1325,252,1436,267,1478,274,1477,279,1436,272,1324,257,1236,249,1147,241,1034,224"/>
-<area shape="rect" id="Node000012" href="$sys__misc_8c.html" title="Misc syscalls: uname, time, minimal futex, sched_yield." alt="" coords="698,269,835,309"/>
-<area shape="poly" id="edge11_Node000006_Node000012" title=" " alt="" coords="899,230,808,272,806,267,897,225"/>
-<area shape="rect" id="Node000013" href="$sys__mm_8c.html" title="Memory syscalls: mmap, mprotect, munmap, brk." alt="" coords="860,277,1041,302"/>
-<area shape="poly" id="edge12_Node000006_Node000013" title=" " alt="" coords="953,235,953,276,948,276,948,235"/>
-<area shape="poly" id="edge13_Node000006_Node000014" title=" " alt="" coords="1034,219,1202,237,1333,242,1463,248,1628,267,1640,269,1639,274,1628,272,1463,253,1333,248,1201,242,1033,224"/>
+<area shape="rect" id="Node000001" title="x86_64 CPU control and state management." alt="" coords="3026,5,3171,45"/>
+<area shape="rect" id="Node000002" href="$signal_8h.html" title="POSIX signal handling infrastructure (Linux x86_64 compatible)." alt="" coords="651,93,797,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3012,32,797,112,797,107,3012,27"/>
+<area shape="rect" id="Node000006" href="$tty_8c.html" title="Input side of the terminal: key bytes, line editing and Ctrl&#45;C." alt="" coords="438,277,591,302"/>
+<area shape="poly" id="edge54_Node000001_Node000006" title=" " alt="" coords="3012,29,2548,32,1861,41,1498,49,1156,61,861,76,639,96,576,100,518,99,418,96,374,101,331,114,290,141,249,183,238,206,242,224,259,240,286,253,359,271,438,281,437,286,358,276,284,258,256,244,237,227,232,205,244,180,287,136,329,109,372,95,418,91,518,94,575,95,638,91,861,71,1156,55,1497,44,1860,36,2547,27,3012,24"/>
+<area shape="rect" id="Node000007" href="$src_2kernel_2main_8c.html" title="Kernel entry point: start every subsystem, then the first program." alt="" coords="3260,277,3393,302"/>
+<area shape="poly" id="edge55_Node000001_Node000007" title=" " alt="" coords="3096,59,3097,96,3100,115,3108,132,3126,159,3148,183,3199,224,3252,254,3296,274,3294,279,3249,259,3196,228,3144,187,3122,162,3103,135,3095,116,3091,96,3091,59"/>
+<area shape="rect" id="Node000009" href="$src_2kernel_2process_2exec_8c.html" title="Programs: start one in a process, load its pages on demand." alt="" coords="168,357,307,397"/>
+<area shape="poly" id="edge56_Node000001_Node000009" title=" " alt="" coords="3012,29,2412,30,1528,38,1088,46,707,58,428,75,341,85,296,96,271,111,253,127,240,145,231,165,221,212,216,270,214,289,216,309,231,356,226,358,211,310,209,289,211,269,216,211,226,163,235,143,249,124,268,107,294,91,340,79,428,69,707,53,1088,41,1528,33,2412,25,3012,24"/>
+<area shape="rect" id="Node000011" href="$proc_8c.html" title="Life of a process: clone, exit, waitpid." alt="" coords="1467,357,1605,397"/>
+<area shape="poly" id="edge57_Node000001_Node000011" title=" " alt="" coords="3110,58,3126,95,3151,132,3171,149,3193,163,3244,186,3350,219,3393,234,3421,252,3428,264,3428,278,3422,293,3407,311,3379,324,3324,334,3144,350,2895,362,2606,370,2017,378,1605,379,1605,374,2017,373,2606,365,2895,357,3144,345,3323,329,3377,318,3404,307,3417,291,3423,277,3423,265,3417,256,3390,239,3348,224,3242,191,3190,168,3167,153,3147,135,3122,98,3105,60"/>
+<area shape="rect" id="Node000012" href="$sched_8c.html" title="Scheduler: sleep, wake up, and switch between processes." alt="" coords="5,357,144,397"/>
+<area shape="poly" id="edge58_Node000001_Node000012" title=" " alt="" coords="3012,29,2401,31,1500,39,1051,47,661,59,377,75,287,85,241,96,189,129,158,166,134,212,106,270,89,317,80,358,75,357,84,315,102,268,129,210,153,163,186,125,239,91,286,79,376,69,661,53,1050,41,1500,33,2401,25,3012,24"/>
+<area shape="rect" id="Node000017" href="$sys__io_8c.html" title="I/O syscalls: read, readv, write, writev, lseek, ioctl, nanosleep, select, poll." alt="" coords="1574,277,1741,302"/>
+<area shape="poly" id="edge59_Node000001_Node000017" title=" " alt="" coords="3013,38,2817,62,2584,96,2323,144,2069,197,1705,279,1704,274,2068,192,2322,139,2584,91,2816,57,3012,33"/>
+<area shape="rect" id="Node000020" href="$sys__proc_8c.html" title="Process syscalls: PID queries, fork, exec, wait, clone, identity." alt="" coords="2730,269,2867,309"/>
+<area shape="poly" id="edge60_Node000001_Node000020" title=" " alt="" coords="3024,52,2974,73,2920,102,2869,138,2826,183,2814,204,2807,227,2801,269,2796,269,2802,226,2809,202,2822,180,2866,134,2917,97,2971,69,3022,48"/>
+<area shape="rect" id="Node000026" href="$syscall_8h.html" title="x86_64 syscall interface and definitions." alt="" coords="2596,93,2735,133"/>
+<area shape="poly" id="edge32_Node000001_Node000026" title=" " alt="" coords="3013,46,2735,101,2734,96,3012,41"/>
+<area shape="rect" id="Node000030" href="$cpu_8c.html" title="CPU control and management implementation." alt="" coords="3161,101,3324,126"/>
+<area shape="poly" id="edge48_Node000001_Node000030" title=" " alt="" coords="3143,50,3225,98,3222,103,3140,55"/>
+<area shape="rect" id="Node000031" href="$idt_8c.html" title="Interrupt Descriptor Table and exception handlers." alt="" coords="3349,101,3505,126"/>
+<area shape="poly" id="edge49_Node000001_Node000031" title=" " alt="" coords="3185,46,3384,98,3382,103,3183,51"/>
+<area shape="rect" id="Node000032" href="$syscall__arch_8c.html" title="Setup of the SYSCALL and SYSRET instructions." alt="" coords="3529,93,3703,133"/>
+<area shape="poly" id="edge50_Node000001_Node000032" title=" " alt="" coords="3186,37,3518,91,3529,93,3528,98,3517,96,3185,42"/>
+<area shape="rect" id="Node000033" href="$ata_8c.html" title="ATA/IDE disk driver (DMA + PIO fallback, LBA28/48)." alt="" coords="3727,101,3878,126"/>
+<area shape="poly" id="edge51_Node000001_Node000033" title=" " alt="" coords="3185,31,3424,53,3570,70,3715,91,3754,98,3753,103,3714,96,3569,75,3424,58,3185,36"/>
+<area shape="rect" id="Node000034" href="$block__cache_8c.html" title="Disk blocks kept in memory, with delayed writes." alt="" coords="3903,101,4055,126"/>
+<area shape="poly" id="edge52_Node000001_Node000034" title=" " alt="" coords="3185,28,3497,48,3694,66,3891,91,3931,98,3930,103,3890,96,3693,71,3497,53,3185,33"/>
+<area shape="rect" id="Node000035" href="$mouse_8c.html" title="Kernel mouse broker." alt="" coords="4079,93,4214,133"/>
+<area shape="poly" id="edge53_Node000001_Node000035" title=" " alt="" coords="3185,25,3349,30,3569,41,3817,61,4067,91,4080,93,4079,98,4066,96,3816,66,3568,46,3349,36,3185,31"/>
+<area shape="rect" id="Node000036" href="$vmm_8c.html" title="x86_64 page tables: address spaces, mappings, fork and page faults." alt="" coords="4239,101,4359,126"/>
+<area shape="poly" id="edge61_Node000001_Node000036" title=" " alt="" coords="3186,23,3374,25,3633,34,3929,55,4080,70,4227,91,4261,98,4260,103,4226,96,4079,76,3928,60,3633,40,3374,31,3185,29"/>
+<area shape="rect" id="Node000003" href="$proc_8h.html" title="Process management and scheduling." alt="" coords="1523,181,1669,221"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="811,120,1523,190,1522,195,810,126"/>
+<area shape="poly" id="edge23_Node000002_Node000006" title=" " alt="" coords="702,145,666,184,623,223,578,255,537,279,535,274,575,251,620,219,662,180,698,142"/>
+<area shape="poly" id="edge24_Node000002_Node000009" title=" " alt="" coords="638,117,532,120,415,130,361,138,313,150,274,165,249,183,235,203,226,225,221,273,225,320,234,356,229,358,220,321,215,273,221,223,230,200,245,179,272,160,311,145,360,133,415,125,532,115,638,111"/>
+<area shape="rect" id="Node000010" href="$group_8c.html" title="Process groups and sessions." alt="" coords="708,357,847,397"/>
+<area shape="poly" id="edge25_Node000002_Node000010" title=" " alt="" coords="709,147,667,236,655,279,654,296,657,308,668,323,683,336,716,355,713,359,679,340,664,327,652,311,648,296,649,278,662,234,704,145"/>
+<area shape="poly" id="edge26_Node000002_Node000011" title=" " alt="" coords="811,116,855,123,903,135,949,153,991,179,1007,195,1016,212,1025,246,1034,278,1043,293,1059,307,1090,322,1133,335,1243,354,1363,366,1466,371,1466,377,1362,371,1242,359,1132,340,1088,327,1056,312,1039,297,1029,280,1020,247,1011,214,1003,198,988,183,947,158,901,140,854,128,810,121"/>
+<area shape="poly" id="edge27_Node000002_Node000012" title=" " alt="" coords="637,121,529,128,408,140,297,158,253,170,221,184,196,201,173,223,133,272,104,320,85,358,80,356,99,317,129,268,169,219,192,197,219,179,252,165,296,153,407,134,529,122,637,115"/>
+<area shape="rect" id="Node000013" href="$signal_8c.html" title="Signals: the syscalls, and their delivery when a syscall returns." alt="" coords="667,277,832,302"/>
+<area shape="poly" id="edge28_Node000002_Node000013" title=" " alt="" coords="731,147,750,276,745,277,726,148"/>
+<area shape="rect" id="Node000022" href="$atlas__install_8c.html" title="Installs the glyph atlas that the shell gives." alt="" coords="787,181,978,221"/>
+<area shape="poly" id="edge22_Node000002_Node000022" title=" " alt="" coords="772,138,849,179,847,184,770,142"/>
+<area shape="rect" id="Node000023" href="$user_2apps_2shell_2main_8c.html" title="Shell entry point: bring up ncurses input, atlas, termios snapshot, source /home/...." alt="" coords="259,189,427,214"/>
+<area shape="poly" id="edge29_Node000002_Node000023" title=" " alt="" coords="638,137,394,191,393,186,637,131"/>
+<area shape="rect" id="Node000024" href="$dg__alcor_8c.html" title="doomgeneric on Alcor2: the DG_* hooks and the mouse." alt="" coords="2892,269,3055,309"/>
+<area shape="poly" id="edge30_Node000002_Node000024" title=" " alt="" coords="811,113,1157,119,1642,132,2132,151,2336,164,2491,179,2607,197,2721,221,2907,267,2906,272,2720,226,2606,202,2490,184,2336,169,2132,157,1642,137,1157,125,811,119"/>
+<area shape="rect" id="Node000025" href="$user_2sdk_2vega_2exec_8c.html" title="Runs the syntax tree." alt="" coords="451,189,610,214"/>
+<area shape="poly" id="edge31_Node000002_Node000025" title=" " alt="" coords="670,141,557,191,555,186,668,137"/>
+<area shape="rect" id="Node000004" href="$vfs_8c.html" title="Virtual File System orchestration layer." alt="" coords="1406,277,1498,302"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1554,231,1473,279,1470,274,1551,226"/>
+<area shape="rect" id="Node000005" href="$dev__nodes_8c.html" title="The files of /dev: null, zero, tty and fb." alt="" coords="1247,269,1382,309"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1522,228,1377,272,1375,267,1520,223"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="1510,210,1138,232,898,250,655,272,592,280,591,274,654,267,897,245,1138,227,1510,204"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="1683,203,2526,230,2983,249,3149,258,3248,267,3286,274,3285,279,3248,272,3149,263,2982,254,2526,235,1682,208"/>
+<area shape="rect" id="Node000008" href="$src_2kernel_2process_2internal_8h.html" title="What the files of this directory share." alt="" coords="856,269,995,309"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="1510,216,1058,272,995,281,994,275,1057,267,1509,210"/>
+<area shape="poly" id="edge12_Node000003_Node000011" title=" " alt="" coords="1581,234,1564,270,1550,317,1542,358,1536,357,1545,316,1559,268,1576,232"/>
+<area shape="poly" id="edge13_Node000003_Node000013" title=" " alt="" coords="1510,210,1214,231,1030,249,844,272,802,279,801,274,844,267,1029,244,1214,226,1509,205"/>
+<area shape="rect" id="Node000014" href="$sys__dispatch_8c.html" title="Numbered syscall lookup and dispatch." alt="" coords="2517,269,2654,309"/>
+<area shape="poly" id="edge14_Node000003_Node000014" title=" " alt="" coords="1683,202,1837,208,2042,219,2272,238,2504,267,2517,269,2516,274,2504,272,2272,244,2041,224,1837,213,1682,207"/>
+<area shape="rect" id="Node000015" href="$sys__fb_8c.html" title="Syscalls: framebuffer info + mmap (userspace drawing / font stacks)." alt="" coords="1765,277,1933,302"/>
+<area shape="poly" id="edge15_Node000003_Node000015" title=" " alt="" coords="1665,223,1816,274,1815,279,1663,228"/>
+<area shape="rect" id="Node000016" href="$sys__fs_8c.html" title="Filesystem syscalls: open, close, stat, seek, rename, chdir, ..." alt="" coords="2326,277,2493,302"/>
+<area shape="poly" id="edge16_Node000003_Node000016" title=" " alt="" coords="1683,205,1964,227,2139,245,2314,267,2356,274,2355,279,2313,272,2138,250,1963,232,1682,211"/>
+<area shape="poly" id="edge17_Node000003_Node000017" title=" " alt="" coords="1620,231,1651,275,1647,278,1615,234"/>
+<area shape="rect" id="Node000018" href="$sys__misc_8c.html" title="Misc syscalls: uname, time, minimal futex, sched_yield." alt="" coords="1958,269,2095,309"/>
+<area shape="poly" id="edge18_Node000003_Node000018" title=" " alt="" coords="1683,216,1946,267,1958,269,1957,275,1945,272,1682,221"/>
+<area shape="rect" id="Node000019" href="$sys__mm_8c.html" title="Memory syscalls: mmap, mprotect, munmap, brk." alt="" coords="2120,277,2301,302"/>
+<area shape="poly" id="edge19_Node000003_Node000019" title=" " alt="" coords="1682,210,1877,234,2107,267,2151,274,2150,279,2106,272,1876,240,1682,215"/>
+<area shape="poly" id="edge20_Node000003_Node000020" title=" " alt="" coords="1683,203,2106,224,2384,242,2666,267,2730,275,2730,280,2665,272,2383,248,2105,229,1682,208"/>
+<area shape="rect" id="Node000021" href="$user_8c.html" title="Checked access to the memory of the calling process." alt="" coords="1070,277,1223,302"/>
+<area shape="poly" id="edge21_Node000003_Node000021" title=" " alt="" coords="1510,220,1235,272,1200,279,1199,274,1234,267,1509,215"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="843,312,690,335,541,352,307,374,307,368,540,347,689,329,842,307"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="882,319,811,360,808,355,879,314"/>
+<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="1009,306,1014,307,1263,343,1467,366,1466,372,1262,348,1013,312,1008,311"/>
+<area shape="poly" id="edge11_Node000008_Node000012" title=" " alt="" coords="843,312,738,325,649,332,497,336,347,340,259,347,156,360,145,362,144,357,156,355,259,342,346,335,497,330,649,326,738,320,842,307"/>
+<area shape="poly" id="edge45_Node000026_Node000007" title=" " alt="" coords="2749,119,2869,139,2935,156,2998,179,3016,189,3028,199,3039,209,3056,219,3280,274,3279,279,3054,224,3036,214,3024,203,3013,193,2996,184,2933,161,2868,144,2748,124"/>
+<area shape="poly" id="edge46_Node000026_Node000013" title=" " alt="" coords="2582,120,2125,140,1820,159,1511,184,1177,220,844,272,804,279,803,274,844,267,1176,215,1510,179,1820,154,2125,135,2582,115"/>
+<area shape="poly" id="edge47_Node000026_Node000014" title=" " alt="" coords="2653,147,2596,270,2592,268,2649,145"/>
+<area shape="rect" id="Node000027" href="$alcor__fb__user_8h.html" title="Userland helpers for the Alcor2 custom framebuffer syscalls." alt="" coords="2836,181,2985,221"/>
+<area shape="poly" id="edge33_Node000026_Node000027" title=" " alt="" coords="2733,135,2858,179,2856,184,2731,140"/>
+<area shape="rect" id="Node000029" href="$include_2alcor2_2sys_2internal_8h.html" title="Kernel&#45;only syscall layer declarations, not a public API." alt="" coords="2340,181,2479,221"/>
+<area shape="poly" id="edge36_Node000026_Node000029" title=" " alt="" coords="2597,140,2466,184,2465,179,2595,135"/>
+<area shape="poly" id="edge35_Node000027_Node000024" title=" " alt="" coords="2935,231,2962,268,2957,271,2931,234"/>
+<area shape="rect" id="Node000028" href="$font-demo_2main_8cpp.html" title=" " alt="" coords="3079,269,3236,309"/>
+<area shape="poly" id="edge34_Node000027_Node000028" title=" " alt="" coords="2979,223,3104,267,3102,272,2977,228"/>
+<area shape="poly" id="edge37_Node000029_Node000011" title=" " alt="" coords="2493,208,2568,219,2637,239,2662,252,2678,269,2681,289,2667,311,2651,319,2620,326,2518,338,2212,357,1867,370,1605,377,1605,372,1867,365,2212,352,2518,332,2619,320,2649,314,2664,307,2675,288,2673,271,2659,257,2635,244,2567,225,2492,213"/>
+<area shape="poly" id="edge38_Node000029_Node000014" title=" " alt="" coords="2461,225,2548,267,2546,272,2459,230"/>
+<area shape="poly" id="edge39_Node000029_Node000015" title=" " alt="" coords="2327,216,2151,240,1946,272,1906,279,1905,274,1945,267,2151,235,2326,211"/>
+<area shape="poly" id="edge40_Node000029_Node000016" title=" " alt="" coords="2412,235,2412,276,2407,276,2407,235"/>
+<area shape="poly" id="edge41_Node000029_Node000017" title=" " alt="" coords="2326,211,2070,234,1912,251,1754,272,1712,279,1711,274,1753,267,1911,246,2070,229,2326,206"/>
+<area shape="poly" id="edge42_Node000029_Node000018" title=" " alt="" coords="2327,223,2109,272,2096,275,2095,270,2107,267,2326,218"/>
+<area shape="poly" id="edge43_Node000029_Node000019" title=" " alt="" coords="2354,229,2238,279,2236,274,2352,224"/>
+<area shape="poly" id="edge44_Node000029_Node000020" title=" " alt="" coords="2493,218,2730,270,2729,275,2492,223"/>
 </map>

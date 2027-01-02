@@ -80,31 +80,30 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>vega CLI host implementation.  
+<p>The interpreter has no builtin: cd, pwd... are those of the shell.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;stdbool.h&gt;</code><br />
 <code>#include &lt;<a class="el" href="host_8h_source.html">vega/host.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for host.c:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="host_8c__incl.svg" width="192" height="183"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="host_8c__incl.svg" width="187" height="183"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:aa990edafe4443cb5d59da768edd6e2f3" id="r_aa990edafe4443cb5d59da768edd6e2f3"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="host_8c.html#aa990edafe4443cb5d59da768edd6e2f3">cli_is_builtin</a> (const char *name)</td></tr>
+<tr class="memitem:aa990edafe4443cb5d59da768edd6e2f3" id="r_aa990edafe4443cb5d59da768edd6e2f3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="host_8c.html#aa990edafe4443cb5d59da768edd6e2f3">cli_is_builtin</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *name)</td></tr>
 <tr class="separator:aa990edafe4443cb5d59da768edd6e2f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7dc160cfac95b4a6cbe02b0c57692a67" id="r_a7dc160cfac95b4a6cbe02b0c57692a67"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="host_8c.html#a7dc160cfac95b4a6cbe02b0c57692a67">cli_run_builtin</a> (int argc, char *const argv[])</td></tr>
+<tr class="memitem:a7dc160cfac95b4a6cbe02b0c57692a67" id="r_a7dc160cfac95b4a6cbe02b0c57692a67"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="host_8c.html#a7dc160cfac95b4a6cbe02b0c57692a67">cli_run_builtin</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> argc, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> argv[])</td></tr>
 <tr class="separator:a7dc160cfac95b4a6cbe02b0c57692a67"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a84c88f8da931b4eba72a0555afe733e1" id="r_a84c88f8da931b4eba72a0555afe733e1"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="host_8c.html#a84c88f8da931b4eba72a0555afe733e1">vega_cli_host</a></td></tr>
+<tr class="memitem:a84c88f8da931b4eba72a0555afe733e1" id="r_a84c88f8da931b4eba72a0555afe733e1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="host_8c.html#a84c88f8da931b4eba72a0555afe733e1">vega_cli_host</a></td></tr>
 <tr class="separator:a84c88f8da931b4eba72a0555afe733e1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>vega CLI host implementation. </p>
-<p>The CLI has no host-side builtins (cd/pwd/etc. live in the shell). Plain stubs return false / -1 so libvega falls through to the external command path for every command. </p>
+<div class="textblock"><p>The interpreter has no builtin: cd, pwd... are those of the shell. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
 <a id="aa990edafe4443cb5d59da768edd6e2f3" name="aa990edafe4443cb5d59da768edd6e2f3"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa990edafe4443cb5d59da768edd6e2f3">&#9670;&#160;</a></span>cli_is_builtin()</h2>
@@ -116,9 +115,9 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static bool cli_is_builtin </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> cli_is_builtin </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>name</em></td><td>)</td>
           <td></td>
         </tr>
@@ -142,15 +141,15 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int cli_run_builtin </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> cli_run_builtin </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>argc</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *const&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a>&#160;</td>
           <td class="paramname"><em>argv</em>[]&#160;</td>
         </tr>
         <tr>
@@ -176,7 +175,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> vega_cli_host</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> vega_cli_host</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -184,8 +183,8 @@ Variables</h2></td></tr>
 <div class="line">    .is_builtin  = <a class="code hl_function" href="host_8c.html#aa990edafe4443cb5d59da768edd6e2f3">cli_is_builtin</a>,</div>
 <div class="line">    .run_builtin = <a class="code hl_function" href="host_8c.html#a7dc160cfac95b4a6cbe02b0c57692a67">cli_run_builtin</a>,</div>
 <div class="line">}</div>
-<div class="ttc" id="ahost_8c_html_a7dc160cfac95b4a6cbe02b0c57692a67"><div class="ttname"><a href="host_8c.html#a7dc160cfac95b4a6cbe02b0c57692a67">cli_run_builtin</a></div><div class="ttdeci">static int cli_run_builtin(int argc, char *const argv[])</div><div class="ttdef"><b>Definition</b> host.c:19</div></div>
-<div class="ttc" id="ahost_8c_html_aa990edafe4443cb5d59da768edd6e2f3"><div class="ttname"><a href="host_8c.html#aa990edafe4443cb5d59da768edd6e2f3">cli_is_builtin</a></div><div class="ttdeci">static bool cli_is_builtin(const char *name)</div><div class="ttdef"><b>Definition</b> host.c:13</div></div>
+<div class="ttc" id="ahost_8c_html_a7dc160cfac95b4a6cbe02b0c57692a67"><div class="ttname"><a href="host_8c.html#a7dc160cfac95b4a6cbe02b0c57692a67">cli_run_builtin</a></div><div class="ttdeci">static int cli_run_builtin(int argc, char *const argv[])</div><div class="ttdef"><b>Definition</b> host.c:15</div></div>
+<div class="ttc" id="ahost_8c_html_aa990edafe4443cb5d59da768edd6e2f3"><div class="ttname"><a href="host_8c.html#aa990edafe4443cb5d59da768edd6e2f3">cli_is_builtin</a></div><div class="ttdeci">static bool cli_is_builtin(const char *name)</div><div class="ttdef"><b>Definition</b> host.c:9</div></div>
 </div><!-- fragment -->
 </div>
 </div>

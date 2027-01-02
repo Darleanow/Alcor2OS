@@ -1,0 +1,39 @@
+<map id="blank_cell" name="blank_cell">
+<area shape="rect" id="Node000001" title=" " alt="" coords="740,279,828,304"/>
+<area shape="rect" id="Node000002" href="$grid_8c.html#a263da9baf21b5fac1921389df64e739e" title="Blank the cells from (x0, y0) to (x1, y1), both included, with the current background...." alt="" coords="600,203,691,228"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="747,274,668,230,671,226,749,270"/>
+<area shape="rect" id="Node000028" href="$grid_8c.html#a02f2703c7e71d5894af67096f2a140de" title="Replace the grid by an empty one, without history." alt="" coords="599,329,692,355"/>
+<area shape="poly" id="edge16_Node000001_Node000028" title=" " alt="" coords="737,311,682,332,680,327,735,306"/>
+<area shape="rect" id="Node000003" href="$csi_8c.html#a70429ceb320ba5d04cd0d21ea2b0983f" title=" " alt="" coords="202,177,327,203"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="586,214,328,197,328,191,586,209"/>
+<area shape="rect" id="Node000017" href="$csi_8c.html#a7eae43490b5d98fbf307d2521bc09019" title=" " alt="" coords="403,228,540,253"/>
+<area shape="poly" id="edge4_Node000002_Node000017" title=" " alt="" coords="587,227,541,233,540,228,586,221"/>
+<area shape="rect" id="Node000018" href="$csi_8c.html#a26848e54b8dcf798b7cb2175e4af9a81" title=" " alt="" coords="414,279,529,304"/>
+<area shape="poly" id="edge6_Node000002_Node000018" title=" " alt="" coords="612,237,552,267,515,281,513,276,550,262,609,232"/>
+<area shape="rect" id="Node000019" href="$grid_8c.html#a96c4b4604c4d42139c96b05f33e92e28" title="Move the cursor down, or scroll its region when it is at the end." alt="" coords="223,29,306,55"/>
+<area shape="poly" id="edge8_Node000002_Node000019" title=" " alt="" coords="630,192,599,141,576,115,549,94,519,78,487,66,421,50,358,44,306,43,306,37,358,38,422,45,489,61,522,73,552,89,580,111,603,137,635,189"/>
+<area shape="rect" id="Node000025" href="$grid_8c.html#a7b1c18eebe42fae090763c5cccf5718f" title="Move rows top to bot by n, down when positive, and blank the ones it uncovers. The rows that leave th..." alt="" coords="423,104,520,129"/>
+<area shape="poly" id="edge11_Node000002_Node000025" title=" " alt="" coords="609,198,494,132,497,127,612,194"/>
+<area shape="rect" id="Node000004" href="$csi_8c.html#a13481ca709daa8398739bba14a24f240" title="Run the sequence that is in esc_buf." alt="" coords="26,203,117,228"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="189,203,117,212,117,207,188,197"/>
+<area shape="poly" id="edge5_Node000017_Node000004" title=" " alt="" coords="389,238,117,221,117,215,389,233"/>
+<area shape="poly" id="edge7_Node000018_Node000004" title=" " alt="" coords="400,281,185,241,117,227,118,222,186,235,401,276"/>
+<area shape="rect" id="Node000020" href="$ansi_8c.html#a18c6ecf4c578965fdd84b8b25849cb88" title=" " alt="" coords="12,55,131,80"/>
+<area shape="poly" id="edge9_Node000019_Node000020" title=" " alt="" coords="210,52,131,62,130,57,209,47"/>
+<area shape="rect" id="Node000022" href="$grid_8c.html#a44a71e48febb7915140c21fe215037ec" title="Write a character at the cursor and advance, with wrapping." alt="" coords="5,5,137,31"/>
+<area shape="poly" id="edge10_Node000019_Node000022" title=" " alt="" coords="209,38,137,29,138,24,210,33"/>
+<area shape="poly" id="edge15_Node000025_Node000019" title=" " alt="" coords="427,101,343,69,305,56,307,51,345,63,429,96"/>
+<area shape="rect" id="Node000026" href="$csi_8c.html#a9e5215c3dde2e72447daa0486ee50aaf" title=" " alt="" coords="203,128,326,153"/>
+<area shape="poly" id="edge12_Node000025_Node000026" title=" " alt="" coords="409,127,327,136,326,131,408,121"/>
+<area shape="rect" id="Node000027" href="$ansi_8c.html#a862bec20ffdb4a79ec0e9b93ed56c94a" title="Byte after ESC. The sequences that we do not know are dropped." alt="" coords="207,79,323,104"/>
+<area shape="poly" id="edge14_Node000025_Node000027" title=" " alt="" coords="408,112,323,101,323,96,409,106"/>
+<area shape="poly" id="edge13_Node000026_Node000004" title=" " alt="" coords="206,160,186,167,100,205,98,200,184,162,205,155"/>
+<area shape="rect" id="Node000029" href="$api_8c.html#a102acf1b69477c1b5bf081501a4970c0" title="Initialise the runtime console using the same framebuffer the boot logger has been writing to...." alt="" coords="411,379,531,404"/>
+<area shape="poly" id="edge17_Node000028_Node000029" title=" " alt="" coords="588,361,518,381,516,376,586,356"/>
+<area shape="rect" id="Node000032" href="$atlas__install_8c.html#a71d659ad29efcff918c1d53668fe4bfc" title="Resize the grid when the cells of the new atlas have another size." alt="" coords="392,329,551,355"/>
+<area shape="poly" id="edge19_Node000028_Node000032" title=" " alt="" coords="585,345,551,345,551,339,585,339"/>
+<area shape="rect" id="Node000030" href="$src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" title="Start what the rest needs: the console and the memory." alt="" coords="223,379,306,404"/>
+<area shape="poly" id="edge18_Node000029_Node000030" title=" " alt="" coords="398,394,306,394,306,389,398,389"/>
+<area shape="rect" id="Node000033" href="$atlas__install_8c.html#aa893c0530d1ff8368c0154a908c544c3" title="Register a userspace glyph atlas; subsequent renders use Fira." alt="" coords="185,329,344,355"/>
+<area shape="poly" id="edge20_Node000032_Node000033" title=" " alt="" coords="378,345,344,345,344,339,378,339"/>
+</map>

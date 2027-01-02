@@ -75,7 +75,8 @@ $(function() {
 <div class="header">
   <div class="summary">
 <a href="#nested-classes">Classes</a> &#124;
-<a href="#func-members">Functions</a>  </div>
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">wc.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -96,27 +97,38 @@ Include dependency graph for wc.c:</div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
-<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structwc__counts__t.html">wc_counts_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Accumulated counters for a single file or the grand total.  <a href="structwc__counts__t.html#details">More...</a><br /></td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structcounts__t.html">counts_t</a></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ad21b5ee3a936ddbef3d88ed1a1a003dc" id="r_ad21b5ee3a936ddbef3d88ed1a1a003dc"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wc_8c.html#ad21b5ee3a936ddbef3d88ed1a1a003dc">print_counts</a> (<a class="el" href="structwc__counts__t.html">wc_counts_t</a> c, int l, int w, int b, int m, int L, const char *name)</td></tr>
-<tr class="memdesc:ad21b5ee3a936ddbef3d88ed1a1a003dc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print the requested subset of counters followed by an optional filename.  <br /></td></tr>
-<tr class="separator:ad21b5ee3a936ddbef3d88ed1a1a003dc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a990b737b1211be3500460913dcfd65bb" id="r_a990b737b1211be3500460913dcfd65bb"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wc_8c.html#a990b737b1211be3500460913dcfd65bb">count_fd</a> (int fd, <a class="el" href="structwc__counts__t.html">wc_counts_t</a> *out)</td></tr>
-<tr class="memdesc:a990b737b1211be3500460913dcfd65bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Count lines, words, bytes, and the longest line length from a file descriptor.  <br /></td></tr>
-<tr class="separator:a990b737b1211be3500460913dcfd65bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0ddf1224851353fc92bfbff6f499fa97" id="r_a0ddf1224851353fc92bfbff6f499fa97"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wc_8c.html#a0ddf1224851353fc92bfbff6f499fa97">main</a> (int argc, char *argv[])</td></tr>
-<tr class="memdesc:a0ddf1224851353fc92bfbff6f499fa97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entry point for the <code>wc</code> utility.  <br /></td></tr>
+<tr class="memitem:a5113cc2a537bc37fb6ac23c4e2c84c9a" id="r_a5113cc2a537bc37fb6ac23c4e2c84c9a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wc_8c.html#a5113cc2a537bc37fb6ac23c4e2c84c9a">print_counts</a> (<a class="el" href="structcounts__t.html">counts_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">c</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *name)</td></tr>
+<tr class="separator:a5113cc2a537bc37fb6ac23c4e2c84c9a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac7f4fae7ef031fe8f56d08745a239bab" id="r_ac7f4fae7ef031fe8f56d08745a239bab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wc_8c.html#ac7f4fae7ef031fe8f56d08745a239bab">count_fd</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> fd, <a class="el" href="structcounts__t.html">counts_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out</a>)</td></tr>
+<tr class="separator:ac7f4fae7ef031fe8f56d08745a239bab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afe1c12d0eb08eb64a5f1ebca3bd52db2" id="r_afe1c12d0eb08eb64a5f1ebca3bd52db2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wc_8c.html#afe1c12d0eb08eb64a5f1ebca3bd52db2">count_file</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path, <a class="el" href="structcounts__t.html">counts_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out</a>)</td></tr>
+<tr class="separator:afe1c12d0eb08eb64a5f1ebca3bd52db2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ddf1224851353fc92bfbff6f499fa97" id="r_a0ddf1224851353fc92bfbff6f499fa97"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wc_8c.html#a0ddf1224851353fc92bfbff6f499fa97">main</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> argc, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *argv[])</td></tr>
 <tr class="separator:a0ddf1224851353fc92bfbff6f499fa97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:ada4b1751d9ff2d546b12f5fa71e5a30d" id="r_ada4b1751d9ff2d546b12f5fa71e5a30d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wc_8c.html#ada4b1751d9ff2d546b12f5fa71e5a30d">show_lines</a></td></tr>
+<tr class="separator:ada4b1751d9ff2d546b12f5fa71e5a30d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abd2d526e7d10c44fd434945a535639e9" id="r_abd2d526e7d10c44fd434945a535639e9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wc_8c.html#abd2d526e7d10c44fd434945a535639e9">show_words</a></td></tr>
+<tr class="separator:abd2d526e7d10c44fd434945a535639e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab0d75940e5d9dfae687ce38cf794b04c" id="r_ab0d75940e5d9dfae687ce38cf794b04c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wc_8c.html#ab0d75940e5d9dfae687ce38cf794b04c">show_bytes</a></td></tr>
+<tr class="separator:ab0d75940e5d9dfae687ce38cf794b04c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab03815f973342d403522097df0daa205" id="r_ab03815f973342d403522097df0daa205"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wc_8c.html#ab03815f973342d403522097df0daa205">show_chars</a></td></tr>
+<tr class="separator:ab03815f973342d403522097df0daa205"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6d2b093878aab10e2ebbe4787f3f00f8" id="r_a6d2b093878aab10e2ebbe4787f3f00f8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="wc_8c.html#a6d2b093878aab10e2ebbe4787f3f00f8">show_longest</a></td></tr>
+<tr class="separator:a6d2b093878aab10e2ebbe4787f3f00f8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Count lines, words and bytes. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
-<a id="a990b737b1211be3500460913dcfd65bb" name="a990b737b1211be3500460913dcfd65bb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a990b737b1211be3500460913dcfd65bb">&#9670;&#160;</a></span>count_fd()</h2>
+<a id="ac7f4fae7ef031fe8f56d08745a239bab" name="ac7f4fae7ef031fe8f56d08745a239bab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ac7f4fae7ef031fe8f56d08745a239bab">&#9670;&#160;</a></span>count_fd()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -125,15 +137,15 @@ Functions</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int count_fd </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> count_fd </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>fd</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype"><a class="el" href="structwc__counts__t.html">wc_counts_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="structcounts__t.html">counts_t</a> *&#160;</td>
           <td class="paramname"><em>out</em>&#160;</td>
         </tr>
         <tr>
@@ -148,21 +160,56 @@ Functions</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Count lines, words, bytes, and the longest line length from a file descriptor. </p>
-<p>Reads the descriptor in 512-byte chunks until EOF or an error. The caller is responsible for opening and closing <code>fd</code>.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">fd</td><td>Open, readable file descriptor to process. </td></tr>
-    <tr><td class="paramname">out</td><td>Pointer to the counter struct that will be populated on success. Always zeroed before counting begins. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 if a read error occurred. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="wc_8c_a990b737b1211be3500460913dcfd65bb_icgraph.svg" width="192" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="wc_8c_ac7f4fae7ef031fe8f56d08745a239bab_icgraph.svg" width="326" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="afe1c12d0eb08eb64a5f1ebca3bd52db2" name="afe1c12d0eb08eb64a5f1ebca3bd52db2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afe1c12d0eb08eb64a5f1ebca3bd52db2">&#9670;&#160;</a></span>count_file()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> count_file </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structcounts__t.html">counts_t</a> *&#160;</td>
+          <td class="paramname"><em>out</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="wc_8c_afe1c12d0eb08eb64a5f1ebca3bd52db2_cgraph.svg" width="223" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="wc_8c_afe1c12d0eb08eb64a5f1ebca3bd52db2_icgraph.svg" width="199" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -174,15 +221,15 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int main </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> main </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>argc</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>argv</em>[]&#160;</td>
         </tr>
         <tr>
@@ -192,17 +239,6 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Entry point for the <code>wc</code> utility. </p>
-<p>Parses command-line flags (-c, -m, -l, -w, -L) and counts the requested statistics for each file operand, or from standard input when no files are given. When more than one file is processed a grand-total line is printed.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">argc</td><td>Argument count from the shell. </td></tr>
-    <tr><td class="paramname">argv</td><td>Argument vector from the shell. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, 1 if any file could not be opened or read. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -211,8 +247,8 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
-<a id="ad21b5ee3a936ddbef3d88ed1a1a003dc" name="ad21b5ee3a936ddbef3d88ed1a1a003dc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad21b5ee3a936ddbef3d88ed1a1a003dc">&#9670;&#160;</a></span>print_counts()</h2>
+<a id="a5113cc2a537bc37fb6ac23c4e2c84c9a" name="a5113cc2a537bc37fb6ac23c4e2c84c9a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5113cc2a537bc37fb6ac23c4e2c84c9a">&#9670;&#160;</a></span>print_counts()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -221,45 +257,15 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void print_counts </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> print_counts </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="structwc__counts__t.html">wc_counts_t</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="structcounts__t.html">counts_t</a>&#160;</td>
           <td class="paramname"><em>c</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>l</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>w</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>b</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>m</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>L</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>name</em>&#160;</td>
         </tr>
         <tr>
@@ -274,25 +280,122 @@ Here is the call graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Print the requested subset of counters followed by an optional filename. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">c</td><td>Counters to print. </td></tr>
-    <tr><td class="paramname">l</td><td>Non-zero to print the line count. </td></tr>
-    <tr><td class="paramname">w</td><td>Non-zero to print the word count. </td></tr>
-    <tr><td class="paramname">b</td><td>Non-zero to print the byte count. </td></tr>
-    <tr><td class="paramname">m</td><td>Non-zero to print the character count. </td></tr>
-    <tr><td class="paramname">L</td><td>Non-zero to print the maximum line length. </td></tr>
-    <tr><td class="paramname">name</td><td>Filename to append after the counts, or NULL for stdin output. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="wc_8c_ad21b5ee3a936ddbef3d88ed1a1a003dc_icgraph.svg" width="216" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="wc_8c_a5113cc2a537bc37fb6ac23c4e2c84c9a_icgraph.svg" width="216" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
+
+</div>
+</div>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="ab0d75940e5d9dfae687ce38cf794b04c" name="ab0d75940e5d9dfae687ce38cf794b04c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0d75940e5d9dfae687ce38cf794b04c">&#9670;&#160;</a></span>show_bytes</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> show_bytes</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab03815f973342d403522097df0daa205" name="ab03815f973342d403522097df0daa205"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab03815f973342d403522097df0daa205">&#9670;&#160;</a></span>show_chars</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> show_chars</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ada4b1751d9ff2d546b12f5fa71e5a30d" name="ada4b1751d9ff2d546b12f5fa71e5a30d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ada4b1751d9ff2d546b12f5fa71e5a30d">&#9670;&#160;</a></span>show_lines</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> show_lines</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a6d2b093878aab10e2ebbe4787f3f00f8" name="a6d2b093878aab10e2ebbe4787f3f00f8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6d2b093878aab10e2ebbe4787f3f00f8">&#9670;&#160;</a></span>show_longest</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> show_longest</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="abd2d526e7d10c44fd434945a535639e9" name="abd2d526e7d10c44fd434945a535639e9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abd2d526e7d10c44fd434945a535639e9">&#9670;&#160;</a></span>show_words</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> show_words</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

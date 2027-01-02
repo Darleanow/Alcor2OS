@@ -46,7 +46,7 @@
   </g>
 </defs>
 <script type="application/ecmascript">
-var viewWidth = 2042;
+var viewWidth = 2274;
 var viewHeight = 170;
 var sectionId = 'dynsection-1';
 </script>
@@ -58,9 +58,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000001" class="node">
 <title>Node1</title>
 <g id="a_Node000001"><a xlink:title="Userspace&#45;facing ioctl interface for the framebuffer console.">
-<polygon fill="#999999" stroke="#666666" points="1166.5,-162 1026.5,-162 1026.5,-132 1166.5,-132 1166.5,-162"/>
-<text text-anchor="start" x="1034.5" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00">include/alcor2/fb_console</text>
-<text text-anchor="middle" x="1096.5" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">_ioctl.h</text>
+<polygon fill="#999999" stroke="#666666" points="1465.5,-162 1325.5,-162 1325.5,-132 1465.5,-132 1465.5,-162"/>
+<text text-anchor="start" x="1333.5" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00">include/alcor2/fb_console</text>
+<text text-anchor="middle" x="1395.5" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">_ioctl.h</text>
 </a>
 </g>
 </g>
@@ -68,9 +68,9 @@ var sectionId = 'dynsection-1';
 <g id="Node000002" class="node">
 <title>Node2</title>
 <g id="a_Node000002"><a xlink:href="fb__console_8h.html" target="_top" xlink:title="Kernel framebuffer text console.">
-<polygon fill="white" stroke="#666666" points="480.5,-96 358.5,-96 358.5,-66 480.5,-66 480.5,-96"/>
-<text text-anchor="start" x="366.5" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">include/alcor2/drivers</text>
-<text text-anchor="middle" x="419.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console.h</text>
+<polygon fill="white" stroke="#666666" points="742.5,-96 620.5,-96 620.5,-66 742.5,-66 742.5,-96"/>
+<text text-anchor="start" x="628.5" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">include/alcor2/drivers</text>
+<text text-anchor="middle" x="681.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console.h</text>
 </a>
 </g>
 </g>
@@ -78,84 +78,93 @@ var sectionId = 'dynsection-1';
 <g id="edge1_Node000001_Node000002" class="edge">
 <title>Node1&#45;&gt;Node2</title>
 <g id="a_edge1_Node000001_Node000002"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1016.26,-138.41C879.27,-125.46 603.19,-99.37 480.58,-87.77"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1016,-141.91 1026.28,-139.36 1016.66,-134.94 1016,-141.91"/>
+<path fill="none" stroke="#63b8ff" d="M1315.31,-138.81C1171.27,-125.9 871.73,-99.05 742.75,-87.49"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1315.14,-142.31 1325.41,-139.72 1315.76,-135.34 1315.14,-142.31"/>
 </a>
 </g>
 </g>
-<!-- Node3 -->
-<g id="Node000003" class="node">
-<title>Node3</title>
-<g id="a_Node000003"><a xlink:href="dev__nodes_8c.html" target="_top" xlink:title="/dev/null, /dev/zero, and /dev/tty character devices.">
+<!-- Node4 -->
+<g id="Node000004" class="node">
+<title>Node4</title>
+<g id="a_Node000004"><a xlink:href="dev__nodes_8c.html" target="_top" xlink:title="The files of /dev: null, zero, tty and fb.">
 <polygon fill="white" stroke="#666666" points="101,-30 0,-30 0,0 101,0 101,-30"/>
 <text text-anchor="start" x="8" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
 <text text-anchor="middle" x="50.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/dev_nodes.c</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node3 -->
-<g id="edge8_Node000001_Node000003" class="edge">
-<title>Node1&#45;&gt;Node3</title>
-<g id="a_edge8_Node000001_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1016.44,-145.73C879.06,-144.14 590.01,-135.83 349.5,-96 256.2,-80.55 149.86,-48.53 92.51,-30.03"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1016.43,-149.23 1026.46,-145.84 1016.5,-142.23 1016.43,-149.23"/>
+<!-- Node1&#45;&gt;Node4 -->
+<g id="edge12_Node000001_Node000004" class="edge">
+<title>Node1&#45;&gt;Node4</title>
+<g id="a_edge12_Node000001_Node000004"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1314.99,-142.66C1172.79,-136.35 867.91,-121.04 611.5,-96 387.97,-74.17 331.46,-70.23 110.5,-30 107.45,-29.44 104.32,-28.83 101.17,-28.19"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1315.22,-146.17 1325.36,-143.11 1315.52,-139.18 1315.22,-146.17"/>
 </a>
 </g>
 </g>
-<!-- Node9 -->
-<g id="Node000009" class="node">
-<title>Node9</title>
-<g id="a_Node000009"><a xlink:href="src_2kernel_2drivers_2fb__console_2internal_8h.html" target="_top" xlink:title="Shared state, types, and hot&#45;path primitives for the fb_console module split.">
-<polygon fill="white" stroke="#666666" points="1157.5,-96 1035.5,-96 1035.5,-66 1157.5,-66 1157.5,-96"/>
-<text text-anchor="start" x="1043.5" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
-<text text-anchor="middle" x="1096.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/internal.h</text>
+<!-- Node13 -->
+<g id="Node000013" class="node">
+<title>Node13</title>
+<g id="a_Node000013"><a xlink:href="src_2kernel_2drivers_2fb__console_2internal_8h.html" target="_top" xlink:title="State and functions shared by the files of the console.">
+<polygon fill="white" stroke="#666666" points="1456.5,-96 1334.5,-96 1334.5,-66 1456.5,-66 1456.5,-96"/>
+<text text-anchor="start" x="1342.5" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
+<text text-anchor="middle" x="1395.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/internal.h</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node9 -->
-<g id="edge9_Node000001_Node000009" class="edge">
-<title>Node1&#45;&gt;Node9</title>
-<g id="a_edge9_Node000001_Node000009"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1096.5,-121.54C1096.5,-112.96 1096.5,-103.61 1096.5,-96.16"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1093,-121.8 1096.5,-131.8 1100,-121.8 1093,-121.8"/>
+<!-- Node1&#45;&gt;Node13 -->
+<g id="edge13_Node000001_Node000013" class="edge">
+<title>Node1&#45;&gt;Node13</title>
+<g id="a_edge13_Node000001_Node000013"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1395.5,-121.54C1395.5,-112.96 1395.5,-103.61 1395.5,-96.16"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1392,-121.8 1395.5,-131.8 1399,-121.8 1392,-121.8"/>
 </a>
 </g>
 </g>
-<!-- Node20 -->
-<g id="Node000020" class="node">
-<title>Node20</title>
-<g id="a_Node000020"><a xlink:href="user_2apps_2shell_2platform_2atlas_8c.html" target="_top" xlink:title=" ">
-<polygon fill="white" stroke="#666666" points="1311,-96 1176,-96 1176,-66 1311,-66 1311,-96"/>
-<text text-anchor="start" x="1184" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">user/apps/shell/platform</text>
-<text text-anchor="middle" x="1243.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/atlas.c</text>
+<!-- Node22 -->
+<g id="Node000022" class="node">
+<title>Node22</title>
+<g id="a_Node000022"><a xlink:href="user_2apps_2shell_2platform_2atlas_8c.html" target="_top" xlink:title="Draws the characters of the font and gives them to the console.">
+<polygon fill="white" stroke="#666666" points="1610,-96 1475,-96 1475,-66 1610,-66 1610,-96"/>
+<text text-anchor="start" x="1483" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">user/apps/shell/platform</text>
+<text text-anchor="middle" x="1542.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/atlas.c</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node20 -->
-<g id="edge23_Node000001_Node000020" class="edge">
-<title>Node1&#45;&gt;Node20</title>
-<g id="a_edge23_Node000001_Node000020"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1138.03,-127.92C1161.26,-117.8 1189.79,-105.38 1211.32,-96.01"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1136.53,-124.75 1128.76,-131.95 1139.33,-131.17 1136.53,-124.75"/>
+<!-- Node1&#45;&gt;Node22 -->
+<g id="edge26_Node000001_Node000022" class="edge">
+<title>Node1&#45;&gt;Node22</title>
+<g id="a_edge26_Node000001_Node000022"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1437.03,-127.92C1460.26,-117.8 1488.79,-105.38 1510.32,-96.01"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1435.53,-124.75 1427.76,-131.95 1438.33,-131.17 1435.53,-124.75"/>
 </a>
 </g>
 </g>
-<!-- Node21 -->
-<g id="Node000021" class="node">
-<title>Node21</title>
-<g id="a_Node000021"><a xlink:href="dg__alcor_8c.html" target="_top" xlink:title="doomgeneric platform backend for Alcor2OS.">
-<polygon fill="white" stroke="#666666" points="1451.5,-96 1329.5,-96 1329.5,-66 1451.5,-66 1451.5,-96"/>
-<text text-anchor="start" x="1337.5" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">user/games/doom/src</text>
-<text text-anchor="middle" x="1390.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/dg_alcor.c</text>
+<!-- Node23 -->
+<g id="Node000023" class="node">
+<title>Node23</title>
+<g id="a_Node000023"><a xlink:href="dg__alcor_8c.html" target="_top" xlink:title="doomgeneric on Alcor2: the DG_* hooks and the mouse.">
+<polygon fill="white" stroke="#666666" points="1750.5,-96 1628.5,-96 1628.5,-66 1750.5,-66 1750.5,-96"/>
+<text text-anchor="start" x="1636.5" y="-84" font-family="Helvetica,sans-Serif" font-size="10.00">user/games/doom/src</text>
+<text text-anchor="middle" x="1689.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">/dg_alcor.c</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node21 -->
-<g id="edge24_Node000001_Node000021" class="edge">
-<title>Node1&#45;&gt;Node21</title>
-<g id="a_edge24_Node000001_Node000021"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1170.92,-129.8C1219.85,-119.15 1283.11,-105.38 1329.15,-95.36"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1170.05,-126.41 1161.02,-131.95 1171.54,-133.25 1170.05,-126.41"/>
+<!-- Node1&#45;&gt;Node23 -->
+<g id="edge27_Node000001_Node000023" class="edge">
+<title>Node1&#45;&gt;Node23</title>
+<g id="a_edge27_Node000001_Node000023"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1469.92,-129.8C1518.85,-119.15 1582.11,-105.38 1628.15,-95.36"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1469.05,-126.41 1460.02,-131.95 1470.54,-133.25 1469.05,-126.41"/>
+</a>
+</g>
+</g>
+<!-- Node3 -->
+<g id="Node000003" class="node">
+<title>Node3</title>
+<g id="a_Node000003"><a xlink:href="pit_8c.html" target="_top" xlink:title="8253/8254 PIT timer driver with a runtime&#45;adjustable tick rate.">
+<polygon fill="white" stroke="#666666" points="349,-24.5 242,-24.5 242,-5.5 349,-5.5 349,-24.5"/>
+<text text-anchor="middle" x="295.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/drivers/pit/pit.c</text>
 </a>
 </g>
 </g>
@@ -163,18 +172,8 @@ var sectionId = 'dynsection-1';
 <g id="edge2_Node000002_Node000003" class="edge">
 <title>Node2&#45;&gt;Node3</title>
 <g id="a_edge2_Node000002_Node000003"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M348.16,-70.01C285.16,-60.82 190.91,-46.2 109.5,-30 106.82,-29.47 104.07,-28.9 101.3,-28.3"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="347.99,-73.52 358.38,-71.49 348.99,-66.59 347.99,-73.52"/>
-</a>
-</g>
-</g>
-<!-- Node4 -->
-<g id="Node000004" class="node">
-<title>Node4</title>
-<g id="a_Node000004"><a xlink:href="api_8c.html" target="_top" xlink:title="Runtime framebuffer text console with UTF&#45;8 and ANSI/CSI support.">
-<polygon fill="white" stroke="#666666" points="470,-30 369,-30 369,0 470,0 470,-30"/>
-<text text-anchor="start" x="377" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
-<text text-anchor="middle" x="419.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/api.c</text>
+<path fill="none" stroke="#63b8ff" d="M610.12,-70.43C544.31,-61.26 444.02,-46.42 357.5,-30 349.04,-28.39 339.98,-26.47 331.48,-24.56"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="609.99,-73.94 620.38,-71.85 610.95,-67.01 609.99,-73.94"/>
 </a>
 </g>
 </g>
@@ -182,18 +181,18 @@ var sectionId = 'dynsection-1';
 <g id="edge3_Node000002_Node000004" class="edge">
 <title>Node2&#45;&gt;Node4</title>
 <g id="a_edge3_Node000002_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M419.5,-55.54C419.5,-46.96 419.5,-37.61 419.5,-30.16"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="416,-55.8 419.5,-65.8 423,-55.8 416,-55.8"/>
+<path fill="none" stroke="#63b8ff" d="M610.14,-77.01C501.66,-71.72 288.99,-58.49 110.5,-30 107.44,-29.51 104.3,-28.95 101.14,-28.35"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="610.15,-80.51 620.31,-77.49 610.49,-73.52 610.15,-80.51"/>
 </a>
 </g>
 </g>
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="src_2kernel_2drivers_2fb__console_2atlas_8c.html" target="_top" xlink:title="Glyph atlas lookup + meta validation.">
-<polygon fill="white" stroke="#666666" points="595,-30 488,-30 488,0 595,0 595,-30"/>
-<text text-anchor="start" x="496" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
-<text text-anchor="middle" x="541.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/atlas.c</text>
+<g id="a_Node000005"><a xlink:href="api_8c.html" target="_top" xlink:title="Runtime framebuffer text console with UTF&#45;8 and ANSI/CSI support.">
+<polygon fill="white" stroke="#666666" points="851,-30 750,-30 750,0 851,0 851,-30"/>
+<text text-anchor="start" x="758" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
+<text text-anchor="middle" x="800.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/api.c</text>
 </a>
 </g>
 </g>
@@ -201,18 +200,18 @@ var sectionId = 'dynsection-1';
 <g id="edge4_Node000002_Node000005" class="edge">
 <title>Node2&#45;&gt;Node5</title>
 <g id="a_edge4_Node000002_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M455.26,-61.24C474.3,-51.25 497.32,-39.18 514.79,-30.01"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="453.5,-58.21 446.27,-65.95 456.75,-64.41 453.5,-58.21"/>
+<path fill="none" stroke="#63b8ff" d="M716.63,-61.11C735.15,-51.14 757.49,-39.13 774.45,-30.01"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="714.76,-58.14 707.62,-65.95 718.08,-64.3 714.76,-58.14"/>
 </a>
 </g>
 </g>
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="atlas__install_8c.html" target="_top" xlink:title="Userspace atlas submission pipeline for the framebuffer console.">
-<polygon fill="white" stroke="#666666" points="756,-30 613,-30 613,0 756,0 756,-30"/>
-<text text-anchor="start" x="621" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
-<text text-anchor="middle" x="684.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/atlas_install.c</text>
+<g id="a_Node000006"><a xlink:href="src_2kernel_2drivers_2fb__console_2atlas_8c.html" target="_top" xlink:title="Glyph atlas lookup + meta validation.">
+<polygon fill="white" stroke="#666666" points="976,-30 869,-30 869,0 976,0 976,-30"/>
+<text text-anchor="start" x="877" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
+<text text-anchor="middle" x="922.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/atlas.c</text>
 </a>
 </g>
 </g>
@@ -220,18 +219,18 @@ var sectionId = 'dynsection-1';
 <g id="edge5_Node000002_Node000006" class="edge">
 <title>Node2&#45;&gt;Node6</title>
 <g id="a_edge5_Node000002_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M487.48,-63.58C530.5,-53.19 585.52,-39.9 626.48,-30.01"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="486.55,-60.21 477.66,-65.95 488.2,-67.01 486.55,-60.21"/>
+<path fill="none" stroke="#63b8ff" d="M744.06,-63.39C783.08,-53.03 832.72,-39.84 869.73,-30.01"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="743.16,-60.01 734.39,-65.95 744.95,-66.77 743.16,-60.01"/>
 </a>
 </g>
 </g>
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="kbd__layout_8c.html" target="_top" xlink:title="PS/2 scancode translator: layout mapping, line discipline, and TTY I/O.">
-<polygon fill="white" stroke="#666666" points="232,-30 119,-30 119,0 232,0 232,-30"/>
-<text text-anchor="start" x="127" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/input/kbd</text>
-<text text-anchor="middle" x="175.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_layout.c</text>
+<g id="a_Node000007"><a xlink:href="atlas__install_8c.html" target="_top" xlink:title="Installs the glyph atlas that the shell gives.">
+<polygon fill="white" stroke="#666666" points="1137,-30 994,-30 994,0 1137,0 1137,-30"/>
+<text text-anchor="start" x="1002" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
+<text text-anchor="middle" x="1065.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/atlas_install.c</text>
 </a>
 </g>
 </g>
@@ -239,17 +238,18 @@ var sectionId = 'dynsection-1';
 <g id="edge6_Node000002_Node000007" class="edge">
 <title>Node2&#45;&gt;Node7</title>
 <g id="a_edge6_Node000002_Node000007"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M356.16,-63.39C316.66,-53.03 266.4,-39.84 228.92,-30.01"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="355.39,-66.8 365.95,-65.95 357.17,-60.03 355.39,-66.8"/>
+<path fill="none" stroke="#63b8ff" d="M752.72,-68.4C814.14,-58.37 905.2,-43.4 984.5,-30 987.6,-29.48 990.76,-28.94 993.95,-28.4"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="752.05,-64.97 742.75,-70.03 753.18,-71.88 752.05,-64.97"/>
 </a>
 </g>
 </g>
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="src_2kernel_2main_8c.html" target="_top" xlink:title="Kernel entry point and bring&#45;up sequence.">
-<polygon fill="white" stroke="#666666" points="350.5,-24.5 250.5,-24.5 250.5,-5.5 350.5,-5.5 350.5,-24.5"/>
-<text text-anchor="middle" x="300.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/main.c</text>
+<g id="a_Node000008"><a xlink:href="grid_8c.html" target="_top" xlink:title="Content of the terminal: the cells, and the history above them.">
+<polygon fill="white" stroke="#666666" points="1257.5,-30 1155.5,-30 1155.5,0 1257.5,0 1257.5,-30"/>
+<text text-anchor="start" x="1163.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
+<text text-anchor="middle" x="1206.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/grid.c</text>
 </a>
 </g>
 </g>
@@ -257,225 +257,270 @@ var sectionId = 'dynsection-1';
 <g id="edge7_Node000002_Node000008" class="edge">
 <title>Node2&#45;&gt;Node8</title>
 <g id="a_edge7_Node000002_Node000008"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M384.43,-61.14C361.86,-49 333.63,-33.82 316.34,-24.52"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="382.92,-64.3 393.38,-65.95 386.24,-58.14 382.92,-64.3"/>
+<path fill="none" stroke="#63b8ff" d="M752.86,-74.95C844.27,-67.87 1007.4,-53.2 1145.5,-30 1148.71,-29.46 1152.01,-28.85 1155.33,-28.21"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="752.32,-71.48 742.62,-75.73 752.86,-78.46 752.32,-71.48"/>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node4 -->
-<g id="edge11_Node000009_Node000004" class="edge">
-<title>Node9&#45;&gt;Node4</title>
-<g id="a_edge11_Node000009_Node000004"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1025.04,-77.75C909.52,-73.32 674.85,-61.05 478.5,-30 475.8,-29.57 473.03,-29.09 470.25,-28.56"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1025.05,-81.25 1035.17,-78.13 1025.31,-74.26 1025.05,-81.25"/>
+<!-- Node9 -->
+<g id="Node000009" class="node">
+<title>Node9</title>
+<g id="a_Node000009"><a xlink:href="kbd__layout_8c.html" target="_top" xlink:title="PS/2 scancodes (set 1) to the bytes an xterm would send.">
+<polygon fill="white" stroke="#666666" points="480,-30 367,-30 367,0 480,0 480,-30"/>
+<text text-anchor="start" x="375" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/input/kbd</text>
+<text text-anchor="middle" x="423.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">_layout.c</text>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node5 -->
-<g id="edge12_Node000009_Node000005" class="edge">
-<title>Node9&#45;&gt;Node5</title>
-<g id="a_edge12_Node000009_Node000005"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1025.28,-75.49C929.12,-68.79 752.6,-54.3 603.5,-30 600.78,-29.56 597.99,-29.07 595.19,-28.54"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1025.25,-79 1035.47,-76.2 1025.74,-72.02 1025.25,-79"/>
-</a>
-</g>
-</g>
-<!-- Node9&#45;&gt;Node6 -->
-<g id="edge13_Node000009_Node000006" class="edge">
-<title>Node9&#45;&gt;Node6</title>
-<g id="a_edge13_Node000009_Node000006"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1025.17,-69.76C957.89,-59.98 854.24,-44.61 764.5,-30 761.72,-29.55 758.88,-29.08 756.02,-28.6"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1024.84,-73.25 1035.24,-71.22 1025.85,-66.32 1024.84,-73.25"/>
+<!-- Node2&#45;&gt;Node9 -->
+<g id="edge8_Node000002_Node000009" class="edge">
+<title>Node2&#45;&gt;Node9</title>
+<g id="a_edge8_Node000002_Node000009"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M615.05,-63.52C573.21,-53.14 519.78,-39.88 479.99,-30.01"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="614.33,-66.94 624.88,-65.95 616.02,-60.15 614.33,-66.94"/>
 </a>
 </g>
 </g>
 <!-- Node10 -->
 <g id="Node000010" class="node">
 <title>Node10</title>
-<g id="a_Node000010"><a xlink:href="ansi_8c.html" target="_top" xlink:title="ANSI/CSI escape parser, UTF&#45;8 decoder, and SGR/colour resolution for the framebuffer console.">
-<polygon fill="white" stroke="#666666" points="1148.5,-30 1044.5,-30 1044.5,0 1148.5,0 1148.5,-30"/>
-<text text-anchor="start" x="1052.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
-<text text-anchor="middle" x="1096.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/ansi.c</text>
+<g id="a_Node000010"><a xlink:href="tty_8c.html" target="_top" xlink:title="Input side of the terminal: key bytes, line editing and Ctrl&#45;C.">
+<polygon fill="white" stroke="#666666" points="613,-24.5 498,-24.5 498,-5.5 613,-5.5 613,-24.5"/>
+<text text-anchor="middle" x="555.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/input/tty.c</text>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node10 -->
-<g id="edge10_Node000009_Node000010" class="edge">
-<title>Node9&#45;&gt;Node10</title>
-<g id="a_edge10_Node000009_Node000010"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1096.5,-55.54C1096.5,-46.96 1096.5,-37.61 1096.5,-30.16"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1093,-55.8 1096.5,-65.8 1100,-55.8 1093,-55.8"/>
+<!-- Node2&#45;&gt;Node10 -->
+<g id="edge9_Node000002_Node000010" class="edge">
+<title>Node2&#45;&gt;Node10</title>
+<g id="a_edge9_Node000002_Node000010"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M644.68,-61.3C620.74,-49.14 590.66,-33.86 572.27,-24.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="643.35,-64.55 653.85,-65.95 646.52,-58.31 643.35,-64.55"/>
 </a>
 </g>
 </g>
 <!-- Node11 -->
 <g id="Node000011" class="node">
 <title>Node11</title>
-<g id="a_Node000011"><a xlink:href="caret_8c.html" target="_top" xlink:title="Text caret (blinking block cursor) tracker for the framebuffer console.">
-<polygon fill="white" stroke="#666666" points="1274.5,-30 1166.5,-30 1166.5,0 1274.5,0 1274.5,-30"/>
-<text text-anchor="start" x="1174.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
-<text text-anchor="middle" x="1220.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/caret.c</text>
+<g id="a_Node000011"><a xlink:href="src_2kernel_2main_8c.html" target="_top" xlink:title="Kernel entry point: start every subsystem, then the first program.">
+<polygon fill="white" stroke="#666666" points="731.5,-24.5 631.5,-24.5 631.5,-5.5 731.5,-5.5 731.5,-24.5"/>
+<text text-anchor="middle" x="681.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/main.c</text>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node11 -->
-<g id="edge14_Node000009_Node000011" class="edge">
-<title>Node9&#45;&gt;Node11</title>
-<g id="a_edge14_Node000009_Node000011"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1132.84,-61.24C1152.2,-51.25 1175.6,-39.18 1193.35,-30.01"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1130.99,-58.26 1123.71,-65.95 1134.2,-64.48 1130.99,-58.26"/>
+<!-- Node2&#45;&gt;Node11 -->
+<g id="edge10_Node000002_Node000011" class="edge">
+<title>Node2&#45;&gt;Node11</title>
+<g id="a_edge10_Node000002_Node000011"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M681.5,-55.6C681.5,-44.8 681.5,-32.78 681.5,-24.84"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="678,-55.8 681.5,-65.8 685,-55.8 678,-55.8"/>
 </a>
 </g>
 </g>
 <!-- Node12 -->
 <g id="Node000012" class="node">
 <title>Node12</title>
-<g id="a_Node000012"><a xlink:href="cell_8c.html" target="_top" xlink:title="Cell&#45;to&#45;pixel rendering for the framebuffer console.">
-<polygon fill="white" stroke="#666666" points="1394,-30 1293,-30 1293,0 1394,0 1394,-30"/>
-<text text-anchor="start" x="1301" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
-<text text-anchor="middle" x="1343.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/cell.c</text>
+<g id="a_Node000012"><a xlink:href="proc_8c.html" target="_top" xlink:title="Life of a process: clone, exit, waitpid.">
+<polygon fill="white" stroke="#666666" points="223.5,-30 119.5,-30 119.5,0 223.5,0 223.5,-30"/>
+<text text-anchor="start" x="127.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/process</text>
+<text text-anchor="middle" x="171.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/proc.c</text>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node12 -->
-<g id="edge15_Node000009_Node000012" class="edge">
-<title>Node9&#45;&gt;Node12</title>
-<g id="a_edge15_Node000009_Node000012"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1160.64,-63.38C1201.82,-52.71 1254.55,-39.05 1292.79,-29.14"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1159.51,-60.06 1150.71,-65.95 1161.26,-66.83 1159.51,-60.06"/>
+<!-- Node2&#45;&gt;Node12 -->
+<g id="edge11_Node000002_Node000012" class="edge">
+<title>Node2&#45;&gt;Node12</title>
+<g id="a_edge11_Node000002_Node000012"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M610.22,-74.6C521.36,-67.29 365.03,-52.51 232.5,-30 229.61,-29.51 226.65,-28.97 223.66,-28.39"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="609.93,-78.09 620.19,-75.41 610.5,-71.11 609.93,-78.09"/>
 </a>
 </g>
 </g>
-<!-- Node13 -->
-<g id="Node000013" class="node">
-<title>Node13</title>
-<g id="a_Node000013"><a xlink:href="csi_8c.html" target="_top" xlink:title="CSI sequence parser and dispatcher.">
-<polygon fill="white" stroke="#666666" points="1513,-30 1412,-30 1412,0 1513,0 1513,-30"/>
-<text text-anchor="start" x="1420" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
-<text text-anchor="middle" x="1462.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/csi.c</text>
+<!-- Node13&#45;&gt;Node5 -->
+<g id="edge15_Node000013_Node000005" class="edge">
+<title>Node13&#45;&gt;Node5</title>
+<g id="a_edge15_Node000013_Node000005"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1324.17,-76.53C1221.07,-70.79 1024.67,-57.16 859.5,-30 856.8,-29.56 854.04,-29.06 851.26,-28.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1324.28,-80.04 1334.46,-77.09 1324.66,-73.05 1324.28,-80.04"/>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node13 -->
-<g id="edge16_Node000009_Node000013" class="edge">
-<title>Node9&#45;&gt;Node13</title>
-<g id="a_edge16_Node000009_Node000013"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1167.81,-66.01C1273.74,-47.87 1302.5,-49.65 1403.5,-30 1406.19,-29.48 1408.94,-28.92 1411.71,-28.33"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1166.92,-62.61 1157.66,-67.77 1168.11,-69.51 1166.92,-62.61"/>
+<!-- Node13&#45;&gt;Node6 -->
+<g id="edge16_Node000013_Node000006" class="edge">
+<title>Node13&#45;&gt;Node6</title>
+<g id="a_edge16_Node000013_Node000006"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1324.3,-73.54C1242.1,-65.58 1102.97,-50.53 984.5,-30 981.78,-29.53 979,-29.02 976.2,-28.48"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1324,-77.03 1334.29,-74.5 1324.67,-70.06 1324,-77.03"/>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node7 -->
+<g id="edge17_Node000013_Node000007" class="edge">
+<title>Node13&#45;&gt;Node7</title>
+<g id="a_edge17_Node000013_Node000007"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1324.13,-66.16C1268.8,-55.43 1192.47,-40.62 1137.09,-29.88"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1323.72,-69.64 1334.2,-68.11 1325.05,-62.77 1323.72,-69.64"/>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node8 -->
+<g id="edge20_Node000013_Node000008" class="edge">
+<title>Node13&#45;&gt;Node8</title>
+<g id="a_edge20_Node000013_Node000008"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1344.48,-62.72C1314.2,-52.47 1276.29,-39.63 1247.88,-30.01"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1343.43,-66.06 1354.02,-65.95 1345.67,-59.43 1343.43,-66.06"/>
 </a>
 </g>
 </g>
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="flush_8c.html" target="_top" xlink:title="Dirty&#45;cell flush batch + character emission for the framebuffer console.">
-<polygon fill="white" stroke="#666666" points="1638,-30 1531,-30 1531,0 1638,0 1638,-30"/>
-<text text-anchor="start" x="1539" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
-<text text-anchor="middle" x="1584.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/flush.c</text>
+<g id="a_Node000014"><a xlink:href="ansi_8c.html" target="_top" xlink:title="Escape sequences and UTF&#45;8: turns the bytes into characters.">
+<polygon fill="white" stroke="#666666" points="1631.5,-30 1527.5,-30 1527.5,0 1631.5,0 1631.5,-30"/>
+<text text-anchor="start" x="1535.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
+<text text-anchor="middle" x="1579.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/ansi.c</text>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node14 -->
-<g id="edge17_Node000009_Node000014" class="edge">
-<title>Node9&#45;&gt;Node14</title>
-<g id="a_edge17_Node000009_Node000014"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1167.73,-66.08C1326.11,-43.15 1369.19,-54.99 1522.5,-30 1525.22,-29.56 1528.01,-29.07 1530.81,-28.54"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1167.01,-62.65 1157.63,-67.57 1168.03,-69.58 1167.01,-62.65"/>
+<!-- Node13&#45;&gt;Node14 -->
+<g id="edge14_Node000013_Node000014" class="edge">
+<title>Node13&#45;&gt;Node14</title>
+<g id="a_edge14_Node000013_Node000014"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1445.55,-62.59C1474.97,-52.36 1511.67,-39.59 1539.21,-30.01"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1444.17,-59.36 1435.88,-65.95 1446.47,-65.98 1444.17,-59.36"/>
 </a>
 </g>
 </g>
 <!-- Node15 -->
 <g id="Node000015" class="node">
 <title>Node15</title>
-<g id="a_Node000015"><a xlink:href="fb__console_2mouse_8c.html" target="_top" xlink:title="Software mouse cursor overlay for the framebuffer console.">
-<polygon fill="white" stroke="#666666" points="1772.5,-30 1656.5,-30 1656.5,0 1772.5,0 1772.5,-30"/>
-<text text-anchor="start" x="1664.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
-<text text-anchor="middle" x="1714.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/mouse.c</text>
+<g id="a_Node000015"><a xlink:href="cell_8c.html" target="_top" xlink:title="Draws a cell, with the atlas of the shell or the built&#45;in font.">
+<polygon fill="white" stroke="#666666" points="1751,-30 1650,-30 1650,0 1751,0 1751,-30"/>
+<text text-anchor="start" x="1658" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
+<text text-anchor="middle" x="1700.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/cell.c</text>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node15 -->
-<g id="edge18_Node000009_Node000015" class="edge">
-<title>Node9&#45;&gt;Node15</title>
-<g id="a_edge18_Node000009_Node000015"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1167.58,-66.13C1381.23,-37.93 1438.88,-59.49 1647.5,-30 1650.44,-29.58 1653.45,-29.12 1656.48,-28.61"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1167.06,-62.67 1157.61,-67.47 1167.99,-69.61 1167.06,-62.67"/>
+<!-- Node13&#45;&gt;Node15 -->
+<g id="edge18_Node000013_Node000015" class="edge">
+<title>Node13&#45;&gt;Node15</title>
+<g id="a_edge18_Node000013_Node000015"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1466.55,-65.73C1526.65,-53.62 1608.01,-37.1 1640.5,-30 1643.53,-29.34 1646.64,-28.65 1649.78,-27.94"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1465.84,-62.3 1456.73,-67.71 1467.22,-69.16 1465.84,-62.3"/>
 </a>
 </g>
 </g>
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="palette_8c.html" target="_top" xlink:title="Catppuccin Mocha ANSI palette and xterm&#45;256 resolution.">
-<polygon fill="white" stroke="#666666" points="1908.5,-30 1790.5,-30 1790.5,0 1908.5,0 1908.5,-30"/>
-<text text-anchor="start" x="1798.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
-<text text-anchor="middle" x="1849.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/palette.c</text>
+<g id="a_Node000016"><a xlink:href="csi_8c.html" target="_top" xlink:title="CSI sequences: cursor, erase, scroll and modes.">
+<polygon fill="white" stroke="#666666" points="1870,-30 1769,-30 1769,0 1870,0 1870,-30"/>
+<text text-anchor="start" x="1777" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
+<text text-anchor="middle" x="1819.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/csi.c</text>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node16 -->
-<g id="edge19_Node000009_Node000016" class="edge">
-<title>Node9&#45;&gt;Node16</title>
-<g id="a_edge19_Node000009_Node000016"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1167.8,-66.12C1440.45,-32.3 1513.79,-65.22 1781.5,-30 1784.37,-29.62 1787.3,-29.19 1790.25,-28.72"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1167.09,-62.68 1157.6,-67.4 1167.96,-69.63 1167.09,-62.68"/>
+<!-- Node13&#45;&gt;Node16 -->
+<g id="edge19_Node000013_Node000016" class="edge">
+<title>Node13&#45;&gt;Node16</title>
+<g id="a_edge19_Node000013_Node000016"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1466.7,-66.06C1598.24,-45.62 1634.09,-52.67 1760.5,-30 1763.19,-29.52 1765.95,-28.99 1768.73,-28.43"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1465.97,-62.63 1456.64,-67.65 1467.06,-69.55 1465.97,-62.63"/>
 </a>
 </g>
 </g>
 <!-- Node17 -->
 <g id="Node000017" class="node">
 <title>Node17</title>
-<g id="a_Node000017"><a xlink:href="pixel_8c.html" target="_top" xlink:title="Raw framebuffer pixel primitives for the fb_console module.">
-<polygon fill="white" stroke="#666666" points="2034,-30 1927,-30 1927,0 2034,0 2034,-30"/>
-<text text-anchor="start" x="1935" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
-<text text-anchor="middle" x="1980.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/pixel.c</text>
+<g id="a_Node000017"><a xlink:href="fb__console_2mouse_8c.html" target="_top" xlink:title="Arrow of the mouse: white, with a black border to be visible on any background. Where it was,...">
+<polygon fill="white" stroke="#666666" points="2004.5,-30 1888.5,-30 1888.5,0 2004.5,0 2004.5,-30"/>
+<text text-anchor="start" x="1896.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
+<text text-anchor="middle" x="1946.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/mouse.c</text>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node17 -->
-<g id="edge20_Node000009_Node000017" class="edge">
-<title>Node9&#45;&gt;Node17</title>
-<g id="a_edge20_Node000009_Node000017"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1168.02,-66.11C1500.59,-26.6 1590.14,-73.9 1917.5,-30 1920.61,-29.58 1923.79,-29.09 1927,-28.54"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1167.11,-62.69 1157.6,-67.36 1167.95,-69.64 1167.11,-62.69"/>
+<!-- Node13&#45;&gt;Node17 -->
+<g id="edge21_Node000013_Node000017" class="edge">
+<title>Node13&#45;&gt;Node17</title>
+<g id="a_edge21_Node000013_Node000017"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1466.63,-66.11C1650.67,-40.72 1700.43,-56.42 1879.5,-30 1882.44,-29.57 1885.44,-29.08 1888.47,-28.57"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1466.04,-62.66 1456.62,-67.51 1467.01,-69.59 1466.04,-62.66"/>
 </a>
 </g>
 </g>
 <!-- Node18 -->
 <g id="Node000018" class="node">
 <title>Node18</title>
-<g id="a_Node000018"><a xlink:href="scrollback_8c.html" target="_top" xlink:title="Scrollback ring + deferred pixel&#45;scroll for the framebuffer console.">
-<polygon fill="white" stroke="#666666" points="907,-30 774,-30 774,0 907,0 907,-30"/>
-<text text-anchor="start" x="782" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
-<text text-anchor="middle" x="840.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/scrollback.c</text>
+<g id="a_Node000018"><a xlink:href="palette_8c.html" target="_top" xlink:title="Catppuccin Mocha ANSI palette and xterm&#45;256 resolution.">
+<polygon fill="white" stroke="#666666" points="2140.5,-30 2022.5,-30 2022.5,0 2140.5,0 2140.5,-30"/>
+<text text-anchor="start" x="2030.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
+<text text-anchor="middle" x="2081.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/palette.c</text>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node18 -->
-<g id="edge21_Node000009_Node000018" class="edge">
-<title>Node9&#45;&gt;Node18</title>
-<g id="a_edge21_Node000009_Node000018"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1030.57,-63.52C989.05,-53.14 936.03,-39.88 896.55,-30.01"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1029.77,-66.92 1040.32,-65.95 1031.47,-60.13 1029.77,-66.92"/>
+<!-- Node13&#45;&gt;Node18 -->
+<g id="edge22_Node000013_Node000018" class="edge">
+<title>Node13&#45;&gt;Node18</title>
+<g id="a_edge22_Node000013_Node000018"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1466.82,-66.11C1709.86,-35.13 1775.36,-62.2 2013.5,-30 2016.37,-29.61 2019.29,-29.17 2022.24,-28.7"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1466.08,-62.68 1456.61,-67.43 1466.98,-69.62 1466.08,-62.68"/>
 </a>
 </g>
 </g>
 <!-- Node19 -->
 <g id="Node000019" class="node">
 <title>Node19</title>
-<g id="a_Node000019"><a xlink:href="sgr_8c.html" target="_top" xlink:title="Select Graphic Rendition (SGR) handling — CSI m parsing.">
-<polygon fill="white" stroke="#666666" points="1026,-30 925,-30 925,0 1026,0 1026,-30"/>
-<text text-anchor="start" x="933" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
-<text text-anchor="middle" x="975.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/sgr.c</text>
+<g id="a_Node000019"><a xlink:href="pixel_8c.html" target="_top" xlink:title="Pixels of the framebuffer, at any depth.">
+<polygon fill="white" stroke="#666666" points="2266,-30 2159,-30 2159,0 2266,0 2266,-30"/>
+<text text-anchor="start" x="2167" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
+<text text-anchor="middle" x="2212.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/pixel.c</text>
 </a>
 </g>
 </g>
-<!-- Node9&#45;&gt;Node19 -->
-<g id="edge22_Node000009_Node000019" class="edge">
-<title>Node9&#45;&gt;Node19</title>
-<g id="a_edge22_Node000009_Node000019"><a xlink:title=" ">
-<path fill="none" stroke="#63b8ff" d="M1061.03,-61.24C1042.15,-51.25 1019.32,-39.18 1001.99,-30.01"/>
-<polygon fill="#63b8ff" stroke="#63b8ff" points="1059.47,-64.37 1069.95,-65.95 1062.74,-58.19 1059.47,-64.37"/>
+<!-- Node13&#45;&gt;Node19 -->
+<g id="edge23_Node000013_Node000019" class="edge">
+<title>Node13&#45;&gt;Node19</title>
+<g id="a_edge23_Node000013_Node000019"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1466.56,-66.15C1769.9,-29.41 1851.55,-70.67 2149.5,-30 2152.61,-29.58 2155.79,-29.08 2158.99,-28.52"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1466.1,-62.69 1456.6,-67.38 1466.95,-69.63 1466.1,-62.69"/>
+</a>
+</g>
+</g>
+<!-- Node20 -->
+<g id="Node000020" class="node">
+<title>Node20</title>
+<g id="a_Node000020"><a xlink:href="render_8c.html" target="_top" xlink:title="Draws the cells that differ from what the screen shows.">
+<polygon fill="white" stroke="#666666" points="1389.5,-30 1275.5,-30 1275.5,0 1389.5,0 1389.5,-30"/>
+<text text-anchor="start" x="1283.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
+<text text-anchor="middle" x="1332.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/render.c</text>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node20 -->
+<g id="edge24_Node000013_Node000020" class="edge">
+<title>Node13&#45;&gt;Node20</title>
+<g id="a_edge24_Node000013_Node000020"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1374.48,-58.65C1365.25,-49.27 1354.67,-38.53 1346.44,-30.16"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1372.01,-61.13 1381.52,-65.8 1377,-56.21 1372.01,-61.13"/>
+</a>
+</g>
+</g>
+<!-- Node21 -->
+<g id="Node000021" class="node">
+<title>Node21</title>
+<g id="a_Node000021"><a xlink:href="sgr_8c.html" target="_top" xlink:title="CSI m: colours and attributes of the text.">
+<polygon fill="white" stroke="#666666" points="1509,-30 1408,-30 1408,0 1509,0 1509,-30"/>
+<text text-anchor="start" x="1416" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/drivers</text>
+<text text-anchor="middle" x="1458.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/fb_console/sgr.c</text>
+</a>
+</g>
+</g>
+<!-- Node13&#45;&gt;Node21 -->
+<g id="edge25_Node000013_Node000021" class="edge">
+<title>Node13&#45;&gt;Node21</title>
+<g id="a_edge25_Node000013_Node000021"><a xlink:title=" ">
+<path fill="none" stroke="#63b8ff" d="M1416.52,-58.65C1425.75,-49.27 1436.33,-38.53 1444.56,-30.16"/>
+<polygon fill="#63b8ff" stroke="#63b8ff" points="1414,-56.21 1409.48,-65.8 1418.99,-61.13 1414,-56.21"/>
 </a>
 </g>
 </g>

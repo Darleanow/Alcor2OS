@@ -1,11 +1,9 @@
 <map id="fill_cell_bg_32bpp" name="fill_cell_bg_32bpp">
-<area shape="rect" id="Node000001" title="Bg&#45;fill every framebuffer row inside the cell at (px_x, px_y)." alt="" coords="529,31,668,56"/>
-<area shape="rect" id="Node000002" href="$cell_8c.html#aa618e3fec5dd90fafa86db23ace7be5a" title="32&#45;bpp atlas blit — row&#45;by&#45;row alpha&#45;blend with at most one bg fill." alt="" coords="352,31,481,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="516,46,481,46,481,41,516,41"/>
-<area shape="rect" id="Node000003" href="$cell_8c.html#af5f3e7c39e55096a9396dfeb400f209c" title="Render c at grid (col, row)." alt="" coords="195,31,304,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="338,46,304,46,304,41,338,41"/>
-<area shape="rect" id="Node000004" href="$cell_8c.html#a7d59eeeb30ee24818187cc25c9b4ea85" title="Render the cell at the live grid position (col, row)." alt="" coords="39,5,113,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="181,36,112,26,113,21,181,31"/>
-<area shape="rect" id="Node000012" href="$scrollback_8c.html#a61ff43d3d5b3019856f6a9344c9f0c60" title="Repaint the visible grid from the scrollback ring blended with the live cells, based on the current s..." alt="" coords="5,55,147,80"/>
-<area shape="poly" id="edge4_Node000003_Node000012" title=" " alt="" coords="181,55,147,60,147,55,181,50"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="427,5,565,31"/>
+<area shape="rect" id="Node000002" href="$cell_8c.html#a76a1cb6c2160e1f074f5bde03938e21f" title=" " alt="" coords="249,5,379,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="413,21,379,21,379,15,413,15"/>
+<area shape="rect" id="Node000003" href="$cell_8c.html#a158607966570d6c2804a52b2c7881002" title="Draw a cell. Blink and reverse are for the caller." alt="" coords="117,5,201,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="235,21,201,21,201,15,235,15"/>
+<area shape="rect" id="Node000004" href="$render_8c.html#a6765cdcebe5c8445969d5f76345df457" title="Draw what changed since the last call." alt="" coords="5,5,69,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="104,21,69,21,69,15,104,15"/>
 </map>

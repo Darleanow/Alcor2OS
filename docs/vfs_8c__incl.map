@@ -1,36 +1,43 @@
 <map id="src/fs/vfs.c" name="src/fs/vfs.c">
-<area shape="rect" id="Node000001" title="Virtual File System orchestration layer." alt="" coords="293,5,385,31"/>
+<area shape="rect" id="Node000001" title="Virtual File System orchestration layer." alt="" coords="269,5,361,31"/>
 <area shape="rect" id="Node000002" href="$errno_8h.html" title="Standard error number definitions (Linux&#45;compatible)." alt="" coords="5,79,117,104"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="295,33,120,78,119,73,293,28"/>
-<area shape="rect" id="Node000003" href="$fs_2pipe_8h.html" title="Kernel pipe object interface shared by the VFS and syscall layers." alt="" coords="885,152,1008,177"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="385,24,509,45,658,76,790,112,900,145,898,150,788,117,657,81,508,50,384,29"/>
-<area shape="rect" id="Node000008" href="$vfs_8h.html" title="Virtual File System orchestration layer." alt="" coords="357,79,472,104"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="353,29,394,67,390,71,349,33"/>
-<area shape="rect" id="Node000010" href="$kstdlib_8h.html" title="Kernel micro standard library." alt="" coords="97,152,220,177"/>
-<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="293,28,235,45,207,60,183,80,168,108,162,139,157,138,163,107,179,77,204,56,233,40,292,23"/>
-<area shape="rect" id="Node000011" href="$heap_8h.html" title="Kernel heap allocator." alt="" coords="193,79,333,104"/>
-<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="328,33,287,71,283,67,325,29"/>
-<area shape="rect" id="Node000012" href="$proc_8h.html" title="Process management and scheduling." alt="" coords="507,79,645,104"/>
-<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="378,28,525,72,524,77,376,33"/>
-<area shape="rect" id="Node000004" href="$types_8h.html" title="Common type definitions and macros." alt="" coords="519,225,633,251"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="888,180,648,226,647,221,887,175"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="432,299,515,324"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="561,253,503,293,500,288,558,248"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="539,299,613,324"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="579,251,579,285,573,285,573,251"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="638,299,709,324"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="593,249,648,288,645,292,590,253"/>
-<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="391,106,366,120,344,138,332,157,332,166,337,176,362,193,405,207,505,226,504,231,403,212,360,198,333,179,327,167,327,156,340,134,363,116,388,102"/>
-<area shape="rect" id="Node000009" href="$limits_8h.html" title="VFS size limits shared between the filesystem layer and proc.h." alt="" coords="347,152,477,177"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="417,104,416,139,410,138,412,104"/>
-<area shape="poly" id="edge11_Node000010_Node000004" title=" " alt="" coords="221,174,505,222,504,227,220,179"/>
-<area shape="poly" id="edge13_Node000011_Node000004" title=" " alt="" coords="270,103,290,139,305,159,324,175,368,198,415,215,462,225,505,231,505,236,461,230,413,220,365,203,321,180,302,162,286,142,265,105"/>
-<area shape="poly" id="edge20_Node000012_Node000004" title=" " alt="" coords="607,102,639,121,654,134,665,151,668,172,658,192,640,208,618,221,615,217,637,204,654,189,663,172,660,153,650,138,636,125,604,106"/>
-<area shape="poly" id="edge15_Node000012_Node000009" title=" " alt="" coords="551,106,452,149,450,144,549,102"/>
-<area shape="rect" id="Node000013" href="$ktermios_8h.html" title="musl&#45;compatible termios blob (60 bytes) for per&#45;process TTY discipline." alt="" coords="725,152,861,177"/>
-<area shape="poly" id="edge16_Node000012_Node000013" title=" " alt="" coords="612,101,746,145,744,150,610,107"/>
-<area shape="rect" id="Node000014" href="$signal_8h.html" title="POSIX signal handling infrastructure (Linux x86_64 compatible)." alt="" coords="501,152,651,177"/>
-<area shape="poly" id="edge18_Node000012_Node000014" title=" " alt="" coords="579,104,579,138,573,138,573,104"/>
-<area shape="poly" id="edge17_Node000013_Node000004" title=" " alt="" coords="759,180,625,224,623,218,758,175"/>
-<area shape="poly" id="edge19_Node000014_Node000004" title=" " alt="" coords="579,178,579,212,573,212,573,178"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="275,33,116,77,115,72,273,28"/>
+<area shape="rect" id="Node000003" href="$pipe_8h.html" title="Kernel pipe object interface shared by the VFS and syscall layers." alt="" coords="93,225,216,251"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="300,33,242,81,210,115,182,153,169,183,161,213,156,211,164,181,178,151,206,112,239,77,297,29"/>
+<area shape="rect" id="Node000008" href="$vfs_8h.html" title="Virtual File System orchestration layer." alt="" coords="389,79,504,104"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="337,28,414,70,412,74,335,33"/>
+<area shape="rect" id="Node000010" href="$kstdlib_8h.html" title="Kernel micro standard library." alt="" coords="192,152,315,177"/>
+<area shape="poly" id="edge10_Node000001_Node000010" title=" " alt="" coords="312,32,266,140,261,138,307,30"/>
+<area shape="rect" id="Node000011" href="$heap_8h.html" title="Kernel heap allocator." alt="" coords="291,225,431,251"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="320,30,359,211,353,212,315,32"/>
+<area shape="rect" id="Node000012" href="$proc_8h.html" title="Process management and scheduling." alt="" coords="656,79,795,104"/>
+<area shape="poly" id="edge14_Node000001_Node000012" title=" " alt="" coords="361,25,647,74,646,79,361,30"/>
+<area shape="rect" id="Node000004" href="$types_8h.html" title="Common type definitions and macros." alt="" coords="531,299,645,324"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="217,247,517,296,517,301,216,252"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="444,372,527,397"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="573,326,515,366,512,362,570,322"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="551,372,625,397"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="591,324,591,358,585,358,585,324"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="650,372,721,397"/>
+<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="605,322,660,361,657,366,602,326"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="442,105,429,138,426,158,430,176,455,213,486,245,521,271,553,290,550,294,518,275,483,249,450,217,426,178,421,158,423,137,437,103"/>
+<area shape="rect" id="Node000009" href="$limits_8h.html" title="VFS size limits shared between the filesystem layer and proc.h." alt="" coords="440,152,571,177"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="458,103,489,140,485,143,454,106"/>
+<area shape="poly" id="edge11_Node000010_Node000004" title=" " alt="" coords="256,177,261,213,268,233,280,249,297,259,320,269,381,284,451,295,517,302,516,307,450,300,380,289,318,274,294,264,277,253,264,235,256,215,251,178"/>
+<area shape="poly" id="edge13_Node000011_Node000004" title=" " alt="" coords="399,248,539,292,537,297,397,253"/>
+<area shape="poly" id="edge25_Node000012_Node000004" title=" " alt="" coords="796,97,905,115,952,130,970,140,982,150,992,168,998,194,995,223,978,252,956,268,924,281,840,299,746,308,659,312,659,307,745,303,839,294,922,276,953,264,974,249,990,222,992,194,987,170,978,154,967,144,950,135,904,121,795,102"/>
+<area shape="poly" id="edge17_Node000012_Node000009" title=" " alt="" coords="691,107,554,150,553,145,689,101"/>
+<area shape="rect" id="Node000013" href="$fpu_8h.html" title="The x87, SSE and AVX registers. The kernel does not use them." alt="" coords="625,225,756,251"/>
+<area shape="poly" id="edge15_Node000012_Node000013" title=" " alt="" coords="738,103,757,137,762,157,758,178,743,201,724,219,720,215,739,198,754,176,757,158,752,138,733,106"/>
+<area shape="rect" id="Node000014" href="$sched_8h.html" title="What the drivers can ask to the processes, without proc.h." alt="" coords="595,152,743,177"/>
+<area shape="poly" id="edge18_Node000012_Node000014" title=" " alt="" coords="718,106,689,143,685,140,714,103"/>
+<area shape="rect" id="Node000015" href="$signal_8h.html" title="POSIX signal handling infrastructure (Linux x86_64 compatible)." alt="" coords="819,152,968,177"/>
+<area shape="poly" id="edge20_Node000012_Node000015" title=" " alt="" coords="753,102,854,144,852,149,751,106"/>
+<area shape="poly" id="edge16_Node000013_Node000004" title=" " alt="" coords="676,253,618,293,615,288,673,248"/>
+<area shape="poly" id="edge19_Node000014_Node000004" title=" " alt="" coords="657,180,635,200,616,227,603,256,595,285,590,284,598,255,611,224,631,197,653,176"/>
+<area shape="poly" id="edge24_Node000015_Node000004" title=" " alt="" coords="881,180,833,215,769,253,708,279,648,297,647,292,706,274,767,248,830,211,878,175"/>
+<area shape="poly" id="edge23_Node000015_Node000013" title=" " alt="" coords="862,180,737,223,735,218,860,175"/>
+<area shape="rect" id="Node000016" href="$cpu_8h.html" title="x86_64 CPU control and state management." alt="" coords="831,225,964,251"/>
+<area shape="poly" id="edge21_Node000015_Node000016" title=" " alt="" coords="897,178,899,212,893,212,891,178"/>
+<area shape="poly" id="edge22_Node000016_Node000004" title=" " alt="" coords="848,253,652,298,651,293,847,248"/>
 </map>

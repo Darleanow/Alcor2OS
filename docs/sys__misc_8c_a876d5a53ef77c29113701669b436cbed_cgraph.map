@@ -1,0 +1,9 @@
+<map id="futex_wake" name="futex_wake">
+<area shape="rect" id="Node000001" title="Wake up to max threads of this address space." alt="" coords="5,31,103,56"/>
+<area shape="rect" id="Node000002" href="$sched_8c.html#a26d1a4bc7237cf451b99db084047f695" title="Wake every process that sleeps on channel. Safe from IRQ." alt="" coords="186,5,293,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,34,171,25,172,30,103,39"/>
+<area shape="rect" id="Node000003" href="$vmm_8c.html#a480dab99f31b160283283ec482141d9c" title="Get the current CR3 (PML4) value." alt="" coords="151,55,328,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="103,47,137,51,137,57,103,52"/>
+<area shape="rect" id="Node000004" href="$cpu_8c.html#ad54396d8de90b403e89f908d3ea11421" title="Get the current CR3 (PML4) value." alt="" coords="376,55,484,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="328,65,362,65,362,70,328,70"/>
+</map>

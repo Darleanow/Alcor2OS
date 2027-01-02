@@ -87,63 +87,90 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-methods" name="pub-methods"></a>
 Public Member Functions</h2></td></tr>
-<tr class="memitem:aa2f7687d21fbd39d5d15620dc2d0aadd" id="r_aa2f7687d21fbd39d5d15620dc2d0aadd"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#aa2f7687d21fbd39d5d15620dc2d0aadd">load</a> (const std::filesystem::path &amp;path)</td></tr>
+<tr class="memitem:aa2f7687d21fbd39d5d15620dc2d0aadd" id="r_aa2f7687d21fbd39d5d15620dc2d0aadd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#aa2f7687d21fbd39d5d15620dc2d0aadd">load</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> std::filesystem::path &amp;path)</td></tr>
 <tr class="memdesc:aa2f7687d21fbd39d5d15620dc2d0aadd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Load a file's contents into the buffer.  <br /></td></tr>
 <tr class="separator:aa2f7687d21fbd39d5d15620dc2d0aadd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae99be49e5dd77b4bb135bdbc418573c6" id="r_ae99be49e5dd77b4bb135bdbc418573c6"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#ae99be49e5dd77b4bb135bdbc418573c6">save</a> (const std::filesystem::path &amp;path) const</td></tr>
+<tr class="memitem:ae99be49e5dd77b4bb135bdbc418573c6" id="r_ae99be49e5dd77b4bb135bdbc418573c6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#ae99be49e5dd77b4bb135bdbc418573c6">save</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> std::filesystem::path &amp;path) <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a></td></tr>
 <tr class="memdesc:ae99be49e5dd77b4bb135bdbc418573c6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write the buffer back to disk, overwriting the target file.  <br /></td></tr>
 <tr class="separator:ae99be49e5dd77b4bb135bdbc418573c6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab753563784cc2efaa1978c34f359666d" id="r_ab753563784cc2efaa1978c34f359666d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#ab753563784cc2efaa1978c34f359666d">insert</a> (std::string_view text)</td></tr>
+<tr class="memitem:ab753563784cc2efaa1978c34f359666d" id="r_ab753563784cc2efaa1978c34f359666d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#ab753563784cc2efaa1978c34f359666d">insert</a> (std::string_view <a class="el" href="tty_8c.html#a13bc797dd62089ca3ec02a75534068e3">text</a>)</td></tr>
 <tr class="memdesc:ab753563784cc2efaa1978c34f359666d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert <code>text</code> at the cursor and advance the cursor past it.  <br /></td></tr>
 <tr class="separator:ab753563784cc2efaa1978c34f359666d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa207e852679680be20b612f9e1207013" id="r_aa207e852679680be20b612f9e1207013"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#aa207e852679680be20b612f9e1207013">newLine</a> ()</td></tr>
+<tr class="memitem:aa207e852679680be20b612f9e1207013" id="r_aa207e852679680be20b612f9e1207013"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#aa207e852679680be20b612f9e1207013">newLine</a> ()</td></tr>
 <tr class="memdesc:aa207e852679680be20b612f9e1207013"><td class="mdescLeft">&#160;</td><td class="mdescRight">Split the current line at the cursor and move the cursor to the start of the new line below.  <br /></td></tr>
 <tr class="separator:aa207e852679680be20b612f9e1207013"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a762a45c040913b49ab40c509b3285f03" id="r_a762a45c040913b49ab40c509b3285f03"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a762a45c040913b49ab40c509b3285f03">popBack</a> ()</td></tr>
-<tr class="memdesc:a762a45c040913b49ab40c509b3285f03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete the previous byte. At column zero, join this line to the previous one and leave the cursor at the join.  <br /></td></tr>
+<tr class="memitem:a762a45c040913b49ab40c509b3285f03" id="r_a762a45c040913b49ab40c509b3285f03"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a762a45c040913b49ab40c509b3285f03">popBack</a> ()</td></tr>
+<tr class="memdesc:a762a45c040913b49ab40c509b3285f03"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete the previous character. At column zero, join this line to the previous one and leave the cursor at the join.  <br /></td></tr>
 <tr class="separator:a762a45c040913b49ab40c509b3285f03"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adeb60f5f272ef5c9c9ebc50b6ca79dcc" id="r_adeb60f5f272ef5c9c9ebc50b6ca79dcc"><td class="memItemLeft" align="right" valign="top">const std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#adeb60f5f272ef5c9c9ebc50b6ca79dcc">line</a> (size_t row) const</td></tr>
+<tr class="memitem:adeb60f5f272ef5c9c9ebc50b6ca79dcc" id="r_adeb60f5f272ef5c9c9ebc50b6ca79dcc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> std::string &amp;&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#adeb60f5f272ef5c9c9ebc50b6ca79dcc">line</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a> row) <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a></td></tr>
 <tr class="memdesc:adeb60f5f272ef5c9c9ebc50b6ca79dcc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read-only access to one line.  <br /></td></tr>
 <tr class="separator:adeb60f5f272ef5c9c9ebc50b6ca79dcc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8bb9cce8e6e0265cb30858f046626a77" id="r_a8bb9cce8e6e0265cb30858f046626a77"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a8bb9cce8e6e0265cb30858f046626a77">lineCount</a> () const noexcept</td></tr>
+<tr class="memitem:a8bb9cce8e6e0265cb30858f046626a77" id="r_a8bb9cce8e6e0265cb30858f046626a77"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a8bb9cce8e6e0265cb30858f046626a77">lineCount</a> () <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">noexcept</a></td></tr>
 <tr class="memdesc:a8bb9cce8e6e0265cb30858f046626a77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Total line count.  <br /></td></tr>
 <tr class="separator:a8bb9cce8e6e0265cb30858f046626a77"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1b8c5ee73e392d574efeacf91219d9c2" id="r_a1b8c5ee73e392d574efeacf91219d9c2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a1b8c5ee73e392d574efeacf91219d9c2">empty</a> () const noexcept</td></tr>
+<tr class="memitem:a1b8c5ee73e392d574efeacf91219d9c2" id="r_a1b8c5ee73e392d574efeacf91219d9c2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a1b8c5ee73e392d574efeacf91219d9c2">empty</a> () <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">noexcept</a></td></tr>
 <tr class="memdesc:a1b8c5ee73e392d574efeacf91219d9c2"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>true</code> if the document contains only one empty line.  <br /></td></tr>
 <tr class="separator:a1b8c5ee73e392d574efeacf91219d9c2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa79d65ab87382ee961013b1adaa45747" id="r_aa79d65ab87382ee961013b1adaa45747"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structfleed_1_1Cursor.html">Cursor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#aa79d65ab87382ee961013b1adaa45747">cursor</a> () const noexcept</td></tr>
+<tr class="memitem:aa79d65ab87382ee961013b1adaa45747" id="r_aa79d65ab87382ee961013b1adaa45747"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structfleed_1_1Cursor.html">Cursor</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#aa79d65ab87382ee961013b1adaa45747">cursor</a> () <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">noexcept</a></td></tr>
 <tr class="memdesc:aa79d65ab87382ee961013b1adaa45747"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current cursor position.  <br /></td></tr>
 <tr class="separator:aa79d65ab87382ee961013b1adaa45747"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a57d76b5b461aea3af3c1c2b361918687" id="r_a57d76b5b461aea3af3c1c2b361918687"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a57d76b5b461aea3af3c1c2b361918687">setCursorPos</a> (size_t x, size_t y)</td></tr>
+<tr class="memitem:a01ca41cd463b2b977bf13a8120e9c043" id="r_a01ca41cd463b2b977bf13a8120e9c043"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a01ca41cd463b2b977bf13a8120e9c043">column</a> () <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a></td></tr>
+<tr class="memdesc:a01ca41cd463b2b977bf13a8120e9c043"><td class="mdescLeft">&#160;</td><td class="mdescRight">Characters before the cursor in its line.  <br /></td></tr>
+<tr class="separator:a01ca41cd463b2b977bf13a8120e9c043"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a57d76b5b461aea3af3c1c2b361918687" id="r_a57d76b5b461aea3af3c1c2b361918687"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a57d76b5b461aea3af3c1c2b361918687">setCursorPos</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a> <a class="el" href="console_8c.html#af80df1bdae91e5f76236e6ed1110825d">x</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a> <a class="el" href="console_8c.html#a11e444dd61d48abbdd34eed23186cb4b">y</a>)</td></tr>
 <tr class="memdesc:a57d76b5b461aea3af3c1c2b361918687"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move to the requested row, then clamp the offset to its length.  <br /></td></tr>
 <tr class="separator:a57d76b5b461aea3af3c1c2b361918687"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a51bcefc47e649857783c29d12ecbff98" id="r_a51bcefc47e649857783c29d12ecbff98"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a51bcefc47e649857783c29d12ecbff98">cursorMoveUp</a> ()</td></tr>
+<tr class="memitem:a51bcefc47e649857783c29d12ecbff98" id="r_a51bcefc47e649857783c29d12ecbff98"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a51bcefc47e649857783c29d12ecbff98">cursorMoveUp</a> ()</td></tr>
 <tr class="memdesc:a51bcefc47e649857783c29d12ecbff98"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the cursor one line up, clamping the column if needed.  <br /></td></tr>
 <tr class="separator:a51bcefc47e649857783c29d12ecbff98"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a31eabc4521e0b17af738327e37b22aa7" id="r_a31eabc4521e0b17af738327e37b22aa7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a31eabc4521e0b17af738327e37b22aa7">cursorMoveDown</a> ()</td></tr>
+<tr class="memitem:a31eabc4521e0b17af738327e37b22aa7" id="r_a31eabc4521e0b17af738327e37b22aa7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a31eabc4521e0b17af738327e37b22aa7">cursorMoveDown</a> ()</td></tr>
 <tr class="memdesc:a31eabc4521e0b17af738327e37b22aa7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the cursor one line down, clamping the column if needed.  <br /></td></tr>
 <tr class="separator:a31eabc4521e0b17af738327e37b22aa7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a588ec4e3be33211ee125657f3dd0d589" id="r_a588ec4e3be33211ee125657f3dd0d589"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a588ec4e3be33211ee125657f3dd0d589">cursorMoveLeft</a> ()</td></tr>
-<tr class="memdesc:a588ec4e3be33211ee125657f3dd0d589"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the cursor one byte left, wrapping to the previous line.  <br /></td></tr>
+<tr class="memitem:a588ec4e3be33211ee125657f3dd0d589" id="r_a588ec4e3be33211ee125657f3dd0d589"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a588ec4e3be33211ee125657f3dd0d589">cursorMoveLeft</a> ()</td></tr>
+<tr class="memdesc:a588ec4e3be33211ee125657f3dd0d589"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the cursor one character left, wrapping to the previous line.  <br /></td></tr>
 <tr class="separator:a588ec4e3be33211ee125657f3dd0d589"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a218b1fe9b9a7ce922eda2de5f74d08b0" id="r_a218b1fe9b9a7ce922eda2de5f74d08b0"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a218b1fe9b9a7ce922eda2de5f74d08b0">cursorMoveRight</a> ()</td></tr>
-<tr class="memdesc:a218b1fe9b9a7ce922eda2de5f74d08b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the cursor one byte right, wrapping to the next line.  <br /></td></tr>
+<tr class="memitem:a218b1fe9b9a7ce922eda2de5f74d08b0" id="r_a218b1fe9b9a7ce922eda2de5f74d08b0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a218b1fe9b9a7ce922eda2de5f74d08b0">cursorMoveRight</a> ()</td></tr>
+<tr class="memdesc:a218b1fe9b9a7ce922eda2de5f74d08b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the cursor one character right, wrapping to the next line.  <br /></td></tr>
 <tr class="separator:a218b1fe9b9a7ce922eda2de5f74d08b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0f750400d2b0f5ba4dab8dd104ee9dba" id="r_a0f750400d2b0f5ba4dab8dd104ee9dba"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a0f750400d2b0f5ba4dab8dd104ee9dba">cursorMoveLineStart</a> ()</td></tr>
+<tr class="memitem:a0f750400d2b0f5ba4dab8dd104ee9dba" id="r_a0f750400d2b0f5ba4dab8dd104ee9dba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a0f750400d2b0f5ba4dab8dd104ee9dba">cursorMoveLineStart</a> ()</td></tr>
 <tr class="memdesc:a0f750400d2b0f5ba4dab8dd104ee9dba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the cursor to the first byte of the current line.  <br /></td></tr>
 <tr class="separator:a0f750400d2b0f5ba4dab8dd104ee9dba"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7e3ca85d6a3b467a7e81769527b93e46" id="r_a7e3ca85d6a3b467a7e81769527b93e46"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a7e3ca85d6a3b467a7e81769527b93e46">cursorMoveLineEnd</a> ()</td></tr>
+<tr class="memitem:a7e3ca85d6a3b467a7e81769527b93e46" id="r_a7e3ca85d6a3b467a7e81769527b93e46"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#a7e3ca85d6a3b467a7e81769527b93e46">cursorMoveLineEnd</a> ()</td></tr>
 <tr class="memdesc:a7e3ca85d6a3b467a7e81769527b93e46"><td class="mdescLeft">&#160;</td><td class="mdescRight">Move the cursor past the last byte of the current line.  <br /></td></tr>
 <tr class="separator:a7e3ca85d6a3b467a7e81769527b93e46"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac4007813b266ef9920d8b30d3ab2dc05" id="r_ac4007813b266ef9920d8b30d3ab2dc05"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#ac4007813b266ef9920d8b30d3ab2dc05">tabulate</a> ()</td></tr>
+<tr class="memitem:ac4007813b266ef9920d8b30d3ab2dc05" id="r_ac4007813b266ef9920d8b30d3ab2dc05"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="classfleed_1_1Buffer.html#ac4007813b266ef9920d8b30d3ab2dc05">tabulate</a> ()</td></tr>
 <tr class="memdesc:ac4007813b266ef9920d8b30d3ab2dc05"><td class="mdescLeft">&#160;</td><td class="mdescRight">Insert four spaces at the cursor.  <br /></td></tr>
 <tr class="separator:ac4007813b266ef9920d8b30d3ab2dc05"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Editable lines and the cursor positioned between bytes. </p>
 <p>A document always has at least one line. Each string holds the bytes between line feeds. The cursor may sit just past the last byte, so a line of length N has N + 1 insertion positions.</p>
-<dl class="section note"><dt>Note</dt><dd>Horizontal movement and deletion operate on bytes. A multibyte character can span several cursor positions. </dd></dl>
+<dl class="section note"><dt>Note</dt><dd>Horizontal movement and deletion work on whole UTF-8 characters, the cursor is never inside one. </dd></dl>
 </div><h2 class="groupheader">Member Function Documentation</h2>
+<a id="a01ca41cd463b2b977bf13a8120e9c043" name="a01ca41cd463b2b977bf13a8120e9c043"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01ca41cd463b2b977bf13a8120e9c043">&#9670;&#160;</a></span>column()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a> fleed::Buffer::column </td>
+          <td>(</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Characters before the cursor in its line. </p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="classfleed_1_1Buffer_a01ca41cd463b2b977bf13a8120e9c043_icgraph.svg" width="627" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="aa79d65ab87382ee961013b1adaa45747" name="aa79d65ab87382ee961013b1adaa45747"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aa79d65ab87382ee961013b1adaa45747">&#9670;&#160;</a></span>cursor()</h2>
 
@@ -183,7 +210,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fleed::Buffer::cursorMoveDown </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fleed::Buffer::cursorMoveDown </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -207,7 +234,7 @@ Here is the call graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fleed::Buffer::cursorMoveLeft </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fleed::Buffer::cursorMoveLeft </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -215,7 +242,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Move the cursor one byte left, wrapping to the previous line. </p>
+<p>Move the cursor one character left, wrapping to the previous line. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -236,7 +263,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fleed::Buffer::cursorMoveLineEnd </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fleed::Buffer::cursorMoveLineEnd </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -260,7 +287,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fleed::Buffer::cursorMoveLineStart </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fleed::Buffer::cursorMoveLineStart </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -284,7 +311,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fleed::Buffer::cursorMoveRight </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fleed::Buffer::cursorMoveRight </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -292,7 +319,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Move the cursor one byte right, wrapping to the next line. </p>
+<p>Move the cursor one character right, wrapping to the next line. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -308,7 +335,7 @@ Here is the call graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fleed::Buffer::cursorMoveUp </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fleed::Buffer::cursorMoveUp </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -335,7 +362,7 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool fleed::Buffer::empty </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> fleed::Buffer::empty </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -364,7 +391,7 @@ Here is the call graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fleed::Buffer::insert </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fleed::Buffer::insert </td>
           <td>(</td>
           <td class="paramtype">std::string_view&#160;</td>
           <td class="paramname"><em>text</em></td><td>)</td>
@@ -396,9 +423,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const std::string &amp; fleed::Buffer::line </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> std::string &amp; fleed::Buffer::line </td>
           <td>(</td>
-          <td class="paramtype">size_t&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a>&#160;</td>
           <td class="paramname"><em>row</em></td><td>)</td>
           <td> const</td>
         </tr>
@@ -422,7 +449,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="classfleed_1_1Buffer_adeb60f5f272ef5c9c9ebc50b6ca79dcc_icgraph.svg" width="635" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="classfleed_1_1Buffer_adeb60f5f272ef5c9c9ebc50b6ca79dcc_icgraph.svg" width="348" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -437,7 +464,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">size_t fleed::Buffer::lineCount </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a> fleed::Buffer::lineCount </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td> const</td>
@@ -466,9 +493,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool fleed::Buffer::load </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> fleed::Buffer::load </td>
           <td>(</td>
-          <td class="paramtype">const std::filesystem::path &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> std::filesystem::path &amp;&#160;</td>
           <td class="paramname"><em>path</em></td><td>)</td>
           <td></td>
         </tr>
@@ -485,11 +512,6 @@ Here is the caller graph for this function:</div>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><code>true</code> on success; <code>false</code> if the file cannot be read. On failure the previous contents and cursor are preserved. </dd></dl>
 <div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="classfleed_1_1Buffer_aa2f7687d21fbd39d5d15620dc2d0aadd_cgraph.svg" width="330" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="classfleed_1_1Buffer_aa2f7687d21fbd39d5d15620dc2d0aadd_icgraph.svg" width="428" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
@@ -504,7 +526,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fleed::Buffer::newLine </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fleed::Buffer::newLine </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -513,11 +535,6 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Split the current line at the cursor and move the cursor to the start of the new line below. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="classfleed_1_1Buffer_aa207e852679680be20b612f9e1207013_cgraph.svg" width="355" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
 
 </div>
 </div>
@@ -528,7 +545,7 @@ Here is the call graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool fleed::Buffer::popBack </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> fleed::Buffer::popBack </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
@@ -536,7 +553,7 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Delete the previous byte. At column zero, join this line to the previous one and leave the cursor at the join. </p>
+<p>Delete the previous character. At column zero, join this line to the previous one and leave the cursor at the join. </p>
 <dl class="section return"><dt>Returns</dt><dd><code>true</code> if anything was removed; <code>false</code> when the cursor was already at the very start of the document. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
@@ -553,9 +570,9 @@ Here is the call graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool fleed::Buffer::save </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> fleed::Buffer::save </td>
           <td>(</td>
-          <td class="paramtype">const std::filesystem::path &amp;&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> std::filesystem::path &amp;&#160;</td>
           <td class="paramname"><em>path</em></td><td>)</td>
           <td> const</td>
         </tr>
@@ -572,11 +589,6 @@ Here is the call graph for this function:</div>
   </dd>
 </dl>
 <dl class="section return"><dt>Returns</dt><dd><code>true</code> on success, <code>false</code> on any I/O error. </dd></dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="classfleed_1_1Buffer_ae99be49e5dd77b4bb135bdbc418573c6_cgraph.svg" width="332" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
 
 </div>
 </div>
@@ -587,15 +599,15 @@ Here is the call graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fleed::Buffer::setCursorPos </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fleed::Buffer::setCursorPos </td>
           <td>(</td>
-          <td class="paramtype">size_t&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a>&#160;</td>
           <td class="paramname"><em>x</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a>&#160;</td>
           <td class="paramname"><em>y</em>&#160;</td>
         </tr>
         <tr>
@@ -635,7 +647,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fleed::Buffer::tabulate </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fleed::Buffer::tabulate </td>
           <td>(</td>
           <td class="paramname"></td><td>)</td>
           <td></td>

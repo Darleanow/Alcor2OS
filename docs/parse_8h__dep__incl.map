@@ -1,7 +1,14 @@
 <map id="user/core/vega/include/vega/parse.h" name="user/core/vega/include/vega/parse.h">
-<area shape="rect" id="Node000001" title="vega parser entry point." alt="" coords="100,5,269,45"/>
-<area shape="rect" id="Node000002" href="$core_2vega_2parse_8c.html" title="Recursive&#45;descent parser building vega AST nodes from tokens." alt="" coords="5,93,175,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="153,56,106,95,102,91,149,52"/>
-<area shape="rect" id="Node000003" href="$vega_8c.html" title="vega top&#45;level: host registration + lex → parse → execute → free." alt="" coords="199,93,359,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="220,52,267,91,263,95,217,56"/>
+<area shape="rect" id="Node000001" title="From the text of a script to its syntax tree." alt="" coords="376,5,545,45"/>
+<area shape="rect" id="Node000002" href="$lexer_8h.html" title="Splits a script into tokens." alt="" coords="235,93,404,133"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="419,55,352,96,349,91,417,50"/>
+<area shape="rect" id="Node000004" href="$parse_8c.html" title="Recursive descent parser." alt="" coords="395,181,564,207"/>
+<area shape="poly" id="edge5_Node000001_Node000004" title=" " alt="" coords="467,59,481,181,475,182,462,60"/>
+<area shape="rect" id="Node000006" href="$vega_8c.html" title="Entry points of the library." alt="" coords="498,101,658,126"/>
+<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="499,51,564,98,561,103,496,56"/>
+<area shape="rect" id="Node000003" href="$lexer_8c.html" title="Splits a script into tokens." alt="" coords="5,181,169,207"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="252,140,122,184,120,179,250,135"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="371,137,457,179,455,184,369,142"/>
+<area shape="rect" id="Node000005" href="$expand_8c.html" title="Variables, quotes and $ in the words." alt="" coords="194,181,370,207"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="307,147,290,182,285,180,302,145"/>
 </map>

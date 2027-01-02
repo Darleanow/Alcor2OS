@@ -75,48 +75,82 @@ $(function() {
 <div class="header">
   <div class="summary">
 <a href="#define-members">Macros</a> &#124;
+<a href="#enum-members">Enumerations</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">sgr.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>Select Graphic Rendition (SGR) handling — <code>CSI</code> <code>m</code> parsing.  
+<p>CSI m: colours and attributes of the text.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="types_8h_source.html">alcor2/types.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h_source.html">kernel/drivers/fb_console/internal.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for sgr.c:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="sgr_8c__incl.svg" width="448" height="359"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="sgr_8c__incl.svg" width="420" height="286"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a4835f1ab2af4a46ca4beb19847511516" id="r_a4835f1ab2af4a46ca4beb19847511516"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sgr_8c.html#a4835f1ab2af4a46ca4beb19847511516">SGR_MAX_PARAMS</a>&#160;&#160;&#160;32</td></tr>
-<tr class="memdesc:a4835f1ab2af4a46ca4beb19847511516"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum SGR params consumed in one <code>CSI</code> <code>m</code> sequence. xterm caps at 16; 32 gives headroom for pathological RGB stacks without growing the kernel stack noticeably.  <br /></td></tr>
+<tr class="memitem:a4835f1ab2af4a46ca4beb19847511516" id="r_a4835f1ab2af4a46ca4beb19847511516"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sgr_8c.html#a4835f1ab2af4a46ca4beb19847511516">SGR_MAX_PARAMS</a>&#160;&#160;&#160;32</td></tr>
 <tr class="separator:a4835f1ab2af4a46ca4beb19847511516"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="enum-members" name="enum-members"></a>
+Enumerations</h2></td></tr>
+<tr class="memitem:adc29c2ff13d900c2f185ee95427fb06c" id="r_adc29c2ff13d900c2f185ee95427fb06c"><td class="memItemLeft" align="right" valign="top">enum &#160;</td><td class="memItemRight" valign="bottom">{ <br />
+&#160;&#160;<a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca2a3345c5e6cbd224cb803a3a7fa17d19">SGR_RESET</a> = 0
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06cab02d1d98e72eb0015a70c9f9bf8a8617">SGR_BOLD</a> = 1
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca82f78b5e1f7428a50bd309e17914ea80">SGR_ITALIC</a> = 3
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca364ff9f2927037270b87c42129a7b30f">SGR_UNDERLINE</a> = 4
+, <br />
+&#160;&#160;<a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06cab71c43bf20c6890ea91f5fcd2609c543">SGR_BLINK</a> = 5
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca4e1b5c4359455b0280f4ba36a6452c39">SGR_REVERSE</a> = 7
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06cad2bdf6d06a166b737076f020c24a95a7">SGR_NO_BOLD</a> = 22
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca2e16d34da9b84567d8194638317506e9">SGR_NO_ITALIC</a> = 23
+, <br />
+&#160;&#160;<a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca7c9eac6a345df9efed674234599cedb3">SGR_NO_UNDERLINE</a> = 24
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca5815225f01cb0d7255e271e76e37cccd">SGR_NO_BLINK</a> = 25
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06cae52144755096773b01a0da2614763bea">SGR_NO_REVERSE</a> = 27
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca8ad3009e10d4be057f801deff07d0dc1">SGR_FG_BASE</a> = 30
+, <br />
+&#160;&#160;<a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca1ebdee8946fc7ff0343a3b2b87b459d5">SGR_FG_END</a> = 37
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca9c9f73ea21cc0b6b6606b968caa77594">SGR_FG_EXTENDED</a> = 38
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca6f4a92987456adf9577b1d418aa919e4">SGR_FG_DEFAULT</a> = 39
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca29d17e407db0763ff7466735e54f359e">SGR_BG_BASE</a> = 40
+, <br />
+&#160;&#160;<a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca03fe64e76a6947712e3851066b47706a">SGR_BG_END</a> = 47
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca77f580ae9277b59dab98d765ca71d40f">SGR_BG_EXTENDED</a> = 48
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca87eae11577e2c3ceb447a0e23535e005">SGR_BG_DEFAULT</a> = 49
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca4815b27cec99e0edcb1ac32a19716fc7">SGR_FG_BRIGHT_BASE</a> = 90
+, <br />
+&#160;&#160;<a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca7459db4643390d629804b4caa7cf6f44">SGR_FG_BRIGHT_END</a> = 97
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca4f04d6b423ca294690a5d4d606fe9fd7">SGR_BG_BRIGHT_BASE</a> = 100
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca2fcc7b96c0e6bb618c89f55a16e8a85c">SGR_BG_BRIGHT_END</a> = 107
+, <a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca3ed8146a81ceff11c20cca6ac521d91c">SGR_EXT_FORM_TRUECOLOR</a> = 2
+, <br />
+&#160;&#160;<a class="el" href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06ca3f34feddfa31504e34683c1381a92b7e">SGR_EXT_FORM_256</a> = 5
+<br />
+ }</td></tr>
+<tr class="memdesc:adc29c2ff13d900c2f185ee95427fb06c"><td class="mdescLeft">&#160;</td><td class="mdescRight">SGR codes, from ECMA-48 and xterm.  <a href="sgr_8c.html#adc29c2ff13d900c2f185ee95427fb06c">More...</a><br /></td></tr>
+<tr class="separator:adc29c2ff13d900c2f185ee95427fb06c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a06972cb43e6e6b3b0553a41be77d579a" id="r_a06972cb43e6e6b3b0553a41be77d579a"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sgr_8c.html#a06972cb43e6e6b3b0553a41be77d579a">sgr_reset</a> (void)</td></tr>
-<tr class="memdesc:a06972cb43e6e6b3b0553a41be77d579a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reset <code>cur_fg</code> / <code>cur_bg</code> / <code>cur_attr</code> to the boot defaults.  <br /></td></tr>
+<tr class="memitem:a06972cb43e6e6b3b0553a41be77d579a" id="r_a06972cb43e6e6b3b0553a41be77d579a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sgr_8c.html#a06972cb43e6e6b3b0553a41be77d579a">sgr_reset</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:a06972cb43e6e6b3b0553a41be77d579a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a324aefd6aff75188923c49a3f655a284" id="r_a324aefd6aff75188923c49a3f655a284"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sgr_8c.html#a324aefd6aff75188923c49a3f655a284">sgr_apply_attr</a> (int p)</td></tr>
-<tr class="memdesc:a324aefd6aff75188923c49a3f655a284"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update <code>cur_attr</code> from a single-param attribute code (bold, italic, …, or the corresponding <code>21/22/23/…</code> reset).  <br /></td></tr>
+<tr class="memitem:a324aefd6aff75188923c49a3f655a284" id="r_a324aefd6aff75188923c49a3f655a284"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sgr_8c.html#a324aefd6aff75188923c49a3f655a284">sgr_apply_attr</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">p</a>)</td></tr>
 <tr class="separator:a324aefd6aff75188923c49a3f655a284"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a818c46bca4bf34b71108df7e07a11dee" id="r_a818c46bca4bf34b71108df7e07a11dee"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sgr_8c.html#a818c46bca4bf34b71108df7e07a11dee">sgr_apply_basic_color</a> (int p)</td></tr>
-<tr class="memdesc:a818c46bca4bf34b71108df7e07a11dee"><td class="mdescLeft">&#160;</td><td class="mdescRight">Update <code>cur_fg</code> / <code>cur_bg</code> from a single-param colour code (default, 30..37, 40..47, 90..97, 100..107).  <br /></td></tr>
+<tr class="memitem:a818c46bca4bf34b71108df7e07a11dee" id="r_a818c46bca4bf34b71108df7e07a11dee"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sgr_8c.html#a818c46bca4bf34b71108df7e07a11dee">sgr_apply_basic_color</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">p</a>)</td></tr>
 <tr class="separator:a818c46bca4bf34b71108df7e07a11dee"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3125f4bf8200627647a7427cf49a7587" id="r_a3125f4bf8200627647a7427cf49a7587"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sgr_8c.html#a3125f4bf8200627647a7427cf49a7587">sgr_apply_extended_color</a> (const int *pv, int np, int *pi)</td></tr>
-<tr class="memdesc:a3125f4bf8200627647a7427cf49a7587"><td class="mdescLeft">&#160;</td><td class="mdescRight">Handle the multi-param extended colour forms <code>38</code>;5;N, <code>38</code>;2;R;G;B, <code>48</code>;5;N, <code>48</code>;2;R;G;B.  <br /></td></tr>
+<tr class="memitem:a3125f4bf8200627647a7427cf49a7587" id="r_a3125f4bf8200627647a7427cf49a7587"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sgr_8c.html#a3125f4bf8200627647a7427cf49a7587">sgr_apply_extended_color</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">pv</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">np</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">pi</a>)</td></tr>
+<tr class="memdesc:a3125f4bf8200627647a7427cf49a7587"><td class="mdescLeft">&#160;</td><td class="mdescRight">38;5;N and 38;2;R;G;B, or 48 for the background.  <br /></td></tr>
 <tr class="separator:a3125f4bf8200627647a7427cf49a7587"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac4f95099e325c3abc02d3bb6dba97b98" id="r_ac4f95099e325c3abc02d3bb6dba97b98"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sgr_8c.html#ac4f95099e325c3abc02d3bb6dba97b98">csi_sgr</a> (void)</td></tr>
-<tr class="memdesc:ac4f95099e325c3abc02d3bb6dba97b98"><td class="mdescLeft">&#160;</td><td class="mdescRight"><code>CSI</code> <code>m</code> — Select Graphic Rendition. Defined in <code><a class="el" href="sgr_8c.html" title="Select Graphic Rendition (SGR) handling — CSI m parsing.">sgr.c</a></code>; called from <code><a class="el" href="csi_8c.html" title="CSI sequence parser and dispatcher.">csi.c</a>'s</code> <a class="el" href="csi_8c.html#a13481ca709daa8398739bba14a24f240">handle_csi</a> switch.  <br /></td></tr>
+<tr class="memitem:ac4f95099e325c3abc02d3bb6dba97b98" id="r_ac4f95099e325c3abc02d3bb6dba97b98"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sgr_8c.html#ac4f95099e325c3abc02d3bb6dba97b98">csi_sgr</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:ac4f95099e325c3abc02d3bb6dba97b98"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Select Graphic Rendition (SGR) handling — <code>CSI</code> <code>m</code> parsing. </p>
-<p>SGR is the largest <code>CSI</code> subset by parameter count: bold/italic/underline attrs, 8/16/256/truecolour fg+bg, and their resets. Lives in its own file because <a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#ac4f95099e325c3abc02d3bb6dba97b98">csi_sgr</a> fans out to four kinds of param consumer (reset, attr, basic colour, extended colour) and each is non-trivial on its own. </p>
+<div class="textblock"><p>CSI m: colours and attributes of the text. </p>
 </div><h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="a4835f1ab2af4a46ca4beb19847511516" name="a4835f1ab2af4a46ca4beb19847511516"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a4835f1ab2af4a46ca4beb19847511516">&#9670;&#160;</a></span>SGR_MAX_PARAMS</h2>
@@ -125,12 +159,54 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SGR_MAX_PARAMS&#160;&#160;&#160;32</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> SGR_MAX_PARAMS&#160;&#160;&#160;32</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Maximum SGR params consumed in one <code>CSI</code> <code>m</code> sequence. xterm caps at 16; 32 gives headroom for pathological RGB stacks without growing the kernel stack noticeably. </p>
+</div>
+</div>
+<h2 class="groupheader">Enumeration Type Documentation</h2>
+<a id="adc29c2ff13d900c2f185ee95427fb06c" name="adc29c2ff13d900c2f185ee95427fb06c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adc29c2ff13d900c2f185ee95427fb06c">&#9670;&#160;</a></span>anonymous enum</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">anonymous</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">enum</a></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>SGR codes, from ECMA-48 and xterm. </p>
+<table class="fieldtable">
+<tr><th colspan="2">Enumerator</th></tr><tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca2a3345c5e6cbd224cb803a3a7fa17d19" name="adc29c2ff13d900c2f185ee95427fb06ca2a3345c5e6cbd224cb803a3a7fa17d19"></a>SGR_RESET&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06cab02d1d98e72eb0015a70c9f9bf8a8617" name="adc29c2ff13d900c2f185ee95427fb06cab02d1d98e72eb0015a70c9f9bf8a8617"></a>SGR_BOLD&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca82f78b5e1f7428a50bd309e17914ea80" name="adc29c2ff13d900c2f185ee95427fb06ca82f78b5e1f7428a50bd309e17914ea80"></a>SGR_ITALIC&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca364ff9f2927037270b87c42129a7b30f" name="adc29c2ff13d900c2f185ee95427fb06ca364ff9f2927037270b87c42129a7b30f"></a>SGR_UNDERLINE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06cab71c43bf20c6890ea91f5fcd2609c543" name="adc29c2ff13d900c2f185ee95427fb06cab71c43bf20c6890ea91f5fcd2609c543"></a>SGR_BLINK&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca4e1b5c4359455b0280f4ba36a6452c39" name="adc29c2ff13d900c2f185ee95427fb06ca4e1b5c4359455b0280f4ba36a6452c39"></a>SGR_REVERSE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06cad2bdf6d06a166b737076f020c24a95a7" name="adc29c2ff13d900c2f185ee95427fb06cad2bdf6d06a166b737076f020c24a95a7"></a>SGR_NO_BOLD&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca2e16d34da9b84567d8194638317506e9" name="adc29c2ff13d900c2f185ee95427fb06ca2e16d34da9b84567d8194638317506e9"></a>SGR_NO_ITALIC&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca7c9eac6a345df9efed674234599cedb3" name="adc29c2ff13d900c2f185ee95427fb06ca7c9eac6a345df9efed674234599cedb3"></a>SGR_NO_UNDERLINE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca5815225f01cb0d7255e271e76e37cccd" name="adc29c2ff13d900c2f185ee95427fb06ca5815225f01cb0d7255e271e76e37cccd"></a>SGR_NO_BLINK&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06cae52144755096773b01a0da2614763bea" name="adc29c2ff13d900c2f185ee95427fb06cae52144755096773b01a0da2614763bea"></a>SGR_NO_REVERSE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca8ad3009e10d4be057f801deff07d0dc1" name="adc29c2ff13d900c2f185ee95427fb06ca8ad3009e10d4be057f801deff07d0dc1"></a>SGR_FG_BASE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca1ebdee8946fc7ff0343a3b2b87b459d5" name="adc29c2ff13d900c2f185ee95427fb06ca1ebdee8946fc7ff0343a3b2b87b459d5"></a>SGR_FG_END&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca9c9f73ea21cc0b6b6606b968caa77594" name="adc29c2ff13d900c2f185ee95427fb06ca9c9f73ea21cc0b6b6606b968caa77594"></a>SGR_FG_EXTENDED&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca6f4a92987456adf9577b1d418aa919e4" name="adc29c2ff13d900c2f185ee95427fb06ca6f4a92987456adf9577b1d418aa919e4"></a>SGR_FG_DEFAULT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca29d17e407db0763ff7466735e54f359e" name="adc29c2ff13d900c2f185ee95427fb06ca29d17e407db0763ff7466735e54f359e"></a>SGR_BG_BASE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca03fe64e76a6947712e3851066b47706a" name="adc29c2ff13d900c2f185ee95427fb06ca03fe64e76a6947712e3851066b47706a"></a>SGR_BG_END&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca77f580ae9277b59dab98d765ca71d40f" name="adc29c2ff13d900c2f185ee95427fb06ca77f580ae9277b59dab98d765ca71d40f"></a>SGR_BG_EXTENDED&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca87eae11577e2c3ceb447a0e23535e005" name="adc29c2ff13d900c2f185ee95427fb06ca87eae11577e2c3ceb447a0e23535e005"></a>SGR_BG_DEFAULT&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca4815b27cec99e0edcb1ac32a19716fc7" name="adc29c2ff13d900c2f185ee95427fb06ca4815b27cec99e0edcb1ac32a19716fc7"></a>SGR_FG_BRIGHT_BASE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca7459db4643390d629804b4caa7cf6f44" name="adc29c2ff13d900c2f185ee95427fb06ca7459db4643390d629804b4caa7cf6f44"></a>SGR_FG_BRIGHT_END&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca4f04d6b423ca294690a5d4d606fe9fd7" name="adc29c2ff13d900c2f185ee95427fb06ca4f04d6b423ca294690a5d4d606fe9fd7"></a>SGR_BG_BRIGHT_BASE&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca2fcc7b96c0e6bb618c89f55a16e8a85c" name="adc29c2ff13d900c2f185ee95427fb06ca2fcc7b96c0e6bb618c89f55a16e8a85c"></a>SGR_BG_BRIGHT_END&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca3ed8146a81ceff11c20cca6ac521d91c" name="adc29c2ff13d900c2f185ee95427fb06ca3ed8146a81ceff11c20cca6ac521d91c"></a>SGR_EXT_FORM_TRUECOLOR&#160;</td><td class="fielddoc"></td></tr>
+<tr><td class="fieldname"><a id="adc29c2ff13d900c2f185ee95427fb06ca3f34feddfa31504e34683c1381a92b7e" name="adc29c2ff13d900c2f185ee95427fb06ca3f34feddfa31504e34683c1381a92b7e"></a>SGR_EXT_FORM_256&#160;</td><td class="fielddoc"></td></tr>
+</table>
 
 </div>
 </div>
@@ -142,20 +218,18 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void csi_sgr </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> csi_sgr </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p><code>CSI</code> <code>m</code> — Select Graphic Rendition. Defined in <code><a class="el" href="sgr_8c.html" title="Select Graphic Rendition (SGR) handling — CSI m parsing.">sgr.c</a></code>; called from <code><a class="el" href="csi_8c.html" title="CSI sequence parser and dispatcher.">csi.c</a>'s</code> <a class="el" href="csi_8c.html#a13481ca709daa8398739bba14a24f240">handle_csi</a> switch. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="sgr_8c_ac4f95099e325c3abc02d3bb6dba97b98_cgraph.svg" width="642" height="250"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="sgr_8c_ac4f95099e325c3abc02d3bb6dba97b98_cgraph.svg" width="600" height="250"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -175,9 +249,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static bool sgr_apply_attr </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> sgr_apply_attr </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>p</em></td><td>)</td>
           <td></td>
         </tr>
@@ -188,15 +262,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Update <code>cur_attr</code> from a single-param attribute code (bold, italic, …, or the corresponding <code>21/22/23/…</code> reset). </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">p</td><td>SGR code already known to be in the attribute range. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> if <code>p</code> matched an attribute code; <code>false</code> if the caller should fall through to colour handling. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>false if <code>p</code> is not an attribute. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -215,9 +281,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static bool sgr_apply_basic_color </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> sgr_apply_basic_color </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>p</em></td><td>)</td>
           <td></td>
         </tr>
@@ -228,15 +294,7 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Update <code>cur_fg</code> / <code>cur_bg</code> from a single-param colour code (default, 30..37, 40..47, 90..97, 100..107). </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">p</td><td>SGR code. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> if <code>p</code> matched a basic colour code; <code>false</code> otherwise. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>false if <code>p</code> is not one of the 16 colours or a default. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -255,21 +313,21 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static bool sgr_apply_extended_color </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> sgr_apply_extended_color </td>
           <td>(</td>
-          <td class="paramtype">const int *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> *&#160;</td>
           <td class="paramname"><em>pv</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>np</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> *&#160;</td>
           <td class="paramname"><em>pi</em>&#160;</td>
         </tr>
         <tr>
@@ -285,21 +343,17 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Handle the multi-param extended colour forms <code>38</code>;5;N, <code>38</code>;2;R;G;B, <code>48</code>;5;N, <code>48</code>;2;R;G;B. </p>
-<p>Advances the parameter cursor past the consumed subform so the caller can resume its loop without double-counting.</p>
+<p>38;5;N and 38;2;R;G;B, or 48 for the background. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">pv</td><td>Parameter vector. </td></tr>
-    <tr><td class="paramname">np</td><td>Number of valid entries in <code>pv</code>. </td></tr>
-    <tr><td class="paramname">pi</td><td>Pointer to the cursor; updated to the last consumed index. </td></tr>
+    <tr><td class="paramname">pi</td><td>Index of the 38 or 48, moved to the last parameter of the colour. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> if an extended form was consumed; <code>false</code> if the params at <code>pi</code> don't form a complete subform (caller drops the code). </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="sgr_8c_a3125f4bf8200627647a7427cf49a7587_cgraph.svg" width="515" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="sgr_8c_a3125f4bf8200627647a7427cf49a7587_cgraph.svg" width="474" height="51"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -319,9 +373,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void sgr_reset </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> sgr_reset </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -332,9 +386,6 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Reset <code>cur_fg</code> / <code>cur_bg</code> / <code>cur_attr</code> to the boot defaults. </p>
-<p>Used by both the <code>CSI</code> <code>0</code> <code>m</code> code and the empty-param shortcut in <a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#ac4f95099e325c3abc02d3bb6dba97b98">csi_sgr</a> (xterm treats an empty list as a full reset). </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">

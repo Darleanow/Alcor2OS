@@ -1,0 +1,36 @@
+<map id="pit_irq_handler" name="pit_irq_handler">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,231,124,256"/>
+<area shape="rect" id="Node000002" href="$api_8c.html#a43fb2ac849792070c6ad47b5b3c75087" title="Draw what is late, blink, scroll and follow the mouse. Called by the timer interrupt." alt="" coords="172,205,295,231"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,232,158,227,159,232,124,237"/>
+<area shape="rect" id="Node000037" href="$sched_8c.html#a916f6799bcbfee16430e01cb28f57514" title="Timer IRQ hook: request reschedule at next syscall return." alt="" coords="193,255,274,280"/>
+<area shape="poly" id="edge17_Node000001_Node000037" title=" " alt="" coords="124,249,179,257,179,262,124,254"/>
+<area shape="rect" id="Node000003" href="$grid_8c.html#a1bb4cf2659a58637dc2479297ece7fcf" title="Scroll as the keyboard asked since the last call." alt="" coords="343,5,499,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="237,204,273,132,304,87,341,48,362,34,365,39,344,52,308,91,278,134,242,206"/>
+<area shape="rect" id="Node000004" href="$fb__console_2mouse_8c.html#ab37c3208a32ff3861dfc4b084b5ae68f" title="Whether the arrow is not where the mouse is." alt="" coords="704,56,815,81"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="259,203,381,148,462,117,546,91,620,77,690,70,690,75,621,83,547,97,464,122,383,153,261,208"/>
+<area shape="rect" id="Node000007" href="$pit_8c.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes." alt="" coords="376,255,465,280"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="283,228,363,250,362,255,282,233"/>
+<area shape="rect" id="Node000008" href="$render_8c.html#a6765cdcebe5c8445969d5f76345df457" title="Draw what changed since the last call." alt="" coords="389,205,453,231"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="295,215,375,215,375,221,295,221"/>
+<area shape="rect" id="Node000005" href="$mouse_8c.html#a5fac1665f6a22d0d0c8f82978394a7e5" title="Get the rendered cursor position (the centre in relative mode)." alt="" coords="866,105,1007,131"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="806,79,877,99,876,104,805,84"/>
+<area shape="rect" id="Node000006" href="$mouse_8c.html#a6811e40dadb781c9dd066da379b89db8" title="Whether the pointer has moved at least once since boot." alt="" coords="863,56,1011,81"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="815,66,849,66,849,71,815,71"/>
+<area shape="rect" id="Node000009" href="$fb__console_2mouse_8c.html#a8c6f4c879881d4fbd252c1ebd0a13ad6" title="Before the cells are drawn: erase the arrow if the mouse moved." alt="" coords="550,107,653,132"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="441,203,545,141,556,136,559,140,548,146,443,207"/>
+<area shape="rect" id="Node000015" href="$fb__console_2mouse_8c.html#ab44ff16aa1c874917d98572895188bc6" title="Whether the arrow is over a part of a cell." alt="" coords="547,156,656,181"/>
+<area shape="poly" id="edge11_Node000008_Node000015" title=" " alt="" coords="452,207,540,182,542,188,454,212"/>
+<area shape="rect" id="Node000016" href="$fb__console_2mouse_8c.html#a7f582fd109f65d70ec0f28b11bc48b24" title=" " alt="" coords="552,205,651,231"/>
+<area shape="poly" id="edge12_Node000008_Node000016" title=" " alt="" coords="453,215,539,215,539,221,453,221"/>
+<area shape="rect" id="Node000018" href="$src_2kernel_2drivers_2fb__console_2internal_8h.html#aa9821065fc7a59bd910ef78881617ecf" title="Cell of the screen. Negative rows are in the history. The cells of a row follow each other." alt="" coords="569,255,634,280"/>
+<area shape="poly" id="edge13_Node000008_Node000018" title=" " alt="" coords="454,224,556,252,554,257,452,229"/>
+<area shape="rect" id="Node000019" href="$cell_8c.html#a158607966570d6c2804a52b2c7881002" title="Draw a cell. Blink and reverse are for the caller." alt="" coords="559,304,643,329"/>
+<area shape="poly" id="edge14_Node000008_Node000019" title=" " alt="" coords="454,221,477,229,500,240,516,252,525,265,534,278,548,291,556,295,553,300,545,295,530,281,521,268,512,256,497,244,475,234,452,226"/>
+<area shape="rect" id="Node000035" href="$render_8c.html#ab481b963784cae5aeab67c68bda0e654" title=" " alt="" coords="557,353,645,379"/>
+<area shape="poly" id="edge15_Node000008_Node000035" title=" " alt="" coords="454,219,478,227,500,240,519,265,526,291,532,315,549,340,552,344,549,348,545,344,527,317,521,292,515,268,497,244,476,231,452,224"/>
+<area shape="rect" id="Node000036" href="$render_8c.html#aa48422935c3c8615c40ebfe828f574f2" title="What to draw for a cell: blink, reverse and caret are resolved." alt="" coords="554,403,649,428"/>
+<area shape="poly" id="edge16_Node000008_Node000036" title=" " alt="" coords="453,218,478,226,500,240,515,259,523,278,526,315,529,352,536,371,549,390,552,393,548,397,545,393,531,373,524,354,521,316,518,279,511,262,497,244,476,230,452,223"/>
+<area shape="poly" id="edge9_Node000009_Node000004" title=" " alt="" coords="641,104,705,83,706,88,643,109"/>
+<area shape="poly" id="edge10_Node000009_Node000005" title=" " alt="" coords="653,116,852,116,852,121,653,122"/>
+<area shape="poly" id="edge18_Node000037_Node000007" title=" " alt="" coords="274,265,362,265,362,270,274,270"/>
+</map>

@@ -74,90 +74,296 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#define-members">Macros</a> &#124;
 <a href="#func-members">Functions</a>  </div>
   <div class="headertitle"><div class="title">signal.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>POSIX signal system calls and delivery mechanism.  
+<p>Signals: the syscalls, and their delivery when a syscall returns.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="console_8h_source.html">alcor2/drivers/console.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="errno_8h_source.html">alcor2/errno.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="kstdlib_8h_source.html">alcor2/kstdlib.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="memory__layout_8h_source.html">alcor2/mm/memory_layout.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="vmm_8h_source.html">alcor2/mm/vmm.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="proc_8h_source.html">alcor2/proc/proc.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="signal_8h_source.html">alcor2/proc/signal.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="syscall_8h_source.html">alcor2/sys/syscall.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="user_8h_source.html">alcor2/sys/user.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for signal.c:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="signal_8c__incl.svg" width="100%" height="547"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="signal_8c__incl.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
+Macros</h2></td></tr>
+<tr class="memitem:ab49e002ee55b74f68b3e778111c0f558" id="r_ab49e002ee55b74f68b3e778111c0f558"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#ab49e002ee55b74f68b3e778111c0f558">RFLAGS_USER</a>&#160;&#160;&#160;0xDD5u</td></tr>
+<tr class="separator:ab49e002ee55b74f68b3e778111c0f558"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8731192b6eb4886aa5835341d1419a5e" id="r_a8731192b6eb4886aa5835341d1419a5e"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a8731192b6eb4886aa5835341d1419a5e">RFLAGS_IF</a>&#160;&#160;&#160;0x202u /* <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">and</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">the</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bit</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">that</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">is</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">always</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">set</a> */</td></tr>
+<tr class="separator:a8731192b6eb4886aa5835341d1419a5e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a27e6fe044bf7de61604ac88aa12455bb" id="r_a27e6fe044bf7de61604ac88aa12455bb"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a27e6fe044bf7de61604ac88aa12455bb">RED_ZONE</a>&#160;&#160;&#160;128</td></tr>
+<tr class="separator:a27e6fe044bf7de61604ac88aa12455bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a80bd148d76d33aa31ecd31741f13b776" id="r_a80bd148d76d33aa31ecd31741f13b776"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a80bd148d76d33aa31ecd31741f13b776">sig_default_ignore</a> (int signum)</td></tr>
-<tr class="memdesc:a80bd148d76d33aa31ecd31741f13b776"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return true if the default action for a signal is to ignore it.  <br /></td></tr>
-<tr class="separator:a80bd148d76d33aa31ecd31741f13b776"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a629480847a7353fe30161c30a58c3cb2" id="r_a629480847a7353fe30161c30a58c3cb2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a629480847a7353fe30161c30a58c3cb2">sys_rt_sigaction</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> signum, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> act, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> oldact, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> sigsetsize, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a5, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a6)</td></tr>
-<tr class="memdesc:a629480847a7353fe30161c30a58c3cb2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register or query a signal action.  <br /></td></tr>
-<tr class="separator:a629480847a7353fe30161c30a58c3cb2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4d5a6d868001aafb8916dffaed836aaa" id="r_a4d5a6d868001aafb8916dffaed836aaa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a4d5a6d868001aafb8916dffaed836aaa">sys_rt_sigprocmask</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> how, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> set, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> oldset, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> sigsetsize, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a5, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a6)</td></tr>
-<tr class="memdesc:a4d5a6d868001aafb8916dffaed836aaa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Examine and change the blocked signal mask.  <br /></td></tr>
-<tr class="separator:a4d5a6d868001aafb8916dffaed836aaa"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a372a073fc367e2608f716c50176d628c" id="r_a372a073fc367e2608f716c50176d628c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a372a073fc367e2608f716c50176d628c">sys_rt_sigreturn</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a1, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a2, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a3, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a4, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a5, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a6)</td></tr>
-<tr class="memdesc:a372a073fc367e2608f716c50176d628c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return from a signal handler by restoring saved register context.  <br /></td></tr>
-<tr class="separator:a372a073fc367e2608f716c50176d628c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab603823f7de6c07aa5558dbcfe5558aa" id="r_ab603823f7de6c07aa5558dbcfe5558aa"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#ab603823f7de6c07aa5558dbcfe5558aa">sys_kill</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pid, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> sig, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a3, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a4, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a5, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a6)</td></tr>
-<tr class="memdesc:ab603823f7de6c07aa5558dbcfe5558aa"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a signal to a process.  <br /></td></tr>
-<tr class="separator:ab603823f7de6c07aa5558dbcfe5558aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a76b1fde36f3f9d96f102483de8a8050d" id="r_a76b1fde36f3f9d96f102483de8a8050d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a76b1fde36f3f9d96f102483de8a8050d">sys_tkill</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> tid, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> sig, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a3, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a4, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a5, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a6)</td></tr>
-<tr class="separator:a76b1fde36f3f9d96f102483de8a8050d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a56fe11d2c32798c7aa960d92d62999a7" id="r_a56fe11d2c32798c7aa960d92d62999a7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a56fe11d2c32798c7aa960d92d62999a7">sys_tgkill</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> tgid, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> tid, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> sig, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a4, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a5, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a6)</td></tr>
-<tr class="separator:a56fe11d2c32798c7aa960d92d62999a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad059f88517ba4d1877ba3d98fd78919e" id="r_ad059f88517ba4d1877ba3d98fd78919e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#ad059f88517ba4d1877ba3d98fd78919e">sys_sigaltstack</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> ss, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> old_ss, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a3, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a4, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a5, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> a6)</td></tr>
-<tr class="separator:ad059f88517ba4d1877ba3d98fd78919e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7074927000ae63eff0dbe4b580f4036e" id="r_a7074927000ae63eff0dbe4b580f4036e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a7074927000ae63eff0dbe4b580f4036e">proc_signal</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pid, int signum)</td></tr>
-<tr class="memdesc:a7074927000ae63eff0dbe4b580f4036e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mark a signal as pending for a process and wake it if blocked.  <br /></td></tr>
+<tr class="memitem:a66a3c7cdd5ca64cccccd8058f9346895" id="r_a66a3c7cdd5ca64cccccd8058f9346895"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a66a3c7cdd5ca64cccccd8058f9346895">sig_bit</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">signum</a>)</td></tr>
+<tr class="separator:a66a3c7cdd5ca64cccccd8058f9346895"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0584569a789745168718efcf8e1c8ed8" id="r_a0584569a789745168718efcf8e1c8ed8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a0584569a789745168718efcf8e1c8ed8">default_is_ignore</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pid, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">signum</a>)</td></tr>
+<tr class="memdesc:a0584569a789745168718efcf8e1c8ed8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether a process ignores a signal that it has no handler for.  <br /></td></tr>
+<tr class="separator:a0584569a789745168718efcf8e1c8ed8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afeb5b9ea444f165ed0ae85612782cf30" id="r_afeb5b9ea444f165ed0ae85612782cf30"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#afeb5b9ea444f165ed0ae85612782cf30">sys_rt_sigaction</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">signum</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">act</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">oldact</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">sigsetsize</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td></tr>
+<tr class="memdesc:afeb5b9ea444f165ed0ae85612782cf30"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register or query a signal action.  <br /></td></tr>
+<tr class="separator:afeb5b9ea444f165ed0ae85612782cf30"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a26bbdd2f368acfdd0dd38b8ae5e4f405" id="r_a26bbdd2f368acfdd0dd38b8ae5e4f405"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a26bbdd2f368acfdd0dd38b8ae5e4f405">sys_rt_sigprocmask</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">how</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">set</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">oldset</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">sigsetsize</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td></tr>
+<tr class="memdesc:a26bbdd2f368acfdd0dd38b8ae5e4f405"><td class="mdescLeft">&#160;</td><td class="mdescRight">Examine and change the blocked signal mask.  <br /></td></tr>
+<tr class="separator:a26bbdd2f368acfdd0dd38b8ae5e4f405"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a007047ae9d2d0e7675c22b7764654198" id="r_a007047ae9d2d0e7675c22b7764654198"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a007047ae9d2d0e7675c22b7764654198">sys_rt_sigreturn</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td></tr>
+<tr class="memdesc:a007047ae9d2d0e7675c22b7764654198"><td class="mdescLeft">&#160;</td><td class="mdescRight">End a signal handler: the stack points to the <a class="el" href="structsig__context__t.html" title="What the program was doing, on its stack while the handler runs.">sig_context_t</a>.  <br /></td></tr>
+<tr class="separator:a007047ae9d2d0e7675c22b7764654198"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aefa1cd51b1b083b9e91d5d5ff345136d" id="r_aefa1cd51b1b083b9e91d5d5ff345136d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#aefa1cd51b1b083b9e91d5d5ff345136d">signal_one</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pid, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">signum</a>)</td></tr>
+<tr class="memdesc:aefa1cd51b1b083b9e91d5d5ff345136d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a signal to a process or a thread, 0 only checks it exists.  <br /></td></tr>
+<tr class="separator:aefa1cd51b1b083b9e91d5d5ff345136d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2b1fff3da4a8f4995959a08568516566" id="r_a2b1fff3da4a8f4995959a08568516566"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a2b1fff3da4a8f4995959a08568516566">sys_kill</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pid, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">sig</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td></tr>
+<tr class="memdesc:a2b1fff3da4a8f4995959a08568516566"><td class="mdescLeft">&#160;</td><td class="mdescRight">Send a signal to a process, a group or everyone.  <br /></td></tr>
+<tr class="separator:a2b1fff3da4a8f4995959a08568516566"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a09fcf106cfcfa439848f6966a4cafb98" id="r_a09fcf106cfcfa439848f6966a4cafb98"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a09fcf106cfcfa439848f6966a4cafb98">sys_tkill</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">tid</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">sig</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td></tr>
+<tr class="separator:a09fcf106cfcfa439848f6966a4cafb98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acd65a626181405f82962eee22994ecf4" id="r_acd65a626181405f82962eee22994ecf4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#acd65a626181405f82962eee22994ecf4">sys_tgkill</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">tgid</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">tid</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">sig</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td></tr>
+<tr class="separator:acd65a626181405f82962eee22994ecf4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6429b3a3d40bca069b8a0f0137cee253" id="r_a6429b3a3d40bca069b8a0f0137cee253"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a6429b3a3d40bca069b8a0f0137cee253">sys_sigaltstack</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">old_ss</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td></tr>
+<tr class="separator:a6429b3a3d40bca069b8a0f0137cee253"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7074927000ae63eff0dbe4b580f4036e" id="r_a7074927000ae63eff0dbe4b580f4036e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a7074927000ae63eff0dbe4b580f4036e">proc_signal</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pid, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">signum</a>)</td></tr>
+<tr class="memdesc:a7074927000ae63eff0dbe4b580f4036e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Asynchronously deliver a signal to a process.  <br /></td></tr>
 <tr class="separator:a7074927000ae63eff0dbe4b580f4036e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a34cacd8b8ee76d1c5a9b89e80bb30087" id="r_a34cacd8b8ee76d1c5a9b89e80bb30087"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a34cacd8b8ee76d1c5a9b89e80bb30087">proc_check_signals</a> (void *frame)</td></tr>
-<tr class="memdesc:a34cacd8b8ee76d1c5a9b89e80bb30087"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check for deliverable signals and set up a signal frame if needed.  <br /></td></tr>
-<tr class="separator:a34cacd8b8ee76d1c5a9b89e80bb30087"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a08789ee977693f2620184f9b78f4bd21" id="r_a08789ee977693f2620184f9b78f4bd21"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a08789ee977693f2620184f9b78f4bd21">next_signal</a> (<a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">p</a>)</td></tr>
+<tr class="memdesc:a08789ee977693f2620184f9b78f4bd21"><td class="mdescLeft">&#160;</td><td class="mdescRight">Lowest pending signal that is not blocked, 0 if none.  <br /></td></tr>
+<tr class="separator:a08789ee977693f2620184f9b78f4bd21"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a850113b575729dc3f032e71bc1096020" id="r_a850113b575729dc3f032e71bc1096020"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a850113b575729dc3f032e71bc1096020">proc_has_signal</a> (<a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">p</a>)</td></tr>
+<tr class="memdesc:a850113b575729dc3f032e71bc1096020"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether <code>p</code> must stop waiting for a signal. Drops ignored ones.  <br /></td></tr>
+<tr class="separator:a850113b575729dc3f032e71bc1096020"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad1eb7e875daeb8006ab7ee7f374149a5" id="r_ad1eb7e875daeb8006ab7ee7f374149a5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#ad1eb7e875daeb8006ab7ee7f374149a5">proc_fatal_signal</a> (<a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">p</a>)</td></tr>
+<tr class="memdesc:ad1eb7e875daeb8006ab7ee7f374149a5"><td class="mdescLeft">&#160;</td><td class="mdescRight">The pending signal that kills <code>p</code> by default, 0 if none.  <br /></td></tr>
+<tr class="separator:ad1eb7e875daeb8006ab7ee7f374149a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aeb44dfb97278acc32927eb3cfd7231f2" id="r_aeb44dfb97278acc32927eb3cfd7231f2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#aeb44dfb97278acc32927eb3cfd7231f2">run_syscall_again</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">p</a>, <a class="el" href="cpu_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a> *frame)</td></tr>
+<tr class="memdesc:aeb44dfb97278acc32927eb3cfd7231f2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return to the SYSCALL instruction instead of after it.  <br /></td></tr>
+<tr class="separator:aeb44dfb97278acc32927eb3cfd7231f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1bf7dcec74fbb549ff48036688d47de2" id="r_a1bf7dcec74fbb549ff48036688d47de2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a1bf7dcec74fbb549ff48036688d47de2">enter_handler</a> (<a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">p</a>, <a class="el" href="cpu_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a> *frame, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">signum</a>, <a class="el" href="structk__sigaction__t.html">k_sigaction_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">act</a>)</td></tr>
+<tr class="memdesc:a1bf7dcec74fbb549ff48036688d47de2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run a handler at the end of the syscall.  <br /></td></tr>
+<tr class="separator:a1bf7dcec74fbb549ff48036688d47de2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7e0b77477f2eea338812adde5f60a1c7" id="r_a7e0b77477f2eea338812adde5f60a1c7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html#a7e0b77477f2eea338812adde5f60a1c7">proc_check_signals</a> (<a class="el" href="cpu_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a> *frame)</td></tr>
+<tr class="memdesc:a7e0b77477f2eea338812adde5f60a1c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check for deliverable signals and set up signal frame if needed.  <br /></td></tr>
+<tr class="separator:a7e0b77477f2eea338812adde5f60a1c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>POSIX signal system calls and delivery mechanism. </p>
-<p>Implements rt_sigaction, rt_sigprocmask, rt_sigreturn, kill, and the signal delivery hook called from the syscall return path.</p>
-<p>Signal delivery flow:</p><ol type="1">
-<li>A signal is marked pending via <a class="el" href="signal_8c.html#a7074927000ae63eff0dbe4b580f4036e" title="Mark a signal as pending for a process and wake it if blocked.">proc_signal()</a> (e.g. from kill or proc_exit SIGCHLD).</li>
-<li>On each syscall return, <a class="el" href="signal_8c.html#a34cacd8b8ee76d1c5a9b89e80bb30087" title="Check for deliverable signals and set up a signal frame if needed.">proc_check_signals()</a> inspects pending &amp; ~masked for the current process.</li>
-<li>If a deliverable signal exists and has a user handler, a <a class="el" href="structsig__ucontext__t.html" title="User-space register context saved on the user stack during delivery.">sig_ucontext_t</a> is pushed below the red zone on the user stack and the syscall frame is redirected to the handler.</li>
-<li>The handler runs, then calls sa_restorer which executes syscall(SYS_RT_SIGRETURN).</li>
-<li>sys_rt_sigreturn restores all registers from <a class="el" href="structsig__ucontext__t.html" title="User-space register context saved on the user stack during delivery.">sig_ucontext_t</a> and resumes the interrupted code. </li>
-</ol>
-</div><h2 class="groupheader">Function Documentation</h2>
-<a id="a34cacd8b8ee76d1c5a9b89e80bb30087" name="a34cacd8b8ee76d1c5a9b89e80bb30087"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a34cacd8b8ee76d1c5a9b89e80bb30087">&#9670;&#160;</a></span>proc_check_signals()</h2>
+<div class="textblock"><p>Signals: the syscalls, and their delivery when a syscall returns. </p>
+</div><h2 class="groupheader">Macro Definition Documentation</h2>
+<a id="a27e6fe044bf7de61604ac88aa12455bb" name="a27e6fe044bf7de61604ac88aa12455bb"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a27e6fe044bf7de61604ac88aa12455bb">&#9670;&#160;</a></span>RED_ZONE</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void proc_check_signals </td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> RED_ZONE&#160;&#160;&#160;128</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a8731192b6eb4886aa5835341d1419a5e" name="a8731192b6eb4886aa5835341d1419a5e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8731192b6eb4886aa5835341d1419a5e">&#9670;&#160;</a></span>RFLAGS_IF</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> RFLAGS_IF&#160;&#160;&#160;0x202u /* <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">and</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">the</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bit</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">that</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">is</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">always</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">set</a> */</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab49e002ee55b74f68b3e778111c0f558" name="ab49e002ee55b74f68b3e778111c0f558"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab49e002ee55b74f68b3e778111c0f558">&#9670;&#160;</a></span>RFLAGS_USER</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> RFLAGS_USER&#160;&#160;&#160;0xDD5u</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<h2 class="groupheader">Function Documentation</h2>
+<a id="a0584569a789745168718efcf8e1c8ed8" name="a0584569a789745168718efcf8e1c8ed8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0584569a789745168718efcf8e1c8ed8">&#9670;&#160;</a></span>default_is_ignore()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> default_is_ignore </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>pid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>signum</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether a process ignores a signal that it has no handler for. </p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a0584569a789745168718efcf8e1c8ed8_icgraph.svg" width="655" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a1bf7dcec74fbb549ff48036688d47de2" name="a1bf7dcec74fbb549ff48036688d47de2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1bf7dcec74fbb549ff48036688d47de2">&#9670;&#160;</a></span>enter_handler()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> enter_handler </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="cpu_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a> *&#160;</td>
+          <td class="paramname"><em>frame</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>signum</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="structk__sigaction__t.html">k_sigaction_t</a> *&#160;</td>
+          <td class="paramname"><em>act</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Run a handler at the end of the syscall. </p>
+<p>It returns to sa_restorer, that calls rt_sigreturn. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="signal_8c_a1bf7dcec74fbb549ff48036688d47de2_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a1bf7dcec74fbb549ff48036688d47de2_icgraph.svg" width="319" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a08789ee977693f2620184f9b78f4bd21" name="a08789ee977693f2620184f9b78f4bd21"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a08789ee977693f2620184f9b78f4bd21">&#9670;&#160;</a></span>next_signal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> next_signal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Lowest pending signal that is not blocked, 0 if none. </p>
+<p>Forgets the ignored ones. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a08789ee977693f2620184f9b78f4bd21_cgraph.svg" width="291" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a08789ee977693f2620184f9b78f4bd21_icgraph.svg" width="639" height="283"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a7e0b77477f2eea338812adde5f60a1c7" name="a7e0b77477f2eea338812adde5f60a1c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e0b77477f2eea338812adde5f60a1c7">&#9670;&#160;</a></span>proc_check_signals()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> proc_check_signals </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="cpu_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a> *&#160;</td>
           <td class="paramname"><em>frame</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Check for deliverable signals and set up a signal frame if needed. </p>
-<p>Check for deliverable signals and set up signal frame if needed.</p>
-<p>Called from syscall_entry (ASM) after syscall_dispatch returns, before restoring user registers. May modify the syscall frame to redirect execution to a signal handler.</p>
-<p>Delivery layout on user stack (grows down): </p><div class="fragment"><div class="line">[<span class="keyword">new</span> RSP]        → sa_restorer address  (<span class="keywordflow">return</span> address <span class="keywordflow">for</span> the handler)</div>
-<div class="line">[<span class="keyword">new</span> RSP + 8]    → <a class="code hl_struct" href="structsig__ucontext__t.html">sig_ucontext_t</a>       (saved context <span class="keywordflow">for</span> rt_sigreturn)</div>
-<div class="ttc" id="astructsig__ucontext__t_html"><div class="ttname"><a href="structsig__ucontext__t.html">sig_ucontext_t</a></div><div class="ttdoc">User-space register context saved on the user stack during delivery.</div><div class="ttdef"><b>Definition</b> signal.h:99</div></div>
-</div><!-- fragment --><dl class="params"><dt>Parameters</dt><dd>
+<p>Check for deliverable signals and set up signal frame if needed. </p>
+<p>Called from syscall_entry (ASM) after syscall_dispatch returns. May redirect the syscall frame to a signal handler by modifying frame-&gt;rip, frame-&gt;rsp, and frame-&gt;rdi.</p>
+<dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">frame</td><td>Pointer to the syscall_frame_t on the kernel stack. </td></tr>
   </table>
@@ -166,7 +372,67 @@ Functions</h2></td></tr>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="signal_8c_a34cacd8b8ee76d1c5a9b89e80bb30087_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="signal_8c_a7e0b77477f2eea338812adde5f60a1c7_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="ad1eb7e875daeb8006ab7ee7f374149a5" name="ad1eb7e875daeb8006ab7ee7f374149a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad1eb7e875daeb8006ab7ee7f374149a5">&#9670;&#160;</a></span>proc_fatal_signal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> proc_fatal_signal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>The pending signal that kills <code>p</code> by default, 0 if none. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_ad1eb7e875daeb8006ab7ee7f374149a5_cgraph.svg" width="472" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_ad1eb7e875daeb8006ab7ee7f374149a5_icgraph.svg" width="312" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a850113b575729dc3f032e71bc1096020" name="a850113b575729dc3f032e71bc1096020"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a850113b575729dc3f032e71bc1096020">&#9670;&#160;</a></span>proc_has_signal()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> proc_has_signal </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Whether <code>p</code> must stop waiting for a signal. Drops ignored ones. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a850113b575729dc3f032e71bc1096020_cgraph.svg" width="466" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a850113b575729dc3f032e71bc1096020_icgraph.svg" width="595" height="332"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -178,7 +444,7 @@ Here is the call graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void proc_signal </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> proc_signal </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
           <td class="paramname"><em>pid</em>, </td>
@@ -186,7 +452,7 @@ Here is the call graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>signum</em>&#160;</td>
         </tr>
         <tr>
@@ -197,30 +463,29 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Mark a signal as pending for a process and wake it if blocked. </p>
-<p>Asynchronously deliver a signal to a process.</p>
+<p>Asynchronously deliver a signal to a process. </p>
+<p>Sets the signal bit in the target process's pending mask and wakes it if it is blocked.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">pid</td><td>Target process ID. </td></tr>
-    <tr><td class="paramname">signum</td><td>Signal number (1 … NSIG-1). </td></tr>
+    <tr><td class="paramname">signum</td><td>Signal number (1 ... NSIG-1). </td></tr>
   </table>
   </dd>
 </dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a7074927000ae63eff0dbe4b580f4036e_cgraph.svg" width="234" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a7074927000ae63eff0dbe4b580f4036e_cgraph.svg" width="234" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="signal_8c_a7074927000ae63eff0dbe4b580f4036e_icgraph.svg" width="100%" height="561"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="signal_8c_a7074927000ae63eff0dbe4b580f4036e_icgraph.svg" width="100%" height="551"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="a80bd148d76d33aa31ecd31741f13b776" name="a80bd148d76d33aa31ecd31741f13b776"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a80bd148d76d33aa31ecd31741f13b776">&#9670;&#160;</a></span>sig_default_ignore()</h2>
+<a id="aeb44dfb97278acc32927eb3cfd7231f2" name="aeb44dfb97278acc32927eb3cfd7231f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb44dfb97278acc32927eb3cfd7231f2">&#9670;&#160;</a></span>run_syscall_again()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -229,9 +494,52 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int sig_default_ignore </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> run_syscall_again </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="cpu_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a> *&#160;</td>
+          <td class="paramname"><em>frame</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Return to the SYSCALL instruction instead of after it. </p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_aeb44dfb97278acc32927eb3cfd7231f2_icgraph.svg" width="346" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a66a3c7cdd5ca64cccccd8058f9346895" name="a66a3c7cdd5ca64cccccd8058f9346895"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a66a3c7cdd5ca64cccccd8058f9346895">&#9670;&#160;</a></span>sig_bit()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> sig_bit </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>signum</em></td><td>)</td>
           <td></td>
         </tr>
@@ -242,18 +550,64 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Return true if the default action for a signal is to ignore it. </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a80bd148d76d33aa31ecd31741f13b776_icgraph.svg" width="350" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="signal_8c_a66a3c7cdd5ca64cccccd8058f9346895_icgraph.svg" width="100%" height="586"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="ab603823f7de6c07aa5558dbcfe5558aa" name="ab603823f7de6c07aa5558dbcfe5558aa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab603823f7de6c07aa5558dbcfe5558aa">&#9670;&#160;</a></span>sys_kill()</h2>
+<a id="aefa1cd51b1b083b9e91d5d5ff345136d" name="aefa1cd51b1b083b9e91d5d5ff345136d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aefa1cd51b1b083b9e91d5d5ff345136d">&#9670;&#160;</a></span>signal_one()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> signal_one </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>pid</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>signum</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Send a signal to a process or a thread, 0 only checks it exists. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_aefa1cd51b1b083b9e91d5d5ff345136d_cgraph.svg" width="376" height="111"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_aefa1cd51b1b083b9e91d5d5ff345136d_icgraph.svg" width="359" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a2b1fff3da4a8f4995959a08568516566" name="a2b1fff3da4a8f4995959a08568516566"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2b1fff3da4a8f4995959a08568516566">&#9670;&#160;</a></span>sys_kill()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -274,25 +628,25 @@ Here is the caller graph for this function:</div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a3</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a4</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a5</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a6</em>&#160;</td>
+          <td class="paramname">&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -302,31 +656,18 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Send a signal to a process. </p>
-<p>Syscall 62: kill(pid, sig)</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">pid</td><td>Target PID (-1 = all processes, not fully implemented). </td></tr>
-    <tr><td class="paramname">sig</td><td>Signal number (0 = existence check only). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, negative errno on error. </dd></dl>
+<p>Send a signal to a process, a group or everyone. </p>
+<p>Syscall 62: <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">kill(pid, sig)</a> </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_ab603823f7de6c07aa5558dbcfe5558aa_cgraph.svg" width="352" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_ab603823f7de6c07aa5558dbcfe5558aa_icgraph.svg" width="214" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a2b1fff3da4a8f4995959a08568516566_cgraph.svg" width="570" height="236"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="a629480847a7353fe30161c30a58c3cb2" name="a629480847a7353fe30161c30a58c3cb2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a629480847a7353fe30161c30a58c3cb2">&#9670;&#160;</a></span>sys_rt_sigaction()</h2>
+<a id="afeb5b9ea444f165ed0ae85612782cf30" name="afeb5b9ea444f165ed0ae85612782cf30"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afeb5b9ea444f165ed0ae85612782cf30">&#9670;&#160;</a></span>sys_rt_sigaction()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -359,13 +700,13 @@ Here is the caller graph for this function:</div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a5</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a6</em>&#160;</td>
+          <td class="paramname">&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -376,27 +717,17 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Register or query a signal action. </p>
-<p>Syscall 13: rt_sigaction(signum, act, oldact, sigsetsize)</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">signum</td><td>Signal number. </td></tr>
-    <tr><td class="paramname">act</td><td>New action (user pointer to <a class="el" href="structk__sigaction__t.html" title="Kernel-side sigaction (Linux x86_64 ABI compatible).">k_sigaction_t</a>, may be NULL). </td></tr>
-    <tr><td class="paramname">oldact</td><td>Old action output (user pointer, may be NULL). </td></tr>
-    <tr><td class="paramname">sigsetsize</td><td>Size of signal set (must be 8). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, negative errno on error. </dd></dl>
+<p>Syscall 13: <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">rt_sigaction(signum, act, oldact, sigsetsize)</a> </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a629480847a7353fe30161c30a58c3cb2_cgraph.svg" width="339" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="signal_8c_afeb5b9ea444f165ed0ae85612782cf30_cgraph.svg" width="100%" height="475"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="a4d5a6d868001aafb8916dffaed836aaa" name="a4d5a6d868001aafb8916dffaed836aaa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4d5a6d868001aafb8916dffaed836aaa">&#9670;&#160;</a></span>sys_rt_sigprocmask()</h2>
+<a id="a26bbdd2f368acfdd0dd38b8ae5e4f405" name="a26bbdd2f368acfdd0dd38b8ae5e4f405"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a26bbdd2f368acfdd0dd38b8ae5e4f405">&#9670;&#160;</a></span>sys_rt_sigprocmask()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -429,13 +760,13 @@ Here is the call graph for this function:</div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a5</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a6</em>&#160;</td>
+          <td class="paramname">&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -446,27 +777,17 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Examine and change the blocked signal mask. </p>
-<p>Syscall 14: rt_sigprocmask(how, set, oldset, sigsetsize)</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">how</td><td>SIG_BLOCK, SIG_UNBLOCK, or SIG_SETMASK. </td></tr>
-    <tr><td class="paramname">set</td><td>New mask (user pointer to u64, may be NULL). </td></tr>
-    <tr><td class="paramname">oldset</td><td>Old mask output (user pointer, may be NULL). </td></tr>
-    <tr><td class="paramname">sigsetsize</td><td>Size of signal set (must be 8). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, negative errno on error. </dd></dl>
+<p>Syscall 14: <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">rt_sigprocmask(how, set, oldset, sigsetsize)</a> </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a4d5a6d868001aafb8916dffaed836aaa_cgraph.svg" width="363" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="signal_8c_a26bbdd2f368acfdd0dd38b8ae5e4f405_cgraph.svg" width="100%" height="438"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="a372a073fc367e2608f716c50176d628c" name="a372a073fc367e2608f716c50176d628c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a372a073fc367e2608f716c50176d628c">&#9670;&#160;</a></span>sys_rt_sigreturn()</h2>
+<a id="a007047ae9d2d0e7675c22b7764654198" name="a007047ae9d2d0e7675c22b7764654198"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a007047ae9d2d0e7675c22b7764654198">&#9670;&#160;</a></span>sys_rt_sigreturn()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -475,37 +796,37 @@ Here is the call graph for this function:</div>
           <td class="memname"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a> sys_rt_sigreturn </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a1</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a2</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a3</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a4</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a5</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a6</em>&#160;</td>
+          <td class="paramname">&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -515,20 +836,17 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Return from a signal handler by restoring saved register context. </p>
-<p>Syscall 15: rt_sigreturn()</p>
-<p>On entry, frame-&gt;rsp is the user RSP at the time the sigreturn syscall was issued, which points to the <a class="el" href="structsig__ucontext__t.html" title="User-space register context saved on the user stack during delivery.">sig_ucontext_t</a> pushed by proc_check_signals when the signal was delivered.</p>
-<dl class="section return"><dt>Returns</dt><dd>Original rax (syscall return value interrupted by signal). </dd></dl>
+<p>End a signal handler: the stack points to the <a class="el" href="structsig__context__t.html" title="What the program was doing, on its stack while the handler runs.">sig_context_t</a>. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a372a073fc367e2608f716c50176d628c_cgraph.svg" width="490" height="122"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="signal_8c_a007047ae9d2d0e7675c22b7764654198_cgraph.svg" width="100%" height="543"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="ad059f88517ba4d1877ba3d98fd78919e" name="ad059f88517ba4d1877ba3d98fd78919e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad059f88517ba4d1877ba3d98fd78919e">&#9670;&#160;</a></span>sys_sigaltstack()</h2>
+<a id="a6429b3a3d40bca069b8a0f0137cee253" name="a6429b3a3d40bca069b8a0f0137cee253"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6429b3a3d40bca069b8a0f0137cee253">&#9670;&#160;</a></span>sys_sigaltstack()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -537,7 +855,7 @@ Here is the call graph for this function:</div>
           <td class="memname"><a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a> sys_sigaltstack </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>ss</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -549,25 +867,25 @@ Here is the call graph for this function:</div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a3</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a4</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a5</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a6</em>&#160;</td>
+          <td class="paramname">&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -576,11 +894,16 @@ Here is the call graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a6429b3a3d40bca069b8a0f0137cee253_cgraph.svg" width="659" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 
 </div>
 </div>
-<a id="a56fe11d2c32798c7aa960d92d62999a7" name="a56fe11d2c32798c7aa960d92d62999a7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a56fe11d2c32798c7aa960d92d62999a7">&#9670;&#160;</a></span>sys_tgkill()</h2>
+<a id="acd65a626181405f82962eee22994ecf4" name="acd65a626181405f82962eee22994ecf4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acd65a626181405f82962eee22994ecf4">&#9670;&#160;</a></span>sys_tgkill()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -607,19 +930,19 @@ Here is the call graph for this function:</div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a4</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a5</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a6</em>&#160;</td>
+          <td class="paramname">&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -631,13 +954,13 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a56fe11d2c32798c7aa960d92d62999a7_cgraph.svg" width="512" height="103"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_acd65a626181405f82962eee22994ecf4_cgraph.svg" width="632" height="176"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="a76b1fde36f3f9d96f102483de8a8050d" name="a76b1fde36f3f9d96f102483de8a8050d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a76b1fde36f3f9d96f102483de8a8050d">&#9670;&#160;</a></span>sys_tkill()</h2>
+<a id="a09fcf106cfcfa439848f6966a4cafb98" name="a09fcf106cfcfa439848f6966a4cafb98"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a09fcf106cfcfa439848f6966a4cafb98">&#9670;&#160;</a></span>sys_tkill()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -658,25 +981,25 @@ Here is the call graph for this function:</div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a3</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a4</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a5</em>, </td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>a6</em>&#160;</td>
+          <td class="paramname">&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -688,7 +1011,12 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a76b1fde36f3f9d96f102483de8a8050d_cgraph.svg" width="476" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a09fcf106cfcfa439848f6966a4cafb98_cgraph.svg" width="500" height="111"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="signal_8c_a09fcf106cfcfa439848f6966a4cafb98_icgraph.svg" width="219" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

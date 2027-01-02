@@ -1,0 +1,22 @@
+<map id="proc_wait_io" name="proc_wait_io">
+<area shape="rect" id="Node000001" title="Wait for the next proc_io_event." alt="" coords="5,85,109,110"/>
+<area shape="rect" id="Node000002" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI)." alt="" coords="628,85,797,110"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="88,82,173,52,295,20,365,9,437,3,510,6,581,19,611,29,639,43,686,74,683,78,636,48,608,34,579,24,509,11,437,9,366,14,296,25,174,57,89,87"/>
+<area shape="rect" id="Node000003" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI)." alt="" coords="629,185,796,210"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="90,108,156,134,249,166,355,197,466,220,523,225,580,220,644,210,645,215,580,225,523,230,465,225,354,202,247,171,155,139,88,113"/>
+<area shape="rect" id="Node000004" href="$sched_8c.html#aa32a56df588e36a4e7c640d70ff71455" title="Like proc_sleep, but also returns &#45;ERESTART on a signal." alt="" coords="157,85,243,110"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="110,95,144,95,144,100,110,100"/>
+<area shape="rect" id="Node000005" href="$signal_8c.html#a850113b575729dc3f032e71bc1096020" title="Whether p must stop waiting for a signal. Drops ignored ones." alt="" coords="291,59,417,85"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="242,88,277,82,277,87,243,93"/>
+<area shape="rect" id="Node000010" href="$sched_8c.html#ad3b5a11d3481f67c37712f8c07c04dab" title=" " alt="" coords="314,122,394,147"/>
+<area shape="poly" id="edge6_Node000004_Node000010" title=" " alt="" coords="243,105,301,119,300,124,242,110"/>
+<area shape="rect" id="Node000006" href="$signal_8c.html#a08789ee977693f2620184f9b78f4bd21" title="Lowest pending signal that is not blocked, 0 if none." alt="" coords="474,34,571,59"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="417,60,460,53,461,59,418,65"/>
+<area shape="poly" id="edge7_Node000010_Node000002" title=" " alt="" coords="394,128,614,105,615,110,394,133"/>
+<area shape="rect" id="Node000011" href="$pit_8c.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes." alt="" coords="478,185,567,210"/>
+<area shape="poly" id="edge8_Node000010_Node000011" title=" " alt="" coords="390,145,475,177,473,182,388,150"/>
+<area shape="rect" id="Node000012" href="$sched_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run." alt="" coords="465,135,580,161"/>
+<area shape="poly" id="edge9_Node000010_Node000012" title=" " alt="" coords="394,135,452,140,451,145,394,140"/>
+<area shape="poly" id="edge10_Node000012_Node000002" title=" " alt="" coords="571,133,650,111,652,116,572,138"/>
+<area shape="poly" id="edge11_Node000012_Node000003" title=" " alt="" coords="573,158,650,178,649,184,572,163"/>
+</map>

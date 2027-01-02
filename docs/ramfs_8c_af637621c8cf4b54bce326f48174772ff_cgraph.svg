@@ -45,19 +45,19 @@
 </a>
 </g>
 </g>
-<!-- Node21 -->
-<g id="Node000021" class="node">
-<title>Node21</title>
-<g id="a_Node000021"><a xlink:href="vfs_8c.html#accf204077f65d2cb4cf3098f18100985" target="_top" xlink:title="Register a filesystem driver in the type registry.">
+<!-- Node25 -->
+<g id="Node000025" class="node">
+<title>Node25</title>
+<g id="a_Node000025"><a xlink:href="vfs_8c.html#accf204077f65d2cb4cf3098f18100985" target="_top" xlink:title="Register a filesystem driver.">
 <polygon fill="white" stroke="#666666" points="200,-19 111,-19 111,0 200,0 200,-19"/>
 <text text-anchor="middle" x="155.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">vfs_register_fs</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node21 -->
-<g id="edge6_Node000001_Node000021" class="edge">
-<title>Node1&#45;&gt;Node21</title>
-<g id="a_edge6_Node000001_Node000021"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node25 -->
+<g id="edge6_Node000001_Node000025" class="edge">
+<title>Node1&#45;&gt;Node25</title>
+<g id="a_edge6_Node000001_Node000025"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M66.29,-22.68C76.86,-21.1 88.9,-19.3 100.62,-17.55"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="101.42,-20.97 110.79,-16.03 100.38,-14.05 101.42,-20.97"/>
 </a>
@@ -66,7 +66,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" target="_top" xlink:title="Copy a string with a size limit.">
+<g id="a_Node000003"><a xlink:href="kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" target="_top" xlink:title="Copy string with maximum length.">
 <polygon fill="white" stroke="#666666" points="304,-93 245,-93 245,-74 304,-74 304,-93"/>
 <text text-anchor="middle" x="274.5" y="-81" font-family="Helvetica,sans-Serif" font-size="10.00">kstrncpy</text>
 </a>
@@ -84,7 +84,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="heap_8c.html#a4d46efddfad41d6c402283b85b3b15b6" target="_top" xlink:title="Allocate zeroed memory from kernel heap.">
+<g id="a_Node000004"><a xlink:href="heap_8c.html#a4d46efddfad41d6c402283b85b3b15b6" target="_top" xlink:title="Allocate zeroed memory.">
 <polygon fill="white" stroke="#666666" points="300,-56 249,-56 249,-37 300,-37 300,-56"/>
 <text text-anchor="middle" x="274.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">kzalloc</text>
 </a>
@@ -102,7 +102,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" target="_top" xlink:title="Allocate memory from kernel heap.">
+<g id="a_Node000005"><a xlink:href="heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" target="_top" xlink:title="Allocate memory.">
 <polygon fill="#fff0f0" stroke="red" points="396,-93 340,-93 340,-74 396,-74 396,-93"/>
 <text text-anchor="middle" x="368" y="-81" font-family="Helvetica,sans-Serif" font-size="10.00">kmalloc</text>
 </a>
@@ -117,55 +117,55 @@
 </a>
 </g>
 </g>
-<!-- Node15 -->
-<g id="Node000015" class="node">
-<title>Node15</title>
-<g id="a_Node000015"><a xlink:href="kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" target="_top" xlink:title="Zero&#45;fill a memory region.">
+<!-- Node12 -->
+<g id="Node000012" class="node">
+<title>Node12</title>
+<g id="a_Node000012"><a xlink:href="kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" target="_top" xlink:title="Zero memory region.">
 <polygon fill="#fff0f0" stroke="red" points="390,-56 346,-56 346,-37 390,-37 390,-56"/>
 <text text-anchor="middle" x="368" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">kzero</text>
 </a>
 </g>
 </g>
-<!-- Node4&#45;&gt;Node15 -->
-<g id="edge5_Node000004_Node000015" class="edge">
-<title>Node4&#45;&gt;Node15</title>
-<g id="a_edge5_Node000004_Node000015"><a xlink:title=" ">
+<!-- Node4&#45;&gt;Node12 -->
+<g id="edge5_Node000004_Node000012" class="edge">
+<title>Node4&#45;&gt;Node12</title>
+<g id="a_edge5_Node000004_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M300.02,-46.5C310.96,-46.5 323.99,-46.5 335.63,-46.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="335.83,-50 345.83,-46.5 335.83,-43 335.83,-50"/>
 </a>
 </g>
 </g>
-<!-- Node22 -->
-<g id="Node000022" class="node">
-<title>Node22</title>
-<g id="a_Node000022"><a xlink:href="kstdlib_8c.html#a13f97656a8217c7abb73091bfb616684" target="_top" xlink:title="Check if two strings are equal.">
+<!-- Node26 -->
+<g id="Node000026" class="node">
+<title>Node26</title>
+<g id="a_Node000026"><a xlink:href="kstdlib_8c.html#a13f97656a8217c7abb73091bfb616684" target="_top" xlink:title="Check if strings are equal.">
 <polygon fill="white" stroke="#666666" points="298,-19 251,-19 251,0 298,0 298,-19"/>
 <text text-anchor="middle" x="274.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">kstreq</text>
 </a>
 </g>
 </g>
-<!-- Node21&#45;&gt;Node22 -->
-<g id="edge7_Node000021_Node000022" class="edge">
-<title>Node21&#45;&gt;Node22</title>
-<g id="a_edge7_Node000021_Node000022"><a xlink:title=" ">
+<!-- Node25&#45;&gt;Node26 -->
+<g id="edge7_Node000025_Node000026" class="edge">
+<title>Node25&#45;&gt;Node26</title>
+<g id="a_edge7_Node000025_Node000026"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M200.07,-9.5C213.57,-9.5 228.21,-9.5 240.84,-9.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="240.9,-13 250.9,-9.5 240.9,-6 240.9,-13"/>
 </a>
 </g>
 </g>
-<!-- Node23 -->
-<g id="Node000023" class="node">
-<title>Node23</title>
-<g id="a_Node000023"><a xlink:href="kstdlib_8c.html#ac76d947802db6f4391f575d987f48b06" target="_top" xlink:title="Compare two strings lexicographically.">
+<!-- Node27 -->
+<g id="Node000027" class="node">
+<title>Node27</title>
+<g id="a_Node000027"><a xlink:href="kstdlib_8c.html#ac76d947802db6f4391f575d987f48b06" target="_top" xlink:title="Compare two strings.">
 <polygon fill="white" stroke="#666666" points="396,-19 340,-19 340,0 396,0 396,-19"/>
 <text text-anchor="middle" x="368" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">kstrcmp</text>
 </a>
 </g>
 </g>
-<!-- Node22&#45;&gt;Node23 -->
-<g id="edge8_Node000022_Node000023" class="edge">
-<title>Node22&#45;&gt;Node23</title>
-<g id="a_edge8_Node000022_Node000023"><a xlink:title=" ">
+<!-- Node26&#45;&gt;Node27 -->
+<g id="edge8_Node000026_Node000027" class="edge">
+<title>Node26&#45;&gt;Node27</title>
+<g id="a_edge8_Node000026_Node000027"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M298.12,-9.5C307.66,-9.5 319.03,-9.5 329.75,-9.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="329.75,-13 339.75,-9.5 329.75,-6 329.75,-13"/>
 </a>

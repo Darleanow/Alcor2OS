@@ -1,0 +1,16 @@
+<map id="cell_of" name="cell_of">
+<area shape="rect" id="Node000001" title="Cell column or row of a pixel, or one outside of the grid." alt="" coords="621,29,687,55"/>
+<area shape="rect" id="Node000002" href="$fb__console_2mouse_8c.html#ab44ff16aa1c874917d98572895188bc6" title="Whether the arrow is over a part of a cell." alt="" coords="313,5,423,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="607,41,423,25,423,20,608,36"/>
+<area shape="rect" id="Node000024" href="$fb__console_2mouse_8c.html#a4cf546f350d7e6ee506491e6bf0337ff" title=" " alt="" coords="471,55,573,80"/>
+<area shape="poly" id="edge5_Node000001_Node000024" title=" " alt="" coords="608,53,574,60,573,55,607,48"/>
+<area shape="rect" id="Node000003" href="$render_8c.html#a6765cdcebe5c8445969d5f76345df457" title="Draw what changed since the last call." alt="" coords="201,31,265,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,33,266,40,265,35,299,28"/>
+<area shape="rect" id="Node000004" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after fb_console_yield; repaints the full cell grid." alt="" coords="5,5,153,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="187,39,153,33,154,28,188,33"/>
+<area shape="rect" id="Node000020" href="$api_8c.html#a43fb2ac849792070c6ad47b5b3c75087" title="Draw what is late, blink, scroll and follow the mouse. Called by the timer interrupt." alt="" coords="18,55,141,80"/>
+<area shape="poly" id="edge4_Node000003_Node000020" title=" " alt="" coords="188,53,141,60,141,55,187,48"/>
+<area shape="rect" id="Node000025" href="$fb__console_2mouse_8c.html#a8c6f4c879881d4fbd252c1ebd0a13ad6" title="Before the cells are drawn: erase the arrow if the mouse moved." alt="" coords="317,55,419,80"/>
+<area shape="poly" id="edge6_Node000024_Node000025" title=" " alt="" coords="457,70,420,70,420,65,457,65"/>
+<area shape="poly" id="edge7_Node000025_Node000003" title=" " alt="" coords="303,58,265,52,266,46,303,53"/>
+</map>

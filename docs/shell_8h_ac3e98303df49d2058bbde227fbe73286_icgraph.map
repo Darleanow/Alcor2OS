@@ -1,35 +1,51 @@
 <map id="sh_puts" name="sh_puts">
-<area shape="rect" id="Node000001" title="Write a NUL&#45;terminated string to stdout, retrying on short writes." alt="" coords="931,204,1003,229"/>
-<area shape="rect" id="Node000002" href="$builtins_8c.html#aa31aee232b0ead46f489bca572719991" title=" " alt="" coords="787,55,859,80"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="952,193,924,143,904,116,881,93,857,80,860,75,884,89,908,113,928,140,957,190"/>
-<area shape="rect" id="Node000004" href="$builtins_8c.html#a6dff31ee4789340df2661d51566b8d32" title=" " alt="" coords="780,104,865,129"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="943,196,915,169,881,143,860,132,862,127,884,138,918,165,947,192"/>
-<area shape="rect" id="Node000005" href="$builtins_8c.html#a92ba9d4bb1736306f2339a923e431f0b" title=" " alt="" coords="781,153,865,179"/>
-<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="917,202,859,181,860,176,919,197"/>
-<area shape="rect" id="Node000006" href="$builtins_8c.html#a2211091fcc0277909cceb8ec7e1663cc" title=" " alt="" coords="770,5,875,31"/>
-<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="957,191,947,158,931,119,910,79,881,44,865,33,868,28,884,40,914,76,936,117,952,157,962,190"/>
-<area shape="rect" id="Node000007" href="$edit_8c.html#ad639ab0386e6acda4129570616eff51e" title="Print completion candidates in coloured columns (double&#45;tab)." alt="" coords="763,255,883,280"/>
-<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="919,236,860,257,859,252,917,231"/>
-<area shape="rect" id="Node000009" href="$edit_8c.html#afeaf7d18f14c15bf8b69712bc666e9f8" title="Read one logical input line, with history navigation, tab completion, and UTF&#45;8&#45;aware cursor movement..." alt="" coords="410,305,514,331"/>
-<area shape="poly" id="edge18_Node000001_Node000009" title=" " alt="" coords="959,244,932,297,911,324,884,344,833,365,779,376,723,379,668,375,569,356,495,333,497,328,570,351,669,370,723,373,778,371,831,360,881,340,907,320,928,294,954,241"/>
-<area shape="rect" id="Node000011" href="$user_2apps_2shell_2main_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,356,60,381"/>
-<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="962,244,953,276,937,314,915,351,884,381,855,401,829,413,804,421,779,425,725,424,659,422,461,422,343,417,228,404,60,377,61,371,229,399,343,411,461,417,659,417,725,419,778,419,802,416,827,408,853,396,881,377,910,347,932,311,948,274,957,242"/>
-<area shape="rect" id="Node000012" href="$edit_8c.html#a49d1c35f42b665a736da8063551682ec" title="Repaint the input row in&#45;place: clear, prompt, buffer, cursor." alt="" coords="773,304,872,329"/>
-<area shape="poly" id="edge15_Node000001_Node000012" title=" " alt="" coords="946,241,918,268,884,294,860,306,858,301,881,289,914,264,942,237"/>
-<area shape="rect" id="Node000013" href="$prompt_8c.html#ace54b4717588b11e401baf89fe2fc1fa" title="Paint the decorative header line above the primary prompt." alt="" coords="371,231,553,256"/>
-<area shape="poly" id="edge19_Node000001_Node000013" title=" " alt="" coords="917,222,554,241,553,236,917,217"/>
-<area shape="rect" id="Node000003" href="$builtins_8c.html#ab1947aa01143b8cc05b36952bfacbac4" title="Execute a shell builtin." alt="" coords="601,80,715,105"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="774,77,715,87,715,81,773,72"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="766,111,715,104,715,98,767,106"/>
-<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="778,150,762,143,685,108,688,103,764,138,780,145"/>
-<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="778,38,764,44,685,82,683,78,762,40,775,34"/>
-<area shape="rect" id="Node000008" href="$edit_8c.html#aef85398be164e56341e0058981c07026" title="Handle a Tab keypress: complete or list candidates." alt="" coords="611,255,705,280"/>
-<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="749,270,706,270,706,265,749,265"/>
-<area shape="poly" id="edge11_Node000008_Node000009" title=" " alt="" coords="598,285,513,308,511,303,597,280"/>
-<area shape="rect" id="Node000010" href="$apps_2shell_2platform_2parse_8c.html#a0107f87d69a64a4bf1e2b32eb36a24ca" title="Read input lines into buf until they form a complete statement." alt="" coords="108,305,323,331"/>
-<area shape="poly" id="edge12_Node000009_Node000010" title=" " alt="" coords="396,321,323,321,323,315,396,315"/>
-<area shape="poly" id="edge13_Node000010_Node000011" title=" " alt="" coords="156,337,61,364,60,359,155,332"/>
-<area shape="poly" id="edge16_Node000012_Node000008" title=" " alt="" coords="766,303,701,283,702,278,768,297"/>
-<area shape="poly" id="edge17_Node000012_Node000009" title=" " alt="" coords="759,320,514,320,514,315,759,314"/>
-<area shape="poly" id="edge20_Node000013_Node000010" title=" " alt="" coords="406,263,259,308,257,303,405,258"/>
+<area shape="rect" id="Node000001" title="Write a string to the terminal." alt="" coords="1079,255,1151,280"/>
+<area shape="rect" id="Node000002" href="$builtins_8c.html#aa31aee232b0ead46f489bca572719991" title=" " alt="" coords="942,55,1014,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1105,242,1079,169,1057,129,1029,93,1013,82,1016,77,1033,89,1062,126,1084,167,1110,241"/>
+<area shape="rect" id="Node000004" href="$builtins_8c.html#a6dff31ee4789340df2661d51566b8d32" title=" " alt="" coords="935,104,1021,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1100,244,1072,193,1052,166,1029,143,1012,132,1015,127,1032,139,1056,163,1076,190,1105,241"/>
+<area shape="rect" id="Node000005" href="$builtins_8c.html#a92ba9d4bb1736306f2339a923e431f0b" title=" " alt="" coords="936,153,1020,179"/>
+<area shape="poly" id="edge5_Node000001_Node000005" title=" " alt="" coords="1087,247,1029,200,1000,181,1003,177,1032,196,1091,243"/>
+<area shape="rect" id="Node000006" href="$builtins_8c.html#a2211091fcc0277909cceb8ec7e1663cc" title=" " alt="" coords="925,5,1031,31"/>
+<area shape="poly" id="edge7_Node000001_Node000006" title=" " alt="" coords="1108,241,1100,199,1085,147,1062,92,1047,67,1029,44,1014,33,1018,29,1033,40,1051,64,1067,90,1090,145,1105,198,1113,240"/>
+<area shape="rect" id="Node000007" href="$edit_8c.html#aca3f0609d2c3144dbb73ab3ac4708e82" title=" " alt="" coords="757,505,877,531"/>
+<area shape="poly" id="edge9_Node000001_Node000007" title=" " alt="" coords="1115,294,1109,338,1096,393,1071,448,1054,472,1032,493,996,514,956,525,915,529,877,529,878,523,915,524,955,520,994,509,1029,489,1050,469,1067,445,1091,391,1104,337,1109,293"/>
+<area shape="rect" id="Node000009" href="$user_2apps_2shell_2main_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="5,255,60,280"/>
+<area shape="poly" id="edge11_Node000001_Node000009" title=" " alt="" coords="1065,254,1030,245,925,225,819,219,461,219,343,225,229,237,61,265,60,259,228,232,343,219,461,214,819,214,926,219,1031,239,1066,249"/>
+<area shape="rect" id="Node000010" href="$edit_8c.html#acfbf5d22f9f3f2181effd9c6328174c1" title=" " alt="" coords="929,455,1027,480"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="1099,293,990,456,986,453,1095,290"/>
+<area shape="rect" id="Node000013" href="$edit_8c.html#afeaf7d18f14c15bf8b69712bc666e9f8" title="Read one logical input line, with history navigation, tab completion, and UTF&#45;8&#45;aware cursor movement..." alt="" coords="410,431,514,456"/>
+<area shape="poly" id="edge29_Node000001_Node000013" title=" " alt="" coords="1095,292,1067,317,1032,339,970,362,916,375,867,380,820,380,723,379,667,384,602,397,544,414,494,433,493,428,543,409,601,391,666,379,722,374,820,375,867,374,915,369,969,357,1029,334,1064,313,1091,288"/>
+<area shape="rect" id="Node000014" href="$statement_8c.html#a0107f87d69a64a4bf1e2b32eb36a24ca" title="Read input lines into buf until they form a complete statement." alt="" coords="108,305,323,331"/>
+<area shape="poly" id="edge28_Node000001_Node000014" title=" " alt="" coords="1066,285,1031,294,926,315,879,319,819,321,654,321,323,321,323,315,654,315,819,315,879,314,925,309,1030,289,1065,280"/>
+<area shape="rect" id="Node000017" href="$io_8c.html#a5684320039ca73989a9526373bf5da01" title="Clear the terminal and move the cursor to the top left." alt="" coords="940,255,1016,280"/>
+<area shape="poly" id="edge25_Node000001_Node000017" title=" " alt="" coords="1065,270,1016,270,1016,265,1065,265"/>
+<area shape="rect" id="Node000018" href="$prompt_8c.html#ace54b4717588b11e401baf89fe2fc1fa" title="Paint the decorative header line above the primary prompt." alt="" coords="371,645,553,671"/>
+<area shape="poly" id="edge30_Node000001_Node000018" title=" " alt="" coords="1116,294,1112,344,1099,409,1089,443,1074,476,1056,506,1033,533,979,575,920,607,856,631,790,648,725,659,662,665,553,667,553,662,662,660,724,654,789,643,854,626,917,602,976,570,1029,529,1052,503,1070,473,1084,441,1094,407,1106,344,1110,293"/>
+<area shape="rect" id="Node000003" href="$builtins_8c.html#ab1947aa01143b8cc05b36952bfacbac4" title="Execute a shell builtin." alt="" coords="761,104,874,129"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="930,85,860,106,859,101,928,80"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="922,119,874,119,874,114,922,114"/>
+<area shape="poly" id="edge6_Node000005_Node000003" title=" " alt="" coords="922,152,859,132,861,127,924,147"/>
+<area shape="poly" id="edge8_Node000006_Node000003" title=" " alt="" coords="936,39,927,44,877,76,837,106,833,102,874,72,924,40,933,35"/>
+<area shape="rect" id="Node000008" href="$edit_8c.html#a52d9611d7545b151b121ce1fd8aaf83c" title=" " alt="" coords="421,571,503,596"/>
+<area shape="poly" id="edge10_Node000007_Node000008" title=" " alt="" coords="795,543,758,573,735,587,710,598,655,609,599,610,547,605,503,597,504,591,547,599,599,605,655,604,709,593,732,583,755,569,792,539"/>
+<area shape="poly" id="edge13_Node000010_Node000007" title=" " alt="" coords="925,487,859,508,858,503,923,482"/>
+<area shape="rect" id="Node000011" href="$edit_8c.html#a73aaef581661ccaa839196e06b8ad9d6" title=" " alt="" coords="764,456,871,481"/>
+<area shape="poly" id="edge14_Node000010_Node000011" title=" " alt="" coords="915,471,871,471,871,466,915,465"/>
+<area shape="rect" id="Node000012" href="$edit_8c.html#a127f7bc015131867a754d4361373cba6" title=" " alt="" coords="609,557,701,583"/>
+<area shape="poly" id="edge15_Node000011_Node000012" title=" " alt="" coords="768,489,759,495,735,517,711,540,681,560,678,555,708,536,731,513,756,491,766,485"/>
+<area shape="poly" id="edge22_Node000011_Node000013" title=" " alt="" coords="757,487,710,495,655,500,601,495,540,479,489,458,491,454,542,474,602,490,655,495,709,490,756,482"/>
+<area shape="rect" id="Node000015" href="$edit_8c.html#a250dfd3169b65b0740d019da5faf92e3" title=" " alt="" coords="603,407,708,432"/>
+<area shape="poly" id="edge20_Node000011_Node000015" title=" " alt="" coords="761,454,697,435,699,430,763,449"/>
+<area shape="rect" id="Node000016" href="$edit_8c.html#a0dc6d61d5a52aca93ee1a11275771b9f" title=" " alt="" coords="601,456,709,481"/>
+<area shape="poly" id="edge23_Node000011_Node000016" title=" " alt="" coords="750,471,710,471,710,466,750,466"/>
+<area shape="poly" id="edge16_Node000012_Node000008" title=" " alt="" coords="596,577,504,583,504,578,595,571"/>
+<area shape="poly" id="edge17_Node000012_Node000013" title=" " alt="" coords="619,552,600,540,480,458,483,454,603,536,622,548"/>
+<area shape="poly" id="edge18_Node000013_Node000014" title=" " alt="" coords="423,427,240,333,243,328,425,422"/>
+<area shape="poly" id="edge19_Node000014_Node000009" title=" " alt="" coords="155,304,60,277,61,272,156,299"/>
+<area shape="poly" id="edge21_Node000015_Node000013" title=" " alt="" coords="589,430,515,440,514,434,589,425"/>
+<area shape="poly" id="edge24_Node000016_Node000013" title=" " alt="" coords="587,462,514,453,515,447,588,457"/>
+<area shape="poly" id="edge27_Node000017_Node000003" title=" " alt="" coords="951,247,830,131,834,128,955,243"/>
+<area shape="poly" id="edge26_Node000017_Node000014" title=" " alt="" coords="926,272,686,281,371,302,313,308,313,303,370,297,686,276,926,266"/>
+<area shape="poly" id="edge31_Node000018_Node000014" title=" " alt="" coords="414,642,390,628,369,611,338,575,311,536,266,455,235,382,218,332,223,330,240,380,271,453,315,533,342,572,373,607,393,624,417,637"/>
 </map>

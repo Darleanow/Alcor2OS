@@ -1,0 +1,17 @@
+<map id="take_name" name="take_name">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,5,100,31"/>
+<area shape="rect" id="Node000002" href="$lexer_8c.html#acc35150e220b1c44c5294bedf0f1c633" title=" " alt="" coords="627,17,697,43"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="100,15,308,14,579,21,613,23,613,28,579,26,308,20,100,20"/>
+<area shape="rect" id="Node000003" href="$parse_8c.html#a26213d896a9db84d6b8e8f51fcc3aeca" title=" " alt="" coords="148,43,237,68"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="101,28,135,37,134,43,99,33"/>
+<area shape="rect" id="Node000004" href="$parse_8c.html#a5fc1143f080267b34b94296c09194fa3" title=" " alt="" coords="304,43,383,68"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="238,53,290,53,290,58,238,58"/>
+<area shape="rect" id="Node000006" href="$lexer_8c.html#a94c5d5442b9568f6be76c31ef7dc783e" title="Take the text of the current word, and go to the next token." alt="" coords="285,104,401,129"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="226,66,300,96,298,101,224,71"/>
+<area shape="poly" id="edge4_Node000004_Node000002" title=" " alt="" coords="383,50,613,31,613,36,383,55"/>
+<area shape="rect" id="Node000005" href="$lexer_8c.html#aba2262a4dce26e64da8ffb2686e0277a" title="Text of an operator." alt="" coords="449,68,579,93"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="383,58,436,66,435,72,382,64"/>
+<area shape="rect" id="Node000007" href="$lexer_8c.html#ac464d0a8194edd9023aa318de0a75bc6" title="Go to the next token. After an error there are only TOK_EOF." alt="" coords="475,117,553,143"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="402,119,461,123,460,129,401,124"/>
+<area shape="poly" id="edge8_Node000007_Node000002" title=" " alt="" coords="553,116,577,104,611,78,639,51,642,55,614,82,580,108,555,120"/>
+</map>

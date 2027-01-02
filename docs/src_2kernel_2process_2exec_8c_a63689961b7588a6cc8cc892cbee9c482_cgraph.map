@@ -1,0 +1,95 @@
+<map id="load_program" name="load_program">
+<area shape="rect" id="Node000001" title="Replace the memory of the current process with a program." alt="" coords="5,456,117,481"/>
+<area shape="rect" id="Node000002" href="$elf_8c.html#abc341e4c16cec5c8373c8be698b98528" title=" " alt="" coords="425,109,567,135"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="62,455,72,415,91,357,120,295,140,266,163,240,195,214,224,196,252,183,280,175,340,163,414,143,436,136,438,141,415,149,341,168,281,180,253,188,226,200,198,218,167,244,144,269,125,298,96,359,77,416,68,457"/>
+<area shape="rect" id="Node000027" href="$elf_8c.html#a739e4d9510584d6ab91a42d22e7940ce" title="Check the executable open as fd and read its segments." alt="" coords="229,255,303,280"/>
+<area shape="poly" id="edge8_Node000001_Node000027" title=" " alt="" coords="64,455,75,421,95,376,124,329,143,308,164,289,188,276,215,269,216,274,190,281,167,294,147,311,129,332,100,379,80,423,69,456"/>
+<area shape="rect" id="Node000013" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="453,456,539,481"/>
+<area shape="poly" id="edge27_Node000001_Node000013" title=" " alt="" coords="117,466,438,466,438,471,117,471"/>
+<area shape="rect" id="Node000060" href="$kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" title="Copy string with maximum length." alt="" coords="227,304,305,329"/>
+<area shape="poly" id="edge28_Node000001_Node000060" title=" " alt="" coords="68,454,105,402,132,372,164,346,188,334,212,325,214,330,190,339,167,351,136,376,109,406,72,457"/>
+<area shape="rect" id="Node000061" href="$src_2kernel_2process_2exec_8c.html#a9216515e4fc9c0f4b0746b9c19fb91cd" title=" " alt="" coords="205,605,327,631"/>
+<area shape="poly" id="edge29_Node000001_Node000061" title=" " alt="" coords="72,480,107,535,135,566,167,592,193,604,191,609,164,596,131,570,103,538,67,483"/>
+<area shape="rect" id="Node000064" href="$memory__layout_8h.html#a2837679e6355050b5061b8763d8d2b44" title="Start of the page that holds address." alt="" coords="429,407,563,432"/>
+<area shape="poly" id="edge32_Node000001_Node000064" title=" " alt="" coords="73,454,111,420,136,403,164,390,201,381,239,376,315,377,386,387,444,400,442,406,385,392,315,382,239,381,202,386,166,395,139,408,114,424,76,458"/>
+<area shape="rect" id="Node000065" href="$memory__layout_8h.html#a3b6c80ed79c14b80ae22afeeb578bc14" title="First page boundary from address on." alt="" coords="208,405,324,431"/>
+<area shape="poly" id="edge33_Node000001_Node000065" title=" " alt="" coords="113,453,200,431,202,437,114,458"/>
+<area shape="rect" id="Node000066" href="$pmm_8c.html#aea1ae03cdc1f55d48af371d7c69f24c3" title="Get free physical memory in bytes." alt="" coords="207,507,325,532"/>
+<area shape="poly" id="edge35_Node000001_Node000066" title=" " alt="" coords="114,479,202,501,200,506,113,484"/>
+<area shape="rect" id="Node000067" href="$src_2kernel_2process_2exec_8c.html#a9e41908e08e3c9848e406818a99a75c6" title="Give a vfork child its own memory, never the one of its parent." alt="" coords="179,655,353,680"/>
+<area shape="poly" id="edge36_Node000001_Node000067" title=" " alt="" coords="69,481,80,514,100,557,129,603,147,624,167,641,175,646,172,651,164,645,143,627,125,606,96,560,75,516,64,482"/>
+<area shape="rect" id="Node000070" href="$src_2kernel_2process_2exec_8c.html#adb64fdbcf55f33bfc37158fe2f04719c" title="Let go of the executable file of p." alt="" coords="189,121,343,147"/>
+<area shape="poly" id="edge39_Node000001_Node000070" title=" " alt="" coords="61,455,67,405,84,331,97,290,114,249,136,210,163,175,180,161,200,150,202,154,183,165,167,179,141,213,119,251,102,291,89,332,73,406,66,456"/>
+<area shape="rect" id="Node000071" href="$src_2kernel_2process_2exec_8c.html#a4a161b1460dab8c72e52d17bdb9d40b0" title="Copy strings to *text and their addresses to slot." alt="" coords="219,556,313,581"/>
+<area shape="poly" id="edge41_Node000001_Node000071" title=" " alt="" coords="78,479,116,511,166,542,206,556,204,561,164,547,113,515,74,484"/>
+<area shape="rect" id="Node000072" href="$vmm_8c.html#ade320027ce15064748033ecf56abe4f5" title="Free the user pages and tables but keep the address space, for execve()." alt="" coords="165,704,367,729"/>
+<area shape="poly" id="edge44_Node000001_Node000072" title=" " alt="" coords="67,481,76,522,94,579,123,640,143,667,167,691,173,695,170,700,164,695,139,670,119,642,89,581,71,524,62,482"/>
+<area shape="rect" id="Node000032" href="$vmm_8c.html#a6244b5d7fe137846a4daf0e46f73cac0" title="Map zeroed pages in the current address space." alt="" coords="179,753,353,779"/>
+<area shape="poly" id="edge53_Node000001_Node000032" title=" " alt="" coords="66,482,72,531,88,601,101,639,118,676,140,710,167,740,172,744,169,748,164,744,136,714,113,678,96,641,82,602,67,531,61,482"/>
+<area shape="rect" id="Node000003" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free memory." alt="" coords="855,56,911,81"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="548,107,625,91,743,77,841,69,842,74,743,82,626,97,549,112"/>
+<area shape="rect" id="Node000019" href="$vfs_8c.html#a4eaf7047f45f0f4c829b87360a781ba5" title=" " alt="" coords="625,5,775,31"/>
+<area shape="poly" id="edge5_Node000002_Node000019" title=" " alt="" coords="517,107,624,48,654,34,657,38,627,52,520,111"/>
+<area shape="rect" id="Node000004" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title=" " alt="" coords="992,31,1101,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="911,62,978,51,979,57,912,67"/>
+<area shape="rect" id="Node000014" href="$heap_8c.html#a1bd465302cbb1c97c4e1799f66c8d3fa" title="Free a block, merged with the free blocks around it." alt="" coords="1011,80,1082,105"/>
+<area shape="poly" id="edge4_Node000003_Node000014" title=" " alt="" coords="912,70,998,83,997,88,911,75"/>
+<area shape="poly" id="edge6_Node000019_Node000003" title=" " alt="" coords="748,28,843,55,841,60,746,33"/>
+<area shape="rect" id="Node000020" href="$vfs_8c.html#a717a1fb6f59873ee3957f52bbb945bc7" title="Decrement the refcount of OFT slot idx." alt="" coords="823,5,944,31"/>
+<area shape="poly" id="edge7_Node000019_Node000020" title=" " alt="" coords="775,15,809,15,809,21,775,21"/>
+<area shape="poly" id="edge9_Node000027_Node000002" title=" " alt="" coords="298,252,332,235,365,212,379,195,387,178,396,161,413,144,422,138,425,143,416,148,401,164,392,180,384,198,368,216,335,240,301,257"/>
+<area shape="rect" id="Node000028" href="$heap_8c.html#a4d46efddfad41d6c402283b85b3b15b6" title="Allocate zeroed memory." alt="" coords="462,357,530,383"/>
+<area shape="poly" id="edge10_Node000027_Node000028" title=" " alt="" coords="304,268,336,275,368,289,384,302,393,316,402,330,416,342,450,358,448,363,413,347,398,333,389,319,380,306,365,294,335,281,303,273"/>
+<area shape="rect" id="Node000046" href="$elf_8c.html#a23a660af4af146d3295d2c963d0a2d16" title=" " alt="" coords="441,257,551,283"/>
+<area shape="poly" id="edge13_Node000027_Node000046" title=" " alt="" coords="303,265,427,267,427,272,303,270"/>
+<area shape="rect" id="Node000053" href="$vfs_8c.html#a9d273b9614b62f2b28bd11e2b3907157" title="Retain a regular file independently of its process descriptor." alt="" coords="425,308,567,333"/>
+<area shape="poly" id="edge19_Node000027_Node000053" title=" " alt="" coords="304,273,428,302,427,307,303,278"/>
+<area shape="rect" id="Node000058" href="$vfs_8c.html#a729d881044fefaec6cda85498cca8bb6" title=" " alt="" coords="415,159,577,184"/>
+<area shape="poly" id="edge23_Node000027_Node000058" title=" " alt="" coords="289,252,345,223,414,193,434,186,436,191,416,198,347,228,292,257"/>
+<area shape="rect" id="Node000059" href="$vfs_8c.html#a5dc525c55ab5ab075f299ed3d4e6385f" title=" " alt="" coords="433,208,559,233"/>
+<area shape="poly" id="edge25_Node000027_Node000059" title=" " alt="" coords="303,257,419,234,420,239,304,263"/>
+<area shape="rect" id="Node000029" href="$heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" title="Allocate memory." alt="" coords="663,405,737,431"/>
+<area shape="poly" id="edge11_Node000028_Node000029" title=" " alt="" coords="531,375,650,404,649,409,530,380"/>
+<area shape="rect" id="Node000034" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero memory region." alt="" coords="671,517,729,543"/>
+<area shape="poly" id="edge12_Node000028_Node000034" title=" " alt="" coords="531,371,556,378,579,392,598,417,605,441,611,466,627,491,660,513,657,517,623,495,606,468,600,443,593,419,576,396,554,383,530,376"/>
+<area shape="poly" id="edge16_Node000046_Node000003" title=" " alt="" coords="549,255,576,242,590,231,599,219,609,206,624,193,664,173,698,165,732,157,773,141,817,115,854,88,857,92,820,119,776,146,734,162,699,170,666,178,627,198,613,210,604,222,594,234,579,247,552,260"/>
+<area shape="poly" id="edge17_Node000046_Node000029" title=" " alt="" coords="553,278,579,293,598,318,604,343,610,367,627,391,651,405,648,409,624,395,605,370,599,344,593,320,576,297,550,283"/>
+<area shape="rect" id="Node000047" href="$elf_8c.html#a0555cbcafc5cce1acd12d50a6e149f1c" title=" " alt="" coords="641,208,759,233"/>
+<area shape="poly" id="edge14_Node000046_Node000047" title=" " alt="" coords="549,255,633,234,634,239,550,260"/>
+<area shape="rect" id="Node000049" href="$elf_8c.html#a353ee81805afee43edefd63cb19aad59" title=" " alt="" coords="647,257,753,283"/>
+<area shape="poly" id="edge15_Node000046_Node000049" title=" " alt="" coords="552,267,634,267,634,273,552,273"/>
+<area shape="rect" id="Node000050" href="$elf_8c.html#aceec76d2493084c6b48842407737e699" title=" " alt="" coords="647,307,753,332"/>
+<area shape="poly" id="edge18_Node000046_Node000050" title=" " alt="" coords="550,280,634,301,633,306,549,285"/>
+<area shape="poly" id="edge21_Node000053_Node000029" title=" " alt="" coords="554,331,579,342,594,355,604,367,613,379,627,390,651,402,648,407,624,395,609,382,599,370,590,358,576,347,552,336"/>
+<area shape="rect" id="Node000054" href="$vfs_8c.html#afedf0b113f1d413c09f139d8012346f1" title="Translate a process fd number to its OFT index." alt="" coords="661,455,739,480"/>
+<area shape="poly" id="edge20_Node000053_Node000054" title=" " alt="" coords="560,331,579,343,591,355,598,368,604,393,610,418,616,430,627,441,649,454,646,459,624,445,612,433,605,420,599,394,593,370,586,358,576,347,558,336"/>
+<area shape="rect" id="Node000057" href="$vfs_8c.html#aa6ae139c297636a7f4ab9c9980b856e1" title="Increment the refcount of OFT slot idx." alt="" coords="645,356,755,381"/>
+<area shape="poly" id="edge22_Node000053_Node000057" title=" " alt="" coords="551,331,633,350,632,355,550,336"/>
+<area shape="rect" id="Node000052" href="$vfs_8c.html#a535fa5cdb651c9fb2a3e424002be78fe" title=" " alt="" coords="633,107,767,132"/>
+<area shape="poly" id="edge24_Node000058_Node000052" title=" " alt="" coords="546,156,636,133,637,138,547,161"/>
+<area shape="poly" id="edge26_Node000059_Node000052" title=" " alt="" coords="548,205,576,193,590,183,600,172,624,149,649,135,652,140,627,153,604,176,594,187,579,198,550,210"/>
+<area shape="rect" id="Node000062" href="$src_2kernel_2process_2exec_8c.html#aabc88ff8001b8e5b6f94226c45002ee5" title=" " alt="" coords="441,608,551,633"/>
+<area shape="poly" id="edge30_Node000061_Node000062" title=" " alt="" coords="327,616,427,617,427,623,327,621"/>
+<area shape="rect" id="Node000063" href="$kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" title="Get string length." alt="" coords="667,593,733,619"/>
+<area shape="poly" id="edge31_Node000062_Node000063" title=" " alt="" coords="551,614,653,607,653,612,551,619"/>
+<area shape="poly" id="edge34_Node000065_Node000064" title=" " alt="" coords="324,416,415,416,415,422,324,421"/>
+<area shape="rect" id="Node000068" href="$vmm_8c.html#ab55265f7043436d4b146780d748143dd" title="Switch to a different page table." alt="" coords="443,657,549,683"/>
+<area shape="poly" id="edge37_Node000067_Node000068" title=" " alt="" coords="354,666,430,667,430,672,354,671"/>
+<area shape="rect" id="Node000069" href="$cpu_8c.html#a3509e1de421fbf18b46fad5dc211d7d1" title="Set the current CR3 (PML4) value and flush the TLB." alt="" coords="644,657,756,683"/>
+<area shape="poly" id="edge38_Node000068_Node000069" title=" " alt="" coords="549,667,630,667,630,673,549,673"/>
+<area shape="poly" id="edge40_Node000070_Node000002" title=" " alt="" coords="343,127,411,124,411,129,343,133"/>
+<area shape="poly" id="edge42_Node000071_Node000013" title=" " alt="" coords="313,560,340,553,365,542,380,532,389,522,399,510,413,498,441,484,443,489,416,503,402,514,393,525,383,536,368,547,341,558,314,565"/>
+<area shape="poly" id="edge43_Node000071_Node000063" title=" " alt="" coords="314,570,653,599,653,605,313,575"/>
+<area shape="poly" id="edge51_Node000072_Node000034" title=" " alt="" coords="346,702,365,691,376,680,382,668,388,644,394,619,401,606,413,595,442,575,473,560,540,540,604,530,657,527,657,532,604,535,541,545,475,565,444,580,416,599,406,610,399,621,393,645,387,670,380,683,368,695,349,706"/>
+<area shape="poly" id="edge52_Node000072_Node000068" title=" " alt="" coords="329,701,429,681,430,686,330,707"/>
+<area shape="rect" id="Node000044" href="$vmm_8c.html#adc131f125c0a181f2a1c14417bf6ffeb" title=" " alt="" coords="649,715,751,740"/>
+<area shape="poly" id="edge45_Node000072_Node000044" title=" " alt="" coords="367,716,635,723,635,728,367,722"/>
+<area shape="rect" id="Node000073" href="$vmm_8c.html#ae377f67c943efd38426a9809c0f7db8c" title="Free what the user part of a table maps, but not the table." alt="" coords="452,783,540,808"/>
+<area shape="poly" id="edge46_Node000072_Node000073" title=" " alt="" coords="324,727,368,739,456,775,454,779,366,745,323,732"/>
+<area shape="poly" id="edge47_Node000073_Node000044" title=" " alt="" coords="534,780,647,742,649,747,536,785"/>
+<area shape="poly" id="edge48_Node000073_Node000073" title=" " alt="" coords="463,784,456,774,459,764,473,758,496,756,524,760,536,769,532,773,522,765,496,761,474,763,463,768,461,774,467,781"/>
+<area shape="rect" id="Node000074" href="$vmm_8c.html#a7a672bb6431d2f6b06969ec03fa97d7e" title=" " alt="" coords="653,776,747,801"/>
+<area shape="poly" id="edge49_Node000073_Node000074" title=" " alt="" coords="540,791,639,788,639,793,540,797"/>
+<area shape="rect" id="Node000075" href="$pmm_8c.html#a1748abf05ac6d0d75cca5c6152b9005e" title="Give up a page. It is free once its last owner gives it up." alt="" coords="655,825,745,851"/>
+<area shape="poly" id="edge50_Node000073_Node000075" title=" " alt="" coords="541,802,642,823,641,829,539,807"/>
+</map>

@@ -1,0 +1,45 @@
+<map id="proc_set_modes" name="proc_set_modes">
+<area shape="rect" id="Node000001" title="Turn modes on for the current process, or off. A mode stays on as long as a process that asked for it..." alt="" coords="5,375,133,400"/>
+<area shape="rect" id="Node000002" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after fb_console_yield; repaints the full cell grid." alt="" coords="197,251,345,276"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,373,120,330,149,306,180,285,194,278,196,283,183,290,152,310,124,334,83,376"/>
+<area shape="rect" id="Node000038" href="$api_8c.html#a460f3f181a121f95a380c7768036f825" title="Yield the framebuffer to a userspace process for raw pixel access (games, graphics demos)...." alt="" coords="205,300,336,325"/>
+<area shape="poly" id="edge14_Node000001_Node000038" title=" " alt="" coords="95,372,180,334,203,327,205,332,182,339,97,377"/>
+<area shape="rect" id="Node000039" href="$kbd__layout_8c.html#a00b1c813a1bcb350df46f9d55810696a" title="Turn on or off the \x00&lt;char&gt; sent when a character key goes up." alt="" coords="181,349,360,375"/>
+<area shape="poly" id="edge15_Node000001_Node000039" title=" " alt="" coords="133,377,167,372,168,378,134,382"/>
+<area shape="rect" id="Node000040" href="$mouse_8c.html#abf17473a267e0d4c04fe3d6e89835775" title="Enable or disable relative mode (cursor pinned to centre, raw deltas passed through)...." alt="" coords="195,399,346,424"/>
+<area shape="poly" id="edge16_Node000001_Node000040" title=" " alt="" coords="134,392,182,398,181,403,133,398"/>
+<area shape="rect" id="Node000043" href="$pit_8c.html#a1fa2544090eef3d62fc723f67b0b3c67" title="Change the tick rate, clamped to what the PIT can do." alt="" coords="201,448,340,473"/>
+<area shape="poly" id="edge19_Node000001_Node000043" title=" " alt="" coords="99,398,182,433,209,442,207,447,180,438,97,403"/>
+<area shape="rect" id="Node000045" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="221,497,320,523"/>
+<area shape="poly" id="edge21_Node000001_Node000045" title=" " alt="" coords="83,398,124,441,152,464,183,484,209,495,207,500,180,488,149,468,121,444,80,402"/>
+<area shape="rect" id="Node000003" href="$render_8c.html#ac707fe48c2b7c2a32b470c8ad4351f3d" title="Clear the pixels, and draw everything at the next render." alt="" coords="437,80,548,105"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="287,248,462,112,466,116,290,253"/>
+<area shape="rect" id="Node000010" href="$render_8c.html#a6765cdcebe5c8445969d5f76345df457" title="Draw what changed since the last call." alt="" coords="461,276,525,301"/>
+<area shape="poly" id="edge6_Node000002_Node000010" title=" " alt="" coords="345,269,447,281,446,286,345,274"/>
+<area shape="rect" id="Node000004" href="$fb__console_2mouse_8c.html#a55a0b83e9948eaeea27b58c3ca51a018" title="The pixels of the arrow were overwritten." alt="" coords="642,5,747,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="525,77,624,40,643,33,645,38,626,44,527,82"/>
+<area shape="rect" id="Node000005" href="$pixel_8c.html#ac70d955867a9b201dcb047d17e3712dd" title="Fill the screen, margins included, with the default background." alt="" coords="625,55,764,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="548,83,611,75,612,80,549,88"/>
+<area shape="rect" id="Node000009" href="$render_8c.html#ab4510e56340c082064c14195daaf2a48" title="Draw cells again at the next render: their pixels were overwritten. The limits are included and can b..." alt="" coords="645,104,744,129"/>
+<area shape="poly" id="edge5_Node000003_Node000009" title=" " alt="" coords="549,97,632,107,631,112,548,102"/>
+<area shape="rect" id="Node000011" href="$fb__console_2mouse_8c.html#a8c6f4c879881d4fbd252c1ebd0a13ad6" title="Before the cells are drawn: erase the arrow if the mouse moved." alt="" coords="643,153,746,179"/>
+<area shape="poly" id="edge7_Node000010_Node000011" title=" " alt="" coords="506,274,556,232,624,188,637,181,639,186,627,192,559,237,510,278"/>
+<area shape="rect" id="Node000017" href="$fb__console_2mouse_8c.html#ab44ff16aa1c874917d98572895188bc6" title="Whether the arrow is over a part of a cell." alt="" coords="640,203,749,228"/>
+<area shape="poly" id="edge8_Node000010_Node000017" title=" " alt="" coords="524,274,624,237,643,230,645,235,626,242,526,279"/>
+<area shape="rect" id="Node000018" href="$fb__console_2mouse_8c.html#a7f582fd109f65d70ec0f28b11bc48b24" title=" " alt="" coords="645,252,744,277"/>
+<area shape="poly" id="edge9_Node000010_Node000018" title=" " alt="" coords="524,282,631,269,632,275,525,288"/>
+<area shape="rect" id="Node000020" href="$src_2kernel_2drivers_2fb__console_2internal_8h.html#aa9821065fc7a59bd910ef78881617ecf" title="Cell of the screen. Negative rows are in the history. The cells of a row follow each other." alt="" coords="662,301,727,327"/>
+<area shape="poly" id="edge10_Node000010_Node000020" title=" " alt="" coords="525,290,648,306,648,311,524,295"/>
+<area shape="rect" id="Node000021" href="$cell_8c.html#a158607966570d6c2804a52b2c7881002" title="Draw a cell. Blink and reverse are for the caller." alt="" coords="653,351,737,376"/>
+<area shape="poly" id="edge11_Node000010_Node000021" title=" " alt="" coords="526,298,626,336,647,343,646,348,624,340,524,303"/>
+<area shape="rect" id="Node000036" href="$render_8c.html#ab481b963784cae5aeab67c68bda0e654" title=" " alt="" coords="651,400,739,425"/>
+<area shape="poly" id="edge12_Node000010_Node000036" title=" " alt="" coords="522,299,579,335,603,361,612,373,627,385,639,392,637,397,624,390,608,377,599,365,576,339,519,304"/>
+<area shape="rect" id="Node000037" href="$render_8c.html#aa48422935c3c8615c40ebfe828f574f2" title="What to draw for a cell: blink, reverse and caret are resolved." alt="" coords="647,449,742,475"/>
+<area shape="poly" id="edge13_Node000010_Node000037" title=" " alt="" coords="526,299,554,314,579,335,596,362,603,387,610,411,627,435,637,442,634,446,623,439,605,413,598,388,591,364,575,338,551,318,523,303"/>
+<area shape="rect" id="Node000041" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI)." alt="" coords="408,349,577,375"/>
+<area shape="poly" id="edge17_Node000040_Node000041" title=" " alt="" coords="328,396,421,375,422,380,329,401"/>
+<area shape="rect" id="Node000042" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI)." alt="" coords="409,399,576,424"/>
+<area shape="poly" id="edge18_Node000040_Node000042" title=" " alt="" coords="346,409,396,409,396,414,346,414"/>
+<area shape="rect" id="Node000044" href="$io_8h.html#a6932901bf7ae9a3e81166b99b36b6ecf" title="Write a byte to an I/O port." alt="" coords="467,448,518,473"/>
+<area shape="poly" id="edge20_Node000043_Node000044" title=" " alt="" coords="340,458,454,458,454,463,340,463"/>
+</map>

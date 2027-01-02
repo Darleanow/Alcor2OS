@@ -89,27 +89,24 @@ Public Attributes</h2></td></tr>
 <tr class="separator:ab62ced61f97457561cc57f8bc7b459aa"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a9d17e58f0e3e7c295af6fac202df2a2a" id="r_a9d17e58f0e3e7c295af6fac202df2a2a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfb__cell__t.html#a9d17e58f0e3e7c295af6fac202df2a2a">bg</a></td></tr>
 <tr class="separator:a9d17e58f0e3e7c295af6fac202df2a2a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0dc3a26bb115ecf81a8ddb23a9ea6ac6" id="r_a0dc3a26bb115ecf81a8ddb23a9ea6ac6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfb__cell__t.html#a0dc3a26bb115ecf81a8ddb23a9ea6ac6">attr</a></td></tr>
-<tr class="separator:a0dc3a26bb115ecf81a8ddb23a9ea6ac6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a28593680e75cc2c130c6230a09bc1ee2" id="r_a28593680e75cc2c130c6230a09bc1ee2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfb__cell__t.html#a28593680e75cc2c130c6230a09bc1ee2">dirty</a></td></tr>
-<tr class="separator:a28593680e75cc2c130c6230a09bc1ee2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7cfe577f52a2b5b241f0a7ceae6b9d75" id="r_a7cfe577f52a2b5b241f0a7ceae6b9d75"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfb__cell__t.html#a7cfe577f52a2b5b241f0a7ceae6b9d75">attr</a></td></tr>
+<tr class="separator:a7cfe577f52a2b5b241f0a7ceae6b9d75"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>One cell of the text grid. </p>
-<p>Kept compact so the kmalloc'd grid stays small at high rows*cols. The <code>dirty</code> bit is in-band so <a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#ae697d8dd44245a3287fe4df39c1873fb">flush_batch</a> can scan the row range without touching a separate bitmap. </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
-<a id="a0dc3a26bb115ecf81a8ddb23a9ea6ac6" name="a0dc3a26bb115ecf81a8ddb23a9ea6ac6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0dc3a26bb115ecf81a8ddb23a9ea6ac6">&#9670;&#160;</a></span>attr</h2>
+<a id="a7cfe577f52a2b5b241f0a7ceae6b9d75" name="a7cfe577f52a2b5b241f0a7ceae6b9d75"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7cfe577f52a2b5b241f0a7ceae6b9d75">&#9670;&#160;</a></span>attr</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a> fb_cell_t::attr</td>
+          <td class="memname"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> fb_cell_t::attr</td>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>SGR attribute bits (FB_ATTR_*). </p>
+<p>FB_ATTR_*. </p>
 
 </div>
 </div>
@@ -124,7 +121,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>RGB background. </p>
+<p>0xRRGGBB. </p>
 
 </div>
 </div>
@@ -139,22 +136,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>Unicode codepoint at this cell. </p>
-
-</div>
-</div>
-<a id="a28593680e75cc2c130c6230a09bc1ee2" name="a28593680e75cc2c130c6230a09bc1ee2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a28593680e75cc2c130c6230a09bc1ee2">&#9670;&#160;</a></span>dirty</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a> fb_cell_t::dirty</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>Batch-blit dirty flag: 1 = needs blit at <a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#ae697d8dd44245a3287fe4df39c1873fb">flush_batch</a>. </p>
+<p>Unicode codepoint. </p>
 
 </div>
 </div>
@@ -169,7 +151,7 @@ Public Attributes</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-<p>RGB foreground. </p>
+<p>0xRRGGBB. </p>
 
 </div>
 </div>

@@ -1,0 +1,21 @@
+<map id="vmm_is_user_writable" name="vmm_is_user_writable">
+<area shape="rect" id="Node000001" title="Whether user code can write to this page without a fault." alt="" coords="5,55,175,80"/>
+<area shape="rect" id="Node000002" href="$cpu_8c.html#ad54396d8de90b403e89f908d3ea11421" title="Get the current CR3 (PML4) value." alt="" coords="223,5,331,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="138,52,214,32,215,37,139,57"/>
+<area shape="rect" id="Node000003" href="$vmm_8c.html#a3c0f3faa10107d91645fcff63193906d" title=" " alt="" coords="233,55,320,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="175,65,219,65,219,70,175,70"/>
+<area shape="rect" id="Node000013" href="$parse_8c.html#a177eb65610a06b42cb44d65d5e245384" title=" " alt="" coords="239,104,315,129"/>
+<area shape="poly" id="edge6_Node000001_Node000013" title=" " alt="" coords="139,77,226,101,225,106,138,83"/>
+<area shape="rect" id="Node000004" href="$vmm_8c.html#afb3f6dcb9e6d9562a4a010600a2ebe8d" title="Entry of virt in the table of a level: 1 for its page, 2 for the table that holds this entry." alt="" coords="379,55,464,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="320,65,364,65,364,70,320,70"/>
+<area shape="rect" id="Node000005" href="$vmm_8c.html#a71690566f6b6c5db5018fc1c6d79af12" title=" " alt="" coords="512,5,655,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="463,52,526,32,528,37,464,57"/>
+<area shape="rect" id="Node000012" href="$vmm_8c.html#adc131f125c0a181f2a1c14417bf6ffeb" title=" " alt="" coords="532,55,635,80"/>
+<area shape="poly" id="edge5_Node000004_Node000012" title=" " alt="" coords="464,65,518,65,518,70,464,70"/>
+<area shape="rect" id="Node000014" href="$parse_8c.html#a5fc1143f080267b34b94296c09194fa3" title=" " alt="" coords="382,104,461,129"/>
+<area shape="poly" id="edge7_Node000013_Node000014" title=" " alt="" coords="315,114,368,114,368,119,315,119"/>
+<area shape="rect" id="Node000015" href="$lexer_8c.html#acc35150e220b1c44c5294bedf0f1c633" title=" " alt="" coords="548,104,619,129"/>
+<area shape="poly" id="edge8_Node000014_Node000015" title=" " alt="" coords="461,114,534,114,534,119,461,119"/>
+<area shape="rect" id="Node000016" href="$lexer_8c.html#aba2262a4dce26e64da8ffb2686e0277a" title="Text of an operator." alt="" coords="519,153,648,179"/>
+<area shape="poly" id="edge9_Node000014_Node000016" title=" " alt="" coords="462,126,528,147,527,152,460,131"/>
+</map>

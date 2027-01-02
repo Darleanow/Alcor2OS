@@ -5,7 +5,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=11"/>
 <meta name="generator" content="Doxygen 1.9.8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1"/>
-<title>Alcor2OS: user/include/vega/internal/host.h File Reference</title>
+<title>Alcor2OS: user/sdk/vega/include/vega/internal/host.h File Reference</title>
 <link href="tabs.css" rel="stylesheet" type="text/css"/>
 <script type="text/javascript" src="jquery.js"></script>
 <script type="text/javascript" src="dynsections.js"></script>
@@ -69,40 +69,68 @@ $(function() {
 
 <div id="nav-path" class="navpath">
   <ul>
-<li class="navelem"><a class="el" href="dir_111cd2f11cffd6d6d28d89ee0389ee9e.html">user</a></li><li class="navelem"><a class="el" href="dir_5880318873dbba54eaeafe8b295b00fd.html">include</a></li><li class="navelem"><a class="el" href="dir_78fdd7761d1018856c88f757f42e501f.html">vega</a></li><li class="navelem"><a class="el" href="dir_a2dfd97823fc5f51ca1bb28ddbc3fc93.html">internal</a></li>  </ul>
+<li class="navelem"><a class="el" href="dir_111cd2f11cffd6d6d28d89ee0389ee9e.html">user</a></li><li class="navelem"><a class="el" href="dir_553bc79b0279b1414f6ec8242130ec8b.html">sdk</a></li><li class="navelem"><a class="el" href="dir_c6fdad6cdf7b7eb9c80b6698a81c0efa.html">vega</a></li><li class="navelem"><a class="el" href="dir_aa364d9a9b38e729279990596a1b1512.html">include</a></li><li class="navelem"><a class="el" href="dir_17941d011b627f915e43bcded66c31e4.html">vega</a></li><li class="navelem"><a class="el" href="dir_eeacbb9e31a479032ba351585221aece.html">internal</a></li>  </ul>
 </div>
 </div><!-- top -->
 <div class="header">
   <div class="summary">
+<a href="#func-members">Functions</a> &#124;
 <a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">host.h File Reference</div></div>
 </div><!--header-->
 <div class="contents">
 
-<p>libvega-internal access to the registered host ops. Do not include from outside libvega — use &lt;<a class="el" href="host_8h.html" title="libvega embedding interface.">vega/host.h</a>&gt; + <a class="el" href="host_8h.html#af032a348a0968cfde27fd6601005274a" title="Register the host operations table. Must be called once before any vega_run() / vega_setvar() call....">vega_init()</a> instead.  
+<p>What the files of the runtime share.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="host_8h_source.html">vega/host.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for host.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="internal_2host_8h__incl.svg" width="202" height="198"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="internal_2host_8h__incl.svg" width="175" height="198"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="internal_2host_8h__dep__incl.svg" width="100%" height="393"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="internal_2host_8h__dep__incl.svg" width="555" height="124"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="internal_2host_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
+Functions</h2></td></tr>
+<tr class="memitem:af4e48bddeccd4ff562cf30c7889801ff" id="r_af4e48bddeccd4ff562cf30c7889801ff"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="internal_2host_8h.html#af4e48bddeccd4ff562cf30c7889801ff">__attribute__</a> ((<a class="el" href="lexer_8h.html#a9c85321f1352a7ad3f1e8516df084da3">format</a>(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">printf</a>, 1, 2))) <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> <a class="el" href="vega_8c.html#ada8342ebbc71e8d3ee8a04dc3f0bcbf9">vega_error</a>(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="lexer_8h.html#a9c85321f1352a7ad3f1e8516df084da3">format</a></td></tr>
+<tr class="memdesc:af4e48bddeccd4ff562cf30c7889801ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print "vega: ", the message and a newline on the error output.  <br /></td></tr>
+<tr class="separator:af4e48bddeccd4ff562cf30c7889801ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:aaf491bcbe87132c65ab987fefb75c969" id="r_aaf491bcbe87132c65ab987fefb75c969"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="internal_2host_8h.html#aaf491bcbe87132c65ab987fefb75c969">vega_host</a></td></tr>
+<tr class="memitem:aaf491bcbe87132c65ab987fefb75c969" id="r_aaf491bcbe87132c65ab987fefb75c969"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="internal_2host_8h.html#aaf491bcbe87132c65ab987fefb75c969">vega_host</a></td></tr>
 <tr class="separator:aaf491bcbe87132c65ab987fefb75c969"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>libvega-internal access to the registered host ops. Do not include from outside libvega — use &lt;<a class="el" href="host_8h.html" title="libvega embedding interface.">vega/host.h</a>&gt; + <a class="el" href="host_8h.html#af032a348a0968cfde27fd6601005274a" title="Register the host operations table. Must be called once before any vega_run() / vega_setvar() call....">vega_init()</a> instead. </p>
-</div><h2 class="groupheader">Variable Documentation</h2>
+<div class="textblock"><p>What the files of the runtime share. </p>
+</div><h2 class="groupheader">Function Documentation</h2>
+<a id="af4e48bddeccd4ff562cf30c7889801ff" name="af4e48bddeccd4ff562cf30c7889801ff"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af4e48bddeccd4ff562cf30c7889801ff">&#9670;&#160;</a></span>__attribute__()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="struct____attribute____.html">__attribute__</a> </td>
+          <td>(</td>
+          <td class="paramtype">(<a class="el" href="lexer_8h.html#a9c85321f1352a7ad3f1e8516df084da3">format</a>(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">printf</a>, 1, 2))&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td> const</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Print "vega: ", the message and a newline on the error output. </p>
+
+</div>
+</div>
+<h2 class="groupheader">Variable Documentation</h2>
 <a id="aaf491bcbe87132c65ab987fefb75c969" name="aaf491bcbe87132c65ab987fefb75c969"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#aaf491bcbe87132c65ab987fefb75c969">&#9670;&#160;</a></span>vega_host</h2>
 
@@ -113,7 +141,7 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a>* vega_host</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="host_8h.html#ae4286a2cbc703118f89bcfea778bd9f5">vega_host_ops_t</a>* vega_host</td>
         </tr>
       </table>
   </td>

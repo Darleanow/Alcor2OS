@@ -1,20 +1,23 @@
 <map id="src/kernel/drivers/fb_user.c" name="src/kernel/drivers/fb_user.c">
-<area shape="rect" id="Node000001" title="Framebuffer physical range + geometry for user mmap." alt="" coords="244,5,379,45"/>
-<area shape="rect" id="Node000002" href="$fb__user_8h.html" title="Export Limine framebuffer to user processes (shared scanout buffer)." alt="" coords="28,93,203,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="266,48,158,91,156,86,264,43"/>
-<area shape="rect" id="Node000009" href="$kstdlib_8h.html" title="Kernel micro standard library." alt="" coords="373,167,496,192"/>
-<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="343,43,372,65,398,92,416,122,429,152,424,154,412,125,394,95,368,69,340,47"/>
-<area shape="rect" id="Node000010" href="$pmm_8h.html" title="Physical memory manager (page allocator)." alt="" coords="240,93,383,119"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="314,46,314,79,309,79,309,46"/>
-<area shape="rect" id="Node000003" href="$alcor__fb_8h.html" title="Userspace API: Limine linear framebuffer info and mmap helpers." alt="" coords="24,167,154,192"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="114,120,101,155,96,153,109,118"/>
-<area shape="rect" id="Node000004" href="$types_8h.html" title="Common type definitions and macros." alt="" coords="181,240,296,265"/>
-<area shape="poly" id="edge6_Node000002_Node000004" title=" " alt="" coords="82,121,51,134,24,151,9,170,9,180,14,190,37,207,75,220,168,240,167,245,74,225,34,211,10,194,3,181,4,168,21,147,49,130,80,116"/>
-<area shape="rect" id="Node000008" href="$limine_8h.html" title="Limine bootloader protocol definitions." alt="" coords="179,167,298,192"/>
-<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="137,116,208,157,205,162,134,121"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="114,190,203,232,200,236,112,194"/>
-<area shape="poly" id="edge5_Node000008_Node000004" title=" " alt="" coords="241,192,241,226,236,226,236,192"/>
-<area shape="poly" id="edge8_Node000009_Node000004" title=" " alt="" coords="404,195,284,238,282,233,402,190"/>
-<area shape="poly" id="edge11_Node000010_Node000004" title=" " alt="" coords="317,119,321,153,319,173,313,193,296,217,274,235,270,231,292,213,308,191,314,172,315,153,312,119"/>
-<area shape="poly" id="edge10_Node000010_Node000008" title=" " alt="" coords="301,121,262,159,258,155,298,117"/>
+<area shape="rect" id="Node000001" title="Framebuffer physical range + geometry for user mmap." alt="" coords="343,5,478,45"/>
+<area shape="rect" id="Node000002" href="$fb__user_8h.html" title="Export Limine framebuffer to user processes (shared scanout buffer)." alt="" coords="86,93,261,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="355,48,222,92,220,87,353,43"/>
+<area shape="rect" id="Node000009" href="$kstdlib_8h.html" title="Kernel micro standard library." alt="" coords="405,167,528,192"/>
+<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="422,45,442,92,462,152,457,154,438,94,417,47"/>
+<area shape="rect" id="Node000010" href="$memory__layout_8h.html" title="Virtual memory layout constants for x86_64." alt="" coords="503,93,713,119"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="459,43,567,86,565,91,457,48"/>
+<area shape="rect" id="Node000011" href="$pmm_8h.html" title="Physical memory manager (page allocator)." alt="" coords="285,93,427,119"/>
+<area shape="poly" id="edge11_Node000001_Node000011" title=" " alt="" coords="400,47,374,84,370,80,395,44"/>
+<area shape="rect" id="Node000003" href="$alcor__fb_8h.html" title="Userspace API: Limine linear framebuffer info and mmap helpers." alt="" coords="5,167,136,192"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="158,121,100,161,97,156,155,116"/>
+<area shape="rect" id="Node000004" href="$types_8h.html" title="Common type definitions and macros." alt="" coords="261,240,376,265"/>
+<area shape="poly" id="edge6_Node000002_Node000004" title=" " alt="" coords="177,119,184,153,191,173,202,190,232,215,266,233,263,237,229,220,198,194,186,175,178,155,172,120"/>
+<area shape="rect" id="Node000008" href="$limine_8h.html" title="Limine bootloader protocol definitions." alt="" coords="211,167,330,192"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="191,117,245,156,242,160,187,121"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="111,189,266,234,265,239,110,195"/>
+<area shape="poly" id="edge5_Node000008_Node000004" title=" " alt="" coords="281,191,306,227,301,230,276,194"/>
+<area shape="poly" id="edge8_Node000009_Node000004" title=" " alt="" coords="444,194,356,236,354,232,442,190"/>
+<area shape="poly" id="edge10_Node000010_Node000004" title=" " alt="" coords="604,121,580,157,562,177,541,194,505,214,466,229,391,246,389,241,465,224,503,209,539,190,559,173,576,154,600,118"/>
+<area shape="poly" id="edge13_Node000011_Node000004" title=" " alt="" coords="358,119,354,153,345,193,332,228,327,226,340,191,348,152,352,119"/>
+<area shape="poly" id="edge12_Node000011_Node000008" title=" " alt="" coords="344,121,297,160,293,156,341,117"/>
 </map>

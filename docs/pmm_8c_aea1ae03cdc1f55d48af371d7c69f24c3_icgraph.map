@@ -1,7 +1,22 @@
 <map id="pmm_get_free" name="pmm_get_free">
-<area shape="rect" id="Node000001" title="Get free physical memory size." alt="" coords="247,5,364,31"/>
-<area shape="rect" id="Node000002" href="$src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" title="Initialize early boot subsystems." alt="" coords="116,5,199,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="233,21,199,21,199,15,233,15"/>
-<area shape="rect" id="Node000003" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Kernel main entry point." alt="" coords="5,5,68,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="102,21,68,21,68,15,102,15"/>
+<area shape="rect" id="Node000001" title="Get free physical memory in bytes." alt="" coords="643,56,760,81"/>
+<area shape="rect" id="Node000002" href="$src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" title="Start what the rest needs: the console and the memory." alt="" coords="134,5,217,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="641,55,594,46,488,33,382,26,217,21,217,15,382,21,488,28,595,41,642,50"/>
+<area shape="rect" id="Node000004" href="$src_2kernel_2process_2exec_8c.html#a63689961b7588a6cc8cc892cbee9c482" title="Replace the memory of the current process with a program." alt="" coords="453,56,565,81"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="629,71,566,71,566,66,629,66"/>
+<area shape="rect" id="Node000008" href="$vmm_8c.html#a1633dfff777ff1743128f347199177f0" title="Same as vmm_map_range_alloc(), but a page only takes memory at its first access, in vmm_handle_fault(..." alt="" coords="424,105,595,131"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="639,87,561,108,559,103,638,82"/>
+<area shape="rect" id="Node000003" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="5,31,68,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="121,31,69,40,68,35,120,25"/>
+<area shape="rect" id="Node000005" href="$src_2kernel_2process_2exec_8c.html#a1f9519ca3355a435d06b73e0fdd09c8e" title="Replace the program of the current process." alt="" coords="286,56,373,81"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="439,71,373,71,373,66,439,66"/>
+<area shape="rect" id="Node000006" href="$proc_8c.html#af48ef070397b1d4b5ec6de39f59295bd" title="Start the process 1." alt="" coords="116,55,235,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="272,71,235,71,235,65,272,66"/>
+<area shape="rect" id="Node000007" href="$sys__proc_8c.html#aff57529deb872615714a892dfa6ab7bb" title="Run the program at pathname in place of the current one." alt="" coords="127,104,224,129"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="276,88,218,106,216,101,274,83"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="102,57,68,51,69,46,103,52"/>
+<area shape="rect" id="Node000009" href="$sys__mm_8c.html#ac927dc84ca70eb1a401ce7e7e1e06b4e" title=" " alt="" coords="293,105,365,131"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="410,121,365,121,365,115,410,115"/>
+<area shape="rect" id="Node000010" href="$sys__mm_8c.html#acad864e33862a96e5affd8f9f1003117" title=" " alt="" coords="283,155,376,180"/>
+<area shape="poly" id="edge10_Node000008_Node000010" title=" " alt="" coords="450,137,377,157,375,152,449,132"/>
 </map>

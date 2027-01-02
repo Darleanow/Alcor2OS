@@ -2,7 +2,7 @@
 <area shape="rect" id="Node000001" title="Bring up ncurses and create the editor pad." alt="" coords="5,104,111,129"/>
 <area shape="rect" id="Node000002" href="$classfleed_1_1Ui.html#a97fd7f33da4779fbf1f3e4eb6c8e87fe" title="Clear the editor and return the shell cursor to the top left. Safe to call again after shutdown or a ..." alt="" coords="159,29,305,55"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="81,101,158,64,175,57,177,62,160,68,83,106"/>
-<area shape="rect" id="Node000005" href="$init_8c.html#a71e949c132a7ed0839bb9c6bb9edd096" title="Initialise the ncurses context and register the spazer palette." alt="" coords="196,79,268,104"/>
+<area shape="rect" id="Node000005" href="$init_8c.html#a71e949c132a7ed0839bb9c6bb9edd096" title="Set up the keyboard and the colours. Call initscr() before." alt="" coords="196,79,268,104"/>
 <area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="110,106,182,96,183,101,111,112"/>
 <area shape="rect" id="Node000006" href="$pad_8c.html#a30e5a0badb52612d47e41f5ac1df8616" title="Return the ncurses window used to draw into the pad." alt="" coords="172,128,292,153"/>
 <area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="111,121,159,128,158,133,110,127"/>
@@ -10,7 +10,7 @@
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="85,127,160,162,180,170,178,175,158,167,83,132"/>
 <area shape="rect" id="Node000003" href="$pad_8c.html#a6e58550189e315d0cf4442ea68ed8dd6" title="Destroy a pad and free its windows." alt="" coords="359,5,462,31"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="305,30,345,24,346,29,306,35"/>
-<area shape="rect" id="Node000004" href="$init_8c.html#a1c331a7a74ce09db39150a3f2eea1c82" title="Tear down the ncurses context." alt="" coords="353,55,468,80"/>
+<area shape="rect" id="Node000004" href="$init_8c.html#a1c331a7a74ce09db39150a3f2eea1c82" title="Forget spz_init(). The caller still calls endwin()." alt="" coords="353,55,468,80"/>
 <area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="306,50,340,55,339,60,305,55"/>
 <area shape="rect" id="Node000008" href="$init_8c.html#ab2c855c41cd9925f96a37561b412d234" title="Duplicate a NUL&#45;terminated string into a freshly malloc&#39;d buffer." alt="" coords="365,177,457,203"/>
 <area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="287,187,350,187,350,193,287,193"/>

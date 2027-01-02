@@ -1,0 +1,17 @@
+<map id="proc_group_session" name="proc_group_session">
+<area shape="rect" id="Node000001" title="Session of a process group, 0 if the group does not exist." alt="" coords="495,55,645,80"/>
+<area shape="rect" id="Node000002" href="$group_8c.html#acc800d1fbd7c9770b93b8e2b1185f3cc" title="setsid(2)." alt="" coords="307,5,447,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="506,54,427,33,428,28,507,49"/>
+<area shape="rect" id="Node000004" href="$group_8c.html#a2cd4af0483598d20a91af097ef269e31" title="setpgid(2): move a process or a child to the group pgid." alt="" coords="316,55,437,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="481,70,438,70,438,65,481,65"/>
+<area shape="rect" id="Node000006" href="$tty_8c.html#af54f388da8151497192acd32b2f68fb3" title="Give the terminal to a group of the session that owns it." alt="" coords="317,104,437,129"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="507,86,428,106,427,101,506,81"/>
+<area shape="rect" id="Node000003" href="$sys__proc_8c.html#a51bfedee2ddad63366051453fe3b104e" title=" " alt="" coords="164,5,255,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="293,21,255,21,255,15,293,15"/>
+<area shape="rect" id="Node000005" href="$sys__proc_8c.html#aaec607640deace3d1dea5ab922120ae6" title=" " alt="" coords="160,55,259,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="302,70,259,70,259,65,302,65"/>
+<area shape="rect" id="Node000007" href="$tty_8c.html#a6b20a1a99171210895e3f6d0090e9c7f" title="Settings and foreground group." alt="" coords="172,104,247,129"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="302,119,247,119,247,114,302,114"/>
+<area shape="rect" id="Node000008" href="$dev__nodes_8c.html#a475c713fe8b7cdbf2aff48af0a9e8669" title="ioctl on /dev/tty &#45; handles termios, winsize, keyboard layout, and fb_console controls." alt="" coords="5,104,112,129"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="158,119,112,119,112,114,158,114"/>
+</map>

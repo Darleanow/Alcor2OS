@@ -83,52 +83,55 @@ $(function() {
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
-<tr class="memitem:a8ad303c73da85eacd38e5309366d418f" id="r_a8ad303c73da85eacd38e5309366d418f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a8ad303c73da85eacd38e5309366d418f">open</a> )(void *fs_data, const char *path, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> flags)</td></tr>
+<tr class="memitem:a8ad303c73da85eacd38e5309366d418f" id="r_a8ad303c73da85eacd38e5309366d418f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a8ad303c73da85eacd38e5309366d418f">open</a> )(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *fs_data, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> flags)</td></tr>
 <tr class="memdesc:a8ad303c73da85eacd38e5309366d418f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open or create a file at <code>path</code> relative to the mount root.  <br /></td></tr>
 <tr class="separator:a8ad303c73da85eacd38e5309366d418f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac7d2af4d36bc8c80fd8a55086cb08f1b" id="r_ac7d2af4d36bc8c80fd8a55086cb08f1b"><td class="memItemLeft" align="right" valign="top">void(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#ac7d2af4d36bc8c80fd8a55086cb08f1b">close</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh)</td></tr>
+<tr class="memitem:ac7d2af4d36bc8c80fd8a55086cb08f1b" id="r_ac7d2af4d36bc8c80fd8a55086cb08f1b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#ac7d2af4d36bc8c80fd8a55086cb08f1b">close</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>)</td></tr>
 <tr class="memdesc:ac7d2af4d36bc8c80fd8a55086cb08f1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release resources held by <code>fh</code>. Must not block.  <br /></td></tr>
 <tr class="separator:ac7d2af4d36bc8c80fd8a55086cb08f1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab5acb2b200a73b7b475fc938c4fdf94c" id="r_ab5acb2b200a73b7b475fc938c4fdf94c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#ab5acb2b200a73b7b475fc938c4fdf94c">read</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh, void *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> count, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> offset)</td></tr>
+<tr class="memitem:ab53c0acd77237dbedce51b54196211c9" id="r_ab53c0acd77237dbedce51b54196211c9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#ab53c0acd77237dbedce51b54196211c9">create</a> )(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *fs_data, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td></tr>
+<tr class="memdesc:ab53c0acd77237dbedce51b54196211c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create an empty file. <code>NULL</code> for a read-only filesystem.  <br /></td></tr>
+<tr class="separator:ab53c0acd77237dbedce51b54196211c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ab5acb2b200a73b7b475fc938c4fdf94c" id="r_ab5acb2b200a73b7b475fc938c4fdf94c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#ab5acb2b200a73b7b475fc938c4fdf94c">read</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="ls_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> offset)</td></tr>
 <tr class="memdesc:ab5acb2b200a73b7b475fc938c4fdf94c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read up to <code>count</code> bytes from <code>fh</code> starting at <code>offset</code>.  <br /></td></tr>
 <tr class="separator:ab5acb2b200a73b7b475fc938c4fdf94c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a537101b86bd5c7c201d9c6aea839ce4b" id="r_a537101b86bd5c7c201d9c6aea839ce4b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a537101b86bd5c7c201d9c6aea839ce4b">write</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh, const void *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> count, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> offset)</td></tr>
+<tr class="memitem:a537101b86bd5c7c201d9c6aea839ce4b" id="r_a537101b86bd5c7c201d9c6aea839ce4b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a537101b86bd5c7c201d9c6aea839ce4b">write</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="ls_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> offset)</td></tr>
 <tr class="memdesc:a537101b86bd5c7c201d9c6aea839ce4b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write up to <code>count</code> bytes to <code>fh</code> starting at <code>offset</code>.  <br /></td></tr>
 <tr class="separator:a537101b86bd5c7c201d9c6aea839ce4b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a47a99dad666bca9f2b1ece5b38b8f3ba" id="r_a47a99dad666bca9f2b1ece5b38b8f3ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a47a99dad666bca9f2b1ece5b38b8f3ba">mkdir</a> )(void *fs_data, const char *path)</td></tr>
+<tr class="memitem:a47a99dad666bca9f2b1ece5b38b8f3ba" id="r_a47a99dad666bca9f2b1ece5b38b8f3ba"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a47a99dad666bca9f2b1ece5b38b8f3ba">mkdir</a> )(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *fs_data, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td></tr>
 <tr class="memdesc:a47a99dad666bca9f2b1ece5b38b8f3ba"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a directory at <code>path</code>.  <br /></td></tr>
 <tr class="separator:a47a99dad666bca9f2b1ece5b38b8f3ba"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9399c61bad82879501f3d227caec1876" id="r_a9399c61bad82879501f3d227caec1876"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a9399c61bad82879501f3d227caec1876">unlink</a> )(void *fs_data, const char *path)</td></tr>
+<tr class="memitem:a9399c61bad82879501f3d227caec1876" id="r_a9399c61bad82879501f3d227caec1876"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a9399c61bad82879501f3d227caec1876">unlink</a> )(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *fs_data, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td></tr>
 <tr class="memdesc:a9399c61bad82879501f3d227caec1876"><td class="mdescLeft">&#160;</td><td class="mdescRight">Delete the file at <code>path</code> (must not be a directory).  <br /></td></tr>
 <tr class="separator:a9399c61bad82879501f3d227caec1876"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a14e3c9b975bb00f2240a4301eccb65f9" id="r_a14e3c9b975bb00f2240a4301eccb65f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a14e3c9b975bb00f2240a4301eccb65f9">rmdir</a> )(void *fs_data, const char *path)</td></tr>
+<tr class="memitem:a14e3c9b975bb00f2240a4301eccb65f9" id="r_a14e3c9b975bb00f2240a4301eccb65f9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a14e3c9b975bb00f2240a4301eccb65f9">rmdir</a> )(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *fs_data, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td></tr>
 <tr class="memdesc:a14e3c9b975bb00f2240a4301eccb65f9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove the empty directory at <code>path</code>.  <br /></td></tr>
 <tr class="separator:a14e3c9b975bb00f2240a4301eccb65f9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8acbfe1aa786e228b9479ede5ea3eac3" id="r_a8acbfe1aa786e228b9479ede5ea3eac3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a8acbfe1aa786e228b9479ede5ea3eac3">stat</a> )(const void *fs_data, const char *path, <a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *st)</td></tr>
+<tr class="memitem:a8acbfe1aa786e228b9479ede5ea3eac3" id="r_a8acbfe1aa786e228b9479ede5ea3eac3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a8acbfe1aa786e228b9479ede5ea3eac3">stat</a> )(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *fs_data, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path, <a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">st</a>)</td></tr>
 <tr class="memdesc:a8acbfe1aa786e228b9479ede5ea3eac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stat the node at <code>path</code>.  <br /></td></tr>
 <tr class="separator:a8acbfe1aa786e228b9479ede5ea3eac3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2d5837dfe44e27b16bbe3d697e8f3a7a" id="r_a2d5837dfe44e27b16bbe3d697e8f3a7a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a2d5837dfe44e27b16bbe3d697e8f3a7a">fstat</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh, <a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *st)</td></tr>
+<tr class="memitem:a2d5837dfe44e27b16bbe3d697e8f3a7a" id="r_a2d5837dfe44e27b16bbe3d697e8f3a7a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a2d5837dfe44e27b16bbe3d697e8f3a7a">fstat</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>, <a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">st</a>)</td></tr>
 <tr class="memdesc:a2d5837dfe44e27b16bbe3d697e8f3a7a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stat an already-open handle.  <br /></td></tr>
 <tr class="separator:a2d5837dfe44e27b16bbe3d697e8f3a7a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab69a307edcdddef63240b2b539bdc5c5" id="r_ab69a307edcdddef63240b2b539bdc5c5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#ab69a307edcdddef63240b2b539bdc5c5">readdir</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> index, char *name, <a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *st)</td></tr>
+<tr class="memitem:ab69a307edcdddef63240b2b539bdc5c5" id="r_ab69a307edcdddef63240b2b539bdc5c5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#ab69a307edcdddef63240b2b539bdc5c5">readdir</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">index</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *name, <a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">st</a>)</td></tr>
 <tr class="memdesc:ab69a307edcdddef63240b2b539bdc5c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the directory entry at zero-based position <code>index</code>.  <br /></td></tr>
 <tr class="separator:ab69a307edcdddef63240b2b539bdc5c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac0310215dabe12e95919a61abb462938" id="r_ac0310215dabe12e95919a61abb462938"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#ac0310215dabe12e95919a61abb462938">truncate</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> length)</td></tr>
+<tr class="memitem:ac0310215dabe12e95919a61abb462938" id="r_ac0310215dabe12e95919a61abb462938"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#ac0310215dabe12e95919a61abb462938">truncate</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> length)</td></tr>
 <tr class="memdesc:ac0310215dabe12e95919a61abb462938"><td class="mdescLeft">&#160;</td><td class="mdescRight">Truncate <code>fh</code> to exactly <code>length</code> bytes.  <br /></td></tr>
 <tr class="separator:ac0310215dabe12e95919a61abb462938"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9ea452a99670ea1263e079c478b9aa96" id="r_a9ea452a99670ea1263e079c478b9aa96"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a9ea452a99670ea1263e079c478b9aa96">readlink</a> )(const void *fs_data, const char *path, char *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> cap)</td></tr>
+<tr class="memitem:a9ea452a99670ea1263e079c478b9aa96" id="r_a9ea452a99670ea1263e079c478b9aa96"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a9ea452a99670ea1263e079c478b9aa96">readlink</a> )(<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *fs_data, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> cap)</td></tr>
 <tr class="memdesc:a9ea452a99670ea1263e079c478b9aa96"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the target of the symbolic link at <code>path</code>.  <br /></td></tr>
 <tr class="separator:a9ea452a99670ea1263e079c478b9aa96"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5ac018b236e85c2c02a28028780ee6db" id="r_a5ac018b236e85c2c02a28028780ee6db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a5ac018b236e85c2c02a28028780ee6db">ioctl</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> request, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> arg)</td></tr>
+<tr class="memitem:a5ac018b236e85c2c02a28028780ee6db" id="r_a5ac018b236e85c2c02a28028780ee6db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#a5ac018b236e85c2c02a28028780ee6db">ioctl</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">request</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">arg</a>)</td></tr>
 <tr class="memdesc:a5ac018b236e85c2c02a28028780ee6db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Device control on an open handle.  <br /></td></tr>
 <tr class="separator:a5ac018b236e85c2c02a28028780ee6db"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac161427e251be56da556617929f25244" id="r_ac161427e251be56da556617929f25244"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#ac161427e251be56da556617929f25244">poll</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> events)</td></tr>
+<tr class="memitem:ac161427e251be56da556617929f25244" id="r_ac161427e251be56da556617929f25244"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structfs__ops__t.html#ac161427e251be56da556617929f25244">poll</a> )(<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> events)</td></tr>
 <tr class="memdesc:ac161427e251be56da556617929f25244"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report I/O readiness for <code>select</code> / <code>poll</code>.  <br /></td></tr>
 <tr class="separator:ac161427e251be56da556617929f25244"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Filesystem driver operations table. </p>
-<p>A filesystem driver fills this struct and registers a <a class="el" href="structfs__type__t.html" title="Filesystem type descriptor — registered once, instantiated per mount.">fs_type_t</a> that references it. Callbacks that are not supported may be left <code>NULL</code> ; the VFS checks before invoking them. </p>
+<p>A filesystem driver fills this struct and registers a <a class="el" href="structfs__type__t.html" title="Filesystem type descriptor - registered once, instantiated per mount.">fs_type_t</a> that references it. Callbacks that are not supported may be left <code>NULL</code> ; the VFS checks before invoking them. </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="ac7d2af4d36bc8c80fd8a55086cb08f1b" name="ac7d2af4d36bc8c80fd8a55086cb08f1b"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac7d2af4d36bc8c80fd8a55086cb08f1b">&#9670;&#160;</a></span>close</h2>
@@ -137,7 +140,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void(* fs_ops_t::close) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh)</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>(* fs_ops_t::close) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -152,6 +155,23 @@ Public Attributes</h2></td></tr>
 
 </div>
 </div>
+<a id="ab53c0acd77237dbedce51b54196211c9" name="ab53c0acd77237dbedce51b54196211c9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab53c0acd77237dbedce51b54196211c9">&#9670;&#160;</a></span>create</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::create) (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *fs_data, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Create an empty file. <code>NULL</code> for a read-only filesystem. </p>
+<dl class="section return"><dt>Returns</dt><dd>0, <code>-EEXIST</code>, or another negative <code>-errno</code>. </dd></dl>
+
+</div>
+</div>
 <a id="a2d5837dfe44e27b16bbe3d697e8f3a7a" name="a2d5837dfe44e27b16bbe3d697e8f3a7a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2d5837dfe44e27b16bbe3d697e8f3a7a">&#9670;&#160;</a></span>fstat</h2>
 
@@ -159,7 +179,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::fstat) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh, <a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *st)</td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::fstat) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>, <a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">st</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -176,13 +196,13 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::ioctl) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> request, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> arg)</td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::ioctl) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">request</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">arg</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Device control on an open handle. </p>
-<p>Filesystem drivers without device semantics may leave this <code>NULL</code> — the VFS reports <code>-ENOTTY</code> in that case. Used by ramfs to surface character- device callbacks (e.g. <code>/dev/mouse</code>).</p>
+<p>Filesystem drivers without device semantics may leave this <code>NULL</code> - the VFS reports <code>-ENOTTY</code> in that case. Used by ramfs to surface character- device callbacks (e.g. <code>/dev/mouse</code>).</p>
 <dl class="section return"><dt>Returns</dt><dd>0 (or driver-defined positive) on success, negative <code>-errno</code>. </dd></dl>
 
 </div>
@@ -194,7 +214,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::mkdir) (void *fs_data, const char *path)</td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::mkdir) (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *fs_data, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -211,7 +231,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a>(* fs_ops_t::open) (void *fs_data, const char *path, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> flags)</td>
+          <td class="memname"><a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a>(* fs_ops_t::open) (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *fs_data, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> flags)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -236,13 +256,13 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>(* fs_ops_t::poll) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> events)</td>
+          <td class="memname"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>(* fs_ops_t::poll) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> events)</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Report I/O readiness for <code>select</code> / <code>poll</code>. </p>
-<p>May be <code>NULL</code> — VFS treats an absent op as "always ready" (regular-file semantics).</p>
+<p>May be <code>NULL</code> - VFS treats an absent op as "always ready" (regular-file semantics).</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">fh</td><td>Open handle. </td></tr>
@@ -261,7 +281,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::read) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh, void *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> count, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> offset)</td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::read) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="ls_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> offset)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -278,7 +298,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::readdir) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> index, char *name, <a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *st)</td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::readdir) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">index</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *name, <a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">st</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -304,7 +324,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::readlink) (const void *fs_data, const char *path, char *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> cap)</td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::readlink) (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *fs_data, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> cap)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -329,7 +349,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::rmdir) (void *fs_data, const char *path)</td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::rmdir) (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *fs_data, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -346,7 +366,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::stat) (const void *fs_data, const char *path, <a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *st)</td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::stat) (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *fs_data, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path, <a class="el" href="structvfs__stat__t.html">vfs_stat_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">st</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -363,7 +383,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::truncate) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> length)</td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::truncate) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> length)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -380,7 +400,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::unlink) (void *fs_data, const char *path)</td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::unlink) (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *fs_data, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -397,7 +417,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::write) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> fh, const void *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> count, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> offset)</td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>(* fs_ops_t::write) (<a class="el" href="vfs_8h.html#a4db0eb255cb33073e3959b4bfd7d9618">fs_handle_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fh</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="ls_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> offset)</td>
         </tr>
       </table>
 </div><div class="memdoc">

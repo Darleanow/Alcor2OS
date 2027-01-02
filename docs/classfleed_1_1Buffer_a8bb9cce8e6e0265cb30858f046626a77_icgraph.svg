@@ -48,7 +48,7 @@
 <script type="application/ecmascript">
 var viewWidth = 598;
 var viewHeight = 187;
-var sectionId = 'dynsection-11';
+var sectionId = 'dynsection-12';
 </script>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
 <svg id="graph" class="graph">
@@ -66,7 +66,7 @@ var sectionId = 'dynsection-11';
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classfleed_1_1Buffer.html#a218b1fe9b9a7ce922eda2de5f74d08b0" target="_top" xlink:title="Move the cursor one byte right, wrapping to the next line.">
+<g id="a_Node000002"><a xlink:href="classfleed_1_1Buffer.html#a218b1fe9b9a7ce922eda2de5f74d08b0" target="_top" xlink:title="Move the cursor one character right, wrapping to the next line.">
 <polygon fill="white" stroke="#666666" points="422.5,-178.5 283.5,-178.5 283.5,-148.5 422.5,-148.5 422.5,-178.5"/>
 <text text-anchor="start" x="291.5" y="-166.5" font-family="Helvetica,sans-Serif" font-size="10.00">fleed::Buffer::cursorMove</text>
 <text text-anchor="middle" x="353" y="-155.5" font-family="Helvetica,sans-Serif" font-size="10.00">Right</text>

@@ -1,0 +1,24 @@
+<map id="pipe_close_end" name="pipe_close_end">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,128,128,153"/>
+<area shape="rect" id="Node000002" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free memory." alt="" coords="204,103,260,128"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,129,190,119,191,124,129,134"/>
+<area shape="rect" id="Node000018" href="$pipe_8c.html#a194e7e916e78900b67d4f73683313478" title=" " alt="" coords="176,152,288,177"/>
+<area shape="poly" id="edge8_Node000001_Node000018" title=" " alt="" coords="128,147,162,152,162,157,128,152"/>
+<area shape="rect" id="Node000003" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title=" " alt="" coords="338,29,447,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="259,100,350,58,353,63,261,105"/>
+<area shape="rect" id="Node000013" href="$heap_8c.html#a1bd465302cbb1c97c4e1799f66c8d3fa" title="Free a block, merged with the free blocks around it." alt="" coords="357,103,428,128"/>
+<area shape="poly" id="edge4_Node000002_Node000013" title=" " alt="" coords="260,113,344,113,344,118,260,118"/>
+<area shape="rect" id="Node000004" href="$console_8c.html#ac156aa97dae8b45e5aea8f6534d38946" title="Write a character: Latin&#45;1, or one of &#160;&#160;\r \t ." alt="" coords="497,5,625,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="447,32,483,26,484,32,448,37"/>
+<area shape="rect" id="Node000014" href="$heap_8c.html#a07b36dbb171d6229a777c82ff72d9a46" title="Add the block that follows block to it." alt="" coords="510,55,613,80"/>
+<area shape="poly" id="edge5_Node000013_Node000014" title=" " alt="" coords="428,103,502,81,504,86,429,108"/>
+<area shape="rect" id="Node000015" href="$heap_8c.html#a2fb5592af3b4b1516acf785d047aae1b" title=" " alt="" coords="522,104,601,129"/>
+<area shape="poly" id="edge6_Node000013_Node000015" title=" " alt="" coords="428,113,508,114,508,119,428,118"/>
+<area shape="rect" id="Node000017" href="$heap_8c.html#ae0d89055f99521cfc89f534f2e7c7e7c" title=" " alt="" coords="509,153,614,179"/>
+<area shape="poly" id="edge7_Node000013_Node000017" title=" " alt="" coords="429,123,506,147,504,152,428,128"/>
+<area shape="rect" id="Node000019" href="$sched_8c.html#af8f3f5035ec10e028284cbb3207f3dd1" title="Tell the waiting processes that a file became ready. Safe from IRQ." alt="" coords="336,152,449,177"/>
+<area shape="poly" id="edge9_Node000018_Node000019" title=" " alt="" coords="288,162,322,162,322,167,288,167"/>
+<area shape="rect" id="Node000020" href="$sched_8c.html#a26d1a4bc7237cf451b99db084047f695" title="Wake every process that sleeps on channel. Safe from IRQ." alt="" coords="508,203,615,228"/>
+<area shape="poly" id="edge11_Node000018_Node000020" title=" " alt="" coords="280,175,336,187,419,199,495,208,494,213,418,205,336,193,279,180"/>
+<area shape="poly" id="edge10_Node000019_Node000020" title=" " alt="" coords="437,175,506,196,504,201,435,180"/>
+</map>

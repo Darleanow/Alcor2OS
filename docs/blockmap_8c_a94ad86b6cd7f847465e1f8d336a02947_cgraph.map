@@ -1,27 +1,38 @@
 <map id="read_indirect_slot" name="read_indirect_slot">
-<area shape="rect" id="Node000001" title="Read slot slot_idx out of indirect block indirect_block." alt="" coords="5,153,144,179"/>
-<area shape="rect" id="Node000002" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free previously allocated memory." alt="" coords="224,55,280,80"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="97,151,214,85,217,89,100,156"/>
-<area shape="rect" id="Node000016" href="$heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" title="Allocate memory from kernel heap." alt="" coords="215,153,289,179"/>
-<area shape="poly" id="edge5_Node000001_Node000016" title=" " alt="" coords="144,163,201,163,201,169,144,169"/>
-<area shape="rect" id="Node000032" href="$super_8c.html#a0af99b5a1720e9044d8a83f3cbe66d97" title="Read one filesystem block (vol&#45;relative) into buf." alt="" coords="192,227,312,252"/>
-<area shape="poly" id="edge11_Node000001_Node000032" title=" " alt="" coords="107,176,209,219,207,224,105,181"/>
-<area shape="rect" id="Node000003" href="$heap_8c.html#a22e8b9bfac2a832aee6c31062daba8e7" title="Merge block with adjacent free blocks." alt="" coords="387,5,465,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="279,57,373,30,374,35,281,62"/>
-<area shape="rect" id="Node000004" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title="Write a null&#45;terminated string to the console." alt="" coords="371,55,481,80"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="280,65,358,65,358,70,280,70"/>
-<area shape="rect" id="Node000005" href="$console_8c.html#ac156aa97dae8b45e5aea8f6534d38946" title="Write a single character to the console." alt="" coords="546,55,674,80"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="481,65,532,65,532,70,481,70"/>
-<area shape="rect" id="Node000017" href="$heap_8c.html#a80a00553c707307fbe9a99e6bd049c93" title="Find first free block that fits requested size." alt="" coords="365,104,487,129"/>
-<area shape="poly" id="edge6_Node000016_Node000017" title=" " alt="" coords="289,153,367,131,368,136,290,158"/>
-<area shape="rect" id="Node000018" href="$heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c" title="Expand heap by allocating and mapping new physical pages." alt="" coords="371,153,481,179"/>
-<area shape="poly" id="edge7_Node000016_Node000018" title=" " alt="" coords="290,163,357,163,357,169,290,169"/>
-<area shape="rect" id="Node000031" href="$heap_8c.html#a15c68711db9e68012ef973207327d37e" title="Split block if remaining space is sufficient." alt="" coords="380,203,472,228"/>
-<area shape="poly" id="edge10_Node000016_Node000031" title=" " alt="" coords="290,174,368,196,367,201,289,179"/>
-<area shape="rect" id="Node000019" href="$pmm_8c.html#abbcb83f4f3be161d39d232b00050e6f6" title="Allocate multiple contiguous physical pages." alt="" coords="540,128,680,153"/>
-<area shape="poly" id="edge8_Node000018_Node000019" title=" " alt="" coords="480,156,526,150,526,155,481,161"/>
-<area shape="rect" id="Node000022" href="$vmm_8c.html#ae21b8be99797e7a1be0d7a5b328ef934" title="Map a virtual page to a physical page in the current address space." alt="" coords="564,177,656,203"/>
-<area shape="poly" id="edge9_Node000018_Node000022" title=" " alt="" coords="481,170,550,180,550,185,480,176"/>
-<area shape="rect" id="Node000033" href="$src_2fs_2ext2_2internal_8h.html#aa5bd870dfa18380a27b8bebacc06bea6" title="Read a sector run from a volume." alt="" coords="360,252,492,277"/>
-<area shape="poly" id="edge12_Node000032_Node000033" title=" " alt="" coords="313,245,347,250,346,256,312,251"/>
+<area shape="rect" id="Node000001" title="Read slot slot_idx out of indirect block indirect_block." alt="" coords="5,181,144,207"/>
+<area shape="rect" id="Node000002" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free memory." alt="" coords="224,55,280,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,179,221,86,224,90,96,183"/>
+<area shape="rect" id="Node000018" href="$heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" title="Allocate memory." alt="" coords="215,181,289,207"/>
+<area shape="poly" id="edge10_Node000001_Node000018" title=" " alt="" coords="144,191,201,191,201,197,144,197"/>
+<area shape="rect" id="Node000035" href="$super_8c.html#a0af99b5a1720e9044d8a83f3cbe66d97" title="Read one filesystem block (vol&#45;relative) into buf." alt="" coords="192,256,312,281"/>
+<area shape="poly" id="edge19_Node000001_Node000035" title=" " alt="" coords="107,204,210,248,208,253,105,209"/>
+<area shape="rect" id="Node000003" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title=" " alt="" coords="371,5,481,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="279,57,367,32,368,37,281,62"/>
+<area shape="rect" id="Node000013" href="$heap_8c.html#a1bd465302cbb1c97c4e1799f66c8d3fa" title="Free a block, merged with the free blocks around it." alt="" coords="391,55,461,80"/>
+<area shape="poly" id="edge4_Node000002_Node000013" title=" " alt="" coords="280,65,377,65,377,70,280,70"/>
+<area shape="rect" id="Node000004" href="$console_8c.html#ac156aa97dae8b45e5aea8f6534d38946" title="Write a character: Latin&#45;1, or one of &#160;&#160;\r \t ." alt="" coords="563,5,691,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="481,15,549,15,549,21,481,21"/>
+<area shape="rect" id="Node000014" href="$heap_8c.html#a07b36dbb171d6229a777c82ff72d9a46" title="Add the block that follows block to it." alt="" coords="576,55,679,80"/>
+<area shape="poly" id="edge5_Node000013_Node000014" title=" " alt="" coords="461,65,562,65,562,70,461,70"/>
+<area shape="rect" id="Node000015" href="$heap_8c.html#a2fb5592af3b4b1516acf785d047aae1b" title=" " alt="" coords="588,156,667,181"/>
+<area shape="poly" id="edge6_Node000013_Node000015" title=" " alt="" coords="445,78,487,108,541,140,576,153,574,158,539,144,484,113,442,82"/>
+<area shape="rect" id="Node000017" href="$heap_8c.html#ae0d89055f99521cfc89f534f2e7c7e7c" title=" " alt="" coords="575,105,680,131"/>
+<area shape="poly" id="edge8_Node000013_Node000017" title=" " alt="" coords="462,73,564,99,563,105,461,79"/>
+<area shape="rect" id="Node000016" href="$heap_8c.html#a444ce2ebe88bbb90fa5b2cd7dfbcb830" title=" " alt="" coords="763,156,849,181"/>
+<area shape="poly" id="edge7_Node000015_Node000016" title=" " alt="" coords="667,166,749,166,749,171,667,171"/>
+<area shape="poly" id="edge9_Node000017_Node000016" title=" " alt="" coords="674,128,750,150,748,155,672,133"/>
+<area shape="poly" id="edge16_Node000018_Node000017" title=" " alt="" coords="273,179,312,159,359,141,411,129,465,122,561,115,561,121,465,127,412,134,361,146,314,163,276,184"/>
+<area shape="rect" id="Node000019" href="$heap_8c.html#a80a00553c707307fbe9a99e6bd049c93" title=" " alt="" coords="567,255,688,280"/>
+<area shape="poly" id="edge11_Node000018_Node000019" title=" " alt="" coords="276,204,315,224,361,241,410,251,460,259,553,265,553,270,460,264,409,257,359,246,313,229,274,209"/>
+<area shape="rect" id="Node000020" href="$heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c" title="Add pages pages to the heap, as one free block." alt="" coords="371,205,481,231"/>
+<area shape="poly" id="edge13_Node000018_Node000020" title=" " alt="" coords="290,196,358,206,357,211,289,202"/>
+<area shape="rect" id="Node000034" href="$heap_8c.html#a15c68711db9e68012ef973207327d37e" title="Split block if remaining space is sufficient." alt="" coords="380,156,472,181"/>
+<area shape="poly" id="edge17_Node000018_Node000034" title=" " alt="" coords="289,186,366,175,367,180,290,191"/>
+<area shape="poly" id="edge12_Node000019_Node000016" title=" " alt="" coords="686,252,713,241,750,216,781,189,785,193,754,221,716,246,688,257"/>
+<area shape="poly" id="edge14_Node000020_Node000015" title=" " alt="" coords="478,203,574,179,575,184,479,208"/>
+<area shape="rect" id="Node000021" href="$vmm_8c.html#a6244b5d7fe137846a4daf0e46f73cac0" title="Map zeroed pages in the current address space." alt="" coords="540,205,715,231"/>
+<area shape="poly" id="edge15_Node000020_Node000021" title=" " alt="" coords="481,215,526,215,526,221,481,221"/>
+<area shape="poly" id="edge18_Node000034_Node000015" title=" " alt="" coords="472,166,574,166,574,171,472,171"/>
+<area shape="rect" id="Node000036" href="$src_2fs_2ext2_2internal_8h.html#aa5bd870dfa18380a27b8bebacc06bea6" title="Read a sector run from a volume." alt="" coords="360,307,492,332"/>
+<area shape="poly" id="edge20_Node000035_Node000036" title=" " alt="" coords="297,279,369,300,367,305,296,284"/>
 </map>

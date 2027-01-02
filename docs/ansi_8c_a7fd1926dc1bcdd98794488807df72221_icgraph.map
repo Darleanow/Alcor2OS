@@ -1,9 +1,11 @@
 <map id="feed_byte_charset" name="feed_byte_charset">
-<area shape="rect" id="Node000001" title="Handle one byte while the parser is waiting for a G0 charset designator after ESC(/)." alt="" coords="531,5,673,31"/>
-<area shape="rect" id="Node000002" href="$ansi_8c.html#aed57f05021fc0a714155c4f892ef5cee" title="Top&#45;level byte sink: drive the ESC/CSI state machine, fall through to UTF&#45;8 on plain bytes." alt="" coords="396,5,483,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="517,21,483,21,483,15,517,15"/>
-<area shape="rect" id="Node000003" href="$api_8c.html#af6749d9339bf3beb3f2a7d2dfbcf686d" title="Feed len bytes through the ANSI/UTF&#45;8 parser without flushing." alt="" coords="185,5,348,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="382,21,348,21,348,15,382,15"/>
-<area shape="rect" id="Node000004" href="$api_8c.html#aded4c255c4f1f8e44ae3f666ca54aae8" title="Convenience: begin + raw + end as one call." alt="" coords="5,5,137,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="172,21,138,21,138,15,172,15"/>
+<area shape="rect" id="Node000001" title="Byte after ESC ( or ESC ): 0 is DEC Special Graphics." alt="" coords="448,31,591,56"/>
+<area shape="rect" id="Node000002" href="$ansi_8c.html#aed57f05021fc0a714155c4f892ef5cee" title="Entry of the parser." alt="" coords="313,31,400,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="434,46,400,46,400,41,434,41"/>
+<area shape="rect" id="Node000003" href="$api_8c.html#aded4c255c4f1f8e44ae3f666ca54aae8" title="Print UTF&#45;8 text with ANSI escape sequences. Not for interrupts. The timer draws it,..." alt="" coords="133,31,265,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,46,266,46,266,41,300,41"/>
+<area shape="rect" id="Node000004" href="$tty_8c.html#aec830cc9037a35135d1735c37bebf34b" title=" " alt="" coords="19,5,72,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="119,33,72,25,73,20,120,28"/>
+<area shape="rect" id="Node000012" href="$dev__nodes_8c.html#ac66cd86cdad0d7d680fd6e9b90e9fa97" title="Write to /dev/tty &#45; delegates to fb_console." alt="" coords="5,55,85,80"/>
+<area shape="poly" id="edge4_Node000003_Node000012" title=" " alt="" coords="120,58,86,64,85,59,119,53"/>
 </map>

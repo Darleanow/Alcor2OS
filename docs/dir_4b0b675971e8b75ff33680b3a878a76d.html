@@ -85,13 +85,13 @@ Directory dependency graph for sys:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="files" name="files"></a>
 Files</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="elf_8c.html">elf.c</a></td></tr>
-<tr class="memdesc:elf_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">ELF64 executable loader: validation, PT_LOAD mapping, file or memory copy, user entry. <br /></td></tr>
+<tr class="memdesc:elf_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Reads the headers of ELF64 executables. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html">pipe.c</a></td></tr>
 <tr class="memdesc:pipe_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Anonymous pipes backed by a fixed-size ring buffer. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="signal_8c.html">signal.c</a></td></tr>
-<tr class="memdesc:signal_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">POSIX signal system calls and delivery mechanism. <br /></td></tr>
+<tr class="memdesc:signal_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Signals: the syscalls, and their delivery when a syscall returns. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sys__dispatch_8c.html">sys_dispatch.c</a></td></tr>
 <tr class="memdesc:sys__dispatch_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Numbered syscall lookup and dispatch. <br /></td></tr>
@@ -100,7 +100,7 @@ Files</h2></td></tr>
 <tr class="memdesc:sys__fb_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Syscalls: framebuffer info + mmap (userspace drawing / font stacks). <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sys__fs_8c.html">sys_fs.c</a></td></tr>
-<tr class="memdesc:sys__fs_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filesystem syscalls: open, close, stat, seek, rename, chdir, … <br /></td></tr>
+<tr class="memdesc:sys__fs_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Filesystem syscalls: open, close, stat, seek, rename, chdir, ... <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sys__io_8c.html">sys_io.c</a></td></tr>
 <tr class="memdesc:sys__io_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">I/O syscalls: read, readv, write, writev, lseek, ioctl, nanosleep, select, poll. <br /></td></tr>
@@ -113,6 +113,9 @@ Files</h2></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="sys__proc_8c.html">sys_proc.c</a></td></tr>
 <tr class="memdesc:sys__proc_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process syscalls: PID queries, fork, exec, wait, clone, identity. <br /></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:"><td class="memItemLeft" align="right" valign="top"><span class="icondoc"></span>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="user_8c.html">user.c</a></td></tr>
+<tr class="memdesc:user_8c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Checked access to the memory of the calling process. <br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 </div><!-- contents -->

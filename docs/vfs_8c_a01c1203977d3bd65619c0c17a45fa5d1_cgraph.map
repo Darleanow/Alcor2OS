@@ -1,29 +1,27 @@
 <map id="vfs_mkdir" name="vfs_mkdir">
-<area shape="rect" id="Node000001" title="Create a directory at path via the responsible driver." alt="" coords="5,132,92,157"/>
-<area shape="rect" id="Node000002" href="$vfs_8c.html#aa3642862a395542eb9bd7c999dcf795f" title="Find the mount whose target is the longest prefix of path." alt="" coords="153,56,275,81"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="76,130,172,85,174,90,78,134"/>
-<area shape="rect" id="Node000006" href="$vfs_8c.html#a51d7bce96d1618609b4420f3aa8146b7" title="Build an absolute, normalised path in out." alt="" coords="140,208,288,233"/>
-<area shape="poly" id="edge6_Node000001_Node000006" title=" " alt="" coords="78,155,174,200,172,205,76,160"/>
-<area shape="rect" id="Node000003" href="$kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" title="Get the length of a null&#45;terminated string." alt="" coords="551,81,618,107"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="276,70,537,88,537,93,276,75"/>
-<area shape="rect" id="Node000004" href="$vfs_8c.html#ac42cb3bc178697221980c90dfc9a1a1c" title="Return true if path begins with prefix as a path component." alt="" coords="336,5,493,31"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="265,53,350,31,351,37,266,58"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="449,28,494,48,547,73,545,78,492,52,447,33"/>
-<area shape="rect" id="Node000005" href="$kstdlib_8c.html#ab77d8981772dbf05f403fca1354eb314" title="Compare two strings up to n characters." alt="" coords="543,5,626,31"/>
-<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="494,15,530,15,530,21,494,21"/>
-<area shape="poly" id="edge9_Node000006_Node000003" title=" " alt="" coords="230,206,276,174,335,142,388,124,443,111,537,96,538,101,444,116,390,129,337,147,278,178,233,210"/>
-<area shape="rect" id="Node000007" href="$kstdlib_8c.html#a60bff60a47ea068c9e7014bc077d7d91" title="Bounded strcat (BSD strlcat semantics)." alt="" coords="379,157,450,183"/>
-<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="265,205,365,180,366,185,266,210"/>
-<area shape="rect" id="Node000008" href="$kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" title="Copy a string with a size limit." alt="" coords="545,257,624,283"/>
-<area shape="poly" id="edge10_Node000006_Node000008" title=" " alt="" coords="289,221,386,229,494,243,533,252,531,257,493,249,386,234,288,227"/>
-<area shape="rect" id="Node000009" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="363,259,466,284"/>
-<area shape="poly" id="edge11_Node000006_Node000009" title=" " alt="" coords="266,231,351,253,350,258,265,236"/>
-<area shape="rect" id="Node000010" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="365,308,464,333"/>
-<area shape="poly" id="edge12_Node000006_Node000010" title=" " alt="" coords="234,231,280,261,337,293,357,301,355,306,335,298,277,266,232,236"/>
-<area shape="rect" id="Node000011" href="$vfs_8c.html#a5d0202f169a3d00d5e2ecc92c208b621" title="Normalise an absolute path in&#45;place." alt="" coords="357,357,472,383"/>
-<area shape="poly" id="edge13_Node000006_Node000011" title=" " alt="" coords="226,232,270,286,302,317,337,344,348,350,346,354,335,348,298,321,266,289,222,235"/>
-<area shape="poly" id="edge8_Node000007_Node000003" title=" " alt="" coords="447,155,492,136,545,110,547,115,494,140,449,160"/>
-<area shape="poly" id="edge15_Node000011_Node000008" title=" " alt="" coords="466,355,492,344,529,318,560,291,563,295,532,322,495,348,468,360"/>
-<area shape="rect" id="Node000012" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory from src to dst." alt="" coords="541,357,628,383"/>
-<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="472,367,528,367,528,373,472,373"/>
+<area shape="rect" id="Node000001" title="Create a directory at path." alt="" coords="5,105,92,130"/>
+<area shape="rect" id="Node000002" href="$vfs_8c.html#acaac3e1d52b40eda4d50b349996b0686" title="Find the mount that holds path." alt="" coords="140,105,229,130"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,115,126,115,126,120,92,120"/>
+<area shape="rect" id="Node000003" href="$vfs_8c.html#aa3642862a395542eb9bd7c999dcf795f" title="Find the mount whose target is the longest prefix of path." alt="" coords="290,29,413,54"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="212,102,309,57,311,62,215,107"/>
+<area shape="rect" id="Node000007" href="$vfs_8c.html#a6d56c786d5d25eaf848022a887715497" title="Build an absolute, normalised path in out." alt="" coords="277,181,425,206"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="215,128,311,172,309,177,212,132"/>
+<area shape="rect" id="Node000004" href="$kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" title="Get string length." alt="" coords="685,54,751,79"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="393,26,442,15,502,6,567,4,631,13,663,26,691,43,688,48,661,31,630,18,567,9,502,11,443,20,395,31"/>
+<area shape="rect" id="Node000005" href="$vfs_8c.html#ac42cb3bc178697221980c90dfc9a1a1c" title="Return true if path begins with prefix as a path component." alt="" coords="473,29,631,54"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="413,39,459,39,459,44,413,44"/>
+<area shape="poly" id="edge5_Node000005_Node000004" title=" " alt="" coords="631,51,671,57,671,62,630,56"/>
+<area shape="poly" id="edge9_Node000007_Node000004" title=" " alt="" coords="367,178,413,146,472,115,524,97,577,84,670,69,671,74,578,89,526,102,474,120,416,151,370,183"/>
+<area shape="rect" id="Node000008" href="$kstdlib_8c.html#a60bff60a47ea068c9e7014bc077d7d91" title="Bounded strcat (BSD strlcat semantics)." alt="" coords="517,130,587,155"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="402,178,502,152,504,157,403,183"/>
+<area shape="rect" id="Node000009" href="$kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" title="Copy string with maximum length." alt="" coords="679,255,757,281"/>
+<area shape="poly" id="edge10_Node000007_Node000009" title=" " alt="" coords="426,189,525,195,579,203,632,216,662,229,689,245,687,250,660,234,630,221,578,208,524,200,426,194"/>
+<area shape="rect" id="Node000010" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="501,231,603,257"/>
+<area shape="poly" id="edge11_Node000007_Node000010" title=" " alt="" coords="403,203,489,225,487,230,402,209"/>
+<area shape="rect" id="Node000011" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="503,281,601,306"/>
+<area shape="poly" id="edge12_Node000007_Node000011" title=" " alt="" coords="372,204,417,234,474,265,494,274,492,278,472,270,415,239,369,208"/>
+<area shape="rect" id="Node000012" href="$vfs_8c.html#a5d0202f169a3d00d5e2ecc92c208b621" title="Normalise an absolute path in&#45;place." alt="" coords="495,330,609,355"/>
+<area shape="poly" id="edge13_Node000007_Node000012" title=" " alt="" coords="363,204,407,258,439,289,475,316,486,322,483,327,472,321,435,293,403,262,359,208"/>
+<area shape="poly" id="edge8_Node000008_Node000004" title=" " alt="" coords="585,127,630,108,680,83,682,88,632,113,587,132"/>
+<area shape="poly" id="edge14_Node000012_Node000009" title=" " alt="" coords="600,327,630,316,685,286,687,291,632,321,602,332"/>
 </map>

@@ -1,0 +1,15 @@
+<map id="sys_gettimeofday" name="sys_gettimeofday">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,55,144,80"/>
+<area shape="rect" id="Node000002" href="$pit_8c.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes." alt="" coords="225,5,314,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,52,211,30,212,35,126,57"/>
+<area shape="rect" id="Node000003" href="$rtc_8c.html#af03e942f3a1af078e48a4c1787d730dd" title="Date of the boot, in nanoseconds since 1970 (UTC)." alt="" coords="221,55,318,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="144,65,207,65,207,70,144,70"/>
+<area shape="rect" id="Node000004" href="$user_8c.html#a361f38522cfac5d166f37be7bcfa38b0" title="Whether size bytes at ptr can be read and written." alt="" coords="192,104,347,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="126,77,206,98,204,103,125,83"/>
+<area shape="rect" id="Node000005" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="395,104,513,129"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="347,114,381,114,381,119,347,119"/>
+<area shape="rect" id="Node000006" href="$user_8c.html#ae0792461d4ec7c9df9c52b6427655e79" title=" " alt="" coords="582,79,694,104"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="513,106,568,98,568,104,514,111"/>
+<area shape="rect" id="Node000072" href="$vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" title="Check if range is in user space." alt="" coords="561,128,715,153"/>
+<area shape="poly" id="edge6_Node000005_Node000072" title=" " alt="" coords="514,122,548,126,547,132,513,127"/>
+</map>

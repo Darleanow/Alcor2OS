@@ -82,13 +82,23 @@ $(document).ready(function() { init_codefold(0); });
 </div><!--header-->
 <div class="contents">
 <a href="klog_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span><span class="preprocessor">#ifndef ALCOR2_DRIVERS_KLOG_H</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="preprocessor">#define ALCOR2_DRIVERS_KLOG_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#ifndef ALCOR2_DRIVERS_KLOG_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#define ALCOR2_DRIVERS_KLOG_H</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;stdarg.h&gt;</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="klog_8h.html#aae72d1da53ff069b1226f2446d0ca896">   15</a></span><a class="code hl_struct" href="struct____attribute____.html">__attribute__</a>((<a class="code hl_variable" href="lexer_8h.html#a9c85321f1352a7ad3f1e8516df084da3">format</a>(printf, 1, 2))) void <a class="code hl_function" href="klog_8c.html#aea21daace6c756e7867a08fa2e9fc03a">klogf</a>(const <span class="keywordtype">char</span> *fmt, ...);</div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno">   16</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><span class="keywordtype">void</span>                                       <a class="code hl_function" href="klog_8h.html#ac18689946f40b3ad705591e979be1825">klog_putc</a>(<span class="keywordtype">char</span> c);</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00024" name="l00024"></a><span class="lineno">   24</span><span class="keywordtype">void</span> <a class="code hl_function" href="klog_8h.html#aea21daace6c756e7867a08fa2e9fc03a">klogf</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *fmt, ...);</div>
-<div class="line"><a id="l00025" name="l00025"></a><span class="lineno">   25</span> </div>
-<div class="line"><a id="l00026" name="l00026"></a><span class="lineno">   26</span><span class="preprocessor">#endif</span></div>
-<div class="ttc" id="aklog_8h_html_aea21daace6c756e7867a08fa2e9fc03a"><div class="ttname"><a href="klog_8h.html#aea21daace6c756e7867a08fa2e9fc03a">klogf</a></div><div class="ttdeci">void klogf(const char *fmt,...)</div><div class="ttdoc">Format a message to the kernel debug log (debugcon).</div><div class="ttdef"><b>Definition</b> klog.c:76</div></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><span class="keywordtype">void</span> <a class="code hl_function" href="klog_8h.html#aa37352c1a997e72274e16f9e965fb109">kvprintf</a>(<span class="keywordtype">void</span> (*put)(<span class="keywordtype">char</span> c), const <span class="keywordtype">char</span> *fmt, va_list args);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aklog_8c_html_aea21daace6c756e7867a08fa2e9fc03a"><div class="ttname"><a href="klog_8c.html#aea21daace6c756e7867a08fa2e9fc03a">klogf</a></div><div class="ttdeci">void klogf(const char *fmt,...)</div><div class="ttdef"><b>Definition</b> klog.c:78</div></div>
+<div class="ttc" id="aklog_8h_html_aa37352c1a997e72274e16f9e965fb109"><div class="ttname"><a href="klog_8h.html#aa37352c1a997e72274e16f9e965fb109">kvprintf</a></div><div class="ttdeci">void kvprintf(void(*put)(char c), const char *fmt, va_list args)</div><div class="ttdoc">Format a message, one character at a time. Knows s c d u x %% and the modifier l, without widths.</div><div class="ttdef"><b>Definition</b> klog.c:35</div></div>
+<div class="ttc" id="aklog_8h_html_ac18689946f40b3ad705591e979be1825"><div class="ttname"><a href="klog_8h.html#ac18689946f40b3ad705591e979be1825">klog_putc</a></div><div class="ttdeci">void klog_putc(char c)</div><div class="ttdef"><b>Definition</b> klog.c:12</div></div>
+<div class="ttc" id="alexer_8h_html_a9c85321f1352a7ad3f1e8516df084da3"><div class="ttname"><a href="lexer_8h.html#a9c85321f1352a7ad3f1e8516df084da3">format</a></div><div class="ttdeci">bool const char * format</div><div class="ttdef"><b>Definition</b> lexer.h:54</div></div>
+<div class="ttc" id="astruct____attribute_____html"><div class="ttname"><a href="struct____attribute____.html">__attribute__</a></div><div class="ttdoc">ELF64 file header.</div><div class="ttdef"><b>Definition</b> elf.h:80</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

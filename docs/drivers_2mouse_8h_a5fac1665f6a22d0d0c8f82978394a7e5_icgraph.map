@@ -1,11 +1,17 @@
 <map id="mouse_get_cursor" name="mouse_get_cursor">
-<area shape="rect" id="Node000001" title="Get the rendered cursor position (the centre in relative mode)." alt="" coords="553,31,695,56"/>
-<area shape="rect" id="Node000002" href="$fb__console_2mouse_8c.html#a261a735182368be5acb1566346962626" title="Paint or move the software mouse cursor. Early&#45;outs when the pointer has not moved since the last cal..." alt="" coords="343,5,505,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="539,35,505,31,506,26,540,30"/>
-<area shape="rect" id="Node000007" href="$mouse_8c.html#a6a9d99d1b6a76daa23c970a7bf45b6a1" title=" " alt="" coords="358,55,490,80"/>
-<area shape="poly" id="edge4_Node000001_Node000007" title=" " alt="" coords="540,56,491,62,490,57,539,51"/>
-<area shape="rect" id="Node000003" href="$api_8c.html#a43fb2ac849792070c6ad47b5b3c75087" title="PIT tick callback: advance blink phase and reposition the mouse cursor." alt="" coords="172,5,295,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="329,21,295,21,295,15,329,15"/>
-<area shape="rect" id="Node000004" href="$pit_8c.html#a1ec93c1a5802efe9e3925acb8ccb5f64" title=" " alt="" coords="5,5,124,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="158,21,124,21,124,15,158,15"/>
+<area shape="rect" id="Node000001" title="Get the rendered cursor position (the centre in relative mode)." alt="" coords="644,56,785,81"/>
+<area shape="rect" id="Node000002" href="$fb__console_2mouse_8c.html#a8c6f4c879881d4fbd252c1ebd0a13ad6" title="Before the cells are drawn: erase the arrow if the mouse moved." alt="" coords="313,5,416,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="646,56,596,46,500,33,416,25,416,19,501,28,596,41,647,50"/>
+<area shape="rect" id="Node000024" href="$fb__console_2mouse_8c.html#ab37c3208a32ff3861dfc4b084b5ae68f" title="Whether the arrow is not where the mouse is." alt="" coords="475,56,585,81"/>
+<area shape="poly" id="edge5_Node000001_Node000024" title=" " alt="" coords="630,71,585,71,585,66,630,66"/>
+<area shape="rect" id="Node000010" href="$mouse_8c.html#a0455689d52eba32138beecb02dfcce03" title=" " alt="" coords="464,105,596,131"/>
+<area shape="poly" id="edge8_Node000001_Node000010" title=" " alt="" coords="654,87,579,108,578,103,653,82"/>
+<area shape="rect" id="Node000003" href="$render_8c.html#a6765cdcebe5c8445969d5f76345df457" title="Draw what changed since the last call." alt="" coords="201,5,265,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,21,266,21,266,15,300,15"/>
+<area shape="rect" id="Node000004" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after fb_console_yield; repaints the full cell grid." alt="" coords="5,5,153,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="188,21,153,21,153,15,188,15"/>
+<area shape="rect" id="Node000020" href="$api_8c.html#a43fb2ac849792070c6ad47b5b3c75087" title="Draw what is late, blink, scroll and follow the mouse. Called by the timer interrupt." alt="" coords="18,55,141,80"/>
+<area shape="poly" id="edge4_Node000003_Node000020" title=" " alt="" coords="189,35,121,57,119,52,187,30"/>
+<area shape="poly" id="edge6_Node000024_Node000002" title=" " alt="" coords="474,54,406,33,408,28,475,49"/>
+<area shape="poly" id="edge7_Node000024_Node000020" title=" " alt="" coords="461,71,141,70,141,65,461,66"/>
 </map>

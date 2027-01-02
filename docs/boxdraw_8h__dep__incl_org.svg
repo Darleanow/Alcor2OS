@@ -38,10 +38,10 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="apps_2shell_2platform_2parse_8c.html" target="_top" xlink:title="Multi&#45;line statement accumulator: brace/quote/heredoc&#45;aware test for whether the buffer is a complete...">
+<g id="a_Node000003"><a xlink:href="prompt_8c.html" target="_top" xlink:title="Shell prompt rendering: decorative header (cwd) and one&#45;line input prompt with rounded box&#45;drawing ac...">
 <polygon fill="white" stroke="#666666" points="279.5,-162 144.5,-162 144.5,-132 279.5,-132 279.5,-162"/>
 <text text-anchor="start" x="152.5" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00">user/apps/shell/platform</text>
-<text text-anchor="middle" x="212" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">/parse.c</text>
+<text text-anchor="middle" x="212" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">/prompt.c</text>
 </a>
 </g>
 </g>
@@ -57,10 +57,10 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="prompt_8c.html" target="_top" xlink:title="Shell prompt rendering: decorative header (cwd) and one&#45;line input prompt with rounded box&#45;drawing ac...">
+<g id="a_Node000004"><a xlink:href="statement_8c.html" target="_top" xlink:title="Reads lines until they are a complete vega statement.">
 <polygon fill="white" stroke="#666666" points="432.5,-162 297.5,-162 297.5,-132 432.5,-132 432.5,-162"/>
 <text text-anchor="start" x="305.5" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00">user/apps/shell/platform</text>
-<text text-anchor="middle" x="365" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">/prompt.c</text>
+<text text-anchor="middle" x="365" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">/statement.c</text>
 </a>
 </g>
 </g>
@@ -76,7 +76,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="palette_8h.html" target="_top" xlink:title="Spazer palette — re&#45;exports theme.h and boxdraw.h.">
+<g id="a_Node000005"><a xlink:href="palette_8h.html" target="_top" xlink:title="Spazer palette &#45; re&#45;exports theme.h and boxdraw.h.">
 <polygon fill="white" stroke="#666666" points="561.5,-162 450.5,-162 450.5,-132 561.5,-132 561.5,-162"/>
 <text text-anchor="start" x="458.5" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00">user/include/spazer</text>
 <text text-anchor="middle" x="506" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">/palette.h</text>
@@ -133,7 +133,7 @@
 <!-- Node14 -->
 <g id="Node000014" class="node">
 <title>Node14</title>
-<g id="a_Node000014"><a xlink:href="user_2lib_2spazer_2internal_8h.html" target="_top" xlink:title="Translation&#45;unit&#45;local helpers shared between spazer modules.">
+<g id="a_Node000014"><a xlink:href="user_2lib_2spazer_2internal_8h.html" target="_top" xlink:title="Shared by the files of spazer, not public.">
 <polygon fill="#fff0f0" stroke="red" points="650.5,-24.5 513.5,-24.5 513.5,-5.5 650.5,-5.5 650.5,-24.5"/>
 <text text-anchor="middle" x="582" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">user/lib/spazer/internal.h</text>
 </a>

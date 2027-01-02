@@ -1,0 +1,51 @@
+<map id="kvprintf" name="kvprintf">
+<area shape="rect" id="Node000001" title="Format a message, one character at a time. Knows s c d u x %% and the modifier l, without widths." alt="" coords="695,405,768,431"/>
+<area shape="rect" id="Node000002" href="$console_8c.html#a47df046791fa999ff0b4c7bd98345708" title=" " alt="" coords="532,280,647,305"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="704,398,603,307,607,303,707,394"/>
+<area shape="rect" id="Node000028" href="$klog_8c.html#aea21daace6c756e7867a08fa2e9fc03a" title=" " alt="" coords="562,429,617,455"/>
+<area shape="poly" id="edge27_Node000001_Node000028" title=" " alt="" coords="681,429,617,440,616,435,680,424"/>
+<area shape="rect" id="Node000003" href="$ata_8c.html#a687db33b35dda1041206085d69c0e4dc" title="Initialize ATA subsystem and detect drives." alt="" coords="377,5,448,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="582,266,572,219,553,159,524,97,505,69,482,44,466,33,447,26,449,21,468,28,486,40,509,66,529,95,558,157,577,218,587,265"/>
+<area shape="rect" id="Node000005" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="24,305,87,331"/>
+<area shape="poly" id="edge16_Node000002_Node000005" title=" " alt="" coords="576,268,563,238,543,203,516,171,483,146,446,132,415,132,342,146,243,157,202,169,155,195,124,221,98,252,65,306,61,304,94,249,120,217,152,190,200,164,242,152,341,141,415,127,447,127,485,141,520,167,547,200,568,235,581,266"/>
+<area shape="rect" id="Node000006" href="$dev__nodes_8c.html#ae65ed532860c590d0e567ec0487fee0a" title="Create null, zero, tty and fb. To call once /dev is mounted." alt="" coords="353,55,473,80"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="577,267,564,231,544,187,516,141,482,101,452,82,455,78,486,97,521,138,548,184,569,229,582,265"/>
+<area shape="rect" id="Node000007" href="$idt_8c.html#a8a93c29846db4e5a2697c572d1e6bd7a" title=" " alt="" coords="341,156,484,181"/>
+<area shape="poly" id="edge7_Node000002_Node000007" title=" " alt="" coords="567,271,530,232,483,195,459,184,462,179,485,190,534,228,571,267"/>
+<area shape="rect" id="Node000008" href="$super_8c.html#aa3b33fc4657b2e71defc951eeb6f2ada" title="Mount an ext2 volume." alt="" coords="363,205,463,231"/>
+<area shape="poly" id="edge8_Node000002_Node000008" title=" " alt="" coords="551,276,483,244,453,233,455,228,485,240,553,271"/>
+<area shape="rect" id="Node000010" href="$heap_8c.html#a7e7a6625a49b6a560a47ae7575575264" title="Initialize the kernel heap." alt="" coords="371,255,454,280"/>
+<area shape="poly" id="edge10_Node000002_Node000010" title=" " alt="" coords="518,285,454,276,455,271,519,280"/>
+<area shape="rect" id="Node000011" href="$src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" title="Start what the rest needs: the console and the memory." alt="" coords="182,305,265,331"/>
+<area shape="poly" id="edge13_Node000002_Node000011" title=" " alt="" coords="518,300,265,318,265,313,518,295"/>
+<area shape="rect" id="Node000012" href="$src_2kernel_2main_8c.html#a15b14deb7be56d4cb2b1a2b90298bccc" title="Put the programs that Limine loaded from /boot/bin on /init." alt="" coords="167,355,279,380"/>
+<area shape="poly" id="edge14_Node000002_Node000012" title=" " alt="" coords="574,318,537,360,513,380,485,395,455,404,424,409,361,407,303,396,257,383,258,377,304,391,361,402,423,403,454,399,483,390,510,376,534,356,570,315"/>
+<area shape="rect" id="Node000013" href="$mouse_8c.html#aaa387243b8a8817be409b44abf308ac3" title="Initialise the broker: clear the ring and the cursor." alt="" coords="365,457,460,483"/>
+<area shape="poly" id="edge17_Node000002_Node000013" title=" " alt="" coords="578,319,541,378,515,411,486,440,453,460,450,455,482,436,511,407,537,375,573,316"/>
+<area shape="rect" id="Node000015" href="$src_2kernel_2main_8c.html#a45fb8b4cde988b83b15fe5713a6ecdca" title="Print boot banner." alt="" coords="361,356,465,381"/>
+<area shape="poly" id="edge20_Node000002_Node000015" title=" " alt="" coords="547,313,444,358,442,353,545,308"/>
+<area shape="rect" id="Node000016" href="$block__cache_8c.html#a0634a9148c3504f5871b0d78df2b7a9a" title="Write one run of dirty blocks." alt="" coords="371,507,454,532"/>
+<area shape="poly" id="edge22_Node000002_Node000016" title=" " alt="" coords="579,319,529,422,503,470,486,496,455,513,453,508,482,492,499,467,524,419,574,317"/>
+<area shape="rect" id="Node000004" href="$src_2kernel_2main_8c.html#a5e52bd125ec22329ebd5250747daf2cc" title=" " alt="" coords="174,55,273,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="365,33,273,57,272,52,363,28"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="172,89,155,101,134,126,116,154,89,212,71,267,62,305,57,304,66,265,84,210,112,151,130,123,151,97,169,84"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="339,70,273,70,273,65,339,65"/>
+<area shape="rect" id="Node000009" href="$ops_8c.html#a7d42ab75249625e6a128b68687bc01c5" title="fs_type_t.mount shim &#45; opens the default device." alt="" coords="158,205,289,231"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="349,221,289,221,289,215,349,215"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="359,284,266,310,265,304,358,279"/>
+<area shape="poly" id="edge12_Node000011_Node000005" title=" " alt="" coords="168,321,87,321,87,315,168,315"/>
+<area shape="poly" id="edge15_Node000012_Node000005" title=" " alt="" coords="166,353,86,330,88,325,167,348"/>
+<area shape="rect" id="Node000014" href="$src_2kernel_2main_8c.html#a4f5b111cee41d984dcf4ae5c45789e2d" title=" " alt="" coords="182,405,265,431"/>
+<area shape="poly" id="edge18_Node000013_Node000014" title=" " alt="" coords="352,456,264,432,266,427,353,451"/>
+<area shape="poly" id="edge19_Node000014_Node000005" title=" " alt="" coords="170,403,152,394,105,363,69,333,73,329,109,358,155,389,172,398"/>
+<area shape="poly" id="edge21_Node000015_Node000011" title=" " alt="" coords="350,355,264,331,265,326,352,350"/>
+<area shape="rect" id="Node000017" href="$block__cache_8c.html#a9085a92d8fe41384884f4b97b666fd55" title="Write everything to the disk." alt="" coords="153,456,293,481"/>
+<area shape="poly" id="edge23_Node000016_Node000017" title=" " alt="" coords="358,508,271,484,272,479,359,502"/>
+<area shape="rect" id="Node000021" href="$block__cache_8c.html#ae474aa5d05b86ec0403aadc7bf8d52a6" title=" " alt="" coords="5,532,105,557"/>
+<area shape="poly" id="edge24_Node000016_Node000021" title=" " alt="" coords="358,526,106,544,105,539,357,521"/>
+<area shape="rect" id="Node000024" href="$block__cache_8c.html#a63202c75260ee3de6ee0e8fddea34b74" title="Find or add a block. A new one has any content. NULL on error." alt="" coords="181,557,266,583"/>
+<area shape="poly" id="edge25_Node000016_Node000024" title=" " alt="" coords="359,536,267,561,266,556,357,531"/>
+<area shape="poly" id="edge26_Node000024_Node000021" title=" " alt="" coords="167,564,105,555,106,550,167,559"/>
+<area shape="rect" id="Node000029" href="$sys__dispatch_8c.html#a95f2b068e142b45d49e5ee46268e9c95" title="Syscall dispatcher (called from ASM entry)." alt="" coords="348,556,477,581"/>
+<area shape="poly" id="edge28_Node000028_Node000029" title=" " alt="" coords="571,468,534,507,485,546,459,558,457,553,483,541,530,503,567,464"/>
+</map>

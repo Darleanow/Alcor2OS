@@ -1,0 +1,15 @@
+<map id="mouse_ps2_irq" name="mouse_ps2_irq">
+<area shape="rect" id="Node000001" title="IRQ 12 handler: accumulate one mouse packet byte, post on completion." alt="" coords="5,31,125,56"/>
+<area shape="rect" id="Node000002" href="$io_8h.html#a72469337290ae306e228d538970aef1d" title="Read a byte from an I/O port." alt="" coords="225,5,267,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="125,32,211,20,212,25,126,38"/>
+<area shape="rect" id="Node000003" href="$mouse_8c.html#a7549de64e1ca943611685af5f4907fd9" title="Post one movement/button report into the broker." alt="" coords="173,55,319,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="126,49,160,53,159,58,125,54"/>
+<area shape="rect" id="Node000004" href="$sched_8c.html#af8f3f5035ec10e028284cbb3207f3dd1" title="Tell the waiting processes that a file became ready. Safe from IRQ." alt="" coords="367,29,480,55"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="318,54,353,49,353,55,319,60"/>
+<area shape="rect" id="Node000006" href="$mouse_8c.html#a891abdb34285e0a8f405c83e3f2857ff" title=" " alt="" coords="386,79,461,104"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="319,75,373,82,372,87,319,80"/>
+<area shape="rect" id="Node000005" href="$sched_8c.html#a26d1a4bc7237cf451b99db084047f695" title="Wake every process that sleeps on channel. Safe from IRQ." alt="" coords="528,29,635,55"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="480,39,514,39,514,45,480,45"/>
+<area shape="rect" id="Node000007" href="$mouse_8c.html#afed7e7efe587c54d7af20d4235fc93cf" title=" " alt="" coords="536,79,627,104"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="461,89,522,89,522,94,461,94"/>
+</map>

@@ -1,10 +1,14 @@
 <map id="vfs_oft_release" name="vfs_oft_release">
-<area shape="rect" id="Node000001" title="Decrement the OFT refcount for slot idx." alt="" coords="5,31,127,56"/>
-<area shape="rect" id="Node000002" href="$pipe_8c.html#a7d66e396964519ed6952f9c60577644f" title="Release the read end of a pipe." alt="" coords="176,5,301,31"/>
+<area shape="rect" id="Node000001" title="Decrement the refcount of OFT slot idx." alt="" coords="5,31,127,56"/>
+<area shape="rect" id="Node000002" href="$pipe_8c.html#a91679a09e4a3fe0a9bc4eb5d3c1f9c24" title="Release the read end of a pipe." alt="" coords="176,5,301,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,32,162,27,163,32,127,37"/>
-<area shape="rect" id="Node000004" href="$pipe_8c.html#ac2e75fc6920fc0eca44b783714aa1544" title="Release the write end of a pipe." alt="" coords="175,55,303,80"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="127,49,161,54,161,59,126,54"/>
-<area shape="rect" id="Node000003" href="$proc_8c.html#ac88ca3415dfbf7f7ceac9528d43b4951" title="Wake p if it is blocked (set state to READY). Safe from IRQ." alt="" coords="351,31,441,56"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="302,25,338,31,337,37,301,31"/>
-<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="302,55,337,50,337,55,303,60"/>
+<area shape="rect" id="Node000023" href="$pipe_8c.html#a8f9deba8f5510c36623e8c756c5517f5" title="Release the write end of a pipe." alt="" coords="175,55,303,80"/>
+<area shape="poly" id="edge5_Node000001_Node000023" title=" " alt="" coords="127,49,161,54,161,59,126,54"/>
+<area shape="rect" id="Node000003" href="$pipe_8c.html#a3f713f3b75c2019088bf3d961dfba35b" title=" " alt="" coords="351,31,473,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="302,25,337,30,336,35,301,30"/>
+<area shape="rect" id="Node000004" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free memory." alt="" coords="549,5,605,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="473,31,535,22,536,27,474,37"/>
+<area shape="rect" id="Node000020" href="$pipe_8c.html#a194e7e916e78900b67d4f73683313478" title=" " alt="" coords="521,55,633,80"/>
+<area shape="poly" id="edge4_Node000003_Node000020" title=" " alt="" coords="474,50,508,55,507,60,473,55"/>
+<area shape="poly" id="edge6_Node000023_Node000003" title=" " alt="" coords="303,56,336,51,337,56,303,61"/>
 </map>

@@ -82,15 +82,17 @@ $(document).ready(function() { init_codefold(0); });
 </div><!--header-->
 <div class="contents">
 <a href="ktermios_8h.html">Go to the documentation of this file.</a><div class="fragment"><div class="line"><a id="l00001" name="l00001"></a><span class="lineno">    1</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#ifndef ALCOR2_KTERMIOS_H</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#define ALCOR2_KTERMIOS_H</span></div>
-<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
-<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span><span class="preprocessor">#include &lt;<a class="code" href="types_8h.html">alcor2/types.h</a>&gt;</span></div>
-<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span> </div>
-<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ac5947aaaaa7b7b2a80fb13921921ee04">   16</a></span><span class="preprocessor">#define KTERM_MUSL_NCCS 32</span></div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span> </div>
-<div class="line"><a id="l00020" name="l00020"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ae4336b1ff5a8c2d1ab1c14ad72a33cc7">   20</a></span><span class="preprocessor">#define KTERM_SZ 60</span></div>
-<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span> </div>
+<div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span><span class="preprocessor">#ifndef ALCOR2_KTERMIOS_H</span></div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#define ALCOR2_KTERMIOS_H</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span><span class="preprocessor">#include &lt;<a class="code" href="types_8h.html">alcor2/types.h</a>&gt;</span></div>
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno">   12</span> </div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ac5947aaaaa7b7b2a80fb13921921ee04">   14</a></span><span class="preprocessor">#define KTERM_MUSL_NCCS 32</span></div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno">   15</span> </div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ae4336b1ff5a8c2d1ab1c14ad72a33cc7">   17</a></span><span class="preprocessor">#define KTERM_SZ 60</span></div>
+<div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a7554dbba6a38d65935f2fb6105d4824e">   21</a></span><span class="preprocessor">#define KTERM_WIRE_SZ 36</span></div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
 <div class="foldopen" id="foldopen00029" data-start="{" data-end="};">
 <div class="line"><a id="l00029" name="l00029"></a><span class="lineno"><a class="line" href="structk__termios__t.html">   29</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
 <div class="line"><a id="l00030" name="l00030"></a><span class="lineno">   30</span>{</div>
@@ -99,74 +101,74 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00033" name="l00033"></a><span class="lineno"><a class="line" href="structk__termios__t.html#aba4ac64113940a786b25379f9a93b581">   33</a></span>  <a class="code hl_typedef" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="code hl_variable" href="structk__termios__t.html#aba4ac64113940a786b25379f9a93b581">c_cflag</a>;</div>
 <div class="line"><a id="l00034" name="l00034"></a><span class="lineno"><a class="line" href="structk__termios__t.html#ad037addbbeba4ba5fda82d9f6328d80d">   34</a></span>  <a class="code hl_typedef" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="code hl_variable" href="structk__termios__t.html#ad037addbbeba4ba5fda82d9f6328d80d">c_lflag</a>;</div>
 <div class="line"><a id="l00035" name="l00035"></a><span class="lineno"><a class="line" href="structk__termios__t.html#a319a04da5131a040ab1f5a718096cc67">   35</a></span>  <a class="code hl_typedef" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>  <a class="code hl_variable" href="structk__termios__t.html#a319a04da5131a040ab1f5a718096cc67">c_line</a>;</div>
-<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structk__termios__t.html#a3f30b9899c48462b8110269180abce7d">   36</a></span>  <a class="code hl_typedef" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>  pad[3];</div>
-<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structk__termios__t.html#acce19e56fdb1dabfe694a366feae28cc">   37</a></span>  <a class="code hl_typedef" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>  c_cc[<a class="code hl_define" href="ktermios_8h.html#ac5947aaaaa7b7b2a80fb13921921ee04">KTERM_MUSL_NCCS</a>];</div>
-<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structk__termios__t.html#a035e25b1226aeb4227a44e94120b244c">   38</a></span>  <a class="code hl_typedef" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="code hl_variable" href="structk__termios__t.html#a035e25b1226aeb4227a44e94120b244c">__c_ispeed</a>;</div>
-<div class="line"><a id="l00039" name="l00039"></a><span class="lineno"><a class="line" href="structk__termios__t.html#abc75c3f444deb47c03105a777ac48ee6">   39</a></span>  <a class="code hl_typedef" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="code hl_variable" href="structk__termios__t.html#abc75c3f444deb47c03105a777ac48ee6">__c_ospeed</a>;</div>
-<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span>} <a class="code hl_struct" href="structk__termios__t.html">k_termios_t</a>;</div>
+<div class="line"><a id="l00036" name="l00036"></a><span class="lineno"><a class="line" href="structk__termios__t.html#acce19e56fdb1dabfe694a366feae28cc">   36</a></span>  <a class="code hl_typedef" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>  c_cc[<a class="code hl_define" href="ktermios_8h.html#ac5947aaaaa7b7b2a80fb13921921ee04">KTERM_MUSL_NCCS</a>];</div>
+<div class="line"><a id="l00037" name="l00037"></a><span class="lineno"><a class="line" href="structk__termios__t.html#a035e25b1226aeb4227a44e94120b244c">   37</a></span>  <a class="code hl_typedef" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="code hl_variable" href="structk__termios__t.html#a035e25b1226aeb4227a44e94120b244c">__c_ispeed</a>;</div>
+<div class="line"><a id="l00038" name="l00038"></a><span class="lineno"><a class="line" href="structk__termios__t.html#abc75c3f444deb47c03105a777ac48ee6">   38</a></span>  <a class="code hl_typedef" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="code hl_variable" href="structk__termios__t.html#abc75c3f444deb47c03105a777ac48ee6">__c_ospeed</a>;</div>
+<div class="line"><a id="l00039" name="l00039"></a><span class="lineno">   39</span>} <a class="code hl_struct" href="structk__termios__t.html">k_termios_t</a>;</div>
 </div>
-<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span> </div>
-<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">_Static_assert</span>(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structk__termios__t.html">k_termios_t</a>) == <a class="code hl_define" href="ktermios_8h.html#ae4336b1ff5a8c2d1ab1c14ad72a33cc7">KTERM_SZ</a>, <span class="stringliteral">&quot;k_termios_t must be 60 bytes&quot;</span>);</div>
+<div class="line"><a id="l00040" name="l00040"></a><span class="lineno">   40</span> </div>
+<div class="line"><a id="l00041" name="l00041"></a><span class="lineno">   41</span><span class="keyword">_Static_assert</span>(<span class="keyword">sizeof</span>(<a class="code hl_struct" href="structk__termios__t.html">k_termios_t</a>) == <a class="code hl_define" href="ktermios_8h.html#ae4336b1ff5a8c2d1ab1c14ad72a33cc7">KTERM_SZ</a>, <span class="stringliteral">&quot;k_termios_t must be 60 bytes&quot;</span>);</div>
+<div class="line"><a id="l00042" name="l00042"></a><span class="lineno">   42</span><span class="keyword">_Static_assert</span>(__builtin_offsetof(<a class="code hl_struct" href="structk__termios__t.html">k_termios_t</a>, c_cc) == 17, <span class="stringliteral">&quot;c_cc ABI offset&quot;</span>);</div>
 <div class="line"><a id="l00043" name="l00043"></a><span class="lineno">   43</span> </div>
 <div class="line"><a id="l00044" name="l00044"></a><span class="lineno">   44</span><span class="comment">/* The KTERM_* flag values below mirror musl&#39;s @c arch/generic/bits/termios.h</span></div>
-<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment"> * verbatim (octal in musl, octal here) so userspace setting a TCSETS bit and</span></div>
-<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span><span class="comment"> * the kernel testing it land on the same numeric value. Do not renumber. */</span></div>
-<div class="line"><a id="l00047" name="l00047"></a><span class="lineno">   47</span> </div>
-<div class="line"><a id="l00050" name="l00050"></a><span class="lineno"><a class="line" href="ktermios_8h.html#aaec0468755f514393bab6690c155f397">   50</a></span><span class="preprocessor">#define KTERM_ICRNL 0000400u</span></div>
-<div class="line"><a id="l00051" name="l00051"></a><span class="lineno">   51</span> </div>
-<div class="line"><a id="l00054" name="l00054"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ad8f70c1e08965816b4d61a6c1f438d53">   54</a></span><span class="preprocessor">#define KTERM_ONLCR 0000004u</span></div>
-<div class="line"><a id="l00055" name="l00055"></a><span class="lineno">   55</span> </div>
-<div class="line"><a id="l00059" name="l00059"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a86ec309dea24638485ebb3453ab8c22f">   59</a></span><span class="preprocessor">#define KTERM_CS8 0000060u</span></div>
-<div class="line"><a id="l00060" name="l00060"></a><span class="lineno">   60</span> </div>
-<div class="line"><a id="l00063" name="l00063"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ac262f795d788729627d6431d1b0606c5">   63</a></span><span class="preprocessor">#define KTERM_CREAD 0000200u</span></div>
-<div class="line"><a id="l00064" name="l00064"></a><span class="lineno">   64</span> </div>
-<div class="line"><a id="l00067" name="l00067"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a339a9538c8b7ebe465d555adef1a18a6">   67</a></span><span class="preprocessor">#define KTERM_CLOCAL 0004000u</span></div>
-<div class="line"><a id="l00068" name="l00068"></a><span class="lineno">   68</span> </div>
-<div class="line"><a id="l00072" name="l00072"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ae4970d04815e6dd4fae41ff46f21cb40">   72</a></span><span class="preprocessor">#define KTERM_ISIG 0000001u</span></div>
-<div class="line"><a id="l00073" name="l00073"></a><span class="lineno">   73</span> </div>
-<div class="line"><a id="l00076" name="l00076"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ac80286bbcb78ccea43f1bcdc34a1fec3">   76</a></span><span class="preprocessor">#define KTERM_ICANON 0000002u</span></div>
-<div class="line"><a id="l00077" name="l00077"></a><span class="lineno">   77</span> </div>
-<div class="line"><a id="l00080" name="l00080"></a><span class="lineno"><a class="line" href="ktermios_8h.html#aa54850fcc080fa03d0b059db7d7b4dc2">   80</a></span><span class="preprocessor">#define KTERM_ECHO 0000010u</span></div>
-<div class="line"><a id="l00081" name="l00081"></a><span class="lineno">   81</span> </div>
-<div class="line"><a id="l00084" name="l00084"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ac539f35b0bbe532a14d956e26a56db88">   84</a></span><span class="preprocessor">#define KTERM_IEXTEN 0100000u</span></div>
-<div class="line"><a id="l00085" name="l00085"></a><span class="lineno">   85</span> </div>
-<div class="line"><a id="l00089" name="l00089"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a178b326c564fc575b6843ddce31509b3">   89</a></span><span class="preprocessor">#define KTERM_B38400 0000017u</span></div>
-<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span> </div>
-<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span><span class="comment">/* The KTERM_V* indices below identify slots inside @c k_termios_t::c_cc; same</span></div>
-<div class="line"><a id="l00092" name="l00092"></a><span class="lineno">   92</span><span class="comment"> * numbering as musl so userspace and kernel agree which byte is which control</span></div>
-<div class="line"><a id="l00093" name="l00093"></a><span class="lineno">   93</span><span class="comment"> * character. */</span></div>
+<div class="line"><a id="l00045" name="l00045"></a><span class="lineno">   45</span><span class="comment"> * and are part of the ABI. */</span></div>
+<div class="line"><a id="l00046" name="l00046"></a><span class="lineno">   46</span> </div>
+<div class="line"><a id="l00049" name="l00049"></a><span class="lineno"><a class="line" href="ktermios_8h.html#aaec0468755f514393bab6690c155f397">   49</a></span><span class="preprocessor">#define KTERM_ICRNL 0000400u</span></div>
+<div class="line"><a id="l00050" name="l00050"></a><span class="lineno">   50</span> </div>
+<div class="line"><a id="l00052" name="l00052"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ad8f70c1e08965816b4d61a6c1f438d53">   52</a></span><span class="preprocessor">#define KTERM_ONLCR 0000004u</span></div>
+<div class="line"><a id="l00053" name="l00053"></a><span class="lineno">   53</span> </div>
+<div class="line"><a id="l00057" name="l00057"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a86ec309dea24638485ebb3453ab8c22f">   57</a></span><span class="preprocessor">#define KTERM_CS8 0000060u</span></div>
+<div class="line"><a id="l00058" name="l00058"></a><span class="lineno">   58</span> </div>
+<div class="line"><a id="l00061" name="l00061"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ac262f795d788729627d6431d1b0606c5">   61</a></span><span class="preprocessor">#define KTERM_CREAD 0000200u</span></div>
+<div class="line"><a id="l00062" name="l00062"></a><span class="lineno">   62</span> </div>
+<div class="line"><a id="l00065" name="l00065"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a339a9538c8b7ebe465d555adef1a18a6">   65</a></span><span class="preprocessor">#define KTERM_CLOCAL 0004000u</span></div>
+<div class="line"><a id="l00066" name="l00066"></a><span class="lineno">   66</span> </div>
+<div class="line"><a id="l00070" name="l00070"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ae4970d04815e6dd4fae41ff46f21cb40">   70</a></span><span class="preprocessor">#define KTERM_ISIG 0000001u</span></div>
+<div class="line"><a id="l00071" name="l00071"></a><span class="lineno">   71</span> </div>
+<div class="line"><a id="l00074" name="l00074"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ac80286bbcb78ccea43f1bcdc34a1fec3">   74</a></span><span class="preprocessor">#define KTERM_ICANON 0000002u</span></div>
+<div class="line"><a id="l00075" name="l00075"></a><span class="lineno">   75</span> </div>
+<div class="line"><a id="l00078" name="l00078"></a><span class="lineno"><a class="line" href="ktermios_8h.html#aa54850fcc080fa03d0b059db7d7b4dc2">   78</a></span><span class="preprocessor">#define KTERM_ECHO 0000010u</span></div>
+<div class="line"><a id="l00079" name="l00079"></a><span class="lineno">   79</span> </div>
+<div class="line"><a id="l00082" name="l00082"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ac539f35b0bbe532a14d956e26a56db88">   82</a></span><span class="preprocessor">#define KTERM_IEXTEN 0100000u</span></div>
+<div class="line"><a id="l00083" name="l00083"></a><span class="lineno">   83</span> </div>
+<div class="line"><a id="l00087" name="l00087"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a178b326c564fc575b6843ddce31509b3">   87</a></span><span class="preprocessor">#define KTERM_B38400 0000017u</span></div>
+<div class="line"><a id="l00088" name="l00088"></a><span class="lineno">   88</span> </div>
+<div class="line"><a id="l00089" name="l00089"></a><span class="lineno">   89</span><span class="comment">/* The KTERM_V* indices below identify slots inside @c k_termios_t::c_cc,</span></div>
+<div class="line"><a id="l00090" name="l00090"></a><span class="lineno">   90</span><span class="comment"> * numbered as in musl. */</span></div>
+<div class="line"><a id="l00091" name="l00091"></a><span class="lineno">   91</span> </div>
+<div class="line"><a id="l00093" name="l00093"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a84c548e0327b29db6fe0defb570970aa">   93</a></span><span class="preprocessor">#define KTERM_VINTR 0</span></div>
 <div class="line"><a id="l00094" name="l00094"></a><span class="lineno">   94</span> </div>
-<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a84c548e0327b29db6fe0defb570970aa">   96</a></span><span class="preprocessor">#define KTERM_VINTR 0</span></div>
+<div class="line"><a id="l00096" name="l00096"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a7556cdc0a063f7567bb4a9760f21fd4a">   96</a></span><span class="preprocessor">#define KTERM_VQUIT 1</span></div>
 <div class="line"><a id="l00097" name="l00097"></a><span class="lineno">   97</span> </div>
-<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a7556cdc0a063f7567bb4a9760f21fd4a">   99</a></span><span class="preprocessor">#define KTERM_VQUIT 1</span></div>
+<div class="line"><a id="l00099" name="l00099"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a168ddfbf6d4f9aef7feeb45cdb7b8ffa">   99</a></span><span class="preprocessor">#define KTERM_VERASE 2</span></div>
 <div class="line"><a id="l00100" name="l00100"></a><span class="lineno">  100</span> </div>
-<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a168ddfbf6d4f9aef7feeb45cdb7b8ffa">  102</a></span><span class="preprocessor">#define KTERM_VERASE 2</span></div>
+<div class="line"><a id="l00102" name="l00102"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a6cbb1c8fd452f7460475f0652fcff4a7">  102</a></span><span class="preprocessor">#define KTERM_VKILL 3</span></div>
 <div class="line"><a id="l00103" name="l00103"></a><span class="lineno">  103</span> </div>
-<div class="line"><a id="l00105" name="l00105"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a6cbb1c8fd452f7460475f0652fcff4a7">  105</a></span><span class="preprocessor">#define KTERM_VKILL 3</span></div>
-<div class="line"><a id="l00106" name="l00106"></a><span class="lineno">  106</span> </div>
-<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a53666b951aeb3c6b50f96e3e2b3614eb">  109</a></span><span class="preprocessor">#define KTERM_VEOF 4</span></div>
+<div class="line"><a id="l00106" name="l00106"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a53666b951aeb3c6b50f96e3e2b3614eb">  106</a></span><span class="preprocessor">#define KTERM_VEOF 4</span></div>
+<div class="line"><a id="l00107" name="l00107"></a><span class="lineno">  107</span> </div>
+<div class="line"><a id="l00109" name="l00109"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a3d77ce58f16041e0e91890798739e3ec">  109</a></span><span class="preprocessor">#define KTERM_VTIME 5</span></div>
 <div class="line"><a id="l00110" name="l00110"></a><span class="lineno">  110</span> </div>
-<div class="line"><a id="l00112" name="l00112"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a3d77ce58f16041e0e91890798739e3ec">  112</a></span><span class="preprocessor">#define KTERM_VTIME 5</span></div>
-<div class="line"><a id="l00113" name="l00113"></a><span class="lineno">  113</span> </div>
-<div class="line"><a id="l00116" name="l00116"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a25918346096b4252103dcce5f08607f1">  116</a></span><span class="preprocessor">#define KTERM_VMIN 6</span></div>
+<div class="line"><a id="l00113" name="l00113"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a25918346096b4252103dcce5f08607f1">  113</a></span><span class="preprocessor">#define KTERM_VMIN 6</span></div>
+<div class="line"><a id="l00114" name="l00114"></a><span class="lineno">  114</span> </div>
+<div class="line"><a id="l00115" name="l00115"></a><span class="lineno">  115</span><span class="comment">/* The KTERM_TC and KTERM_TIOC request codes below are the Linux wire ABI for</span></div>
+<div class="line"><a id="l00116" name="l00116"></a><span class="lineno">  116</span><span class="comment"> * TTY ioctls. */</span></div>
 <div class="line"><a id="l00117" name="l00117"></a><span class="lineno">  117</span> </div>
-<div class="line"><a id="l00118" name="l00118"></a><span class="lineno">  118</span><span class="comment">/* The KTERM_TC and KTERM_TIOC request codes below are the Linux wire ABI for</span></div>
-<div class="line"><a id="l00119" name="l00119"></a><span class="lineno">  119</span><span class="comment"> * TTY ioctls. Single source of truth: every driver and syscall path that</span></div>
-<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span><span class="comment"> * handles a TTY ioctl reads them from here so a kernel rename can&#39;t desync</span></div>
-<div class="line"><a id="l00121" name="l00121"></a><span class="lineno">  121</span><span class="comment"> * from a userspace expectation. */</span></div>
-<div class="line"><a id="l00122" name="l00122"></a><span class="lineno">  122</span> </div>
-<div class="line"><a id="l00124" name="l00124"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ad12d44a770a02668ebd84a199a2871f9">  124</a></span><span class="preprocessor">#define KTERM_TCGETS 0x5401</span></div>
-<div class="line"><a id="l00125" name="l00125"></a><span class="lineno">  125</span> </div>
-<div class="line"><a id="l00127" name="l00127"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a91ca50dc2eb43d1659b3ca43e31ab9a1">  127</a></span><span class="preprocessor">#define KTERM_TCSETS 0x5402</span></div>
-<div class="line"><a id="l00128" name="l00128"></a><span class="lineno">  128</span> </div>
-<div class="line"><a id="l00130" name="l00130"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ac408fe96fba997ffe5c501a3c9c2fbed">  130</a></span><span class="preprocessor">#define KTERM_TCSETSW 0x5403</span></div>
-<div class="line"><a id="l00131" name="l00131"></a><span class="lineno">  131</span> </div>
-<div class="line"><a id="l00134" name="l00134"></a><span class="lineno"><a class="line" href="ktermios_8h.html#aa1458998f89d3858d83a74afa5d07306">  134</a></span><span class="preprocessor">#define KTERM_TCSETSF 0x5404</span></div>
-<div class="line"><a id="l00135" name="l00135"></a><span class="lineno">  135</span> </div>
-<div class="line"><a id="l00137" name="l00137"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a37cce285c8730c3d497ec1386003c9b8">  137</a></span><span class="preprocessor">#define KTERM_TIOCGWINSZ 0x5413</span></div>
-<div class="line"><a id="l00138" name="l00138"></a><span class="lineno">  138</span> </div>
-<div class="line"><a id="l00140" name="l00140"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a741797060ef3992166a1f53ecd753443">  140</a></span><span class="preprocessor">#define KTERM_TIOCSWINSZ 0x5414</span></div>
-<div class="line"><a id="l00141" name="l00141"></a><span class="lineno">  141</span> </div>
+<div class="line"><a id="l00119" name="l00119"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ad12d44a770a02668ebd84a199a2871f9">  119</a></span><span class="preprocessor">#define KTERM_TCGETS 0x5401</span></div>
+<div class="line"><a id="l00120" name="l00120"></a><span class="lineno">  120</span> </div>
+<div class="line"><a id="l00122" name="l00122"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a91ca50dc2eb43d1659b3ca43e31ab9a1">  122</a></span><span class="preprocessor">#define KTERM_TCSETS 0x5402</span></div>
+<div class="line"><a id="l00123" name="l00123"></a><span class="lineno">  123</span> </div>
+<div class="line"><a id="l00125" name="l00125"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ac408fe96fba997ffe5c501a3c9c2fbed">  125</a></span><span class="preprocessor">#define KTERM_TCSETSW 0x5403</span></div>
+<div class="line"><a id="l00126" name="l00126"></a><span class="lineno">  126</span> </div>
+<div class="line"><a id="l00129" name="l00129"></a><span class="lineno"><a class="line" href="ktermios_8h.html#aa1458998f89d3858d83a74afa5d07306">  129</a></span><span class="preprocessor">#define KTERM_TCSETSF 0x5404</span></div>
+<div class="line"><a id="l00130" name="l00130"></a><span class="lineno">  130</span> </div>
+<div class="line"><a id="l00132" name="l00132"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a8bb796b8b1bbbaa12436b5e2f86188b7">  132</a></span><span class="preprocessor">#define KTERM_TIOCGPGRP 0x540F</span></div>
+<div class="line"><a id="l00133" name="l00133"></a><span class="lineno">  133</span> </div>
+<div class="line"><a id="l00135" name="l00135"></a><span class="lineno"><a class="line" href="ktermios_8h.html#ab29a2c21de06578c0f6569058a138a40">  135</a></span><span class="preprocessor">#define KTERM_TIOCSPGRP 0x5410</span></div>
+<div class="line"><a id="l00136" name="l00136"></a><span class="lineno">  136</span> </div>
+<div class="line"><a id="l00138" name="l00138"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a37cce285c8730c3d497ec1386003c9b8">  138</a></span><span class="preprocessor">#define KTERM_TIOCGWINSZ 0x5413</span></div>
+<div class="line"><a id="l00139" name="l00139"></a><span class="lineno">  139</span> </div>
+<div class="line"><a id="l00141" name="l00141"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a741797060ef3992166a1f53ecd753443">  141</a></span><span class="preprocessor">#define KTERM_TIOCSWINSZ 0x5414</span></div>
+<div class="line"><a id="l00142" name="l00142"></a><span class="lineno">  142</span> </div>
 <div class="foldopen" id="foldopen00148" data-start="{" data-end="};">
 <div class="line"><a id="l00148" name="l00148"></a><span class="lineno"><a class="line" href="structk__winsize__t.html">  148</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
 <div class="line"><a id="l00149" name="l00149"></a><span class="lineno">  149</span>{</div>
@@ -175,26 +177,25 @@ $(document).ready(function() { init_codefold(0); });
 </div>
 <div class="line"><a id="l00152" name="l00152"></a><span class="lineno">  152</span> </div>
 <div class="line"><a id="l00153" name="l00153"></a><span class="lineno">  153</span><span class="comment">/* The KTERM_WINSIZE_FALLBACK_* values below are the VT100-era 80x25 default,</span></div>
-<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="comment"> * used when the console reports a zero geometry — only happens if a TTY ioctl</span></div>
-<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="comment"> * races boot before fb_console_init wrote a real grid. Letting TUIs lay out</span></div>
-<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span><span class="comment"> * something sane is preferable to crashing in their divide-by-row math. */</span></div>
-<div class="line"><a id="l00157" name="l00157"></a><span class="lineno">  157</span> </div>
-<div class="line"><a id="l00159" name="l00159"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a55769f73d11da9216aefe64b070cd0c5">  159</a></span><span class="preprocessor">#define KTERM_WINSIZE_FALLBACK_COLS 80</span></div>
-<div class="line"><a id="l00160" name="l00160"></a><span class="lineno">  160</span> </div>
-<div class="line"><a id="l00162" name="l00162"></a><span class="lineno"><a class="line" href="ktermios_8h.html#abc9a318a025caf8b38429a058ad11e10">  162</a></span><span class="preprocessor">#define KTERM_WINSIZE_FALLBACK_ROWS 25</span></div>
-<div class="line"><a id="l00163" name="l00163"></a><span class="lineno">  163</span> </div>
-<div class="line"><a id="l00175" name="l00175"></a><span class="lineno">  175</span><span class="keywordtype">void</span> <a class="code hl_function" href="ktermios_8h.html#a1a9811c2c69a777da120ed3d4dd28520">ktermios_init_default</a>(<a class="code hl_struct" href="structk__termios__t.html">k_termios_t</a> *t);</div>
-<div class="line"><a id="l00176" name="l00176"></a><span class="lineno">  176</span> </div>
-<div class="line"><a id="l00177" name="l00177"></a><span class="lineno">  177</span><span class="preprocessor">#endif</span></div>
-<div class="ttc" id="aktermios_8h_html_a1a9811c2c69a777da120ed3d4dd28520"><div class="ttname"><a href="ktermios_8h.html#a1a9811c2c69a777da120ed3d4dd28520">ktermios_init_default</a></div><div class="ttdeci">void ktermios_init_default(k_termios_t *t)</div><div class="ttdoc">Reset t to the cooked-TTY defaults a freshly forked PID would expect (ICRNL|ONLCR|CS8|CREAD|CLOCAL|IS...</div><div class="ttdef"><b>Definition</b> ktermios.c:9</div></div>
-<div class="ttc" id="aktermios_8h_html_ac5947aaaaa7b7b2a80fb13921921ee04"><div class="ttname"><a href="ktermios_8h.html#ac5947aaaaa7b7b2a80fb13921921ee04">KTERM_MUSL_NCCS</a></div><div class="ttdeci">#define KTERM_MUSL_NCCS</div><div class="ttdoc">Number of control characters in c_cc — matches musl NCCS so the 60-byte struct copies cleanly across ...</div><div class="ttdef"><b>Definition</b> ktermios.h:16</div></div>
-<div class="ttc" id="aktermios_8h_html_ae4336b1ff5a8c2d1ab1c14ad72a33cc7"><div class="ttname"><a href="ktermios_8h.html#ae4336b1ff5a8c2d1ab1c14ad72a33cc7">KTERM_SZ</a></div><div class="ttdeci">#define KTERM_SZ</div><div class="ttdoc">Wire size of k_termios_t — the value the static_assert below enforces, also referenced by ioctl marsh...</div><div class="ttdef"><b>Definition</b> ktermios.h:20</div></div>
+<div class="line"><a id="l00154" name="l00154"></a><span class="lineno">  154</span><span class="comment"> * used when the console reports a zero geometry (a TTY ioctl before</span></div>
+<div class="line"><a id="l00155" name="l00155"></a><span class="lineno">  155</span><span class="comment"> * fb_console_init). */</span></div>
+<div class="line"><a id="l00156" name="l00156"></a><span class="lineno">  156</span> </div>
+<div class="line"><a id="l00158" name="l00158"></a><span class="lineno"><a class="line" href="ktermios_8h.html#a55769f73d11da9216aefe64b070cd0c5">  158</a></span><span class="preprocessor">#define KTERM_WINSIZE_FALLBACK_COLS 80</span></div>
+<div class="line"><a id="l00159" name="l00159"></a><span class="lineno">  159</span> </div>
+<div class="line"><a id="l00161" name="l00161"></a><span class="lineno"><a class="line" href="ktermios_8h.html#abc9a318a025caf8b38429a058ad11e10">  161</a></span><span class="preprocessor">#define KTERM_WINSIZE_FALLBACK_ROWS 25</span></div>
+<div class="line"><a id="l00162" name="l00162"></a><span class="lineno">  162</span> </div>
+<div class="line"><a id="l00171" name="l00171"></a><span class="lineno">  171</span><span class="keywordtype">void</span> <a class="code hl_function" href="ktermios_8h.html#a1a9811c2c69a777da120ed3d4dd28520">ktermios_init_default</a>(<a class="code hl_struct" href="structk__termios__t.html">k_termios_t</a> *t);</div>
+<div class="line"><a id="l00172" name="l00172"></a><span class="lineno">  172</span> </div>
+<div class="line"><a id="l00173" name="l00173"></a><span class="lineno">  173</span><span class="preprocessor">#endif</span></div>
+<div class="ttc" id="aktermios_8h_html_a1a9811c2c69a777da120ed3d4dd28520"><div class="ttname"><a href="ktermios_8h.html#a1a9811c2c69a777da120ed3d4dd28520">ktermios_init_default</a></div><div class="ttdeci">void ktermios_init_default(k_termios_t *t)</div><div class="ttdoc">Reset t to the defaults of a terminal (ICRNL|ONLCR|CS8|CREAD|CLOCAL|ISIG|ICANON|ECHO|IEXTEN,...</div><div class="ttdef"><b>Definition</b> ktermios.c:9</div></div>
+<div class="ttc" id="aktermios_8h_html_ac5947aaaaa7b7b2a80fb13921921ee04"><div class="ttname"><a href="ktermios_8h.html#ac5947aaaaa7b7b2a80fb13921921ee04">KTERM_MUSL_NCCS</a></div><div class="ttdeci">#define KTERM_MUSL_NCCS</div><div class="ttdoc">Number of control characters in c_cc (musl NCCS).</div><div class="ttdef"><b>Definition</b> ktermios.h:14</div></div>
+<div class="ttc" id="aktermios_8h_html_ae4336b1ff5a8c2d1ab1c14ad72a33cc7"><div class="ttname"><a href="ktermios_8h.html#ae4336b1ff5a8c2d1ab1c14ad72a33cc7">KTERM_SZ</a></div><div class="ttdeci">#define KTERM_SZ</div><div class="ttdoc">Size of k_termios_t, enforced by the static_assert below.</div><div class="ttdef"><b>Definition</b> ktermios.h:17</div></div>
 <div class="ttc" id="astructk__termios__t_html"><div class="ttname"><a href="structk__termios__t.html">k_termios_t</a></div><div class="ttdoc">Kernel mirror of musl's struct termios.</div><div class="ttdef"><b>Definition</b> ktermios.h:30</div></div>
-<div class="ttc" id="astructk__termios__t_html_a035e25b1226aeb4227a44e94120b244c"><div class="ttname"><a href="structk__termios__t.html#a035e25b1226aeb4227a44e94120b244c">k_termios_t::__c_ispeed</a></div><div class="ttdeci">u32 __c_ispeed</div><div class="ttdef"><b>Definition</b> ktermios.h:38</div></div>
+<div class="ttc" id="astructk__termios__t_html_a035e25b1226aeb4227a44e94120b244c"><div class="ttname"><a href="structk__termios__t.html#a035e25b1226aeb4227a44e94120b244c">k_termios_t::__c_ispeed</a></div><div class="ttdeci">u32 __c_ispeed</div><div class="ttdef"><b>Definition</b> ktermios.h:37</div></div>
 <div class="ttc" id="astructk__termios__t_html_a119754794eaae927de04ac2673258d6a"><div class="ttname"><a href="structk__termios__t.html#a119754794eaae927de04ac2673258d6a">k_termios_t::c_iflag</a></div><div class="ttdeci">u32 c_iflag</div><div class="ttdef"><b>Definition</b> ktermios.h:31</div></div>
 <div class="ttc" id="astructk__termios__t_html_a319a04da5131a040ab1f5a718096cc67"><div class="ttname"><a href="structk__termios__t.html#a319a04da5131a040ab1f5a718096cc67">k_termios_t::c_line</a></div><div class="ttdeci">u8 c_line</div><div class="ttdef"><b>Definition</b> ktermios.h:35</div></div>
 <div class="ttc" id="astructk__termios__t_html_aba4ac64113940a786b25379f9a93b581"><div class="ttname"><a href="structk__termios__t.html#aba4ac64113940a786b25379f9a93b581">k_termios_t::c_cflag</a></div><div class="ttdeci">u32 c_cflag</div><div class="ttdef"><b>Definition</b> ktermios.h:33</div></div>
-<div class="ttc" id="astructk__termios__t_html_abc75c3f444deb47c03105a777ac48ee6"><div class="ttname"><a href="structk__termios__t.html#abc75c3f444deb47c03105a777ac48ee6">k_termios_t::__c_ospeed</a></div><div class="ttdeci">u32 __c_ospeed</div><div class="ttdef"><b>Definition</b> ktermios.h:39</div></div>
+<div class="ttc" id="astructk__termios__t_html_abc75c3f444deb47c03105a777ac48ee6"><div class="ttname"><a href="structk__termios__t.html#abc75c3f444deb47c03105a777ac48ee6">k_termios_t::__c_ospeed</a></div><div class="ttdeci">u32 __c_ospeed</div><div class="ttdef"><b>Definition</b> ktermios.h:38</div></div>
 <div class="ttc" id="astructk__termios__t_html_ad037addbbeba4ba5fda82d9f6328d80d"><div class="ttname"><a href="structk__termios__t.html#ad037addbbeba4ba5fda82d9f6328d80d">k_termios_t::c_lflag</a></div><div class="ttdeci">u32 c_lflag</div><div class="ttdef"><b>Definition</b> ktermios.h:34</div></div>
 <div class="ttc" id="astructk__termios__t_html_afda97c75cbc5acee8e34ac973c9388e4"><div class="ttname"><a href="structk__termios__t.html#afda97c75cbc5acee8e34ac973c9388e4">k_termios_t::c_oflag</a></div><div class="ttdeci">u32 c_oflag</div><div class="ttdef"><b>Definition</b> ktermios.h:32</div></div>
 <div class="ttc" id="astructk__winsize__t_html"><div class="ttname"><a href="structk__winsize__t.html">k_winsize_t</a></div><div class="ttdoc">Linux-compatible struct winsize layout for TIOCGWINSZ/SWINSZ.</div><div class="ttdef"><b>Definition</b> ktermios.h:149</div></div>

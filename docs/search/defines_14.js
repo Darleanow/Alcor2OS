@@ -1,4 +1,25 @@
 var searchData=
 [
-  ['wnohang_0',['WNOHANG',['../proc_8h.html#afa288d86b242c3005425a9c0f1682544',1,'proc.h']]]
+  ['vega_5fversion_0',['VEGA_VERSION',['../vega_8h.html#a90c252ad65c8a0f36d84572ebeff7d89',1,'vega.h']]],
+  ['vfs_5fchardev_1',['VFS_CHARDEV',['../vfs_8h.html#a819696a36665cbd040f73cd4b6fc0133',1,'vfs.h']]],
+  ['vfs_5fdirectory_2',['VFS_DIRECTORY',['../vfs_8h.html#a37f1ba20ee8a7e2700d5b92cde691935',1,'vfs.h']]],
+  ['vfs_5ffifo_3',['VFS_FIFO',['../vfs_8h.html#a59c1fbf314396d9b53a146479676cb05',1,'vfs.h']]],
+  ['vfs_5ffile_4',['VFS_FILE',['../vfs_8h.html#a66277218fb801a2d11035ff3e781ba8b',1,'vfs.h']]],
+  ['vfs_5fkind_5ffile_5',['VFS_KIND_FILE',['../vfs_8h.html#aaa8eac3ba2b99ac43105bb73b6e1ed26',1,'vfs.h']]],
+  ['vfs_5fkind_5fpipe_5frd_6',['VFS_KIND_PIPE_RD',['../vfs_8h.html#a44ef4db96c0b385f81fd09bb020df948',1,'vfs.h']]],
+  ['vfs_5fkind_5fpipe_5fwr_7',['VFS_KIND_PIPE_WR',['../vfs_8h.html#a41d7714677d30af82c3ab1c11e0f7c5f',1,'vfs.h']]],
+  ['vfs_5fmax_5ffd_8',['VFS_MAX_FD',['../limits_8h.html#a276107750d8a099090c6fde8acded3a0',1,'limits.h']]],
+  ['vfs_5fmax_5fmounts_9',['VFS_MAX_MOUNTS',['../vfs_8c.html#ab24097d7de8f991cb21c138576c07d04',1,'vfs.c']]],
+  ['vfs_5fmax_5foft_10',['VFS_MAX_OFT',['../vfs_8c.html#ac239aa5554a3d3c50934ed97978f92ad',1,'vfs.c']]],
+  ['vfs_5fname_5fmax_11',['VFS_NAME_MAX',['../limits_8h.html#a818372246f79e5e859a10eb24517a3df',1,'limits.h']]],
+  ['vfs_5fpath_5fmax_12',['VFS_PATH_MAX',['../limits_8h.html#a94bf92a5854bb303584a955515cf6d7d',1,'limits.h']]],
+  ['vfs_5framfs_5fst_5fdev_13',['VFS_RAMFS_ST_DEV',['../vfs_8h.html#aaf35d50cbff9e75cdee3798f0302cc63',1,'vfs.h']]],
+  ['vmm_5fcow_14',['VMM_COW',['../vmm_8h.html#a8ba34a47fdadd30fd7d6fce4db0d935c',1,'vmm.h']]],
+  ['vmm_5flazy_15',['VMM_LAZY',['../vmm_8h.html#a1476bca59afe084f58afa3a7cb6c6acf',1,'vmm.h']]],
+  ['vmm_5fmmio_16',['VMM_MMIO',['../vmm_8h.html#a71ec7054a82482b9ccd96ff85a14073e',1,'vmm.h']]],
+  ['vmm_5fpresent_17',['VMM_PRESENT',['../vmm_8h.html#a723cb142e8a57c4d51b3443e47fd3b28',1,'vmm.h']]],
+  ['vmm_5fuser_18',['VMM_USER',['../vmm_8h.html#ad6654e60fb2ff8425ae83f5a127dc2e5',1,'vmm.h']]],
+  ['vmm_5fwc_19',['VMM_WC',['../vmm_8h.html#a9e752eb95001787b7b1d62e19eab6bb2',1,'vmm.h']]],
+  ['vmm_5fwrite_20',['VMM_WRITE',['../vmm_8h.html#a0720045cd654221613b8594a95415bf6',1,'vmm.h']]],
+  ['vtime_5fns_21',['VTIME_NS',['../tty_8c.html#a78e306e33df3b4c0709a5291c617238f',1,'tty.c']]]
 ];

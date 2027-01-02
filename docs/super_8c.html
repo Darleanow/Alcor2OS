@@ -98,53 +98,53 @@ Include dependency graph for super.c:</div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a34d5c662a02c1a71258e094003633b48" id="r_a34d5c662a02c1a71258e094003633b48"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a34d5c662a02c1a71258e094003633b48">EXT2_SB_SECTOR_OFFSET</a>&#160;&#160;&#160;2u</td></tr>
+<tr class="memitem:a34d5c662a02c1a71258e094003633b48" id="r_a34d5c662a02c1a71258e094003633b48"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a34d5c662a02c1a71258e094003633b48">EXT2_SB_SECTOR_OFFSET</a>&#160;&#160;&#160;2u</td></tr>
 <tr class="memdesc:a34d5c662a02c1a71258e094003633b48"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sector offset (from the partition start) where the superblock begins.  <br /></td></tr>
 <tr class="separator:a34d5c662a02c1a71258e094003633b48"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac1f754cdd44a56a29bf57aed6a6aaab4" id="r_ac1f754cdd44a56a29bf57aed6a6aaab4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#ac1f754cdd44a56a29bf57aed6a6aaab4">EXT2_SB_SECTOR_COUNT</a>&#160;&#160;&#160;2u</td></tr>
+<tr class="memitem:ac1f754cdd44a56a29bf57aed6a6aaab4" id="r_ac1f754cdd44a56a29bf57aed6a6aaab4"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#ac1f754cdd44a56a29bf57aed6a6aaab4">EXT2_SB_SECTOR_COUNT</a>&#160;&#160;&#160;2u</td></tr>
 <tr class="memdesc:ac1f754cdd44a56a29bf57aed6a6aaab4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sectors spanned by the on-disk superblock (1024 bytes / 512).  <br /></td></tr>
 <tr class="separator:ac1f754cdd44a56a29bf57aed6a6aaab4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1b957f6ef1cf512add7a454c902324d9" id="r_a1b957f6ef1cf512add7a454c902324d9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a1b957f6ef1cf512add7a454c902324d9">EXT2_REV0_INODE_SIZE</a>&#160;&#160;&#160;128u</td></tr>
-<tr class="memdesc:a1b957f6ef1cf512add7a454c902324d9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Default on-disk inode size for revision-0 ext2 volumes.  <br /></td></tr>
-<tr class="separator:a1b957f6ef1cf512add7a454c902324d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a0af99b5a1720e9044d8a83f3cbe66d97" id="r_a0af99b5a1720e9044d8a83f3cbe66d97"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a0af99b5a1720e9044d8a83f3cbe66d97">vol_read_block</a> (const <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> block, void *buf)</td></tr>
-<tr class="memdesc:a0af99b5a1720e9044d8a83f3cbe66d97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read one ext2 block worth of bytes into <code>buf</code>.  <br /></td></tr>
+<tr class="memitem:a0af99b5a1720e9044d8a83f3cbe66d97" id="r_a0af99b5a1720e9044d8a83f3cbe66d97"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a0af99b5a1720e9044d8a83f3cbe66d97">vol_read_block</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="structblock.html">block</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *buf)</td></tr>
+<tr class="memdesc:a0af99b5a1720e9044d8a83f3cbe66d97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read one filesystem block (vol-relative) into <code>buf</code>.  <br /></td></tr>
 <tr class="separator:a0af99b5a1720e9044d8a83f3cbe66d97"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2369a1747e05d7ea520926662b2c7fce" id="r_a2369a1747e05d7ea520926662b2c7fce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a2369a1747e05d7ea520926662b2c7fce">vol_write_block</a> (const <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> block, const void *buf)</td></tr>
-<tr class="memdesc:a2369a1747e05d7ea520926662b2c7fce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write one ext2 block worth of bytes from <code>buf</code>.  <br /></td></tr>
+<tr class="memitem:a2369a1747e05d7ea520926662b2c7fce" id="r_a2369a1747e05d7ea520926662b2c7fce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a2369a1747e05d7ea520926662b2c7fce">vol_write_block</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="structblock.html">block</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *buf)</td></tr>
+<tr class="memdesc:a2369a1747e05d7ea520926662b2c7fce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Companion of <a class="el" href="src_2fs_2ext2_2internal_8h.html#a0af99b5a1720e9044d8a83f3cbe66d97">vol_read_block</a> for writes.  <br /></td></tr>
 <tr class="separator:a2369a1747e05d7ea520926662b2c7fce"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9317379514987ab108f12351bd0aa464" id="r_a9317379514987ab108f12351bd0aa464"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a9317379514987ab108f12351bd0aa464">write_superblock</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol)</td></tr>
+<tr class="memitem:a9317379514987ab108f12351bd0aa464" id="r_a9317379514987ab108f12351bd0aa464"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a9317379514987ab108f12351bd0aa464">write_superblock</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol)</td></tr>
 <tr class="memdesc:a9317379514987ab108f12351bd0aa464"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persist the in-memory superblock back to disk.  <br /></td></tr>
 <tr class="separator:a9317379514987ab108f12351bd0aa464"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab583d07e6992607105e3b289df85efc6" id="r_ab583d07e6992607105e3b289df85efc6"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#ab583d07e6992607105e3b289df85efc6">write_group_descriptors</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol)</td></tr>
+<tr class="memitem:ab583d07e6992607105e3b289df85efc6" id="r_ab583d07e6992607105e3b289df85efc6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#ab583d07e6992607105e3b289df85efc6">write_group_descriptors</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol)</td></tr>
 <tr class="memdesc:ab583d07e6992607105e3b289df85efc6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persist the group descriptor table back to disk.  <br /></td></tr>
 <tr class="separator:ab583d07e6992607105e3b289df85efc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aa50c8585de644b8e72f4a802b28ba90f" id="r_aa50c8585de644b8e72f4a802b28ba90f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#aa50c8585de644b8e72f4a802b28ba90f">flush_metadata</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol)</td></tr>
-<tr class="memdesc:aa50c8585de644b8e72f4a802b28ba90f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Persist superblock + GDT in a single call.  <br /></td></tr>
+<tr class="memdesc:aa50c8585de644b8e72f4a802b28ba90f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Flush the in-memory superblock + group descriptor table back to disk.  <br /></td></tr>
 <tr class="separator:aa50c8585de644b8e72f4a802b28ba90f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a33024e70ff9fc8299e2c55f91fd17a77" id="r_a33024e70ff9fc8299e2c55f91fd17a77"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a33024e70ff9fc8299e2c55f91fd17a77">ext2_init</a> (const <a class="el" href="structblockdev__t.html">blockdev_t</a> *dev)</td></tr>
-<tr class="memdesc:a33024e70ff9fc8299e2c55f91fd17a77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise the ext2 driver: clear the volume + file pools and register the fs type with the VFS.  <br /></td></tr>
+<tr class="memitem:a33024e70ff9fc8299e2c55f91fd17a77" id="r_a33024e70ff9fc8299e2c55f91fd17a77"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a33024e70ff9fc8299e2c55f91fd17a77">ext2_init</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structblockdev__t.html">blockdev_t</a> *dev)</td></tr>
+<tr class="memdesc:a33024e70ff9fc8299e2c55f91fd17a77"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the ext2 driver and register it with the VFS.  <br /></td></tr>
 <tr class="separator:a33024e70ff9fc8299e2c55f91fd17a77"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7310d91a1a374f93aa38dcaab3e28f01" id="r_a7310d91a1a374f93aa38dcaab3e28f01"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a7310d91a1a374f93aa38dcaab3e28f01">claim_free_volume_slot</a> (void)</td></tr>
+<tr class="memitem:a7310d91a1a374f93aa38dcaab3e28f01" id="r_a7310d91a1a374f93aa38dcaab3e28f01"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a7310d91a1a374f93aa38dcaab3e28f01">claim_free_volume_slot</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="memdesc:a7310d91a1a374f93aa38dcaab3e28f01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Claim the first free slot in <a class="el" href="src_2fs_2ext2_2internal_8h.html#a0c783e8df81c4a4b1ecd0fd5f48c58b8">g_volumes</a>.  <br /></td></tr>
 <tr class="separator:a7310d91a1a374f93aa38dcaab3e28f01"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae854296369d7f4018cd7f515c2443ee6" id="r_ae854296369d7f4018cd7f515c2443ee6"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#ae854296369d7f4018cd7f515c2443ee6">read_partition_superblock</a> (const <a class="el" href="structblockdev__t.html">blockdev_t</a> *dev, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> partition_lba, <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *sb_buf)</td></tr>
+<tr class="memitem:ae854296369d7f4018cd7f515c2443ee6" id="r_ae854296369d7f4018cd7f515c2443ee6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#ae854296369d7f4018cd7f515c2443ee6">read_partition_superblock</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structblockdev__t.html">blockdev_t</a> *dev, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> partition_lba, <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">sb_buf</a>)</td></tr>
 <tr class="memdesc:ae854296369d7f4018cd7f515c2443ee6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read the on-disk superblock and validate its magic.  <br /></td></tr>
 <tr class="separator:ae854296369d7f4018cd7f515c2443ee6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a20f17625f9f258c6f88923cdecdfe050" id="r_a20f17625f9f258c6f88923cdecdfe050"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a20f17625f9f258c6f88923cdecdfe050">populate_volume_from_sb</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, const <a class="el" href="structblockdev__t.html">blockdev_t</a> *dev, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> partition_lba, const ext2_superblock_t *sb)</td></tr>
+<tr class="memitem:a8a7318b31d9ede3bb48c452b6a2e7ef8" id="r_a8a7318b31d9ede3bb48c452b6a2e7ef8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a8a7318b31d9ede3bb48c452b6a2e7ef8">superblock_supported</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_superblock_t</a> *sb)</td></tr>
+<tr class="memdesc:a8a7318b31d9ede3bb48c452b6a2e7ef8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the driver can write this volume without damaging it.  <br /></td></tr>
+<tr class="separator:a8a7318b31d9ede3bb48c452b6a2e7ef8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a20f17625f9f258c6f88923cdecdfe050" id="r_a20f17625f9f258c6f88923cdecdfe050"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a20f17625f9f258c6f88923cdecdfe050">populate_volume_from_sb</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structblockdev__t.html">blockdev_t</a> *dev, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> partition_lba, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_superblock_t</a> *sb)</td></tr>
 <tr class="memdesc:a20f17625f9f258c6f88923cdecdfe050"><td class="mdescLeft">&#160;</td><td class="mdescRight">Populate <code>vol's</code> cached fields from the on-disk superblock.  <br /></td></tr>
 <tr class="separator:a20f17625f9f258c6f88923cdecdfe050"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7e5871019086e0c87445b360aa3fb23b" id="r_a7e5871019086e0c87445b360aa3fb23b"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a7e5871019086e0c87445b360aa3fb23b">load_group_descriptors</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol)</td></tr>
+<tr class="memitem:a7e5871019086e0c87445b360aa3fb23b" id="r_a7e5871019086e0c87445b360aa3fb23b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a7e5871019086e0c87445b360aa3fb23b">load_group_descriptors</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol)</td></tr>
 <tr class="memdesc:a7e5871019086e0c87445b360aa3fb23b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate <code>vol-&gt;groups</code> and fill it from disk.  <br /></td></tr>
 <tr class="separator:a7e5871019086e0c87445b360aa3fb23b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa3b33fc4657b2e71defc951eeb6f2ada" id="r_aa3b33fc4657b2e71defc951eeb6f2ada"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#aa3b33fc4657b2e71defc951eeb6f2ada">ext2_mount</a> (const <a class="el" href="structblockdev__t.html">blockdev_t</a> *dev, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> partition_lba)</td></tr>
-<tr class="memdesc:aa3b33fc4657b2e71defc951eeb6f2ada"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mount an ext2 partition: read the superblock, validate the magic, load the group descriptor table into RAM, mark the slot live.  <br /></td></tr>
+<tr class="memitem:aa3b33fc4657b2e71defc951eeb6f2ada" id="r_aa3b33fc4657b2e71defc951eeb6f2ada"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#aa3b33fc4657b2e71defc951eeb6f2ada">ext2_mount</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structblockdev__t.html">blockdev_t</a> *dev, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> partition_lba)</td></tr>
+<tr class="memdesc:aa3b33fc4657b2e71defc951eeb6f2ada"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mount an ext2 volume.  <br /></td></tr>
 <tr class="separator:aa3b33fc4657b2e71defc951eeb6f2ada"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afc4401e48bdcb719cd61518e662cd77a" id="r_afc4401e48bdcb719cd61518e662cd77a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#afc4401e48bdcb719cd61518e662cd77a">ext2_unmount</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol)</td></tr>
-<tr class="memdesc:afc4401e48bdcb719cd61518e662cd77a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unmount an ext2 partition.  <br /></td></tr>
+<tr class="memitem:afc4401e48bdcb719cd61518e662cd77a" id="r_afc4401e48bdcb719cd61518e662cd77a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#afc4401e48bdcb719cd61518e662cd77a">ext2_unmount</a> (<a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *vol)</td></tr>
+<tr class="memdesc:afc4401e48bdcb719cd61518e662cd77a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Unmount an ext2 volume.  <br /></td></tr>
 <tr class="separator:afc4401e48bdcb719cd61518e662cd77a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
@@ -152,31 +152,14 @@ Variables</h2></td></tr>
 <tr class="memitem:a0c783e8df81c4a4b1ecd0fd5f48c58b8" id="r_a0c783e8df81c4a4b1ecd0fd5f48c58b8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#a0c783e8df81c4a4b1ecd0fd5f48c58b8">g_volumes</a> [<a class="el" href="src_2fs_2ext2_2internal_8h.html#a61f5d2985488c3086e1d1f2f1a7ab804">EXT2_MAX_VOLUMES</a>]</td></tr>
 <tr class="memdesc:a0c783e8df81c4a4b1ecd0fd5f48c58b8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mounted-volume pool. Sized at <a class="el" href="src_2fs_2ext2_2internal_8h.html#a61f5d2985488c3086e1d1f2f1a7ab804">EXT2_MAX_VOLUMES</a> to cap the static superblock + GDT footprint.  <br /></td></tr>
 <tr class="separator:a0c783e8df81c4a4b1ecd0fd5f48c58b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afb1fbf9a4d6a50532bbffd5c001e14f3" id="r_afb1fbf9a4d6a50532bbffd5c001e14f3"><td class="memItemLeft" align="right" valign="top">const <a class="el" href="structblockdev__t.html">blockdev_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#afb1fbf9a4d6a50532bbffd5c001e14f3">g_default_dev</a></td></tr>
+<tr class="memitem:afb1fbf9a4d6a50532bbffd5c001e14f3" id="r_afb1fbf9a4d6a50532bbffd5c001e14f3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structblockdev__t.html">blockdev_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="super_8c.html#afb1fbf9a4d6a50532bbffd5c001e14f3">g_default_dev</a></td></tr>
 <tr class="memdesc:afb1fbf9a4d6a50532bbffd5c001e14f3"><td class="mdescLeft">&#160;</td><td class="mdescRight">First-registered block device; used by <code>mount</code>("ext2") when no source path is supplied.  <br /></td></tr>
 <tr class="separator:afb1fbf9a4d6a50532bbffd5c001e14f3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Block-level I/O, superblock + GDT writeback, volume bring-up. </p>
-<p>Owns the per-volume state (<a class="el" href="src_2fs_2ext2_2internal_8h.html#a0c783e8df81c4a4b1ecd0fd5f48c58b8">g_volumes</a>) and the default device pointer (<a class="el" href="src_2fs_2ext2_2internal_8h.html#afb1fbf9a4d6a50532bbffd5c001e14f3">g_default_dev</a>), plus the low-level block read/write primitives every other ext2 module routes through. Mount and init also live here because they are the only callers that touch the raw superblock layout. </p>
+<p>Owns the per-volume state (<a class="el" href="src_2fs_2ext2_2internal_8h.html#a0c783e8df81c4a4b1ecd0fd5f48c58b8">g_volumes</a>) and the default device pointer (<a class="el" href="src_2fs_2ext2_2internal_8h.html#afb1fbf9a4d6a50532bbffd5c001e14f3">g_default_dev</a>), plus the low-level block read/write primitives every other ext2 module routes through. </p>
 </div><h2 class="groupheader">Macro Definition Documentation</h2>
-<a id="a1b957f6ef1cf512add7a454c902324d9" name="a1b957f6ef1cf512add7a454c902324d9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1b957f6ef1cf512add7a454c902324d9">&#9670;&#160;</a></span>EXT2_REV0_INODE_SIZE</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define EXT2_REV0_INODE_SIZE&#160;&#160;&#160;128u</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Default on-disk inode size for revision-0 ext2 volumes. </p>
-<p>Revision 0 has no <code>s_inode_size</code> field; the size is fixed at 128. Revision ≥ 1 reads it from the superblock instead. </p>
-
-</div>
-</div>
 <a id="ac1f754cdd44a56a29bf57aed6a6aaab4" name="ac1f754cdd44a56a29bf57aed6a6aaab4"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ac1f754cdd44a56a29bf57aed6a6aaab4">&#9670;&#160;</a></span>EXT2_SB_SECTOR_COUNT</h2>
 
@@ -184,7 +167,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define EXT2_SB_SECTOR_COUNT&#160;&#160;&#160;2u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> EXT2_SB_SECTOR_COUNT&#160;&#160;&#160;2u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -200,7 +183,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define EXT2_SB_SECTOR_OFFSET&#160;&#160;&#160;2u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> EXT2_SB_SECTOR_OFFSET&#160;&#160;&#160;2u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -221,9 +204,9 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> * claim_free_volume_slot </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> * claim_free_volume_slot </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -236,7 +219,6 @@ Variables</h2></td></tr>
 </div><div class="memdoc">
 
 <p>Claim the first free slot in <a class="el" href="src_2fs_2ext2_2internal_8h.html#a0c783e8df81c4a4b1ecd0fd5f48c58b8">g_volumes</a>. </p>
-<dl class="section return"><dt>Returns</dt><dd>Slot pointer, or NULL when the pool is full. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -252,20 +234,20 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ext2_init </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> ext2_init </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structblockdev__t.html">blockdev_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structblockdev__t.html">blockdev_t</a> *&#160;</td>
           <td class="paramname"><em>dev</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Initialise the ext2 driver: clear the volume + file pools and register the fs type with the VFS. </p>
-<p>Initialize the ext2 driver and register it with the VFS.</p>
+<p>Initialize the ext2 driver and register it with the VFS. </p>
+<p>Sets <code>dev</code> as the default block device for subsequent <code>ext2_ops_mount</code> calls (the ones triggered by <code>vfs_mount</code>("ext2", ...)). Must be called after <code>vfs_init</code> but before any <code>vfs_mount</code> for the ext2 filesystem type.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">dev</td><td>Default block device that subsequent <code>mount</code>("ext2") calls will pick up when no <code>source</code> is supplied. </td></tr>
+    <tr><td class="paramname">dev</td><td>Block device used for the root filesystem mount. </td></tr>
   </table>
   </dd>
 </dl>
@@ -277,7 +259,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="super_8c_a33024e70ff9fc8299e2c55f91fd17a77_icgraph.svg" width="236" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="super_8c_a33024e70ff9fc8299e2c55f91fd17a77_icgraph.svg" width="492" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -291,7 +273,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> * ext2_mount </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structblockdev__t.html">blockdev_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structblockdev__t.html">blockdev_t</a> *&#160;</td>
           <td class="paramname"><em>dev</em>, </td>
         </tr>
         <tr>
@@ -308,17 +290,15 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Mount an ext2 partition: read the superblock, validate the magic, load the group descriptor table into RAM, mark the slot live. </p>
-<p>Mount an ext2 volume.</p>
-<p>Linear bring-up: each helper either succeeds or rolls back what it allocated. Errors funnel to a single NULL return with a console message, so the caller doesn't need an errno channel.</p>
+<p>Mount an ext2 volume. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">dev</td><td>Block device backing the volume. </td></tr>
-    <tr><td class="paramname">partition_lba</td><td>Partition start, in sectors. </td></tr>
+    <tr><td class="paramname">dev</td><td>Block device to read/write sectors from. </td></tr>
+    <tr><td class="paramname">partition_lba</td><td>Start of partition (0 for whole disk). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Volume handle on success, NULL on slot exhaustion / bad magic / OOM. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Volume pointer, or NULL on error. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -339,7 +319,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void ext2_unmount </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> ext2_unmount </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em></td><td>)</td>
@@ -348,15 +328,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Unmount an ext2 partition. </p>
-<p>Unmount an ext2 volume.</p>
-<p>Flushes metadata and frees the volume descriptor slot.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume to unmount. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Unmount an ext2 volume. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -381,16 +353,8 @@ Here is the call graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Persist superblock + GDT in a single call. </p>
-<p>Flush the in-memory superblock + group descriptor table back to disk.</p>
-<p>Called by every mutating op (mkdir, unlink, write…) so a crash between the in-memory mutation and the next flush only loses content, never the structural metadata that points at it.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume whose in-memory metadata is dirty. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, the first negative errno encountered otherwise. </dd></dl>
+<p>Flush the in-memory superblock + group descriptor table back to disk. </p>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, negative errno on I/O failure. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -399,7 +363,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="super_8c_aa50c8585de644b8e72f4a802b28ba90f_icgraph.svg" width="100%" height="590"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="super_8c_aa50c8585de644b8e72f4a802b28ba90f_icgraph.svg" width="488" height="382"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -414,7 +378,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> load_group_descriptors </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> load_group_descriptors </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em></td><td>)</td>
@@ -429,18 +393,11 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Allocate <code>vol-&gt;groups</code> and fill it from disk. </p>
-<p>Uses a temporary contiguous buffer to absorb the multi-block read, then copies into the typed <code>groups</code> array. Two allocations are required — <code>groups</code> must outlive the function but <code>gdt_buf</code> doesn't.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume (already populated by <a class="el" href="super_8c.html#a20f17625f9f258c6f88923cdecdfe050">populate_volume_from_sb</a>). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -ENOMEM / -EIO otherwise; on failure <code>vol-&gt;groups</code> is freed and left NULL. </dd></dl>
+<p>Uses a temporary contiguous buffer to absorb the multi-block read, then copies into the typed <code>groups</code> array. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="super_8c_a7e5871019086e0c87445b360aa3fb23b_cgraph.svg" width="100%" height="512"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="super_8c_a7e5871019086e0c87445b360aa3fb23b_cgraph.svg" width="100%" height="553"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -460,7 +417,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void populate_volume_from_sb </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> populate_volume_from_sb </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em>, </td>
@@ -468,7 +425,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const <a class="el" href="structblockdev__t.html">blockdev_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structblockdev__t.html">blockdev_t</a> *&#160;</td>
           <td class="paramname"><em>dev</em>, </td>
         </tr>
         <tr>
@@ -480,7 +437,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const ext2_superblock_t *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_superblock_t</a> *&#160;</td>
           <td class="paramname"><em>sb</em>&#160;</td>
         </tr>
         <tr>
@@ -497,16 +454,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Populate <code>vol's</code> cached fields from the on-disk superblock. </p>
-<p>Caches the derived counts (block size, inode size, group count) so the rest of the driver doesn't recompute them per call. Revision 0 has no <code>s_inode_size</code>, so the default <a class="el" href="super_8c.html#a1b957f6ef1cf512add7a454c902324d9">EXT2_REV0_INODE_SIZE</a> is used.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume to populate. </td></tr>
-    <tr><td class="paramname">dev</td><td>Underlying block device. </td></tr>
-    <tr><td class="paramname">partition_lba</td><td>Partition start. </td></tr>
-    <tr><td class="paramname">sb</td><td>Source superblock. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Caches the derived counts (block size, inode size, group count). </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -530,9 +478,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> read_partition_superblock </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> read_partition_superblock </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structblockdev__t.html">blockdev_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structblockdev__t.html">blockdev_t</a> *&#160;</td>
           <td class="paramname"><em>dev</em>, </td>
         </tr>
         <tr>
@@ -561,20 +509,47 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Read the on-disk superblock and validate its magic. </p>
-<p>Goes via the raw <code>dev-&gt;read</code> because the volume isn't bootstrapped yet — <a class="el" href="src_2fs_2ext2_2internal_8h.html#aa5bd870dfa18380a27b8bebacc06bea6">vol_read_sectors</a> needs a populated <code>vol</code>.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">dev</td><td>Block device. </td></tr>
-    <tr><td class="paramname">partition_lba</td><td>Sector offset of the partition start. </td></tr>
-    <tr><td class="paramname">sb_buf</td><td>Output buffer (<code>EXT2_MIN_BLOCK_SIZE</code> bytes). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -EIO on read failure, -EINVAL on bad magic. </dd></dl>
+<p>Goes via the raw <code>dev-&gt;read</code> because the volume isn't bootstrapped yet</p><ul>
+<li><a class="el" href="src_2fs_2ext2_2internal_8h.html#aa5bd870dfa18380a27b8bebacc06bea6">vol_read_sectors</a> needs a populated <code>vol</code>. </li>
+</ul>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="super_8c_ae854296369d7f4018cd7f515c2443ee6_icgraph.svg" width="528" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a8a7318b31d9ede3bb48c452b6a2e7ef8" name="a8a7318b31d9ede3bb48c452b6a2e7ef8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a7318b31d9ede3bb48c452b6a2e7ef8">&#9670;&#160;</a></span>superblock_supported()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> superblock_supported </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ext2_superblock_t</a> *&#160;</td>
+          <td class="paramname"><em>sb</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Whether the driver can write this volume without damaging it. </p>
+<p>ext4 shares the magic number, its features tell it apart. An ext3 volume that was unmounted properly is also a valid ext2 one. </p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="super_8c_a8a7318b31d9ede3bb48c452b6a2e7ef8_icgraph.svg" width="503" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -588,7 +563,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> vol_read_block </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em>, </td>
         </tr>
         <tr>
@@ -600,7 +575,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>buf</em>&#160;</td>
         </tr>
         <tr>
@@ -611,18 +586,15 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Read one ext2 block worth of bytes into <code>buf</code>. </p>
-<p>Read one filesystem block (vol-relative) into <code>buf</code>.</p>
-<p>Translates the ext2-level block number to the underlying device's sector range. Every metadata + data read in the driver goes through this so the block-to-sector ratio lives in exactly one place.</p>
+<p>Read one filesystem block (vol-relative) into <code>buf</code>. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">vol</td><td>Source volume. </td></tr>
-    <tr><td class="paramname">block</td><td>Ext2 block number. </td></tr>
-    <tr><td class="paramname">buf</td><td>Destination buffer (≥ <code>vol-&gt;block_size</code> bytes). </td></tr>
+    <tr><td class="paramname">block</td><td>Block number (0 = superblock area). </td></tr>
+    <tr><td class="paramname">buf</td><td>Destination buffer of <code>vol-&gt;block_size</code> bytes. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Bytes transferred on success, negative errno on I/O failure. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, negative errno on I/O failure. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -645,7 +617,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> vol_write_block </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em>, </td>
         </tr>
         <tr>
@@ -657,7 +629,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>buf</em>&#160;</td>
         </tr>
         <tr>
@@ -668,18 +640,14 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Write one ext2 block worth of bytes from <code>buf</code>. </p>
-<p>Companion of <a class="el" href="src_2fs_2ext2_2internal_8h.html#a0af99b5a1720e9044d8a83f3cbe66d97">vol_read_block</a> for writes.</p>
-<p>Counterpart of <a class="el" href="src_2fs_2ext2_2internal_8h.html#a0af99b5a1720e9044d8a83f3cbe66d97">vol_read_block</a>; same single-source-of-truth rationale for the block-to-sector translation.</p>
+<p>Companion of <a class="el" href="src_2fs_2ext2_2internal_8h.html#a0af99b5a1720e9044d8a83f3cbe66d97">vol_read_block</a> for writes. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">vol</td><td>Target volume. </td></tr>
-    <tr><td class="paramname">block</td><td>Ext2 block number. </td></tr>
-    <tr><td class="paramname">buf</td><td>Source buffer (≥ <code>vol-&gt;block_size</code> bytes). </td></tr>
+    <tr><td class="paramname">buf</td><td>Source buffer of <code>vol-&gt;block_size</code> bytes. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Bytes transferred on success, negative errno on I/O failure. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>0 on success, negative errno on I/O failure. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -703,7 +671,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> write_group_descriptors </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> write_group_descriptors </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em></td><td>)</td>
@@ -718,23 +686,16 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Persist the group descriptor table back to disk. </p>
-<p>Walks block-by-block so a single huge GDT split across many blocks doesn't need a contiguous kmalloc the size of the whole table — only one block's worth of scratch.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume with the mutated <code>vol-&gt;groups</code>. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, negative errno on I/O failure or OOM. </dd></dl>
+<p>Walks block-by-block to only need one block of scratch memory. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="super_8c_ab583d07e6992607105e3b289df85efc6_cgraph.svg" width="100%" height="530"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="super_8c_ab583d07e6992607105e3b289df85efc6_cgraph.svg" width="100%" height="553"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="super_8c_ab583d07e6992607105e3b289df85efc6_icgraph.svg" width="100%" height="590"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="super_8c_ab583d07e6992607105e3b289df85efc6_icgraph.svg" width="100%" height="586"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -749,7 +710,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> write_superblock </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> write_superblock </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structext2__volume__t.html">ext2_volume_t</a> *&#160;</td>
           <td class="paramname"><em>vol</em></td><td>)</td>
@@ -764,14 +725,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Persist the in-memory superblock back to disk. </p>
-<p>Read-modify-write because the superblock lives inside a 1 KiB block that may have other bytes we don't model; reading first preserves those.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">vol</td><td>Volume with the mutated <code>vol-&gt;sb</code>. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, negative errno on I/O failure. </dd></dl>
+<p>Read-modify-write because the superblock lives inside a 1 KiB block that may have other bytes we don't model; reading first preserves those. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -780,7 +734,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="super_8c_a9317379514987ab108f12351bd0aa464_icgraph.svg" width="100%" height="590"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="super_8c_a9317379514987ab108f12351bd0aa464_icgraph.svg" width="100%" height="586"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -793,13 +747,13 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="structblockdev__t.html">blockdev_t</a>* g_default_dev</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structblockdev__t.html">blockdev_t</a>* g_default_dev</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>First-registered block device; used by <code>mount</code>("ext2") when no source path is supplied. </p>
-<p>Default block device — first to register, used by mount("ext2") when no <code>source</code> path is supplied. Defined in <code><a class="el" href="super_8c.html" title="Block-level I/O, superblock + GDT writeback, volume bring-up.">super.c</a></code>. </p>
+<p>Block device mounted when no source is given. </p>
 
 </div>
 </div>
@@ -816,7 +770,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Mounted-volume pool. Sized at <a class="el" href="src_2fs_2ext2_2internal_8h.html#a61f5d2985488c3086e1d1f2f1a7ab804">EXT2_MAX_VOLUMES</a> to cap the static superblock + GDT footprint. </p>
-<p>Mounted-volume pool. Defined in <code><a class="el" href="super_8c.html" title="Block-level I/O, superblock + GDT writeback, volume bring-up.">super.c</a></code>. </p>
+<p>Mounted volumes. </p>
 
 </div>
 </div>

@@ -1,0 +1,21 @@
+<map id="send_sequence" name="send_sequence">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,56,128,81"/>
+<area shape="rect" id="Node000002" href="$api_8c.html#acb3341aad43b4d1cf1c2121189cf2cc2" title="DECCKM state. When true the keyboard layer emits SS3 (OA) for cursor keys instead of CSI ([A)...." alt="" coords="176,31,383,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="128,59,162,55,163,60,128,64"/>
+<area shape="rect" id="Node000003" href="$tty_8c.html#ab1595e46369640a602d285cd4bc93a45" title="Queue one input byte. Called from the keyboard interrupt." alt="" coords="239,80,319,105"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="128,73,226,84,225,89,128,78"/>
+<area shape="rect" id="Node000004" href="$tty_8c.html#a3cb2d17fd82b8314f57fb846e4f8d724" title=" " alt="" coords="455,5,546,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="319,83,382,65,406,53,430,40,446,33,448,38,432,44,408,57,384,70,320,88"/>
+<area shape="rect" id="Node000005" href="$tty_8c.html#a23fdf59d71f048a4a0a05d52a76cd2cf" title="Signal of an interrupt key, 0 for the others." alt="" coords="455,55,546,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="319,85,441,71,442,77,320,91"/>
+<area shape="rect" id="Node000006" href="$sched_8c.html#af8f3f5035ec10e028284cbb3207f3dd1" title="Tell the waiting processes that a file became ready. Safe from IRQ." alt="" coords="444,104,557,129"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="320,94,430,106,430,112,319,100"/>
+<area shape="rect" id="Node000008" href="$group_8c.html#aeac6d8dc8c5b075d5fea5a1d85ff5758" title="Deliver signum to a process group, 0 only checks that it exists." alt="" coords="431,153,571,179"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="320,103,449,146,448,151,318,108"/>
+<area shape="rect" id="Node000007" href="$sched_8c.html#a26d1a4bc7237cf451b99db084047f695" title="Wake every process that sleeps on channel. Safe from IRQ." alt="" coords="619,104,725,129"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="558,114,605,114,605,119,558,119"/>
+<area shape="rect" id="Node000009" href="$group_8c.html#a14fa25260602fb7fece5d4ba16b3b06a" title="Whether p is a process: not a thread, nor a part of the kernel." alt="" coords="627,153,717,179"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="571,163,613,163,613,169,571,169"/>
+<area shape="rect" id="Node000010" href="$signal_8c.html#a7074927000ae63eff0dbe4b580f4036e" title="Asynchronously deliver a signal to a process." alt="" coords="624,203,720,228"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="546,176,614,196,613,201,545,181"/>
+</map>

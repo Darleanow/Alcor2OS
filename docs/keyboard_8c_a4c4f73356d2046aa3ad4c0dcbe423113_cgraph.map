@@ -1,0 +1,26 @@
+<map id="keyboard_irq" name="keyboard_irq">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,157,112,183"/>
+<area shape="rect" id="Node000002" href="$io_8h.html#a72469337290ae306e228d538970aef1d" title="Read a byte from an I/O port." alt="" coords="196,132,239,157"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="112,159,182,148,183,153,113,164"/>
+<area shape="rect" id="Node000003" href="$kbd__layout_8c.html#a667855d7fc8520b6ce4f7d675d8dd350" title="Handle one scancode. Called from the keyboard interrupt." alt="" coords="160,181,275,207"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="113,175,147,181,146,186,112,181"/>
+<area shape="rect" id="Node000004" href="$kbd__layout_8c.html#a9360949a887b51d927c1e9cfe0ae4aa3" title=" " alt="" coords="323,56,436,81"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="253,179,273,167,288,150,297,134,305,117,321,99,337,86,340,91,325,103,310,120,301,136,293,153,276,171,256,183"/>
+<area shape="rect" id="Node000006" href="$tty_8c.html#ab1595e46369640a602d285cd4bc93a45" title="Queue one input byte. Called from the keyboard interrupt." alt="" coords="739,107,819,132"/>
+<area shape="poly" id="edge13_Node000003_Node000006" title=" " alt="" coords="267,179,322,166,434,148,545,134,724,119,725,125,546,139,435,153,323,171,268,184"/>
+<area shape="rect" id="Node000016" href="$kbd__layout_8c.html#a60426e040ccac9114d1e1137070d0fb6" title=" " alt="" coords="323,181,436,207"/>
+<area shape="poly" id="edge6_Node000003_Node000016" title=" " alt="" coords="275,191,309,191,309,197,275,197"/>
+<area shape="rect" id="Node000019" href="$kbd__layout_8c.html#aa97b17afa98c529295c09619c1abe862" title=" " alt="" coords="526,256,649,281"/>
+<area shape="poly" id="edge12_Node000003_Node000019" title=" " alt="" coords="273,204,323,215,513,253,512,258,322,221,271,209"/>
+<area shape="rect" id="Node000021" href="$kbd__layout_8c.html#a24628cfeaf0da2c71f5b8c3ea17f3563" title="Track a modifier key." alt="" coords="326,283,433,308"/>
+<area shape="poly" id="edge11_Node000003_Node000021" title=" " alt="" coords="239,205,324,261,345,273,342,278,321,266,236,209"/>
+<area shape="rect" id="Node000005" href="$kbd__layout_8c.html#a3828c88e442700a48bb800d5a28e36e5" title=" " alt="" coords="550,5,625,31"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="432,53,536,28,537,33,433,58"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="437,70,554,80,691,98,725,104,724,110,690,103,553,86,436,75"/>
+<area shape="rect" id="Node000017" href="$grid_8c.html#a81d1fb9846695e15207aab71a96d8ff9" title="Show lines newer rows, at the next tick. Safe from IRQ." alt="" coords="484,157,691,183"/>
+<area shape="poly" id="edge7_Node000016_Node000017" title=" " alt="" coords="436,185,470,181,471,186,437,190"/>
+<area shape="rect" id="Node000018" href="$grid_8c.html#a8a8b369ad40c10e99dc55ebc36ced5b9" title="Show lines older rows, at the next tick. Safe from IRQ." alt="" coords="493,207,681,232"/>
+<area shape="poly" id="edge8_Node000016_Node000018" title=" " alt="" coords="437,198,480,204,480,209,436,204"/>
+<area shape="poly" id="edge9_Node000016_Node000019" title=" " alt="" coords="404,204,441,224,485,242,513,251,512,256,483,247,439,228,402,209"/>
+<area shape="poly" id="edge10_Node000019_Node000006" title=" " alt="" coords="648,260,670,253,689,242,714,221,735,194,764,143,769,146,740,197,718,224,692,247,672,258,650,265"/>
+</map>

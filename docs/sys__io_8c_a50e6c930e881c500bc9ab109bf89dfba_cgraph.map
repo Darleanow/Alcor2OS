@@ -1,0 +1,20 @@
+<map id="sys_readv" name="sys_readv">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,129,93,155"/>
+<area shape="rect" id="Node000002" href="$sys__io_8c.html#ab38ca8a12d444d422110e6cf01668b6f" title="Read up to count bytes from fd into buf." alt="" coords="160,104,240,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="93,132,146,123,147,128,94,137"/>
+<area shape="rect" id="Node000105" href="$user_8c.html#a6b6058c70ffe2fb9cefb432244dafa13" title="Whether size bytes at ptr can be read." alt="" coords="141,153,259,179"/>
+<area shape="poly" id="edge8_Node000001_Node000105" title=" " alt="" coords="94,146,128,152,127,157,93,152"/>
+<area shape="rect" id="Node000003" href="$user_8c.html#a361f38522cfac5d166f37be7bcfa38b0" title="Whether size bytes at ptr can be read and written." alt="" coords="307,104,461,129"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="240,114,293,114,293,119,240,119"/>
+<area shape="rect" id="Node000072" href="$vfs_8c.html#aa43ccf694fc49a889902be97e38e32db" title="Read up to count bytes from fd into buf." alt="" coords="345,55,423,80"/>
+<area shape="poly" id="edge4_Node000002_Node000072" title=" " alt="" coords="240,104,331,79,332,84,241,109"/>
+<area shape="rect" id="Node000004" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="509,153,628,179"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="433,127,508,147,506,152,432,132"/>
+<area shape="rect" id="Node000073" href="$vfs_8c.html#a6904f0df3ab5a194acff333d864bf92d" title=" " alt="" coords="528,55,609,80"/>
+<area shape="poly" id="edge5_Node000072_Node000073" title=" " alt="" coords="423,65,514,65,514,70,423,70"/>
+<area shape="rect" id="Node000074" href="$vfs_8c.html#afedf0b113f1d413c09f139d8012346f1" title="Translate a process fd number to its OFT index." alt="" coords="529,104,608,129"/>
+<area shape="poly" id="edge6_Node000072_Node000074" title=" " alt="" coords="424,75,517,100,516,105,423,80"/>
+<area shape="rect" id="Node000076" href="$pipe_8c.html#a0808e79c1f5d4088525ea36f30518d10" title="Read up to count bytes from the pipe&#39;s read end." alt="" coords="512,5,625,31"/>
+<area shape="poly" id="edge7_Node000072_Node000076" title=" " alt="" coords="423,54,507,32,508,37,424,60"/>
+<area shape="poly" id="edge9_Node000105_Node000004" title=" " alt="" coords="259,163,496,163,496,169,259,169"/>
+</map>

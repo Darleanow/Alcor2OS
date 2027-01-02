@@ -1,0 +1,12 @@
+<map id="arrow_moved" name="arrow_moved">
+<area shape="rect" id="Node000001" title="Whether the arrow is not where the mouse is." alt="" coords="464,31,575,56"/>
+<area shape="rect" id="Node000002" href="$fb__console_2mouse_8c.html#a8c6f4c879881d4fbd252c1ebd0a13ad6" title="Before the cells are drawn: erase the arrow if the mouse moved." alt="" coords="313,5,416,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="450,35,416,29,417,24,451,29"/>
+<area shape="rect" id="Node000020" href="$api_8c.html#a43fb2ac849792070c6ad47b5b3c75087" title="Draw what is late, blink, scroll and follow the mouse. Called by the timer interrupt." alt="" coords="18,55,141,80"/>
+<area shape="poly" id="edge5_Node000001_Node000020" title=" " alt="" coords="451,50,141,67,141,61,450,44"/>
+<area shape="rect" id="Node000003" href="$render_8c.html#a6765cdcebe5c8445969d5f76345df457" title="Draw what changed since the last call." alt="" coords="201,5,265,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,21,266,21,266,15,300,15"/>
+<area shape="rect" id="Node000004" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after fb_console_yield; repaints the full cell grid." alt="" coords="5,5,153,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="188,21,153,21,153,15,188,15"/>
+<area shape="poly" id="edge4_Node000003_Node000020" title=" " alt="" coords="189,35,121,57,119,52,187,30"/>
+</map>

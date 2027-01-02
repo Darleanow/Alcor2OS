@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" target="_top" xlink:title="Get the length of a null&#45;terminated string.">
+<g id="a_Node000002"><a xlink:href="kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" target="_top" xlink:title="Get string length.">
 <polygon fill="white" stroke="#666666" points="211,-56 161,-56 161,-37 211,-37 211,-56"/>
 <text text-anchor="middle" x="186" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">kstrlen</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" target="_top" xlink:title="Zero&#45;fill a memory region.">
+<g id="a_Node000003"><a xlink:href="kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" target="_top" xlink:title="Zero memory region.">
 <polygon fill="white" stroke="#666666" points="208,-19 164,-19 164,0 208,0 208,-19"/>
 <text text-anchor="middle" x="186" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">kzero</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="kstdlib_8c.html#a53f4ad004ca51ec3d2aa9dbe906a23c0" target="_top" xlink:title="Fill memory with a byte value.">
+<g id="a_Node000004"><a xlink:href="kstdlib_8c.html#a53f4ad004ca51ec3d2aa9dbe906a23c0" target="_top" xlink:title="Set memory to value.">
 <polygon fill="white" stroke="#666666" points="310,-19 247,-19 247,0 310,0 310,-19"/>
 <text text-anchor="middle" x="278.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">kmemset</text>
 </a>

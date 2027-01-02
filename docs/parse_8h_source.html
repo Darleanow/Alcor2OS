@@ -85,14 +85,28 @@ $(document).ready(function() { init_codefold(0); });
 <div class="line"><a id="l00006" name="l00006"></a><span class="lineno">    6</span><span class="preprocessor">#ifndef VEGA_PARSE_H</span></div>
 <div class="line"><a id="l00007" name="l00007"></a><span class="lineno">    7</span><span class="preprocessor">#define VEGA_PARSE_H</span></div>
 <div class="line"><a id="l00008" name="l00008"></a><span class="lineno">    8</span> </div>
-<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;<a class="code" href="ast_8h.html">vega/ast.h</a>&gt;</span></div>
-<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span> </div>
-<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span><a class="code hl_struct" href="structast__node.html">ast_t</a> *<a class="code hl_function" href="parse_8h.html#a37fb9f6bddc87aa3381e31f183663b88">vega_parse</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *line);</div>
+<div class="line"><a id="l00009" name="l00009"></a><span class="lineno">    9</span><span class="preprocessor">#include &lt;stdbool.h&gt;</span></div>
+<div class="line"><a id="l00010" name="l00010"></a><span class="lineno">   10</span><span class="preprocessor">#include &lt;<a class="code" href="ast_8h.html">vega/ast.h</a>&gt;</span></div>
+<div class="line"><a id="l00011" name="l00011"></a><span class="lineno">   11</span> </div>
+<div class="foldopen" id="foldopen00012" data-start="{" data-end="};">
+<div class="line"><a id="l00012" name="l00012"></a><span class="lineno"><a class="line" href="structparse__error__t.html">   12</a></span><span class="keyword">typedef</span> <span class="keyword">struct</span></div>
+<div class="line"><a id="l00013" name="l00013"></a><span class="lineno">   13</span>{</div>
+<div class="line"><a id="l00014" name="l00014"></a><span class="lineno"><a class="line" href="structparse__error__t.html#af3759c51ce8423c8a22889376075e37a">   14</a></span>  <span class="keywordtype">bool</span> <a class="code hl_variable" href="structparse__error__t.html#af3759c51ce8423c8a22889376075e37a">failed</a>;</div>
+<div class="line"><a id="l00015" name="l00015"></a><span class="lineno"><a class="line" href="structparse__error__t.html#a967dac6c14ea55e927160ea47c625063">   15</a></span>  <span class="keywordtype">bool</span> <a class="code hl_variable" href="structparse__error__t.html#a967dac6c14ea55e927160ea47c625063">incomplete</a>; <span class="comment">/* the text ends too early: more of it could be right */</span></div>
+<div class="line"><a id="l00016" name="l00016"></a><span class="lineno"><a class="line" href="structparse__error__t.html#ae87419b3177d63dabe5c69ce95008b0a">   16</a></span>  <span class="keywordtype">char</span> message[80];</div>
+<div class="line"><a id="l00017" name="l00017"></a><span class="lineno">   17</span>} <a class="code hl_struct" href="structparse__error__t.html">parse_error_t</a>;</div>
+</div>
 <div class="line"><a id="l00018" name="l00018"></a><span class="lineno">   18</span> </div>
-<div class="line"><a id="l00019" name="l00019"></a><span class="lineno">   19</span><span class="preprocessor">#endif </span><span class="comment">/* VEGA_PARSE_H */</span><span class="preprocessor"></span></div>
-<div class="ttc" id="aast_8h_html"><div class="ttname"><a href="ast_8h.html">ast.h</a></div><div class="ttdoc">vega abstract syntax tree node types and constructors.</div></div>
-<div class="ttc" id="aparse_8h_html_a37fb9f6bddc87aa3381e31f183663b88"><div class="ttname"><a href="parse_8h.html#a37fb9f6bddc87aa3381e31f183663b88">vega_parse</a></div><div class="ttdeci">ast_t * vega_parse(const char *line)</div><div class="ttdoc">Parse line into an AST.</div><div class="ttdef"><b>Definition</b> parse.c:553</div></div>
-<div class="ttc" id="astructast__node_html"><div class="ttname"><a href="structast__node.html">ast_node</a></div><div class="ttdoc">AST node. CMD nodes own a heap argv and an optional redir list; binary nodes own their two children....</div><div class="ttdef"><b>Definition</b> ast.h:64</div></div>
+<div class="line"><a id="l00021" name="l00021"></a><span class="lineno">   21</span><a class="code hl_struct" href="structast.html">ast_t</a> *<a class="code hl_function" href="parse_8h.html#a9f943ec008ab733976e1e014fcc389c9">vega_parse</a>(<span class="keyword">const</span> <span class="keywordtype">char</span> *<a class="code hl_define" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">script</a>, <a class="code hl_struct" href="structparse__error__t.html">parse_error_t</a> *error);</div>
+<div class="line"><a id="l00022" name="l00022"></a><span class="lineno">   22</span> </div>
+<div class="line"><a id="l00023" name="l00023"></a><span class="lineno">   23</span><span class="preprocessor">#endif </span><span class="comment">/* VEGA_PARSE_H */</span><span class="preprocessor"></span></div>
+<div class="ttc" id="aast_8h_html"><div class="ttname"><a href="ast_8h.html">ast.h</a></div><div class="ttdoc">Syntax tree of a script.</div></div>
+<div class="ttc" id="ablock__cache_8c_html_a07b25f8e81c55781f782985b6b5ed802"><div class="ttname"><a href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">BLOCK_SECTORS</a></div><div class="ttdeci">#define BLOCK_SECTORS</div><div class="ttdef"><b>Definition</b> block_cache.c:21</div></div>
+<div class="ttc" id="aparse_8h_html_a9f943ec008ab733976e1e014fcc389c9"><div class="ttname"><a href="parse_8h.html#a9f943ec008ab733976e1e014fcc389c9">vega_parse</a></div><div class="ttdeci">ast_t * vega_parse(const char *script, parse_error_t *error)</div><div class="ttdef"><b>Definition</b> parse.c:284</div></div>
+<div class="ttc" id="astructast_html"><div class="ttname"><a href="structast.html">ast</a></div><div class="ttdoc">A node. The body of a block is NULL when it is empty.</div><div class="ttdef"><b>Definition</b> ast.h:68</div></div>
+<div class="ttc" id="astructparse__error__t_html"><div class="ttname"><a href="structparse__error__t.html">parse_error_t</a></div><div class="ttdef"><b>Definition</b> parse.h:13</div></div>
+<div class="ttc" id="astructparse__error__t_html_a967dac6c14ea55e927160ea47c625063"><div class="ttname"><a href="structparse__error__t.html#a967dac6c14ea55e927160ea47c625063">parse_error_t::incomplete</a></div><div class="ttdeci">bool incomplete</div><div class="ttdef"><b>Definition</b> parse.h:15</div></div>
+<div class="ttc" id="astructparse__error__t_html_af3759c51ce8423c8a22889376075e37a"><div class="ttname"><a href="structparse__error__t.html#af3759c51ce8423c8a22889376075e37a">parse_error_t::failed</a></div><div class="ttdeci">bool failed</div><div class="ttdef"><b>Definition</b> parse.h:14</div></div>
 </div><!-- fragment --></div><!-- contents -->
 <!-- start footer part -->
 <hr class="footer"/><address class="footer"><small>

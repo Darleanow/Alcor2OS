@@ -1,40 +1,38 @@
 <map id="sh_source_vconf" name="sh_source_vconf">
-<area shape="rect" id="Node000001" title="Read path and execute its content via vega_run." alt="" coords="5,141,136,166"/>
-<area shape="rect" id="Node000002" href="$vconf_8c.html#a7d887e982f58c0697237972bf97fcbb4" title="Read the whole content of fd into a freshly malloc&#39;d buffer." alt="" coords="188,115,263,141"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,140,174,134,175,139,136,145"/>
-<area shape="rect" id="Node000003" href="$vega_8c.html#a95d9a07c640e9123954c98285e304307" title="Parse and execute one line of vega input." alt="" coords="184,165,267,190"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="136,161,171,166,170,172,136,166"/>
-<area shape="rect" id="Node000004" href="$ast_8c.html#aae44fe1727e0225285b3c5b0af4faa46" title="Free an AST node and everything it owns. NULL&#45;safe." alt="" coords="654,338,729,363"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="246,162,265,150,318,111,357,78,399,49,459,26,501,12,536,4,569,6,606,26,623,47,638,79,663,163,680,253,690,324,684,325,675,254,658,164,633,81,619,50,602,30,568,12,536,9,502,18,461,31,402,54,360,82,321,116,268,154,248,167"/>
-<area shape="rect" id="Node000005" href="$exec_8c.html#a6f0734bc8531e4020187d8ba193a167c" title="Execute node and return its exit status (0 on success, non&#45;zero on failure, 127 if a command was not ..." alt="" coords="318,165,409,190"/>
-<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="267,175,304,175,304,180,267,180"/>
-<area shape="rect" id="Node000040" href="$core_2vega_2parse_8c.html#a37fb9f6bddc87aa3381e31f183663b88" title="Parse line into an AST." alt="" coords="315,438,412,463"/>
-<area shape="poly" id="edge13_Node000003_Node000040" title=" " alt="" coords="235,189,352,424,347,427,231,191"/>
-<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="665,339,659,330,662,320,673,314,691,311,713,315,722,323,719,327,711,320,691,317,675,319,666,323,665,329,669,337"/>
-<area shape="poly" id="edge11_Node000005_Node000005" title=" " alt="" coords="340,166,335,156,338,147,347,140,363,138,382,141,390,150,386,153,379,146,363,143,349,145,342,150,341,156,345,163"/>
-<area shape="rect" id="Node000006" href="$exec_8c.html#ae80adbc2156956a944b33f5d1be0cc55" title=" " alt="" coords="489,90,575,115"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="385,162,459,124,476,117,478,122,461,129,387,167"/>
-<area shape="rect" id="Node000035" href="$exec_8c.html#a71ef69197a1c04bbcd7e6216c03506f3" title=" " alt="" coords="477,139,587,165"/>
-<area shape="poly" id="edge7_Node000005_Node000035" title=" " alt="" coords="408,168,462,160,463,165,409,173"/>
-<area shape="rect" id="Node000037" href="$expand_8c.html#a6c6e8f6f4d0e9d5a0b001d74e308843e" title="Record the exit status of the most recently completed command." alt="" coords="460,189,604,214"/>
-<area shape="poly" id="edge8_Node000005_Node000037" title=" " alt="" coords="409,181,446,186,446,192,408,186"/>
-<area shape="rect" id="Node000008" href="$expand_8c.html#a4fda5f1bdaaefe8d10a7a1b8c9c486c9" title="Expand $&#45;syntax in src and return a new heap&#45;allocated string. The caller takes ownership and must fr..." alt="" coords="477,238,587,263"/>
-<area shape="poly" id="edge9_Node000005_Node000008" title=" " alt="" coords="388,188,461,224,478,231,476,236,459,229,386,192"/>
-<area shape="rect" id="Node000038" href="$fntab_8c.html#a1df92697cea4c74361d14515422c10ac" title="Insert or replace a function. Takes ownership of name, arg_names (and each string therein) and body." alt="" coords="491,287,573,313"/>
-<area shape="poly" id="edge10_Node000005_Node000038" title=" " alt="" coords="376,188,411,230,435,253,461,274,479,283,477,288,459,278,431,258,407,234,372,192"/>
-<area shape="rect" id="Node000027" href="$expand_8c.html#a8d600c1ad95fcb65708123c14c09769b" title="Assign value to vega variable name." alt="" coords="481,41,583,66"/>
-<area shape="poly" id="edge12_Node000005_Node000027" title=" " alt="" coords="372,163,407,120,431,96,459,75,469,69,472,74,461,80,435,100,410,124,376,166"/>
-<area shape="poly" id="edge14_Node000040_Node000004" title=" " alt="" coords="375,436,410,404,434,388,459,375,506,360,554,352,640,346,641,352,555,357,507,365,461,380,436,392,414,408,379,440"/>
-<area shape="rect" id="Node000041" href="$core_2vega_2parse_8c.html#a892d1d86bd325ddd4aec5ae1469db7e2" title=" " alt="" coords="465,438,599,463"/>
-<area shape="poly" id="edge15_Node000040_Node000041" title=" " alt="" coords="412,448,452,448,452,453,412,453"/>
-<area shape="rect" id="Node000043" href="$lexer_8c.html#ac36c645bf8348db018cfeb9588978b84" title="Initialise a lexer over the given line. The line is not modified." alt="" coords="497,487,567,513"/>
-<area shape="poly" id="edge16_Node000040_Node000043" title=" " alt="" coords="408,461,484,483,483,489,407,466"/>
-<area shape="rect" id="Node000044" href="$lexer_8c.html#a84851e4cf3d14fcf913e267852e1ab08" title="Consume and return the next token." alt="" coords="652,463,731,489"/>
-<area shape="poly" id="edge17_Node000040_Node000044" title=" " alt="" coords="378,462,413,495,436,511,461,523,500,534,531,537,563,533,603,523,634,511,661,495,664,499,636,516,605,528,564,538,532,542,499,539,459,528,433,515,409,499,374,466"/>
-<area shape="rect" id="Node000051" href="$lexer_8c.html#abbbfdf6d2487ba0569a480f8bc1f24eb" title="Free a token&#39;s heap storage if any." alt="" coords="473,589,591,614"/>
-<area shape="poly" id="edge18_Node000040_Node000051" title=" " alt="" coords="374,462,408,512,433,541,462,567,483,580,480,585,458,571,429,545,404,515,370,465"/>
-<area shape="rect" id="Node000052" href="$core_2vega_2parse_8c.html#a39c2363ce6301b51c1dc201986050d62" title=" " alt="" coords="489,389,575,414"/>
-<area shape="poly" id="edge19_Node000040_Node000052" title=" " alt="" coords="407,435,475,415,477,420,408,441"/>
-<area shape="poly" id="edge20_Node000052_Node000004" title=" " alt="" coords="572,386,640,364,641,369,574,391"/>
-<area shape="poly" id="edge21_Node000052_Node000044" title=" " alt="" coords="574,412,605,424,659,454,657,458,603,429,572,417"/>
+<area shape="rect" id="Node000001" title="Source path as a vega script with stdout redirected to /dev/null." alt="" coords="5,180,136,205"/>
+<area shape="rect" id="Node000002" href="$vconf_8c.html#ae24df02b905fbd40cf4fe34dc9e36002" title=" " alt="" coords="186,155,265,180"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="136,179,172,173,173,179,136,185"/>
+<area shape="rect" id="Node000003" href="$vega_8c.html#ab3a7a367e5c8a1934ed5545a507ddd26" title="Run a script." alt="" coords="184,204,267,229"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="136,200,171,206,170,211,136,205"/>
+<area shape="rect" id="Node000004" href="$ast_8c.html#a8e43afb2241c390e91d277b1f6012645" title="Free a tree, which can be incomplete or NULL." alt="" coords="525,31,600,56"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="249,202,265,189,279,170,287,151,296,133,313,115,362,86,414,66,466,53,511,45,512,50,467,58,416,71,364,91,316,119,300,136,292,154,284,173,269,193,252,206"/>
+<area shape="rect" id="Node000008" href="$user_2sdk_2vega_2exec_8c.html#a71cf8e98c7a6092df88962ce0522c18e" title="Forget a previous vega_interrupt()." alt="" coords="315,179,469,204"/>
+<area shape="poly" id="edge10_Node000003_Node000008" title=" " alt="" coords="266,208,301,203,301,208,267,213"/>
+<area shape="rect" id="Node000009" href="$expand_8c.html#a6c6e8f6f4d0e9d5a0b001d74e308843e" title="Set $?." alt="" coords="656,255,800,280"/>
+<area shape="poly" id="edge11_Node000003_Node000009" title=" " alt="" coords="267,218,642,256,642,261,266,223"/>
+<area shape="rect" id="Node000010" href="$vega_8c.html#ada8342ebbc71e8d3ee8a04dc3f0bcbf9" title=" " alt="" coords="346,329,438,355"/>
+<area shape="poly" id="edge12_Node000003_Node000010" title=" " alt="" coords="237,228,268,271,290,295,316,316,334,325,332,330,313,320,287,299,264,275,232,231"/>
+<area shape="rect" id="Node000011" href="$user_2sdk_2vega_2exec_8c.html#a8440486c4fb8ba4817ddc8ff3264b3f4" title=" " alt="" coords="347,280,437,305"/>
+<area shape="poly" id="edge13_Node000003_Node000011" title=" " alt="" coords="252,227,316,258,348,272,346,277,314,263,250,232"/>
+<area shape="rect" id="Node000059" href="$parse_8c.html#a9f943ec008ab733976e1e014fcc389c9" title=" " alt="" coords="343,129,441,155"/>
+<area shape="poly" id="edge16_Node000003_Node000059" title=" " alt="" coords="246,202,314,164,331,157,333,162,316,168,249,206"/>
+<area shape="poly" id="edge4_Node000004_Node000004" title=" " alt="" coords="535,32,529,22,532,13,544,6,563,4,585,7,595,16,592,20,583,12,563,9,545,11,536,16,534,22,539,29"/>
+<area shape="rect" id="Node000005" href="$ast_8c.html#a3443afbb31ae82d56bba4c1defce852c" title="Drop one owner of a function, the last one frees it." alt="" coords="683,31,773,56"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="600,48,669,49,669,55,600,54"/>
+<area shape="rect" id="Node000006" href="$ast_8c.html#ac4eec99757984a75e510496abb271bab" title=" " alt="" coords="848,5,943,31"/>
+<area shape="poly" id="edge9_Node000004_Node000006" title=" " alt="" coords="600,28,656,15,749,9,834,11,834,16,750,14,656,21,601,34"/>
+<area shape="rect" id="Node000007" href="$ast_8c.html#a3443bf7b058dd056979969f1ab46f290" title=" " alt="" coords="682,80,774,105"/>
+<area shape="poly" id="edge8_Node000004_Node000007" title=" " alt="" coords="601,52,672,73,670,78,599,57"/>
+<area shape="poly" id="edge6_Node000005_Node000004" title=" " alt="" coords="683,38,614,38,614,32,683,33"/>
+<area shape="poly" id="edge7_Node000005_Node000006" title=" " alt="" coords="773,34,834,25,834,30,774,39"/>
+<area shape="rect" id="Node000012" href="$user_2sdk_2vega_2exec_8c.html#a8154983193f5d7d89868f247c62e7c9b" title=" " alt="" coords="517,280,608,305"/>
+<area shape="poly" id="edge14_Node000011_Node000012" title=" " alt="" coords="437,290,503,290,503,295,437,295"/>
+<area shape="poly" id="edge15_Node000012_Node000009" title=" " alt="" coords="608,283,642,278,643,283,608,288"/>
+<area shape="poly" id="edge17_Node000059_Node000004" title=" " alt="" coords="412,127,516,65,524,60,527,65,519,70,415,132"/>
+<area shape="rect" id="Node000060" href="$parse_8c.html#a5fc1143f080267b34b94296c09194fa3" title=" " alt="" coords="523,80,602,105"/>
+<area shape="poly" id="edge18_Node000059_Node000060" title=" " alt="" coords="436,127,509,105,510,110,437,132"/>
+<area shape="rect" id="Node000063" href="$lexer_8c.html#a54417d5b1263dbc2b5b216c0eb48a0bd" title="Start with the first token." alt="" coords="527,129,598,155"/>
+<area shape="poly" id="edge19_Node000059_Node000063" title=" " alt="" coords="441,139,513,139,513,145,441,145"/>
+<area shape="rect" id="Node000066" href="$parse_8c.html#abb18a4cc95176e77389fa4682ae94cc7" title=" " alt="" coords="520,179,605,204"/>
+<area shape="poly" id="edge20_Node000059_Node000066" title=" " alt="" coords="437,152,508,173,506,178,436,157"/>
 </map>

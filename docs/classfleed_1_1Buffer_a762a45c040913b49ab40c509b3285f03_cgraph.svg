@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Delete the previous byte. At column zero, join this line to the previous one and leave the cursor at ...">
+<g id="a_Node000001"><a xlink:title="Delete the previous character. At column zero, join this line to the previous one and leave the curso...">
 <polygon fill="#999999" stroke="#666666" points="124,-24.5 0,-24.5 0,-5.5 124,-5.5 124,-24.5"/>
 <text text-anchor="middle" x="62" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">fleed::Buffer::popBack</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="classfleed_1_1Buffer.html#a588ec4e3be33211ee125657f3dd0d589" target="_top" xlink:title="Move the cursor one byte left, wrapping to the previous line.">
+<g id="a_Node000002"><a xlink:href="classfleed_1_1Buffer.html#a588ec4e3be33211ee125657f3dd0d589" target="_top" xlink:title="Move the cursor one character left, wrapping to the previous line.">
 <polygon fill="white" stroke="#666666" points="317,-24.5 160,-24.5 160,-5.5 317,-5.5 317,-24.5"/>
 <text text-anchor="middle" x="238.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">fleed::Buffer::cursorMoveLeft</text>
 </a>

@@ -1,8 +1,8 @@
 <map id="src/arch/x86_64/syscall_arch.c" name="src/arch/x86_64/syscall_arch.c">
-<area shape="rect" id="Node000001" title="Syscall hardware setup (STAR/LSTAR/SFMASK MSRs, syscall_init)." alt="" coords="75,5,248,45"/>
+<area shape="rect" id="Node000001" title="Setup of the SYSCALL and SYSRET instructions." alt="" coords="75,5,248,45"/>
 <area shape="rect" id="Node000002" href="$cpu_8h.html" title="x86_64 CPU control and state management." alt="" coords="5,93,139,119"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="141,48,97,86,94,82,138,44"/>
-<area shape="rect" id="Node000007" href="$console_8h.html" title="Kernel boot/panic logger on the linear framebuffer." alt="" coords="163,93,341,119"/>
+<area shape="rect" id="Node000007" href="$console_8h.html" title="Messages of the kernel on the screen, until the terminal of the programs (fb_console...." alt="" coords="163,93,341,119"/>
 <area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="185,44,230,82,226,86,182,48"/>
 <area shape="rect" id="Node000003" href="$types_8h.html" title="Common type definitions and macros." alt="" coords="104,167,219,192"/>
 <area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="88,117,138,156,134,160,85,121"/>

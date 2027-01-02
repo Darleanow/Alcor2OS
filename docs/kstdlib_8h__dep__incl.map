@@ -1,87 +1,93 @@
 <map id="include/alcor2/kstdlib.h" name="include/alcor2/kstdlib.h">
-<area shape="rect" id="Node000001" title="Kernel micro standard library." alt="" coords="3299,5,3473,31"/>
-<area shape="rect" id="Node000002" href="$ata_8c.html" title="ATA/IDE disk driver (DMA + PIO fallback, LBA28/48)." alt="" coords="5,86,156,111"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3286,23,1654,40,717,58,372,69,169,81,127,89,126,83,168,76,372,63,717,52,1654,35,3286,17"/>
-<area shape="rect" id="Node000003" href="$console_8c.html" title="Boot/panic logger on the linear framebuffer." alt="" coords="181,79,325,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="3286,23,1738,40,854,58,529,69,337,81,325,83,325,78,336,76,528,63,854,52,1738,35,3286,17"/>
-<area shape="rect" id="Node000004" href="$alloc_8c.html" title="Block + inode allocation bitmap operations." alt="" coords="349,86,485,111"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="3286,23,1817,40,984,58,678,69,497,81,458,89,457,83,496,76,677,64,984,53,1817,35,3286,17"/>
-<area shape="rect" id="Node000005" href="$blockmap_8c.html" title="Direct + indirect block resolution and reservation for ext2." alt="" coords="509,86,679,111"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="3286,22,2774,23,2023,31,1627,38,1254,49,933,63,690,81,644,89,644,83,690,76,933,57,1254,43,1627,33,2022,25,2774,18,3286,17"/>
-<area shape="rect" id="Node000006" href="$cache_8c.html" title="Single&#45;block scratch pool for one&#45;off ext2 metadata reads." alt="" coords="703,86,845,111"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="3285,22,2801,22,2099,29,1729,36,1382,47,1083,62,857,81,818,89,817,83,856,76,1083,56,1382,41,1729,31,2099,24,2801,17,3285,16"/>
-<area shape="rect" id="Node000007" href="$dir_8c.html" title="High&#45;level directory operations — readdir, mkdir, unlink, rmdir." alt="" coords="869,86,991,111"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="3285,21,2826,21,2165,27,1819,34,1494,45,1214,61,1002,81,968,89,967,83,1002,76,1213,55,1494,40,1819,29,2165,22,2826,16,3285,16"/>
-<area shape="rect" id="Node000008" href="$dir__entry_8c.html" title="On&#45;disk directory entry primitives — lookup, insert, remove, emptiness check." alt="" coords="1015,86,1176,111"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="3286,22,2859,26,2253,35,1639,53,1383,65,1189,81,1144,89,1144,83,1188,76,1382,60,1639,47,2253,30,2859,21,3286,17"/>
-<area shape="rect" id="Node000009" href="$file_8c.html" title="File open / close / read / write / truncate / flush — the public ext2 byte&#45;oriented API." alt="" coords="1201,86,1326,111"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="3286,22,2884,24,2321,32,1754,50,1517,64,1338,81,1303,89,1302,83,1338,76,1517,58,1753,45,2321,27,2884,19,3286,17"/>
-<area shape="rect" id="Node000010" href="$inode_8c.html" title="On&#45;disk inode read + write." alt="" coords="1350,86,1491,111"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="3285,23,2913,27,2398,36,1882,54,1667,66,1504,81,1464,89,1463,83,1503,76,1666,61,1881,48,2398,31,2913,21,3285,17"/>
-<area shape="rect" id="Node000011" href="$ops_8c.html" title="fs_ops_t bridge for ext2." alt="" coords="1515,86,1643,111"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="3286,23,2941,27,2470,37,2000,54,1804,66,1656,81,1619,89,1618,83,1655,76,1803,61,1999,49,2470,31,2941,21,3286,17"/>
-<area shape="rect" id="Node000012" href="$path_8c.html" title="Path resolution, symlink following, and the ext2_stat / ext2_readlink endpoints." alt="" coords="1668,86,1803,111"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="3285,23,2969,29,2545,39,2123,56,1947,68,1814,81,1777,89,1776,83,1814,76,1947,62,2122,51,2544,34,2969,23,3285,18"/>
-<area shape="rect" id="Node000013" href="$super_8c.html" title="Block&#45;level I/O, superblock + GDT writeback, volume bring&#45;up." alt="" coords="1827,86,1967,111"/>
-<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="3286,24,2622,42,2250,59,2096,69,1978,81,1940,89,1939,83,1978,76,2095,64,2250,53,2622,37,3286,19"/>
-<area shape="rect" id="Node000014" href="$file__cache_8c.html" title="Bounded read&#45;ahead cache for file&#45;backed executable pages." alt="" coords="1991,86,2128,111"/>
-<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="3285,24,2699,44,2376,60,2242,70,2140,81,2102,89,2101,83,2139,76,2241,65,2375,55,2699,38,3285,19"/>
-<area shape="rect" id="Node000015" href="$initfs_8c.html" title="Read&#45;only, flat ramfs populated from Limine boot modules." alt="" coords="2152,86,2257,111"/>
-<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="3286,24,2761,43,2476,59,2359,70,2269,81,2239,89,2238,83,2268,76,2358,64,2476,54,2761,37,3286,19"/>
-<area shape="rect" id="Node000016" href="$ramfs_8c.html" title="Standalone ramfs driver for Alcor2." alt="" coords="2281,86,2392,111"/>
-<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="3286,21,3117,23,2897,31,2651,49,2526,63,2404,81,2373,89,2371,83,2403,76,2525,58,2650,44,2897,26,3117,18,3286,16"/>
-<area shape="rect" id="Node000017" href="$vfs_8c.html" title="Virtual File System orchestration layer." alt="" coords="2416,86,2508,111"/>
-<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="3285,21,3135,23,2944,31,2732,50,2624,63,2520,81,2493,88,2492,83,2519,76,2624,58,2731,44,2944,26,3135,18,3285,16"/>
-<area shape="rect" id="Node000018" href="$dev__nodes_8c.html" title="/dev/null, /dev/zero, and /dev/tty character devices." alt="" coords="2532,79,2667,119"/>
-<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="3286,26,3011,43,2844,59,2678,81,2667,83,2667,78,2678,76,2844,54,3010,38,3285,20"/>
-<area shape="rect" id="Node000019" href="$api_8c.html" title="Runtime framebuffer text console with UTF&#45;8 and ANSI/CSI support." alt="" coords="2691,79,2825,119"/>
-<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="3286,29,3078,48,2957,63,2837,81,2826,83,2825,78,2836,76,2957,58,3078,43,3285,24"/>
-<area shape="rect" id="Node000020" href="$atlas__install_8c.html" title="Userspace atlas submission pipeline for the framebuffer console." alt="" coords="2849,79,3040,119"/>
-<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="3309,36,3041,83,3040,78,3308,30"/>
-<area shape="rect" id="Node000021" href="$csi_8c.html" title="CSI sequence parser and dispatcher." alt="" coords="3064,79,3199,119"/>
-<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="3337,37,3193,81,3192,76,3335,32"/>
-<area shape="rect" id="Node000022" href="$flush_8c.html" title="Dirty&#45;cell flush batch + character emission for the framebuffer console." alt="" coords="3223,79,3365,119"/>
-<area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="3364,42,3318,81,3314,76,3360,38"/>
-<area shape="rect" id="Node000023" href="$scrollback_8c.html" title="Scrollback ring + deferred pixel&#45;scroll for the framebuffer console." alt="" coords="3389,79,3567,119"/>
-<area shape="poly" id="edge22_Node000001_Node000023" title=" " alt="" coords="3412,38,3458,76,3454,81,3408,42"/>
-<area shape="rect" id="Node000024" href="$fb__user_8c.html" title="Framebuffer physical range + geometry for user mmap." alt="" coords="3591,79,3725,119"/>
-<area shape="poly" id="edge23_Node000001_Node000024" title=" " alt="" coords="3439,32,3593,76,3592,81,3438,37"/>
-<area shape="rect" id="Node000025" href="$mouse_8c.html" title="Kernel mouse broker." alt="" coords="3749,79,3884,119"/>
-<area shape="poly" id="edge24_Node000001_Node000025" title=" " alt="" coords="3476,30,3739,76,3749,78,3748,84,3737,81,3475,35"/>
-<area shape="rect" id="Node000026" href="$kbd__layout_8c.html" title="PS/2 scancode translator: layout mapping, line discipline, and TTY I/O." alt="" coords="3908,79,4059,119"/>
-<area shape="poly" id="edge25_Node000001_Node000026" title=" " alt="" coords="3487,25,3678,46,3897,76,3908,78,3907,83,3896,81,3677,51,3486,31"/>
-<area shape="rect" id="Node000027" href="$ktermios_8c.html" title="Default termios (canonical + echo) for new processes." alt="" coords="4083,86,4241,111"/>
-<area shape="poly" id="edge26_Node000001_Node000027" title=" " alt="" coords="3487,22,3752,40,3912,56,4072,76,4112,83,4111,89,4071,81,3911,61,3751,46,3486,27"/>
-<area shape="rect" id="Node000028" href="$src_2kernel_2main_8c.html" title="Kernel entry point and bring&#45;up sequence." alt="" coords="4266,86,4399,111"/>
-<area shape="poly" id="edge27_Node000001_Node000028" title=" " alt="" coords="3487,18,3636,23,3828,33,4041,50,4254,76,4291,83,4290,89,4254,81,4040,55,3828,38,3636,28,3486,24"/>
-<area shape="rect" id="Node000029" href="$proc_8c.html" title="Process lifecycle, scheduling, fork/exec/exit, and context switching." alt="" coords="4423,79,4562,119"/>
-<area shape="poly" id="edge28_Node000001_Node000029" title=" " alt="" coords="3486,17,3661,20,3892,29,4151,47,4412,76,4424,78,4423,83,4411,81,4150,52,3892,34,3661,25,3486,22"/>
-<area shape="rect" id="Node000030" href="$elf_8c.html" title="ELF64 executable loader: validation, PT_LOAD mapping, file or memory copy, user entry." alt="" coords="4587,86,4729,111"/>
-<area shape="poly" id="edge29_Node000001_Node000030" title=" " alt="" coords="3487,16,3687,18,3957,26,4264,44,4421,58,4574,76,4614,83,4613,89,4574,81,4421,63,4264,49,3957,31,3687,23,3487,21"/>
-<area shape="rect" id="Node000031" href="$pipe_8c.html" title="Anonymous pipes backed by a fixed&#45;size ring buffer." alt="" coords="4754,86,4909,111"/>
-<area shape="poly" id="edge30_Node000001_Node000031" title=" " alt="" coords="3487,19,4125,38,4482,55,4630,65,4742,76,4784,83,4783,89,4742,81,4629,70,4481,60,4125,44,3486,24"/>
-<area shape="rect" id="Node000032" href="$signal_8c.html" title="POSIX signal system calls and delivery mechanism." alt="" coords="4933,86,5098,111"/>
-<area shape="poly" id="edge31_Node000001_Node000032" title=" " alt="" coords="3487,19,4210,37,4620,54,4791,64,4921,76,4966,83,4965,89,4920,81,4791,70,4620,59,4210,42,3487,24"/>
-<area shape="rect" id="Node000033" href="$sys__dispatch_8c.html" title="Numbered syscall lookup and dispatch." alt="" coords="5123,79,5260,119"/>
-<area shape="poly" id="edge32_Node000001_Node000033" title=" " alt="" coords="3487,18,3831,22,4299,33,4768,50,4963,62,5110,76,5123,78,5122,83,5110,81,4962,67,4767,55,4299,38,3831,28,3487,23"/>
-<area shape="rect" id="Node000034" href="$sys__fb_8c.html" title="Syscalls: framebuffer info + mmap (userspace drawing / font stacks)." alt="" coords="5285,86,5453,111"/>
-<area shape="poly" id="edge33_Node000001_Node000034" title=" " alt="" coords="3486,18,3859,23,4375,34,4893,51,5109,62,5273,76,5319,83,5318,89,5272,81,5109,68,4893,56,4375,39,3859,28,3486,23"/>
-<area shape="rect" id="Node000035" href="$sys__fs_8c.html" title="Filesystem syscalls: open, close, stat, seek, rename, chdir, …" alt="" coords="5477,86,5644,111"/>
-<area shape="poly" id="edge34_Node000001_Node000035" title=" " alt="" coords="3487,17,3893,22,4465,32,5042,49,5283,61,5465,76,5511,83,5510,89,5464,81,5282,67,5042,54,4465,37,3893,27,3487,23"/>
-<area shape="rect" id="Node000036" href="$sys__io_8c.html" title="I/O syscalls: read, readv, write, writev, lseek, ioctl, nanosleep, select, poll." alt="" coords="5668,86,5835,111"/>
-<area shape="poly" id="edge35_Node000001_Node000036" title=" " alt="" coords="3487,17,3927,20,4554,29,5190,47,5456,60,5657,76,5702,83,5702,89,5656,81,5456,65,5190,52,4554,35,3927,26,3487,22"/>
-<area shape="rect" id="Node000037" href="$sys__misc_8c.html" title="Misc syscalls: uname, time, minimal futex, sched_yield." alt="" coords="5859,79,5996,119"/>
-<area shape="poly" id="edge36_Node000001_Node000037" title=" " alt="" coords="3487,16,3960,17,4643,24,5001,31,5338,41,5628,56,5848,76,5859,78,5858,83,5847,81,5628,62,5338,47,5001,36,4643,29,3960,22,3487,22"/>
-<area shape="rect" id="Node000038" href="$sys__mm_8c.html" title="Memory syscalls: mmap, mprotect, munmap, brk." alt="" coords="6021,86,6202,111"/>
-<area shape="poly" id="edge37_Node000001_Node000038" title=" " alt="" coords="3487,17,3987,19,4716,28,5461,45,5773,59,6009,76,6058,83,6057,89,6008,81,5773,64,5461,51,4716,33,3986,25,3487,22"/>
-<area shape="rect" id="Node000039" href="$sys__proc_8c.html" title="Process syscalls: PID queries, fork, exec, wait, clone, identity." alt="" coords="6227,79,6364,119"/>
-<area shape="poly" id="edge38_Node000001_Node000039" title=" " alt="" coords="3486,18,4924,36,5738,53,6037,64,6214,76,6227,78,6226,83,6214,81,6037,69,5738,58,4924,41,3486,23"/>
-<area shape="rect" id="Node000040" href="$compiler__abi_8c.html" title="Compiler ABI built&#45;in shims." alt="" coords="6389,86,6549,111"/>
-<area shape="poly" id="edge39_Node000001_Node000040" title=" " alt="" coords="3486,16,4048,16,4884,22,5327,29,5745,39,6105,55,6377,76,6422,83,6421,89,6376,81,6105,60,5745,45,5327,34,4884,27,4048,21,3486,22"/>
-<area shape="rect" id="Node000041" href="$kstdlib_8c.html" title="Kernel micro&#45;library implementation (strings, memory)." alt="" coords="6573,86,6693,111"/>
-<area shape="poly" id="edge40_Node000001_Node000041" title=" " alt="" coords="3486,17,4136,21,5097,32,6021,49,6360,61,6561,76,6596,83,6595,89,6560,81,6360,67,6021,55,5097,37,4136,27,3486,22"/>
-<area shape="rect" id="Node000042" href="$heap_8c.html" title="Kernel heap allocator implementation." alt="" coords="6717,86,6836,111"/>
-<area shape="poly" id="edge41_Node000001_Node000042" title=" " alt="" coords="3486,17,4162,21,5168,31,6138,48,6494,61,6705,76,6740,83,6739,89,6704,81,6494,66,6138,54,5168,36,4162,26,3486,22"/>
-<area shape="rect" id="Node000043" href="$vmm_8c.html" title="x86_64 virtual memory manager (PML4 → PT, address&#45;space clone, tear down user maps)." alt="" coords="6861,86,6981,111"/>
-<area shape="poly" id="edge42_Node000001_Node000043" title=" " alt="" coords="3486,17,4188,20,5240,30,6255,47,6628,60,6761,68,6849,76,6884,83,6883,89,6848,81,6760,73,6628,66,6255,53,5240,35,4188,26,3486,22"/>
+<area shape="rect" id="Node000001" title="Kernel micro standard library." alt="" coords="3567,5,3740,31"/>
+<area shape="rect" id="Node000002" href="$fpu_8c.html" title="Saves and restores the x87, SSE and AVX registers." alt="" coords="5,86,165,111"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="3553,23,1794,39,774,57,399,68,178,81,133,89,132,83,177,76,399,63,774,52,1794,34,3553,17"/>
+<area shape="rect" id="Node000003" href="$ata_8c.html" title="ATA/IDE disk driver (DMA + PIO fallback, LBA28/48)." alt="" coords="190,86,341,111"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="3553,23,1880,39,917,57,563,68,354,81,311,89,310,83,353,76,562,63,917,52,1880,34,3553,17"/>
+<area shape="rect" id="Node000004" href="$console_8c.html" title="Messages of the boot and of the panics, on the screen and in the log." alt="" coords="365,79,509,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="3553,23,1964,40,1054,57,719,68,522,81,510,83,509,78,521,76,719,63,1054,52,1964,34,3553,17"/>
+<area shape="rect" id="Node000005" href="$block__cache_8c.html" title="Disk blocks kept in memory, with delayed writes." alt="" coords="533,86,685,111"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="3553,23,2052,41,1197,59,883,69,698,81,655,89,654,83,697,76,883,64,1197,54,2052,36,3553,18"/>
+<area shape="rect" id="Node000006" href="$alloc_8c.html" title="Allocation of the blocks and the inodes." alt="" coords="709,86,845,111"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="3553,23,2132,41,1327,58,1032,69,858,81,819,89,818,83,857,76,1032,64,1327,53,2132,36,3553,18"/>
+<area shape="rect" id="Node000007" href="$blockmap_8c.html" title="Direct + indirect block resolution and reservation for ext2." alt="" coords="870,86,1039,111"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="3553,22,3056,24,2332,32,1593,49,1284,63,1051,81,1005,89,1004,83,1050,76,1284,58,1593,44,2332,26,3056,19,3553,17"/>
+<area shape="rect" id="Node000008" href="$cache_8c.html" title="Single&#45;block scratch pool for one&#45;off ext2 metadata reads." alt="" coords="1063,86,1206,111"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="3553,22,3084,23,2409,30,2054,37,1721,48,1434,62,1218,81,1178,89,1177,83,1217,76,1434,57,1721,42,2054,32,2409,25,3084,18,3553,16"/>
+<area shape="rect" id="Node000009" href="$dir_8c.html" title="High&#45;level directory operations &#45; readdir, mkdir, unlink, rmdir." alt="" coords="1230,86,1351,111"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="3553,22,3109,22,2476,28,2144,35,1833,46,1565,61,1363,81,1329,89,1328,83,1362,76,1565,56,1833,41,2144,30,2476,23,3109,17,3553,16"/>
+<area shape="rect" id="Node000010" href="$dir__entry_8c.html" title="On&#45;disk directory entry primitives &#45; lookup, insert, remove, emptiness check." alt="" coords="1375,86,1537,111"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="3553,23,3142,26,2563,36,1978,54,1734,66,1550,81,1505,89,1504,83,1549,76,1734,61,1978,48,2563,31,3142,21,3553,17"/>
+<area shape="rect" id="Node000011" href="$file_8c.html" title="File open / close / read / write / truncate / flush &#45; the public ext2 byte&#45;oriented API." alt="" coords="1561,86,1687,111"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="3553,22,3168,25,2632,33,2093,51,1869,64,1699,81,1663,89,1662,83,1698,76,1868,59,2093,46,2632,28,3168,20,3553,17"/>
+<area shape="rect" id="Node000012" href="$inode_8c.html" title="On&#45;disk inode read + write." alt="" coords="1711,86,1852,111"/>
+<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="3553,23,3197,27,2710,37,2221,55,2018,67,1864,81,1825,89,1824,83,1864,76,2018,61,2221,49,2709,32,3197,22,3553,18"/>
+<area shape="rect" id="Node000013" href="$ops_8c.html" title="fs_ops_t bridge for ext2." alt="" coords="1876,86,2004,111"/>
+<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="3553,23,3225,28,2781,38,2339,55,2156,67,2016,81,1980,89,1979,83,2016,76,2155,62,2339,50,2781,32,3225,22,3553,18"/>
+<area shape="rect" id="Node000014" href="$path_8c.html" title="Path resolution, symlink following, and the ext2_stat / ext2_readlink endpoints." alt="" coords="2029,86,2163,111"/>
+<area shape="poly" id="edge13_Node000001_Node000014" title=" " alt="" coords="3553,24,2856,40,2462,57,2299,68,2175,81,2138,89,2137,83,2174,76,2299,63,2462,52,2856,35,3553,18"/>
+<area shape="rect" id="Node000015" href="$super_8c.html" title="Block&#45;level I/O, superblock + GDT writeback, volume bring&#45;up." alt="" coords="2187,86,2327,111"/>
+<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="3553,24,2934,43,2590,60,2447,70,2339,81,2301,89,2300,83,2338,76,2447,65,2590,54,2934,38,3553,19"/>
+<area shape="rect" id="Node000016" href="$file__cache_8c.html" title="Bounded read&#45;ahead cache for file&#45;backed executable pages." alt="" coords="2351,86,2489,111"/>
+<area shape="poly" id="edge15_Node000001_Node000016" title=" " alt="" coords="3553,21,3358,23,3096,31,2799,49,2648,63,2500,81,2463,89,2462,83,2500,76,2648,58,2799,44,3096,25,3358,17,3553,16"/>
+<area shape="rect" id="Node000017" href="$initfs_8c.html" title="Read&#45;only, flat ramfs populated from Limine boot modules." alt="" coords="2513,86,2618,111"/>
+<area shape="poly" id="edge16_Node000001_Node000017" title=" " alt="" coords="3553,25,3074,44,2817,61,2711,70,2630,81,2600,88,2599,83,2629,76,2710,65,2816,55,3073,39,3553,20"/>
+<area shape="rect" id="Node000018" href="$ramfs_8c.html" title="Standalone ramfs driver for Alcor2." alt="" coords="2642,86,2753,111"/>
+<area shape="poly" id="edge17_Node000001_Node000018" title=" " alt="" coords="3553,22,3399,25,3202,34,2984,52,2764,81,2733,89,2732,83,2764,76,2983,46,3202,29,3399,20,3553,17"/>
+<area shape="rect" id="Node000019" href="$vfs_8c.html" title="Virtual File System orchestration layer." alt="" coords="2777,86,2869,111"/>
+<area shape="poly" id="edge18_Node000001_Node000019" title=" " alt="" coords="3553,22,3419,26,3250,35,3065,52,2881,81,2854,88,2853,83,2879,76,3064,47,3250,29,3419,20,3553,17"/>
+<area shape="rect" id="Node000020" href="$dev__nodes_8c.html" title="The files of /dev: null, zero, tty and fb." alt="" coords="2893,79,3027,119"/>
+<area shape="poly" id="edge19_Node000001_Node000020" title=" " alt="" coords="3553,27,3318,46,3178,61,3039,81,3028,83,3027,78,3038,76,3177,56,3317,41,3553,22"/>
+<area shape="rect" id="Node000021" href="$atlas__install_8c.html" title="Installs the glyph atlas that the shell gives." alt="" coords="3051,79,3242,119"/>
+<area shape="poly" id="edge20_Node000001_Node000021" title=" " alt="" coords="3559,35,3254,81,3242,83,3242,78,3253,76,3558,30"/>
+<area shape="rect" id="Node000022" href="$csi_8c.html" title="CSI sequences: cursor, erase, scroll and modes." alt="" coords="3266,79,3401,119"/>
+<area shape="poly" id="edge21_Node000001_Node000022" title=" " alt="" coords="3594,37,3402,83,3401,78,3593,31"/>
+<area shape="rect" id="Node000023" href="$grid_8c.html" title="Content of the terminal: the cells, and the history above them." alt="" coords="3425,79,3561,119"/>
+<area shape="poly" id="edge22_Node000001_Node000023" title=" " alt="" coords="3619,39,3533,81,3531,76,3617,34"/>
+<area shape="rect" id="Node000024" href="$fb__user_8c.html" title="Framebuffer physical range + geometry for user mmap." alt="" coords="3586,79,3721,119"/>
+<area shape="poly" id="edge23_Node000001_Node000024" title=" " alt="" coords="3656,44,3656,79,3651,79,3651,44"/>
+<area shape="rect" id="Node000025" href="$mouse_8c.html" title="Kernel mouse broker." alt="" coords="3745,79,3879,119"/>
+<area shape="poly" id="edge24_Node000001_Node000025" title=" " alt="" coords="3690,34,3775,76,3772,81,3688,39"/>
+<area shape="rect" id="Node000026" href="$tty_8c.html" title="Input side of the terminal: key bytes, line editing and Ctrl&#45;C." alt="" coords="3903,86,4057,111"/>
+<area shape="poly" id="edge25_Node000001_Node000026" title=" " alt="" coords="3715,31,3933,83,3932,89,3714,36"/>
+<area shape="rect" id="Node000027" href="$ktermios_8c.html" title="Default termios (canonical + echo)." alt="" coords="4081,86,4239,111"/>
+<area shape="poly" id="edge26_Node000001_Node000027" title=" " alt="" coords="3754,29,3903,50,4070,76,4108,83,4107,89,4069,81,3903,55,3753,35"/>
+<area shape="rect" id="Node000028" href="$src_2kernel_2main_8c.html" title="Kernel entry point: start every subsystem, then the first program." alt="" coords="4264,86,4397,111"/>
+<area shape="poly" id="edge27_Node000001_Node000028" title=" " alt="" coords="3754,22,3982,41,4118,56,4252,76,4288,83,4287,89,4252,81,4117,62,3982,47,3753,28"/>
+<area shape="rect" id="Node000029" href="$src_2kernel_2process_2exec_8c.html" title="Programs: start one in a process, load its pages on demand." alt="" coords="4421,79,4560,119"/>
+<area shape="poly" id="edge28_Node000001_Node000029" title=" " alt="" coords="3754,20,4049,37,4229,53,4410,76,4422,78,4421,83,4409,81,4229,58,4049,42,3754,25"/>
+<area shape="rect" id="Node000030" href="$proc_8c.html" title="Life of a process: clone, exit, waitpid." alt="" coords="4584,79,4723,119"/>
+<area shape="poly" id="edge29_Node000001_Node000030" title=" " alt="" coords="3754,18,3912,22,4116,32,4344,49,4572,76,4584,78,4583,83,4572,81,4343,54,4116,37,3912,28,3754,23"/>
+<area shape="rect" id="Node000031" href="$elf_8c.html" title="Reads the headers of ELF64 executables." alt="" coords="4747,86,4890,111"/>
+<area shape="poly" id="edge30_Node000001_Node000031" title=" " alt="" coords="3754,17,3937,20,4182,28,4457,46,4735,76,4774,83,4774,89,4734,81,4457,51,4181,34,3937,25,3754,22"/>
+<area shape="rect" id="Node000032" href="$pipe_8c.html" title="Anonymous pipes backed by a fixed&#45;size ring buffer." alt="" coords="4915,86,5069,111"/>
+<area shape="poly" id="edge31_Node000001_Node000032" title=" " alt="" coords="3754,16,3963,18,4249,26,4574,44,4740,58,4903,76,4945,83,4944,89,4902,81,4740,63,4574,49,4249,31,3963,23,3754,21"/>
+<area shape="rect" id="Node000033" href="$signal_8c.html" title="Signals: the syscalls, and their delivery when a syscall returns." alt="" coords="5093,86,5259,111"/>
+<area shape="poly" id="edge32_Node000001_Node000033" title=" " alt="" coords="3754,16,3990,16,4319,23,4698,42,4892,56,5082,76,5126,83,5125,89,5081,81,4891,62,4698,47,4319,29,3990,21,3754,21"/>
+<area shape="rect" id="Node000034" href="$sys__dispatch_8c.html" title="Numbered syscall lookup and dispatch." alt="" coords="5283,79,5421,119"/>
+<area shape="poly" id="edge33_Node000001_Node000034" title=" " alt="" coords="3754,18,4079,23,4516,34,4952,51,5133,62,5271,76,5283,78,5283,83,5270,81,5133,68,4952,56,4516,39,4079,29,3754,23"/>
+<area shape="rect" id="Node000035" href="$sys__fb_8c.html" title="Syscalls: framebuffer info + mmap (userspace drawing / font stacks)." alt="" coords="5445,86,5613,111"/>
+<area shape="poly" id="edge34_Node000001_Node000035" title=" " alt="" coords="3754,18,4593,35,5078,52,5280,63,5434,76,5479,83,5478,89,5433,81,5280,68,5078,57,4592,40,3754,23"/>
+<area shape="rect" id="Node000036" href="$sys__fs_8c.html" title="Filesystem syscalls: open, close, stat, seek, rename, chdir, ..." alt="" coords="5638,86,5805,111"/>
+<area shape="poly" id="edge35_Node000001_Node000036" title=" " alt="" coords="3754,18,4142,22,4682,33,5227,50,5454,62,5626,76,5671,83,5670,89,5625,81,5453,67,5227,55,4682,38,4142,28,3754,23"/>
+<area shape="rect" id="Node000037" href="$sys__io_8c.html" title="I/O syscalls: read, readv, write, writev, lseek, ioctl, nanosleep, select, poll." alt="" coords="5829,86,5995,111"/>
+<area shape="poly" id="edge36_Node000001_Node000037" title=" " alt="" coords="3754,17,4176,21,4772,30,5375,48,5627,61,5818,76,5863,83,5862,89,5817,81,5627,66,5375,53,4772,36,4176,26,3754,23"/>
+<area shape="rect" id="Node000038" href="$sys__misc_8c.html" title="Misc syscalls: uname, time, minimal futex, sched_yield." alt="" coords="6019,79,6157,119"/>
+<area shape="poly" id="edge37_Node000001_Node000038" title=" " alt="" coords="3754,16,4208,18,4860,25,5202,32,5523,43,5799,57,6008,76,6020,78,6019,83,6008,81,5799,62,5523,48,5202,37,4860,30,4208,23,3754,22"/>
+<area shape="rect" id="Node000039" href="$sys__mm_8c.html" title="Memory syscalls: mmap, mprotect, munmap, brk." alt="" coords="6181,86,6363,111"/>
+<area shape="poly" id="edge38_Node000001_Node000039" title=" " alt="" coords="3754,17,4236,20,4934,29,5647,46,5944,59,6170,76,6219,83,6218,89,6169,81,5944,65,5646,52,4934,34,4236,25,3754,22"/>
+<area shape="rect" id="Node000040" href="$sys__proc_8c.html" title="Process syscalls: PID queries, fork, exec, wait, clone, identity." alt="" coords="6387,79,6525,119"/>
+<area shape="poly" id="edge39_Node000001_Node000040" title=" " alt="" coords="3754,16,4270,16,5029,21,5429,28,5805,39,6130,55,6375,76,6387,78,6387,83,6374,81,6130,60,5805,44,5429,33,5029,26,4270,21,3754,21"/>
+<area shape="rect" id="Node000041" href="$user_8c.html" title="Checked access to the memory of the calling process." alt="" coords="6549,86,6702,111"/>
+<area shape="poly" id="edge40_Node000001_Node000041" title=" " alt="" coords="3754,16,4298,16,5104,21,5529,28,5930,39,6276,55,6538,76,6580,83,6579,89,6537,81,6276,60,5930,45,5529,34,5104,27,4298,21,3754,22"/>
+<area shape="rect" id="Node000042" href="$compiler__abi_8c.html" title="Compiler ABI built&#45;in shims." alt="" coords="6727,86,6887,111"/>
+<area shape="poly" id="edge41_Node000001_Node000042" title=" " alt="" coords="3754,16,4327,16,5184,21,5638,28,6067,39,6436,55,6715,76,6760,83,6759,89,6714,81,6436,60,6066,44,5638,33,5184,26,4327,21,3754,22"/>
+<area shape="rect" id="Node000043" href="$kstdlib_8c.html" title="Kernel micro&#45;library implementation (strings, memory)." alt="" coords="6911,86,7031,111"/>
+<area shape="poly" id="edge42_Node000001_Node000043" title=" " alt="" coords="3754,17,4417,21,5399,31,6346,49,6694,61,6899,76,6934,83,6933,89,6898,81,6693,66,6345,54,5399,36,4417,27,3754,22"/>
+<area shape="rect" id="Node000044" href="$heap_8c.html" title="Kernel heap allocator implementation." alt="" coords="7055,86,7174,111"/>
+<area shape="poly" id="edge43_Node000001_Node000044" title=" " alt="" coords="3754,17,4443,21,5471,30,6463,48,6828,61,6957,68,7043,76,7078,83,7077,89,7042,81,6957,73,6827,66,6463,53,5471,36,4443,26,3754,22"/>
+<area shape="rect" id="Node000045" href="$pmm_8c.html" title="Physical memory manager using a bitmap." alt="" coords="7199,86,7319,111"/>
+<area shape="poly" id="edge44_Node000001_Node000045" title=" " alt="" coords="3754,17,4469,20,5542,29,6580,47,6962,60,7097,68,7187,76,7222,83,7221,89,7186,81,7097,73,6961,65,6580,52,5542,35,4469,26,3754,22"/>
+<area shape="rect" id="Node000046" href="$vmm_8c.html" title="x86_64 page tables: address spaces, mappings, fork and page faults." alt="" coords="7343,86,7463,111"/>
+<area shape="poly" id="edge45_Node000001_Node000046" title=" " alt="" coords="3754,17,4495,20,5614,28,6185,36,6697,46,7096,59,7237,67,7331,76,7366,83,7365,89,7330,81,7237,73,7095,65,6697,52,6185,41,5614,34,4495,25,3754,22"/>
 </map>

@@ -1,26 +1,26 @@
 <map id="kmalloc" name="kmalloc">
-<area shape="rect" id="Node000001" title="Allocate memory." alt="" coords="5,104,80,129"/>
-<area shape="rect" id="Node000002" href="$heap_8c.html#a80a00553c707307fbe9a99e6bd049c93" title="Find first free block that fits requested size." alt="" coords="128,55,249,80"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="79,102,137,82,138,87,81,107"/>
-<area shape="rect" id="Node000003" href="$heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c" title="Expand heap by allocating and mapping new physical pages." alt="" coords="134,104,243,129"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="80,114,120,114,120,119,80,119"/>
-<area shape="rect" id="Node000016" href="$heap_8c.html#a15c68711db9e68012ef973207327d37e" title="Split block if remaining space is sufficient." alt="" coords="143,153,235,179"/>
-<area shape="poly" id="edge12_Node000001_Node000016" title=" " alt="" coords="81,127,138,146,137,151,79,132"/>
-<area shape="rect" id="Node000004" href="$pmm_8c.html#abbcb83f4f3be161d39d232b00050e6f6" title="Allocate multiple contiguous physical pages." alt="" coords="297,55,437,80"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="235,101,306,81,308,86,236,107"/>
-<area shape="rect" id="Node000007" href="$vmm_8c.html#ae21b8be99797e7a1be0d7a5b328ef934" title="Map a virtual page to a physical page in the current address space." alt="" coords="321,153,413,179"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="236,127,308,147,307,152,235,132"/>
-<area shape="rect" id="Node000005" href="$pmm_8c.html#aaed7a89cb2264555f10bf9e03b06676e" title="Mark page as allocated in bitmap." alt="" coords="497,5,592,31"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="413,52,484,32,485,37,414,57"/>
-<area shape="rect" id="Node000006" href="$pmm_8c.html#a4f500963d3ac59e31b3e3cae70359e3a" title="Test if page is allocated." alt="" coords="495,55,595,80"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="438,65,481,65,481,70,438,70"/>
-<area shape="rect" id="Node000008" href="$cpu_8c.html#a79c2518c5bb9a861f616254c974685b4" title="Invalidate a single page in the TLB." alt="" coords="499,104,591,129"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="413,151,484,131,486,136,414,156"/>
-<area shape="rect" id="Node000009" href="$cpu_8c.html#ad54396d8de90b403e89f908d3ea11421" title="Get the current CR3 (PML4) value." alt="" coords="491,153,599,179"/>
-<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="414,163,477,163,477,169,414,169"/>
-<area shape="rect" id="Node000010" href="$vmm_8c.html#a9edcd8664adaa1d5febbd974756ca760" title="Get or create next page table level." alt="" coords="485,203,604,228"/>
-<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="414,176,485,196,484,201,413,181"/>
-<area shape="rect" id="Node000013" href="$vmm_8h.html#acfde1af0ea5a7f8a4a36bf179efeeab8" title="Convert physical address to virtual (HHDM)." alt="" coords="652,228,755,253"/>
-<area shape="poly" id="edge11_Node000007_Node000013" title=" " alt="" coords="384,177,428,210,456,226,486,238,524,246,564,250,638,247,638,253,564,255,524,251,485,243,454,231,425,214,381,181"/>
-<area shape="poly" id="edge10_Node000010_Node000013" title=" " alt="" coords="605,222,639,228,638,233,604,227"/>
+<area shape="rect" id="Node000001" title="Allocate memory." alt="" coords="5,81,80,107"/>
+<area shape="rect" id="Node000002" href="$heap_8c.html#a80a00553c707307fbe9a99e6bd049c93" title=" " alt="" coords="312,56,433,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="80,89,298,72,298,77,80,94"/>
+<area shape="rect" id="Node000004" href="$heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c" title="Add pages pages to the heap, as one free block." alt="" coords="128,156,237,181"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="65,104,129,142,140,148,138,152,127,147,62,109"/>
+<area shape="rect" id="Node000019" href="$heap_8c.html#ae0d89055f99521cfc89f534f2e7c7e7c" title=" " alt="" coords="130,5,235,31"/>
+<area shape="poly" id="edge10_Node000001_Node000019" title=" " alt="" coords="66,79,145,35,148,40,69,83"/>
+<area shape="rect" id="Node000020" href="$heap_8c.html#a15c68711db9e68012ef973207327d37e" title="Split block if remaining space is sufficient." alt="" coords="137,107,229,132"/>
+<area shape="poly" id="edge12_Node000001_Node000020" title=" " alt="" coords="81,98,124,106,123,111,80,103"/>
+<area shape="rect" id="Node000003" href="$heap_8c.html#a444ce2ebe88bbb90fa5b2cd7dfbcb830" title=" " alt="" coords="536,56,623,81"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="434,66,522,66,522,71,434,71"/>
+<area shape="rect" id="Node000005" href="$heap_8c.html#a2fb5592af3b4b1516acf785d047aae1b" title=" " alt="" coords="333,107,412,132"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="232,153,320,130,321,135,233,159"/>
+<area shape="rect" id="Node000006" href="$vmm_8c.html#a6244b5d7fe137846a4daf0e46f73cac0" title="Map zeroed pages in the current address space." alt="" coords="285,156,460,181"/>
+<area shape="poly" id="edge6_Node000004_Node000006" title=" " alt="" coords="238,166,271,166,271,171,238,171"/>
+<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="412,107,522,80,523,85,413,112"/>
+<area shape="rect" id="Node000007" href="$vmm_8c.html#a71690566f6b6c5db5018fc1c6d79af12" title=" " alt="" coords="508,156,651,181"/>
+<area shape="poly" id="edge7_Node000006_Node000007" title=" " alt="" coords="461,166,494,166,494,171,461,171"/>
+<area shape="rect" id="Node000014" href="$cpu_8c.html#ad54396d8de90b403e89f908d3ea11421" title="Get the current CR3 (PML4) value." alt="" coords="525,205,633,231"/>
+<area shape="poly" id="edge8_Node000006_Node000014" title=" " alt="" coords="427,179,513,199,511,205,426,184"/>
+<area shape="rect" id="Node000015" href="$vmm_8c.html#afcccd8df17b57d71aab22afbb16c06e3" title="Same as find_entry(), from the entry of the previous page." alt="" coords="533,107,625,132"/>
+<area shape="poly" id="edge9_Node000006_Node000015" title=" " alt="" coords="426,153,520,131,521,136,427,159"/>
+<area shape="poly" id="edge11_Node000019_Node000003" title=" " alt="" coords="236,19,340,28,460,42,523,54,522,59,460,47,339,33,235,24"/>
+<area shape="poly" id="edge13_Node000020_Node000005" title=" " alt="" coords="229,117,320,117,320,122,229,122"/>
 </map>

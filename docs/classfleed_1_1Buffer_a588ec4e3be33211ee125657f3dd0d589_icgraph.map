@@ -1,5 +1,5 @@
 <map id="fleed::Buffer::cursorMoveLeft" name="fleed::Buffer::cursorMoveLeft">
-<area shape="rect" id="Node000001" title="Move the cursor one byte left, wrapping to the previous line." alt="" coords="219,5,428,31"/>
-<area shape="rect" id="Node000002" href="$classfleed_1_1Buffer.html#a762a45c040913b49ab40c509b3285f03" title="Delete the previous byte. At column zero, join this line to the previous one and leave the cursor at ..." alt="" coords="5,5,171,31"/>
+<area shape="rect" id="Node000001" title="Move the cursor one character left, wrapping to the previous line." alt="" coords="219,5,428,31"/>
+<area shape="rect" id="Node000002" href="$classfleed_1_1Buffer.html#a762a45c040913b49ab40c509b3285f03" title="Delete the previous character. At column zero, join this line to the previous one and leave the curso..." alt="" coords="5,5,171,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="205,21,171,21,171,15,205,15"/>
 </map>

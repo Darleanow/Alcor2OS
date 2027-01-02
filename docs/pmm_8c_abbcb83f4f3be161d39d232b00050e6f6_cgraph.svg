@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Allocate multiple contiguous physical pages.">
+<g id="a_Node000001"><a xlink:title=" ">
 <polygon fill="#999999" stroke="#666666" points="105,-37 0,-37 0,-18 105,-18 105,-37"/>
 <text text-anchor="middle" x="52.5" y="-25" font-family="Helvetica,sans-Serif" font-size="10.00">pmm_alloc_pages</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="pmm_8c.html#aaed7a89cb2264555f10bf9e03b06676e" target="_top" xlink:title="Mark page as allocated in bitmap.">
+<g id="a_Node000002"><a xlink:href="pmm_8c.html#aaed7a89cb2264555f10bf9e03b06676e" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="214,-56 143,-56 143,-37 214,-37 214,-56"/>
 <text text-anchor="middle" x="178.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">bitmap_set</text>
 </a>
@@ -48,7 +48,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="pmm_8c.html#a4f500963d3ac59e31b3e3cae70359e3a" target="_top" xlink:title="Test if page is allocated.">
+<g id="a_Node000003"><a xlink:href="pmm_8c.html#a4f500963d3ac59e31b3e3cae70359e3a" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="216,-19 141,-19 141,0 216,0 216,-19"/>
 <text text-anchor="middle" x="178.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">bitmap_test</text>
 </a>

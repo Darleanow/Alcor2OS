@@ -1,55 +1,51 @@
 <map id="src/drivers/ata/ata.c" name="src/drivers/ata/ata.c">
-<area shape="rect" id="Node000001" title="ATA/IDE disk driver (DMA + PIO fallback, LBA28/48)." alt="" coords="733,5,883,31"/>
+<area shape="rect" id="Node000001" title="ATA/IDE disk driver (DMA + PIO fallback, LBA28/48)." alt="" coords="497,5,647,31"/>
 <area shape="rect" id="Node000002" href="$cpu_8h.html" title="x86_64 CPU control and state management." alt="" coords="5,152,139,177"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="733,32,591,53,429,81,265,117,129,151,128,146,264,112,427,76,590,48,732,27"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="508,33,410,54,301,81,198,116,112,149,110,144,196,111,299,76,409,48,507,28"/>
 <area shape="rect" id="Node000007" href="$idt_8h.html" title="Interrupt Descriptor Table setup." alt="" coords="163,152,290,177"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="748,33,525,81,390,117,277,151,276,145,389,112,523,76,747,28"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="507,33,430,52,350,81,296,112,252,145,249,141,293,108,348,76,429,47,505,28"/>
 <area shape="rect" id="Node000008" href="$io_8h.html" title="x86 I/O port access functions." alt="" coords="315,152,437,177"/>
-<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="764,33,598,81,417,149,415,144,596,76,763,28"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="499,33,417,53,385,66,365,80,359,93,358,108,366,138,361,140,353,109,354,92,361,77,382,61,416,48,497,28"/>
 <area shape="rect" id="Node000009" href="$pic_8h.html" title="8259 PIC (Programmable Interrupt Controller) driver." alt="" coords="462,152,591,177"/>
-<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="768,33,709,53,645,81,594,113,552,145,549,141,591,109,643,76,707,48,766,28"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="497,24,464,30,432,41,402,57,378,80,372,92,372,102,377,111,387,120,415,135,451,146,449,151,413,140,383,124,373,114,367,103,367,90,374,77,399,53,429,36,463,25,496,19"/>
 <area shape="rect" id="Node000010" href="$pit_8h.html" title="8253/8254 PIT (Programmable Interval Timer) driver." alt="" coords="615,152,742,177"/>
-<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="733,33,691,50,673,64,658,80,653,94,654,109,665,139,660,141,648,110,648,93,654,77,669,60,689,46,731,28"/>
-<area shape="rect" id="Node000011" href="$ata_8h.html" title="ATA/IDE DMA driver." alt="" coords="1019,152,1167,177"/>
-<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="818,29,848,65,868,85,891,102,949,129,1009,146,1007,151,947,134,888,106,864,89,844,69,814,33"/>
-<area shape="rect" id="Node000012" href="$console_8h.html" title="Kernel boot/panic logger on the linear framebuffer." alt="" coords="766,152,943,177"/>
-<area shape="poly" id="edge16_Node000001_Node000012" title=" " alt="" coords="753,33,715,45,683,61,672,70,665,80,665,90,670,102,686,115,713,127,781,146,779,152,711,132,683,120,666,106,659,91,660,78,668,66,680,56,713,40,751,28"/>
-<area shape="rect" id="Node000013" href="$pci_8h.html" title="PCI bus driver: config&#45;space access, enumeration, capability list." alt="" coords="680,79,827,104"/>
-<area shape="poly" id="edge18_Node000001_Node000013" title=" " alt="" coords="801,33,773,69,768,66,797,29"/>
-<area shape="rect" id="Node000014" href="$errno_8h.html" title="Standard error number definitions (Linux&#45;compatible)." alt="" coords="901,79,1013,104"/>
-<area shape="poly" id="edge20_Node000001_Node000014" title=" " alt="" coords="833,28,922,70,919,75,831,33"/>
-<area shape="rect" id="Node000015" href="$kstdlib_8h.html" title="Kernel micro standard library." alt="" coords="1173,79,1296,104"/>
-<area shape="poly" id="edge21_Node000001_Node000015" title=" " alt="" coords="877,28,1160,75,1159,80,876,33"/>
-<area shape="rect" id="Node000016" href="$pmm_8h.html" title="Physical memory manager (page allocator)." alt="" coords="1321,79,1463,104"/>
-<area shape="poly" id="edge23_Node000001_Node000016" title=" " alt="" coords="884,25,1307,76,1307,81,883,31"/>
-<area shape="rect" id="Node000018" href="$vmm_8h.html" title="Virtual memory manager (paging)." alt="" coords="1487,79,1630,104"/>
-<area shape="poly" id="edge27_Node000001_Node000018" title=" " alt="" coords="884,22,1141,43,1473,76,1473,81,1141,48,884,28"/>
-<area shape="rect" id="Node000019" href="$sched_8h.html" title="Minimal scheduler API for drivers and low&#45;level kernel code." alt="" coords="1654,79,1802,104"/>
-<area shape="poly" id="edge29_Node000001_Node000019" title=" " alt="" coords="884,20,1208,40,1640,76,1640,81,1208,46,883,26"/>
-<area shape="rect" id="Node000020" href="$ata__internal_8h.html" title=" " alt="" coords="1037,79,1149,104"/>
-<area shape="poly" id="edge31_Node000001_Node000020" title=" " alt="" coords="854,28,1035,73,1033,78,853,33"/>
-<area shape="rect" id="Node000003" href="$types_8h.html" title="Common type definitions and macros." alt="" coords="980,225,1095,251"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="139,173,151,175,385,196,615,212,966,231,966,236,615,218,384,201,150,180,139,179"/>
-<area shape="rect" id="Node000004" title=" " alt="" coords="893,299,976,324"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="1022,253,964,293,961,288,1019,248"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="1000,299,1075,324"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="1040,251,1040,285,1035,285,1035,251"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="1099,299,1170,324"/>
-<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="1055,249,1109,288,1106,292,1051,253"/>
-<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="290,173,303,175,676,210,966,230,966,235,676,215,302,180,290,178"/>
-<area shape="poly" id="edge9_Node000008_Node000003" title=" " alt="" coords="438,173,451,175,737,207,966,228,966,233,736,212,450,180,437,178"/>
-<area shape="poly" id="edge11_Node000009_Node000003" title=" " alt="" coords="592,173,604,175,967,225,966,230,604,180,591,178"/>
-<area shape="poly" id="edge13_Node000010_Node000003" title=" " alt="" coords="737,175,967,220,966,225,736,180"/>
-<area shape="poly" id="edge15_Node000011_Node000003" title=" " alt="" coords="1086,179,1057,216,1053,213,1082,176"/>
-<area shape="poly" id="edge17_Node000012_Node000003" title=" " alt="" coords="885,175,996,218,994,223,883,180"/>
-<area shape="poly" id="edge19_Node000013_Node000003" title=" " alt="" coords="825,102,891,120,925,133,957,150,995,180,1023,212,1019,216,991,184,955,154,923,138,890,125,824,107"/>
-<area shape="poly" id="edge22_Node000015_Node000003" title=" " alt="" coords="1236,105,1226,141,1216,161,1202,179,1181,196,1158,209,1109,227,1107,222,1155,204,1178,191,1198,175,1211,158,1221,139,1230,103"/>
-<area shape="poly" id="edge26_Node000016_Node000003" title=" " alt="" coords="1373,107,1310,141,1228,180,1159,205,1095,224,1093,219,1157,200,1226,175,1307,137,1371,102"/>
-<area shape="rect" id="Node000017" href="$limine_8h.html" title="Limine bootloader protocol definitions." alt="" coords="1345,152,1463,177"/>
-<area shape="poly" id="edge24_Node000016_Node000017" title=" " alt="" coords="1397,104,1402,138,1397,139,1391,105"/>
-<area shape="poly" id="edge25_Node000017_Node000003" title=" " alt="" coords="1346,180,1109,226,1108,220,1345,175"/>
-<area shape="poly" id="edge28_Node000018_Node000003" title=" " alt="" coords="1553,106,1524,143,1502,163,1477,180,1447,191,1408,201,1309,217,1109,235,1108,230,1309,212,1407,196,1446,186,1475,175,1499,159,1520,140,1549,103"/>
-<area shape="poly" id="edge30_Node000019_Node000003" title=" " alt="" coords="1706,106,1621,143,1567,163,1511,180,1403,203,1293,219,1109,236,1109,231,1292,214,1402,198,1510,175,1565,158,1619,138,1703,102"/>
-<area shape="poly" id="edge33_Node000020_Node000003" title=" " alt="" coords="1122,102,1148,115,1172,133,1186,154,1187,167,1182,179,1167,196,1149,209,1109,227,1107,222,1147,205,1164,192,1178,176,1182,166,1181,156,1168,137,1145,120,1120,106"/>
-<area shape="poly" id="edge32_Node000020_Node000011" title=" " alt="" coords="1096,104,1096,138,1091,138,1091,104"/>
+<area shape="poly" id="edge12_Node000001_Node000010" title=" " alt="" coords="515,33,475,45,441,61,430,70,423,80,423,90,429,102,450,113,493,125,603,148,601,153,492,130,448,118,425,106,417,91,418,78,426,66,438,56,473,40,513,28"/>
+<area shape="rect" id="Node000011" href="$ata_8h.html" title="ATA/IDE DMA driver." alt="" coords="766,152,914,177"/>
+<area shape="poly" id="edge14_Node000001_Node000011" title=" " alt="" coords="540,33,510,47,484,64,469,83,469,92,474,102,574,121,753,148,752,153,573,126,470,106,463,93,464,81,480,60,508,42,538,28"/>
+<area shape="rect" id="Node000012" href="$console_8h.html" title="Messages of the kernel on the screen, until the terminal of the programs (fb_console...." alt="" coords="483,79,661,104"/>
+<area shape="poly" id="edge16_Node000001_Node000012" title=" " alt="" coords="575,31,575,65,569,65,569,31"/>
+<area shape="rect" id="Node000013" href="$pci_8h.html" title="PCI bus driver: config&#45;space access and enumeration." alt="" coords="685,79,832,104"/>
+<area shape="poly" id="edge18_Node000001_Node000013" title=" " alt="" coords="603,28,716,71,715,76,601,33"/>
+<area shape="rect" id="Node000014" href="$errno_8h.html" title="Standard error number definitions (Linux&#45;compatible)." alt="" coords="856,79,968,104"/>
+<area shape="poly" id="edge20_Node000001_Node000014" title=" " alt="" coords="627,28,844,73,843,78,626,33"/>
+<area shape="rect" id="Node000015" href="$kstdlib_8h.html" title="Kernel micro standard library." alt="" coords="992,79,1115,104"/>
+<area shape="poly" id="edge21_Node000001_Node000015" title=" " alt="" coords="648,27,979,76,978,81,647,33"/>
+<area shape="rect" id="Node000016" href="$pmm_8h.html" title="Physical memory manager (page allocator)." alt="" coords="1139,79,1282,104"/>
+<area shape="poly" id="edge23_Node000001_Node000016" title=" " alt="" coords="648,24,1126,76,1125,81,647,29"/>
+<area shape="rect" id="Node000018" href="$vmm_8h.html" title="Virtual memory manager (paging)." alt="" coords="1306,79,1449,104"/>
+<area shape="poly" id="edge27_Node000001_Node000018" title=" " alt="" coords="648,22,927,42,1293,76,1292,81,927,47,647,27"/>
+<area shape="rect" id="Node000019" href="$sched_8h.html" title="What the drivers can ask to the processes, without proc.h." alt="" coords="1473,79,1621,104"/>
+<area shape="poly" id="edge29_Node000001_Node000019" title=" " alt="" coords="648,20,994,39,1223,55,1459,76,1458,81,1223,61,994,45,648,25"/>
+<area shape="rect" id="Node000003" href="$types_8h.html" title="Common type definitions and macros." alt="" coords="895,225,1009,251"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="139,173,151,175,359,195,565,211,881,230,881,236,564,216,358,200,150,180,139,179"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="808,299,891,324"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="937,253,879,293,876,288,934,248"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="915,299,989,324"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="955,251,955,285,949,285,949,251"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="1014,299,1085,324"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="969,249,1024,288,1021,292,966,253"/>
+<area shape="poly" id="edge7_Node000007_Node000003" title=" " alt="" coords="290,173,303,175,626,208,881,229,881,234,625,213,302,180,290,178"/>
+<area shape="poly" id="edge9_Node000008_Node000003" title=" " alt="" coords="438,173,451,175,881,226,880,232,450,180,437,178"/>
+<area shape="poly" id="edge11_Node000009_Node000003" title=" " alt="" coords="592,174,881,222,881,227,591,179"/>
+<area shape="poly" id="edge13_Node000010_Node000003" title=" " alt="" coords="723,175,895,219,894,224,722,180"/>
+<area shape="poly" id="edge15_Node000011_Node000003" title=" " alt="" coords="859,175,923,215,920,220,857,180"/>
+<area shape="poly" id="edge17_Node000012_Node000003" title=" " alt="" coords="661,100,824,123,891,136,928,150,940,163,947,179,954,211,949,212,942,181,935,166,925,154,890,141,823,128,661,105"/>
+<area shape="poly" id="edge19_Node000013_Node000003" title=" " alt="" coords="833,101,916,121,951,134,973,150,980,166,980,183,969,214,964,212,975,182,974,167,969,154,948,139,915,126,831,106"/>
+<area shape="poly" id="edge22_Node000015_Node000003" title=" " alt="" coords="1053,105,1043,140,1024,179,1004,201,983,219,979,215,1000,197,1019,176,1038,138,1048,104"/>
+<area shape="poly" id="edge26_Node000016_Node000003" title=" " alt="" coords="1191,107,986,221,983,216,1189,102"/>
+<area shape="rect" id="Node000017" href="$limine_8h.html" title="Limine bootloader protocol definitions." alt="" coords="1149,152,1267,177"/>
+<area shape="poly" id="edge24_Node000016_Node000017" title=" " alt="" coords="1213,104,1212,139,1206,138,1208,104"/>
+<area shape="poly" id="edge25_Node000017_Node000003" title=" " alt="" coords="1168,180,1007,224,1006,219,1166,175"/>
+<area shape="poly" id="edge28_Node000018_Node000003" title=" " alt="" coords="1370,106,1334,143,1309,163,1281,180,1216,205,1147,222,1081,232,1023,237,1023,232,1080,227,1146,217,1214,200,1279,175,1306,159,1330,139,1366,102"/>
+<area shape="poly" id="edge30_Node000019_Node000003" title=" " alt="" coords="1522,107,1433,143,1318,180,1240,198,1161,213,1023,232,1023,227,1160,207,1239,193,1317,175,1431,138,1520,102"/>
 </map>

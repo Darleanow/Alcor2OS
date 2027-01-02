@@ -1,0 +1,7 @@
+<map id="wait_for_files" name="wait_for_files">
+<area shape="rect" id="Node000001" title="Wait for a file event. Returns 1 to check again, 0 once the time is over, or &#45;EINTR." alt="" coords="144,31,253,56"/>
+<area shape="rect" id="Node000002" href="$sys__io_8c.html#a317de752ab6b3f4fd07dd4a017d28a91" title="Wait until one of nfds_u files is ready (poll)." alt="" coords="13,5,88,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="130,34,88,27,89,22,131,29"/>
+<area shape="rect" id="Node000003" href="$sys__io_8c.html#a9f0e777d863beaf769738e14a7bc6e20" title="Wait until a file of the sets is ready (select)." alt="" coords="5,55,96,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="131,57,97,63,96,57,130,52"/>
+</map>

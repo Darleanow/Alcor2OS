@@ -1,0 +1,134 @@
+<map id="add_free" name="add_free">
+<area shape="rect" id="Node000001" title=" " alt="" coords="916,803,995,828"/>
+<area shape="rect" id="Node000002" href="$heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c" title="Add pages pages to the heap, as one free block." alt="" coords="759,753,868,779"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="905,801,850,781,852,776,906,796"/>
+<area shape="rect" id="Node000192" href="$heap_8c.html#a1bd465302cbb1c97c4e1799f66c8d3fa" title="Free a block, merged with the free blocks around it." alt="" coords="778,1049,849,1075"/>
+<area shape="poly" id="edge40_Node000001_Node000192" title=" " alt="" coords="942,841,824,1051,820,1048,938,839"/>
+<area shape="rect" id="Node000256" href="$heap_8c.html#a15c68711db9e68012ef973207327d37e" title="Split block if remaining space is sufficient." alt="" coords="767,803,859,828"/>
+<area shape="poly" id="edge81_Node000001_Node000256" title=" " alt="" coords="902,818,860,818,860,813,902,813"/>
+<area shape="rect" id="Node000003" href="$heap_8c.html#a7e7a6625a49b6a560a47ae7575575264" title="Initialize the kernel heap." alt="" coords="628,355,711,380"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="800,741,673,381,678,379,805,739"/>
+<area shape="rect" id="Node000006" href="$heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" title="Allocate memory." alt="" coords="632,777,707,803"/>
+<area shape="poly" id="edge4_Node000002_Node000006" title=" " alt="" coords="745,780,707,786,707,781,745,775"/>
+<area shape="rect" id="Node000004" href="$src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" title="Start what the rest needs: the console and the memory." alt="" coords="449,5,532,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="666,341,663,282,651,205,639,164,624,124,604,86,578,52,556,36,531,27,533,22,559,31,582,48,608,83,629,121,645,162,656,204,668,282,671,341"/>
+<area shape="rect" id="Node000007" href="$cache_8c.html#a8a62396b0bb6fb9b445be9aa68c99e3a" title="Borrow a scratch buffer, from the pool if it fits." alt="" coords="425,407,556,432"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="662,764,651,690,633,594,609,503,594,469,578,445,555,430,557,426,582,441,599,466,614,502,638,593,657,689,667,763"/>
+<area shape="rect" id="Node000008" href="$file_8c.html#ac244024eb57350647fc868bd02827b03" title="Read from file." alt="" coords="237,1693,323,1719"/>
+<area shape="poly" id="edge12_Node000006_Node000008" title=" " alt="" coords="664,764,656,678,640,566,629,511,615,461,598,421,578,396,533,368,511,360,489,357,467,359,446,366,424,378,403,396,388,423,376,468,367,530,362,605,358,784,360,986,368,1375,367,1520,363,1571,356,1605,344,1632,328,1657,296,1695,292,1691,324,1654,339,1630,351,1604,357,1571,361,1520,363,1375,355,987,352,784,356,604,362,529,371,467,383,421,399,392,421,374,444,361,466,354,489,352,512,355,535,363,582,392,603,419,620,459,634,509,645,565,661,678,669,763"/>
+<area shape="rect" id="Node000037" href="$dir__entry_8c.html#a4f4dc40dd4d7fa626fb34219002c1637" title="Insert a new entry into dir_inode (creating a new data block if no existing block has room)." alt="" coords="225,1467,335,1492"/>
+<area shape="poly" id="edge7_Node000006_Node000037" title=" " alt="" coords="663,764,625,418,599,234,587,173,578,146,556,130,534,118,512,110,490,108,468,110,447,117,425,129,403,146,385,175,369,224,355,291,342,373,321,570,306,791,289,1217,284,1466,279,1466,284,1217,301,791,316,569,337,372,349,290,364,222,381,172,399,143,422,125,444,112,467,105,490,102,513,105,536,113,559,125,582,143,593,172,604,233,630,417,668,763"/>
+<area shape="rect" id="Node000039" href="$dir__entry_8c.html#a44847a1e74b0df6de11296fd8980308e" title="Look up an entry by name inside directory dir_inode." alt="" coords="435,1147,546,1172"/>
+<area shape="poly" id="edge8_Node000006_Node000039" title=" " alt="" coords="667,817,656,891,638,986,614,1077,599,1113,582,1137,566,1149,547,1156,545,1151,563,1144,578,1133,594,1110,608,1075,633,985,651,890,662,816"/>
+<area shape="rect" id="Node000040" href="$dir__entry_8c.html#a846f948811faccd55e96a7bcf1eb8747" title="Check whether dir_inode contains anything beyond . and .." alt="" coords="437,1196,544,1221"/>
+<area shape="poly" id="edge9_Node000006_Node000040" title=" " alt="" coords="668,817,659,900,642,1011,617,1116,600,1158,582,1186,565,1199,545,1206,543,1202,562,1194,578,1183,596,1155,611,1115,637,1010,654,900,663,816"/>
+<area shape="rect" id="Node000041" href="$dir__entry_8c.html#af34fc009f5ec9683665f000e226a64bd" title="Remove a directory entry." alt="" coords="422,1245,559,1271"/>
+<area shape="poly" id="edge10_Node000006_Node000041" title=" " alt="" coords="669,816,661,909,645,1035,634,1098,619,1156,602,1203,582,1236,561,1250,558,1246,578,1232,598,1201,614,1154,628,1097,640,1034,656,909,664,816"/>
+<area shape="rect" id="Node000042" href="$blockmap_8c.html#a871be77d1ce03e491179610dd24933b6" title="Resolve slot slot_idx of indirect_block; allocate it if hole." alt="" coords="5,1567,159,1592"/>
+<area shape="poly" id="edge11_Node000006_Node000042" title=" " alt="" coords="663,764,625,398,600,202,588,138,578,109,556,92,535,81,513,74,492,72,470,74,448,81,403,109,381,130,360,156,320,223,284,305,252,401,223,507,198,621,156,861,126,1098,105,1310,87,1567,81,1566,99,1310,120,1098,151,860,193,620,218,506,247,399,279,303,315,220,355,153,377,127,400,105,446,77,469,69,491,66,514,69,537,76,559,88,582,106,593,136,605,202,631,397,668,763"/>
+<area shape="rect" id="Node000048" href="$file__cache_8c.html#aaf8626f5015a4b2967a1e7ebff0d642a" title="Return the physical page containing file_offset." alt="" coords="413,1295,568,1320"/>
+<area shape="poly" id="edge13_Node000006_Node000048" title=" " alt="" coords="670,817,663,919,648,1059,637,1130,622,1195,604,1248,582,1285,567,1297,564,1293,578,1282,599,1246,617,1193,632,1129,643,1058,658,919,664,817"/>
+<area shape="rect" id="Node000130" href="$blockmap_8c.html#ab09717ae819350db0e1823f0b371ee72" title="Free the blocks under *slot from number first onwards." alt="" coords="439,1368,543,1393"/>
+<area shape="poly" id="edge14_Node000006_Node000130" title=" " alt="" coords="669,816,662,926,647,1079,635,1158,621,1230,603,1291,582,1334,560,1356,533,1370,531,1366,557,1351,578,1331,598,1289,616,1229,630,1157,641,1079,657,926,664,816"/>
+<area shape="rect" id="Node000136" href="$grid_8c.html#a02f2703c7e71d5894af67096f2a140de" title="Replace the grid by an empty one, without history." alt="" coords="444,1417,537,1443"/>
+<area shape="poly" id="edge16_Node000006_Node000136" title=" " alt="" coords="671,816,668,941,656,1117,645,1208,630,1292,609,1360,596,1387,582,1408,562,1423,538,1430,537,1425,559,1418,578,1404,592,1384,604,1358,624,1290,640,1208,651,1117,662,940,665,816"/>
+<area shape="rect" id="Node000139" href="$atlas__install_8c.html#a54262a79f9deda2b5141bea67af7ce4f" title="Copy the atlas: the program that gave it can end." alt="" coords="411,1516,571,1541"/>
+<area shape="poly" id="edge17_Node000006_Node000139" title=" " alt="" coords="669,817,659,969,640,1187,615,1393,599,1466,591,1491,582,1506,568,1518,564,1514,578,1503,586,1488,594,1464,609,1392,635,1187,654,969,664,817"/>
+<area shape="rect" id="Node000140" href="$heap_8c.html#a0b322937da07dbce348b90ac2952b1d4" title="Reallocate memory." alt="" coords="453,456,528,481"/>
+<area shape="poly" id="edge18_Node000006_Node000140" title=" " alt="" coords="666,764,662,708,650,635,639,597,624,560,604,525,578,495,555,480,528,473,529,468,557,475,582,491,608,522,628,557,644,595,655,634,667,707,671,763"/>
+<area shape="rect" id="Node000143" href="$heap_8c.html#a4d46efddfad41d6c402283b85b3b15b6" title="Allocate zeroed memory." alt="" coords="457,305,525,331"/>
+<area shape="poly" id="edge19_Node000006_Node000143" title=" " alt="" coords="663,763,655,672,638,549,613,430,597,383,578,352,553,334,524,325,526,319,556,329,582,348,601,381,618,428,643,548,660,671,669,763"/>
+<area shape="rect" id="Node000163" href="$super_8c.html#a7e5871019086e0c87445b360aa3fb23b" title="Allocate vol&#45;&gt;groups and fill it from disk." alt="" coords="404,505,577,531"/>
+<area shape="poly" id="edge22_Node000006_Node000163" title=" " alt="" coords="664,764,657,716,643,657,618,596,600,568,578,544,562,533,565,529,582,540,604,565,622,594,648,655,663,715,669,763"/>
+<area shape="rect" id="Node000166" href="$dir_8c.html#ae8b1d460d057e6b7e793044f392a1274" title="Allocate the first data block, seed it with ./.., persist it, and wire it into inode." alt="" coords="405,555,577,580"/>
+<area shape="poly" id="edge23_Node000006_Node000166" title=" " alt="" coords="661,764,652,726,636,680,612,633,597,612,578,593,561,582,564,578,582,589,601,608,617,630,641,678,657,725,666,763"/>
+<area shape="rect" id="Node000167" href="$pipe_8c.html#adb0edb6e17dfb3d1b33d1bb0959cc573" title="Allocate a fresh pipe object with both ends open." alt="" coords="433,157,548,183"/>
+<area shape="poly" id="edge24_Node000006_Node000167" title=" " alt="" coords="663,764,651,635,631,454,606,286,592,227,578,196,564,185,547,178,549,173,567,180,582,192,597,226,611,285,636,454,657,634,668,763"/>
+<area shape="rect" id="Node000126" href="$proc_8c.html#a7c40b6ae57090e6129b798be475c9a28" title="Clone the task like fork, but the child resumes with user RSP child_stack when non&#45;zero (musl posix_s..." alt="" coords="445,604,537,629"/>
+<area shape="poly" id="edge25_Node000006_Node000126" title=" " alt="" coords="657,765,629,703,606,670,578,643,558,632,536,625,538,620,561,627,582,639,610,667,633,701,662,763"/>
+<area shape="rect" id="Node000168" href="$proc_8c.html#a2221252260e8112f7074204eb9a56eb5" title="Start a process that only runs body, in the kernel. body never returns." alt="" coords="417,801,564,827"/>
+<area shape="poly" id="edge26_Node000006_Node000168" title=" " alt="" coords="619,799,565,807,564,801,618,794"/>
+<area shape="rect" id="Node000149" href="$proc_8c.html#af48ef070397b1d4b5ec6de39f59295bd" title="Start the process 1." alt="" coords="431,207,550,232"/>
+<area shape="poly" id="edge27_Node000006_Node000149" title=" " alt="" coords="663,764,629,479,604,327,591,274,578,245,565,235,549,228,551,223,568,230,582,242,596,272,609,326,635,479,668,763"/>
+<area shape="rect" id="Node000172" href="$elf_8c.html#a23a660af4af146d3295d2c963d0a2d16" title=" " alt="" coords="435,653,546,679"/>
+<area shape="poly" id="edge28_Node000006_Node000172" title=" " alt="" coords="651,767,620,728,600,709,579,692,545,678,547,673,581,688,604,705,624,725,655,764"/>
+<area shape="rect" id="Node000173" href="$blockmap_8c.html#a94ad86b6cd7f847465e1f8d336a02947" title="Read slot slot_idx out of indirect block indirect_block." alt="" coords="421,703,560,728"/>
+<area shape="poly" id="edge29_Node000006_Node000173" title=" " alt="" coords="636,772,579,742,546,731,548,726,581,737,639,768"/>
+<area shape="rect" id="Node000179" href="$inode_8c.html#aba1cf116b95090ec043930c6efaa8dce" title="Read inode ino from disk into inode." alt="" coords="443,752,538,777"/>
+<area shape="poly" id="edge30_Node000006_Node000179" title=" " alt="" coords="618,786,538,774,538,769,619,780"/>
+<area shape="rect" id="Node000180" href="$alloc_8c.html#ae3277168a0fbd8f414a4987f04672e9d" title=" " alt="" coords="443,851,538,876"/>
+<area shape="poly" id="edge31_Node000006_Node000180" title=" " alt="" coords="637,812,581,840,539,855,537,850,579,836,635,807"/>
+<area shape="rect" id="Node000018" href="$path_8c.html#a5d04658cc302b4f1d3255b01715c427b" title=" " alt="" coords="455,900,526,925"/>
+<area shape="poly" id="edge32_Node000006_Node000018" title=" " alt="" coords="655,816,624,854,604,874,581,891,554,903,527,911,525,906,552,898,579,886,600,870,620,851,651,812"/>
+<area shape="rect" id="Node000070" href="$sys__proc_8c.html#aff57529deb872615714a892dfa6ab7bb" title="Run the program at pathname in place of the current one." alt="" coords="442,949,539,975"/>
+<area shape="poly" id="edge33_Node000006_Node000070" title=" " alt="" coords="662,817,633,879,610,912,582,940,562,951,540,959,539,954,559,947,578,936,606,908,629,876,657,814"/>
+<area shape="rect" id="Node000183" href="$alloc_8c.html#a82242d1270e5ef03a8bed0ece1f2f349" title="Take a free bit of a bitmap." alt="" coords="453,999,528,1024"/>
+<area shape="poly" id="edge34_Node000006_Node000183" title=" " alt="" coords="666,817,657,856,641,902,616,949,582,989,556,1004,529,1011,528,1006,554,999,578,985,612,946,636,900,652,854,661,816"/>
+<area shape="rect" id="Node000186" href="$vfs_8c.html#a9d273b9614b62f2b28bd11e2b3907157" title="Retain a regular file independently of its process descriptor." alt="" coords="419,256,562,281"/>
+<area shape="poly" id="edge35_Node000006_Node000186" title=" " alt="" coords="664,764,658,661,643,520,632,449,617,384,600,330,578,294,561,282,564,277,582,291,604,328,623,382,637,448,649,519,663,661,670,764"/>
+<area shape="rect" id="Node000187" href="$vfs_8c.html#a9381581b42a850046ecb0593a98bd3af" title="Rename (move) a file, copying across mount points if necessary." alt="" coords="441,1048,540,1073"/>
+<area shape="poly" id="edge36_Node000006_Node000187" title=" " alt="" coords="669,817,663,864,648,924,622,985,604,1014,582,1039,563,1051,541,1059,540,1054,560,1046,578,1035,600,1011,618,983,643,922,657,863,664,816"/>
+<area shape="rect" id="Node000188" href="$super_8c.html#ab583d07e6992607105e3b289df85efc6" title="Persist the group descriptor table back to disk." alt="" coords="401,1097,580,1123"/>
+<area shape="poly" id="edge37_Node000006_Node000188" title=" " alt="" coords="671,816,667,872,655,945,644,984,628,1022,608,1057,582,1088,566,1099,563,1095,578,1084,603,1054,623,1019,639,982,650,944,662,872,666,816"/>
+<area shape="rect" id="Node000191" href="$inode_8c.html#a83b9fef6ebc8d2289b2c6bd6258cf7bd" title="Persist inode for inode number ino back to disk." alt="" coords="441,1467,540,1492"/>
+<area shape="poly" id="edge38_Node000006_Node000191" title=" " alt="" coords="669,817,658,959,639,1162,613,1352,598,1419,582,1457,563,1471,541,1479,540,1474,561,1467,578,1454,593,1418,608,1351,634,1161,653,959,664,816"/>
+<area shape="poly" id="edge6_Node000007_Node000008" title=" " alt="" coords="415,435,403,445,391,473,381,518,368,650,364,823,365,1016,370,1386,367,1524,363,1573,356,1605,344,1632,328,1657,296,1695,292,1691,324,1654,339,1630,351,1604,357,1572,361,1524,364,1386,360,1016,359,823,363,650,375,517,385,471,399,442,412,431"/>
+<area shape="poly" id="edge15_Node000130_Node000130" title=" " alt="" coords="522,1358,513,1350,491,1347,472,1349,462,1353,460,1359,465,1366,461,1369,455,1360,458,1350,470,1344,491,1341,515,1345,526,1354"/>
+<area shape="rect" id="Node000144" href="$blockmap_8c.html#a4888ff3d79af7bc66c91c7f9d349c3c0" title="Allocate a fresh block, zero it, and bill the inode for it." alt="" coords="207,1567,353,1592"/>
+<area shape="poly" id="edge20_Node000143_Node000144" title=" " alt="" coords="444,327,421,336,403,352,391,380,382,425,372,558,369,730,371,922,374,1289,369,1426,364,1474,356,1506,345,1525,331,1542,302,1568,298,1564,327,1539,341,1522,351,1504,359,1473,364,1425,369,1289,365,922,363,730,366,557,377,424,386,378,399,348,419,331,442,322"/>
+<area shape="poly" id="edge21_Node000144_Node000042" title=" " alt="" coords="193,1582,159,1582,159,1577,193,1577"/>
+<area shape="poly" id="edge39_Node000191_Node000037" title=" " alt="" coords="428,1482,336,1482,336,1477,428,1477"/>
+<area shape="rect" id="Node000193" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free memory." alt="" coords="641,1331,697,1356"/>
+<area shape="poly" id="edge41_Node000192_Node000193" title=" " alt="" coords="802,1088,680,1332,675,1329,797,1086"/>
+<area shape="poly" id="edge51_Node000193_Node000008" title=" " alt="" coords="668,1370,659,1449,643,1551,618,1647,601,1684,582,1708,550,1727,516,1739,479,1744,443,1745,373,1736,316,1721,318,1716,374,1731,443,1740,479,1739,515,1734,548,1722,578,1704,597,1681,612,1645,638,1550,654,1448,663,1369"/>
+<area shape="poly" id="edge45_Node000193_Node000037" title=" " alt="" coords="669,1371,662,1413,647,1465,621,1516,603,1538,582,1556,558,1570,536,1578,515,1582,494,1581,451,1572,400,1557,369,1544,339,1528,294,1494,297,1490,342,1523,371,1539,402,1551,453,1567,495,1576,514,1576,534,1573,555,1565,578,1552,600,1534,617,1513,642,1463,656,1412,663,1370"/>
+<area shape="poly" id="edge46_Node000193_Node000039" title=" " alt="" coords="658,1319,630,1252,607,1217,578,1187,545,1170,548,1165,582,1183,612,1214,635,1250,663,1317"/>
+<area shape="poly" id="edge47_Node000193_Node000040" title=" " alt="" coords="652,1320,622,1277,602,1255,579,1236,543,1220,545,1216,581,1232,605,1251,626,1273,657,1317"/>
+<area shape="poly" id="edge48_Node000193_Node000041" title=" " alt="" coords="641,1325,612,1304,579,1286,546,1273,547,1268,581,1281,615,1300,644,1320"/>
+<area shape="poly" id="edge50_Node000193_Node000042" title=" " alt="" coords="670,1370,664,1468,651,1601,639,1668,624,1729,606,1777,582,1809,533,1842,486,1858,440,1860,395,1850,349,1830,303,1803,205,1733,166,1699,132,1659,88,1594,93,1591,136,1656,170,1695,208,1729,306,1798,352,1825,397,1845,441,1854,485,1852,531,1837,578,1805,601,1775,619,1727,634,1667,645,1601,659,1468,665,1369"/>
+<area shape="poly" id="edge53_Node000193_Node000048" title=" " alt="" coords="627,1338,554,1323,555,1317,628,1333"/>
+<area shape="poly" id="edge54_Node000193_Node000130" title=" " alt="" coords="629,1354,543,1373,542,1367,628,1349"/>
+<area shape="poly" id="edge55_Node000193_Node000136" title=" " alt="" coords="644,1367,615,1389,581,1408,538,1423,537,1418,579,1404,612,1384,641,1363"/>
+<area shape="poly" id="edge56_Node000193_Node000139" title=" " alt="" coords="663,1370,652,1401,635,1438,612,1475,582,1507,562,1518,560,1514,578,1503,608,1472,631,1436,647,1399,658,1368"/>
+<area shape="poly" id="edge57_Node000193_Node000140" title=" " alt="" coords="663,1317,627,865,601,616,589,532,578,494,555,479,528,472,529,467,557,474,582,491,594,531,606,615,632,864,669,1317"/>
+<area shape="poly" id="edge42_Node000193_Node000144" title=" " alt="" coords="670,1370,665,1418,652,1479,641,1509,626,1539,606,1565,582,1587,549,1604,514,1615,478,1619,441,1619,371,1610,316,1595,317,1590,372,1604,441,1614,477,1614,513,1610,547,1599,578,1582,602,1561,621,1536,636,1507,647,1477,660,1418,665,1369"/>
+<area shape="poly" id="edge58_Node000193_Node000163" title=" " alt="" coords="663,1318,626,891,600,657,588,579,578,543,565,533,568,529,582,541,593,578,605,657,631,890,669,1317"/>
+<area shape="poly" id="edge59_Node000193_Node000166" title=" " alt="" coords="664,1317,654,1158,636,928,610,711,595,634,586,608,578,593,565,582,568,578,582,590,591,606,600,633,616,710,642,927,660,1158,669,1317"/>
+<area shape="poly" id="edge61_Node000193_Node000126" title=" " alt="" coords="664,1317,653,1168,635,953,609,752,594,680,586,657,578,642,559,629,536,621,538,616,562,624,582,639,591,654,599,679,614,751,640,953,659,1167,669,1317"/>
+<area shape="poly" id="edge63_Node000193_Node000168" title=" " alt="" coords="664,1317,658,1213,644,1070,633,997,618,931,600,876,578,840,563,828,566,824,582,836,605,874,623,929,638,996,649,1069,664,1213,670,1317"/>
+<area shape="poly" id="edge68_Node000193_Node000172" title=" " alt="" coords="663,1317,652,1177,633,978,607,792,593,727,578,692,563,680,545,673,547,668,566,676,582,688,598,725,613,791,638,977,658,1176,669,1316"/>
+<area shape="poly" id="edge69_Node000193_Node000173" title=" " alt="" coords="665,1317,662,1195,650,1022,639,933,624,852,603,786,591,760,578,741,559,727,562,723,582,737,596,758,608,784,629,851,644,933,655,1021,667,1195,671,1317"/>
+<area shape="poly" id="edge70_Node000193_Node000179" title=" " alt="" coords="665,1317,660,1203,647,1045,636,965,621,891,602,831,590,808,578,791,560,777,538,770,539,765,562,772,582,787,595,805,607,829,626,890,641,964,652,1045,665,1203,670,1317"/>
+<area shape="poly" id="edge72_Node000193_Node000180" title=" " alt="" coords="664,1317,656,1223,640,1095,629,1030,615,971,598,923,578,890,560,877,537,870,539,864,562,872,582,887,603,921,620,970,634,1029,646,1094,661,1222,669,1317"/>
+<area shape="poly" id="edge73_Node000193_Node000018" title=" " alt="" coords="663,1317,654,1232,637,1118,612,1010,596,968,578,940,554,924,525,917,527,912,556,919,582,936,601,966,617,1009,642,1117,659,1231,668,1317"/>
+<area shape="poly" id="edge74_Node000193_Node000070" title=" " alt="" coords="662,1318,652,1242,634,1143,609,1050,594,1014,578,989,560,976,539,969,541,964,563,972,582,985,599,1011,614,1048,639,1142,657,1241,668,1317"/>
+<area shape="poly" id="edge75_Node000193_Node000183" title=" " alt="" coords="666,1317,663,1259,651,1184,640,1145,624,1106,604,1070,578,1039,555,1024,528,1016,529,1011,557,1019,582,1035,608,1067,629,1104,645,1143,656,1183,668,1259,671,1317"/>
+<area shape="poly" id="edge78_Node000193_Node000187" title=" " alt="" coords="664,1317,658,1269,644,1207,619,1143,601,1114,578,1088,560,1076,539,1068,541,1063,563,1071,582,1084,605,1110,623,1140,649,1205,664,1268,669,1317"/>
+<area shape="poly" id="edge79_Node000193_Node000188" title=" " alt="" coords="662,1317,653,1277,637,1229,613,1179,597,1157,578,1137,559,1125,562,1121,582,1133,601,1154,618,1177,642,1227,658,1276,667,1316"/>
+<area shape="poly" id="edge80_Node000193_Node000191" title=" " alt="" coords="657,1370,627,1415,606,1438,581,1458,562,1468,541,1475,539,1470,560,1463,579,1453,602,1434,622,1411,653,1367"/>
+<area shape="rect" id="Node000194" href="$cache_8c.html#a3f836c60fb5837ae4127d5de332b462e" title="Release a buffer previously returned by cache_get_block." alt="" coords="425,1769,556,1795"/>
+<area shape="poly" id="edge43_Node000193_Node000194" title=" " alt="" coords="668,1370,659,1455,641,1569,616,1678,600,1722,582,1752,569,1763,554,1772,551,1767,566,1759,578,1748,595,1719,611,1677,636,1568,653,1455,663,1369"/>
+<area shape="rect" id="Node000195" href="$elf_8c.html#abc341e4c16cec5c8373c8be698b98528" title=" " alt="" coords="209,2045,351,2071"/>
+<area shape="poly" id="edge49_Node000193_Node000195" title=" " alt="" coords="671,1370,671,1503,661,1696,651,1794,635,1885,612,1959,598,1987,582,2009,566,2021,543,2030,484,2044,416,2053,352,2058,351,2053,415,2048,483,2039,541,2025,563,2016,578,2005,594,1985,607,1957,629,1883,645,1794,656,1695,665,1503,666,1370"/>
+<area shape="rect" id="Node000190" href="$super_8c.html#afc4401e48bdcb719cd61518e662cd77a" title="Unmount an ext2 volume." alt="" coords="433,1871,549,1896"/>
+<area shape="poly" id="edge52_Node000193_Node000190" title=" " alt="" coords="670,1370,663,1474,648,1618,636,1691,622,1758,604,1814,582,1853,567,1866,550,1875,547,1870,564,1862,578,1850,599,1812,617,1757,631,1690,642,1617,657,1473,664,1369"/>
+<area shape="rect" id="Node000197" href="$pipe_8c.html#a3f713f3b75c2019088bf3d961dfba35b" title=" " alt="" coords="429,1920,552,1945"/>
+<area shape="poly" id="edge60_Node000193_Node000197" title=" " alt="" coords="670,1370,666,1485,653,1647,642,1730,627,1805,607,1867,595,1892,582,1910,569,1921,553,1929,551,1924,566,1917,578,1907,591,1889,602,1865,621,1804,636,1729,648,1646,661,1485,665,1370"/>
+<area shape="rect" id="Node000121" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title=" " alt="" coords="427,1969,554,1995"/>
+<area shape="poly" id="edge62_Node000193_Node000121" title=" " alt="" coords="671,1370,668,1494,656,1670,645,1761,630,1844,609,1912,596,1939,582,1960,570,1970,555,1977,553,1973,567,1966,578,1956,592,1936,604,1910,624,1843,640,1760,651,1670,662,1493,665,1369"/>
+<area shape="rect" id="Node000211" href="$sched_8c.html#a96d2a0b6459d5617f76b8896f82dc222" title="Free the kernel stack in use, once another one replaced it." alt="" coords="423,2120,558,2145"/>
+<area shape="poly" id="edge64_Node000193_Node000211" title=" " alt="" coords="669,1370,660,1531,642,1766,616,1987,600,2066,591,2093,582,2110,560,2126,557,2122,578,2107,587,2091,595,2065,611,1987,637,1765,655,1531,664,1369"/>
+<area shape="rect" id="Node000251" href="$ramfs_8c.html#a39c3185469c627088384435180e8b11e" title="Free a detached node and its data." alt="" coords="427,2169,554,2195"/>
+<area shape="poly" id="edge65_Node000193_Node000251" title=" " alt="" coords="670,1370,661,1541,644,1791,632,1917,617,2028,601,2113,592,2142,582,2160,570,2170,555,2177,553,2173,567,2166,578,2156,587,2139,596,2111,612,2027,626,1917,638,1791,656,1541,664,1370"/>
+<area shape="rect" id="Node000254" href="$ramfs_8c.html#ae151a871071dfc7c887b13188867feda" title=" " alt="" coords="445,2219,536,2244"/>
+<area shape="poly" id="edge66_Node000193_Node000254" title=" " alt="" coords="670,1370,662,1550,645,1816,633,1950,619,2069,602,2159,593,2190,582,2209,561,2224,537,2232,535,2227,559,2220,578,2206,588,2188,597,2158,614,2068,628,1950,640,1816,656,1550,664,1370"/>
+<area shape="rect" id="Node000142" href="$ramfs_8c.html#abc73eca431410490ed45f7362f98c015" title=" " alt="" coords="436,2268,545,2293"/>
+<area shape="poly" id="edge67_Node000193_Node000142" title=" " alt="" coords="670,1370,663,1558,647,1840,635,1983,620,2109,603,2205,593,2238,582,2258,566,2271,547,2279,545,2274,563,2267,578,2255,588,2236,598,2204,615,2108,630,1983,641,1840,657,1558,665,1369"/>
+<area shape="rect" id="Node000255" href="$proc_8c.html#a9e1fe028dda8e66d56b65cec7ee5b1a6" title=" " alt="" coords="446,1668,535,1693"/>
+<area shape="poly" id="edge71_Node000193_Node000255" title=" " alt="" coords="671,1370,667,1427,654,1502,643,1541,628,1581,607,1617,582,1651,561,1666,537,1676,535,1671,558,1662,578,1647,603,1615,623,1578,638,1540,649,1500,662,1426,665,1370"/>
+<area shape="rect" id="Node000207" href="$vfs_8c.html#a4eaf7047f45f0f4c829b87360a781ba5" title=" " alt="" coords="416,2071,565,2096"/>
+<area shape="poly" id="edge76_Node000193_Node000207" title=" " alt="" coords="671,1370,670,1510,659,1714,649,1819,633,1916,611,1997,598,2028,582,2053,570,2064,556,2073,553,2068,567,2060,578,2050,593,2026,606,1995,628,1915,643,1818,654,1713,664,1510,666,1370"/>
+<area shape="poly" id="edge44_Node000194_Node000008" title=" " alt="" coords="441,1767,400,1753,315,1721,317,1716,402,1747,443,1762"/>
+<area shape="poly" id="edge77_Node000207_Node000195" title=" " alt="" coords="402,2075,351,2069,352,2064,402,2070"/>
+<area shape="poly" id="edge82_Node000256_Node000006" title=" " alt="" coords="753,808,707,799,708,794,754,802"/>
+</map>

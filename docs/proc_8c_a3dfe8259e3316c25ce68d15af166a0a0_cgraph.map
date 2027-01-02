@@ -1,0 +1,52 @@
+<map id="open_terminal" name="open_terminal">
+<area shape="rect" id="Node000001" title="Open the terminal as the files 0, 1 and 2, that children inherit." alt="" coords="5,188,121,213"/>
+<area shape="rect" id="Node000002" href="$vfs_8c.html#a44d4878d7034e836fb13eff8587f0160" title="Release a file descriptor." alt="" coords="478,189,561,215"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="122,198,464,199,464,204,122,203"/>
+<area shape="rect" id="Node000028" href="$vfs_8c.html#a7112bdeddce07fa71080853029871d3b" title="Duplicate oldfd into the specific slot newfd." alt="" coords="307,100,389,125"/>
+<area shape="poly" id="edge7_Node000001_Node000028" title=" " alt="" coords="105,185,293,126,295,132,106,190"/>
+<area shape="rect" id="Node000031" href="$vfs_8c.html#ab5bd80a9a513b26f0163e722c9def638" title="Open or create a file." alt="" coords="169,315,251,340"/>
+<area shape="poly" id="edge15_Node000001_Node000031" title=" " alt="" coords="81,212,186,304,182,308,78,216"/>
+<area shape="rect" id="Node000003" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="651,215,753,240"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="561,205,637,216,636,221,561,210"/>
+<area shape="rect" id="Node000004" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="653,165,751,191"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="561,194,638,184,639,189,561,199"/>
+<area shape="rect" id="Node000005" href="$vfs_8c.html#a717a1fb6f59873ee3957f52bbb945bc7" title="Decrement the refcount of OFT slot idx." alt="" coords="641,276,763,301"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="562,212,594,225,669,267,667,271,592,230,560,217"/>
+<area shape="rect" id="Node000006" href="$pipe_8c.html#a91679a09e4a3fe0a9bc4eb5d3c1f9c24" title="Release the read end of a pipe." alt="" coords="812,252,937,277"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="762,278,798,273,799,278,763,283"/>
+<area shape="rect" id="Node000027" href="$pipe_8c.html#a8f9deba8f5510c36623e8c756c5517f5" title="Release the write end of a pipe." alt="" coords="811,301,939,327"/>
+<area shape="poly" id="edge6_Node000005_Node000027" title=" " alt="" coords="763,295,797,300,796,305,762,300"/>
+<area shape="poly" id="edge13_Node000028_Node000002" title=" " alt="" coords="370,123,447,168,475,181,473,186,444,172,368,128"/>
+<area shape="poly" id="edge11_Node000028_Node000003" title=" " alt="" coords="390,118,484,140,594,175,619,188,643,201,656,207,653,212,640,206,616,192,592,180,483,145,388,123"/>
+<area shape="poly" id="edge12_Node000028_Node000004" title=" " alt="" coords="357,98,391,59,416,39,444,24,485,9,520,3,555,7,595,24,630,50,658,84,679,120,694,151,689,153,675,122,654,87,626,54,592,28,554,12,521,8,487,14,446,28,419,43,395,63,361,101"/>
+<area shape="rect" id="Node000029" href="$vfs_8c.html#afedf0b113f1d413c09f139d8012346f1" title="Translate a process fd number to its OFT index." alt="" coords="480,39,559,64"/>
+<area shape="poly" id="edge8_Node000028_Node000029" title=" " alt="" coords="382,97,444,74,467,66,469,71,446,79,384,102"/>
+<area shape="rect" id="Node000030" href="$vfs_8c.html#aa6ae139c297636a7f4ab9c9980b856e1" title="Increment the refcount of OFT slot idx." alt="" coords="464,88,575,113"/>
+<area shape="poly" id="edge14_Node000028_Node000030" title=" " alt="" coords="389,107,450,103,450,108,389,112"/>
+<area shape="poly" id="edge9_Node000029_Node000003" title=" " alt="" coords="560,55,578,63,595,75,608,91,616,107,620,139,625,171,631,186,643,201,647,205,643,209,639,205,627,189,620,172,615,140,611,109,604,94,592,79,576,68,558,60"/>
+<area shape="poly" id="edge10_Node000029_Node000004" title=" " alt="" coords="560,59,595,74,645,113,683,153,679,156,641,117,592,79,558,64"/>
+<area shape="rect" id="Node000032" href="$vfs_8c.html#aeda51a60810d459d3189c009702f8942" title=" " alt="" coords="477,337,562,363"/>
+<area shape="poly" id="edge16_Node000031_Node000032" title=" " alt="" coords="251,323,319,322,398,326,463,336,462,341,397,331,319,328,251,328"/>
+<area shape="rect" id="Node000033" href="$vfs_8c.html#ab143e2161919cec3768dc341b8c26b31" title="Whether a file that exists can be opened with flags." alt="" coords="299,340,397,365"/>
+<area shape="poly" id="edge17_Node000031_Node000033" title=" " alt="" coords="251,332,285,338,284,344,250,337"/>
+<area shape="rect" id="Node000034" href="$vfs_8c.html#a3483bd8937b7cac13bbd736cc22e24da" title=" " alt="" coords="303,441,393,467"/>
+<area shape="poly" id="edge19_Node000031_Node000034" title=" " alt="" coords="224,339,257,377,300,420,316,432,312,436,297,424,253,380,220,342"/>
+<area shape="rect" id="Node000035" href="$vfs_8c.html#ad1e9f3039afc2d3f335b68200e2c3710" title="Give a descriptor to a file that the driver opened." alt="" coords="475,387,564,412"/>
+<area shape="poly" id="edge20_Node000031_Node000035" title=" " alt="" coords="230,338,261,358,300,375,341,386,383,393,461,398,461,403,383,398,340,391,298,380,259,363,227,342"/>
+<area shape="rect" id="Node000041" href="$vfs_8c.html#acaac3e1d52b40eda4d50b349996b0686" title="Find the mount that holds path." alt="" coords="303,239,393,264"/>
+<area shape="poly" id="edge26_Node000031_Node000041" title=" " alt="" coords="233,312,311,268,314,273,236,317"/>
+<area shape="poly" id="edge18_Node000033_Node000032" title=" " alt="" coords="398,349,463,348,463,353,398,355"/>
+<area shape="poly" id="edge22_Node000035_Node000003" title=" " alt="" coords="563,389,592,373,603,360,610,347,616,321,622,293,639,263,660,245,663,249,643,266,627,295,622,322,615,349,608,363,595,377,566,394"/>
+<area shape="poly" id="edge23_Node000035_Node000004" title=" " alt="" coords="563,390,579,383,591,373,607,353,614,332,616,290,617,247,624,224,639,202,644,197,648,200,643,205,629,227,622,248,621,290,619,333,611,355,595,377,581,388,565,395"/>
+<area shape="poly" id="edge25_Node000035_Node000005" title=" " alt="" coords="563,385,592,373,639,342,677,309,680,313,642,346,595,378,565,390"/>
+<area shape="rect" id="Node000036" href="$vfs_8c.html#a7a6905322835d34f51e6b34bd87075da" title="Allocate and zero a free OFT slot; refcount is initialised to 1." alt="" coords="663,411,741,436"/>
+<area shape="poly" id="edge21_Node000035_Node000036" title=" " alt="" coords="565,402,650,414,649,419,564,408"/>
+<area shape="rect" id="Node000039" href="$vfs_8c.html#af1e90ca12131ca668303e7b23f903842" title="Install a new fd pointing to an existing OFT slot." alt="" coords="647,361,757,387"/>
+<area shape="poly" id="edge24_Node000035_Node000039" title=" " alt="" coords="564,391,633,381,634,386,565,396"/>
+<area shape="rect" id="Node000042" href="$vfs_8c.html#aa3642862a395542eb9bd7c999dcf795f" title="Find the mount whose target is the longest prefix of path." alt="" coords="458,288,581,313"/>
+<area shape="poly" id="edge27_Node000041_Node000042" title=" " alt="" coords="394,261,461,281,460,286,392,267"/>
+<area shape="rect" id="Node000046" href="$vfs_8c.html#a6d56c786d5d25eaf848022a887715497" title="Build an absolute, normalised path in out." alt="" coords="445,239,593,264"/>
+<area shape="poly" id="edge28_Node000041_Node000046" title=" " alt="" coords="393,249,432,249,432,254,393,254"/>
+<area shape="poly" id="edge29_Node000046_Node000003" title=" " alt="" coords="593,239,637,233,637,238,594,244"/>
+<area shape="poly" id="edge30_Node000046_Node000004" title=" " alt="" coords="562,236,592,225,640,201,656,194,658,199,642,206,594,230,563,241"/>
+</map>

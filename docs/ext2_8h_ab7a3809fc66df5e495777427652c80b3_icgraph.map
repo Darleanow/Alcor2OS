@@ -1,7 +1,7 @@
 <map id="ext2_truncate" name="ext2_truncate">
-<area shape="rect" id="Node000001" title="Truncate a file to zero length." alt="" coords="196,31,308,56"/>
-<area shape="rect" id="Node000002" href="$ops_8c.html#a595f6c9fe7f4bf9922cc86d06469caa5" title="fs_ops_t.open shim — routes O_CREAT to ext2_create, else to ext2_open, then applies O_TRUNC." alt="" coords="17,5,137,31"/>
+<area shape="rect" id="Node000001" title="Cut or extend a file to length bytes." alt="" coords="196,31,308,56"/>
+<area shape="rect" id="Node000002" href="$ops_8c.html#a595f6c9fe7f4bf9922cc86d06469caa5" title=" " alt="" coords="17,5,137,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="182,36,136,29,137,24,182,31"/>
-<area shape="rect" id="Node000003" href="$ops_8c.html#ad32ec2884cb0ef1cd8c3de607fa9651a" title="fs_ops_t.truncate shim." alt="" coords="5,55,148,80"/>
+<area shape="rect" id="Node000003" href="$ops_8c.html#ad32ec2884cb0ef1cd8c3de607fa9651a" title=" " alt="" coords="5,55,148,80"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="183,55,149,60,148,55,182,50"/>
 </map>

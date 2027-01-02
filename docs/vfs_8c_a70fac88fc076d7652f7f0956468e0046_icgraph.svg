@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Copy the parent&#39;s fd table into the child&#39;s after fork.">
+<g id="a_Node000001"><a xlink:title="Inherit parent&#39;s fd table into child&#39;s after fork.">
 <polygon fill="#999999" stroke="#666666" points="415,-37 300,-37 300,-18 415,-18 415,-37"/>
 <text text-anchor="middle" x="357.5" y="-25" font-family="Helvetica,sans-Serif" font-size="10.00">vfs_proc_inherit_fds</text>
 </a>
@@ -66,7 +66,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="sys__proc_8c.html#abb73ea77ef1d8ed5f068ab9d52210cb6" target="_top" xlink:title="Duplicate the calling process (clone).">
+<g id="a_Node000005"><a xlink:href="sys__proc_8c.html#acbae89b6a5dc8dd359022e01be250846" target="_top" xlink:title="Duplicate the calling process (clone).">
 <polygon fill="white" stroke="#666666" points="159,-19 94,-19 94,0 159,0 159,-19"/>
 <text text-anchor="middle" x="126.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sys_clone</text>
 </a>
@@ -84,7 +84,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="sys__proc_8c.html#a94d8af8fc8ae857d5816d6ca7ab73bca" target="_top" xlink:title="Duplicate the calling process (fork).">
+<g id="a_Node000004"><a xlink:href="sys__proc_8c.html#a1050a069212acb811e55de2720748580" target="_top" xlink:title="Duplicate the calling process (fork).">
 <polygon fill="white" stroke="#666666" points="58,-56 0,-56 0,-37 58,-37 58,-56"/>
 <text text-anchor="middle" x="29" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">sys_fork</text>
 </a>

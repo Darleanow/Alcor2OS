@@ -81,131 +81,84 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Boot/panic logger on the linear framebuffer.  
+<p>Messages of the boot and of the panics, on the screen and in the log.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &quot;<a class="el" href="font_8h_source.html">font.h</a>&quot;</code><br />
-<code>#include &lt;<a class="el" href="io_8h_source.html">alcor2/arch/io.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="console_8h_source.html">alcor2/drivers/console.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="klog_8h_source.html">alcor2/drivers/klog.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="pixel_8h_source.html">alcor2/drivers/pixel.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="kstdlib_8h_source.html">alcor2/kstdlib.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="types_8h_source.html">alcor2/types.h</a>&gt;</code><br />
 <code>#include &lt;stdarg.h&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for console.c:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c__incl.svg" width="571" height="271"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c__incl.svg" width="100%" height="503"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a4667822ae395d90b35ba57a38be53438" id="r_a4667822ae395d90b35ba57a38be53438"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a4667822ae395d90b35ba57a38be53438">DEBUGCON_PORT</a>&#160;&#160;&#160;0xE9</td></tr>
-<tr class="memdesc:a4667822ae395d90b35ba57a38be53438"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sideband debug-console port.  <br /></td></tr>
-<tr class="separator:a4667822ae395d90b35ba57a38be53438"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a303628d254ad557d43f1948ef327335b" id="r_a303628d254ad557d43f1948ef327335b"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a303628d254ad557d43f1948ef327335b">FONT_W</a>&#160;&#160;&#160;8</td></tr>
+<tr class="memitem:a303628d254ad557d43f1948ef327335b" id="r_a303628d254ad557d43f1948ef327335b"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a303628d254ad557d43f1948ef327335b">FONT_W</a>&#160;&#160;&#160;8</td></tr>
 <tr class="separator:a303628d254ad557d43f1948ef327335b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a04b468e73da682ce30832fde541a9fd7" id="r_a04b468e73da682ce30832fde541a9fd7"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a04b468e73da682ce30832fde541a9fd7">FONT_H</a>&#160;&#160;&#160;16</td></tr>
+<tr class="memitem:a04b468e73da682ce30832fde541a9fd7" id="r_a04b468e73da682ce30832fde541a9fd7"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a04b468e73da682ce30832fde541a9fd7">FONT_H</a>&#160;&#160;&#160;16</td></tr>
 <tr class="separator:a04b468e73da682ce30832fde541a9fd7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a49426d7a9b562958ad2ab7fbf134f368" id="r_a49426d7a9b562958ad2ab7fbf134f368"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a49426d7a9b562958ad2ab7fbf134f368">TAB_WIDTH</a>&#160;&#160;&#160;(4 * <a class="el" href="console_8c.html#a303628d254ad557d43f1948ef327335b">FONT_W</a>)</td></tr>
+<tr class="separator:a49426d7a9b562958ad2ab7fbf134f368"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a8a7849c6502a6ab4f937bf95625cde81" id="r_a8a7849c6502a6ab4f937bf95625cde81"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a8a7849c6502a6ab4f937bf95625cde81">debugcon_putc</a> (char c)</td></tr>
-<tr class="memdesc:a8a7849c6502a6ab4f937bf95625cde81"><td class="mdescLeft">&#160;</td><td class="mdescRight">Mirror a byte to the debug-console port.  <br /></td></tr>
-<tr class="separator:a8a7849c6502a6ab4f937bf95625cde81"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acc49ff20a10272e2bf3e806ae3d6e37c" id="r_acc49ff20a10272e2bf3e806ae3d6e37c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#acc49ff20a10272e2bf3e806ae3d6e37c">fb_store24</a> (volatile <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *p, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> c)</td></tr>
-<tr class="memdesc:acc49ff20a10272e2bf3e806ae3d6e37c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a 24bpp pixel as B,G,R in little-endian order.  <br /></td></tr>
-<tr class="separator:acc49ff20a10272e2bf3e806ae3d6e37c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae3f4f5ee0dd478d1795f578e759a9e17" id="r_ae3f4f5ee0dd478d1795f578e759a9e17"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#ae3f4f5ee0dd478d1795f578e759a9e17">fb_store16</a> (volatile <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *p, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> c)</td></tr>
-<tr class="memdesc:ae3f4f5ee0dd478d1795f578e759a9e17"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a 16bpp pixel by reducing <code>c</code> to RGB565.  <br /></td></tr>
-<tr class="separator:ae3f4f5ee0dd478d1795f578e759a9e17"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae9c3b5db44210cdbd47ac966f140000d" id="r_ae9c3b5db44210cdbd47ac966f140000d"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#ae9c3b5db44210cdbd47ac966f140000d">fb_put_pixel</a> (<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> x, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> y, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> color)</td></tr>
-<tr class="memdesc:ae9c3b5db44210cdbd47ac966f140000d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Paint one pixel at (<code>x</code>, <code>y</code>) honoring the framebuffer's bpp.  <br /></td></tr>
-<tr class="separator:ae9c3b5db44210cdbd47ac966f140000d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4a9b6ef5ee0db021ca9b257eb0a006a0" id="r_a4a9b6ef5ee0db021ca9b257eb0a006a0"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a4a9b6ef5ee0db021ca9b257eb0a006a0">bytes_pp_from_bpp</a> (<a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a> <a class="el" href="fb__user_8c.html#a9b4b863920ab93ba79042ae305239d1f">bpp</a>)</td></tr>
-<tr class="memdesc:a4a9b6ef5ee0db021ca9b257eb0a006a0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Translate bits-per-pixel to bytes-per-pixel, clamped to [2, 4].  <br /></td></tr>
-<tr class="separator:a4a9b6ef5ee0db021ca9b257eb0a006a0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad6698ac366946604f8624adc8894f72c" id="r_ad6698ac366946604f8624adc8894f72c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#ad6698ac366946604f8624adc8894f72c">console_init</a> (void *fb, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="console_8c.html#a3493a463d6aea4f34d10929b9d41a8b1">width</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="console_8c.html#a5b9da636866e72320203b01f40d9c02f">height</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="console_8c.html#a79104f2aeef1ccde4347a75f812a81dc">pitch_bytes</a>, <a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a> <a class="el" href="fb__user_8c.html#a9b4b863920ab93ba79042ae305239d1f">bpp</a>)</td></tr>
-<tr class="memdesc:ad6698ac366946604f8624adc8894f72c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize the console with the given framebuffer.  <br /></td></tr>
+<tr class="memitem:a4a7e00e03273ce6cca15c60fe35cb607" id="r_a4a7e00e03273ce6cca15c60fe35cb607"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a4a7e00e03273ce6cca15c60fe35cb607">put_pixel</a> (<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="console_8c.html#af80df1bdae91e5f76236e6ed1110825d">x</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="console_8c.html#a11e444dd61d48abbdd34eed23186cb4b">y</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">color</a>)</td></tr>
+<tr class="separator:a4a7e00e03273ce6cca15c60fe35cb607"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aba57aaa6e57f9ae9b526eb009b4ebc3d" id="r_aba57aaa6e57f9ae9b526eb009b4ebc3d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#aba57aaa6e57f9ae9b526eb009b4ebc3d">clear_rows</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a278eb73b0cdb4b6029426dbd091b643f">first</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="tty_8c.html#a95366761e7ebe36efd99d3bde8dec67c">end</a>)</td></tr>
+<tr class="separator:aba57aaa6e57f9ae9b526eb009b4ebc3d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ad6698ac366946604f8624adc8894f72c" id="r_ad6698ac366946604f8624adc8894f72c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#ad6698ac366946604f8624adc8894f72c">console_init</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fb</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="console_8c.html#a3493a463d6aea4f34d10929b9d41a8b1">width</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="console_8c.html#a5b9da636866e72320203b01f40d9c02f">height</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">pitch_bytes</a>, <a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a> <a class="el" href="fb__user_8c.html#a9b4b863920ab93ba79042ae305239d1f">bpp</a>)</td></tr>
 <tr class="separator:ad6698ac366946604f8624adc8894f72c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8673a78748f12bf9d3ff25b427d449d1" id="r_a8673a78748f12bf9d3ff25b427d449d1"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a8673a78748f12bf9d3ff25b427d449d1">console_set_theme</a> (<a class="el" href="structconsole__theme__t.html">console_theme_t</a> theme)</td></tr>
-<tr class="memdesc:a8673a78748f12bf9d3ff25b427d449d1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the console color theme.  <br /></td></tr>
+<tr class="memitem:a8673a78748f12bf9d3ff25b427d449d1" id="r_a8673a78748f12bf9d3ff25b427d449d1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a8673a78748f12bf9d3ff25b427d449d1">console_set_theme</a> (<a class="el" href="structconsole__theme__t.html">console_theme_t</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">theme</a>)</td></tr>
 <tr class="separator:a8673a78748f12bf9d3ff25b427d449d1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2b43e87d614b0efffcde543dfa509e53" id="r_a2b43e87d614b0efffcde543dfa509e53"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a2b43e87d614b0efffcde543dfa509e53">fb_clear_rectangle</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> y0, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> y1)</td></tr>
-<tr class="memdesc:a2b43e87d614b0efffcde543dfa509e53"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill rows [y0, y1) with <code>ctx.bg</code>, fast-path on 32 bpp.  <br /></td></tr>
-<tr class="separator:a2b43e87d614b0efffcde543dfa509e53"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa458c825fb8701dc71639422d2a03385" id="r_aa458c825fb8701dc71639422d2a03385"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#aa458c825fb8701dc71639422d2a03385">console_clear</a> (void)</td></tr>
-<tr class="memdesc:aa458c825fb8701dc71639422d2a03385"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear the console screen.  <br /></td></tr>
+<tr class="memitem:aa458c825fb8701dc71639422d2a03385" id="r_aa458c825fb8701dc71639422d2a03385"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#aa458c825fb8701dc71639422d2a03385">console_clear</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:aa458c825fb8701dc71639422d2a03385"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9dab109008b0029f53536481cb3d8181" id="r_a9dab109008b0029f53536481cb3d8181"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a9dab109008b0029f53536481cb3d8181">draw_glyph</a> (char c, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> px, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> py)</td></tr>
-<tr class="memdesc:a9dab109008b0029f53536481cb3d8181"><td class="mdescLeft">&#160;</td><td class="mdescRight">Render glyph <code>c</code> from the Latin-1 atlas at (<code>px</code>, <code>py</code>).  <br /></td></tr>
-<tr class="separator:a9dab109008b0029f53536481cb3d8181"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac2a70eb4d61b269e4257b88e53f9d6f7" id="r_ac2a70eb4d61b269e4257b88e53f9d6f7"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#ac2a70eb4d61b269e4257b88e53f9d6f7">scroll</a> (void)</td></tr>
-<tr class="memdesc:ac2a70eb4d61b269e4257b88e53f9d6f7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Shift the framebuffer up by one cell row and clear the bottom row.  <br /></td></tr>
+<tr class="memitem:acf2f66b33ab42cc9330d130c1255778f" id="r_acf2f66b33ab42cc9330d130c1255778f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#acf2f66b33ab42cc9330d130c1255778f">draw_glyph</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">c</a>)</td></tr>
+<tr class="separator:acf2f66b33ab42cc9330d130c1255778f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2a70eb4d61b269e4257b88e53f9d6f7" id="r_ac2a70eb4d61b269e4257b88e53f9d6f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#ac2a70eb4d61b269e4257b88e53f9d6f7">scroll</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:ac2a70eb4d61b269e4257b88e53f9d6f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac156aa97dae8b45e5aea8f6534d38946" id="r_ac156aa97dae8b45e5aea8f6534d38946"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#ac156aa97dae8b45e5aea8f6534d38946">console_putchar</a> (char c)</td></tr>
-<tr class="memdesc:ac156aa97dae8b45e5aea8f6534d38946"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a single character to the console.  <br /></td></tr>
+<tr class="memitem:ac156aa97dae8b45e5aea8f6534d38946" id="r_ac156aa97dae8b45e5aea8f6534d38946"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#ac156aa97dae8b45e5aea8f6534d38946">console_putchar</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">c</a>)</td></tr>
+<tr class="memdesc:ac156aa97dae8b45e5aea8f6534d38946"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a character: Latin-1, or one of <br  />
+ \r <b>\t</b> .  <br /></td></tr>
 <tr class="separator:ac156aa97dae8b45e5aea8f6534d38946"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a84d730ed3d7296809059cb503c36d415" id="r_a84d730ed3d7296809059cb503c36d415"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a84d730ed3d7296809059cb503c36d415">console_print</a> (const char *s)</td></tr>
-<tr class="memdesc:a84d730ed3d7296809059cb503c36d415"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a null-terminated string to the console.  <br /></td></tr>
+<tr class="memitem:a84d730ed3d7296809059cb503c36d415" id="r_a84d730ed3d7296809059cb503c36d415"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a84d730ed3d7296809059cb503c36d415">console_print</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">s</a>)</td></tr>
 <tr class="separator:a84d730ed3d7296809059cb503c36d415"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adbd2807fced4cf063269c95e8302395c" id="r_adbd2807fced4cf063269c95e8302395c"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#adbd2807fced4cf063269c95e8302395c">print_int</a> (int n)</td></tr>
-<tr class="memdesc:adbd2807fced4cf063269c95e8302395c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print a signed decimal integer.  <br /></td></tr>
-<tr class="separator:adbd2807fced4cf063269c95e8302395c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3b2edafdfe0a05ed0b8a08bf175c5857" id="r_a3b2edafdfe0a05ed0b8a08bf175c5857"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a3b2edafdfe0a05ed0b8a08bf175c5857">print_uint</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> n)</td></tr>
-<tr class="memdesc:a3b2edafdfe0a05ed0b8a08bf175c5857"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print an unsigned 64-bit decimal integer.  <br /></td></tr>
-<tr class="separator:a3b2edafdfe0a05ed0b8a08bf175c5857"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af7d9a756757c6f314b35dd045ee7da75" id="r_af7d9a756757c6f314b35dd045ee7da75"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#af7d9a756757c6f314b35dd045ee7da75">print_hex</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> n)</td></tr>
-<tr class="memdesc:af7d9a756757c6f314b35dd045ee7da75"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print an unsigned 64-bit value as <code>0x-prefixed</code> 16-digit hex.  <br /></td></tr>
-<tr class="separator:af7d9a756757c6f314b35dd045ee7da75"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a47df046791fa999ff0b4c7bd98345708" id="r_a47df046791fa999ff0b4c7bd98345708"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a47df046791fa999ff0b4c7bd98345708">console_printf</a> (const char *fmt,...)</td></tr>
-<tr class="memdesc:a47df046791fa999ff0b4c7bd98345708"><td class="mdescLeft">&#160;</td><td class="mdescRight">Formatted console output (printf-style).  <br /></td></tr>
+<tr class="memitem:a47df046791fa999ff0b4c7bd98345708" id="r_a47df046791fa999ff0b4c7bd98345708"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a47df046791fa999ff0b4c7bd98345708">console_printf</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fmt</a>,...)</td></tr>
 <tr class="separator:a47df046791fa999ff0b4c7bd98345708"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
 <tr class="memitem:a6c58c0b7e757c866629f96d8ca6e9c92" id="r_a6c58c0b7e757c866629f96d8ca6e9c92"><td class="memItemLeft" >struct {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a69a1f78878dfeb878bb39000e4f35742" id="r_a69a1f78878dfeb878bb39000e4f35742"><td class="memItemLeft" >&#160;&#160;&#160;volatile <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *&#160;&#160;&#160;<a class="el" href="console_8c.html#a1461e783b0d336cee6387a07be146fc9">base</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a69a1f78878dfeb878bb39000e4f35742" id="r_a69a1f78878dfeb878bb39000e4f35742"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">volatile</a> <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *&#160;&#160;&#160;<a class="el" href="console_8c.html#a1461e783b0d336cee6387a07be146fc9">base</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a69a1f78878dfeb878bb39000e4f35742"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a79368ca0ad43a1506dfa2bbeb96616c9" id="r_a79368ca0ad43a1506dfa2bbeb96616c9"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;&#160;&#160;<a class="el" href="console_8c.html#a3493a463d6aea4f34d10929b9d41a8b1">width</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a79368ca0ad43a1506dfa2bbeb96616c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a38caf587df3a05ba2fe4b82e40caa47d" id="r_a38caf587df3a05ba2fe4b82e40caa47d"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;&#160;&#160;<a class="el" href="console_8c.html#a5b9da636866e72320203b01f40d9c02f">height</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a38caf587df3a05ba2fe4b82e40caa47d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ada95be32d4070d7ef37b90b37265997c" id="r_ada95be32d4070d7ef37b90b37265997c"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;&#160;&#160;<a class="el" href="console_8c.html#a79104f2aeef1ccde4347a75f812a81dc">pitch_bytes</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:ada95be32d4070d7ef37b90b37265997c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1fe48fdf1d8309930f729a40b5a0f492" id="r_a1fe48fdf1d8309930f729a40b5a0f492"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;&#160;&#160;<a class="el" href="console_8c.html#a7812b1d8c787a4640d8db260159d2731">pitch</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a1fe48fdf1d8309930f729a40b5a0f492"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a71ba76fc470a6b53dcdfa772fe10a23d" id="r_a71ba76fc470a6b53dcdfa772fe10a23d"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>&#160;&#160;&#160;<a class="el" href="console_8c.html#a56540e7cd51933e99842559c5152c587">bytes_pp</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a71ba76fc470a6b53dcdfa772fe10a23d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aebc12aacd9e6bc4fc9b7accc9ebebee1" id="r_aebc12aacd9e6bc4fc9b7accc9ebebee1"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;&#160;&#160;<a class="el" href="console_8c.html#a528eab87b8d52b8743cd3f741d8f8ad2">fg</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:aebc12aacd9e6bc4fc9b7accc9ebebee1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a042e9ef07762d1a1e1787bc91d86315c" id="r_a042e9ef07762d1a1e1787bc91d86315c"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;&#160;&#160;<a class="el" href="console_8c.html#aa4affbd105ae83c1c022bde44eea1619">bg</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a042e9ef07762d1a1e1787bc91d86315c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af0608ac2f55332f64685b93a93f1f96a" id="r_af0608ac2f55332f64685b93a93f1f96a"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;&#160;&#160;<a class="el" href="console_8c.html#a7ff5043ee9e0b8219ec593d625b71f21">cursor_x</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:af0608ac2f55332f64685b93a93f1f96a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af9c4169d0631c80d51ce5399e219e63f" id="r_af9c4169d0631c80d51ce5399e219e63f"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;&#160;&#160;<a class="el" href="console_8c.html#a6f8cd9085a987891fa9bd60344e11339">cursor_y</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:af9c4169d0631c80d51ce5399e219e63f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a684f9736d43afa8db96d436483fcfd28" id="r_a684f9736d43afa8db96d436483fcfd28"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;&#160;&#160;<a class="el" href="console_8c.html#af80df1bdae91e5f76236e6ed1110825d">x</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a684f9736d43afa8db96d436483fcfd28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af6378cc82916ededfdf9b211e9e9e1a2" id="r_af6378cc82916ededfdf9b211e9e9e1a2"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;&#160;&#160;<a class="el" href="console_8c.html#a11e444dd61d48abbdd34eed23186cb4b">y</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:af6378cc82916ededfdf9b211e9e9e1a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6c58c0b7e757c866629f96d8ca6e9c92" id="r_a6c58c0b7e757c866629f96d8ca6e9c92"><td class="memItemLeft" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="console_8c.html#a6c58c0b7e757c866629f96d8ca6e9c92">ctx</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:a6c58c0b7e757c866629f96d8ca6e9c92"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Boot/panic logger on the linear framebuffer. </p>
-<p>Minimal text output for the kernel: an 8x16 ISO Latin-1 bitmap font, cursor advance, scroll, plus <code>\n</code> / <code>\r</code> / <code>\b</code> / <code>\t</code>. No escape sequences, no SGR, no charset switching, no UTF-8 multibyte. Anything richer (ncurses, ANSI colors, line drawing, Fira) lives in the user-space terminal at <code>user/shell/platform/fb_tty.c</code>.</p>
-<p>Reached from kernel boot prints (main.c, sched, mm, ...) and from <code>sys_write</code> whenever a process writes to stdout/stderr without an OFT entry — which after the shell takes over is essentially never. </p>
+<div class="textblock"><p>Messages of the boot and of the panics, on the screen and in the log. </p>
+<p>No colours and no escape sequences: the terminal of the programs is in src/kernel/drivers/fb_console. </p>
 </div><h2 class="groupheader">Macro Definition Documentation</h2>
-<a id="a4667822ae395d90b35ba57a38be53438" name="a4667822ae395d90b35ba57a38be53438"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4667822ae395d90b35ba57a38be53438">&#9670;&#160;</a></span>DEBUGCON_PORT</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define DEBUGCON_PORT&#160;&#160;&#160;0xE9</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Sideband debug-console port. </p>
-<p>Every byte written here lands in whatever backend the host has wired up (a developer terminal during emulation, nothing when nobody is listening). Always safe to enable — unattached hosts silently discard the writes. </p>
-
-</div>
-</div>
 <a id="a04b468e73da682ce30832fde541a9fd7" name="a04b468e73da682ce30832fde541a9fd7"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a04b468e73da682ce30832fde541a9fd7">&#9670;&#160;</a></span>FONT_H</h2>
 
@@ -213,7 +166,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define FONT_H&#160;&#160;&#160;16</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> FONT_H&#160;&#160;&#160;16</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -227,7 +180,21 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define FONT_W&#160;&#160;&#160;8</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> FONT_W&#160;&#160;&#160;8</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a49426d7a9b562958ad2ab7fbf134f368" name="a49426d7a9b562958ad2ab7fbf134f368"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a49426d7a9b562958ad2ab7fbf134f368">&#9670;&#160;</a></span>TAB_WIDTH</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> TAB_WIDTH&#160;&#160;&#160;(4 * <a class="el" href="console_8c.html#a303628d254ad557d43f1948ef327335b">FONT_W</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -235,8 +202,8 @@ Variables</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="a4a9b6ef5ee0db021ca9b257eb0a006a0" name="a4a9b6ef5ee0db021ca9b257eb0a006a0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4a9b6ef5ee0db021ca9b257eb0a006a0">&#9670;&#160;</a></span>bytes_pp_from_bpp()</h2>
+<a id="aba57aaa6e57f9ae9b526eb009b4ebc3d" name="aba57aaa6e57f9ae9b526eb009b4ebc3d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aba57aaa6e57f9ae9b526eb009b4ebc3d">&#9670;&#160;</a></span>clear_rows()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -245,11 +212,21 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> bytes_pp_from_bpp </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> clear_rows </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a>&#160;</td>
-          <td class="paramname"><em>bpp</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>first</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
           <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>end</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
         </tr>
       </table>
   </td>
@@ -258,12 +235,15 @@ Variables</h2></td></tr>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Translate bits-per-pixel to bytes-per-pixel, clamped to [2, 4]. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_aba57aaa6e57f9ae9b526eb009b4ebc3d_cgraph.svg" width="374" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_a4a9b6ef5ee0db021ca9b257eb0a006a0_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_aba57aaa6e57f9ae9b526eb009b4ebc3d_icgraph.svg" width="100%" height="402"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -275,20 +255,18 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void console_clear </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> console_clear </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Clear the console screen. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_aa458c825fb8701dc71639422d2a03385_cgraph.svg" width="600" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_aa458c825fb8701dc71639422d2a03385_cgraph.svg" width="532" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -305,9 +283,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void console_init </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> console_init </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>fb</em>, </td>
         </tr>
         <tr>
@@ -341,22 +319,16 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Initialize the console with the given framebuffer. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fb</td><td>Pointer to the linear framebuffer. </td></tr>
-    <tr><td class="paramname">width</td><td>Width in pixels. </td></tr>
-    <tr><td class="paramname">height</td><td>Height in pixels. </td></tr>
-    <tr><td class="paramname">pitch_bytes</td><td>Bytes per scanline (Limine <code>pitch</code> field). </td></tr>
-    <tr><td class="paramname">bpp</td><td>Bits per pixel (typically 24 or 32). </td></tr>
+    <tr><td class="paramname">pitch_bytes</td><td>Bytes from one row of the screen to the next. </td></tr>
   </table>
   </dd>
 </dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_ad6698ac366946604f8624adc8894f72c_cgraph.svg" width="310" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_ad6698ac366946604f8624adc8894f72c_cgraph.svg" width="255" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -373,26 +345,18 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void console_print </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> console_print </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>s</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Write a null-terminated string to the console. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">s</td><td>String to display. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_a84d730ed3d7296809059cb503c36d415_cgraph.svg" width="100%" height="516"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_a84d730ed3d7296809059cb503c36d415_cgraph.svg" width="100%" height="438"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -409,9 +373,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void console_printf </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> console_printf </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>fmt</em>, </td>
         </tr>
         <tr>
@@ -427,24 +391,15 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Formatted console output (printf-style). </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">fmt</td><td>Format string. </td></tr>
-    <tr><td class="paramname">...</td><td>Variable arguments. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_a47df046791fa999ff0b4c7bd98345708_cgraph.svg" width="100%" height="459"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_a47df046791fa999ff0b4c7bd98345708_cgraph.svg" width="100%" height="476"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_a47df046791fa999ff0b4c7bd98345708_icgraph.svg" width="606" height="586"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_a47df046791fa999ff0b4c7bd98345708_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -456,26 +411,21 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void console_putchar </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> console_putchar </td>
           <td>(</td>
-          <td class="paramtype">char&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a>&#160;</td>
           <td class="paramname"><em>c</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Write a single character to the console. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">c</td><td>Character to display. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Write a character: Latin-1, or one of <br  />
+ \r <b>\t</b> . </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_ac156aa97dae8b45e5aea8f6534d38946_cgraph.svg" width="100%" height="516"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_ac156aa97dae8b45e5aea8f6534d38946_cgraph.svg" width="100%" height="438"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -492,7 +442,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void console_set_theme </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> console_set_theme </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structconsole__theme__t.html">console_theme_t</a>&#160;</td>
           <td class="paramname"><em>theme</em></td><td>)</td>
@@ -500,14 +450,6 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Set the console color theme. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">theme</td><td>Color theme to use. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
@@ -516,8 +458,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a8a7849c6502a6ab4f937bf95625cde81" name="a8a7849c6502a6ab4f937bf95625cde81"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8a7849c6502a6ab4f937bf95625cde81">&#9670;&#160;</a></span>debugcon_putc()</h2>
+<a id="acf2f66b33ab42cc9330d130c1255778f" name="acf2f66b33ab42cc9330d130c1255778f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf2f66b33ab42cc9330d130c1255778f">&#9670;&#160;</a></span>draw_glyph()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -526,97 +468,34 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void debugcon_putc </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> draw_glyph </td>
           <td>(</td>
-          <td class="paramtype">char&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a>&#160;</td>
           <td class="paramname"><em>c</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
   </td>
   <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">inline</span><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Mirror a byte to the debug-console port. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">c</td><td>Byte to emit; written verbatim to the <code>outb</code> port. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_a8a7849c6502a6ab4f937bf95625cde81_cgraph.svg" width="230" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_a8a7849c6502a6ab4f937bf95625cde81_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a9dab109008b0029f53536481cb3d8181" name="a9dab109008b0029f53536481cb3d8181"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9dab109008b0029f53536481cb3d8181">&#9670;&#160;</a></span>draw_glyph()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void draw_glyph </td>
-          <td>(</td>
-          <td class="paramtype">char&#160;</td>
-          <td class="paramname"><em>c</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
-          <td class="paramname"><em>px</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
-          <td class="paramname"><em>py</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
 <span class="mlabels"><span class="mlabel">static</span></span>  </td>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Render glyph <code>c</code> from the Latin-1 atlas at (<code>px</code>, <code>py</code>). </p>
-<p>Unmapped bytes fall back to <code>'</code>?'. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_a9dab109008b0029f53536481cb3d8181_cgraph.svg" width="430" height="110"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_acf2f66b33ab42cc9330d130c1255778f_cgraph.svg" width="379" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_a9dab109008b0029f53536481cb3d8181_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_acf2f66b33ab42cc9330d130c1255778f_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="a2b43e87d614b0efffcde543dfa509e53" name="a2b43e87d614b0efffcde543dfa509e53"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2b43e87d614b0efffcde543dfa509e53">&#9670;&#160;</a></span>fb_clear_rectangle()</h2>
+<a id="a4a7e00e03273ce6cca15c60fe35cb607" name="a4a7e00e03273ce6cca15c60fe35cb607"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4a7e00e03273ce6cca15c60fe35cb607">&#9670;&#160;</a></span>put_pixel()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -625,55 +504,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void fb_clear_rectangle </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>y0</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>y1</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Fill rows [y0, y1) with <code>ctx.bg</code>, fast-path on 32 bpp. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_a2b43e87d614b0efffcde543dfa509e53_cgraph.svg" width="442" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_a2b43e87d614b0efffcde543dfa509e53_icgraph.svg" width="100%" height="547"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="ae9c3b5db44210cdbd47ac966f140000d" name="ae9c3b5db44210cdbd47ac966f140000d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae9c3b5db44210cdbd47ac966f140000d">&#9670;&#160;</a></span>fb_put_pixel()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void fb_put_pixel </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> put_pixel </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
           <td class="paramname"><em>x</em>, </td>
@@ -702,217 +533,15 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Paint one pixel at (<code>x</code>, <code>y</code>) honoring the framebuffer's bpp. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_ae9c3b5db44210cdbd47ac966f140000d_cgraph.svg" width="251" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_a4a7e00e03273ce6cca15c60fe35cb607_cgraph.svg" width="234" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_ae9c3b5db44210cdbd47ac966f140000d_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="ae3f4f5ee0dd478d1795f578e759a9e17" name="ae3f4f5ee0dd478d1795f578e759a9e17"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae3f4f5ee0dd478d1795f578e759a9e17">&#9670;&#160;</a></span>fb_store16()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void fb_store16 </td>
-          <td>(</td>
-          <td class="paramtype">volatile <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *&#160;</td>
-          <td class="paramname"><em>p</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
-          <td class="paramname"><em>c</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Write a 16bpp pixel by reducing <code>c</code> to RGB565. </p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_ae3f4f5ee0dd478d1795f578e759a9e17_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="acc49ff20a10272e2bf3e806ae3d6e37c" name="acc49ff20a10272e2bf3e806ae3d6e37c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc49ff20a10272e2bf3e806ae3d6e37c">&#9670;&#160;</a></span>fb_store24()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void fb_store24 </td>
-          <td>(</td>
-          <td class="paramtype">volatile <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *&#160;</td>
-          <td class="paramname"><em>p</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
-          <td class="paramname"><em>c</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Write a 24bpp pixel as B,G,R in little-endian order. </p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_acc49ff20a10272e2bf3e806ae3d6e37c_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="af7d9a756757c6f314b35dd045ee7da75" name="af7d9a756757c6f314b35dd045ee7da75"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af7d9a756757c6f314b35dd045ee7da75">&#9670;&#160;</a></span>print_hex()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void print_hex </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>n</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Print an unsigned 64-bit value as <code>0x-prefixed</code> 16-digit hex. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_af7d9a756757c6f314b35dd045ee7da75_cgraph.svg" width="100%" height="440"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_af7d9a756757c6f314b35dd045ee7da75_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="adbd2807fced4cf063269c95e8302395c" name="adbd2807fced4cf063269c95e8302395c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adbd2807fced4cf063269c95e8302395c">&#9670;&#160;</a></span>print_int()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void print_int </td>
-          <td>(</td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>n</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Print a signed decimal integer. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_adbd2807fced4cf063269c95e8302395c_cgraph.svg" width="100%" height="516"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_adbd2807fced4cf063269c95e8302395c_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a3b2edafdfe0a05ed0b8a08bf175c5857" name="a3b2edafdfe0a05ed0b8a08bf175c5857"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3b2edafdfe0a05ed0b8a08bf175c5857">&#9670;&#160;</a></span>print_uint()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void print_uint </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>n</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Print an unsigned 64-bit decimal integer. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_a3b2edafdfe0a05ed0b8a08bf175c5857_cgraph.svg" width="100%" height="516"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="console_8c_a3b2edafdfe0a05ed0b8a08bf175c5857_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_a4a7e00e03273ce6cca15c60fe35cb607_icgraph.svg" width="572" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -927,9 +556,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void scroll </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> scroll </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -940,12 +569,10 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Shift the framebuffer up by one cell row and clear the bottom row. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_ac2a70eb4d61b269e4257b88e53f9d6f7_cgraph.svg" width="547" height="111"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="console_8c_ac2a70eb4d61b269e4257b88e53f9d6f7_cgraph.svg" width="479" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -963,7 +590,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">volatile <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>* base</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">volatile</a> <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>* base</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1012,34 +639,6 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a7ff5043ee9e0b8219ec593d625b71f21" name="a7ff5043ee9e0b8219ec593d625b71f21"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7ff5043ee9e0b8219ec593d625b71f21">&#9670;&#160;</a></span>cursor_x</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> cursor_x</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a6f8cd9085a987891fa9bd60344e11339" name="a6f8cd9085a987891fa9bd60344e11339"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6f8cd9085a987891fa9bd60344e11339">&#9670;&#160;</a></span>cursor_y</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> cursor_y</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a528eab87b8d52b8743cd3f741d8f8ad2" name="a528eab87b8d52b8743cd3f741d8f8ad2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a528eab87b8d52b8743cd3f741d8f8ad2">&#9670;&#160;</a></span>fg</h2>
 
@@ -1068,14 +667,14 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a79104f2aeef1ccde4347a75f812a81dc" name="a79104f2aeef1ccde4347a75f812a81dc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a79104f2aeef1ccde4347a75f812a81dc">&#9670;&#160;</a></span>pitch_bytes</h2>
+<a id="a7812b1d8c787a4640d8db260159d2731" name="a7812b1d8c787a4640d8db260159d2731"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7812b1d8c787a4640d8db260159d2731">&#9670;&#160;</a></span>pitch</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pitch_bytes</td>
+          <td class="memname"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pitch</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -1090,6 +689,34 @@ Here is the caller graph for this function:</div>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> width</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af80df1bdae91e5f76236e6ed1110825d" name="af80df1bdae91e5f76236e6ed1110825d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af80df1bdae91e5f76236e6ed1110825d">&#9670;&#160;</a></span>x</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> x</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a11e444dd61d48abbdd34eed23186cb4b" name="a11e444dd61d48abbdd34eed23186cb4b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a11e444dd61d48abbdd34eed23186cb4b">&#9670;&#160;</a></span>y</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> y</td>
         </tr>
       </table>
 </div><div class="memdoc">

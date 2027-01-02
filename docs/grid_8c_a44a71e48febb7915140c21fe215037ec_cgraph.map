@@ -1,0 +1,18 @@
+<map id="put_cp_at_cursor" name="put_cp_at_cursor">
+<area shape="rect" id="Node000001" title="Write a character at the cursor and advance, with wrapping." alt="" coords="5,5,137,31"/>
+<area shape="rect" id="Node000002" href="$src_2kernel_2drivers_2fb__console_2internal_8h.html#aa9821065fc7a59bd910ef78881617ecf" title="Cell of the screen. Negative rows are in the history. The cells of a row follow each other." alt="" coords="611,5,677,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="137,15,597,15,597,21,137,21"/>
+<area shape="rect" id="Node000003" href="$grid_8c.html#a96c4b4604c4d42139c96b05f33e92e28" title="Move the cursor down, or scroll its region when it is at the end." alt="" coords="185,55,268,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="113,28,174,48,172,53,111,33"/>
+<area shape="rect" id="Node000004" href="$grid_8c.html#a263da9baf21b5fac1921389df64e739e" title="Blank the cells from (x0, y0) to (x1, y1), both included, with the current background...." alt="" coords="461,105,552,131"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="268,77,317,90,448,110,447,115,315,95,267,83"/>
+<area shape="rect" id="Node000006" href="$grid_8c.html#a7b1c18eebe42fae090763c5cccf5718f" title="Move rows top to bot by n, down when positive, and blank the ones it uncovers. The rows that leave th..." alt="" coords="316,55,413,80"/>
+<area shape="poly" id="edge6_Node000003_Node000006" title=" " alt="" coords="268,65,302,65,302,70,268,70"/>
+<area shape="poly" id="edge5_Node000004_Node000002" title=" " alt="" coords="532,103,550,92,618,38,621,42,554,96,535,107"/>
+<area shape="rect" id="Node000005" href="$grid_8c.html#ac7fa4a38524137e024efb7144d4864da" title=" " alt="" coords="600,105,688,131"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="552,115,586,115,586,121,552,121"/>
+<area shape="poly" id="edge7_Node000006_Node000002" title=" " alt="" coords="413,53,461,42,597,21,598,26,462,47,414,58"/>
+<area shape="poly" id="edge8_Node000006_Node000004" title=" " alt="" coords="402,78,458,98,456,103,400,83"/>
+<area shape="rect" id="Node000007" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="463,56,550,81"/>
+<area shape="poly" id="edge9_Node000006_Node000007" title=" " alt="" coords="414,65,450,65,449,71,414,70"/>
+</map>

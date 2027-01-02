@@ -7,9 +7,8 @@ var searchData=
   ['file_2ec_4',['file.c',['../file_8c.html',1,'']]],
   ['file_5fcache_2ec_5',['file_cache.c',['../file__cache_8c.html',1,'']]],
   ['file_5fcache_2eh_6',['file_cache.h',['../file__cache_8h.html',1,'']]],
-  ['flush_2ec_7',['flush.c',['../flush_8c.html',1,'']]],
-  ['fntab_2ec_8',['fntab.c',['../fntab_8c.html',1,'']]],
-  ['fntab_2eh_9',['fntab.h',['../fntab_8h.html',1,'']]],
-  ['font_2eh_10',['font.h',['../font_8h.html',1,'']]],
-  ['font_5fbitmap_2eh_11',['font_bitmap.h',['../font__bitmap_8h.html',1,'']]]
+  ['font_2eh_7',['font.h',['../font_8h.html',1,'']]],
+  ['font_5fbitmap_2eh_8',['font_bitmap.h',['../font__bitmap_8h.html',1,'']]],
+  ['fpu_2ec_9',['fpu.c',['../fpu_8c.html',1,'']]],
+  ['fpu_2eh_10',['fpu.h',['../fpu_8h.html',1,'']]]
 ];

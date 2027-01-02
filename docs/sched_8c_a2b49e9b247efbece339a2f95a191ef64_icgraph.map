@@ -1,0 +1,23 @@
+<map id="context_switch" name="context_switch">
+<area shape="rect" id="Node000001" title=" " alt="" coords="801,207,921,232"/>
+<area shape="rect" id="Node000002" href="$sched_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a process (called by scheduler or exec)." alt="" coords="655,207,753,232"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="788,222,754,222,754,217,788,217"/>
+<area shape="rect" id="Node000003" href="$sched_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run." alt="" coords="492,131,607,156"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="664,203,575,158,577,154,666,198"/>
+<area shape="rect" id="Node000069" href="$proc_8c.html#af48ef070397b1d4b5ec6de39f59295bd" title="Start the process 1." alt="" coords="120,205,239,231"/>
+<area shape="poly" id="edge10_Node000002_Node000069" title=" " alt="" coords="641,232,570,241,482,249,386,251,290,246,225,233,226,228,291,241,386,246,482,243,569,236,641,227"/>
+<area shape="rect" id="Node000004" href="$sched_8c.html#ae82260def3c053c895a522d59223af06" title="Syscall exit hook: run scheduler if proc_tick flagged preemption." alt="" coords="291,5,444,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="527,122,491,82,443,44,419,33,421,28,445,40,494,78,531,118"/>
+<area shape="rect" id="Node000007" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="326,55,409,80"/>
+<area shape="poly" id="edge4_Node000003_Node000007" title=" " alt="" coords="505,128,398,83,400,78,507,123"/>
+<area shape="rect" id="Node000008" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title=" " alt="" coords="116,105,243,131"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="478,141,243,125,243,120,478,136"/>
+<area shape="rect" id="Node000014" href="$sched_8c.html#ad3b5a11d3481f67c37712f8c07c04dab" title=" " alt="" coords="327,156,407,181"/>
+<area shape="poly" id="edge8_Node000003_Node000014" title=" " alt="" coords="479,156,408,166,407,161,478,151"/>
+<area shape="rect" id="Node000068" href="$sys__misc_8c.html#a5e3471c1de95c74948860ce6cac4d5ea" title=" " alt="" coords="303,205,431,231"/>
+<area shape="poly" id="edge9_Node000003_Node000068" title=" " alt="" coords="513,165,445,196,413,208,412,203,443,192,511,160"/>
+<area shape="poly" id="edge5_Node000007_Node000008" title=" " alt="" coords="313,84,228,108,227,103,312,79"/>
+<area shape="rect" id="Node000011" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="5,181,68,207"/>
+<area shape="poly" id="edge6_Node000008_Node000011" title=" " alt="" coords="144,140,63,184,60,179,141,135"/>
+<area shape="poly" id="edge11_Node000069_Node000011" title=" " alt="" coords="106,208,68,202,69,197,107,203"/>
+</map>

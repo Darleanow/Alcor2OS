@@ -1,5 +1,10 @@
 <map id="pmm_init" name="pmm_init">
-<area shape="rect" id="Node000001" title="Initialize the physical memory manager." alt="" coords="5,5,89,31"/>
-<area shape="rect" id="Node000002" href="$pmm_8c.html#a78d3f361acde9530698abc462b604bd1" title="Mark page as free in bitmap." alt="" coords="137,5,244,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,15,124,15,124,21,89,21"/>
+<area shape="rect" id="Node000001" title="Initialize the physical memory manager." alt="" coords="5,56,89,81"/>
+<area shape="rect" id="Node000002" href="$pmm_8c.html#a78d3f361acde9530698abc462b604bd1" title=" " alt="" coords="137,5,244,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="83,53,140,33,142,38,85,58"/>
+<area shape="rect" id="Node000003" href="$kstdlib_8c.html#a53f4ad004ca51ec3d2aa9dbe906a23c0" title="Set memory to value." alt="" coords="292,81,376,107"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="90,70,278,86,278,92,89,75"/>
+<area shape="rect" id="Node000004" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero memory region." alt="" coords="161,107,220,132"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="85,79,149,102,147,107,83,84"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="220,112,278,101,279,106,221,117"/>
 </map>

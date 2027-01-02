@@ -1,31 +1,23 @@
 <map id="user/apps/shell/platform/edit.c" name="user/apps/shell/platform/edit.c">
-<area shape="rect" id="Node000001" title="Single&#45;line interactive editor: cursor motion, history navigation, tab completion display,..." alt="" coords="347,5,527,45"/>
+<area shape="rect" id="Node000001" title="Editor of the command line: cursor, history and completion." alt="" coords="267,5,447,45"/>
 <area shape="rect" id="Node000002" title=" " alt="" coords="5,93,81,119"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="347,46,95,96,94,91,346,41"/>
-<area shape="rect" id="Node000003" href="$atlas_8h.html" title="Rasterize a TTF (Fira Code) into a glyph atlas and submit it to the kernel framebuffer console via io..." alt="" coords="106,93,207,119"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="370,48,212,92,210,87,369,43"/>
-<area shape="rect" id="Node000004" href="$shell_8h.html" title="Shell&#45;internal helpers (sh_*) used by main.c, builtins.c, and the shell&#39;s platform layer...." alt="" coords="232,93,332,119"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="401,48,318,89,316,85,398,43"/>
-<area shape="rect" id="Node000010" title=" " alt="" coords="357,93,423,119"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="428,47,406,83,402,80,423,44"/>
-<area shape="rect" id="Node000011" title=" " alt="" coords="448,93,519,119"/>
-<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="450,44,472,80,467,83,446,47"/>
-<area shape="rect" id="Node000012" title=" " alt="" coords="543,93,613,119"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="472,43,546,84,544,89,469,48"/>
-<area shape="rect" id="Node000013" href="$theme_8h.html" title="Semantic colour roles — swap this file to change the active theme." alt="" coords="637,93,713,119"/>
-<area shape="poly" id="edge12_Node000001_Node000013" title=" " alt="" coords="495,43,628,87,627,92,493,48"/>
-<area shape="rect" id="Node000015" title=" " alt="" coords="738,93,813,119"/>
-<area shape="poly" id="edge14_Node000001_Node000015" title=" " alt="" coords="518,43,725,90,724,96,517,48"/>
-<area shape="rect" id="Node000005" title=" " alt="" coords="42,167,114,192"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="250,121,125,165,123,160,248,116"/>
-<area shape="rect" id="Node000006" title=" " alt="" coords="138,167,221,192"/>
-<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="267,121,209,161,206,156,264,116"/>
-<area shape="rect" id="Node000007" title=" " alt="" coords="245,167,319,192"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="285,119,285,153,279,153,279,119"/>
-<area shape="rect" id="Node000008" title=" " alt="" coords="344,167,415,192"/>
-<area shape="poly" id="edge7_Node000004_Node000008" title=" " alt="" coords="299,117,354,156,351,160,296,121"/>
-<area shape="rect" id="Node000009" title=" " alt="" coords="439,167,525,192"/>
-<area shape="poly" id="edge8_Node000004_Node000009" title=" " alt="" coords="315,116,437,159,435,164,313,121"/>
-<area shape="rect" id="Node000014" href="$catppuccin_8h.html" title="Catppuccin Mocha palette — xterm&#45;256 indices and true&#45;colour ANSI escapes." alt="" coords="623,167,727,192"/>
-<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="678,119,678,153,673,153,673,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="282,48,96,94,95,89,281,43"/>
+<area shape="rect" id="Node000003" href="$shell_8h.html" title="Shell&#45;internal helpers (sh_*) used by main.c, builtins.c, and the shell&#39;s platform layer...." alt="" coords="105,93,205,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="309,48,199,91,197,86,307,43"/>
+<area shape="rect" id="Node000006" title=" " alt="" coords="230,93,297,119"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="336,48,290,86,286,82,332,44"/>
+<area shape="rect" id="Node000007" title=" " alt="" coords="321,93,392,119"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="359,46,359,79,354,79,354,46"/>
+<area shape="rect" id="Node000008" title=" " alt="" coords="416,93,487,119"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="381,43,428,82,425,86,378,48"/>
+<area shape="rect" id="Node000009" href="$theme_8h.html" title="Semantic colour roles &#45; swap this file to change the active theme." alt="" coords="511,93,587,119"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="404,43,509,86,507,91,402,48"/>
+<area shape="rect" id="Node000011" title=" " alt="" coords="611,93,686,119"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="427,43,598,88,597,94,426,48"/>
+<area shape="rect" id="Node000004" title=" " alt="" coords="63,167,146,192"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="149,121,123,157,119,154,145,117"/>
+<area shape="rect" id="Node000005" title=" " alt="" coords="170,167,245,192"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="166,117,193,154,189,157,162,121"/>
+<area shape="rect" id="Node000010" href="$catppuccin_8h.html" title="Catppuccin Mocha palette &#45; xterm&#45;256 indices and true&#45;colour ANSI escapes." alt="" coords="497,167,601,192"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="551,119,551,153,546,153,546,119"/>
 </map>

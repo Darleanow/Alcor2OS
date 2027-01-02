@@ -1,0 +1,22 @@
+<map id="pipe_alloc_obj" name="pipe_alloc_obj">
+<area shape="rect" id="Node000001" title="Allocate a fresh pipe object with both ends open." alt="" coords="5,81,120,107"/>
+<area shape="rect" id="Node000002" href="$heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" title="Allocate memory." alt="" coords="168,81,243,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="120,91,154,91,154,97,120,97"/>
+<area shape="rect" id="Node000003" href="$heap_8c.html#a80a00553c707307fbe9a99e6bd049c93" title=" " alt="" coords="475,5,596,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="221,79,252,59,290,41,333,29,378,21,461,15,461,20,378,27,334,34,292,46,255,63,224,83"/>
+<area shape="rect" id="Node000005" href="$heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c" title="Add pages pages to the heap, as one free block." alt="" coords="291,105,400,131"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="243,98,278,104,277,109,242,103"/>
+<area shape="rect" id="Node000020" href="$heap_8c.html#ae0d89055f99521cfc89f534f2e7c7e7c" title=" " alt="" coords="293,155,398,180"/>
+<area shape="poly" id="edge8_Node000002_Node000020" title=" " alt="" coords="228,104,292,141,303,146,300,151,289,146,226,109"/>
+<area shape="rect" id="Node000021" href="$heap_8c.html#a15c68711db9e68012ef973207327d37e" title="Split block if remaining space is sufficient." alt="" coords="299,56,391,81"/>
+<area shape="poly" id="edge10_Node000002_Node000021" title=" " alt="" coords="242,85,286,77,287,82,243,90"/>
+<area shape="rect" id="Node000004" href="$heap_8c.html#a444ce2ebe88bbb90fa5b2cd7dfbcb830" title=" " alt="" coords="671,56,757,81"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="582,28,658,50,656,55,580,33"/>
+<area shape="rect" id="Node000006" href="$heap_8c.html#a2fb5592af3b4b1516acf785d047aae1b" title=" " alt="" coords="496,56,575,81"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="394,103,482,80,484,85,396,108"/>
+<area shape="rect" id="Node000007" href="$vmm_8c.html#a6244b5d7fe137846a4daf0e46f73cac0" title="Map zeroed pages in the current address space." alt="" coords="448,105,623,131"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="400,115,434,115,434,121,400,121"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="575,66,657,66,657,71,575,71"/>
+<area shape="poly" id="edge9_Node000020_Node000004" title=" " alt="" coords="398,169,447,170,504,167,564,158,622,141,660,118,691,89,695,93,663,122,624,146,565,164,504,173,447,176,398,174"/>
+<area shape="poly" id="edge11_Node000021_Node000006" title=" " alt="" coords="392,66,482,66,482,71,392,71"/>
+</map>

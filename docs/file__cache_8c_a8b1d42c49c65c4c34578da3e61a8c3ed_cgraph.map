@@ -1,16 +1,19 @@
 <map id="file_cache_invalidate" name="file_cache_invalidate">
-<area shape="rect" id="Node000001" title="Invalidate cached pages belonging to one file." alt="" coords="5,55,164,80"/>
-<area shape="rect" id="Node000002" href="$file__cache_8c.html#aadf30cb407a83b9abd3dfd7be8a1eb9a" title=" " alt="" coords="516,54,596,79"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,52,183,31,271,12,319,5,369,3,420,5,469,14,500,27,528,43,525,48,498,32,467,20,419,11,369,8,320,11,271,17,184,37,120,57"/>
-<area shape="rect" id="Node000003" href="$pmm_8c.html#a1748abf05ac6d0d75cca5c6152b9005e" title="Free a single physical page." alt="" coords="218,55,307,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="164,65,204,65,204,70,164,70"/>
-<area shape="rect" id="Node000006" href="$file__cache_8c.html#ae687b648fd47d98391c6c628e8fc95f1" title=" " alt="" coords="212,104,313,130"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="132,78,203,98,202,103,130,83"/>
-<area shape="rect" id="Node000004" href="$pmm_8c.html#a78d3f361acde9530698abc462b604bd1" title="Mark page as free in bitmap." alt="" coords="361,30,468,55"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="307,58,347,51,348,56,308,63"/>
-<area shape="rect" id="Node000005" href="$pmm_8c.html#a4f500963d3ac59e31b3e3cae70359e3a" title="Test if page is allocated." alt="" coords="365,79,465,104"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="308,72,351,79,350,84,307,77"/>
-<area shape="rect" id="Node000007" href="$file__cache_8c.html#a0f47483ae69b3ff22ff7a021bb627d74" title=" " alt="" coords="369,128,460,154"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="314,122,356,129,355,134,313,128"/>
-<area shape="poly" id="edge7_Node000007_Node000002" title=" " alt="" coords="444,126,467,115,521,84,524,88,469,119,446,131"/>
+<area shape="rect" id="Node000001" title="Invalidate cached pages belonging to one file." alt="" coords="5,104,164,129"/>
+<area shape="rect" id="Node000002" href="$file__cache_8c.html#a669be6ea72727224a260e6ca906f90bb" title=" " alt="" coords="369,105,461,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="164,114,355,115,355,120,164,120"/>
+<area shape="rect" id="Node000004" href="$pmm_8c.html#a1748abf05ac6d0d75cca5c6152b9005e" title="Give up a page. It is free once its last owner gives it up." alt="" coords="218,53,307,79"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="130,101,204,80,205,85,131,106"/>
+<area shape="rect" id="Node000007" href="$file__cache_8c.html#ae687b648fd47d98391c6c628e8fc95f1" title=" " alt="" coords="212,155,313,180"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="131,127,205,148,203,153,130,132"/>
+<area shape="rect" id="Node000003" href="$file__cache_8c.html#aadf30cb407a83b9abd3dfd7be8a1eb9a" title=" " alt="" coords="516,131,596,156"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="462,124,503,131,502,136,461,129"/>
+<area shape="rect" id="Node000005" href="$pmm_8c.html#a78d3f361acde9530698abc462b604bd1" title=" " alt="" coords="361,55,468,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="308,64,348,64,348,69,308,69"/>
+<area shape="rect" id="Node000006" href="$pmm_8c.html#a4f500963d3ac59e31b3e3cae70359e3a" title=" " alt="" coords="365,5,465,31"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="303,51,360,32,361,38,304,56"/>
+<area shape="poly" id="edge9_Node000007_Node000002" title=" " alt="" coords="302,152,361,133,362,138,303,157"/>
+<area shape="rect" id="Node000008" href="$file__cache_8c.html#a0f47483ae69b3ff22ff7a021bb627d74" title=" " alt="" coords="369,155,460,180"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="314,165,355,165,355,170,314,170"/>
+<area shape="poly" id="edge8_Node000008_Node000003" title=" " alt="" coords="460,157,502,150,503,155,461,162"/>
 </map>

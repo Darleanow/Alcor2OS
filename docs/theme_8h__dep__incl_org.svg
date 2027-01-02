@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Semantic colour roles — swap this file to change the active theme.">
+<g id="a_Node000001"><a xlink:title="Semantic colour roles &#45; swap this file to change the active theme.">
 <polygon fill="#999999" stroke="#666666" points="500.5,-217 381.5,-217 381.5,-198 500.5,-198 500.5,-217"/>
 <text text-anchor="middle" x="441" y="-205" font-family="Helvetica,sans-Serif" font-size="10.00">user/include/theme.h</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="edit_8c.html" target="_top" xlink:title="Single&#45;line interactive editor: cursor motion, history navigation, tab completion display,...">
+<g id="a_Node000003"><a xlink:href="edit_8c.html" target="_top" xlink:title="Editor of the command line: cursor, history and completion.">
 <polygon fill="white" stroke="#666666" points="279.5,-162 144.5,-162 144.5,-132 279.5,-132 279.5,-162"/>
 <text text-anchor="start" x="152.5" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00">user/apps/shell/platform</text>
 <text text-anchor="middle" x="212" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">/edit.c</text>
@@ -57,10 +57,10 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="apps_2shell_2platform_2parse_8c.html" target="_top" xlink:title="Multi&#45;line statement accumulator: brace/quote/heredoc&#45;aware test for whether the buffer is a complete...">
+<g id="a_Node000004"><a xlink:href="prompt_8c.html" target="_top" xlink:title="Shell prompt rendering: decorative header (cwd) and one&#45;line input prompt with rounded box&#45;drawing ac...">
 <polygon fill="white" stroke="#666666" points="432.5,-162 297.5,-162 297.5,-132 432.5,-132 432.5,-162"/>
 <text text-anchor="start" x="305.5" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00">user/apps/shell/platform</text>
-<text text-anchor="middle" x="365" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">/parse.c</text>
+<text text-anchor="middle" x="365" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">/prompt.c</text>
 </a>
 </g>
 </g>
@@ -76,10 +76,10 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="prompt_8c.html" target="_top" xlink:title="Shell prompt rendering: decorative header (cwd) and one&#45;line input prompt with rounded box&#45;drawing ac...">
+<g id="a_Node000005"><a xlink:href="statement_8c.html" target="_top" xlink:title="Reads lines until they are a complete vega statement.">
 <polygon fill="white" stroke="#666666" points="585.5,-162 450.5,-162 450.5,-132 585.5,-132 585.5,-162"/>
 <text text-anchor="start" x="458.5" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00">user/apps/shell/platform</text>
-<text text-anchor="middle" x="518" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">/prompt.c</text>
+<text text-anchor="middle" x="518" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">/statement.c</text>
 </a>
 </g>
 </g>
@@ -95,7 +95,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="ls_8c.html" target="_top" xlink:title="List directory contents with columnar layout and Catppuccin colors.">
+<g id="a_Node000006"><a xlink:href="ls_8c.html" target="_top" xlink:title="List a directory, in columns.">
 <polygon fill="white" stroke="#666666" points="678.5,-156.5 603.5,-156.5 603.5,-137.5 678.5,-137.5 678.5,-156.5"/>
 <text text-anchor="middle" x="641" y="-144.5" font-family="Helvetica,sans-Serif" font-size="10.00">user/bin/ls.c</text>
 </a>
@@ -113,7 +113,7 @@
 <!-- Node7 -->
 <g id="Node000007" class="node">
 <title>Node7</title>
-<g id="a_Node000007"><a xlink:href="palette_8h.html" target="_top" xlink:title="Spazer palette — re&#45;exports theme.h and boxdraw.h.">
+<g id="a_Node000007"><a xlink:href="palette_8h.html" target="_top" xlink:title="Spazer palette &#45; re&#45;exports theme.h and boxdraw.h.">
 <polygon fill="white" stroke="#666666" points="807.5,-162 696.5,-162 696.5,-132 807.5,-132 807.5,-162"/>
 <text text-anchor="start" x="704.5" y="-150" font-family="Helvetica,sans-Serif" font-size="10.00">user/include/spazer</text>
 <text text-anchor="middle" x="752" y="-139" font-family="Helvetica,sans-Serif" font-size="10.00">/palette.h</text>
@@ -170,7 +170,7 @@
 <!-- Node16 -->
 <g id="Node000016" class="node">
 <title>Node16</title>
-<g id="a_Node000016"><a xlink:href="user_2lib_2spazer_2internal_8h.html" target="_top" xlink:title="Translation&#45;unit&#45;local helpers shared between spazer modules.">
+<g id="a_Node000016"><a xlink:href="user_2lib_2spazer_2internal_8h.html" target="_top" xlink:title="Shared by the files of spazer, not public.">
 <polygon fill="#fff0f0" stroke="red" points="896.5,-24.5 759.5,-24.5 759.5,-5.5 896.5,-5.5 896.5,-24.5"/>
 <text text-anchor="middle" x="828" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">user/lib/spazer/internal.h</text>
 </a>

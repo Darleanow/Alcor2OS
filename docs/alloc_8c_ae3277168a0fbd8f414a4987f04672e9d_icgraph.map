@@ -1,0 +1,35 @@
+<map id="release_bit" name="release_bit">
+<area shape="rect" id="Node000001" title=" " alt="" coords="587,252,681,278"/>
+<area shape="rect" id="Node000002" href="$alloc_8c.html#a8cee33622c2b8dee0188a576295a4e74" title="Mark block free on vol." alt="" coords="448,155,539,180"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="602,246,511,182,514,178,605,242"/>
+<area shape="rect" id="Node000033" href="$alloc_8c.html#a10b50b2d49c8692548222a916d2257a8" title="Mark inode ino free on vol." alt="" coords="448,302,539,327"/>
+<area shape="poly" id="edge13_Node000001_Node000033" title=" " alt="" coords="585,285,531,304,530,299,583,280"/>
+<area shape="rect" id="Node000003" href="$blockmap_8c.html#a4888ff3d79af7bc66c91c7f9d349c3c0" title="Allocate a fresh block, zero it, and bill the inode for it." alt="" coords="230,56,377,82"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="468,147,437,120,399,95,370,84,372,79,401,91,440,115,472,143"/>
+<area shape="rect" id="Node000004" href="$blockmap_8c.html#a871be77d1ce03e491179610dd24933b6" title="Resolve slot slot_idx of indirect_block; allocate it if hole." alt="" coords="5,7,159,32"/>
+<area shape="poly" id="edge5_Node000002_Node000004" title=" " alt="" coords="479,143,448,92,426,66,399,46,370,33,340,22,276,11,214,8,159,11,159,6,214,3,277,6,341,17,372,28,401,41,429,62,452,88,483,141"/>
+<area shape="rect" id="Node000020" href="$blockmap_8c.html#ab09717ae819350db0e1823f0b371ee72" title="Free the blocks under *slot from number first onwards." alt="" coords="251,130,355,155"/>
+<area shape="poly" id="edge6_Node000002_Node000020" title=" " alt="" coords="434,162,355,152,356,146,434,157"/>
+<area shape="rect" id="Node000011" href="$dir_8c.html#a458de0420c3306a94856dd0c8d688879" title="Persist the new directory or roll back its allocations." alt="" coords="207,228,400,254"/>
+<area shape="poly" id="edge9_Node000002_Node000011" title=" " alt="" coords="460,189,401,218,362,231,360,226,399,213,458,185"/>
+<area shape="rect" id="Node000032" href="$dir_8c.html#ae8b1d460d057e6b7e793044f392a1274" title="Allocate the first data block, seed it with ./.., persist it, and wire it into inode." alt="" coords="217,179,389,204"/>
+<area shape="poly" id="edge11_Node000002_Node000032" title=" " alt="" coords="434,178,390,183,389,178,434,172"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="232,56,139,35,140,30,233,51"/>
+<area shape="rect" id="Node000019" href="$blockmap_8c.html#a2d96b97f05d3673cdd0ec0d5683fb866" title="Resolve top&#45;level inode slot slot_idx; allocate it if hole." alt="" coords="12,56,152,82"/>
+<area shape="poly" id="edge4_Node000003_Node000019" title=" " alt="" coords="216,72,152,72,152,66,216,66"/>
+<area shape="poly" id="edge8_Node000020_Node000020" title=" " alt="" coords="337,119,327,111,303,108,283,110,273,115,271,121,276,128,272,131,265,121,269,111,282,105,303,103,329,106,340,115"/>
+<area shape="rect" id="Node000021" href="$blockmap_8c.html#a08639a2e07ef1746adb258acfa19c4c3" title="Free the blocks of inode from first_block of the file onwards." alt="" coords="15,130,149,155"/>
+<area shape="poly" id="edge7_Node000020_Node000021" title=" " alt="" coords="238,145,150,145,150,140,238,140"/>
+<area shape="rect" id="Node000012" href="$dir_8c.html#a28d0deef2247c3e0c95faa3a132818cb" title="Create a new directory." alt="" coords="34,203,130,228"/>
+<area shape="poly" id="edge10_Node000011_Node000012" title=" " alt="" coords="192,231,130,224,130,218,193,226"/>
+<area shape="poly" id="edge12_Node000032_Node000012" title=" " alt="" coords="204,205,130,213,130,208,203,200"/>
+<area shape="poly" id="edge18_Node000033_Node000011" title=" " alt="" coords="458,297,399,269,360,256,362,251,401,264,460,292"/>
+<area shape="rect" id="Node000025" href="$dir_8c.html#a7d57a9caac205bf96f6b29568457f669" title="Drop one link, freeing the inode if it was the last." alt="" coords="241,278,366,303"/>
+<area shape="poly" id="edge14_Node000033_Node000025" title=" " alt="" coords="434,309,366,301,366,295,434,304"/>
+<area shape="rect" id="Node000028" href="$file_8c.html#ab3496119d1da698296609134293d2a0a" title="Close a file handle." alt="" coords="257,327,349,352"/>
+<area shape="poly" id="edge15_Node000033_Node000028" title=" " alt="" coords="435,325,350,336,349,331,434,319"/>
+<area shape="rect" id="Node000008" href="$file_8c.html#a93dba0625842f0a18359cd5290d49b2b" title="Create an empty file." alt="" coords="254,376,353,402"/>
+<area shape="poly" id="edge16_Node000033_Node000008" title=" " alt="" coords="462,337,401,367,354,382,352,377,399,362,459,332"/>
+<area shape="rect" id="Node000030" href="$dir_8c.html#aa4c996b297c8e722153eb3b32cd065ca" title="Remove an empty directory." alt="" coords="257,426,350,451"/>
+<area shape="poly" id="edge17_Node000033_Node000030" title=" " alt="" coords="478,340,446,380,425,400,401,417,377,428,351,435,350,430,375,423,399,412,421,396,442,376,474,337"/>
+</map>

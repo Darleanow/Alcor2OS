@@ -1,0 +1,24 @@
+<map id="fpu_state_init" name="fpu_state_init">
+<area shape="rect" id="Node000001" title="Write the registers of a new program to state." alt="" coords="484,129,595,155"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html#a40d46395d176126b25c230734917a8a1" title="Allocate a free process slot from the process table." alt="" coords="348,104,436,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="470,133,436,127,437,122,471,128"/>
+<area shape="rect" id="Node000014" href="$src_2kernel_2process_2exec_8c.html#a1f9519ca3355a435d06b73e0fdd09c8e" title="Replace the program of the current process." alt="" coords="349,153,435,179"/>
+<area shape="poly" id="edge9_Node000001_Node000014" title=" " alt="" coords="471,156,436,162,435,156,470,151"/>
+<area shape="rect" id="Node000003" href="$proc_8c.html#a7c40b6ae57090e6129b798be475c9a28" title="Clone the task like fork, but the child resumes with user RSP child_stack when non&#45;zero (musl posix_s..." alt="" coords="181,55,273,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="335,103,270,83,271,78,337,97"/>
+<area shape="rect" id="Node000007" href="$proc_8c.html#a2221252260e8112f7074204eb9a56eb5" title="Start a process that only runs body, in the kernel. body never returns." alt="" coords="153,104,300,129"/>
+<area shape="poly" id="edge5_Node000002_Node000007" title=" " alt="" coords="334,119,300,119,300,114,334,114"/>
+<area shape="rect" id="Node000013" href="$proc_8c.html#af48ef070397b1d4b5ec6de39f59295bd" title="Start the process 1." alt="" coords="167,153,286,179"/>
+<area shape="poly" id="edge7_Node000002_Node000013" title=" " alt="" coords="337,136,271,156,270,151,335,131"/>
+<area shape="rect" id="Node000004" href="$proc_8c.html#a343bbb181246db8a2491f82d14f9d26e" title="Fork the current process." alt="" coords="14,5,97,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="168,53,96,32,98,27,169,48"/>
+<area shape="rect" id="Node000006" href="$sys__proc_8c.html#acbae89b6a5dc8dd359022e01be250846" title="Duplicate the calling process (clone)." alt="" coords="12,55,99,80"/>
+<area shape="poly" id="edge4_Node000003_Node000006" title=" " alt="" coords="167,70,99,70,99,65,167,65"/>
+<area shape="rect" id="Node000008" href="$block__cache_8c.html#ae474aa5d05b86ec0403aadc7bf8d52a6" title=" " alt="" coords="5,104,105,129"/>
+<area shape="poly" id="edge6_Node000007_Node000008" title=" " alt="" coords="140,119,106,119,106,114,140,114"/>
+<area shape="rect" id="Node000012" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="24,153,87,179"/>
+<area shape="poly" id="edge8_Node000013_Node000012" title=" " alt="" coords="154,169,87,169,87,163,154,163"/>
+<area shape="poly" id="edge10_Node000014_Node000013" title=" " alt="" coords="335,169,286,169,286,163,335,163"/>
+<area shape="rect" id="Node000015" href="$sys__proc_8c.html#aff57529deb872615714a892dfa6ab7bb" title="Run the program at pathname in place of the current one." alt="" coords="178,203,275,228"/>
+<area shape="poly" id="edge11_Node000014_Node000015" title=" " alt="" coords="337,185,271,205,270,200,335,180"/>
+</map>

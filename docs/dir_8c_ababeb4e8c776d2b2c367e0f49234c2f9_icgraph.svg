@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Read the entry at index from an open directory.">
+<g id="a_Node000001"><a xlink:title="Read a directory entry, without its size.">
 <polygon fill="#999999" stroke="#666666" points="215,-19 137,-19 137,0 215,0 215,-19"/>
 <text text-anchor="middle" x="176" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">ext2_readdir</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="ops_8c.html#a8b01b0f12e74e9ca626d34d91d6f9e65" target="_top" xlink:title="fs_ops_t.readdir shim — copies one entry&#39;s name + stat.">
+<g id="a_Node000002"><a xlink:href="ops_8c.html#a8b01b0f12e74e9ca626d34d91d6f9e65" target="_top" xlink:title="fs_ops_t.readdir shim &#45; copies one entry&#39;s name + stat.">
 <polygon fill="white" stroke="#666666" points="101,-19 0,-19 0,0 101,0 101,-19"/>
 <text text-anchor="middle" x="50.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">ext2_ops_readdir</text>
 </a>

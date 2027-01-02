@@ -1,13 +1,7 @@
 <map id="vfs_read" name="vfs_read">
-<area shape="rect" id="Node000001" title="Read up to count bytes from fd into buf." alt="" coords="359,55,437,80"/>
-<area shape="rect" id="Node000002" href="$sys__mm_8c.html#a0d76fce616e6b2bfc5a09e0fa5df3ecd" title=" " alt="" coords="147,5,311,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="345,55,273,33,274,28,346,50"/>
-<area shape="rect" id="Node000004" href="$sys__fs_8c.html#ac897a1cc4c3feace952df07d7cc30a63" title="Read count bytes from fd at absolute offset without moving the seek position." alt="" coords="177,55,281,80"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="345,70,281,70,281,65,345,65"/>
-<area shape="rect" id="Node000005" href="$sys__io_8c.html#a1f6826ad0dba19ec47987621a296de79" title="Read up to count bytes from fd into buf." alt="" coords="189,104,269,129"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="346,85,270,108,268,103,345,80"/>
-<area shape="rect" id="Node000003" href="$sys__mm_8c.html#acad864e33862a96e5affd8f9f1003117" title=" " alt="" coords="5,5,99,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="133,21,99,21,99,15,133,15"/>
-<area shape="rect" id="Node000006" href="$sys__io_8c.html#a49f67f2278c6d9a40498ca66aa099919" title=" " alt="" coords="8,104,96,129"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="175,119,97,119,97,114,175,114"/>
+<area shape="rect" id="Node000001" title="Read up to count bytes from fd into buf." alt="" coords="269,5,348,31"/>
+<area shape="rect" id="Node000002" href="$sys__io_8c.html#ab38ca8a12d444d422110e6cf01668b6f" title="Read up to count bytes from fd into buf." alt="" coords="141,5,221,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="256,21,221,21,221,15,256,15"/>
+<area shape="rect" id="Node000003" href="$sys__io_8c.html#a50e6c930e881c500bc9ab109bf89dfba" title=" " alt="" coords="5,5,93,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="128,21,94,21,94,15,128,15"/>
 </map>

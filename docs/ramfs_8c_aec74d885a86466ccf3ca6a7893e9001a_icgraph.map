@@ -1,23 +1,23 @@
 <map id="ram__create_node" name="ram__create_node">
-<area shape="rect" id="Node000001" title="Allocate and zero a new ramfs node with the given name and type." alt="" coords="544,80,687,105"/>
-<area shape="rect" id="Node000002" href="$ramfs_8c.html#a30e0ae82a2105bc9a8b929931029145c" title=" " alt="" coords="361,5,455,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="574,77,495,45,454,32,455,27,497,39,576,72"/>
-<area shape="rect" id="Node000003" href="$ramfs_8c.html#ad7ed46498570f58ce0f21fc5510b240d" title=" " alt="" coords="365,55,451,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="530,85,451,75,452,70,530,80"/>
-<area shape="rect" id="Node000004" href="$ramfs_8c.html#a9d21ebf7315f835ae07f5d47014a72d0" title="Register a character device under path inside the ramfs tree." alt="" coords="320,104,496,129"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="530,105,496,109,496,104,530,100"/>
-<area shape="rect" id="Node000009" href="$ramfs_8c.html#af637621c8cf4b54bce326f48174772ff" title="Initialise ramfs (idempotent)." alt="" coords="364,153,452,179"/>
-<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="574,113,497,143,453,157,452,152,495,138,572,108"/>
-<area shape="rect" id="Node000005" href="$dev__nodes_8c.html#ae65ed532860c590d0e567ec0487fee0a" title="Register /dev/null, /dev/zero, /dev/tty, and /dev/fb on the ramfs mounted at /dev." alt="" coords="152,55,272,80"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="343,103,263,83,264,77,344,98"/>
-<area shape="rect" id="Node000007" href="$mouse_8c.html#aaa387243b8a8817be409b44abf308ac3" title="Initialise the broker: clear the ring, cursor, and waiter slot." alt="" coords="165,104,259,129"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="306,119,260,119,260,114,306,114"/>
-<area shape="rect" id="Node000006" href="$src_2kernel_2main_8c.html#a5e52bd125ec22329ebd5250747daf2cc" title=" " alt="" coords="5,55,104,80"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="138,70,104,70,104,65,138,65"/>
-<area shape="rect" id="Node000008" href="$src_2kernel_2main_8c.html#a4f5b111cee41d984dcf4ae5c45789e2d" title=" " alt="" coords="13,104,96,129"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="151,119,96,119,96,114,151,114"/>
-<area shape="rect" id="Node000010" href="$src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" title="Initialize early boot subsystems." alt="" coords="171,153,253,179"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="350,169,253,169,253,163,350,163"/>
-<area shape="rect" id="Node000011" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Kernel main entry point." alt="" coords="23,153,86,179"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="157,169,86,169,86,163,157,163"/>
+<area shape="rect" id="Node000001" title="Allocate and zero a new ramfs node with the given name and type." alt="" coords="533,129,676,155"/>
+<area shape="rect" id="Node000002" href="$ramfs_8c.html#ac379e9ac94ddcf8024ae6c15af035615" title="Add a node at path, whose parent has to exist." alt="" coords="398,104,485,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="520,132,484,126,485,121,520,126"/>
+<area shape="rect" id="Node000012" href="$ramfs_8c.html#af637621c8cf4b54bce326f48174772ff" title="Initialise ramfs (idempotent)." alt="" coords="397,153,485,179"/>
+<area shape="poly" id="edge8_Node000001_Node000012" title=" " alt="" coords="520,157,486,162,485,157,520,152"/>
+<area shape="rect" id="Node000003" href="$ramfs_8c.html#a151b103d6d69f1cffdd5d7137a409b71" title=" " alt="" coords="213,5,309,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="416,96,385,69,348,44,309,30,310,25,351,40,389,65,420,92"/>
+<area shape="rect" id="Node000005" href="$ramfs_8c.html#a30e0ae82a2105bc9a8b929931029145c" title=" " alt="" coords="215,55,308,80"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="384,104,349,94,307,82,309,77,350,89,385,99"/>
+<area shape="rect" id="Node000006" href="$ramfs_8c.html#a9d21ebf7315f835ae07f5d47014a72d0" title="Register a character device under path inside the ramfs tree." alt="" coords="173,104,349,129"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="384,119,349,119,349,114,384,114"/>
+<area shape="rect" id="Node000004" href="$ramfs_8c.html#ad7ed46498570f58ce0f21fc5510b240d" title=" " alt="" coords="22,5,109,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="200,21,109,21,109,15,200,15"/>
+<area shape="rect" id="Node000007" href="$dev__nodes_8c.html#ae65ed532860c590d0e567ec0487fee0a" title="Create null, zero, tty and fb. To call once /dev is mounted." alt="" coords="5,55,125,80"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="196,103,116,83,117,77,198,98"/>
+<area shape="rect" id="Node000010" href="$mouse_8c.html#aaa387243b8a8817be409b44abf308ac3" title="Initialise the broker: clear the ring and the cursor." alt="" coords="18,104,113,129"/>
+<area shape="poly" id="edge7_Node000006_Node000010" title=" " alt="" coords="159,119,113,119,113,114,159,114"/>
+<area shape="rect" id="Node000013" href="$src_2kernel_2main_8c.html#adeb869107f7d13d18c40424087d0da85" title="Start what the rest needs: the console and the memory." alt="" coords="220,153,303,179"/>
+<area shape="poly" id="edge9_Node000012_Node000013" title=" " alt="" coords="383,169,303,169,303,163,383,163"/>
+<area shape="rect" id="Node000009" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="34,153,97,179"/>
+<area shape="poly" id="edge10_Node000013_Node000009" title=" " alt="" coords="206,169,97,169,97,163,206,163"/>
 </map>

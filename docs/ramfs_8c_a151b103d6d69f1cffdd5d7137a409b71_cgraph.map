@@ -1,0 +1,22 @@
+<map id="ram_create" name="ram_create">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,132,101,157"/>
+<area shape="rect" id="Node000002" href="$ramfs_8c.html#ac379e9ac94ddcf8024ae6c15af035615" title="Add a node at path, whose parent has to exist." alt="" coords="149,132,236,157"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="102,142,136,142,136,147,102,147"/>
+<area shape="rect" id="Node000003" href="$kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" title="Get string length." alt="" coords="322,5,389,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="202,130,235,90,282,48,308,33,311,38,286,52,239,94,206,133"/>
+<area shape="rect" id="Node000004" href="$kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" title="Copy string with maximum length." alt="" coords="475,107,553,132"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="209,129,242,109,283,91,323,83,355,82,427,91,466,100,465,105,426,97,355,87,324,89,285,97,245,113,212,134"/>
+<area shape="rect" id="Node000005" href="$kstdlib_8c.html#a8a0a6ba19f294ca025d4afe7b776444e" title="Find last occurrence of character in string." alt="" coords="319,107,391,132"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="236,135,306,124,306,130,236,141"/>
+<area shape="rect" id="Node000006" href="$ramfs_8c.html#a12678cdafc9b669f5cdda769c7ace312" title="Prepend child to parent&#39;s children list and set its parent pointer." alt="" coords="293,156,417,181"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="236,148,280,155,279,160,236,154"/>
+<area shape="rect" id="Node000007" href="$ramfs_8c.html#aec74d885a86466ccf3ca6a7893e9001a" title="Allocate and zero a new ramfs node with the given name and type." alt="" coords="284,205,427,231"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="217,155,285,190,304,198,302,203,283,195,215,160"/>
+<area shape="rect" id="Node000029" href="$ramfs_8c.html#a4e3acc197dd9bee00d37e6e305106e11" title="Walk path from the ramfs root and return the matching node." alt="" coords="300,255,411,280"/>
+<area shape="poly" id="edge9_Node000002_Node000029" title=" " alt="" coords="205,156,237,198,260,221,285,241,295,247,292,251,283,246,256,225,233,201,200,159"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="398,203,425,190,460,166,489,140,492,144,463,170,428,195,401,208"/>
+<area shape="rect" id="Node000008" href="$heap_8c.html#a4d46efddfad41d6c402283b85b3b15b6" title="Allocate zeroed memory." alt="" coords="480,205,548,231"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="427,215,466,215,466,221,427,221"/>
+<area shape="rect" id="Node000030" href="$kstdlib_8c.html#a13f97656a8217c7abb73091bfb616684" title="Check if strings are equal." alt="" coords="483,255,545,280"/>
+<area shape="poly" id="edge10_Node000029_Node000030" title=" " alt="" coords="411,265,469,265,469,270,411,270"/>
+</map>

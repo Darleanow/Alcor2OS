@@ -1,0 +1,11 @@
+<map id="blit_atlas_32bpp" name="blit_atlas_32bpp">
+<area shape="rect" id="Node000001" title=" " alt="" coords="445,31,575,56"/>
+<area shape="rect" id="Node000002" href="$cell_8c.html#a158607966570d6c2804a52b2c7881002" title="Draw a cell. Blink and reverse are for the caller." alt="" coords="313,31,397,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="431,46,397,46,397,41,431,41"/>
+<area shape="rect" id="Node000003" href="$render_8c.html#a6765cdcebe5c8445969d5f76345df457" title="Draw what changed since the last call." alt="" coords="201,31,265,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="300,46,265,46,265,41,300,41"/>
+<area shape="rect" id="Node000004" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after fb_console_yield; repaints the full cell grid." alt="" coords="5,5,153,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="187,39,153,33,154,28,188,33"/>
+<area shape="rect" id="Node000020" href="$api_8c.html#a43fb2ac849792070c6ad47b5b3c75087" title="Draw what is late, blink, scroll and follow the mouse. Called by the timer interrupt." alt="" coords="18,55,141,80"/>
+<area shape="poly" id="edge4_Node000003_Node000020" title=" " alt="" coords="188,53,141,60,141,55,187,48"/>
+</map>

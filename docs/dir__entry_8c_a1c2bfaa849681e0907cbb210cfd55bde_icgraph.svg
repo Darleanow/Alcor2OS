@@ -48,7 +48,7 @@
 <script type="application/ecmascript">
 var viewWidth = 526;
 var viewHeight = 64;
-var sectionId = 'dynsection-7';
+var sectionId = 'dynsection-8';
 </script>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
 <svg id="graph" class="graph">
@@ -84,7 +84,7 @@ var sectionId = 'dynsection-7';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="dir_8c.html#aa4c996b297c8e722153eb3b32cd065ca" target="_top" xlink:title="Remove an empty directory from an ext2 volume.">
+<g id="a_Node000003"><a xlink:href="dir_8c.html#aa4c996b297c8e722153eb3b32cd065ca" target="_top" xlink:title="Remove an empty directory.">
 <polygon fill="white" stroke="#666666" points="204,-56 134,-56 134,-37 204,-37 204,-56"/>
 <text text-anchor="middle" x="169" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">ext2_rmdir</text>
 </a>
@@ -138,7 +138,7 @@ var sectionId = 'dynsection-7';
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="ops_8c.html#a80c49e4d95295031cd2604075a37d7ce" target="_top" xlink:title="fs_ops_t.unlink shim.">
+<g id="a_Node000006"><a xlink:href="ops_8c.html#a80c49e4d95295031cd2604075a37d7ce" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="96,-19 0,-19 0,0 96,0 96,-19"/>
 <text text-anchor="middle" x="48" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">ext2_ops_unlink</text>
 </a>

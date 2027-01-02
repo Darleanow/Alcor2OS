@@ -1,13 +1,14 @@
 <map id="feed_byte" name="feed_byte">
-<area shape="rect" id="Node000001" title="Top&#45;level byte sink: drive the ESC/CSI state machine, fall through to UTF&#45;8 on plain bytes." alt="" coords="565,55,652,80"/>
-<area shape="rect" id="Node000002" href="$api_8c.html#af6749d9339bf3beb3f2a7d2dfbcf686d" title="Feed len bytes through the ANSI/UTF&#45;8 parser without flushing." alt="" coords="355,55,517,80"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="552,70,517,70,517,65,552,65"/>
-<area shape="rect" id="Node000003" href="$api_8c.html#aded4c255c4f1f8e44ae3f666ca54aae8" title="Convenience: begin + raw + end as one call." alt="" coords="175,55,307,80"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="341,70,307,70,307,65,341,65"/>
-<area shape="rect" id="Node000004" href="$kbd__layout_8c.html#a6daec33a349a589e3e1c460d7a5d8d7e" title=" " alt="" coords="9,5,123,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="181,53,111,33,113,28,183,48"/>
-<area shape="rect" id="Node000008" href="$kbd__layout_8c.html#a16b699983816072933124817dffd01f5" title=" " alt="" coords="5,55,127,80"/>
-<area shape="poly" id="edge4_Node000003_Node000008" title=" " alt="" coords="161,70,127,70,127,65,161,65"/>
-<area shape="rect" id="Node000009" href="$dev__nodes_8c.html#ab43944d5ee5d8a1e7a2ebece7102cbac" title="Write to /dev/tty — delegates to fb_console." alt="" coords="26,104,106,129"/>
-<area shape="poly" id="edge5_Node000003_Node000009" title=" " alt="" coords="183,86,107,108,105,103,181,81"/>
+<area shape="rect" id="Node000001" title="Entry of the parser." alt="" coords="615,31,701,56"/>
+<area shape="rect" id="Node000002" href="$api_8c.html#aded4c255c4f1f8e44ae3f666ca54aae8" title="Print UTF&#45;8 text with ANSI escape sequences. Not for interrupts. The timer draws it,..." alt="" coords="435,31,567,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="601,46,567,46,567,41,601,41"/>
+<area shape="rect" id="Node000003" href="$tty_8c.html#aec830cc9037a35135d1735c37bebf34b" title=" " alt="" coords="320,5,373,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="421,33,373,25,374,20,422,28"/>
+<area shape="rect" id="Node000011" href="$dev__nodes_8c.html#ac66cd86cdad0d7d680fd6e9b90e9fa97" title="Write to /dev/tty &#45; delegates to fb_console." alt="" coords="307,55,387,80"/>
+<area shape="poly" id="edge6_Node000002_Node000011" title=" " alt="" coords="421,58,387,64,386,59,420,53"/>
+<area shape="rect" id="Node000004" href="$tty_8c.html#ac5a33c4f97e5c0588e5251720fa99160" title="Edit the line with the bytes received so far." alt="" coords="5,5,84,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="306,21,84,21,84,15,306,15"/>
+<area shape="rect" id="Node000010" href="$tty_8c.html#a5cfef50ab10cd5487ef93324962dac7f" title="Erase the last character of the line, which can be several bytes." alt="" coords="132,31,259,56"/>
+<area shape="poly" id="edge4_Node000003_Node000010" title=" " alt="" coords="307,27,259,35,259,30,306,22"/>
+<area shape="poly" id="edge5_Node000010_Node000004" title=" " alt="" coords="118,33,84,27,85,22,119,28"/>
 </map>

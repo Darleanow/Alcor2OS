@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="CSI A/B/C/D — relative cursor motion, clamped to the grid edge.">
+<g id="a_Node000001"><a xlink:title=" ">
 <polygon fill="#999999" stroke="#666666" points="98,-19 0,-19 0,0 98,0 98,-19"/>
 <text text-anchor="middle" x="49" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">csi_cursor_move</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="csi_8c.html#a37411d42e9b1d6fea496d0d50b99507d" target="_top" xlink:title="Convenience for cursor&#45;movement sequences: parse first param, default to 1 when missing or zero.">
+<g id="a_Node000002"><a xlink:href="csi_8c.html#a37411d42e9b1d6fea496d0d50b99507d" target="_top" xlink:title="First parameter of a sequence, 1 when missing or zero.">
 <polygon fill="white" stroke="#666666" points="207,-19 134,-19 134,0 207,0 207,-19"/>
 <text text-anchor="middle" x="170.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">csi_param1</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="csi_8c.html#a12726087c8c2716aab2cf78cff0f2a79" target="_top" xlink:title="Parse up to maxn decimal parameters from esc_buf into pv.">
+<g id="a_Node000003"><a xlink:href="csi_8c.html#a12726087c8c2716aab2cf78cff0f2a79" target="_top" xlink:title="Read the numbers of esc_buf. An empty one is 0, as in xterm.">
 <polygon fill="white" stroke="#666666" points="315,-19 243,-19 243,0 315,0 315,-19"/>
 <text text-anchor="middle" x="279" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">csi_params</text>
 </a>

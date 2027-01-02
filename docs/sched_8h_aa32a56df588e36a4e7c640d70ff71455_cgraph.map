@@ -1,0 +1,29 @@
+<map id="proc_wait" name="proc_wait">
+<area shape="rect" id="Node000001" title="Like proc_sleep, but also returns &#45;ERESTART on a signal." alt="" coords="5,143,91,168"/>
+<area shape="rect" id="Node000002" href="$signal_8c.html#a850113b575729dc3f032e71bc1096020" title="Whether p must stop waiting for a signal. Drops ignored ones." alt="" coords="139,104,265,129"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="90,142,137,130,138,135,91,147"/>
+<area shape="rect" id="Node000007" href="$sched_8c.html#ad3b5a11d3481f67c37712f8c07c04dab" title=" " alt="" coords="162,167,242,192"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="91,159,149,168,148,174,90,165"/>
+<area shape="rect" id="Node000003" href="$signal_8c.html#a08789ee977693f2620184f9b78f4bd21" title="Lowest pending signal that is not blocked, 0 if none." alt="" coords="322,67,419,92"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="259,101,308,90,309,96,261,107"/>
+<area shape="rect" id="Node000004" href="$signal_8c.html#a0584569a789745168718efcf8e1c8ed8" title="Whether a process ignores a signal that it has no handler for." alt="" coords="493,5,628,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="405,64,475,39,500,32,501,37,477,45,407,69"/>
+<area shape="rect" id="Node000005" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="511,55,610,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="420,74,497,69,498,74,420,79"/>
+<area shape="rect" id="Node000006" href="$signal_8c.html#a66a3c7cdd5ca64cccccd8058f9346895" title=" " alt="" coords="528,104,593,129"/>
+<area shape="poly" id="edge5_Node000003_Node000006" title=" " alt="" coords="420,86,515,105,514,110,419,91"/>
+<area shape="rect" id="Node000008" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI)." alt="" coords="476,153,645,179"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="242,175,462,167,462,172,242,181"/>
+<area shape="rect" id="Node000009" href="$pit_8c.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes." alt="" coords="326,192,415,217"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="243,183,313,193,312,199,242,188"/>
+<area shape="rect" id="Node000010" href="$sched_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run." alt="" coords="313,241,428,267"/>
+<area shape="poly" id="edge9_Node000007_Node000010" title=" " alt="" coords="231,190,314,228,328,233,326,238,312,232,229,194"/>
+<area shape="poly" id="edge10_Node000010_Node000008" title=" " alt="" coords="403,239,427,228,450,212,475,196,507,181,509,186,477,200,453,216,429,232,406,244"/>
+<area shape="rect" id="Node000011" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI)." alt="" coords="693,255,860,280"/>
+<area shape="poly" id="edge11_Node000010_Node000011" title=" " alt="" coords="428,245,476,241,561,237,646,241,706,249,705,255,645,246,561,242,476,246,428,250"/>
+<area shape="rect" id="Node000012" href="$sched_8c.html#a96d2a0b6459d5617f76b8896f82dc222" title="Free the kernel stack in use, once another one replaced it." alt="" coords="493,255,628,280"/>
+<area shape="poly" id="edge12_Node000010_Node000012" title=" " alt="" coords="428,255,480,259,479,264,428,261"/>
+<area shape="rect" id="Node000029" href="$sched_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a process (called by scheduler or exec)." alt="" coords="511,304,610,329"/>
+<area shape="poly" id="edge13_Node000010_Node000029" title=" " alt="" coords="405,264,477,290,500,298,499,303,475,295,404,269"/>
+<area shape="poly" id="edge14_Node000029_Node000011" title=" " alt="" coords="610,303,707,280,708,286,611,308"/>
+</map>

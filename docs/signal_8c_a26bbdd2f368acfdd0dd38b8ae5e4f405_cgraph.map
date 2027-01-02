@@ -1,0 +1,18 @@
+<map id="sys_rt_sigprocmask" name="sys_rt_sigprocmask">
+<area shape="rect" id="Node000001" title="Examine and change the blocked signal mask." alt="" coords="5,80,156,105"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="230,5,333,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,77,203,40,224,32,225,37,205,44,112,82"/>
+<area shape="rect" id="Node000003" href="$signal_8c.html#a66a3c7cdd5ca64cccccd8058f9346895" title=" " alt="" coords="249,55,314,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="156,81,234,70,235,76,157,86"/>
+<area shape="rect" id="Node000004" href="$user_8c.html#a6b6058c70ffe2fb9cefb432244dafa13" title="Whether size bytes at ptr can be read." alt="" coords="223,104,340,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="157,99,209,105,209,111,156,104"/>
+<area shape="rect" id="Node000073" href="$user_8c.html#a361f38522cfac5d166f37be7bcfa38b0" title="Whether size bytes at ptr can be read and written." alt="" coords="204,153,359,179"/>
+<area shape="poly" id="edge7_Node000001_Node000073" title=" " alt="" coords="114,103,205,138,228,146,227,151,203,143,112,108"/>
+<area shape="rect" id="Node000005" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="407,129,525,155"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="341,122,393,129,392,135,340,127"/>
+<area shape="rect" id="Node000006" href="$user_8c.html#ae0792461d4ec7c9df9c52b6427655e79" title=" " alt="" coords="594,104,706,129"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="525,131,580,124,580,129,526,136"/>
+<area shape="rect" id="Node000072" href="$vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" title="Check if range is in user space." alt="" coords="573,153,727,179"/>
+<area shape="poly" id="edge6_Node000005_Node000072" title=" " alt="" coords="526,147,560,152,559,157,525,152"/>
+<area shape="poly" id="edge8_Node000073_Node000005" title=" " alt="" coords="358,153,393,149,393,154,359,159"/>
+</map>

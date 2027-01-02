@@ -1,0 +1,39 @@
+<map id="pixel_write" name="pixel_write">
+<area shape="rect" id="Node000001" title="Write the color 0xRRGGBB in a pixel of bytes bytes." alt="" coords="676,216,769,241"/>
+<area shape="rect" id="Node000002" href="$pixel_8c.html#a11b082fd47841feddf059650f8e1e7f4" title="Write a pixel. Nothing happens outside of the screen." alt="" coords="527,131,628,156"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="687,211,599,158,601,154,689,206"/>
+<area shape="rect" id="Node000042" href="$console_8c.html#a4a7e00e03273ce6cca15c60fe35cb607" title=" " alt="" coords="537,265,618,291"/>
+<area shape="poly" id="edge14_Node000001_Node000042" title=" " alt="" coords="673,248,617,268,615,263,671,243"/>
+<area shape="rect" id="Node000003" href="$fb__console_2mouse_8c.html#a7f582fd109f65d70ec0f28b11bc48b24" title=" " alt="" coords="187,5,286,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="558,121,524,81,502,61,478,46,429,28,378,19,329,16,286,16,286,11,329,10,379,14,430,23,480,41,505,57,528,77,562,118"/>
+<area shape="rect" id="Node000025" href="$fb__console_2mouse_8c.html#a4cf546f350d7e6ee506491e6bf0337ff" title=" " alt="" coords="358,56,461,81"/>
+<area shape="poly" id="edge4_Node000002_Node000025" title=" " alt="" coords="541,126,478,95,449,84,451,79,480,90,543,122"/>
+<area shape="rect" id="Node000027" href="$cell_8c.html#a5ecdedf2d8a6a2752ca5cc4fd1b4ba56" title="Same for the other depths, pixel by pixel." alt="" coords="350,105,469,131"/>
+<area shape="poly" id="edge7_Node000002_Node000027" title=" " alt="" coords="512,136,469,130,469,124,513,131"/>
+<area shape="rect" id="Node000029" href="$cell_8c.html#a4ec6d38569f5f050e4ef30bad1cfaff9" title="Built&#45;in Latin&#45;1 font, centred in the cell." alt="" coords="340,155,479,180"/>
+<area shape="poly" id="edge10_Node000002_Node000029" title=" " alt="" coords="514,155,480,160,479,155,513,150"/>
+<area shape="rect" id="Node000030" href="$pixel_8c.html#ac70d955867a9b201dcb047d17e3712dd" title="Fill the screen, margins included, with the default background." alt="" coords="340,204,479,229"/>
+<area shape="poly" id="edge12_Node000002_Node000030" title=" " alt="" coords="541,165,480,194,448,206,446,201,478,189,538,160"/>
+<area shape="rect" id="Node000004" href="$render_8c.html#a6765cdcebe5c8445969d5f76345df457" title="Draw what changed since the last call." alt="" coords="37,56,101,81"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="182,37,103,62,101,57,180,32"/>
+<area shape="rect" id="Node000026" href="$fb__console_2mouse_8c.html#a8c6f4c879881d4fbd252c1ebd0a13ad6" title="Before the cells are drawn: erase the arrow if the mouse moved." alt="" coords="185,56,288,81"/>
+<area shape="poly" id="edge5_Node000025_Node000026" title=" " alt="" coords="344,71,288,71,288,66,344,66"/>
+<area shape="poly" id="edge6_Node000026_Node000004" title=" " alt="" coords="172,71,102,71,102,66,172,66"/>
+<area shape="rect" id="Node000028" href="$cell_8c.html#a158607966570d6c2804a52b2c7881002" title="Draw a cell. Blink and reverse are for the caller." alt="" coords="195,105,279,131"/>
+<area shape="poly" id="edge8_Node000027_Node000028" title=" " alt="" coords="337,121,279,121,279,115,337,115"/>
+<area shape="poly" id="edge9_Node000028_Node000004" title=" " alt="" coords="181,104,101,80,102,75,182,99"/>
+<area shape="poly" id="edge11_Node000029_Node000028" title=" " alt="" coords="351,153,278,132,279,127,352,148"/>
+<area shape="rect" id="Node000031" href="$render_8c.html#ac707fe48c2b7c2a32b470c8ad4351f3d" title="Clear the pixels, and draw everything at the next render." alt="" coords="181,179,292,204"/>
+<area shape="poly" id="edge13_Node000030_Node000031" title=" " alt="" coords="326,207,292,202,292,197,327,202"/>
+<area shape="rect" id="Node000043" href="$console_8c.html#aba57aaa6e57f9ae9b526eb009b4ebc3d" title=" " alt="" coords="363,265,455,291"/>
+<area shape="poly" id="edge15_Node000042_Node000043" title=" " alt="" coords="523,281,456,281,456,275,523,275"/>
+<area shape="rect" id="Node000278" href="$console_8c.html#acf2f66b33ab42cc9330d130c1255778f" title=" " alt="" coords="361,315,458,340"/>
+<area shape="poly" id="edge19_Node000042_Node000278" title=" " alt="" coords="524,296,454,317,453,312,523,291"/>
+<area shape="rect" id="Node000044" href="$console_8c.html#aa458c825fb8701dc71639422d2a03385" title=" " alt="" coords="181,228,292,253"/>
+<area shape="poly" id="edge16_Node000043_Node000044" title=" " alt="" coords="349,268,292,255,293,250,350,263"/>
+<area shape="rect" id="Node000046" href="$console_8c.html#ac2a70eb4d61b269e4257b88e53f9d6f7" title=" " alt="" coords="208,277,265,303"/>
+<area shape="poly" id="edge17_Node000043_Node000046" title=" " alt="" coords="350,285,266,291,266,285,349,279"/>
+<area shape="rect" id="Node000047" href="$console_8c.html#ac156aa97dae8b45e5aea8f6534d38946" title="Write a character: Latin&#45;1, or one of &#160;&#160;\r \t ." alt="" coords="5,303,133,328"/>
+<area shape="poly" id="edge18_Node000046_Node000047" title=" " alt="" coords="195,299,134,308,133,303,194,294"/>
+<area shape="poly" id="edge20_Node000278_Node000047" title=" " alt="" coords="347,328,133,320,134,315,347,322"/>
+</map>

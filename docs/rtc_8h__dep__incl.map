@@ -1,0 +1,9 @@
+<map id="include/alcor2/arch/rtc.h" name="include/alcor2/arch/rtc.h">
+<area shape="rect" id="Node000001" title="Date and time of the CMOS real&#45;time clock." alt="" coords="167,5,312,45"/>
+<area shape="rect" id="Node000002" href="$rtc_8c.html" title="CMOS real&#45;time clock, read once at boot." alt="" coords="5,101,148,126"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="193,54,100,103,97,98,191,49"/>
+<area shape="rect" id="Node000003" href="$src_2kernel_2main_8c.html" title="Kernel entry point: start every subsystem, then the first program." alt="" coords="173,101,306,126"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="242,59,242,100,237,100,237,59"/>
+<area shape="rect" id="Node000004" href="$sys__misc_8c.html" title="Misc syscalls: uname, time, minimal futex, sched_yield." alt="" coords="331,93,468,133"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="287,49,366,91,363,96,285,54"/>
+</map>

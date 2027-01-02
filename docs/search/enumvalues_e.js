@@ -16,6 +16,5 @@ var searchData=
   ['tok_5fredir_5fout_13',['TOK_REDIR_OUT',['../lexer_8h.html#a134be9d9e8cbc577e962b8053a5150baae74ff38c194862cd72d1d67cc61b60f5',1,'lexer.h']]],
   ['tok_5frparen_14',['TOK_RPAREN',['../lexer_8h.html#a134be9d9e8cbc577e962b8053a5150baa98dec59d44e12030f1693d1e5d064c98',1,'lexer.h']]],
   ['tok_5fsemi_15',['TOK_SEMI',['../lexer_8h.html#a134be9d9e8cbc577e962b8053a5150baa50a4e2ee30d31c3712d3eba8bf0b54a9',1,'lexer.h']]],
-  ['tok_5fstring_16',['TOK_STRING',['../lexer_8h.html#a134be9d9e8cbc577e962b8053a5150baa6aed8afdbbec5110277334eba1c8d1ef',1,'lexer.h']]],
-  ['tok_5fword_17',['TOK_WORD',['../lexer_8h.html#a134be9d9e8cbc577e962b8053a5150baae7dfa366936528afaf5c79581179e712',1,'lexer.h']]]
+  ['tok_5fword_16',['TOK_WORD',['../lexer_8h.html#a134be9d9e8cbc577e962b8053a5150baae7dfa366936528afaf5c79581179e712',1,'lexer.h']]]
 ];

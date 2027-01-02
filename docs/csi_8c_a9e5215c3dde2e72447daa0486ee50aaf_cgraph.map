@@ -1,0 +1,18 @@
+<map id="csi_move_lines" name="csi_move_lines">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,57,128,83"/>
+<area shape="rect" id="Node000002" href="$csi_8c.html#a37411d42e9b1d6fea496d0d50b99507d" title="First parameter of a sequence, 1 when missing or zero." alt="" coords="176,19,273,44"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="119,55,162,44,163,49,120,60"/>
+<area shape="rect" id="Node000004" href="$grid_8c.html#a7b1c18eebe42fae090763c5cccf5718f" title="Move rows top to bot by n, down when positive, and blank the ones it uncovers. The rows that leave th..." alt="" coords="176,81,273,107"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="128,77,163,82,162,87,128,82"/>
+<area shape="rect" id="Node000003" href="$csi_8c.html#a12726087c8c2716aab2cf78cff0f2a79" title="Read the numbers of esc_buf. An empty one is 0, as in xterm." alt="" coords="321,5,417,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="273,24,307,21,308,26,274,30"/>
+<area shape="rect" id="Node000005" href="$src_2kernel_2drivers_2fb__console_2internal_8h.html#aa9821065fc7a59bd910ef78881617ecf" title="Cell of the screen. Negative rows are in the history. The cells of a row follow each other." alt="" coords="477,57,542,83"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="274,87,463,71,463,76,274,93"/>
+<area shape="rect" id="Node000006" href="$grid_8c.html#a263da9baf21b5fac1921389df64e739e" title="Blank the cells from (x0, y0) to (x1, y1), both included, with the current background...." alt="" coords="324,107,415,132"/>
+<area shape="poly" id="edge5_Node000004_Node000006" title=" " alt="" coords="274,100,311,106,310,112,273,105"/>
+<area shape="rect" id="Node000008" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="326,156,413,181"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="251,104,323,142,332,147,329,152,320,147,249,109"/>
+<area shape="poly" id="edge7_Node000006_Node000005" title=" " alt="" coords="405,104,463,83,464,88,407,109"/>
+<area shape="rect" id="Node000007" href="$grid_8c.html#ac7fa4a38524137e024efb7144d4864da" title=" " alt="" coords="465,107,553,132"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="415,117,452,117,452,122,415,122"/>
+</map>

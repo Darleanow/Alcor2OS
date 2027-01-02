@@ -1,5 +1,7 @@
 <map id="gdt_load" name="gdt_load">
-<area shape="rect" id="Node000001" title=" " alt="" coords="124,5,203,31"/>
-<area shape="rect" id="Node000002" href="$gdt_8c.html#ad2acd7bce259a1a32213503c6fa18f14" title="Initialize the Global Descriptor Table and load the TSS." alt="" coords="5,5,76,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="110,21,76,21,76,15,110,15"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="235,5,313,31"/>
+<area shape="rect" id="Node000002" href="$gdt_8c.html#ad2acd7bce259a1a32213503c6fa18f14" title="Initialize the GDT and load the TSS." alt="" coords="116,5,187,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="220,21,187,21,187,15,220,15"/>
+<area shape="rect" id="Node000003" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="5,5,68,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="102,21,68,21,68,15,102,15"/>
 </map>

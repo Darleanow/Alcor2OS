@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="dir_8c.html" target="_top" xlink:title="High&#45;level directory operations — readdir, mkdir, unlink, rmdir.">
+<g id="a_Node000003"><a xlink:href="dir_8c.html" target="_top" xlink:title="High&#45;level directory operations &#45; readdir, mkdir, unlink, rmdir.">
 <polygon fill="white" stroke="#666666" points="236,-19 145,-19 145,0 236,0 236,-19"/>
 <text text-anchor="middle" x="190.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">src/fs/ext2/dir.c</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="file_8c.html" target="_top" xlink:title="File open / close / read / write / truncate / flush — the public ext2 byte&#45;oriented API.">
+<g id="a_Node000004"><a xlink:href="file_8c.html" target="_top" xlink:title="File open / close / read / write / truncate / flush &#45; the public ext2 byte&#45;oriented API.">
 <polygon fill="white" stroke="#666666" points="348.5,-19 254.5,-19 254.5,0 348.5,0 348.5,-19"/>
 <text text-anchor="middle" x="301.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">src/fs/ext2/file.c</text>
 </a>
@@ -128,7 +128,7 @@
 <!-- Node13 -->
 <g id="Node000013" class="node">
 <title>Node13</title>
-<g id="a_Node000013"><a xlink:href="src_2kernel_2main_8c.html" target="_top" xlink:title="Kernel entry point and bring&#45;up sequence.">
+<g id="a_Node000013"><a xlink:href="src_2kernel_2main_8c.html" target="_top" xlink:title="Kernel entry point: start every subsystem, then the first program.">
 <polygon fill="white" stroke="#666666" points="793.5,-74 693.5,-74 693.5,-55 793.5,-55 793.5,-74"/>
 <text text-anchor="middle" x="743.5" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/main.c</text>
 </a>
@@ -173,7 +173,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="alloc_8c.html" target="_top" xlink:title="Block + inode allocation bitmap operations.">
+<g id="a_Node000006"><a xlink:href="alloc_8c.html" target="_top" xlink:title="Allocation of the blocks and the inodes.">
 <polygon fill="white" stroke="#666666" points="468.5,-19 366.5,-19 366.5,0 468.5,0 468.5,-19"/>
 <text text-anchor="middle" x="417.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">src/fs/ext2/alloc.c</text>
 </a>
@@ -209,7 +209,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="dir__entry_8c.html" target="_top" xlink:title="On&#45;disk directory entry primitives — lookup, insert, remove, emptiness check.">
+<g id="a_Node000008"><a xlink:href="dir__entry_8c.html" target="_top" xlink:title="On&#45;disk directory entry primitives &#45; lookup, insert, remove, emptiness check.">
 <polygon fill="white" stroke="#666666" points="733,-19 612,-19 612,0 733,0 733,-19"/>
 <text text-anchor="middle" x="672.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">src/fs/ext2/dir_entry.c</text>
 </a>

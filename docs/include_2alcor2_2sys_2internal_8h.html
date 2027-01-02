@@ -84,7 +84,7 @@ $(function() {
 
 <p>Kernel-only syscall layer declarations, not a public API.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;<a class="el" href="fs_2pipe_8h_source.html">alcor2/fs/pipe.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;<a class="el" href="pipe_8h_source.html">alcor2/fs/pipe.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="syscall_8h_source.html">alcor2/sys/syscall.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for internal.h:</div>
@@ -102,46 +102,46 @@ This graph shows which files directly or indirectly include this file:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structsys__def__t.html">sys_def_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maps a syscall number to its name and handler.  <a href="structsys__def__t.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">A syscall.  <a href="structsys__def__t.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:aa3c350d6225eeada9bb8fe4e6cc6a0d8" id="r_aa3c350d6225eeada9bb8fe4e6cc6a0d8"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#aa3c350d6225eeada9bb8fe4e6cc6a0d8">SYSCALL_DECL</a>(name)&#160;&#160;&#160;<a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a> name(<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td></tr>
+<tr class="memitem:aa3c350d6225eeada9bb8fe4e6cc6a0d8" id="r_aa3c350d6225eeada9bb8fe4e6cc6a0d8"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#aa3c350d6225eeada9bb8fe4e6cc6a0d8">SYSCALL_DECL</a>(name)&#160;&#160;&#160;<a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a> name(<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td></tr>
 <tr class="separator:aa3c350d6225eeada9bb8fe4e6cc6a0d8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:a2244d218354999b246e1d3c45a1c74d3" id="r_a2244d218354999b246e1d3c45a1c74d3"><td class="memItemLeft" align="right" valign="top">typedef <a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a2244d218354999b246e1d3c45a1c74d3">syscall_fn_t</a>) (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td></tr>
+<tr class="memitem:a2244d218354999b246e1d3c45a1c74d3" id="r_a2244d218354999b246e1d3c45a1c74d3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>(*&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a2244d218354999b246e1d3c45a1c74d3">syscall_fn_t</a>) (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td></tr>
 <tr class="separator:a2244d218354999b246e1d3c45a1c74d3"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a72b8b20ac7646aa4f944f21911bc3cfc" id="r_a72b8b20ac7646aa4f944f21911bc3cfc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a72b8b20ac7646aa4f944f21911bc3cfc">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#a1f6826ad0dba19ec47987621a296de79">sys_read</a>)</td></tr>
+<tr class="memitem:a72b8b20ac7646aa4f944f21911bc3cfc" id="r_a72b8b20ac7646aa4f944f21911bc3cfc"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a72b8b20ac7646aa4f944f21911bc3cfc">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#ab38ca8a12d444d422110e6cf01668b6f">sys_read</a>)</td></tr>
 <tr class="separator:a72b8b20ac7646aa4f944f21911bc3cfc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae208c01310da2dd472573647ece1d16c" id="r_ae208c01310da2dd472573647ece1d16c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ae208c01310da2dd472573647ece1d16c">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#a636c903c7fd56e8c6ecee603c8d03d6c">sys_write</a>)</td></tr>
+<tr class="memitem:ae208c01310da2dd472573647ece1d16c" id="r_ae208c01310da2dd472573647ece1d16c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ae208c01310da2dd472573647ece1d16c">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#a6c066ed23573cca047ccb7a21372fe56">sys_write</a>)</td></tr>
 <tr class="separator:ae208c01310da2dd472573647ece1d16c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1e2e6dddbeafb52c3f3bca09ae9891e3" id="r_a1e2e6dddbeafb52c3f3bca09ae9891e3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a1e2e6dddbeafb52c3f3bca09ae9891e3">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#ada1f7c45065087a202187a787dd84cd4">sys_lseek</a>)</td></tr>
+<tr class="memitem:a1e2e6dddbeafb52c3f3bca09ae9891e3" id="r_a1e2e6dddbeafb52c3f3bca09ae9891e3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a1e2e6dddbeafb52c3f3bca09ae9891e3">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#aaf68f4d2a933da3b0ad089c1be4ccd65">sys_lseek</a>)</td></tr>
 <tr class="separator:a1e2e6dddbeafb52c3f3bca09ae9891e3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa0f96426aec659b8d8d1cfdac675644e" id="r_aa0f96426aec659b8d8d1cfdac675644e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#aa0f96426aec659b8d8d1cfdac675644e">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#a6a5e5a5ee5e647ddb4116735cc0f16b6">sys_ioctl</a>)</td></tr>
+<tr class="memitem:aa0f96426aec659b8d8d1cfdac675644e" id="r_aa0f96426aec659b8d8d1cfdac675644e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#aa0f96426aec659b8d8d1cfdac675644e">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#aa768d2c16d778e1d738a71e1ad739b64">sys_ioctl</a>)</td></tr>
 <tr class="separator:aa0f96426aec659b8d8d1cfdac675644e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af9bde62dd0186f394a54692b85a723b4" id="r_af9bde62dd0186f394a54692b85a723b4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#af9bde62dd0186f394a54692b85a723b4">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#a0ffe6bb6499c3d1943debea0f7ee78a7">sys_nanosleep</a>)</td></tr>
+<tr class="memitem:af9bde62dd0186f394a54692b85a723b4" id="r_af9bde62dd0186f394a54692b85a723b4"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#af9bde62dd0186f394a54692b85a723b4">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#a6bf00aba4d72f8897ce7d0fbc2621da9">sys_nanosleep</a>)</td></tr>
 <tr class="separator:af9bde62dd0186f394a54692b85a723b4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a83a97424dd655278917c0c4b168b3824" id="r_a83a97424dd655278917c0c4b168b3824"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a83a97424dd655278917c0c4b168b3824">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#a49f67f2278c6d9a40498ca66aa099919">sys_readv</a>)</td></tr>
+<tr class="memitem:a83a97424dd655278917c0c4b168b3824" id="r_a83a97424dd655278917c0c4b168b3824"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a83a97424dd655278917c0c4b168b3824">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#a50e6c930e881c500bc9ab109bf89dfba">sys_readv</a>)</td></tr>
 <tr class="separator:a83a97424dd655278917c0c4b168b3824"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8cdc4541c05e88ee6025049cfef0144e" id="r_a8cdc4541c05e88ee6025049cfef0144e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a8cdc4541c05e88ee6025049cfef0144e">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#a19b4c03b7511baf0e45259e1814916e3">sys_writev</a>)</td></tr>
+<tr class="memitem:a8cdc4541c05e88ee6025049cfef0144e" id="r_a8cdc4541c05e88ee6025049cfef0144e"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a8cdc4541c05e88ee6025049cfef0144e">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#aca4ecdb5d73e9365e2e6d5e8d06c542a">sys_writev</a>)</td></tr>
 <tr class="separator:a8cdc4541c05e88ee6025049cfef0144e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a26f3f4417bf3a998d54e0d176e677280" id="r_a26f3f4417bf3a998d54e0d176e677280"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a26f3f4417bf3a998d54e0d176e677280">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#a8e70cdd2f9ab30cb2ccdf4c0002eb0a4">sys_select</a>)</td></tr>
+<tr class="memitem:a26f3f4417bf3a998d54e0d176e677280" id="r_a26f3f4417bf3a998d54e0d176e677280"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a26f3f4417bf3a998d54e0d176e677280">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#a9f0e777d863beaf769738e14a7bc6e20">sys_select</a>)</td></tr>
 <tr class="separator:a26f3f4417bf3a998d54e0d176e677280"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7acf205241d62a76bccbff7e2494e4b6" id="r_a7acf205241d62a76bccbff7e2494e4b6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a7acf205241d62a76bccbff7e2494e4b6">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#a9f8fa2af9558b271aa627430deaf804a">sys_poll</a>)</td></tr>
+<tr class="memitem:a7acf205241d62a76bccbff7e2494e4b6" id="r_a7acf205241d62a76bccbff7e2494e4b6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a7acf205241d62a76bccbff7e2494e4b6">SYSCALL_DECL</a> (<a class="el" href="sys__io_8c.html#a317de752ab6b3f4fd07dd4a017d28a91">sys_poll</a>)</td></tr>
 <tr class="separator:a7acf205241d62a76bccbff7e2494e4b6"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acaf7c57775cc72c2a3810651c45f2a60" id="r_acaf7c57775cc72c2a3810651c45f2a60"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#acaf7c57775cc72c2a3810651c45f2a60">SYSCALL_DECL</a> (<a class="el" href="sys__mm_8c.html#acad864e33862a96e5affd8f9f1003117">sys_mmap</a>)</td></tr>
 <tr class="separator:acaf7c57775cc72c2a3810651c45f2a60"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:add114ce43c53916e5bc70aa803cc86a9" id="r_add114ce43c53916e5bc70aa803cc86a9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#add114ce43c53916e5bc70aa803cc86a9">SYSCALL_DECL</a> (<a class="el" href="sys__mm_8c.html#a4f2de5317a7c9ae2d00c06fb97664e30">sys_mprotect</a>)</td></tr>
+<tr class="memitem:add114ce43c53916e5bc70aa803cc86a9" id="r_add114ce43c53916e5bc70aa803cc86a9"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#add114ce43c53916e5bc70aa803cc86a9">SYSCALL_DECL</a> (<a class="el" href="sys__mm_8c.html#a1ae9787435c880b3ee1beb558a0879a8">sys_mprotect</a>)</td></tr>
 <tr class="separator:add114ce43c53916e5bc70aa803cc86a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a375082d332e2eba28e18fd81ad37392c" id="r_a375082d332e2eba28e18fd81ad37392c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a375082d332e2eba28e18fd81ad37392c">SYSCALL_DECL</a> (<a class="el" href="sys__mm_8c.html#a02c0e569b4291ae0b76ce7e51f2afd9f">sys_munmap</a>)</td></tr>
+<tr class="memitem:a375082d332e2eba28e18fd81ad37392c" id="r_a375082d332e2eba28e18fd81ad37392c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a375082d332e2eba28e18fd81ad37392c">SYSCALL_DECL</a> (<a class="el" href="sys__mm_8c.html#a9662d1dc1a148541280d5799b9a36a59">sys_munmap</a>)</td></tr>
 <tr class="separator:a375082d332e2eba28e18fd81ad37392c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a02ab72566ca72f0166b2a80a0e5fbf03" id="r_a02ab72566ca72f0166b2a80a0e5fbf03"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a02ab72566ca72f0166b2a80a0e5fbf03">SYSCALL_DECL</a> (<a class="el" href="sys__mm_8c.html#acc8203bee043d8868e52505da29de6c0">sys_brk</a>)</td></tr>
+<tr class="memitem:a02ab72566ca72f0166b2a80a0e5fbf03" id="r_a02ab72566ca72f0166b2a80a0e5fbf03"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a02ab72566ca72f0166b2a80a0e5fbf03">SYSCALL_DECL</a> (<a class="el" href="sys__mm_8c.html#ac927dc84ca70eb1a401ce7e7e1e06b4e">sys_brk</a>)</td></tr>
 <tr class="separator:a02ab72566ca72f0166b2a80a0e5fbf03"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ab0cb9df4c588442025ce695505c68a76" id="r_ab0cb9df4c588442025ce695505c68a76"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ab0cb9df4c588442025ce695505c68a76">SYSCALL_DECL</a> (<a class="el" href="sys__fs_8c.html#adcd3dedc92d59bac3e8a22803f6d7b8e">sys_open</a>)</td></tr>
 <tr class="separator:ab0cb9df4c588442025ce695505c68a76"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -183,6 +183,10 @@ Functions</h2></td></tr>
 <tr class="separator:a761bdb33bfcd5b738c46f99bc89a223d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a1822b423b0d7b7154fd6f4b87df58dab" id="r_a1822b423b0d7b7154fd6f4b87df58dab"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a1822b423b0d7b7154fd6f4b87df58dab">SYSCALL_DECL</a> (<a class="el" href="sys__fs_8c.html#a72c1d42f6a448e08ff4ec4ddf6b1a4e3">sys_rename</a>)</td></tr>
 <tr class="separator:a1822b423b0d7b7154fd6f4b87df58dab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9f45bc549079ea9a8a2833f576f624fe" id="r_a9f45bc549079ea9a8a2833f576f624fe"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a9f45bc549079ea9a8a2833f576f624fe">SYSCALL_DECL</a> (<a class="el" href="sys__fs_8c.html#ab7f9db59b284daec8a68f6028558dcbf">sys_sync</a>)</td></tr>
+<tr class="separator:a9f45bc549079ea9a8a2833f576f624fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9a024a535254f3f36f53a57692ea5f24" id="r_a9a024a535254f3f36f53a57692ea5f24"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a9a024a535254f3f36f53a57692ea5f24">SYSCALL_DECL</a> (<a class="el" href="sys__fs_8c.html#aafe6d9970c768185b92db2e13b268f9e">sys_fsync</a>)</td></tr>
+<tr class="separator:a9a024a535254f3f36f53a57692ea5f24"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a631ae0b010b7c5e7f2e989ce53364522" id="r_a631ae0b010b7c5e7f2e989ce53364522"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a631ae0b010b7c5e7f2e989ce53364522">SYSCALL_DECL</a> (<a class="el" href="sys__fs_8c.html#a21ca8e448559278ca1affa80b962f7a0">sys_ftruncate</a>)</td></tr>
 <tr class="separator:a631ae0b010b7c5e7f2e989ce53364522"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:aae67b42850ad564f147dcbd8e856308a" id="r_aae67b42850ad564f147dcbd8e856308a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#aae67b42850ad564f147dcbd8e856308a">SYSCALL_DECL</a> (<a class="el" href="sys__fs_8c.html#ac897a1cc4c3feace952df07d7cc30a63">sys_pread64</a>)</td></tr>
@@ -195,77 +199,87 @@ Functions</h2></td></tr>
 <tr class="separator:aa3ba0fe8bba54d3f52d61a2e6d80b9e9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a64c7edcda7282a656fc766e467f00d75" id="r_a64c7edcda7282a656fc766e467f00d75"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a64c7edcda7282a656fc766e467f00d75">SYSCALL_DECL</a> (<a class="el" href="sys__fs_8c.html#ac1729b5f524e554c1ba82a19a6aeae05">sys_readlink</a>)</td></tr>
 <tr class="separator:a64c7edcda7282a656fc766e467f00d75"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab3272ac22c1a8156098faab13764d451" id="r_ab3272ac22c1a8156098faab13764d451"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ab3272ac22c1a8156098faab13764d451">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#aa882939f7e066b9a38d413c4c6d6e581">sys_getpid</a>)</td></tr>
+<tr class="memitem:ab3272ac22c1a8156098faab13764d451" id="r_ab3272ac22c1a8156098faab13764d451"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ab3272ac22c1a8156098faab13764d451">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a32e01352400874d2bdabcf36feef2b09">sys_getpid</a>)</td></tr>
 <tr class="separator:ab3272ac22c1a8156098faab13764d451"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acc871475b61fbd91884b3e3dc7f49026" id="r_acc871475b61fbd91884b3e3dc7f49026"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#acc871475b61fbd91884b3e3dc7f49026">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#af35689fb812a5e6f2ab800a93d822583">sys_gettid</a>)</td></tr>
+<tr class="memitem:acc871475b61fbd91884b3e3dc7f49026" id="r_acc871475b61fbd91884b3e3dc7f49026"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#acc871475b61fbd91884b3e3dc7f49026">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a37ff941d80b458409d2e042827e27bcd">sys_gettid</a>)</td></tr>
 <tr class="separator:acc871475b61fbd91884b3e3dc7f49026"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae54b65efd7c80a22c803dad73adbee98" id="r_ae54b65efd7c80a22c803dad73adbee98"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ae54b65efd7c80a22c803dad73adbee98">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a356a344759c51450fd80a1f96d790b6d">sys_getppid</a>)</td></tr>
+<tr class="memitem:ae54b65efd7c80a22c803dad73adbee98" id="r_ae54b65efd7c80a22c803dad73adbee98"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ae54b65efd7c80a22c803dad73adbee98">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a217a7f9bad50f1dd8164a202b7e5f2ea">sys_getppid</a>)</td></tr>
 <tr class="separator:ae54b65efd7c80a22c803dad73adbee98"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a15e964395462cb65205645bfd2cfa893" id="r_a15e964395462cb65205645bfd2cfa893"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a15e964395462cb65205645bfd2cfa893">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#abb73ea77ef1d8ed5f068ab9d52210cb6">sys_clone</a>)</td></tr>
+<tr class="memitem:af70b6afb43545aba5ed3381be378f991" id="r_af70b6afb43545aba5ed3381be378f991"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#af70b6afb43545aba5ed3381be378f991">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#aaec607640deace3d1dea5ab922120ae6">sys_setpgid</a>)</td></tr>
+<tr class="separator:af70b6afb43545aba5ed3381be378f991"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acf1fb023e008d03549dacd39bc33c92d" id="r_acf1fb023e008d03549dacd39bc33c92d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#acf1fb023e008d03549dacd39bc33c92d">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#ad830db5e8ec2dc2032c5d966bb785067">sys_getpgid</a>)</td></tr>
+<tr class="separator:acf1fb023e008d03549dacd39bc33c92d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae662120c6b65d6517abd6e03a2c08688" id="r_ae662120c6b65d6517abd6e03a2c08688"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ae662120c6b65d6517abd6e03a2c08688">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#ad1facb837a62ac718b38fc509e6c5786">sys_getpgrp</a>)</td></tr>
+<tr class="separator:ae662120c6b65d6517abd6e03a2c08688"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aac7af145651b7cb48642d99dfb83131b" id="r_aac7af145651b7cb48642d99dfb83131b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#aac7af145651b7cb48642d99dfb83131b">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a51bfedee2ddad63366051453fe3b104e">sys_setsid</a>)</td></tr>
+<tr class="separator:aac7af145651b7cb48642d99dfb83131b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0904dee3dd3d25c8d5ea89eec42787a2" id="r_a0904dee3dd3d25c8d5ea89eec42787a2"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a0904dee3dd3d25c8d5ea89eec42787a2">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a24f4f1d96b9831f4ad8444a36850b89e">sys_getsid</a>)</td></tr>
+<tr class="separator:a0904dee3dd3d25c8d5ea89eec42787a2"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a15e964395462cb65205645bfd2cfa893" id="r_a15e964395462cb65205645bfd2cfa893"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a15e964395462cb65205645bfd2cfa893">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#acbae89b6a5dc8dd359022e01be250846">sys_clone</a>)</td></tr>
 <tr class="separator:a15e964395462cb65205645bfd2cfa893"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac2120fdab1af668077f5703bb4bc52e7" id="r_ac2120fdab1af668077f5703bb4bc52e7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ac2120fdab1af668077f5703bb4bc52e7">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a94d8af8fc8ae857d5816d6ca7ab73bca">sys_fork</a>)</td></tr>
+<tr class="memitem:ac2120fdab1af668077f5703bb4bc52e7" id="r_ac2120fdab1af668077f5703bb4bc52e7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ac2120fdab1af668077f5703bb4bc52e7">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a1050a069212acb811e55de2720748580">sys_fork</a>)</td></tr>
 <tr class="separator:ac2120fdab1af668077f5703bb4bc52e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8be27b419152978c28e82971736e6c20" id="r_a8be27b419152978c28e82971736e6c20"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a8be27b419152978c28e82971736e6c20">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a827b355acd43667b34b4d1db5377be4d">sys_execve</a>)</td></tr>
+<tr class="memitem:a8be27b419152978c28e82971736e6c20" id="r_a8be27b419152978c28e82971736e6c20"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a8be27b419152978c28e82971736e6c20">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#aff57529deb872615714a892dfa6ab7bb">sys_execve</a>)</td></tr>
 <tr class="separator:a8be27b419152978c28e82971736e6c20"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad4c6477cebce22ed0d2c5a22829df64d" id="r_ad4c6477cebce22ed0d2c5a22829df64d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ad4c6477cebce22ed0d2c5a22829df64d">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#af0b72e7bd7c7689eb96c83b2ecad335f">sys_exit</a>)</td></tr>
+<tr class="memitem:ad4c6477cebce22ed0d2c5a22829df64d" id="r_ad4c6477cebce22ed0d2c5a22829df64d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ad4c6477cebce22ed0d2c5a22829df64d">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a090eb454e5e775be070239617ab682a6">sys_exit</a>)</td></tr>
 <tr class="separator:ad4c6477cebce22ed0d2c5a22829df64d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7e43781b15391c52938ea01d84a5f3b8" id="r_a7e43781b15391c52938ea01d84a5f3b8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a7e43781b15391c52938ea01d84a5f3b8">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a804304a7ce50ad8730e039286e05d7e2">sys_wait4</a>)</td></tr>
+<tr class="memitem:a7e43781b15391c52938ea01d84a5f3b8" id="r_a7e43781b15391c52938ea01d84a5f3b8"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a7e43781b15391c52938ea01d84a5f3b8">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#af13fb92f015012135dc7807a1c69d9ca">sys_wait4</a>)</td></tr>
 <tr class="separator:a7e43781b15391c52938ea01d84a5f3b8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab9be71d6aab46793360201bfff70086b" id="r_ab9be71d6aab46793360201bfff70086b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ab9be71d6aab46793360201bfff70086b">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#aa2f921041e469fa4a18d9a8ce5b1af1c">sys_uname</a>)</td></tr>
+<tr class="memitem:ab9be71d6aab46793360201bfff70086b" id="r_ab9be71d6aab46793360201bfff70086b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ab9be71d6aab46793360201bfff70086b">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#a7e7556be7245e3dba458ef274c95d24c">sys_uname</a>)</td></tr>
 <tr class="separator:ab9be71d6aab46793360201bfff70086b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a043d4c8180bbef380b2777cd97afc764" id="r_a043d4c8180bbef380b2777cd97afc764"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a043d4c8180bbef380b2777cd97afc764">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#acb177b13a00911c1f808c92d6c13d914">sys_getuid</a>)</td></tr>
+<tr class="memitem:a043d4c8180bbef380b2777cd97afc764" id="r_a043d4c8180bbef380b2777cd97afc764"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a043d4c8180bbef380b2777cd97afc764">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a2d5c345f5e0d618c996d2b210f421aad">sys_getuid</a>)</td></tr>
 <tr class="separator:a043d4c8180bbef380b2777cd97afc764"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad52a9a3895d4a3924ee90305d2f7569a" id="r_ad52a9a3895d4a3924ee90305d2f7569a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ad52a9a3895d4a3924ee90305d2f7569a">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a2a2682d7b1b12e8212be8c792c316371">sys_getgid</a>)</td></tr>
+<tr class="memitem:ad52a9a3895d4a3924ee90305d2f7569a" id="r_ad52a9a3895d4a3924ee90305d2f7569a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ad52a9a3895d4a3924ee90305d2f7569a">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#aead3ff005e90a401d8efc8160ea3e335">sys_getgid</a>)</td></tr>
 <tr class="separator:ad52a9a3895d4a3924ee90305d2f7569a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a12a65908b5cbd17161885adcad50012a" id="r_a12a65908b5cbd17161885adcad50012a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a12a65908b5cbd17161885adcad50012a">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a3600bf8790d7f9c1be26dc18999a237d">sys_geteuid</a>)</td></tr>
+<tr class="memitem:a12a65908b5cbd17161885adcad50012a" id="r_a12a65908b5cbd17161885adcad50012a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a12a65908b5cbd17161885adcad50012a">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a83b1cbbe9b1b011a79b4f8eab5c542b0">sys_geteuid</a>)</td></tr>
 <tr class="separator:a12a65908b5cbd17161885adcad50012a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aea6cf1955574c2c8e41a09d18f86ed25" id="r_aea6cf1955574c2c8e41a09d18f86ed25"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#aea6cf1955574c2c8e41a09d18f86ed25">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a096f9c169f93983403009f54d2795749">sys_getegid</a>)</td></tr>
+<tr class="memitem:aea6cf1955574c2c8e41a09d18f86ed25" id="r_aea6cf1955574c2c8e41a09d18f86ed25"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#aea6cf1955574c2c8e41a09d18f86ed25">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a502f83f828c0a4d4524ee415de9fc58a">sys_getegid</a>)</td></tr>
 <tr class="separator:aea6cf1955574c2c8e41a09d18f86ed25"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeb6cb582b03a5a22f902f847430c06e7" id="r_aeb6cb582b03a5a22f902f847430c06e7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#aeb6cb582b03a5a22f902f847430c06e7">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#af5622de49344cae03a88a645f4f56693">sys_set_tid_address</a>)</td></tr>
+<tr class="memitem:aeb6cb582b03a5a22f902f847430c06e7" id="r_aeb6cb582b03a5a22f902f847430c06e7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#aeb6cb582b03a5a22f902f847430c06e7">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a71e5a19b231bac98aeb2878dfb8b5a95">sys_set_tid_address</a>)</td></tr>
 <tr class="separator:aeb6cb582b03a5a22f902f847430c06e7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1c59d74833e1490208748ba3b908eb27" id="r_a1c59d74833e1490208748ba3b908eb27"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a1c59d74833e1490208748ba3b908eb27">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#a1645983f24eed2956accb6972898ebc9">sys_gettimeofday</a>)</td></tr>
+<tr class="memitem:a1c59d74833e1490208748ba3b908eb27" id="r_a1c59d74833e1490208748ba3b908eb27"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a1c59d74833e1490208748ba3b908eb27">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#aac2d76536decd546d4df1dc89aa69ba3">sys_gettimeofday</a>)</td></tr>
 <tr class="separator:a1c59d74833e1490208748ba3b908eb27"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac4e9e8facb0dc4940810707e429c2bc6" id="r_ac4e9e8facb0dc4940810707e429c2bc6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ac4e9e8facb0dc4940810707e429c2bc6">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#a12083668cc3022ede84483a1b6193c79">sys_futex</a>)</td></tr>
+<tr class="memitem:ac4e9e8facb0dc4940810707e429c2bc6" id="r_ac4e9e8facb0dc4940810707e429c2bc6"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ac4e9e8facb0dc4940810707e429c2bc6">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#a977b9239daf6dcc3ace0cdbea1429a32">sys_futex</a>)</td></tr>
 <tr class="separator:ac4e9e8facb0dc4940810707e429c2bc6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af086ea3804e09d04c57dc7884555f8a7" id="r_af086ea3804e09d04c57dc7884555f8a7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#af086ea3804e09d04c57dc7884555f8a7">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#a1365123dcbfffc7d2348f4a649e9c6a6">sys_clock_gettime</a>)</td></tr>
+<tr class="memitem:af086ea3804e09d04c57dc7884555f8a7" id="r_af086ea3804e09d04c57dc7884555f8a7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#af086ea3804e09d04c57dc7884555f8a7">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#a6fe52c03f06284fb3b953c1eb2ea6bf9">sys_clock_gettime</a>)</td></tr>
 <tr class="separator:af086ea3804e09d04c57dc7884555f8a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a68a3d2b39516d07a28ae06daaabae940" id="r_a68a3d2b39516d07a28ae06daaabae940"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a68a3d2b39516d07a28ae06daaabae940">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#aea67d7e16c735675c01b94b37f573e35">sys_sched_yield</a>)</td></tr>
+<tr class="memitem:a68a3d2b39516d07a28ae06daaabae940" id="r_a68a3d2b39516d07a28ae06daaabae940"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a68a3d2b39516d07a28ae06daaabae940">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#a5e3471c1de95c74948860ce6cac4d5ea">sys_sched_yield</a>)</td></tr>
 <tr class="separator:a68a3d2b39516d07a28ae06daaabae940"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a507a88edcd1310a4cd17507e34b67236" id="r_a507a88edcd1310a4cd17507e34b67236"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a507a88edcd1310a4cd17507e34b67236">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#a3bac77b7646ebaaf4080623640a94e89">sys_sched_getaffinity</a>)</td></tr>
+<tr class="memitem:a507a88edcd1310a4cd17507e34b67236" id="r_a507a88edcd1310a4cd17507e34b67236"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a507a88edcd1310a4cd17507e34b67236">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#a8494b7dd483f2d7d441a8f99eaf6b6c7">sys_sched_getaffinity</a>)</td></tr>
 <tr class="separator:a507a88edcd1310a4cd17507e34b67236"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3c138874b8c4bd8db7ddbf680f0e213c" id="r_a3c138874b8c4bd8db7ddbf680f0e213c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a3c138874b8c4bd8db7ddbf680f0e213c">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#a547ba45d48137f35de99e2cca00216a8">sys_getrlimit</a>)</td></tr>
+<tr class="memitem:a3c138874b8c4bd8db7ddbf680f0e213c" id="r_a3c138874b8c4bd8db7ddbf680f0e213c"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a3c138874b8c4bd8db7ddbf680f0e213c">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#af4b9bcce07756bdc9619d020cfb263d7">sys_getrlimit</a>)</td></tr>
 <tr class="separator:a3c138874b8c4bd8db7ddbf680f0e213c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a45056d1cee06c4126509c927c6bbc8ef" id="r_a45056d1cee06c4126509c927c6bbc8ef"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a45056d1cee06c4126509c927c6bbc8ef">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#a3d3f729d707cb26c19173e81773e7ddc">sys_prlimit64</a>)</td></tr>
+<tr class="memitem:a45056d1cee06c4126509c927c6bbc8ef" id="r_a45056d1cee06c4126509c927c6bbc8ef"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a45056d1cee06c4126509c927c6bbc8ef">SYSCALL_DECL</a> (<a class="el" href="sys__misc_8c.html#a6503ce6e97dd5d462b905347cd4fcae0">sys_prlimit64</a>)</td></tr>
 <tr class="separator:a45056d1cee06c4126509c927c6bbc8ef"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a629a6367dafd29dc4ec3106aaf4c323c" id="r_a629a6367dafd29dc4ec3106aaf4c323c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a629a6367dafd29dc4ec3106aaf4c323c">sys_futex_wake_address</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> uaddr, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> count)</td></tr>
+<tr class="memitem:a629a6367dafd29dc4ec3106aaf4c323c" id="r_a629a6367dafd29dc4ec3106aaf4c323c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a629a6367dafd29dc4ec3106aaf4c323c">sys_futex_wake_address</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">uaddr</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="ls_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>)</td></tr>
 <tr class="separator:a629a6367dafd29dc4ec3106aaf4c323c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6c09e4dee5cd1e026069f56ef52da16e" id="r_a6c09e4dee5cd1e026069f56ef52da16e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a6c09e4dee5cd1e026069f56ef52da16e">sys_futex_cancel_waiter</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> tid)</td></tr>
+<tr class="memitem:a6c09e4dee5cd1e026069f56ef52da16e" id="r_a6c09e4dee5cd1e026069f56ef52da16e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a6c09e4dee5cd1e026069f56ef52da16e">sys_futex_cancel_waiter</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">tid</a>)</td></tr>
 <tr class="separator:a6c09e4dee5cd1e026069f56ef52da16e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6e49f572bfebf532c9fc68d20fcdb648" id="r_a6e49f572bfebf532c9fc68d20fcdb648"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a6e49f572bfebf532c9fc68d20fcdb648">SYSCALL_DECL</a> (<a class="el" href="signal_8c.html#a629480847a7353fe30161c30a58c3cb2">sys_rt_sigaction</a>)</td></tr>
+<tr class="memitem:a6e49f572bfebf532c9fc68d20fcdb648" id="r_a6e49f572bfebf532c9fc68d20fcdb648"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a6e49f572bfebf532c9fc68d20fcdb648">SYSCALL_DECL</a> (<a class="el" href="signal_8c.html#afeb5b9ea444f165ed0ae85612782cf30">sys_rt_sigaction</a>)</td></tr>
 <tr class="separator:a6e49f572bfebf532c9fc68d20fcdb648"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5a9908c5be0997cb6ddca0b161d1ed5f" id="r_a5a9908c5be0997cb6ddca0b161d1ed5f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a5a9908c5be0997cb6ddca0b161d1ed5f">SYSCALL_DECL</a> (<a class="el" href="signal_8c.html#a4d5a6d868001aafb8916dffaed836aaa">sys_rt_sigprocmask</a>)</td></tr>
+<tr class="memitem:a5a9908c5be0997cb6ddca0b161d1ed5f" id="r_a5a9908c5be0997cb6ddca0b161d1ed5f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a5a9908c5be0997cb6ddca0b161d1ed5f">SYSCALL_DECL</a> (<a class="el" href="signal_8c.html#a26bbdd2f368acfdd0dd38b8ae5e4f405">sys_rt_sigprocmask</a>)</td></tr>
 <tr class="separator:a5a9908c5be0997cb6ddca0b161d1ed5f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a15b43dbd1e86dd13cbd76dbd115a3ce7" id="r_a15b43dbd1e86dd13cbd76dbd115a3ce7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a15b43dbd1e86dd13cbd76dbd115a3ce7">SYSCALL_DECL</a> (<a class="el" href="signal_8c.html#a372a073fc367e2608f716c50176d628c">sys_rt_sigreturn</a>)</td></tr>
+<tr class="memitem:a15b43dbd1e86dd13cbd76dbd115a3ce7" id="r_a15b43dbd1e86dd13cbd76dbd115a3ce7"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a15b43dbd1e86dd13cbd76dbd115a3ce7">SYSCALL_DECL</a> (<a class="el" href="signal_8c.html#a007047ae9d2d0e7675c22b7764654198">sys_rt_sigreturn</a>)</td></tr>
 <tr class="separator:a15b43dbd1e86dd13cbd76dbd115a3ce7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adc843b6601e2d426bce6c13c816c913f" id="r_adc843b6601e2d426bce6c13c816c913f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#adc843b6601e2d426bce6c13c816c913f">SYSCALL_DECL</a> (<a class="el" href="signal_8c.html#ad059f88517ba4d1877ba3d98fd78919e">sys_sigaltstack</a>)</td></tr>
+<tr class="memitem:adc843b6601e2d426bce6c13c816c913f" id="r_adc843b6601e2d426bce6c13c816c913f"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#adc843b6601e2d426bce6c13c816c913f">SYSCALL_DECL</a> (<a class="el" href="signal_8c.html#a6429b3a3d40bca069b8a0f0137cee253">sys_sigaltstack</a>)</td></tr>
 <tr class="separator:adc843b6601e2d426bce6c13c816c913f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ace21a79e61407ff9f90554ead7105afb" id="r_ace21a79e61407ff9f90554ead7105afb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ace21a79e61407ff9f90554ead7105afb">SYSCALL_DECL</a> (<a class="el" href="signal_8c.html#ab603823f7de6c07aa5558dbcfe5558aa">sys_kill</a>)</td></tr>
+<tr class="memitem:ace21a79e61407ff9f90554ead7105afb" id="r_ace21a79e61407ff9f90554ead7105afb"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#ace21a79e61407ff9f90554ead7105afb">SYSCALL_DECL</a> (<a class="el" href="signal_8c.html#a2b1fff3da4a8f4995959a08568516566">sys_kill</a>)</td></tr>
 <tr class="separator:ace21a79e61407ff9f90554ead7105afb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7f2af364c2a1c4ef97ff56a16728b56d" id="r_a7f2af364c2a1c4ef97ff56a16728b56d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a7f2af364c2a1c4ef97ff56a16728b56d">SYSCALL_DECL</a> (<a class="el" href="signal_8c.html#a76b1fde36f3f9d96f102483de8a8050d">sys_tkill</a>)</td></tr>
+<tr class="memitem:a7f2af364c2a1c4ef97ff56a16728b56d" id="r_a7f2af364c2a1c4ef97ff56a16728b56d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a7f2af364c2a1c4ef97ff56a16728b56d">SYSCALL_DECL</a> (<a class="el" href="signal_8c.html#a09fcf106cfcfa439848f6966a4cafb98">sys_tkill</a>)</td></tr>
 <tr class="separator:a7f2af364c2a1c4ef97ff56a16728b56d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af92d08b5c8126474c23985446b548f1d" id="r_af92d08b5c8126474c23985446b548f1d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#af92d08b5c8126474c23985446b548f1d">SYSCALL_DECL</a> (<a class="el" href="signal_8c.html#a56fe11d2c32798c7aa960d92d62999a7">sys_tgkill</a>)</td></tr>
+<tr class="memitem:af92d08b5c8126474c23985446b548f1d" id="r_af92d08b5c8126474c23985446b548f1d"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#af92d08b5c8126474c23985446b548f1d">SYSCALL_DECL</a> (<a class="el" href="signal_8c.html#acd65a626181405f82962eee22994ecf4">sys_tgkill</a>)</td></tr>
 <tr class="separator:af92d08b5c8126474c23985446b548f1d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a02633417da2b2c7d8c38d50cfedc205a" id="r_a02633417da2b2c7d8c38d50cfedc205a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a02633417da2b2c7d8c38d50cfedc205a">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#ad6acc981d690211ae470bf4a31a66a2c">sys_arch_prctl</a>)</td></tr>
+<tr class="memitem:a02633417da2b2c7d8c38d50cfedc205a" id="r_a02633417da2b2c7d8c38d50cfedc205a"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a02633417da2b2c7d8c38d50cfedc205a">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a37d3d706252b0b830da2b891b0e2f903">sys_arch_prctl</a>)</td></tr>
 <tr class="separator:a02633417da2b2c7d8c38d50cfedc205a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a7ca573922679d91624fab211ae9a0c46" id="r_a7ca573922679d91624fab211ae9a0c46"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a7ca573922679d91624fab211ae9a0c46">SYSCALL_DECL</a> (<a class="el" href="sys__fs_8c.html#a1361807f14bd5e1589c54913d1a5cda5">sys_pipe</a>)</td></tr>
 <tr class="separator:a7ca573922679d91624fab211ae9a0c46"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a979698644f5b27dd4aaec7a50be786b3" id="r_a979698644f5b27dd4aaec7a50be786b3"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a979698644f5b27dd4aaec7a50be786b3">SYSCALL_DECL</a> (<a class="el" href="sys__fs_8c.html#a934218d9a754bf91e6e04a9224aaf79f">sys_pipe2</a>)</td></tr>
 <tr class="separator:a979698644f5b27dd4aaec7a50be786b3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a82aa6d23c90febea7b49f466dc04b96b" id="r_a82aa6d23c90febea7b49f466dc04b96b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a82aa6d23c90febea7b49f466dc04b96b">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#afee2a1f1efdfdcf0b0d4490e832c19d8">sys_exit_group</a>)</td></tr>
+<tr class="memitem:a82aa6d23c90febea7b49f466dc04b96b" id="r_a82aa6d23c90febea7b49f466dc04b96b"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a82aa6d23c90febea7b49f466dc04b96b">SYSCALL_DECL</a> (<a class="el" href="sys__proc_8c.html#a3a960f502b95bbd9930948635f492e79">sys_exit_group</a>)</td></tr>
 <tr class="separator:a82aa6d23c90febea7b49f466dc04b96b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaac3b4ca3e75790f0700aaa0b9525502" id="r_aaac3b4ca3e75790f0700aaa0b9525502"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#aaac3b4ca3e75790f0700aaa0b9525502">SYSCALL_DECL</a> (<a class="el" href="sys__fb_8c.html#ad89da097fd0c24449ca1c1286b2184f1">sys_alcor_fb_info</a>)</td></tr>
+<tr class="memitem:aaac3b4ca3e75790f0700aaa0b9525502" id="r_aaac3b4ca3e75790f0700aaa0b9525502"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#aaac3b4ca3e75790f0700aaa0b9525502">SYSCALL_DECL</a> (<a class="el" href="sys__fb_8c.html#a20ffaf8166283d78bd26c93f6c1c638b">sys_alcor_fb_info</a>)</td></tr>
 <tr class="separator:aaac3b4ca3e75790f0700aaa0b9525502"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7d5d268da1fb480ba08710d2c5e4b0ab" id="r_a7d5d268da1fb480ba08710d2c5e4b0ab"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a7d5d268da1fb480ba08710d2c5e4b0ab">SYSCALL_DECL</a> (<a class="el" href="sys__fb_8c.html#a41553db98c294d92155a064cf8b6d4b9">sys_alcor_fb_mmap</a>)</td></tr>
+<tr class="memitem:a7d5d268da1fb480ba08710d2c5e4b0ab" id="r_a7d5d268da1fb480ba08710d2c5e4b0ab"><td class="memItemLeft" align="right" valign="top">&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="include_2alcor2_2sys_2internal_8h.html#a7d5d268da1fb480ba08710d2c5e4b0ab">SYSCALL_DECL</a> (<a class="el" href="sys__fb_8c.html#add30e30e324227b89d874b862fd095cc">sys_alcor_fb_mmap</a>)</td></tr>
 <tr class="separator:a7d5d268da1fb480ba08710d2c5e4b0ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -279,7 +293,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define SYSCALL_DECL</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> SYSCALL_DECL</td>
           <td>(</td>
           <td class="paramtype">&#160;</td>
           <td class="paramname">name</td><td>)</td>
@@ -298,7 +312,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">typedef <a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>(* syscall_fn_t) (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="types_8h.html#a60161a130eae0ecc7257b79ac7418c41">kern_err_t</a>(* syscall_fn_t) (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -313,7 +327,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void sys_futex_cancel_waiter </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> sys_futex_cancel_waiter </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
           <td class="paramname"><em>tid</em></td><td>)</td>
@@ -324,7 +338,7 @@ Functions</h2></td></tr>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="include_2alcor2_2sys_2internal_8h_a6c09e4dee5cd1e026069f56ef52da16e_icgraph.svg" width="100%" height="438"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="include_2alcor2_2sys_2internal_8h_a6c09e4dee5cd1e026069f56ef52da16e_icgraph.svg" width="100%" height="477"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -336,7 +350,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void sys_futex_wake_address </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> sys_futex_wake_address </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
           <td class="paramname"><em>uaddr</em>, </td>
@@ -357,18 +371,18 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="include_2alcor2_2sys_2internal_8h_a629a6367dafd29dc4ec3106aaf4c323c_cgraph.svg" width="100%" height="401"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="include_2alcor2_2sys_2internal_8h_a629a6367dafd29dc4ec3106aaf4c323c_cgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="include_2alcor2_2sys_2internal_8h_a629a6367dafd29dc4ec3106aaf4c323c_icgraph.svg" width="100%" height="438"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="include_2alcor2_2sys_2internal_8h_a629a6367dafd29dc4ec3106aaf4c323c_icgraph.svg" width="100%" height="477"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
 <a id="af45539b6a1cbe1743643351da9b1ddea" name="af45539b6a1cbe1743643351da9b1ddea"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af45539b6a1cbe1743643351da9b1ddea">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[1/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af45539b6a1cbe1743643351da9b1ddea">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[1/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -386,7 +400,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="aaac3b4ca3e75790f0700aaa0b9525502" name="aaac3b4ca3e75790f0700aaa0b9525502"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaac3b4ca3e75790f0700aaa0b9525502">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[2/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aaac3b4ca3e75790f0700aaa0b9525502">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[2/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -394,7 +408,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__fb_8c.html#ad89da097fd0c24449ca1c1286b2184f1">sys_alcor_fb_info</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__fb_8c.html#a20ffaf8166283d78bd26c93f6c1c638b">sys_alcor_fb_info</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -404,7 +418,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a7d5d268da1fb480ba08710d2c5e4b0ab" name="a7d5d268da1fb480ba08710d2c5e4b0ab"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7d5d268da1fb480ba08710d2c5e4b0ab">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[3/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7d5d268da1fb480ba08710d2c5e4b0ab">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[3/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -412,7 +426,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__fb_8c.html#a41553db98c294d92155a064cf8b6d4b9">sys_alcor_fb_mmap</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__fb_8c.html#add30e30e324227b89d874b862fd095cc">sys_alcor_fb_mmap</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -422,7 +436,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a02633417da2b2c7d8c38d50cfedc205a" name="a02633417da2b2c7d8c38d50cfedc205a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a02633417da2b2c7d8c38d50cfedc205a">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[4/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a02633417da2b2c7d8c38d50cfedc205a">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[4/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -430,7 +444,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#ad6acc981d690211ae470bf4a31a66a2c">sys_arch_prctl</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a37d3d706252b0b830da2b891b0e2f903">sys_arch_prctl</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -440,7 +454,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a02ab72566ca72f0166b2a80a0e5fbf03" name="a02ab72566ca72f0166b2a80a0e5fbf03"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a02ab72566ca72f0166b2a80a0e5fbf03">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[5/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a02ab72566ca72f0166b2a80a0e5fbf03">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[5/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -448,7 +462,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__mm_8c.html#acc8203bee043d8868e52505da29de6c0">sys_brk</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__mm_8c.html#ac927dc84ca70eb1a401ce7e7e1e06b4e">sys_brk</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -458,7 +472,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a91a94920513bb2fdc94c64dc176339a5" name="a91a94920513bb2fdc94c64dc176339a5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a91a94920513bb2fdc94c64dc176339a5">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[6/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a91a94920513bb2fdc94c64dc176339a5">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[6/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -476,7 +490,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="af086ea3804e09d04c57dc7884555f8a7" name="af086ea3804e09d04c57dc7884555f8a7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af086ea3804e09d04c57dc7884555f8a7">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[7/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af086ea3804e09d04c57dc7884555f8a7">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[7/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -484,7 +498,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__misc_8c.html#a1365123dcbfffc7d2348f4a649e9c6a6">sys_clock_gettime</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__misc_8c.html#a6fe52c03f06284fb3b953c1eb2ea6bf9">sys_clock_gettime</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -494,7 +508,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a15e964395462cb65205645bfd2cfa893" name="a15e964395462cb65205645bfd2cfa893"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a15e964395462cb65205645bfd2cfa893">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[8/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a15e964395462cb65205645bfd2cfa893">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[8/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -502,7 +516,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#abb73ea77ef1d8ed5f068ab9d52210cb6">sys_clone</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#acbae89b6a5dc8dd359022e01be250846">sys_clone</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -512,7 +526,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="aced80e837567b353e15cabe2720c0be9" name="aced80e837567b353e15cabe2720c0be9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aced80e837567b353e15cabe2720c0be9">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[9/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aced80e837567b353e15cabe2720c0be9">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[9/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -530,7 +544,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="ab15c9c1800151864f236b2cf8febcb5a" name="ab15c9c1800151864f236b2cf8febcb5a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab15c9c1800151864f236b2cf8febcb5a">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[10/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab15c9c1800151864f236b2cf8febcb5a">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[10/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -548,7 +562,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="abd459bf55ae9c113ff3e0b81d16fec15" name="abd459bf55ae9c113ff3e0b81d16fec15"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abd459bf55ae9c113ff3e0b81d16fec15">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[11/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#abd459bf55ae9c113ff3e0b81d16fec15">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[11/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -566,7 +580,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a46fece6da7bf468ded0bf1d77a503802" name="a46fece6da7bf468ded0bf1d77a503802"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a46fece6da7bf468ded0bf1d77a503802">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[12/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a46fece6da7bf468ded0bf1d77a503802">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[12/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -584,7 +598,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a8be27b419152978c28e82971736e6c20" name="a8be27b419152978c28e82971736e6c20"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8be27b419152978c28e82971736e6c20">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[13/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a8be27b419152978c28e82971736e6c20">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[13/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -592,7 +606,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a827b355acd43667b34b4d1db5377be4d">sys_execve</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#aff57529deb872615714a892dfa6ab7bb">sys_execve</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -602,7 +616,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="ad4c6477cebce22ed0d2c5a22829df64d" name="ad4c6477cebce22ed0d2c5a22829df64d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad4c6477cebce22ed0d2c5a22829df64d">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[14/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad4c6477cebce22ed0d2c5a22829df64d">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[14/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -610,7 +624,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#af0b72e7bd7c7689eb96c83b2ecad335f">sys_exit</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a090eb454e5e775be070239617ab682a6">sys_exit</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -620,7 +634,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a82aa6d23c90febea7b49f466dc04b96b" name="a82aa6d23c90febea7b49f466dc04b96b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a82aa6d23c90febea7b49f466dc04b96b">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[15/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a82aa6d23c90febea7b49f466dc04b96b">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[15/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -628,7 +642,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#afee2a1f1efdfdcf0b0d4490e832c19d8">sys_exit_group</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a3a960f502b95bbd9930948635f492e79">sys_exit_group</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -638,7 +652,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a11a4780044f5f880aeefad353495869f" name="a11a4780044f5f880aeefad353495869f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a11a4780044f5f880aeefad353495869f">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[16/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a11a4780044f5f880aeefad353495869f">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[16/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -656,7 +670,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="ae8c662a0156e670c8bbd9df595d33794" name="ae8c662a0156e670c8bbd9df595d33794"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae8c662a0156e670c8bbd9df595d33794">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[17/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae8c662a0156e670c8bbd9df595d33794">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[17/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -674,7 +688,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="ac2120fdab1af668077f5703bb4bc52e7" name="ac2120fdab1af668077f5703bb4bc52e7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac2120fdab1af668077f5703bb4bc52e7">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[18/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ac2120fdab1af668077f5703bb4bc52e7">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[18/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -682,7 +696,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a94d8af8fc8ae857d5816d6ca7ab73bca">sys_fork</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a1050a069212acb811e55de2720748580">sys_fork</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -692,7 +706,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a7a6d4d545e45ede30abae53353160e9e" name="a7a6d4d545e45ede30abae53353160e9e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7a6d4d545e45ede30abae53353160e9e">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[19/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7a6d4d545e45ede30abae53353160e9e">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[19/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -709,8 +723,26 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
+<a id="a9a024a535254f3f36f53a57692ea5f24" name="a9a024a535254f3f36f53a57692ea5f24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9a024a535254f3f36f53a57692ea5f24">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[20/80]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SYSCALL_DECL </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="sys__fs_8c.html#aafe6d9970c768185b92db2e13b268f9e">sys_fsync</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
 <a id="a631ae0b010b7c5e7f2e989ce53364522" name="a631ae0b010b7c5e7f2e989ce53364522"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a631ae0b010b7c5e7f2e989ce53364522">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[20/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a631ae0b010b7c5e7f2e989ce53364522">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[21/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -728,7 +760,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="ac4e9e8facb0dc4940810707e429c2bc6" name="ac4e9e8facb0dc4940810707e429c2bc6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac4e9e8facb0dc4940810707e429c2bc6">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[21/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ac4e9e8facb0dc4940810707e429c2bc6">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[22/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -736,7 +768,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__misc_8c.html#a12083668cc3022ede84483a1b6193c79">sys_futex</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__misc_8c.html#a977b9239daf6dcc3ace0cdbea1429a32">sys_futex</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -746,7 +778,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a2914eb7bb442a719e34f201b99952a19" name="a2914eb7bb442a719e34f201b99952a19"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2914eb7bb442a719e34f201b99952a19">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[22/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a2914eb7bb442a719e34f201b99952a19">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[23/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -764,7 +796,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a308da76900447caab4583b75ee301093" name="a308da76900447caab4583b75ee301093"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a308da76900447caab4583b75ee301093">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[23/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a308da76900447caab4583b75ee301093">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[24/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -782,7 +814,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a2c30686c3cb7b6360ce4d6c42877af3f" name="a2c30686c3cb7b6360ce4d6c42877af3f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2c30686c3cb7b6360ce4d6c42877af3f">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[24/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c30686c3cb7b6360ce4d6c42877af3f">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[25/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -800,7 +832,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="aea6cf1955574c2c8e41a09d18f86ed25" name="aea6cf1955574c2c8e41a09d18f86ed25"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aea6cf1955574c2c8e41a09d18f86ed25">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[25/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aea6cf1955574c2c8e41a09d18f86ed25">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[26/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -808,7 +840,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a096f9c169f93983403009f54d2795749">sys_getegid</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a502f83f828c0a4d4524ee415de9fc58a">sys_getegid</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -818,7 +850,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a12a65908b5cbd17161885adcad50012a" name="a12a65908b5cbd17161885adcad50012a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a12a65908b5cbd17161885adcad50012a">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[26/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a12a65908b5cbd17161885adcad50012a">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[27/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -826,7 +858,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a3600bf8790d7f9c1be26dc18999a237d">sys_geteuid</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a83b1cbbe9b1b011a79b4f8eab5c542b0">sys_geteuid</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -836,7 +868,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="ad52a9a3895d4a3924ee90305d2f7569a" name="ad52a9a3895d4a3924ee90305d2f7569a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad52a9a3895d4a3924ee90305d2f7569a">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[27/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ad52a9a3895d4a3924ee90305d2f7569a">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[28/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -844,7 +876,43 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a2a2682d7b1b12e8212be8c792c316371">sys_getgid</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#aead3ff005e90a401d8efc8160ea3e335">sys_getgid</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="acf1fb023e008d03549dacd39bc33c92d" name="acf1fb023e008d03549dacd39bc33c92d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acf1fb023e008d03549dacd39bc33c92d">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[29/80]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SYSCALL_DECL </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#ad830db5e8ec2dc2032c5d966bb785067">sys_getpgid</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ae662120c6b65d6517abd6e03a2c08688" name="ae662120c6b65d6517abd6e03a2c08688"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ae662120c6b65d6517abd6e03a2c08688">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[30/80]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SYSCALL_DECL </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#ad1facb837a62ac718b38fc509e6c5786">sys_getpgrp</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -854,7 +922,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="ab3272ac22c1a8156098faab13764d451" name="ab3272ac22c1a8156098faab13764d451"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab3272ac22c1a8156098faab13764d451">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[28/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab3272ac22c1a8156098faab13764d451">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[31/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -862,7 +930,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#aa882939f7e066b9a38d413c4c6d6e581">sys_getpid</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a32e01352400874d2bdabcf36feef2b09">sys_getpid</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -872,7 +940,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="ae54b65efd7c80a22c803dad73adbee98" name="ae54b65efd7c80a22c803dad73adbee98"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae54b65efd7c80a22c803dad73adbee98">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[29/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae54b65efd7c80a22c803dad73adbee98">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[32/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -880,7 +948,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a356a344759c51450fd80a1f96d790b6d">sys_getppid</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a217a7f9bad50f1dd8164a202b7e5f2ea">sys_getppid</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -890,7 +958,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a3c138874b8c4bd8db7ddbf680f0e213c" name="a3c138874b8c4bd8db7ddbf680f0e213c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3c138874b8c4bd8db7ddbf680f0e213c">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[30/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a3c138874b8c4bd8db7ddbf680f0e213c">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[33/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -898,7 +966,25 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__misc_8c.html#a547ba45d48137f35de99e2cca00216a8">sys_getrlimit</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__misc_8c.html#af4b9bcce07756bdc9619d020cfb263d7">sys_getrlimit</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0904dee3dd3d25c8d5ea89eec42787a2" name="a0904dee3dd3d25c8d5ea89eec42787a2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0904dee3dd3d25c8d5ea89eec42787a2">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[34/80]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SYSCALL_DECL </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a24f4f1d96b9831f4ad8444a36850b89e">sys_getsid</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -908,7 +994,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="acc871475b61fbd91884b3e3dc7f49026" name="acc871475b61fbd91884b3e3dc7f49026"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acc871475b61fbd91884b3e3dc7f49026">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[31/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acc871475b61fbd91884b3e3dc7f49026">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[35/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -916,7 +1002,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#af35689fb812a5e6f2ab800a93d822583">sys_gettid</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a37ff941d80b458409d2e042827e27bcd">sys_gettid</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -926,7 +1012,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a1c59d74833e1490208748ba3b908eb27" name="a1c59d74833e1490208748ba3b908eb27"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1c59d74833e1490208748ba3b908eb27">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[32/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a1c59d74833e1490208748ba3b908eb27">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[36/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -934,7 +1020,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__misc_8c.html#a1645983f24eed2956accb6972898ebc9">sys_gettimeofday</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__misc_8c.html#aac2d76536decd546d4df1dc89aa69ba3">sys_gettimeofday</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -944,7 +1030,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a043d4c8180bbef380b2777cd97afc764" name="a043d4c8180bbef380b2777cd97afc764"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a043d4c8180bbef380b2777cd97afc764">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[33/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a043d4c8180bbef380b2777cd97afc764">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[37/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -952,7 +1038,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#acb177b13a00911c1f808c92d6c13d914">sys_getuid</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a2d5c345f5e0d618c996d2b210f421aad">sys_getuid</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -962,7 +1048,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="aa0f96426aec659b8d8d1cfdac675644e" name="aa0f96426aec659b8d8d1cfdac675644e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa0f96426aec659b8d8d1cfdac675644e">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[34/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa0f96426aec659b8d8d1cfdac675644e">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[38/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -970,7 +1056,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__io_8c.html#a6a5e5a5ee5e647ddb4116735cc0f16b6">sys_ioctl</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__io_8c.html#aa768d2c16d778e1d738a71e1ad739b64">sys_ioctl</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -980,7 +1066,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="ace21a79e61407ff9f90554ead7105afb" name="ace21a79e61407ff9f90554ead7105afb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ace21a79e61407ff9f90554ead7105afb">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[35/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ace21a79e61407ff9f90554ead7105afb">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[39/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -988,7 +1074,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="signal_8c.html#ab603823f7de6c07aa5558dbcfe5558aa">sys_kill</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="signal_8c.html#a2b1fff3da4a8f4995959a08568516566">sys_kill</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -998,7 +1084,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a1e2e6dddbeafb52c3f3bca09ae9891e3" name="a1e2e6dddbeafb52c3f3bca09ae9891e3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1e2e6dddbeafb52c3f3bca09ae9891e3">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[36/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e2e6dddbeafb52c3f3bca09ae9891e3">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[40/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1006,7 +1092,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__io_8c.html#ada1f7c45065087a202187a787dd84cd4">sys_lseek</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__io_8c.html#aaf68f4d2a933da3b0ad089c1be4ccd65">sys_lseek</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1016,7 +1102,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a0312e53dcdea8eb01ac262aaa93b2a9e" name="a0312e53dcdea8eb01ac262aaa93b2a9e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0312e53dcdea8eb01ac262aaa93b2a9e">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[37/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a0312e53dcdea8eb01ac262aaa93b2a9e">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[41/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1034,7 +1120,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="aabd001fecaba32fad4346eb732563060" name="aabd001fecaba32fad4346eb732563060"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aabd001fecaba32fad4346eb732563060">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[38/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aabd001fecaba32fad4346eb732563060">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[42/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1052,7 +1138,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="acaf7c57775cc72c2a3810651c45f2a60" name="acaf7c57775cc72c2a3810651c45f2a60"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#acaf7c57775cc72c2a3810651c45f2a60">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[39/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#acaf7c57775cc72c2a3810651c45f2a60">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[43/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1070,7 +1156,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="add114ce43c53916e5bc70aa803cc86a9" name="add114ce43c53916e5bc70aa803cc86a9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#add114ce43c53916e5bc70aa803cc86a9">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[40/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#add114ce43c53916e5bc70aa803cc86a9">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[44/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1078,7 +1164,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__mm_8c.html#a4f2de5317a7c9ae2d00c06fb97664e30">sys_mprotect</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__mm_8c.html#a1ae9787435c880b3ee1beb558a0879a8">sys_mprotect</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1088,7 +1174,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a375082d332e2eba28e18fd81ad37392c" name="a375082d332e2eba28e18fd81ad37392c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a375082d332e2eba28e18fd81ad37392c">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[41/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a375082d332e2eba28e18fd81ad37392c">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[45/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1096,7 +1182,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__mm_8c.html#a02c0e569b4291ae0b76ce7e51f2afd9f">sys_munmap</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__mm_8c.html#a9662d1dc1a148541280d5799b9a36a59">sys_munmap</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1106,7 +1192,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="af9bde62dd0186f394a54692b85a723b4" name="af9bde62dd0186f394a54692b85a723b4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af9bde62dd0186f394a54692b85a723b4">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[42/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af9bde62dd0186f394a54692b85a723b4">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[46/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1114,7 +1200,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__io_8c.html#a0ffe6bb6499c3d1943debea0f7ee78a7">sys_nanosleep</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__io_8c.html#a6bf00aba4d72f8897ce7d0fbc2621da9">sys_nanosleep</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1124,7 +1210,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a6b8878f657cbecfe0b89a4dd2d4e3a54" name="a6b8878f657cbecfe0b89a4dd2d4e3a54"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6b8878f657cbecfe0b89a4dd2d4e3a54">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[43/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6b8878f657cbecfe0b89a4dd2d4e3a54">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[47/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1142,7 +1228,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="ab0cb9df4c588442025ce695505c68a76" name="ab0cb9df4c588442025ce695505c68a76"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab0cb9df4c588442025ce695505c68a76">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[44/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab0cb9df4c588442025ce695505c68a76">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[48/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1160,7 +1246,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="aa3ba0fe8bba54d3f52d61a2e6d80b9e9" name="aa3ba0fe8bba54d3f52d61a2e6d80b9e9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa3ba0fe8bba54d3f52d61a2e6d80b9e9">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[45/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aa3ba0fe8bba54d3f52d61a2e6d80b9e9">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[49/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1178,7 +1264,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a7ca573922679d91624fab211ae9a0c46" name="a7ca573922679d91624fab211ae9a0c46"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7ca573922679d91624fab211ae9a0c46">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[46/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7ca573922679d91624fab211ae9a0c46">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[50/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1196,7 +1282,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a979698644f5b27dd4aaec7a50be786b3" name="a979698644f5b27dd4aaec7a50be786b3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a979698644f5b27dd4aaec7a50be786b3">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[47/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a979698644f5b27dd4aaec7a50be786b3">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[51/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1214,7 +1300,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a7acf205241d62a76bccbff7e2494e4b6" name="a7acf205241d62a76bccbff7e2494e4b6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7acf205241d62a76bccbff7e2494e4b6">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[48/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7acf205241d62a76bccbff7e2494e4b6">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[52/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1222,7 +1308,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__io_8c.html#a9f8fa2af9558b271aa627430deaf804a">sys_poll</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__io_8c.html#a317de752ab6b3f4fd07dd4a017d28a91">sys_poll</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1232,7 +1318,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="aae67b42850ad564f147dcbd8e856308a" name="aae67b42850ad564f147dcbd8e856308a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aae67b42850ad564f147dcbd8e856308a">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[49/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aae67b42850ad564f147dcbd8e856308a">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[53/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1250,7 +1336,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a45056d1cee06c4126509c927c6bbc8ef" name="a45056d1cee06c4126509c927c6bbc8ef"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a45056d1cee06c4126509c927c6bbc8ef">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[50/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a45056d1cee06c4126509c927c6bbc8ef">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[54/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1258,7 +1344,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__misc_8c.html#a3d3f729d707cb26c19173e81773e7ddc">sys_prlimit64</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__misc_8c.html#a6503ce6e97dd5d462b905347cd4fcae0">sys_prlimit64</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1268,7 +1354,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a4e0961dec4ab098471c2aa219443c341" name="a4e0961dec4ab098471c2aa219443c341"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4e0961dec4ab098471c2aa219443c341">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[51/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a4e0961dec4ab098471c2aa219443c341">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[55/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1286,7 +1372,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a72b8b20ac7646aa4f944f21911bc3cfc" name="a72b8b20ac7646aa4f944f21911bc3cfc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a72b8b20ac7646aa4f944f21911bc3cfc">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[52/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a72b8b20ac7646aa4f944f21911bc3cfc">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[56/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1294,7 +1380,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__io_8c.html#a1f6826ad0dba19ec47987621a296de79">sys_read</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__io_8c.html#ab38ca8a12d444d422110e6cf01668b6f">sys_read</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1304,7 +1390,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a64c7edcda7282a656fc766e467f00d75" name="a64c7edcda7282a656fc766e467f00d75"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a64c7edcda7282a656fc766e467f00d75">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[53/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a64c7edcda7282a656fc766e467f00d75">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[57/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1322,7 +1408,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a83a97424dd655278917c0c4b168b3824" name="a83a97424dd655278917c0c4b168b3824"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a83a97424dd655278917c0c4b168b3824">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[54/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a83a97424dd655278917c0c4b168b3824">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[58/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1330,7 +1416,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__io_8c.html#a49f67f2278c6d9a40498ca66aa099919">sys_readv</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__io_8c.html#a50e6c930e881c500bc9ab109bf89dfba">sys_readv</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1340,7 +1426,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a1822b423b0d7b7154fd6f4b87df58dab" name="a1822b423b0d7b7154fd6f4b87df58dab"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1822b423b0d7b7154fd6f4b87df58dab">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[55/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a1822b423b0d7b7154fd6f4b87df58dab">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[59/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1358,7 +1444,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="af376084e18df31eb77d395858333b769" name="af376084e18df31eb77d395858333b769"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af376084e18df31eb77d395858333b769">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[56/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#af376084e18df31eb77d395858333b769">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[60/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1376,7 +1462,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a6e49f572bfebf532c9fc68d20fcdb648" name="a6e49f572bfebf532c9fc68d20fcdb648"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6e49f572bfebf532c9fc68d20fcdb648">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[57/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a6e49f572bfebf532c9fc68d20fcdb648">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[61/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1384,7 +1470,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="signal_8c.html#a629480847a7353fe30161c30a58c3cb2">sys_rt_sigaction</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="signal_8c.html#afeb5b9ea444f165ed0ae85612782cf30">sys_rt_sigaction</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1394,7 +1480,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a5a9908c5be0997cb6ddca0b161d1ed5f" name="a5a9908c5be0997cb6ddca0b161d1ed5f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5a9908c5be0997cb6ddca0b161d1ed5f">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[58/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a5a9908c5be0997cb6ddca0b161d1ed5f">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[62/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1402,7 +1488,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="signal_8c.html#a4d5a6d868001aafb8916dffaed836aaa">sys_rt_sigprocmask</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="signal_8c.html#a26bbdd2f368acfdd0dd38b8ae5e4f405">sys_rt_sigprocmask</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1412,7 +1498,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a15b43dbd1e86dd13cbd76dbd115a3ce7" name="a15b43dbd1e86dd13cbd76dbd115a3ce7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a15b43dbd1e86dd13cbd76dbd115a3ce7">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[59/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a15b43dbd1e86dd13cbd76dbd115a3ce7">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[63/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1420,7 +1506,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="signal_8c.html#a372a073fc367e2608f716c50176d628c">sys_rt_sigreturn</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="signal_8c.html#a007047ae9d2d0e7675c22b7764654198">sys_rt_sigreturn</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1430,7 +1516,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a507a88edcd1310a4cd17507e34b67236" name="a507a88edcd1310a4cd17507e34b67236"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a507a88edcd1310a4cd17507e34b67236">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[60/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a507a88edcd1310a4cd17507e34b67236">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[64/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1438,7 +1524,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__misc_8c.html#a3bac77b7646ebaaf4080623640a94e89">sys_sched_getaffinity</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__misc_8c.html#a8494b7dd483f2d7d441a8f99eaf6b6c7">sys_sched_getaffinity</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1448,7 +1534,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a68a3d2b39516d07a28ae06daaabae940" name="a68a3d2b39516d07a28ae06daaabae940"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a68a3d2b39516d07a28ae06daaabae940">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[61/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a68a3d2b39516d07a28ae06daaabae940">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[65/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1456,7 +1542,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__misc_8c.html#aea67d7e16c735675c01b94b37f573e35">sys_sched_yield</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__misc_8c.html#a5e3471c1de95c74948860ce6cac4d5ea">sys_sched_yield</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1466,7 +1552,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a26f3f4417bf3a998d54e0d176e677280" name="a26f3f4417bf3a998d54e0d176e677280"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a26f3f4417bf3a998d54e0d176e677280">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[62/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a26f3f4417bf3a998d54e0d176e677280">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[66/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1474,7 +1560,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__io_8c.html#a8e70cdd2f9ab30cb2ccdf4c0002eb0a4">sys_select</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__io_8c.html#a9f0e777d863beaf769738e14a7bc6e20">sys_select</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1484,7 +1570,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="aeb6cb582b03a5a22f902f847430c06e7" name="aeb6cb582b03a5a22f902f847430c06e7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeb6cb582b03a5a22f902f847430c06e7">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[63/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#aeb6cb582b03a5a22f902f847430c06e7">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[67/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1492,7 +1578,43 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#af5622de49344cae03a88a645f4f56693">sys_set_tid_address</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a71e5a19b231bac98aeb2878dfb8b5a95">sys_set_tid_address</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af70b6afb43545aba5ed3381be378f991" name="af70b6afb43545aba5ed3381be378f991"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af70b6afb43545aba5ed3381be378f991">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[68/80]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SYSCALL_DECL </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#aaec607640deace3d1dea5ab922120ae6">sys_setpgid</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="aac7af145651b7cb48642d99dfb83131b" name="aac7af145651b7cb48642d99dfb83131b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aac7af145651b7cb48642d99dfb83131b">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[69/80]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SYSCALL_DECL </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a51bfedee2ddad63366051453fe3b104e">sys_setsid</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1502,7 +1624,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="adc843b6601e2d426bce6c13c816c913f" name="adc843b6601e2d426bce6c13c816c913f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#adc843b6601e2d426bce6c13c816c913f">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[64/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#adc843b6601e2d426bce6c13c816c913f">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[70/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1510,7 +1632,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="signal_8c.html#ad059f88517ba4d1877ba3d98fd78919e">sys_sigaltstack</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="signal_8c.html#a6429b3a3d40bca069b8a0f0137cee253">sys_sigaltstack</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1520,7 +1642,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="abbe873bad8735b1adc09616335321555" name="abbe873bad8735b1adc09616335321555"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abbe873bad8735b1adc09616335321555">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[65/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#abbe873bad8735b1adc09616335321555">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[71/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1538,7 +1660,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a9f9cdcec58cca5b4890aeec5c3728a6f" name="a9f9cdcec58cca5b4890aeec5c3728a6f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9f9cdcec58cca5b4890aeec5c3728a6f">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[66/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f9cdcec58cca5b4890aeec5c3728a6f">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[72/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1555,8 +1677,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="af92d08b5c8126474c23985446b548f1d" name="af92d08b5c8126474c23985446b548f1d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af92d08b5c8126474c23985446b548f1d">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[67/73]</span></h2>
+<a id="a9f45bc549079ea9a8a2833f576f624fe" name="a9f45bc549079ea9a8a2833f576f624fe"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9f45bc549079ea9a8a2833f576f624fe">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[73/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1564,7 +1686,25 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="signal_8c.html#a56fe11d2c32798c7aa960d92d62999a7">sys_tgkill</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__fs_8c.html#ab7f9db59b284daec8a68f6028558dcbf">sys_sync</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="af92d08b5c8126474c23985446b548f1d" name="af92d08b5c8126474c23985446b548f1d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af92d08b5c8126474c23985446b548f1d">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[74/80]</span></h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">SYSCALL_DECL </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="signal_8c.html#acd65a626181405f82962eee22994ecf4">sys_tgkill</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1574,7 +1714,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a7f2af364c2a1c4ef97ff56a16728b56d" name="a7f2af364c2a1c4ef97ff56a16728b56d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7f2af364c2a1c4ef97ff56a16728b56d">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[68/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7f2af364c2a1c4ef97ff56a16728b56d">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[75/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1582,7 +1722,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="signal_8c.html#a76b1fde36f3f9d96f102483de8a8050d">sys_tkill</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="signal_8c.html#a09fcf106cfcfa439848f6966a4cafb98">sys_tkill</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1592,7 +1732,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="ab9be71d6aab46793360201bfff70086b" name="ab9be71d6aab46793360201bfff70086b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab9be71d6aab46793360201bfff70086b">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[69/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ab9be71d6aab46793360201bfff70086b">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[76/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1600,7 +1740,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__misc_8c.html#aa2f921041e469fa4a18d9a8ce5b1af1c">sys_uname</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__misc_8c.html#a7e7556be7245e3dba458ef274c95d24c">sys_uname</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1610,7 +1750,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a761bdb33bfcd5b738c46f99bc89a223d" name="a761bdb33bfcd5b738c46f99bc89a223d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a761bdb33bfcd5b738c46f99bc89a223d">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[70/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a761bdb33bfcd5b738c46f99bc89a223d">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[77/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1628,7 +1768,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a7e43781b15391c52938ea01d84a5f3b8" name="a7e43781b15391c52938ea01d84a5f3b8"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7e43781b15391c52938ea01d84a5f3b8">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[71/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a7e43781b15391c52938ea01d84a5f3b8">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[78/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1636,7 +1776,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__proc_8c.html#a804304a7ce50ad8730e039286e05d7e2">sys_wait4</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__proc_8c.html#af13fb92f015012135dc7807a1c69d9ca">sys_wait4</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1646,7 +1786,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="ae208c01310da2dd472573647ece1d16c" name="ae208c01310da2dd472573647ece1d16c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae208c01310da2dd472573647ece1d16c">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[72/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#ae208c01310da2dd472573647ece1d16c">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[79/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1654,7 +1794,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__io_8c.html#a636c903c7fd56e8c6ecee603c8d03d6c">sys_write</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__io_8c.html#a6c066ed23573cca047ccb7a21372fe56">sys_write</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1664,7 +1804,7 @@ Here is the caller graph for this function:</div>
 </div>
 </div>
 <a id="a8cdc4541c05e88ee6025049cfef0144e" name="a8cdc4541c05e88ee6025049cfef0144e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8cdc4541c05e88ee6025049cfef0144e">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[73/73]</span></h2>
+<h2 class="memtitle"><span class="permalink"><a href="#a8cdc4541c05e88ee6025049cfef0144e">&#9670;&#160;</a></span>SYSCALL_DECL() <span class="overload">[80/80]</span></h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -1672,7 +1812,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname">SYSCALL_DECL </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="sys__io_8c.html#a19b4c03b7511baf0e45259e1814916e3">sys_writev</a>&#160;</td>
+          <td class="paramtype"><a class="el" href="sys__io_8c.html#aca4ecdb5d73e9365e2e6d5e8d06c542a">sys_writev</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>

@@ -79,58 +79,57 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Sdk-internal expansion helpers. vega_setvar lives in &lt;<a class="el" href="vega_8h.html" title="vega — Alcor2&#39;s shell scripting language. Public entry points.">vega/vega.h</a>&gt; because hosts implement <code>let</code> against it.  
+<p>From the words of the source to their values.  
 <a href="#details">More...</a></p>
 <div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="expand_8h__dep__incl.svg" width="371" height="124"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="expand_8h__dep__incl.svg" width="555" height="124"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div>
 <p><a href="expand_8h_source.html">Go to the source code of this file.</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a6c6e8f6f4d0e9d5a0b001d74e308843e" id="r_a6c6e8f6f4d0e9d5a0b001d74e308843e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="expand_8h.html#a6c6e8f6f4d0e9d5a0b001d74e308843e">expand_set_status</a> (int status)</td></tr>
-<tr class="memdesc:a6c6e8f6f4d0e9d5a0b001d74e308843e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Record the exit status of the most recently completed command.  <br /></td></tr>
+<tr class="memitem:a6c6e8f6f4d0e9d5a0b001d74e308843e" id="r_a6c6e8f6f4d0e9d5a0b001d74e308843e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="expand_8h.html#a6c6e8f6f4d0e9d5a0b001d74e308843e">expand_set_status</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> status)</td></tr>
+<tr class="memdesc:a6c6e8f6f4d0e9d5a0b001d74e308843e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set $?.  <br /></td></tr>
 <tr class="separator:a6c6e8f6f4d0e9d5a0b001d74e308843e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5f970f9d54abe8cf119ab67b13bb9149" id="r_a5f970f9d54abe8cf119ab67b13bb9149"><td class="memItemLeft" align="right" valign="top">const char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="expand_8h.html#a5f970f9d54abe8cf119ab67b13bb9149">expand_getvar</a> (const char *name)</td></tr>
-<tr class="memdesc:a5f970f9d54abe8cf119ab67b13bb9149"><td class="mdescLeft">&#160;</td><td class="mdescRight">Look up a user variable.  <br /></td></tr>
-<tr class="separator:a5f970f9d54abe8cf119ab67b13bb9149"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a4fda5f1bdaaefe8d10a7a1b8c9c486c9" id="r_a4fda5f1bdaaefe8d10a7a1b8c9c486c9"><td class="memItemLeft" align="right" valign="top">char *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="expand_8h.html#a4fda5f1bdaaefe8d10a7a1b8c9c486c9">expand_word</a> (const char *src)</td></tr>
-<tr class="memdesc:a4fda5f1bdaaefe8d10a7a1b8c9c486c9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Expand $-syntax in <code>src</code> and return a new heap-allocated string. The caller takes ownership and must free.  <br /></td></tr>
-<tr class="separator:a4fda5f1bdaaefe8d10a7a1b8c9c486c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a37251fab88f3e164067242a5989196c7" id="r_a37251fab88f3e164067242a5989196c7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="expand_8h.html#a37251fab88f3e164067242a5989196c7">expand_word</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *word)</td></tr>
+<tr class="memdesc:a37251fab88f3e164067242a5989196c7"><td class="mdescLeft">&#160;</td><td class="mdescRight">Value of a word: its quotes are removed, its $ replaced. It is always one word, even with spaces.  <br /></td></tr>
+<tr class="separator:a37251fab88f3e164067242a5989196c7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aded6dcaf2ca38d68392c31d1a0de148b" id="r_aded6dcaf2ca38d68392c31d1a0de148b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="expand_8h.html#aded6dcaf2ca38d68392c31d1a0de148b">expand_heredoc</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="tty_8c.html#a13bc797dd62089ca3ec02a75534068e3">text</a>)</td></tr>
+<tr class="memdesc:aded6dcaf2ca38d68392c31d1a0de148b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Same for the lines of a heredoc, where quotes are ordinary.  <br /></td></tr>
+<tr class="separator:aded6dcaf2ca38d68392c31d1a0de148b"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Sdk-internal expansion helpers. vega_setvar lives in &lt;<a class="el" href="vega_8h.html" title="vega — Alcor2&#39;s shell scripting language. Public entry points.">vega/vega.h</a>&gt; because hosts implement <code>let</code> against it. </p>
+<div class="textblock"><p>From the words of the source to their values. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
-<a id="a5f970f9d54abe8cf119ab67b13bb9149" name="a5f970f9d54abe8cf119ab67b13bb9149"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5f970f9d54abe8cf119ab67b13bb9149">&#9670;&#160;</a></span>expand_getvar()</h2>
+<a id="aded6dcaf2ca38d68392c31d1a0de148b" name="aded6dcaf2ca38d68392c31d1a0de148b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#aded6dcaf2ca38d68392c31d1a0de148b">&#9670;&#160;</a></span>expand_heredoc()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">const char * expand_getvar </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> * expand_heredoc </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>name</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>text</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Look up a user variable. </p>
-<dl class="section return"><dt>Returns</dt><dd>Value string, or empty string if unset. Caller must not free. </dd></dl>
+<p>Same for the lines of a heredoc, where quotes are ordinary. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="expand_8h_a5f970f9d54abe8cf119ab67b13bb9149_cgraph.svg" width="252" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="expand_8h_aded6dcaf2ca38d68392c31d1a0de148b_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="expand_8h_a5f970f9d54abe8cf119ab67b13bb9149_icgraph.svg" width="658" height="159"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="expand_8h_aded6dcaf2ca38d68392c31d1a0de148b_icgraph.svg" width="616" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -142,51 +141,51 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void expand_set_status </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> expand_set_status </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>status</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Record the exit status of the most recently completed command. </p>
+<p>Set $?. </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="expand_8h_a6c6e8f6f4d0e9d5a0b001d74e308843e_icgraph.svg" width="100%" height="551"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="expand_8h_a6c6e8f6f4d0e9d5a0b001d74e308843e_icgraph.svg" width="611" height="335"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="a4fda5f1bdaaefe8d10a7a1b8c9c486c9" name="a4fda5f1bdaaefe8d10a7a1b8c9c486c9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4fda5f1bdaaefe8d10a7a1b8c9c486c9">&#9670;&#160;</a></span>expand_word()</h2>
+<a id="a37251fab88f3e164067242a5989196c7" name="a37251fab88f3e164067242a5989196c7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a37251fab88f3e164067242a5989196c7">&#9670;&#160;</a></span>expand_word()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">char * expand_word </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> * expand_word </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>src</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>word</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Expand $-syntax in <code>src</code> and return a new heap-allocated string. The caller takes ownership and must free. </p>
-<dl class="section return"><dt>Returns</dt><dd>Newly allocated expanded string, or NULL on allocation failure. </dd></dl>
+<p>Value of a word: its quotes are removed, its $ replaced. It is always one word, even with spaces. </p>
+<dl class="section return"><dt>Returns</dt><dd>A string to free, or NULL if a <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">$(...)</a> could not run. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="expand_8h_a4fda5f1bdaaefe8d10a7a1b8c9c486c9_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="expand_8h_a37251fab88f3e164067242a5989196c7_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="expand_8h_a4fda5f1bdaaefe8d10a7a1b8c9c486c9_icgraph.svg" width="100%" height="499"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="expand_8h_a37251fab88f3e164067242a5989196c7_icgraph.svg" width="100%" height="478"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

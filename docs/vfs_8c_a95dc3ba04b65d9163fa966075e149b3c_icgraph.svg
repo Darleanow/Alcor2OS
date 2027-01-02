@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Dispatch ioctl through the filesystem driver behind fd.">
+<g id="a_Node000001"><a xlink:title="Dispatch an ioctl to the filesystem behind fd.">
 <polygon fill="#999999" stroke="#666666" points="153,-19 95,-19 95,0 153,0 153,-19"/>
 <text text-anchor="middle" x="124" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">vfs_ioctl</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="sys__io_8c.html#a6a5e5a5ee5e647ddb4116735cc0f16b6" target="_top" xlink:title="Perform a device control operation on fd.">
+<g id="a_Node000002"><a xlink:href="sys__io_8c.html#aa768d2c16d778e1d738a71e1ad739b64" target="_top" xlink:title="Perform a device control operation on fd.">
 <polygon fill="white" stroke="#666666" points="59,-19 0,-19 0,0 59,0 59,-19"/>
 <text text-anchor="middle" x="29.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sys_ioctl</text>
 </a>

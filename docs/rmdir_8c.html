@@ -74,7 +74,8 @@ $(function() {
 </div><!-- top -->
 <div class="header">
   <div class="summary">
-<a href="#func-members">Functions</a>  </div>
+<a href="#func-members">Functions</a> &#124;
+<a href="#var-members">Variables</a>  </div>
   <div class="headertitle"><div class="title">rmdir.c File Reference</div></div>
 </div><!--header-->
 <div class="contents">
@@ -96,22 +97,70 @@ Include dependency graph for rmdir.c:</div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a4c650ec3ed50f4655f0f472ef1623cbc" id="r_a4c650ec3ed50f4655f0f472ef1623cbc"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="rmdir_8c.html#a4c650ec3ed50f4655f0f472ef1623cbc">remove_dir</a> (const char *path, int verbose, int simulate)</td></tr>
-<tr class="memdesc:a4c650ec3ed50f4655f0f472ef1623cbc"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a single empty directory, printing a diagnostic on failure.  <br /></td></tr>
-<tr class="separator:a4c650ec3ed50f4655f0f472ef1623cbc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab50db8abc5d830e056f1f38006647c5d" id="r_ab50db8abc5d830e056f1f38006647c5d"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="rmdir_8c.html#ab50db8abc5d830e056f1f38006647c5d">remove_recursive</a> (const char *path, int verbose, int simulate)</td></tr>
-<tr class="memdesc:ab50db8abc5d830e056f1f38006647c5d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Recursively remove all content of a directory, then the directory itself.  <br /></td></tr>
-<tr class="separator:ab50db8abc5d830e056f1f38006647c5d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0bb729a5841d9b68c065e316c29f68a3" id="r_a0bb729a5841d9b68c065e316c29f68a3"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="rmdir_8c.html#a0bb729a5841d9b68c065e316c29f68a3">remove_with_parents</a> (const char *path, int parents, int content, int verbose, int simulate)</td></tr>
-<tr class="memdesc:a0bb729a5841d9b68c065e316c29f68a3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove a directory and optionally its content and ancestor components.  <br /></td></tr>
-<tr class="separator:a0bb729a5841d9b68c065e316c29f68a3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0ddf1224851353fc92bfbff6f499fa97" id="r_a0ddf1224851353fc92bfbff6f499fa97"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="rmdir_8c.html#a0ddf1224851353fc92bfbff6f499fa97">main</a> (int argc, char *argv[])</td></tr>
-<tr class="memdesc:a0ddf1224851353fc92bfbff6f499fa97"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entry point for the <code>rmdir</code> utility.  <br /></td></tr>
+<tr class="memitem:a85874d6e69cb0657c99fc83b4250f964" id="r_a85874d6e69cb0657c99fc83b4250f964"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="rmdir_8c.html#a85874d6e69cb0657c99fc83b4250f964">remove_one</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> is_dir)</td></tr>
+<tr class="separator:a85874d6e69cb0657c99fc83b4250f964"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1e28299f5b577a50a741445ff27608ab" id="r_a1e28299f5b577a50a741445ff27608ab"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="rmdir_8c.html#a1e28299f5b577a50a741445ff27608ab">fail</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> error)</td></tr>
+<tr class="separator:a1e28299f5b577a50a741445ff27608ab"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb40290c4c4933ae3e2aaeee620f74f7" id="r_adb40290c4c4933ae3e2aaeee620f74f7"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="rmdir_8c.html#adb40290c4c4933ae3e2aaeee620f74f7">remove_tree</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td></tr>
+<tr class="separator:adb40290c4c4933ae3e2aaeee620f74f7"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a01c50e61975c51d35d544faa8fb29383" id="r_a01c50e61975c51d35d544faa8fb29383"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="rmdir_8c.html#a01c50e61975c51d35d544faa8fb29383">remove_parents</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td></tr>
+<tr class="separator:a01c50e61975c51d35d544faa8fb29383"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9cd9508a78c1ee0e464338f41dc8c0ce" id="r_a9cd9508a78c1ee0e464338f41dc8c0ce"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="rmdir_8c.html#a9cd9508a78c1ee0e464338f41dc8c0ce">remove_argument</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">argument</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">parents</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">content</a>)</td></tr>
+<tr class="separator:a9cd9508a78c1ee0e464338f41dc8c0ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ddf1224851353fc92bfbff6f499fa97" id="r_a0ddf1224851353fc92bfbff6f499fa97"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="rmdir_8c.html#a0ddf1224851353fc92bfbff6f499fa97">main</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> argc, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *argv[])</td></tr>
 <tr class="separator:a0ddf1224851353fc92bfbff6f499fa97"><td class="memSeparator" colspan="2">&#160;</td></tr>
+</table><table class="memberdecls">
+<tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
+Variables</h2></td></tr>
+<tr class="memitem:a0b2caeb4b6f130be43e5a2f0267dd453" id="r_a0b2caeb4b6f130be43e5a2f0267dd453"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="rmdir_8c.html#a0b2caeb4b6f130be43e5a2f0267dd453">verbose</a></td></tr>
+<tr class="separator:a0b2caeb4b6f130be43e5a2f0267dd453"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79712bf41171f8caa8cc4a26eab5a03d" id="r_a79712bf41171f8caa8cc4a26eab5a03d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="rmdir_8c.html#a79712bf41171f8caa8cc4a26eab5a03d">dry_run</a></td></tr>
+<tr class="separator:a79712bf41171f8caa8cc4a26eab5a03d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Remove empty directories. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
+<a id="a1e28299f5b577a50a741445ff27608ab" name="a1e28299f5b577a50a741445ff27608ab"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1e28299f5b577a50a741445ff27608ab">&#9670;&#160;</a></span>fail()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> fail </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>error</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="rmdir_8c_a1e28299f5b577a50a741445ff27608ab_icgraph.svg" width="523" height="127"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
 <a id="a0ddf1224851353fc92bfbff6f499fa97" name="a0ddf1224851353fc92bfbff6f499fa97"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a0ddf1224851353fc92bfbff6f499fa97">&#9670;&#160;</a></span>main()</h2>
 
@@ -119,15 +168,15 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int main </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> main </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>argc</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>argv</em>[]&#160;</td>
         </tr>
         <tr>
@@ -137,17 +186,6 @@ Functions</h2></td></tr>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Entry point for the <code>rmdir</code> utility. </p>
-<p>Parses command-line flags (-p, -v, -n, -c) and removes each specified directory. With <code>-p</code>, ancestor components are removed after the leaf; a non-empty ancestor stops the walk without error. With <code>-c</code>, the directory tree is removed recursively. With <code>-n</code>, a preview of all actions is shown and the user is asked to confirm before any deletion is performed. Exits with status 0 only if every leaf removal succeeded.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">argc</td><td>Argument count from the shell. </td></tr>
-    <tr><td class="paramname">argv</td><td>Argument vector from the shell. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, 1 if any directory could not be removed. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -156,8 +194,8 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
-<a id="a4c650ec3ed50f4655f0f472ef1623cbc" name="a4c650ec3ed50f4655f0f472ef1623cbc"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a4c650ec3ed50f4655f0f472ef1623cbc">&#9670;&#160;</a></span>remove_dir()</h2>
+<a id="a9cd9508a78c1ee0e464338f41dc8c0ce" name="a9cd9508a78c1ee0e464338f41dc8c0ce"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9cd9508a78c1ee0e464338f41dc8c0ce">&#9670;&#160;</a></span>remove_argument()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -166,156 +204,22 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int remove_dir </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> remove_argument </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>path</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>argument</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>verbose</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>simulate</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Remove a single empty directory, printing a diagnostic on failure. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">path</td><td>Directory path to remove. </td></tr>
-    <tr><td class="paramname">verbose</td><td>Non-zero to print a message before attempting removal. </td></tr>
-    <tr><td class="paramname">simulate</td><td>Non-zero to print the action without executing it. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on failure. </dd></dl>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="rmdir_8c_a4c650ec3ed50f4655f0f472ef1623cbc_icgraph.svg" width="607" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="ab50db8abc5d830e056f1f38006647c5d" name="ab50db8abc5d830e056f1f38006647c5d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ab50db8abc5d830e056f1f38006647c5d">&#9670;&#160;</a></span>remove_recursive()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static int remove_recursive </td>
-          <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>path</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>verbose</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>simulate</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Recursively remove all content of a directory, then the directory itself. </p>
-<p>Uses <code>d_type</code> to distinguish files from subdirectories without a <code>stat</code> call, consistent with the rest of the userland tools.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">path</td><td>Directory path to clear and remove. </td></tr>
-    <tr><td class="paramname">verbose</td><td>Non-zero to print a message before each removal. </td></tr>
-    <tr><td class="paramname">simulate</td><td>Non-zero to print actions without executing them. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on the first failure. </dd></dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="rmdir_8c_ab50db8abc5d830e056f1f38006647c5d_cgraph.svg" width="294" height="60"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="rmdir_8c_ab50db8abc5d830e056f1f38006647c5d_icgraph.svg" width="463" height="60"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a0bb729a5841d9b68c065e316c29f68a3" name="a0bb729a5841d9b68c065e316c29f68a3"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a0bb729a5841d9b68c065e316c29f68a3">&#9670;&#160;</a></span>remove_with_parents()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static int remove_with_parents </td>
-          <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>path</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>parents</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>content</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>verbose</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">int&#160;</td>
-          <td class="paramname"><em>simulate</em>&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>content</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -329,30 +233,174 @@ Here is the caller graph for this function:</div>
   </tr>
 </table>
 </div><div class="memdoc">
-
-<p>Remove a directory and optionally its content and ancestor components. </p>
-<p>When <code>parents</code> is set, ancestor directories are removed after the leaf; a non-empty ancestor (ENOTEMPTY / EEXIST) stops the walk without error. When <code>content</code> is set, the directory tree is removed recursively.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">path</td><td>Directory path to remove. </td></tr>
-    <tr><td class="paramname">parents</td><td>Non-zero to also remove ancestor directories. </td></tr>
-    <tr><td class="paramname">content</td><td>Non-zero to recursively remove directory content first. </td></tr>
-    <tr><td class="paramname">verbose</td><td>Non-zero to print a message before each removal attempt. </td></tr>
-    <tr><td class="paramname">simulate</td><td>Non-zero to print actions without executing them. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on the first fatal failure. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="rmdir_8c_a0bb729a5841d9b68c065e316c29f68a3_cgraph.svg" width="504" height="162"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="rmdir_8c_a9cd9508a78c1ee0e464338f41dc8c0ce_cgraph.svg" width="480" height="150"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="rmdir_8c_a0bb729a5841d9b68c065e316c29f68a3_icgraph.svg" width="276" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="rmdir_8c_a9cd9508a78c1ee0e464338f41dc8c0ce_icgraph.svg" width="256" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
+
+</div>
+</div>
+<a id="a85874d6e69cb0657c99fc83b4250f964" name="a85874d6e69cb0657c99fc83b4250f964"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85874d6e69cb0657c99fc83b4250f964">&#9670;&#160;</a></span>remove_one()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> remove_one </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>is_dir</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="rmdir_8c_a85874d6e69cb0657c99fc83b4250f964_icgraph.svg" width="583" height="127"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a01c50e61975c51d35d544faa8fb29383" name="a01c50e61975c51d35d544faa8fb29383"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a01c50e61975c51d35d544faa8fb29383">&#9670;&#160;</a></span>remove_parents()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> remove_parents </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="rmdir_8c_a01c50e61975c51d35d544faa8fb29383_cgraph.svg" width="290" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="rmdir_8c_a01c50e61975c51d35d544faa8fb29383_icgraph.svg" width="432" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="adb40290c4c4933ae3e2aaeee620f74f7" name="adb40290c4c4933ae3e2aaeee620f74f7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#adb40290c4c4933ae3e2aaeee620f74f7">&#9670;&#160;</a></span>remove_tree()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> remove_tree </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="rmdir_8c_adb40290c4c4933ae3e2aaeee620f74f7_cgraph.svg" width="267" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="rmdir_8c_adb40290c4c4933ae3e2aaeee620f74f7_icgraph.svg" width="410" height="60"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<h2 class="groupheader">Variable Documentation</h2>
+<a id="a79712bf41171f8caa8cc4a26eab5a03d" name="a79712bf41171f8caa8cc4a26eab5a03d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79712bf41171f8caa8cc4a26eab5a03d">&#9670;&#160;</a></span>dry_run</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> dry_run</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a0b2caeb4b6f130be43e5a2f0267dd453" name="a0b2caeb4b6f130be43e5a2f0267dd453"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0b2caeb4b6f130be43e5a2f0267dd453">&#9670;&#160;</a></span>verbose</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> verbose</td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
 
 </div>
 </div>

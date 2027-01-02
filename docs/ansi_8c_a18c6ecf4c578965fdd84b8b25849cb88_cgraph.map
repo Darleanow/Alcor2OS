@@ -1,14 +1,17 @@
 <map id="handle_control" name="handle_control">
-<area shape="rect" id="Node000001" title="Apply one C0 control character to the cursor/grid state." alt="" coords="5,55,124,80"/>
-<area shape="rect" id="Node000002" href="$scrollback_8c.html#a20a43904baf76078b5399667db4f67d3" title="Move the top row off the grid into the scrollback ring and shift every remaining row up...." alt="" coords="172,55,260,80"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,65,158,65,158,70,124,70"/>
-<area shape="rect" id="Node000003" href="$caret_8c.html#ae19ecefda194f357460e6a4f5bb4d456" title="Forget the tracker without repainting." alt="" coords="330,5,471,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="259,53,307,39,337,32,338,37,309,45,261,58"/>
-<area shape="rect" id="Node000004" href="$scrollback_8c.html#ace0c1c0bfd0ca2353793c3ff5df4f44d" title="Copy the live top row into the scrollback ring before it gets shifted off." alt="" coords="308,55,493,80"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="260,65,294,65,294,70,260,70"/>
-<area shape="rect" id="Node000006" href="$scrollback_8c.html#a083a9e1e7a449ba0ec97ef40a16af296" title="Shift every grid row up by one and blank the freshly exposed bottom." alt="" coords="311,104,490,129"/>
-<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="261,76,340,98,339,103,259,81"/>
-<area shape="rect" id="Node000005" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory from src to dst." alt="" coords="541,80,628,105"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="494,77,528,82,527,88,493,83"/>
-<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="490,102,527,97,528,103,490,108"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,124,56"/>
+<area shape="rect" id="Node000002" href="$grid_8c.html#a96c4b4604c4d42139c96b05f33e92e28" title="Move the cursor down, or scroll its region when it is at the end." alt="" coords="172,31,255,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,41,158,41,158,46,124,46"/>
+<area shape="rect" id="Node000003" href="$grid_8c.html#a263da9baf21b5fac1921389df64e739e" title="Blank the cells from (x0, y0) to (x1, y1), both included, with the current background...." alt="" coords="448,5,539,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="255,37,434,21,435,26,255,42"/>
+<area shape="rect" id="Node000006" href="$grid_8c.html#a7b1c18eebe42fae090763c5cccf5718f" title="Move rows top to bot by n, down when positive, and blank the ones it uncovers. The rows that leave th..." alt="" coords="303,56,400,81"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="255,48,290,55,289,60,254,53"/>
+<area shape="rect" id="Node000004" href="$grid_8c.html#ac7fa4a38524137e024efb7144d4864da" title=" " alt="" coords="587,5,675,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="539,15,573,15,573,21,539,21"/>
+<area shape="rect" id="Node000005" href="$src_2kernel_2drivers_2fb__console_2internal_8h.html#aa9821065fc7a59bd910ef78881617ecf" title="Cell of the screen. Negative rows are in the history. The cells of a row follow each other." alt="" coords="598,55,663,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="530,28,586,49,584,54,528,33"/>
+<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="387,53,443,33,445,38,389,58"/>
+<area shape="poly" id="edge6_Node000006_Node000005" title=" " alt="" coords="400,66,584,65,584,70,400,71"/>
+<area shape="rect" id="Node000007" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="450,107,537,132"/>
+<area shape="poly" id="edge8_Node000006_Node000007" title=" " alt="" coords="389,79,445,99,443,104,387,84"/>
 </map>

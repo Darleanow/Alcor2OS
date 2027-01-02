@@ -1,21 +1,10 @@
 var searchData=
 [
-  ['sched_2eh_0',['sched.h',['../sched_8h.html',1,'']]],
-  ['scrollback_2ec_1',['scrollback.c',['../scrollback_8c.html',1,'']]],
-  ['sgr_2ec_2',['sgr.c',['../sgr_8c.html',1,'']]],
-  ['shell_2eh_3',['shell.h',['../shell_8h.html',1,'']]],
-  ['signal_2ec_4',['signal.c',['../signal_8c.html',1,'']]],
-  ['signal_2eh_5',['signal.h',['../signal_8h.html',1,'']]],
-  ['spazer_2eh_6',['spazer.h',['../spazer_8h.html',1,'']]],
-  ['super_2ec_7',['super.c',['../super_8c.html',1,'']]],
-  ['sys_2ec_8',['sys.c',['../sys_8c.html',1,'']]],
-  ['sys_5fdispatch_2ec_9',['sys_dispatch.c',['../sys__dispatch_8c.html',1,'']]],
-  ['sys_5ffb_2ec_10',['sys_fb.c',['../sys__fb_8c.html',1,'']]],
-  ['sys_5ffs_2ec_11',['sys_fs.c',['../sys__fs_8c.html',1,'']]],
-  ['sys_5fio_2ec_12',['sys_io.c',['../sys__io_8c.html',1,'']]],
-  ['sys_5fmisc_2ec_13',['sys_misc.c',['../sys__misc_8c.html',1,'']]],
-  ['sys_5fmm_2ec_14',['sys_mm.c',['../sys__mm_8c.html',1,'']]],
-  ['sys_5fproc_2ec_15',['sys_proc.c',['../sys__proc_8c.html',1,'']]],
-  ['syscall_2eh_16',['syscall.h',['../syscall_8h.html',1,'']]],
-  ['syscall_5farch_2ec_17',['syscall_arch.c',['../syscall__arch_8c.html',1,'']]]
+  ['ramfs_2ec_0',['ramfs.c',['../ramfs_8c.html',1,'']]],
+  ['ramfs_2eh_1',['ramfs.h',['../ramfs_8h.html',1,'']]],
+  ['render_2ec_2',['render.c',['../render_8c.html',1,'']]],
+  ['rm_2ec_3',['rm.c',['../rm_8c.html',1,'']]],
+  ['rmdir_2ec_4',['rmdir.c',['../rmdir_8c.html',1,'']]],
+  ['rtc_2ec_5',['rtc.c',['../rtc_8c.html',1,'']]],
+  ['rtc_2eh_6',['rtc.h',['../rtc_8h.html',1,'']]]
 ];

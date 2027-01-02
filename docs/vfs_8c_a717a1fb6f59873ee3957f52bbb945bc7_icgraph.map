@@ -1,52 +1,56 @@
 <map id="vfs_oft_release" name="vfs_oft_release">
-<area shape="rect" id="Node000001" title="Decrement the OFT refcount for slot idx." alt="" coords="987,283,1108,308"/>
-<area shape="rect" id="Node000002" href="$sys__fs_8c.html#a1361807f14bd5e1589c54913d1a5cda5" title=" " alt="" coords="799,56,877,81"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1030,272,991,212,937,145,897,110,859,84,862,79,900,106,941,141,995,209,1034,270"/>
-<area shape="rect" id="Node000004" href="$vfs_8c.html#a44d4878d7034e836fb13eff8587f0160" title="Release a file descriptor and decrement the OFT refcount." alt="" coords="797,156,879,181"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="1012,278,859,184,862,179,1015,273"/>
-<area shape="rect" id="Node000012" href="$vfs_8c.html#a4eaf7047f45f0f4c829b87360a781ba5" title=" " alt="" coords="763,308,913,333"/>
-<area shape="poly" id="edge11_Node000001_Node000012" title=" " alt="" coords="973,307,913,314,913,309,972,302"/>
-<area shape="rect" id="Node000027" href="$vfs_8c.html#ab5bd80a9a513b26f0163e722c9def638" title="Open or create a file and install a file descriptor." alt="" coords="577,257,659,283"/>
-<area shape="poly" id="edge19_Node000001_Node000027" title=" " alt="" coords="973,294,659,275,659,270,973,288"/>
-<area shape="rect" id="Node000031" href="$vfs_8c.html#af6327136c16b7ac891a514ec683d89d1" title="Close every fd in the calling process that has FD_CLOEXEC set." alt="" coords="737,460,939,485"/>
-<area shape="poly" id="edge25_Node000001_Node000031" title=" " alt="" coords="1036,322,999,382,972,415,940,443,901,462,898,458,937,438,968,411,994,379,1031,319"/>
-<area shape="rect" id="Node000032" href="$vfs_8c.html#a54d444c54dfa18b4b8a15ea152b8d300" title="Release all file descriptors held by an exiting process." alt="" coords="340,409,499,435"/>
-<area shape="poly" id="edge27_Node000001_Node000032" title=" " alt="" coords="1012,317,940,349,822,380,701,402,590,415,499,422,499,416,590,410,701,396,820,375,938,343,1010,312"/>
-<area shape="rect" id="Node000003" href="$sys__fs_8c.html#a934218d9a754bf91e6e04a9224aaf79f" title=" " alt="" coords="575,5,661,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="784,59,661,30,662,25,786,54"/>
-<area shape="rect" id="Node000005" href="$proc_8c.html#a05d8256bb38d6c73fef205ea13c91871" title="Start the first user process from kernel initialization." alt="" coords="360,160,479,185"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="783,182,690,195,618,199,546,195,478,186,479,181,547,190,618,194,689,190,782,177"/>
-<area shape="rect" id="Node000008" href="$sys__fs_8c.html#a729440766bc54111935da682ec73c007" title="Release fd and decrement its OFT refcount." alt="" coords="575,107,661,132"/>
-<area shape="poly" id="edge6_Node000004_Node000008" title=" " alt="" coords="782,159,660,131,662,126,784,154"/>
-<area shape="rect" id="Node000009" href="$sys__proc_8c.html#a827b355acd43667b34b4d1db5377be4d" title="Replace the calling process image with a new ELF at pathname." alt="" coords="5,311,103,336"/>
-<area shape="poly" id="edge7_Node000004_Node000009" title=" " alt="" coords="806,151,753,121,721,107,689,97,571,76,416,62,337,61,263,66,200,79,174,88,152,100,127,122,107,148,91,178,79,209,64,268,59,311,53,310,59,267,74,208,86,176,102,145,123,118,149,96,172,84,199,74,263,61,337,56,416,57,572,70,690,91,723,102,755,116,808,146"/>
-<area shape="rect" id="Node000010" href="$vfs_8c.html#a7112bdeddce07fa71080853029871d3b" title="Duplicate oldfd into the specific slot newfd." alt="" coords="577,156,659,181"/>
-<area shape="poly" id="edge8_Node000004_Node000010" title=" " alt="" coords="783,171,659,171,659,166,783,166"/>
-<area shape="rect" id="Node000006" href="$src_2kernel_2main_8c.html#ae1d9b721e1a1c60b10f0baef1ce6e199" title="Launch first user process from the shell module identified by init_bin_overlay." alt="" coords="175,111,268,136"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="354,159,267,137,269,132,355,154"/>
-<area shape="poly" id="edge9_Node000010_Node000005" title=" " alt="" coords="564,172,479,174,479,169,563,167"/>
-<area shape="rect" id="Node000011" href="$sys__fs_8c.html#aa0c6360eda6cab7b049de354b1c64b3e" title="Duplicate oldfd into the specific slot newfd." alt="" coords="378,111,461,136"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="563,159,460,135,462,130,564,154"/>
-<area shape="rect" id="Node000013" href="$elf_8c.html#abc341e4c16cec5c8373c8be698b98528" title=" " alt="" coords="547,359,689,384"/>
-<area shape="poly" id="edge12_Node000012_Node000013" title=" " alt="" coords="769,339,674,361,673,356,768,334"/>
-<area shape="rect" id="Node000026" href="$elf_8c.html#acd33dedb3a389175dc7d4e4acc38dfd0" title="Prepare an ELF image for demand&#45;paged loading from a file descriptor." alt="" coords="372,311,467,336"/>
-<area shape="poly" id="edge17_Node000012_Node000026" title=" " alt="" coords="750,324,467,326,467,320,750,319"/>
-<area shape="rect" id="Node000014" href="$proc_8c.html#abd239fd2b4dd0aeb806cffde1032f588" title=" " alt="" coords="343,360,496,385"/>
-<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="533,375,496,375,496,369,533,369"/>
-<area shape="rect" id="Node000016" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="180,360,263,385"/>
-<area shape="poly" id="edge14_Node000014_Node000016" title=" " alt="" coords="329,375,263,375,263,370,329,370"/>
-<area shape="rect" id="Node000023" href="$proc_8c.html#ae492ca9b3388c1829a98e7108c497153" title="Create a new process from an ELF binary." alt="" coords="151,311,292,336"/>
-<area shape="poly" id="edge16_Node000014_Node000023" title=" " alt="" coords="354,359,272,339,274,333,355,354"/>
-<area shape="poly" id="edge15_Node000016_Node000009" title=" " alt="" coords="166,359,97,339,99,334,167,354"/>
-<area shape="poly" id="edge18_Node000026_Node000023" title=" " alt="" coords="358,326,292,326,292,321,358,321"/>
-<area shape="poly" id="edge20_Node000027_Node000005" title=" " alt="" coords="570,254,545,240,521,219,497,199,472,188,474,183,500,194,525,215,548,236,573,249"/>
-<area shape="poly" id="edge21_Node000027_Node000009" title=" " alt="" coords="564,273,380,279,266,288,151,302,99,313,98,308,150,297,265,283,380,274,563,268"/>
-<area shape="rect" id="Node000028" href="$sys__fs_8c.html#adcd3dedc92d59bac3e8a22803f6d7b8e" title="Open or create a file and return a file descriptor." alt="" coords="378,209,461,235"/>
-<area shape="poly" id="edge22_Node000027_Node000028" title=" " alt="" coords="563,260,460,234,462,229,564,254"/>
-<area shape="rect" id="Node000029" href="$sys__fs_8c.html#a67491e3dcf3e348a1a1ea5caf62d69ed" title="Create or truncate a file at pathname (open with O_WRONLY|O_CREAT|O_TRUNC)." alt="" coords="179,160,263,185"/>
-<area shape="poly" id="edge23_Node000028_Node000029" title=" " alt="" coords="364,211,263,186,264,180,365,206"/>
-<area shape="rect" id="Node000030" href="$sys__fs_8c.html#aeff2bd471d7083f3d78c590694c15fe6" title="openat &#45; only AT_FDCWD is supported; delegates to sys_open." alt="" coords="173,209,269,235"/>
-<area shape="poly" id="edge24_Node000028_Node000030" title=" " alt="" coords="364,225,270,225,270,219,364,219"/>
-<area shape="poly" id="edge26_Node000031_Node000009" title=" " alt="" coords="724,486,600,489,453,481,375,470,298,454,222,431,149,400,102,370,67,338,70,334,105,365,152,396,223,426,299,449,376,465,454,475,600,484,724,481"/>
-<area shape="poly" id="edge28_Node000032_Node000016" title=" " alt="" coords="354,409,262,385,264,380,355,403"/>
+<area shape="rect" id="Node000001" title="Decrement the refcount of OFT slot idx." alt="" coords="1153,352,1275,377"/>
+<area shape="rect" id="Node000002" href="$vfs_8c.html#ad1e9f3039afc2d3f335b68200e2c3710" title="Give a descriptor to a file that the driver opened." alt="" coords="960,227,1049,252"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="1179,347,1026,254,1028,250,1181,342"/>
+<area shape="rect" id="Node000011" href="$sys__fs_8c.html#a1361807f14bd5e1589c54913d1a5cda5" title=" " alt="" coords="965,477,1044,503"/>
+<area shape="poly" id="edge8_Node000001_Node000011" title=" " alt="" coords="1194,389,1155,425,1107,460,1076,474,1045,484,1043,479,1074,469,1104,456,1152,421,1190,385"/>
+<area shape="rect" id="Node000013" href="$vfs_8c.html#a44d4878d7034e836fb13eff8587f0160" title="Release a file descriptor." alt="" coords="531,112,614,137"/>
+<area shape="poly" id="edge10_Node000001_Node000013" title=" " alt="" coords="1200,341,1185,311,1164,277,1137,243,1104,216,1041,183,974,159,904,142,835,131,708,122,614,124,614,119,708,117,835,125,905,137,975,154,1043,179,1107,212,1141,240,1168,274,1190,308,1205,338"/>
+<area shape="rect" id="Node000017" href="$vfs_8c.html#a4eaf7047f45f0f4c829b87360a781ba5" title=" " alt="" coords="930,327,1079,352"/>
+<area shape="poly" id="edge18_Node000001_Node000017" title=" " alt="" coords="1139,358,1079,351,1080,346,1139,353"/>
+<area shape="rect" id="Node000030" href="$vfs_8c.html#af6327136c16b7ac891a514ec683d89d1" title="Close every fd in the calling process that has FD_CLOEXEC set." alt="" coords="904,376,1105,401"/>
+<area shape="poly" id="edge29_Node000001_Node000030" title=" " alt="" coords="1140,376,1106,380,1105,374,1139,370"/>
+<area shape="rect" id="Node000031" href="$vfs_8c.html#a54d444c54dfa18b4b8a15ea152b8d300" title="Release all file descriptors held by an exiting process." alt="" coords="697,453,856,479"/>
+<area shape="poly" id="edge31_Node000001_Node000031" title=" " alt="" coords="1179,386,1144,402,1106,416,1041,433,975,446,856,462,856,457,974,441,1040,428,1105,411,1142,397,1177,381"/>
+<area shape="rect" id="Node000003" href="$vfs_8c.html#ab5bd80a9a513b26f0163e722c9def638" title="Open or create a file." alt="" coords="351,200,433,225"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="946,239,433,217,433,212,947,234"/>
+<area shape="rect" id="Node000004" href="$proc_8c.html#a3dfe8259e3316c25ce68d15af166a0a0" title="Open the terminal as the files 0, 1 and 2, that children inherit." alt="" coords="172,99,288,124"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="345,196,334,189,310,168,286,145,256,126,258,122,290,141,314,164,338,185,348,191"/>
+<area shape="rect" id="Node000005" href="$proc_8c.html#af48ef070397b1d4b5ec6de39f59295bd" title="Start the process 1." alt="" coords="5,124,124,149"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="338,202,287,190,123,152,124,147,289,185,339,197"/>
+<area shape="rect" id="Node000007" href="$sys__proc_8c.html#aff57529deb872615714a892dfa6ab7bb" title="Run the program at pathname in place of the current one." alt="" coords="16,301,113,327"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="339,232,107,304,106,299,337,227"/>
+<area shape="rect" id="Node000008" href="$sys__fs_8c.html#adcd3dedc92d59bac3e8a22803f6d7b8e" title="Open or create a file and return a file descriptor." alt="" coords="189,200,271,225"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="338,215,271,215,271,210,338,210"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="159,125,125,130,124,125,158,120"/>
+<area shape="rect" id="Node000012" href="$sys__fs_8c.html#a934218d9a754bf91e6e04a9224aaf79f" title=" " alt="" coords="733,503,820,528"/>
+<area shape="poly" id="edge9_Node000011_Node000012" title=" " alt="" coords="952,498,821,513,820,508,951,493"/>
+<area shape="poly" id="edge11_Node000013_Node000004" title=" " alt="" coords="518,125,288,116,288,111,518,120"/>
+<area shape="poly" id="edge12_Node000013_Node000005" title=" " alt="" coords="547,104,503,68,476,52,447,39,371,17,309,8,279,9,247,15,173,39,142,57,114,80,77,125,73,122,111,76,139,52,171,34,246,10,278,4,309,3,372,12,449,34,479,47,507,64,551,100"/>
+<area shape="poly" id="edge14_Node000013_Node000007" title=" " alt="" coords="554,149,509,195,480,218,449,239,407,260,361,276,269,299,183,312,114,316,114,311,182,306,268,294,360,271,405,255,447,234,477,214,506,191,550,146"/>
+<area shape="rect" id="Node000014" href="$sys__fs_8c.html#a729440766bc54111935da682ec73c007" title="Release fd and decrement its OFT refcount." alt="" coords="349,151,435,176"/>
+<area shape="poly" id="edge13_Node000013_Node000014" title=" " alt="" coords="518,139,435,157,434,152,517,134"/>
+<area shape="rect" id="Node000015" href="$vfs_8c.html#a7112bdeddce07fa71080853029871d3b" title="Duplicate oldfd into the specific slot newfd." alt="" coords="351,49,433,75"/>
+<area shape="poly" id="edge15_Node000013_Node000015" title=" " alt="" coords="522,110,429,77,431,72,523,105"/>
+<area shape="poly" id="edge16_Node000015_Node000004" title=" " alt="" coords="339,81,273,101,272,96,338,76"/>
+<area shape="rect" id="Node000016" href="$sys__fs_8c.html#aa0c6360eda6cab7b049de354b1c64b3e" title="Duplicate oldfd into the specific slot newfd." alt="" coords="189,49,271,75"/>
+<area shape="poly" id="edge17_Node000015_Node000016" title=" " alt="" coords="338,65,271,65,271,59,338,59"/>
+<area shape="rect" id="Node000018" href="$elf_8c.html#abc341e4c16cec5c8373c8be698b98528" title=" " alt="" coords="705,327,848,352"/>
+<area shape="poly" id="edge19_Node000017_Node000018" title=" " alt="" coords="916,342,848,342,848,337,916,337"/>
+<area shape="rect" id="Node000019" href="$elf_8c.html#a739e4d9510584d6ab91a42d22e7940ce" title="Check the executable open as fd and read its segments." alt="" coords="535,251,610,276"/>
+<area shape="poly" id="edge20_Node000018_Node000019" title=" " alt="" coords="728,324,607,279,609,274,730,319"/>
+<area shape="rect" id="Node000020" href="$src_2kernel_2process_2exec_8c.html#a63689961b7588a6cc8cc892cbee9c482" title="Replace the memory of the current process with a program." alt="" coords="336,352,448,377"/>
+<area shape="poly" id="edge25_Node000018_Node000020" title=" " alt="" coords="692,337,598,337,496,343,438,354,437,349,496,338,597,331,692,332"/>
+<area shape="rect" id="Node000022" href="$src_2kernel_2process_2exec_8c.html#adb64fdbcf55f33bfc37158fe2f04719c" title="Let go of the executable file of p." alt="" coords="496,352,649,377"/>
+<area shape="poly" id="edge26_Node000018_Node000022" title=" " alt="" coords="692,352,650,358,649,352,691,347"/>
+<area shape="poly" id="edge21_Node000019_Node000020" title=" " alt="" coords="525,284,497,298,473,315,450,335,418,354,415,350,446,330,470,311,495,293,523,279"/>
+<area shape="rect" id="Node000021" href="$src_2kernel_2process_2exec_8c.html#a1f9519ca3355a435d06b73e0fdd09c8e" title="Replace the program of the current process." alt="" coords="187,352,273,377"/>
+<area shape="poly" id="edge22_Node000020_Node000021" title=" " alt="" coords="322,367,274,367,274,362,322,362"/>
+<area shape="poly" id="edge23_Node000021_Node000005" title=" " alt="" coords="209,342,73,151,77,148,213,339"/>
+<area shape="poly" id="edge24_Node000021_Node000007" title=" " alt="" coords="174,350,106,329,108,324,175,345"/>
+<area shape="poly" id="edge27_Node000022_Node000020" title=" " alt="" coords="482,367,448,367,448,362,482,362"/>
+<area shape="rect" id="Node000023" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="351,401,433,427"/>
+<area shape="poly" id="edge28_Node000022_Node000023" title=" " alt="" coords="513,383,434,405,433,400,512,378"/>
+<area shape="poly" id="edge30_Node000030_Node000021" title=" " alt="" coords="916,406,775,427,607,446,449,454,385,451,335,442,307,429,281,413,242,380,246,376,284,409,309,425,337,437,385,446,449,449,607,441,774,422,915,401"/>
+<area shape="poly" id="edge32_Node000031_Node000023" title=" " alt="" coords="683,456,433,422,434,417,684,451"/>
 </map>

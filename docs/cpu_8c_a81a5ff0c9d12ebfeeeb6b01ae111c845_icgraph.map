@@ -1,0 +1,29 @@
+<map id="cpu_write_msr" name="cpu_write_msr">
+<area shape="rect" id="Node000001" title=" " alt="" coords="625,129,743,155"/>
+<area shape="rect" id="Node000002" href="$cpu_8c.html#a6df23643ade52a6f5f11177d8b9649db" title="Initialize the Page Attribute Table MSR." alt="" coords="289,5,391,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="645,125,576,94,477,59,389,33,390,28,478,54,578,89,648,121"/>
+<area shape="rect" id="Node000004" href="$cpu_8c.html#a1c5d89ceee7d8c90e90526e6fec26e6f" title="Set the FS base MSR for thread&#45;local storage." alt="" coords="447,104,576,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="611,134,576,129,577,124,612,129"/>
+<area shape="rect" id="Node000075" href="$cpu_8c.html#ac25c9e2f559736354e66003aaa14aa84" title="Set the GS base MSR." alt="" coords="445,153,577,179"/>
+<area shape="poly" id="edge12_Node000001_Node000075" title=" " alt="" coords="612,155,578,159,577,154,611,149"/>
+<area shape="rect" id="Node000076" href="$syscall__arch_8c.html#a797876702ac4b3a53fa69839f02642f4" title="Initialize syscall mechanism (set MSRs)." alt="" coords="464,203,559,228"/>
+<area shape="poly" id="edge14_Node000001_Node000076" title=" " alt="" coords="646,163,578,194,549,205,547,200,576,189,644,158"/>
+<area shape="rect" id="Node000003" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="5,104,68,129"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="275,17,197,22,156,30,117,44,96,57,77,73,49,105,45,102,73,69,93,53,115,40,155,25,197,17,275,12"/>
+<area shape="rect" id="Node000005" href="$src_2kernel_2process_2exec_8c.html#a1f9519ca3355a435d06b73e0fdd09c8e" title="Replace the program of the current process." alt="" coords="297,55,383,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="453,103,383,82,384,77,454,98"/>
+<area shape="rect" id="Node000008" href="$sched_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a process (called by scheduler or exec)." alt="" coords="291,104,389,129"/>
+<area shape="poly" id="edge8_Node000004_Node000008" title=" " alt="" coords="433,119,389,119,389,114,433,114"/>
+<area shape="rect" id="Node000074" href="$sys__proc_8c.html#a37d3d706252b0b830da2b891b0e2f903" title=" " alt="" coords="283,153,397,179"/>
+<area shape="poly" id="edge11_Node000004_Node000074" title=" " alt="" coords="454,136,386,156,384,151,452,131"/>
+<area shape="rect" id="Node000006" href="$proc_8c.html#af48ef070397b1d4b5ec6de39f59295bd" title="Start the process 1." alt="" coords="116,104,235,129"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="285,87,220,106,218,101,283,81"/>
+<area shape="rect" id="Node000007" href="$sys__proc_8c.html#aff57529deb872615714a892dfa6ab7bb" title="Run the program at pathname in place of the current one." alt="" coords="127,55,224,80"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="283,70,224,70,224,65,283,65"/>
+<area shape="poly" id="edge6_Node000006_Node000003" title=" " alt="" coords="102,119,68,119,68,114,102,114"/>
+<area shape="poly" id="edge10_Node000008_Node000006" title=" " alt="" coords="277,119,235,119,235,114,277,114"/>
+<area shape="rect" id="Node000009" href="$sched_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run." alt="" coords="118,153,233,179"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="285,136,220,156,218,151,283,131"/>
+<area shape="poly" id="edge13_Node000075_Node000074" title=" " alt="" coords="432,169,397,169,397,163,432,163"/>
+<area shape="poly" id="edge15_Node000076_Node000003" title=" " alt="" coords="450,227,380,232,294,232,203,221,158,209,115,194,93,181,73,164,45,131,49,128,77,160,96,176,117,189,159,204,204,215,295,226,380,227,450,221"/>
+</map>

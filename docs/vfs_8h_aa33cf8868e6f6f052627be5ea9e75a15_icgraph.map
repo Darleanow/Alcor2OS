@@ -1,13 +1,5 @@
 <map id="vfs_seek" name="vfs_seek">
-<area shape="rect" id="Node000001" title="Reposition the file offset of fd." alt="" coords="359,80,439,105"/>
-<area shape="rect" id="Node000002" href="$sys__mm_8c.html#a0d76fce616e6b2bfc5a09e0fa5df3ecd" title=" " alt="" coords="147,5,311,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="365,75,310,44,279,33,281,28,312,40,368,70"/>
-<area shape="rect" id="Node000004" href="$sys__io_8c.html#ada1f7c45065087a202187a787dd84cd4" title="Reposition the file offset of fd (lseek)." alt="" coords="185,55,272,80"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="345,87,272,76,273,71,346,82"/>
-<area shape="rect" id="Node000005" href="$sys__fs_8c.html#ac897a1cc4c3feace952df07d7cc30a63" title="Read count bytes from fd at absolute offset without moving the seek position." alt="" coords="177,104,281,129"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="345,103,282,112,281,107,345,98"/>
-<area shape="rect" id="Node000006" href="$sys__fs_8c.html#a430c96a16cfcfe001404dc60153f7414" title="Write count bytes to fd at absolute offset without moving the seek position." alt="" coords="175,153,283,179"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="366,115,312,143,277,156,275,151,310,138,364,110"/>
-<area shape="rect" id="Node000003" href="$sys__mm_8c.html#acad864e33862a96e5affd8f9f1003117" title=" " alt="" coords="5,5,99,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="133,21,99,21,99,15,133,15"/>
+<area shape="rect" id="Node000001" title="Reposition the file offset of fd." alt="" coords="140,5,220,31"/>
+<area shape="rect" id="Node000002" href="$sys__io_8c.html#aaf68f4d2a933da3b0ad089c1be4ccd65" title="Reposition the file offset of fd (lseek)." alt="" coords="5,5,92,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,21,92,21,92,15,126,15"/>
 </map>

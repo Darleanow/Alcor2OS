@@ -56,7 +56,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="init_8c.html#a1c331a7a74ce09db39150a3f2eea1c82" target="_top" xlink:title="Tear down the ncurses context.">
+<g id="a_Node000004"><a xlink:href="init_8c.html#a1c331a7a74ce09db39150a3f2eea1c82" target="_top" xlink:title="Forget spz_init(). The caller still calls endwin().">
 <polygon fill="white" stroke="#666666" points="350,-19 264,-19 264,0 350,0 350,-19"/>
 <text text-anchor="middle" x="307" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">spz_shutdown</text>
 </a>

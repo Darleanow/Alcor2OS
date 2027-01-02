@@ -1,17 +1,24 @@
 <map id="kzalloc" name="kzalloc">
-<area shape="rect" id="Node000001" title="Allocate zeroed memory." alt="" coords="5,80,73,105"/>
-<area shape="rect" id="Node000002" href="$heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" title="Allocate memory from kernel heap." alt="" coords="121,55,196,80"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,83,107,75,109,81,74,88"/>
-<area shape="rect" id="Node000012" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero&#45;fill a memory region." alt="" coords="129,104,188,129"/>
-<area shape="poly" id="edge7_Node000001_Node000012" title=" " alt="" coords="74,97,117,106,115,111,73,102"/>
-<area shape="rect" id="Node000003" href="$heap_8c.html#a80a00553c707307fbe9a99e6bd049c93" title="Find first free block that fits requested size." alt="" coords="244,5,365,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="195,52,253,33,254,38,197,57"/>
-<area shape="rect" id="Node000004" href="$heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c" title="Expand heap by allocating and mapping new physical pages." alt="" coords="250,55,359,80"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="196,65,236,65,236,70,196,70"/>
-<area shape="rect" id="Node000017" href="$heap_8c.html#a15c68711db9e68012ef973207327d37e" title="Split block if remaining space is sufficient." alt="" coords="259,104,351,129"/>
-<area shape="poly" id="edge6_Node000002_Node000017" title=" " alt="" coords="197,77,254,97,253,102,195,82"/>
-<area shape="rect" id="Node000005" href="$pmm_8c.html#abbcb83f4f3be161d39d232b00050e6f6" title="Allocate multiple contiguous physical pages." alt="" coords="413,31,553,56"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="359,57,399,52,400,57,360,63"/>
-<area shape="rect" id="Node000008" href="$vmm_8c.html#ae21b8be99797e7a1be0d7a5b328ef934" title="Map a virtual page to a physical page in the current address space." alt="" coords="437,80,529,105"/>
-<area shape="poly" id="edge5_Node000004_Node000008" title=" " alt="" coords="360,72,424,82,423,87,359,78"/>
+<area shape="rect" id="Node000001" title="Allocate zeroed memory." alt="" coords="5,107,73,132"/>
+<area shape="rect" id="Node000002" href="$heap_8c.html#ad228097e37d00d3d57eae3f5f44bc9eb" title="Allocate memory." alt="" coords="121,81,196,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="73,110,107,102,109,107,74,115"/>
+<area shape="rect" id="Node000009" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero memory region." alt="" coords="129,131,188,156"/>
+<area shape="poly" id="edge12_Node000001_Node000009" title=" " alt="" coords="74,124,117,132,115,137,73,129"/>
+<area shape="rect" id="Node000003" href="$heap_8c.html#a80a00553c707307fbe9a99e6bd049c93" title=" " alt="" coords="428,5,549,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="175,79,205,59,243,41,286,29,331,21,414,15,415,20,332,27,288,34,245,46,208,63,178,83"/>
+<area shape="rect" id="Node000005" href="$heap_8c.html#a8985c8323224b4f211c0f852ac4cfb2c" title="Add pages pages to the heap, as one free block." alt="" coords="244,105,353,131"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="197,98,231,104,230,109,196,103"/>
+<area shape="rect" id="Node000020" href="$heap_8c.html#ae0d89055f99521cfc89f534f2e7c7e7c" title=" " alt="" coords="246,155,351,180"/>
+<area shape="poly" id="edge8_Node000002_Node000020" title=" " alt="" coords="182,104,245,141,256,146,254,151,243,146,179,109"/>
+<area shape="rect" id="Node000021" href="$heap_8c.html#a15c68711db9e68012ef973207327d37e" title="Split block if remaining space is sufficient." alt="" coords="253,56,345,81"/>
+<area shape="poly" id="edge10_Node000002_Node000021" title=" " alt="" coords="196,85,239,77,240,82,197,90"/>
+<area shape="rect" id="Node000004" href="$heap_8c.html#a444ce2ebe88bbb90fa5b2cd7dfbcb830" title=" " alt="" coords="624,56,711,81"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="535,28,611,50,610,55,534,33"/>
+<area shape="rect" id="Node000006" href="$heap_8c.html#a2fb5592af3b4b1516acf785d047aae1b" title=" " alt="" coords="449,56,528,81"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="348,103,436,80,437,85,349,108"/>
+<area shape="rect" id="Node000007" href="$vmm_8c.html#a6244b5d7fe137846a4daf0e46f73cac0" title="Map zeroed pages in the current address space." alt="" coords="401,105,576,131"/>
+<area shape="poly" id="edge7_Node000005_Node000007" title=" " alt="" coords="354,115,387,115,387,121,354,121"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="528,66,610,66,610,71,528,71"/>
+<area shape="poly" id="edge9_Node000020_Node000004" title=" " alt="" coords="352,169,400,170,457,167,517,158,575,141,614,118,644,89,648,93,617,122,577,146,518,164,458,173,400,176,351,174"/>
+<area shape="poly" id="edge11_Node000021_Node000006" title=" " alt="" coords="345,66,436,66,436,71,345,71"/>
 </map>

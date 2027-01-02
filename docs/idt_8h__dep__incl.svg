@@ -122,7 +122,7 @@ var sectionId = 'dynsection-1';
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="keyboard_8c.html" target="_top" xlink:title="PS/2 keyboard driver with scancode translation.">
+<g id="a_Node000005"><a xlink:href="keyboard_8c.html" target="_top" xlink:title="PS/2 keyboard driver: one scancode per interrupt.">
 <polygon fill="white" stroke="#666666" points="420.5,-85 304.5,-85 304.5,-55 420.5,-55 420.5,-85"/>
 <text text-anchor="start" x="312.5" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">src/drivers/keyboard</text>
 <text text-anchor="middle" x="362.5" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">/keyboard.c</text>
@@ -178,7 +178,7 @@ var sectionId = 'dynsection-1';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="src_2kernel_2main_8c.html" target="_top" xlink:title="Kernel entry point and bring&#45;up sequence.">
+<g id="a_Node000008"><a xlink:href="src_2kernel_2main_8c.html" target="_top" xlink:title="Kernel entry point: start every subsystem, then the first program.">
 <polygon fill="white" stroke="#666666" points="808.5,-79.5 708.5,-79.5 708.5,-60.5 808.5,-60.5 808.5,-79.5"/>
 <text text-anchor="middle" x="758.5" y="-67.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/main.c</text>
 </a>

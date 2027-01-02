@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="CSI G (CHA) / CSI d (VPA) — absolute column or row positioning. Both are 1&#45;based on the wire and clam...">
+<g id="a_Node000001"><a xlink:title=" ">
 <polygon fill="#999999" stroke="#666666" points="103,-19 0,-19 0,0 103,0 103,-19"/>
 <text text-anchor="middle" x="51.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">csi_absolute_axis</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="csi_8c.html#a37411d42e9b1d6fea496d0d50b99507d" target="_top" xlink:title="Convenience for cursor&#45;movement sequences: parse first param, default to 1 when missing or zero.">
+<g id="a_Node000002"><a xlink:href="csi_8c.html#a37411d42e9b1d6fea496d0d50b99507d" target="_top" xlink:title="First parameter of a sequence, 1 when missing or zero.">
 <polygon fill="white" stroke="#666666" points="212,-19 139,-19 139,0 212,0 212,-19"/>
 <text text-anchor="middle" x="175.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">csi_param1</text>
 </a>
@@ -48,7 +48,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="csi_8c.html#a12726087c8c2716aab2cf78cff0f2a79" target="_top" xlink:title="Parse up to maxn decimal parameters from esc_buf into pv.">
+<g id="a_Node000003"><a xlink:href="csi_8c.html#a12726087c8c2716aab2cf78cff0f2a79" target="_top" xlink:title="Read the numbers of esc_buf. An empty one is 0, as in xterm.">
 <polygon fill="white" stroke="#666666" points="320,-19 248,-19 248,0 320,0 320,-19"/>
 <text text-anchor="middle" x="284" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">csi_params</text>
 </a>

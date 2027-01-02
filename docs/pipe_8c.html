@@ -88,11 +88,12 @@ $(function() {
 <div class="textblock"><code>#include &lt;<a class="el" href="console_8h_source.html">alcor2/drivers/console.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="errno_8h_source.html">alcor2/errno.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="kstdlib_8h_source.html">alcor2/kstdlib.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="heap_8h_source.html">alcor2/mm/heap.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="sched_8h_source.html">alcor2/proc/sched.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for pipe.c:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c__incl.svg" width="644" height="256"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c__incl.svg" width="100%" height="492"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
@@ -102,46 +103,57 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a54ad14193e9b8149834d2cb8a830f119" id="r_a54ad14193e9b8149834d2cb8a830f119"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a54ad14193e9b8149834d2cb8a830f119">PIPE_BUF_SIZE</a>&#160;&#160;&#160;4096</td></tr>
+<tr class="memitem:a54ad14193e9b8149834d2cb8a830f119" id="r_a54ad14193e9b8149834d2cb8a830f119"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a54ad14193e9b8149834d2cb8a830f119">PIPE_BUF_SIZE</a>&#160;&#160;&#160;65536</td></tr>
 <tr class="separator:a54ad14193e9b8149834d2cb8a830f119"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7e8190b91ab075052e415cd1e2478924" id="r_a7e8190b91ab075052e415cd1e2478924"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a7e8190b91ab075052e415cd1e2478924">MAX_PIPES</a>&#160;&#160;&#160;16</td></tr>
+<tr class="memitem:a7e8190b91ab075052e415cd1e2478924" id="r_a7e8190b91ab075052e415cd1e2478924"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a7e8190b91ab075052e415cd1e2478924">MAX_PIPES</a>&#160;&#160;&#160;64</td></tr>
 <tr class="separator:a7e8190b91ab075052e415cd1e2478924"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3dac782ff984af2f3e5bfbe9864d30a1" id="r_a3dac782ff984af2f3e5bfbe9864d30a1"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a3dac782ff984af2f3e5bfbe9864d30a1">PIPE_ATOMIC</a>&#160;&#160;&#160;4096</td></tr>
+<tr class="memdesc:a3dac782ff984af2f3e5bfbe9864d30a1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Writes up to this size are not mixed with others (POSIX PIPE_BUF).  <br /></td></tr>
+<tr class="separator:a3dac782ff984af2f3e5bfbe9864d30a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:a6e56d0e85fc7914f204312ebf0b15fea" id="r_a6e56d0e85fc7914f204312ebf0b15fea"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structpipe.html">pipe</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a></td></tr>
+<tr class="memitem:a6e56d0e85fc7914f204312ebf0b15fea" id="r_a6e56d0e85fc7914f204312ebf0b15fea"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structpipe.html">pipe</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a></td></tr>
 <tr class="separator:a6e56d0e85fc7914f204312ebf0b15fea"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ac9ccbd4c1701eb8aa9c65517dfa693c5" id="r_ac9ccbd4c1701eb8aa9c65517dfa693c5"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#ac9ccbd4c1701eb8aa9c65517dfa693c5">alloc_pipe</a> (void)</td></tr>
-<tr class="memdesc:ac9ccbd4c1701eb8aa9c65517dfa693c5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Find a free pipe slot, zero it, and mark both ends open.  <br /></td></tr>
-<tr class="separator:ac9ccbd4c1701eb8aa9c65517dfa693c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:adb0edb6e17dfb3d1b33d1bb0959cc573" id="r_adb0edb6e17dfb3d1b33d1bb0959cc573"><td class="memItemLeft" align="right" valign="top">void *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#adb0edb6e17dfb3d1b33d1bb0959cc573">pipe_alloc_obj</a> (void)</td></tr>
+<tr class="memitem:a194e7e916e78900b67d4f73683313478" id="r_a194e7e916e78900b67d4f73683313478"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a194e7e916e78900b67d4f73683313478">pipe_changed</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">p</a>)</td></tr>
+<tr class="separator:a194e7e916e78900b67d4f73683313478"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a749fa8b8f05fd275bed638f6110bb81f" id="r_a749fa8b8f05fd275bed638f6110bb81f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a749fa8b8f05fd275bed638f6110bb81f">pipe_used</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">p</a>)</td></tr>
+<tr class="separator:a749fa8b8f05fd275bed638f6110bb81f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af67ebd528636487167d0a9d522643b6e" id="r_af67ebd528636487167d0a9d522643b6e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#af67ebd528636487167d0a9d522643b6e">pipe_space</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">p</a>)</td></tr>
+<tr class="separator:af67ebd528636487167d0a9d522643b6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:adb0edb6e17dfb3d1b33d1bb0959cc573" id="r_adb0edb6e17dfb3d1b33d1bb0959cc573"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#adb0edb6e17dfb3d1b33d1bb0959cc573">pipe_alloc_obj</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="memdesc:adb0edb6e17dfb3d1b33d1bb0959cc573"><td class="mdescLeft">&#160;</td><td class="mdescRight">Allocate a fresh pipe object with both ends open.  <br /></td></tr>
 <tr class="separator:adb0edb6e17dfb3d1b33d1bb0959cc573"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a62f7491c178fbe7b1df4adce79090bb9" id="r_a62f7491c178fbe7b1df4adce79090bb9"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a62f7491c178fbe7b1df4adce79090bb9">pipe_poll_read_ready</a> (const void *pipe_ptr)</td></tr>
-<tr class="memdesc:a62f7491c178fbe7b1df4adce79090bb9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether a read would return data immediately.  <br /></td></tr>
-<tr class="separator:a62f7491c178fbe7b1df4adce79090bb9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a30403a0609edca58ce6c8bebd7bc6193" id="r_a30403a0609edca58ce6c8bebd7bc6193"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a30403a0609edca58ce6c8bebd7bc6193">pipe_poll_write_ready</a> (const void *pipe_ptr)</td></tr>
-<tr class="memdesc:a30403a0609edca58ce6c8bebd7bc6193"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether a write would proceed without blocking.  <br /></td></tr>
-<tr class="separator:a30403a0609edca58ce6c8bebd7bc6193"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7d66e396964519ed6952f9c60577644f" id="r_a7d66e396964519ed6952f9c60577644f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a7d66e396964519ed6952f9c60577644f">pipe_rd_release</a> (void *pipe_ptr)</td></tr>
-<tr class="memdesc:a7d66e396964519ed6952f9c60577644f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the read end of a pipe.  <br /></td></tr>
-<tr class="separator:a7d66e396964519ed6952f9c60577644f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac2e75fc6920fc0eca44b783714aa1544" id="r_ac2e75fc6920fc0eca44b783714aa1544"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#ac2e75fc6920fc0eca44b783714aa1544">pipe_wr_release</a> (void *pipe_ptr)</td></tr>
-<tr class="memdesc:ac2e75fc6920fc0eca44b783714aa1544"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the write end of a pipe.  <br /></td></tr>
-<tr class="separator:ac2e75fc6920fc0eca44b783714aa1544"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac067fb884c8b5856f687b5777b88f5c1" id="r_ac067fb884c8b5856f687b5777b88f5c1"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#ac067fb884c8b5856f687b5777b88f5c1">pipe_read_obj</a> (void *pipe_ptr, void *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> count)</td></tr>
-<tr class="memdesc:ac067fb884c8b5856f687b5777b88f5c1"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read up to <code>count</code> bytes from the pipe's read end.  <br /></td></tr>
-<tr class="separator:ac067fb884c8b5856f687b5777b88f5c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5c16a89b7c4822d4587cee68c0f93c49" id="r_a5c16a89b7c4822d4587cee68c0f93c49"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a5c16a89b7c4822d4587cee68c0f93c49">pipe_write_obj</a> (void *pipe_ptr, const void *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> count)</td></tr>
-<tr class="memdesc:a5c16a89b7c4822d4587cee68c0f93c49"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write up to <code>count</code> bytes to the pipe's write end.  <br /></td></tr>
-<tr class="separator:a5c16a89b7c4822d4587cee68c0f93c49"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8a7c640c534f1e043f4b654728210bc4" id="r_a8a7c640c534f1e043f4b654728210bc4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a8a7c640c534f1e043f4b654728210bc4">pipe_poll_read_ready</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *<a class="el" href="structpipe.html">pipe</a>)</td></tr>
+<tr class="memdesc:a8a7c640c534f1e043f4b654728210bc4"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether a read would return data immediately.  <br /></td></tr>
+<tr class="separator:a8a7c640c534f1e043f4b654728210bc4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3e977e6e6cea9b381b0aa855f8634955" id="r_a3e977e6e6cea9b381b0aa855f8634955"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a3e977e6e6cea9b381b0aa855f8634955">pipe_poll_write_ready</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *<a class="el" href="structpipe.html">pipe</a>)</td></tr>
+<tr class="memdesc:a3e977e6e6cea9b381b0aa855f8634955"><td class="mdescLeft">&#160;</td><td class="mdescRight">Check whether a write would proceed without blocking.  <br /></td></tr>
+<tr class="separator:a3e977e6e6cea9b381b0aa855f8634955"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f713f3b75c2019088bf3d961dfba35b" id="r_a3f713f3b75c2019088bf3d961dfba35b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a3f713f3b75c2019088bf3d961dfba35b">pipe_close_end</a> (<a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">p</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> *<a class="el" href="tty_8c.html#a95366761e7ebe36efd99d3bde8dec67c">end</a>)</td></tr>
+<tr class="separator:a3f713f3b75c2019088bf3d961dfba35b"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a91679a09e4a3fe0a9bc4eb5d3c1f9c24" id="r_a91679a09e4a3fe0a9bc4eb5d3c1f9c24"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a91679a09e4a3fe0a9bc4eb5d3c1f9c24">pipe_rd_release</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *<a class="el" href="structpipe.html">pipe</a>)</td></tr>
+<tr class="memdesc:a91679a09e4a3fe0a9bc4eb5d3c1f9c24"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the read end of a pipe.  <br /></td></tr>
+<tr class="separator:a91679a09e4a3fe0a9bc4eb5d3c1f9c24"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a8f9deba8f5510c36623e8c756c5517f5" id="r_a8f9deba8f5510c36623e8c756c5517f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a8f9deba8f5510c36623e8c756c5517f5">pipe_wr_release</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *<a class="el" href="structpipe.html">pipe</a>)</td></tr>
+<tr class="memdesc:a8f9deba8f5510c36623e8c756c5517f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release the write end of a pipe.  <br /></td></tr>
+<tr class="separator:a8f9deba8f5510c36623e8c756c5517f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a4dca1af1a843f0f09446b535f37fa145" id="r_a4dca1af1a843f0f09446b535f37fa145"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a4dca1af1a843f0f09446b535f37fa145">until_wrap</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">position</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> size)</td></tr>
+<tr class="memdesc:a4dca1af1a843f0f09446b535f37fa145"><td class="mdescLeft">&#160;</td><td class="mdescRight">Bytes of a transfer that fit before the end of the ring.  <br /></td></tr>
+<tr class="separator:a4dca1af1a843f0f09446b535f37fa145"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0808e79c1f5d4088525ea36f30518d10" id="r_a0808e79c1f5d4088525ea36f30518d10"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a0808e79c1f5d4088525ea36f30518d10">pipe_read_obj</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *<a class="el" href="structpipe.html">pipe</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="ls_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>)</td></tr>
+<tr class="memdesc:a0808e79c1f5d4088525ea36f30518d10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read up to <code>count</code> bytes from the pipe's read end.  <br /></td></tr>
+<tr class="separator:a0808e79c1f5d4088525ea36f30518d10"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3d67b2d86535ddef90ead670bbe53f10" id="r_a3d67b2d86535ddef90ead670bbe53f10"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a3d67b2d86535ddef90ead670bbe53f10">pipe_write_obj</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *<a class="el" href="structpipe.html">pipe</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="ls_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>)</td></tr>
+<tr class="memdesc:a3d67b2d86535ddef90ead670bbe53f10"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write up to <code>count</code> bytes to the pipe's write end.  <br /></td></tr>
+<tr class="separator:a3d67b2d86535ddef90ead670bbe53f10"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a3d13103c749fe764037bf22f7f223a90" id="r_a3d13103c749fe764037bf22f7f223a90"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a3d13103c749fe764037bf22f7f223a90">pipes</a> [<a class="el" href="pipe_8c.html#a7e8190b91ab075052e415cd1e2478924">MAX_PIPES</a>]</td></tr>
+<tr class="memitem:a3d13103c749fe764037bf22f7f223a90" id="r_a3d13103c749fe764037bf22f7f223a90"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pipe_8c.html#a3d13103c749fe764037bf22f7f223a90">pipes</a> [<a class="el" href="pipe_8c.html#a7e8190b91ab075052e415cd1e2478924">MAX_PIPES</a>]</td></tr>
 <tr class="separator:a3d13103c749fe764037bf22f7f223a90"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
@@ -155,10 +167,26 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define MAX_PIPES&#160;&#160;&#160;16</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> MAX_PIPES&#160;&#160;&#160;64</td>
         </tr>
       </table>
 </div><div class="memdoc">
+
+</div>
+</div>
+<a id="a3dac782ff984af2f3e5bfbe9864d30a1" name="a3dac782ff984af2f3e5bfbe9864d30a1"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3dac782ff984af2f3e5bfbe9864d30a1">&#9670;&#160;</a></span>PIPE_ATOMIC</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> PIPE_ATOMIC&#160;&#160;&#160;4096</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Writes up to this size are not mixed with others (POSIX PIPE_BUF). </p>
 
 </div>
 </div>
@@ -169,7 +197,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PIPE_BUF_SIZE&#160;&#160;&#160;4096</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> PIPE_BUF_SIZE&#160;&#160;&#160;65536</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -184,7 +212,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">typedef struct <a class="el" href="structpipe.html">pipe</a> <a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a></td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structpipe.html">pipe</a> <a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -192,44 +220,6 @@ Variables</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="ac9ccbd4c1701eb8aa9c65517dfa693c5" name="ac9ccbd4c1701eb8aa9c65517dfa693c5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac9ccbd4c1701eb8aa9c65517dfa693c5">&#9670;&#160;</a></span>alloc_pipe()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static <a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a> * alloc_pipe </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Find a free pipe slot, zero it, and mark both ends open. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_ac9ccbd4c1701eb8aa9c65517dfa693c5_cgraph.svg" width="338" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_ac9ccbd4c1701eb8aa9c65517dfa693c5_icgraph.svg" width="523" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
 <a id="adb0edb6e17dfb3d1b33d1bb0959cc573" name="adb0edb6e17dfb3d1b33d1bb0959cc573"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#adb0edb6e17dfb3d1b33d1bb0959cc573">&#9670;&#160;</a></span>pipe_alloc_obj()</h2>
 
@@ -237,9 +227,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void * pipe_alloc_obj </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> * pipe_alloc_obj </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -251,7 +241,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_adb0edb6e17dfb3d1b33d1bb0959cc573_cgraph.svg" width="500" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_adb0edb6e17dfb3d1b33d1bb0959cc573_cgraph.svg" width="100%" height="439"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
@@ -261,16 +251,98 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a62f7491c178fbe7b1df4adce79090bb9" name="a62f7491c178fbe7b1df4adce79090bb9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a62f7491c178fbe7b1df4adce79090bb9">&#9670;&#160;</a></span>pipe_poll_read_ready()</h2>
+<a id="a194e7e916e78900b67d4f73683313478" name="a194e7e916e78900b67d4f73683313478"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a194e7e916e78900b67d4f73683313478">&#9670;&#160;</a></span>pipe_changed()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> pipe_changed </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_a194e7e916e78900b67d4f73683313478_cgraph.svg" width="439" height="62"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a194e7e916e78900b67d4f73683313478_icgraph.svg" width="100%" height="454"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a3f713f3b75c2019088bf3d961dfba35b" name="a3f713f3b75c2019088bf3d961dfba35b"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f713f3b75c2019088bf3d961dfba35b">&#9670;&#160;</a></span>pipe_close_end()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> pipe_close_end </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> *&#160;</td>
+          <td class="paramname"><em>end</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_a3f713f3b75c2019088bf3d961dfba35b_cgraph.svg" width="631" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a3f713f3b75c2019088bf3d961dfba35b_icgraph.svg" width="100%" height="512"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a8a7c640c534f1e043f4b654728210bc4" name="a8a7c640c534f1e043f4b654728210bc4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8a7c640c534f1e043f4b654728210bc4">&#9670;&#160;</a></span>pipe_poll_read_ready()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool pipe_poll_read_ready </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> pipe_poll_read_ready </td>
           <td>(</td>
-          <td class="paramtype">const void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>pipe</em></td><td>)</td>
           <td></td>
         </tr>
@@ -286,23 +358,28 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 <div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_a8a7c640c534f1e043f4b654728210bc4_cgraph.svg" width="308" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a62f7491c178fbe7b1df4adce79090bb9_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a8a7c640c534f1e043f4b654728210bc4_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="a30403a0609edca58ce6c8bebd7bc6193" name="a30403a0609edca58ce6c8bebd7bc6193"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a30403a0609edca58ce6c8bebd7bc6193">&#9670;&#160;</a></span>pipe_poll_write_ready()</h2>
+<a id="a3e977e6e6cea9b381b0aa855f8634955" name="a3e977e6e6cea9b381b0aa855f8634955"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3e977e6e6cea9b381b0aa855f8634955">&#9670;&#160;</a></span>pipe_poll_write_ready()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool pipe_poll_write_ready </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> pipe_poll_write_ready </td>
           <td>(</td>
-          <td class="paramtype">const void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>pipe</em></td><td>)</td>
           <td></td>
         </tr>
@@ -318,23 +395,28 @@ Here is the caller graph for this function:</div>
   </dd>
 </dl>
 <div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_a3e977e6e6cea9b381b0aa855f8634955_cgraph.svg" width="455" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a30403a0609edca58ce6c8bebd7bc6193_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a3e977e6e6cea9b381b0aa855f8634955_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="a7d66e396964519ed6952f9c60577644f" name="a7d66e396964519ed6952f9c60577644f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7d66e396964519ed6952f9c60577644f">&#9670;&#160;</a></span>pipe_rd_release()</h2>
+<a id="a91679a09e4a3fe0a9bc4eb5d3c1f9c24" name="a91679a09e4a3fe0a9bc4eb5d3c1f9c24"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a91679a09e4a3fe0a9bc4eb5d3c1f9c24">&#9670;&#160;</a></span>pipe_rd_release()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void pipe_rd_release </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> pipe_rd_release </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>pipe</em></td><td>)</td>
           <td></td>
         </tr>
@@ -342,28 +424,22 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Release the read end of a pipe. </p>
-<p>Decrements the read-open counter. When it reaches zero, any blocked writer is woken so it can return <code>-EPIPE</code>. Frees the pipe object if both ends are now closed.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">pipe</td><td>Opaque pipe pointer. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Decrements the read-open counter. When it reaches zero, any blocked writer is woken so it can return <code>-EPIPE</code>. Frees the pipe object if both ends are now closed. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_a7d66e396964519ed6952f9c60577644f_cgraph.svg" width="275" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a91679a09e4a3fe0a9bc4eb5d3c1f9c24_cgraph.svg" width="100%" height="420"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a7d66e396964519ed6952f9c60577644f_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a91679a09e4a3fe0a9bc4eb5d3c1f9c24_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="ac067fb884c8b5856f687b5777b88f5c1" name="ac067fb884c8b5856f687b5777b88f5c1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac067fb884c8b5856f687b5777b88f5c1">&#9670;&#160;</a></span>pipe_read_obj()</h2>
+<a id="a0808e79c1f5d4088525ea36f30518d10" name="a0808e79c1f5d4088525ea36f30518d10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0808e79c1f5d4088525ea36f30518d10">&#9670;&#160;</a></span>pipe_read_obj()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -371,13 +447,13 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> pipe_read_obj </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>pipe</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>buf</em>, </td>
         </tr>
         <tr>
@@ -398,36 +474,101 @@ Here is the caller graph for this function:</div>
 <p>Blocks if the buffer is empty and the write end is still open. Returns 0 (EOF) when the write end is closed and the buffer is drained.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">pipe</td><td>Opaque pipe pointer. </td></tr>
-    <tr><td class="paramname">buf</td><td>Destination buffer. </td></tr>
     <tr><td class="paramname">count</td><td>Maximum bytes to read. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Bytes read (≥ 0), or negative <code>-errno</code> on error. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Bytes read (&gt;= 0), or negative <code>-errno</code> on error. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_ac067fb884c8b5856f687b5777b88f5c1_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a0808e79c1f5d4088525ea36f30518d10_cgraph.svg" width="100%" height="532"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_ac067fb884c8b5856f687b5777b88f5c1_icgraph.svg" width="604" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_a0808e79c1f5d4088525ea36f30518d10_icgraph.svg" width="515" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="ac2e75fc6920fc0eca44b783714aa1544" name="ac2e75fc6920fc0eca44b783714aa1544"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac2e75fc6920fc0eca44b783714aa1544">&#9670;&#160;</a></span>pipe_wr_release()</h2>
+<a id="af67ebd528636487167d0a9d522643b6e" name="af67ebd528636487167d0a9d522643b6e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af67ebd528636487167d0a9d522643b6e">&#9670;&#160;</a></span>pipe_space()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pipe_space </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_af67ebd528636487167d0a9d522643b6e_cgraph.svg" width="242" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_af67ebd528636487167d0a9d522643b6e_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a749fa8b8f05fd275bed638f6110bb81f" name="a749fa8b8f05fd275bed638f6110bb81f"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a749fa8b8f05fd275bed638f6110bb81f">&#9670;&#160;</a></span>pipe_used()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pipe_used </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="pipe_8c.html#a6e56d0e85fc7914f204312ebf0b15fea">pipe_t</a> *&#160;</td>
+          <td class="paramname"><em>p</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a749fa8b8f05fd275bed638f6110bb81f_icgraph.svg" width="100%" height="438"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a8f9deba8f5510c36623e8c756c5517f5" name="a8f9deba8f5510c36623e8c756c5517f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8f9deba8f5510c36623e8c756c5517f5">&#9670;&#160;</a></span>pipe_wr_release()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void pipe_wr_release </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> pipe_wr_release </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>pipe</em></td><td>)</td>
           <td></td>
         </tr>
@@ -435,28 +576,22 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Release the write end of a pipe. </p>
-<p>Decrements the write-open counter. When it reaches zero, any blocked reader is woken so it can return EOF (0). Frees the pipe object if both ends are now closed.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">pipe</td><td>Opaque pipe pointer. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Decrements the write-open counter. When it reaches zero, any blocked reader is woken so it can return EOF (0). Frees the pipe object if both ends are now closed. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_ac2e75fc6920fc0eca44b783714aa1544_cgraph.svg" width="278" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a8f9deba8f5510c36623e8c756c5517f5_cgraph.svg" width="100%" height="420"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_ac2e75fc6920fc0eca44b783714aa1544_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a8f9deba8f5510c36623e8c756c5517f5_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="a5c16a89b7c4822d4587cee68c0f93c49" name="a5c16a89b7c4822d4587cee68c0f93c49"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5c16a89b7c4822d4587cee68c0f93c49">&#9670;&#160;</a></span>pipe_write_obj()</h2>
+<a id="a3d67b2d86535ddef90ead670bbe53f10" name="a3d67b2d86535ddef90ead670bbe53f10"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3d67b2d86535ddef90ead670bbe53f10">&#9670;&#160;</a></span>pipe_write_obj()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -464,13 +599,13 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> pipe_write_obj </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>pipe</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>buf</em>, </td>
         </tr>
         <tr>
@@ -491,22 +626,63 @@ Here is the caller graph for this function:</div>
 <p>Blocks when the ring buffer is full and the read end is still open. Returns <code>-EPIPE</code> if the read end has been closed.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">pipe</td><td>Opaque pipe pointer. </td></tr>
-    <tr><td class="paramname">buf</td><td>Source buffer. </td></tr>
     <tr><td class="paramname">count</td><td>Bytes to write. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Bytes written (≥ 0), or negative <code>-errno</code> on error. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Bytes written (&gt;= 0), or negative <code>-errno</code> on error. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a5c16a89b7c4822d4587cee68c0f93c49_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pipe_8c_a3d67b2d86535ddef90ead670bbe53f10_cgraph.svg" width="100%" height="543"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_a5c16a89b7c4822d4587cee68c0f93c49_icgraph.svg" width="547" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_a3d67b2d86535ddef90ead670bbe53f10_icgraph.svg" width="531" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a4dca1af1a843f0f09446b535f37fa145" name="a4dca1af1a843f0f09446b535f37fa145"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a4dca1af1a843f0f09446b535f37fa145">&#9670;&#160;</a></span>until_wrap()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> until_wrap </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>position</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+
+<p>Bytes of a transfer that fit before the end of the ring. </p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="pipe_8c_a4dca1af1a843f0f09446b535f37fa145_icgraph.svg" width="530" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

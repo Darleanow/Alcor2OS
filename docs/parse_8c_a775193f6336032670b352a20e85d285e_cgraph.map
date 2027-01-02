@@ -1,0 +1,42 @@
+<map id="parse_command" name="parse_command">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,149,136,175"/>
+<area shape="rect" id="Node000002" href="$ast_8c.html#adc35e30625072a4cd238ef21110f80c3" title="Node with everything else at zero." alt="" coords="193,75,269,100"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,147,190,103,192,108,100,152"/>
+<area shape="rect" id="Node000007" href="$parse_8c.html#abe5ec905031572e4c19ed8fdbd9052fb" title=" " alt="" coords="195,332,267,357"/>
+<area shape="poly" id="edge5_Node000001_Node000007" title=" " alt="" coords="82,173,123,236,152,274,186,311,199,322,196,326,182,315,148,278,118,239,77,176"/>
+<area shape="rect" id="Node000008" href="$lexer_8c.html#a94c5d5442b9568f6be76c31ef7dc783e" title="Take the text of the current word, and go to the next token." alt="" coords="474,205,590,231"/>
+<area shape="poly" id="edge6_Node000001_Node000008" title=" " alt="" coords="126,172,184,183,332,201,461,211,460,217,331,206,184,189,125,177"/>
+<area shape="rect" id="Node000019" href="$parse_8c.html#a31afbd9ac526a95430c86bf669d328c5" title=" " alt="" coords="184,149,279,175"/>
+<area shape="poly" id="edge11_Node000001_Node000019" title=" " alt="" coords="136,159,170,159,170,165,136,165"/>
+<area shape="rect" id="Node000025" href="$ast_8c.html#a9b282e9847f270f07446d768d57a1551" title="Add a word. The list owns it." alt="" coords="327,5,425,31"/>
+<area shape="poly" id="edge23_Node000001_Node000025" title=" " alt="" coords="81,147,122,104,151,80,183,60,248,35,312,22,313,27,250,40,185,64,154,84,126,108,85,151"/>
+<area shape="rect" id="Node000003" href="$mem_8c.html#a48fd89853e114e06bf2e4a0accd2462d" title="Allocate and fill with zeros." alt="" coords="331,55,421,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="269,79,316,73,317,78,270,85"/>
+<area shape="rect" id="Node000004" href="$mem_8c.html#a79913fb7cbbca21d5e7b6674ebcd5022" title="Resize old, which can be NULL." alt="" coords="481,5,583,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="416,52,477,32,479,37,418,57"/>
+<area shape="rect" id="Node000005" href="$compiler__abi_8c.html#a1aeb4017ca34da59589e381fd2d963ee" title=" " alt="" coords="494,55,570,80"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="422,65,480,65,480,70,422,70"/>
+<area shape="rect" id="Node000009" href="$lexer_8c.html#ac464d0a8194edd9023aa318de0a75bc6" title="Go to the next token. After an error there are only TOK_EOF." alt="" coords="639,205,717,231"/>
+<area shape="poly" id="edge7_Node000008_Node000009" title=" " alt="" coords="590,215,625,215,625,221,590,221"/>
+<area shape="rect" id="Node000010" href="$lexer_8c.html#acc35150e220b1c44c5294bedf0f1c633" title=" " alt="" coords="949,180,1020,205"/>
+<area shape="poly" id="edge8_Node000009_Node000010" title=" " alt="" coords="718,228,757,238,803,245,852,247,901,239,929,228,955,212,958,216,932,232,902,245,852,252,802,250,756,243,717,233"/>
+<area shape="rect" id="Node000011" href="$lexer_8c.html#aec91de0903545977b0e21a38515c5480" title=" " alt="" coords="788,205,879,231"/>
+<area shape="poly" id="edge9_Node000009_Node000011" title=" " alt="" coords="717,215,774,215,774,221,717,221"/>
+<area shape="poly" id="edge10_Node000011_Node000010" title=" " alt="" coords="878,208,935,198,936,203,879,213"/>
+<area shape="poly" id="edge13_Node000019_Node000003" title=" " alt="" coords="250,147,343,85,346,90,253,151"/>
+<area shape="poly" id="edge12_Node000019_Node000009" title=" " alt="" coords="262,172,355,208,414,226,474,239,532,245,590,239,626,232,627,237,591,245,532,250,473,245,412,231,353,213,260,177"/>
+<area shape="rect" id="Node000020" href="$parse_8c.html#adc7b9b5ea807f49d4707e6927d1a810d" title=" " alt="" coords="473,104,591,129"/>
+<area shape="poly" id="edge14_Node000019_Node000020" title=" " alt="" coords="278,150,326,141,459,122,460,127,327,146,279,155"/>
+<area shape="rect" id="Node000024" href="$parse_8c.html#a26213d896a9db84d6b8e8f51fcc3aeca" title=" " alt="" coords="331,156,421,181"/>
+<area shape="poly" id="edge20_Node000019_Node000024" title=" " alt="" coords="279,162,318,163,317,169,279,167"/>
+<area shape="poly" id="edge17_Node000020_Node000009" title=" " alt="" coords="553,127,640,189,649,195,646,200,637,194,550,132"/>
+<area shape="rect" id="Node000021" href="$parse_8c.html#a5fc1143f080267b34b94296c09194fa3" title=" " alt="" coords="639,155,717,180"/>
+<area shape="poly" id="edge15_Node000020_Node000021" title=" " alt="" coords="570,127,629,148,627,153,569,132"/>
+<area shape="rect" id="Node000023" href="$lexer_8c.html#ac839fdc48e82f2365829d2b4cace7a21" title="Take the lines below the current one, up to end." alt="" coords="765,104,901,129"/>
+<area shape="poly" id="edge18_Node000020_Node000023" title=" " alt="" coords="591,114,751,114,751,119,591,119"/>
+<area shape="poly" id="edge16_Node000021_Node000010" title=" " alt="" coords="718,168,935,186,935,191,718,173"/>
+<area shape="poly" id="edge19_Node000023_Node000010" title=" " alt="" coords="863,127,903,146,949,171,947,176,900,151,861,132"/>
+<area shape="poly" id="edge22_Node000024_Node000008" title=" " alt="" coords="418,179,479,199,477,204,416,184"/>
+<area shape="poly" id="edge21_Node000024_Node000021" title=" " alt="" coords="421,166,625,165,625,170,421,171"/>
+<area shape="poly" id="edge24_Node000025_Node000004" title=" " alt="" coords="425,15,467,15,467,21,425,21"/>
+</map>

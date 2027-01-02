@@ -96,27 +96,27 @@ Include dependency graph for cache.c:</div>
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="nested-classes" name="nested-classes"></a>
 Classes</h2></td></tr>
 <tr class="memitem:"><td class="memItemLeft" align="right" valign="top">struct &#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structblock__pool__entry__t.html">block_pool_entry_t</a></td></tr>
-<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One slot of the scratch pool — the block payload plus a busy flag.  <a href="structblock__pool__entry__t.html#details">More...</a><br /></td></tr>
+<tr class="memdesc:"><td class="mdescLeft">&#160;</td><td class="mdescRight">One slot of the scratch pool - the block payload plus a busy flag.  <a href="structblock__pool__entry__t.html#details">More...</a><br /></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
 <tr class="memitem:a8a62396b0bb6fb9b445be9aa68c99e3a" id="r_a8a62396b0bb6fb9b445be9aa68c99e3a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cache_8c.html#a8a62396b0bb6fb9b445be9aa68c99e3a">cache_get_block</a> (<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> size)</td></tr>
-<tr class="memdesc:a8a62396b0bb6fb9b445be9aa68c99e3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow a one-block scratch buffer from the pool.  <br /></td></tr>
+<tr class="memdesc:a8a62396b0bb6fb9b445be9aa68c99e3a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Borrow a scratch buffer, from the pool if it fits.  <br /></td></tr>
 <tr class="separator:a8a62396b0bb6fb9b445be9aa68c99e3a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3f836c60fb5837ae4127d5de332b462e" id="r_a3f836c60fb5837ae4127d5de332b462e"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cache_8c.html#a3f836c60fb5837ae4127d5de332b462e">cache_put_block</a> (<a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *buf)</td></tr>
-<tr class="memdesc:a3f836c60fb5837ae4127d5de332b462e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Return a buffer obtained from <a class="el" href="cache_8c.html#a8a62396b0bb6fb9b445be9aa68c99e3a">cache_get_block</a>.  <br /></td></tr>
+<tr class="memitem:a3f836c60fb5837ae4127d5de332b462e" id="r_a3f836c60fb5837ae4127d5de332b462e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cache_8c.html#a3f836c60fb5837ae4127d5de332b462e">cache_put_block</a> (<a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *buf)</td></tr>
+<tr class="memdesc:a3f836c60fb5837ae4127d5de332b462e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Release a buffer previously returned by <a class="el" href="cache_8c.html#a8a62396b0bb6fb9b445be9aa68c99e3a">cache_get_block</a>.  <br /></td></tr>
 <tr class="separator:a3f836c60fb5837ae4127d5de332b462e"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a7474c859d1303202512caecdf58a5f59" id="r_a7474c859d1303202512caecdf58a5f59"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structblock__pool__entry__t.html">block_pool_entry_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cache_8c.html#a7474c859d1303202512caecdf58a5f59">g_block_pool</a> [<a class="el" href="src_2fs_2ext2_2internal_8h.html#aaa20134c0df4a9907973c62d161fc7f0">EXT2_BLOCK_CACHE_SIZE</a>]</td></tr>
-<tr class="memdesc:a7474c859d1303202512caecdf58a5f59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Static pool — sized at <a class="el" href="src_2fs_2ext2_2internal_8h.html#aaa20134c0df4a9907973c62d161fc7f0">EXT2_BLOCK_CACHE_SIZE</a> entries to overlap the deepest indirect-block walk plus a few concurrent metadata reads.  <br /></td></tr>
+<tr class="memitem:a7474c859d1303202512caecdf58a5f59" id="r_a7474c859d1303202512caecdf58a5f59"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="structblock__pool__entry__t.html">block_pool_entry_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="cache_8c.html#a7474c859d1303202512caecdf58a5f59">g_block_pool</a> [<a class="el" href="src_2fs_2ext2_2internal_8h.html#aaa20134c0df4a9907973c62d161fc7f0">EXT2_BLOCK_CACHE_SIZE</a>]</td></tr>
+<tr class="memdesc:a7474c859d1303202512caecdf58a5f59"><td class="mdescLeft">&#160;</td><td class="mdescRight">Static pool - sized at <a class="el" href="src_2fs_2ext2_2internal_8h.html#aaa20134c0df4a9907973c62d161fc7f0">EXT2_BLOCK_CACHE_SIZE</a> entries to overlap the deepest indirect-block walk plus a few concurrent metadata reads.  <br /></td></tr>
 <tr class="separator:a7474c859d1303202512caecdf58a5f59"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Single-block scratch pool for one-off ext2 metadata reads. </p>
-<p>Not a block-content cache — the underlying blockdev (ATA driver) owns its own sector cache. This pool just sidesteps <code>kmalloc</code> churn for the burst of one-block metadata reads that every fs operation issues (superblock, group descriptors, inode table, bitmap, indirect block). </p>
+<p>Not a block-content cache - the blocks are kept by <code><a class="el" href="block__cache_8c.html" title="Disk blocks kept in memory, with delayed writes.">block_cache.c</a></code>. This pool just sidesteps <code>kmalloc</code> churn for the burst of one-block metadata reads that every fs operation issues (superblock, group descriptors, inode table, bitmap, indirect block). </p>
 </div><h2 class="groupheader">Function Documentation</h2>
 <a id="a8a62396b0bb6fb9b445be9aa68c99e3a" name="a8a62396b0bb6fb9b445be9aa68c99e3a"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a8a62396b0bb6fb9b445be9aa68c99e3a">&#9670;&#160;</a></span>cache_get_block()</h2>
@@ -134,25 +134,23 @@ Variables</h2></td></tr>
       </table>
 </div><div class="memdoc">
 
-<p>Borrow a one-block scratch buffer from the pool. </p>
-<p>Acquire a single-block scratch buffer from the static pool.</p>
-<p>Oversized requests bypass the pool so the fixed-size slots stay reusable for the common case (4K or smaller blocks). Pool exhaustion silently falls back to kmalloc — caller's contract is "you got a buffer", not "you got a pooled buffer".</p>
+<p>Borrow a scratch buffer, from the pool if it fits. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">size</td><td>Requested block size in bytes. </td></tr>
+    <tr><td class="paramname">size</td><td>Required buffer size in bytes. </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to a buffer of at least <code>size</code> bytes; never NULL unless the kmalloc fallback fails. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to a usable buffer (pool or heap), or <code>NULL</code> on OOM. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="cache_8c_a8a62396b0bb6fb9b445be9aa68c99e3a_cgraph.svg" width="622" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="cache_8c_a8a62396b0bb6fb9b445be9aa68c99e3a_cgraph.svg" width="100%" height="439"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="cache_8c_a8a62396b0bb6fb9b445be9aa68c99e3a_icgraph.svg" width="100%" height="475"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="cache_8c_a8a62396b0bb6fb9b445be9aa68c99e3a_icgraph.svg" width="100%" height="549"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -164,7 +162,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void cache_put_block </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> cache_put_block </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> *&#160;</td>
           <td class="paramname"><em>buf</em></td><td>)</td>
@@ -173,24 +171,16 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Return a buffer obtained from <a class="el" href="cache_8c.html#a8a62396b0bb6fb9b445be9aa68c99e3a">cache_get_block</a>. </p>
-<p>Release a buffer previously returned by <a class="el" href="cache_8c.html#a8a62396b0bb6fb9b445be9aa68c99e3a">cache_get_block</a>.</p>
-<p>Pointer-equality against each slot's payload base; a miss means the buffer came from the kmalloc fallback and is freed instead of pooled.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">buf</td><td>Buffer previously returned by <a class="el" href="cache_8c.html#a8a62396b0bb6fb9b445be9aa68c99e3a">cache_get_block</a>; NULL is not a valid input. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Release a buffer previously returned by <a class="el" href="cache_8c.html#a8a62396b0bb6fb9b445be9aa68c99e3a">cache_get_block</a>. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="cache_8c_a3f836c60fb5837ae4127d5de332b462e_cgraph.svg" width="579" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="cache_8c_a3f836c60fb5837ae4127d5de332b462e_cgraph.svg" width="579" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="cache_8c_a3f836c60fb5837ae4127d5de332b462e_icgraph.svg" width="100%" height="475"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="cache_8c_a3f836c60fb5837ae4127d5de332b462e_icgraph.svg" width="100%" height="549"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -216,7 +206,7 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 
-<p>Static pool — sized at <a class="el" href="src_2fs_2ext2_2internal_8h.html#aaa20134c0df4a9907973c62d161fc7f0">EXT2_BLOCK_CACHE_SIZE</a> entries to overlap the deepest indirect-block walk plus a few concurrent metadata reads. </p>
+<p>Static pool - sized at <a class="el" href="src_2fs_2ext2_2internal_8h.html#aaa20134c0df4a9907973c62d161fc7f0">EXT2_BLOCK_CACHE_SIZE</a> entries to overlap the deepest indirect-block walk plus a few concurrent metadata reads. </p>
 
 </div>
 </div>

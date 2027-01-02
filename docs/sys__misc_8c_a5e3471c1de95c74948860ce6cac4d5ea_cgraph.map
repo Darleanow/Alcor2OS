@@ -1,0 +1,32 @@
+<map id="sys_sched_yield" name="sys_sched_yield">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,80,133,105"/>
+<area shape="rect" id="Node000002" href="$sched_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run." alt="" coords="181,80,296,105"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="134,90,167,90,167,95,134,95"/>
+<area shape="rect" id="Node000003" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI)." alt="" coords="344,5,513,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="262,77,343,40,364,32,366,37,345,44,265,82"/>
+<area shape="rect" id="Node000004" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI)." alt="" coords="561,104,728,129"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="296,93,548,108,547,114,296,99"/>
+<area shape="rect" id="Node000005" href="$sched_8c.html#a96d2a0b6459d5617f76b8896f82dc222" title="Free the kernel stack in use, once another one replaced it." alt="" coords="361,55,496,80"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="296,82,347,75,348,81,297,88"/>
+<area shape="rect" id="Node000022" href="$sched_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a process (called by scheduler or exec)." alt="" coords="379,276,478,301"/>
+<area shape="poly" id="edge6_Node000002_Node000022" title=" " alt="" coords="254,104,407,264,403,267,250,107"/>
+<area shape="rect" id="Node000006" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free memory." alt="" coords="617,55,673,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="496,65,603,65,603,70,496,70"/>
+<area shape="poly" id="edge9_Node000022_Node000004" title=" " alt="" coords="436,274,482,210,518,171,560,138,571,132,574,137,563,143,522,175,487,213,440,277"/>
+<area shape="rect" id="Node000023" href="$sched_8c.html#a2b49e9b247efbece339a2f95a191ef64" title=" " alt="" coords="585,252,705,277"/>
+<area shape="poly" id="edge7_Node000022_Node000023" title=" " alt="" coords="478,281,571,270,572,275,479,286"/>
+<area shape="rect" id="Node000024" href="$sched_8c.html#acf6ec050f484dd8d4fe53b2e2f4b084b" title=" " alt="" coords="569,301,721,327"/>
+<area shape="poly" id="edge8_Node000022_Node000024" title=" " alt="" coords="479,292,555,301,555,306,478,297"/>
+<area shape="rect" id="Node000025" href="$cpu_8c.html#a18a6945bd70a07d34d7133848b6fb519" title="Get the current FS base MSR value." alt="" coords="579,351,710,376"/>
+<area shape="poly" id="edge10_Node000022_Node000025" title=" " alt="" coords="462,299,562,337,585,344,583,349,560,342,460,304"/>
+<area shape="rect" id="Node000027" href="$cpu_8c.html#a1c5d89ceee7d8c90e90526e6fec26e6f" title="Set the FS base MSR for thread&#45;local storage." alt="" coords="580,400,709,425"/>
+<area shape="poly" id="edge11_Node000022_Node000027" title=" " alt="" coords="445,300,495,342,527,366,563,386,577,393,575,398,560,391,525,370,491,346,442,304"/>
+<area shape="rect" id="Node000029" href="$fpu_8c.html#ab30a5fba2f56f8c02e8c9197701f0620" title=" " alt="" coords="597,449,693,475"/>
+<area shape="poly" id="edge12_Node000022_Node000029" title=" " alt="" coords="440,300,486,365,522,403,563,436,584,446,582,451,560,440,518,407,482,368,436,303"/>
+<area shape="rect" id="Node000030" href="$fpu_8c.html#ad86c2f9ad618c7add37876dd47d22903" title=" " alt="" coords="604,499,685,524"/>
+<area shape="poly" id="edge13_Node000022_Node000030" title=" " alt="" coords="437,301,453,337,480,387,516,440,538,464,563,485,592,499,589,504,560,490,535,468,512,443,475,390,448,340,432,303"/>
+<area shape="rect" id="Node000031" href="$gdt_8c.html#af95c2c00bd26bfbb9016f228e3daaa26" title="Update the TSS ring&#45;0 stack pointer." alt="" coords="593,153,696,179"/>
+<area shape="poly" id="edge14_Node000022_Node000031" title=" " alt="" coords="442,274,492,233,525,209,560,189,579,181,582,185,563,194,528,214,495,237,446,278"/>
+<area shape="rect" id="Node000032" href="$vmm_8c.html#ab55265f7043436d4b146780d748143dd" title="Switch to a different page table." alt="" coords="592,203,697,228"/>
+<area shape="poly" id="edge15_Node000022_Node000032" title=" " alt="" coords="462,273,560,238,587,230,589,235,562,243,464,278"/>
+</map>

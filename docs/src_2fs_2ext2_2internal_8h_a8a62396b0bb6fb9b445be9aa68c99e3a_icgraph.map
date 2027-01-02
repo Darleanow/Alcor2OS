@@ -1,26 +1,33 @@
 <map id="cache_get_block" name="cache_get_block">
-<area shape="rect" id="Node000001" title="Acquire a single&#45;block scratch buffer from the static pool." alt="" coords="612,80,743,105"/>
-<area shape="rect" id="Node000002" href="$file_8c.html#ac244024eb57350647fc868bd02827b03" title="Read up to count bytes from file at byte offset." alt="" coords="443,5,529,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="637,76,563,44,529,33,530,28,565,40,639,71"/>
-<area shape="rect" id="Node000004" href="$dir_8c.html#ababeb4e8c776d2b2c367e0f49234c2f9" title="Read the entry at index from an open directory." alt="" coords="434,55,538,80"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="598,85,538,77,539,72,598,80"/>
-<area shape="rect" id="Node000006" href="$file_8c.html#a92b60c4777893b900adbd384b1710e7e" title="Write data to a file." alt="" coords="441,104,531,129"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="598,105,532,114,532,108,597,100"/>
-<area shape="rect" id="Node000008" href="$path_8c.html#ad0de4eb9c0f14ca118d0cfff9e07b598" title="Read the target of a symlink inode into a buffer." alt="" coords="408,153,564,179"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="637,113,565,143,529,156,527,151,563,138,635,108"/>
-<area shape="rect" id="Node000003" href="$ops_8c.html#a7d4c82aac4f89abf698c21972978b332" title="fs_ops_t.read shim." alt="" coords="223,5,341,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="429,21,341,21,341,15,429,15"/>
-<area shape="rect" id="Node000005" href="$ops_8c.html#a8b01b0f12e74e9ca626d34d91d6f9e65" title="fs_ops_t.readdir shim — copies one entry&#39;s name + stat." alt="" coords="215,55,349,80"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="420,70,349,70,349,65,420,65"/>
-<area shape="rect" id="Node000007" href="$ops_8c.html#af5603f51c2625ed179e110d8d59f80dc" title="fs_ops_t.write shim." alt="" coords="221,104,343,129"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="427,119,343,119,343,114,427,114"/>
-<area shape="rect" id="Node000009" href="$path_8c.html#a26da330aa71fa2bf5d5c8c70862c4030" title="Read the target of the symlink at path into buf." alt="" coords="227,153,337,179"/>
-<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="394,169,338,169,338,163,394,163"/>
-<area shape="rect" id="Node000011" href="$path_8c.html#a1ee9b97ad659037ba6daf98198869675" title="Reparent a path through a symlink and recurse." alt="" coords="204,203,360,228"/>
-<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="420,184,336,205,335,200,419,179"/>
-<area shape="rect" id="Node000010" href="$ops_8c.html#a2fc366e280a85e6ef6f5b18663c7d6c5" title="fs_ops_t.readlink shim." alt="" coords="10,153,151,179"/>
-<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="213,169,152,169,152,163,213,163"/>
-<area shape="rect" id="Node000012" href="$path_8c.html#aefec2dd09b8bfaabb8e23f1572eaaf4b" title="Resolve a path to an inode, following symlinks." alt="" coords="5,203,156,228"/>
-<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="190,227,157,227,157,221,190,222"/>
-<area shape="poly" id="edge12_Node000012_Node000011" title=" " alt="" coords="170,204,204,204,204,209,170,209"/>
+<area shape="rect" id="Node000001" title="Borrow a scratch buffer, from the pool if it fits." alt="" coords="583,104,713,129"/>
+<area shape="rect" id="Node000002" href="$file_8c.html#ac244024eb57350647fc868bd02827b03" title="Read from file." alt="" coords="413,5,500,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="618,98,579,70,534,44,499,31,501,26,536,40,582,66,621,93"/>
+<area shape="rect" id="Node000004" href="$dir_8c.html#ababeb4e8c776d2b2c367e0f49234c2f9" title="Read a directory entry, without its size." alt="" coords="405,55,509,80"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="584,103,506,83,508,78,586,98"/>
+<area shape="rect" id="Node000006" href="$file_8c.html#a92b60c4777893b900adbd384b1710e7e" title="Write data to a file." alt="" coords="411,104,502,129"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="568,119,503,119,503,114,568,114"/>
+<area shape="rect" id="Node000008" href="$path_8c.html#ad0de4eb9c0f14ca118d0cfff9e07b598" title="Read the target of a symlink inode into a buffer." alt="" coords="379,153,535,179"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="586,135,508,156,506,151,584,130"/>
+<area shape="rect" id="Node000028" href="$file_8c.html#a2dee84e2b9da0dc0d8158b81023721a7" title="Clear the block that holds byte size, from there to its end." alt="" coords="397,227,517,252"/>
+<area shape="poly" id="edge12_Node000001_Node000028" title=" " alt="" coords="617,139,536,192,480,229,477,224,533,188,614,135"/>
+<area shape="rect" id="Node000003" href="$ops_8c.html#a7d4c82aac4f89abf698c21972978b332" title=" " alt="" coords="205,5,322,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="400,21,322,21,322,15,400,15"/>
+<area shape="rect" id="Node000005" href="$ops_8c.html#a8b01b0f12e74e9ca626d34d91d6f9e65" title="fs_ops_t.readdir shim &#45; copies one entry&#39;s name + stat." alt="" coords="196,55,331,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="391,70,331,70,331,65,391,65"/>
+<area shape="rect" id="Node000007" href="$ops_8c.html#af5603f51c2625ed179e110d8d59f80dc" title=" " alt="" coords="203,104,324,129"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="397,119,324,119,324,114,397,114"/>
+<area shape="rect" id="Node000009" href="$path_8c.html#a26da330aa71fa2bf5d5c8c70862c4030" title="Read symlink target (final path component only). Path is mount&#45;relative (e.g. &quot;bin/clang&quot;),..." alt="" coords="208,153,319,179"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="365,169,319,169,319,163,365,163"/>
+<area shape="rect" id="Node000011" href="$path_8c.html#a080a1a18b71a8be499530dfb4074d362" title="Walk path from the root of the volume." alt="" coords="219,203,308,228"/>
+<area shape="poly" id="edge10_Node000008_Node000011" title=" " alt="" coords="394,185,309,207,308,201,392,180"/>
+<area shape="rect" id="Node000010" href="$ops_8c.html#a2fc366e280a85e6ef6f5b18663c7d6c5" title=" " alt="" coords="6,153,147,179"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="194,169,148,169,148,163,194,163"/>
+<area shape="rect" id="Node000012" href="$path_8c.html#a5d04658cc302b4f1d3255b01715c427b" title=" " alt="" coords="41,203,112,228"/>
+<area shape="poly" id="edge11_Node000011_Node000012" title=" " alt="" coords="205,218,112,218,112,213,205,213"/>
+<area shape="rect" id="Node000029" href="$file_8c.html#ab7a3809fc66df5e495777427652c80b3" title="Cut or extend a file to length bytes." alt="" coords="207,252,319,277"/>
+<area shape="poly" id="edge13_Node000028_Node000029" title=" " alt="" coords="383,252,320,260,319,255,383,246"/>
+<area shape="rect" id="Node000021" href="$ops_8c.html#a595f6c9fe7f4bf9922cc86d06469caa5" title=" " alt="" coords="17,252,137,277"/>
+<area shape="poly" id="edge14_Node000029_Node000021" title=" " alt="" coords="193,267,137,267,137,262,193,262"/>
+<area shape="rect" id="Node000030" href="$ops_8c.html#ad32ec2884cb0ef1cd8c3de607fa9651a" title=" " alt="" coords="5,301,148,327"/>
+<area shape="poly" id="edge15_Node000029_Node000030" title=" " alt="" coords="202,283,127,304,125,299,201,278"/>
 </map>

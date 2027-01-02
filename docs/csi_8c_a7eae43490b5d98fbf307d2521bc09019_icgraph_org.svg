@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="CSI J (ED) — erase in display (mode 0/1/2).">
+<g id="a_Node000001"><a xlink:title=" ">
 <polygon fill="#999999" stroke="#666666" points="428,-19 325,-19 325,0 428,0 428,-19"/>
 <text text-anchor="middle" x="376.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">csi_erase_display</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="csi_8c.html#a13481ca709daa8398739bba14a24f240" target="_top" xlink:title="Final&#45;byte dispatcher for the assembled CSI sequence.">
+<g id="a_Node000002"><a xlink:href="csi_8c.html#a13481ca709daa8398739bba14a24f240" target="_top" xlink:title="Run the sequence that is in esc_buf.">
 <polygon fill="white" stroke="#666666" points="289,-19 221,-19 221,0 289,0 289,-19"/>
 <text text-anchor="middle" x="255" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">handle_csi</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="ansi_8c.html#a02fc143e65dd6786ede77f13e0d80641" target="_top" xlink:title="Handle one byte while the parser is accumulating a CSI sequence.">
+<g id="a_Node000003"><a xlink:href="ansi_8c.html#a02fc143e65dd6786ede77f13e0d80641" target="_top" xlink:title="Byte of a CSI sequence: the first that is not a parameter ends it.">
 <polygon fill="white" stroke="#666666" points="185,-19 101,-19 101,0 185,0 185,-19"/>
 <text text-anchor="middle" x="143" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">feed_byte_csi</text>
 </a>
@@ -56,7 +56,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="ansi_8c.html#aed57f05021fc0a714155c4f892ef5cee" target="_top" xlink:title="Top&#45;level byte sink: drive the ESC/CSI state machine, fall through to UTF&#45;8 on plain bytes.">
+<g id="a_Node000004"><a xlink:href="ansi_8c.html#aed57f05021fc0a714155c4f892ef5cee" target="_top" xlink:title="Entry of the parser.">
 <polygon fill="#fff0f0" stroke="red" points="65,-19 0,-19 0,0 65,0 65,-19"/>
 <text text-anchor="middle" x="32.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">feed_byte</text>
 </a>

@@ -1,0 +1,40 @@
+<map id="user_pages_ok" name="user_pages_ok">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,315,124,340"/>
+<area shape="rect" id="Node000002" href="$user_8c.html#ae0792461d4ec7c9df9c52b6427655e79" title=" " alt="" coords="193,290,305,315"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="124,317,178,309,179,314,125,322"/>
+<area shape="rect" id="Node000068" href="$vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" title="Check if range is in user space." alt="" coords="172,339,325,364"/>
+<area shape="poly" id="edge23_Node000001_Node000068" title=" " alt="" coords="125,333,159,337,158,342,124,338"/>
+<area shape="rect" id="Node000003" href="$src_2kernel_2process_2exec_8c.html#a0acb0ee4337dd7c6df34ab5c64feff50" title="Give the page that a user address lacks: executable, stack, lazy mapping, or copy of a page shared by..." alt="" coords="373,168,551,194"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="271,287,425,198,428,203,273,292"/>
+<area shape="rect" id="Node000058" href="$vmm_8c.html#a79058902336b9774ccdf1efa90360b18" title="Get physical address for virtual address." alt="" coords="622,291,745,316"/>
+<area shape="poly" id="edge18_Node000002_Node000058" title=" " alt="" coords="305,300,608,301,608,306,305,305"/>
+<area shape="rect" id="Node000063" href="$vmm_8c.html#a63b48cdf7b5f7f10506169b476f961eb" title="Whether user code can write to this page without a fault." alt="" coords="599,340,768,366"/>
+<area shape="poly" id="edge19_Node000002_Node000063" title=" " alt="" coords="305,306,585,339,585,344,304,311"/>
+<area shape="rect" id="Node000004" href="$src_2kernel_2process_2exec_8c.html#a71690566f6b6c5db5018fc1c6d79af12" title=" " alt="" coords="816,16,959,42"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="468,167,486,136,514,96,551,57,574,40,598,26,654,9,712,3,769,5,819,11,818,17,769,10,712,9,655,15,600,31,576,44,555,61,518,99,490,139,472,169"/>
+<area shape="rect" id="Node000011" href="$src_2kernel_2process_2exec_8c.html#acae80a923d7e2fccbe20309efae2026f" title="Get the page of an executable at address page." alt="" coords="615,42,752,67"/>
+<area shape="poly" id="edge4_Node000003_Node000011" title=" " alt="" coords="477,166,529,127,597,84,629,69,631,74,600,89,532,131,480,170"/>
+<area shape="rect" id="Node000020" href="$pmm_8c.html#a1748abf05ac6d0d75cca5c6152b9005e" title="Give up a page. It is free once its last owner gives it up." alt="" coords="843,92,932,118"/>
+<area shape="poly" id="edge7_Node000003_Node000020" title=" " alt="" coords="490,166,539,146,598,128,659,116,721,109,829,103,829,108,722,114,660,122,599,133,541,151,492,171"/>
+<area shape="rect" id="Node000057" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="634,242,733,267"/>
+<area shape="poly" id="edge8_Node000003_Node000057" title=" " alt="" coords="499,191,600,226,626,235,625,240,598,231,497,196"/>
+<area shape="poly" id="edge9_Node000003_Node000058" title=" " alt="" coords="479,192,531,233,600,276,619,284,617,289,597,281,528,237,476,196"/>
+<area shape="rect" id="Node000059" href="$vmm_8c.html#a16690165d77625ceab31ba41b4f2e4a6" title="Give the page of a lazy mapping, or copy a shared page on a write." alt="" coords="611,143,755,168"/>
+<area shape="poly" id="edge12_Node000003_Node000059" title=" " alt="" coords="551,168,598,163,598,168,551,173"/>
+<area shape="rect" id="Node000062" href="$vmm_8c.html#a8558a335feee5b72f59e28085c1716d7" title="Map a page in a specific address space." alt="" coords="628,192,739,218"/>
+<area shape="poly" id="edge16_Node000003_Node000062" title=" " alt="" coords="551,188,614,195,614,200,551,193"/>
+<area shape="poly" id="edge5_Node000011_Node000004" title=" " alt="" coords="752,43,802,37,803,42,753,48"/>
+<area shape="poly" id="edge6_Node000011_Node000020" title=" " alt="" coords="736,64,830,88,828,93,735,70"/>
+<area shape="rect" id="Node000048" href="$cpu_8c.html#ad54396d8de90b403e89f908d3ea11421" title="Get the current CR3 (PML4) value." alt="" coords="833,291,941,316"/>
+<area shape="poly" id="edge10_Node000058_Node000048" title=" " alt="" coords="745,301,820,301,820,306,745,306"/>
+<area shape="rect" id="Node000050" href="$vmm_8c.html#a3c0f3faa10107d91645fcff63193906d" title=" " alt="" coords="844,216,931,242"/>
+<area shape="poly" id="edge11_Node000058_Node000050" title=" " alt="" coords="729,288,767,276,844,245,846,250,769,281,730,293"/>
+<area shape="poly" id="edge15_Node000059_Node000020" title=" " alt="" coords="735,140,828,117,830,122,736,145"/>
+<area shape="poly" id="edge13_Node000059_Node000048" title=" " alt="" coords="749,166,770,177,787,195,796,213,804,232,818,251,855,281,851,285,814,255,799,234,791,215,783,198,766,182,746,171"/>
+<area shape="poly" id="edge14_Node000059_Node000050" title=" " alt="" coords="733,166,769,177,847,208,845,213,767,182,732,171"/>
+<area shape="poly" id="edge17_Node000062_Node000050" title=" " alt="" coords="739,209,831,220,830,225,739,214"/>
+<area shape="poly" id="edge20_Node000063_Node000048" title=" " alt="" coords="736,338,820,317,822,322,737,343"/>
+<area shape="poly" id="edge21_Node000063_Node000050" title=" " alt="" coords="739,338,767,325,781,314,791,303,814,276,853,247,856,251,818,280,795,306,785,318,769,330,742,343"/>
+<area shape="rect" id="Node000064" href="$parse_8c.html#a177eb65610a06b42cb44d65d5e245384" title=" " alt="" coords="849,340,925,366"/>
+<area shape="poly" id="edge22_Node000063_Node000064" title=" " alt="" coords="768,350,836,350,836,356,768,356"/>
+</map>

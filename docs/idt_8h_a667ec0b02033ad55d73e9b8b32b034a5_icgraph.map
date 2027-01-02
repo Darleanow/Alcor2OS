@@ -1,18 +1,22 @@
 <map id="irq_register" name="irq_register">
-<area shape="rect" id="Node000001" title="Register a callback for a hardware IRQ line." alt="" coords="339,80,435,105"/>
-<area shape="rect" id="Node000002" href="$ata_8c.html#a687db33b35dda1041206085d69c0e4dc" title="Initialize the ATA subsystem (channels, drives, IRQs, DMA)." alt="" coords="193,5,264,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="350,75,290,44,263,33,265,28,292,40,352,71"/>
-<area shape="rect" id="Node000004" href="$keyboard_8c.html#a5aae8263abc1dec4671638e7ed4af681" title="Initialize the PS/2 keyboard driver." alt="" coords="173,55,284,80"/>
-<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="324,85,284,79,285,74,325,80"/>
-<area shape="rect" id="Node000006" href="$mouse__ps2_8c.html#aae1fe78162e3f9185c9c26d7deffa668" title="Enable the AUX port, configure IRQs/clocks, start data reporting." alt="" coords="167,153,291,179"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="351,114,292,143,263,156,261,151,290,138,348,109"/>
-<area shape="rect" id="Node000008" href="$pit_8c.html#aad83f0d07314d8845558b13050011b0d" title="Program the PIT and install the timer IRQ handler." alt="" coords="195,104,262,129"/>
-<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="325,105,263,114,262,109,324,99"/>
-<area shape="rect" id="Node000003" href="$src_2kernel_2main_8c.html#a5e52bd125ec22329ebd5250747daf2cc" title=" " alt="" coords="13,5,111,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="179,21,111,21,111,15,179,15"/>
-<area shape="rect" id="Node000005" href="$src_2kernel_2main_8c.html#a9cf4a417b66a038c3dd1e074be9fde2e" title="Initialize interrupt controllers and drivers." alt="" coords="5,79,119,104"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="160,80,120,86,119,81,159,75"/>
-<area shape="rect" id="Node000007" href="$src_2kernel_2main_8c.html#a4f5b111cee41d984dcf4ae5c45789e2d" title=" " alt="" coords="21,153,103,179"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="153,169,104,169,104,163,153,163"/>
-<area shape="poly" id="edge8_Node000008_Node000005" title=" " alt="" coords="181,112,119,103,120,97,182,107"/>
+<area shape="rect" id="Node000001" title="Register a callback for a hardware IRQ line." alt="" coords="449,80,545,105"/>
+<area shape="rect" id="Node000002" href="$ata_8c.html#a687db33b35dda1041206085d69c0e4dc" title="Initialize ATA subsystem and detect drives." alt="" coords="304,5,375,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="461,75,400,44,374,33,376,28,402,40,463,71"/>
+<area shape="rect" id="Node000005" href="$keyboard_8c.html#a5aae8263abc1dec4671638e7ed4af681" title="Start to send the scancodes to kbd_scancode." alt="" coords="284,55,395,80"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="435,85,395,79,396,74,436,80"/>
+<area shape="rect" id="Node000007" href="$mouse__ps2_8c.html#aae1fe78162e3f9185c9c26d7deffa668" title="Initialise the PS/2 mouse on the i8042 second port." alt="" coords="277,153,401,179"/>
+<area shape="poly" id="edge7_Node000001_Node000007" title=" " alt="" coords="461,114,402,143,373,156,371,151,400,138,459,109"/>
+<area shape="rect" id="Node000009" href="$pit_8c.html#aad83f0d07314d8845558b13050011b0d" title="Program the PIT and install the timer IRQ handler." alt="" coords="306,104,373,129"/>
+<area shape="poly" id="edge10_Node000001_Node000009" title=" " alt="" coords="436,105,373,114,372,109,435,99"/>
+<area shape="rect" id="Node000003" href="$src_2kernel_2main_8c.html#a5e52bd125ec22329ebd5250747daf2cc" title=" " alt="" coords="123,19,222,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="290,25,222,30,222,25,290,19"/>
+<area shape="rect" id="Node000004" href="$src_2kernel_2main_8c.html#a406c20548822065e144564476378f8a1" title="Entry point, from Limine." alt="" coords="5,80,68,105"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="132,52,67,82,64,78,130,47"/>
+<area shape="rect" id="Node000006" href="$src_2kernel_2main_8c.html#a9cf4a417b66a038c3dd1e074be9fde2e" title=" " alt="" coords="116,80,229,105"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="271,80,230,87,229,81,270,75"/>
+<area shape="poly" id="edge6_Node000006_Node000004" title=" " alt="" coords="102,95,68,95,68,90,102,90"/>
+<area shape="rect" id="Node000008" href="$src_2kernel_2main_8c.html#a4f5b111cee41d984dcf4ae5c45789e2d" title=" " alt="" coords="131,141,214,167"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="263,163,214,160,214,154,264,158"/>
+<area shape="poly" id="edge9_Node000008_Node000004" title=" " alt="" coords="130,138,64,108,67,103,132,133"/>
+<area shape="poly" id="edge11_Node000009_Node000006" title=" " alt="" coords="292,113,229,103,230,98,293,107"/>
 </map>

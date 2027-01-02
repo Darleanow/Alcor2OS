@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="kstdlib_8c.html#a13f97656a8217c7abb73091bfb616684" target="_top" xlink:title="Check if two strings are equal.">
+<g id="a_Node000002"><a xlink:href="kstdlib_8c.html#a13f97656a8217c7abb73091bfb616684" target="_top" xlink:title="Check if strings are equal.">
 <polygon fill="white" stroke="#666666" points="170.5,-95 123.5,-95 123.5,-76 170.5,-76 170.5,-95"/>
 <text text-anchor="middle" x="147" y="-83" font-family="Helvetica,sans-Serif" font-size="10.00">kstreq</text>
 </a>
@@ -38,7 +38,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" target="_top" xlink:title="Copy a string with a size limit.">
+<g id="a_Node000004"><a xlink:href="kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" target="_top" xlink:title="Copy string with maximum length.">
 <polygon fill="white" stroke="#666666" points="288,-57 229,-57 229,-38 288,-38 288,-57"/>
 <text text-anchor="middle" x="258.5" y="-45" font-family="Helvetica,sans-Serif" font-size="10.00">kstrncpy</text>
 </a>
@@ -74,7 +74,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="kstdlib_8c.html#ac76d947802db6f4391f575d987f48b06" target="_top" xlink:title="Compare two strings lexicographically.">
+<g id="a_Node000003"><a xlink:href="kstdlib_8c.html#ac76d947802db6f4391f575d987f48b06" target="_top" xlink:title="Compare two strings.">
 <polygon fill="white" stroke="#666666" points="286.5,-95 230.5,-95 230.5,-76 286.5,-76 286.5,-95"/>
 <text text-anchor="middle" x="258.5" y="-83" font-family="Helvetica,sans-Serif" font-size="10.00">kstrcmp</text>
 </a>
@@ -101,7 +101,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" target="_top" xlink:title="Copy memory from src to dst.">
+<g id="a_Node000006"><a xlink:href="kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" target="_top" xlink:title="Copy memory region.">
 <polygon fill="white" stroke="#666666" points="291,-19 226,-19 226,0 291,0 291,-19"/>
 <text text-anchor="middle" x="258.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">kmemcpy</text>
 </a>

@@ -57,7 +57,7 @@
 <!-- Node4 -->
 <g id="Node000004" class="node">
 <title>Node4</title>
-<g id="a_Node000004"><a xlink:href="keyboard_8c.html" target="_top" xlink:title="PS/2 keyboard driver with scancode translation.">
+<g id="a_Node000004"><a xlink:href="keyboard_8c.html" target="_top" xlink:title="PS/2 keyboard driver: one scancode per interrupt.">
 <polygon fill="white" stroke="#666666" points="382.5,-30 266.5,-30 266.5,0 382.5,0 382.5,-30"/>
 <text text-anchor="start" x="274.5" y="-18" font-family="Helvetica,sans-Serif" font-size="10.00">src/drivers/keyboard</text>
 <text text-anchor="middle" x="324.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">/keyboard.c</text>
@@ -131,7 +131,7 @@
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="src_2kernel_2main_8c.html" target="_top" xlink:title="Kernel entry point and bring&#45;up sequence.">
+<g id="a_Node000008"><a xlink:href="src_2kernel_2main_8c.html" target="_top" xlink:title="Kernel entry point: start every subsystem, then the first program.">
 <polygon fill="white" stroke="#666666" points="898.5,-24.5 798.5,-24.5 798.5,-5.5 898.5,-5.5 898.5,-24.5"/>
 <text text-anchor="middle" x="848.5" y="-12.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/main.c</text>
 </a>

@@ -1,9 +1,7 @@
 <map id="spz_statusbar" name="spz_statusbar">
 <area shape="rect" id="Node000001" title="Paint a one&#45;row bar at the bottom of the screen." alt="" coords="5,31,117,56"/>
-<area shape="rect" id="Node000002" href="$bar_8c.html#aa793f70cc2f190033d1d7db546a723f0" title="Render one one&#45;row bar at the given screen row." alt="" coords="165,31,257,56"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="118,41,152,41,152,46,118,46"/>
-<area shape="rect" id="Node000003" href="$bar_8c.html#aac2e70da42265102cea40d98b0b1d63a" title="Paint one slot of text in win at (0, x), respecting the background attribute already set on win." alt="" coords="337,5,412,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="257,34,323,23,324,28,258,39"/>
-<area shape="rect" id="Node000004" href="$init_8c.html#a56d2549fe8a4b124d8f0c0627de9e23d" title="Resolve a style preset to its ncurses colour&#45;pair + attribute mask." alt="" coords="305,55,444,80"/>
-<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="258,47,292,52,291,58,257,53"/>
+<area shape="rect" id="Node000002" href="$bar_8c.html#aac2e70da42265102cea40d98b0b1d63a" title=" " alt="" coords="197,5,272,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,33,183,23,184,28,118,38"/>
+<area shape="rect" id="Node000003" href="$init_8c.html#a56d2549fe8a4b124d8f0c0627de9e23d" title="Resolve a style preset to its ncurses colour&#45;pair + attribute mask." alt="" coords="165,55,304,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="118,48,152,53,151,58,117,54"/>
 </map>

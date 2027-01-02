@@ -1,0 +1,24 @@
+<map id="include/alcor2/fs/pipe.h" name="include/alcor2/fs/pipe.h">
+<area shape="rect" id="Node000001" title="Kernel pipe object interface shared by the VFS and syscall layers." alt="" coords="519,5,693,31"/>
+<area shape="rect" id="Node000002" href="$include_2alcor2_2sys_2internal_8h.html" title="Kernel&#45;only syscall layer declarations, not a public API." alt="" coords="537,79,675,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="609,44,609,79,603,79,603,44"/>
+<area shape="rect" id="Node000006" href="$sys__fs_8c.html" title="Filesystem syscalls: open, close, stat, seek, rename, chdir, ..." alt="" coords="5,174,172,199"/>
+<area shape="poly" id="edge11_Node000001_Node000006" title=" " alt="" coords="558,37,125,176,123,171,557,32"/>
+<area shape="rect" id="Node000011" href="$vfs_8c.html" title="Virtual File System orchestration layer." alt="" coords="700,86,792,111"/>
+<area shape="poly" id="edge10_Node000001_Node000011" title=" " alt="" coords="640,35,727,83,724,88,637,40"/>
+<area shape="rect" id="Node000003" href="$proc_8c.html" title="Life of a process: clone, exit, waitpid." alt="" coords="197,167,335,207"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="524,123,336,170,335,165,523,118"/>
+<area shape="rect" id="Node000004" href="$sys__dispatch_8c.html" title="Numbered syscall lookup and dispatch." alt="" coords="360,167,497,207"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="556,127,469,169,466,164,554,122"/>
+<area shape="rect" id="Node000005" href="$sys__fb_8c.html" title="Syscalls: framebuffer info + mmap (userspace drawing / font stacks)." alt="" coords="522,174,690,199"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="609,133,609,174,603,174,603,133"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="524,115,185,169,146,177,145,171,184,164,523,110"/>
+<area shape="rect" id="Node000007" href="$sys__io_8c.html" title="I/O syscalls: read, readv, write, writev, lseek, ioctl, nanosleep, select, poll." alt="" coords="715,174,881,199"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="662,122,774,172,771,176,660,127"/>
+<area shape="rect" id="Node000008" href="$sys__misc_8c.html" title="Misc syscalls: uname, time, minimal futex, sched_yield." alt="" coords="905,167,1043,207"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="689,117,895,164,906,167,904,172,893,169,688,122"/>
+<area shape="rect" id="Node000009" href="$sys__mm_8c.html" title="Memory syscalls: mmap, mprotect, munmap, brk." alt="" coords="1067,174,1249,199"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="689,116,689,116,792,132,872,141,1056,164,1099,171,1098,177,1055,169,871,147,791,137,688,121,688,121"/>
+<area shape="rect" id="Node000010" href="$sys__proc_8c.html" title="Process syscalls: PID queries, fork, exec, wait, clone, identity." alt="" coords="1273,167,1411,207"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="689,116,851,134,977,140,1103,146,1261,164,1273,166,1272,171,1260,169,1102,151,977,145,851,139,689,121"/>
+</map>

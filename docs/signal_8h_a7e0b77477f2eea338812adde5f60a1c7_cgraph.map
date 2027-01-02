@@ -1,0 +1,40 @@
+<map id="proc_check_signals" name="proc_check_signals">
+<area shape="rect" id="Node000001" title="Check for deliverable signals and set up signal frame if needed." alt="" coords="5,308,153,333"/>
+<area shape="rect" id="Node000002" href="$signal_8c.html#a1bf7dcec74fbb549ff48036688d47de2" title="Run a handler at the end of the syscall." alt="" coords="215,120,327,145"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,306,136,253,200,187,240,152,243,156,203,191,140,256,93,309"/>
+<area shape="rect" id="Node000005" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title=" " alt="" coords="402,157,529,183"/>
+<area shape="poly" id="edge20_Node000001_Node000005" title=" " alt="" coords="108,305,229,254,387,191,408,184,409,189,389,197,231,259,110,310"/>
+<area shape="rect" id="Node000032" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="763,233,862,259"/>
+<area shape="poly" id="edge21_Node000001_Node000032" title=" " alt="" coords="144,331,225,343,324,352,434,354,489,351,542,343,607,328,670,306,773,262,775,267,672,311,609,333,543,349,489,356,434,360,324,358,224,348,144,336"/>
+<area shape="rect" id="Node000153" href="$signal_8c.html#a08789ee977693f2620184f9b78f4bd21" title="Lowest pending signal that is not blocked, 0 if none." alt="" coords="222,283,319,308"/>
+<area shape="poly" id="edge15_Node000001_Node000153" title=" " alt="" coords="153,308,208,301,208,306,154,314"/>
+<area shape="rect" id="Node000155" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="219,409,322,435"/>
+<area shape="poly" id="edge19_Node000001_Node000155" title=" " alt="" coords="103,331,203,388,229,401,227,406,200,392,100,336"/>
+<area shape="rect" id="Node000156" href="$signal_8c.html#aeb44dfb97278acc32927eb3cfd7231f2" title="Return to the SYSCALL instruction instead of after it." alt="" coords="201,459,340,484"/>
+<area shape="poly" id="edge22_Node000001_Node000156" title=" " alt="" coords="92,332,136,386,167,418,203,445,213,451,210,455,200,450,164,422,132,390,88,335"/>
+<area shape="rect" id="Node000003" href="$fpu_8c.html#ad86c2f9ad618c7add37876dd47d22903" title=" " alt="" coords="425,9,506,35"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="284,118,328,81,387,44,410,34,412,39,389,48,331,86,288,122"/>
+<area shape="rect" id="Node000004" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="422,59,509,84"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="310,117,387,93,409,86,411,91,389,98,312,123"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="328,141,389,153,388,158,327,146"/>
+<area shape="rect" id="Node000027" href="$signal_8c.html#a66a3c7cdd5ca64cccccd8058f9346895" title=" " alt="" coords="433,207,498,232"/>
+<area shape="poly" id="edge13_Node000002_Node000027" title=" " alt="" coords="295,143,389,192,421,203,419,208,387,196,292,148"/>
+<area shape="rect" id="Node000101" href="$user_8c.html#a361f38522cfac5d166f37be7bcfa38b0" title="Whether size bytes at ptr can be read and written." alt="" coords="388,108,543,133"/>
+<area shape="poly" id="edge14_Node000002_Node000101" title=" " alt="" coords="327,127,374,124,375,129,327,132"/>
+<area shape="rect" id="Node000006" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free memory." alt="" coords="604,5,660,31"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="521,155,541,143,559,121,566,99,573,75,589,48,599,38,603,41,593,52,578,77,571,100,563,123,544,147,524,160"/>
+<area shape="rect" id="Node000021" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="591,157,673,183"/>
+<area shape="poly" id="edge6_Node000005_Node000021" title=" " alt="" coords="529,167,577,167,577,173,529,173"/>
+<area shape="poly" id="edge10_Node000005_Node000032" title=" " alt="" coords="525,180,750,230,749,235,524,185"/>
+<area shape="rect" id="Node000043" href="$sched_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run." alt="" coords="755,144,870,169"/>
+<area shape="poly" id="edge11_Node000005_Node000043" title=" " alt="" coords="517,155,590,142,669,140,742,145,741,150,669,145,591,147,517,160"/>
+<area shape="rect" id="Node000095" href="$sys__misc_8c.html#a6c09e4dee5cd1e026069f56ef52da16e" title=" " alt="" coords="721,69,904,95"/>
+<area shape="poly" id="edge12_Node000005_Node000095" title=" " alt="" coords="505,155,542,142,590,123,716,95,717,100,591,129,544,147,507,160"/>
+<area shape="poly" id="edge7_Node000021_Node000032" title=" " alt="" coords="664,180,770,226,768,230,662,185"/>
+<area shape="poly" id="edge8_Node000021_Node000043" title=" " alt="" coords="674,164,742,159,742,165,674,170"/>
+<area shape="poly" id="edge9_Node000021_Node000095" title=" " alt="" coords="658,155,772,99,774,103,660,160"/>
+<area shape="poly" id="edge17_Node000153_Node000032" title=" " alt="" coords="319,288,750,249,750,254,320,294"/>
+<area shape="poly" id="edge18_Node000153_Node000027" title=" " alt="" coords="303,280,419,234,421,239,305,285"/>
+<area shape="rect" id="Node000154" href="$signal_8c.html#a0584569a789745168718efcf8e1c8ed8" title="Whether a process ignores a signal that it has no handler for." alt="" coords="398,308,533,333"/>
+<area shape="poly" id="edge16_Node000153_Node000154" title=" " alt="" coords="320,299,385,308,384,313,319,304"/>
+</map>

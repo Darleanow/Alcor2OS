@@ -1,0 +1,15 @@
+<map id="user/core/vega/include/vega/internal/mem.h" name="user/core/vega/include/vega/internal/mem.h">
+<area shape="rect" id="Node000001" title="Allocations. Like in other shells, the program ends when there is no memory: nothing has to check." alt="" coords="465,5,635,45"/>
+<area shape="rect" id="Node000002" href="$ast_8c.html" title="Life of the syntax tree." alt="" coords="5,93,159,119"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="452,46,151,96,150,91,451,40"/>
+<area shape="rect" id="Node000003" href="$lexer_8c.html" title="Splits a script into tokens." alt="" coords="183,93,347,119"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="469,52,307,96,306,91,468,46"/>
+<area shape="rect" id="Node000004" href="$mem_8c.html" title="Allocations that do not fail." alt="" coords="371,93,537,119"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="518,56,470,95,467,91,515,52"/>
+<area shape="rect" id="Node000005" href="$parse_8c.html" title="Recursive descent parser." alt="" coords="561,93,731,119"/>
+<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="585,52,633,91,630,95,582,56"/>
+<area shape="rect" id="Node000006" href="$user_2sdk_2vega_2exec_8c.html" title="Runs the syntax tree." alt="" coords="755,93,913,119"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="632,46,793,91,792,96,630,52"/>
+<area shape="rect" id="Node000007" href="$expand_8c.html" title="Variables, quotes and $ in the words." alt="" coords="938,93,1114,119"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="649,40,957,91,956,96,648,45"/>
+</map>

@@ -101,59 +101,44 @@ This graph shows which files directly or indirectly include this file:</div>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a102acf1b69477c1b5bf081501a4970c0" id="r_a102acf1b69477c1b5bf081501a4970c0"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a102acf1b69477c1b5bf081501a4970c0">fb_console_init</a> (void *fb, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="console_8c.html#a3493a463d6aea4f34d10929b9d41a8b1">width</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="console_8c.html#a5b9da636866e72320203b01f40d9c02f">height</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="fb__user_8c.html#a7812b1d8c787a4640d8db260159d2731">pitch</a>, <a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a> <a class="el" href="fb__user_8c.html#a9b4b863920ab93ba79042ae305239d1f">bpp</a>)</td></tr>
+<tr class="memitem:a102acf1b69477c1b5bf081501a4970c0" id="r_a102acf1b69477c1b5bf081501a4970c0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a102acf1b69477c1b5bf081501a4970c0">fb_console_init</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fb</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="console_8c.html#a3493a463d6aea4f34d10929b9d41a8b1">width</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="console_8c.html#a5b9da636866e72320203b01f40d9c02f">height</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="console_8c.html#a7812b1d8c787a4640d8db260159d2731">pitch</a>, <a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a> <a class="el" href="fb__user_8c.html#a9b4b863920ab93ba79042ae305239d1f">bpp</a>)</td></tr>
 <tr class="memdesc:a102acf1b69477c1b5bf081501a4970c0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise the runtime console using the same framebuffer the boot logger has been writing to. Allocates the cell grid via kmalloc, so call after heap init.  <br /></td></tr>
 <tr class="separator:a102acf1b69477c1b5bf081501a4970c0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aded4c255c4f1f8e44ae3f666ca54aae8" id="r_aded4c255c4f1f8e44ae3f666ca54aae8"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#aded4c255c4f1f8e44ae3f666ca54aae8">fb_console_write</a> (const void *buf, size_t len)</td></tr>
-<tr class="memdesc:aded4c255c4f1f8e44ae3f666ca54aae8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Feed <code>len</code> bytes into the terminal. Parses UTF-8 + ANSI/CSI; renders to the framebuffer. Safe to call from interrupt context only if the caller has serialised access — there is no internal locking for now.  <br /></td></tr>
+<tr class="memitem:aded4c255c4f1f8e44ae3f666ca54aae8" id="r_aded4c255c4f1f8e44ae3f666ca54aae8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#aded4c255c4f1f8e44ae3f666ca54aae8">fb_console_write</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *buf, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a> len)</td></tr>
+<tr class="memdesc:aded4c255c4f1f8e44ae3f666ca54aae8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Print UTF-8 text with ANSI escape sequences. Not for interrupts. The timer draws it, at most 20 ms later.  <br /></td></tr>
 <tr class="separator:aded4c255c4f1f8e44ae3f666ca54aae8"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8c908a73a21b548d5b02de14d05fb068" id="r_a8c908a73a21b548d5b02de14d05fb068"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a8c908a73a21b548d5b02de14d05fb068">fb_console_write_begin</a> (void)</td></tr>
-<tr class="memdesc:a8c908a73a21b548d5b02de14d05fb068"><td class="mdescLeft">&#160;</td><td class="mdescRight">Open a multi-buffer write batch. Call before feeding multiple discontiguous buffers (e.g. writev). Suppresses per-buffer pixel flushes.  <br /></td></tr>
-<tr class="separator:a8c908a73a21b548d5b02de14d05fb068"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af6749d9339bf3beb3f2a7d2dfbcf686d" id="r_af6749d9339bf3beb3f2a7d2dfbcf686d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#af6749d9339bf3beb3f2a7d2dfbcf686d">fb_console_write_raw</a> (const void *buf, size_t len)</td></tr>
-<tr class="memdesc:af6749d9339bf3beb3f2a7d2dfbcf686d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Feed <code>len</code> bytes in an open batch (no flush). Must be preceded by <a class="el" href="api_8c.html#a8c908a73a21b548d5b02de14d05fb068">fb_console_write_begin</a>.  <br /></td></tr>
-<tr class="separator:af6749d9339bf3beb3f2a7d2dfbcf686d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7654752ac7d61f4811d1c6b0cd53f56c" id="r_a7654752ac7d61f4811d1c6b0cd53f56c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a7654752ac7d61f4811d1c6b0cd53f56c">fb_console_write_end</a> (void)</td></tr>
-<tr class="memdesc:a7654752ac7d61f4811d1c6b0cd53f56c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Close the batch opened by fb_console_write_begin: flush dirty cells, scroll pixels, and repaint the cursor. One call per writev.  <br /></td></tr>
-<tr class="separator:a7654752ac7d61f4811d1c6b0cd53f56c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa639bf800b647c9604c6d51023f009bb" id="r_aa639bf800b647c9604c6d51023f009bb"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#aa639bf800b647c9604c6d51023f009bb">fb_console_push_input</a> (<a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> byte)</td></tr>
-<tr class="memdesc:aa639bf800b647c9604c6d51023f009bb"><td class="mdescLeft">&#160;</td><td class="mdescRight">Read one input byte from the keyboard layer into the console's input ring. Called from the keyboard IRQ. Plain pass-through queueing — the kernel keyboard already handles line discipline + layout translation.  <br /></td></tr>
-<tr class="separator:aa639bf800b647c9604c6d51023f009bb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa3b385c8759c2129bc1a4f6ccb36eb0c" id="r_aa3b385c8759c2129bc1a4f6ccb36eb0c"><td class="memItemLeft" align="right" valign="top">size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#aa3b385c8759c2129bc1a4f6ccb36eb0c">fb_console_read</a> (void *buf, size_t max)</td></tr>
-<tr class="memdesc:aa3b385c8759c2129bc1a4f6ccb36eb0c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Drain up to <code>max</code> bytes of pending input into <code>buf</code>.  <br /></td></tr>
-<tr class="separator:aa3b385c8759c2129bc1a4f6ccb36eb0c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a43fb2ac849792070c6ad47b5b3c75087" id="r_a43fb2ac849792070c6ad47b5b3c75087"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a43fb2ac849792070c6ad47b5b3c75087">fb_console_tick</a> (void)</td></tr>
-<tr class="memdesc:a43fb2ac849792070c6ad47b5b3c75087"><td class="mdescLeft">&#160;</td><td class="mdescRight">Tick the cursor blink phase. Called from the PIT IRQ (100 Hz).  <br /></td></tr>
+<tr class="memitem:a43fb2ac849792070c6ad47b5b3c75087" id="r_a43fb2ac849792070c6ad47b5b3c75087"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a43fb2ac849792070c6ad47b5b3c75087">fb_console_tick</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:a43fb2ac849792070c6ad47b5b3c75087"><td class="mdescLeft">&#160;</td><td class="mdescRight">Draw what is late, blink, scroll and follow the mouse. Called by the timer interrupt.  <br /></td></tr>
 <tr class="separator:a43fb2ac849792070c6ad47b5b3c75087"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa893c0530d1ff8368c0154a908c544c3" id="r_aa893c0530d1ff8368c0154a908c544c3"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#aa893c0530d1ff8368c0154a908c544c3">fb_console_set_atlas</a> (const <a class="el" href="structfb__console__atlas__t.html">fb_console_atlas_t</a> *meta)</td></tr>
+<tr class="memitem:aa893c0530d1ff8368c0154a908c544c3" id="r_aa893c0530d1ff8368c0154a908c544c3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#aa893c0530d1ff8368c0154a908c544c3">fb_console_set_atlas</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structfb__console__atlas__t.html">fb_console_atlas_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">meta</a>)</td></tr>
 <tr class="memdesc:aa893c0530d1ff8368c0154a908c544c3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Register a userspace glyph atlas; subsequent renders use Fira.  <br /></td></tr>
 <tr class="separator:aa893c0530d1ff8368c0154a908c544c3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a460f3f181a121f95a380c7768036f825" id="r_a460f3f181a121f95a380c7768036f825"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a460f3f181a121f95a380c7768036f825">fb_console_yield</a> (void)</td></tr>
+<tr class="memitem:a460f3f181a121f95a380c7768036f825" id="r_a460f3f181a121f95a380c7768036f825"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a460f3f181a121f95a380c7768036f825">fb_console_yield</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="memdesc:a460f3f181a121f95a380c7768036f825"><td class="mdescLeft">&#160;</td><td class="mdescRight">Yield the framebuffer to a userspace process for raw pixel access (games, graphics demos). The kernel stops rendering until <a class="el" href="api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b">fb_console_reclaim</a> is called.  <br /></td></tr>
 <tr class="separator:a460f3f181a121f95a380c7768036f825"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a69b71c7f1ec9416b4b2246c8583ddd1b" id="r_a69b71c7f1ec9416b4b2246c8583ddd1b"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a69b71c7f1ec9416b4b2246c8583ddd1b">fb_console_reclaim</a> (void)</td></tr>
+<tr class="memitem:a69b71c7f1ec9416b4b2246c8583ddd1b" id="r_a69b71c7f1ec9416b4b2246c8583ddd1b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a69b71c7f1ec9416b4b2246c8583ddd1b">fb_console_reclaim</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="memdesc:a69b71c7f1ec9416b4b2246c8583ddd1b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resume kernel rendering after <a class="el" href="api_8c.html#a460f3f181a121f95a380c7768036f825">fb_console_yield</a>; repaints the full cell grid.  <br /></td></tr>
 <tr class="separator:a69b71c7f1ec9416b4b2246c8583ddd1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5c057f90ed9057e3beacb7d7f8b31849" id="r_a5c057f90ed9057e3beacb7d7f8b31849"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a5c057f90ed9057e3beacb7d7f8b31849">fb_console_get_size</a> (int *cols, int *rows)</td></tr>
+<tr class="memitem:a5c057f90ed9057e3beacb7d7f8b31849" id="r_a5c057f90ed9057e3beacb7d7f8b31849"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a5c057f90ed9057e3beacb7d7f8b31849">fb_console_get_size</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> *cols, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> *rows)</td></tr>
 <tr class="memdesc:a5c057f90ed9057e3beacb7d7f8b31849"><td class="mdescLeft">&#160;</td><td class="mdescRight">Cell grid dimensions in cells (not pixels). Both pointers may be NULL. Used by TIOCGWINSZ so userspace TUIs lay out against the real grid.  <br /></td></tr>
 <tr class="separator:a5c057f90ed9057e3beacb7d7f8b31849"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a03fc9bfa825f574de2ef71f445cdf71c" id="r_a03fc9bfa825f574de2ef71f445cdf71c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a03fc9bfa825f574de2ef71f445cdf71c">fb_console_fill_winsize</a> (<a class="el" href="structk__winsize__t.html">k_winsize_t</a> *out)</td></tr>
+<tr class="memitem:a03fc9bfa825f574de2ef71f445cdf71c" id="r_a03fc9bfa825f574de2ef71f445cdf71c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a03fc9bfa825f574de2ef71f445cdf71c">fb_console_fill_winsize</a> (<a class="el" href="structk__winsize__t.html">k_winsize_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out</a>)</td></tr>
 <tr class="memdesc:a03fc9bfa825f574de2ef71f445cdf71c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fill <code>out</code> with the live grid dimensions, packaged as a Linux winsize struct ready to be copied to userspace by a TIOCGWINSZ handler.  <br /></td></tr>
 <tr class="separator:a03fc9bfa825f574de2ef71f445cdf71c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acb3341aad43b4d1cf1c2121189cf2cc2" id="r_acb3341aad43b4d1cf1c2121189cf2cc2"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#acb3341aad43b4d1cf1c2121189cf2cc2">fb_console_app_cursor_keys</a> (void)</td></tr>
-<tr class="memdesc:acb3341aad43b4d1cf1c2121189cf2cc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">DECCKM state. When true the keyboard layer emits SS3 (<code>\EOA</code>) for cursor keys instead of CSI (<code>\E</code>[A). Toggled by ncurses keypad().  <br /></td></tr>
+<tr class="memitem:acb3341aad43b4d1cf1c2121189cf2cc2" id="r_acb3341aad43b4d1cf1c2121189cf2cc2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#acb3341aad43b4d1cf1c2121189cf2cc2">fb_console_app_cursor_keys</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:acb3341aad43b4d1cf1c2121189cf2cc2"><td class="mdescLeft">&#160;</td><td class="mdescRight">DECCKM state. When true the keyboard layer emits SS3 (<code>\EOA</code>) for cursor keys instead of CSI (<code>\E</code>[A). Toggled by ncurses <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">keypad()</a>.  <br /></td></tr>
 <tr class="separator:acb3341aad43b4d1cf1c2121189cf2cc2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8a8b369ad40c10e99dc55ebc36ced5b9" id="r_a8a8b369ad40c10e99dc55ebc36ced5b9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a8a8b369ad40c10e99dc55ebc36ced5b9">fb_console_scrollback_up</a> (int lines)</td></tr>
-<tr class="memdesc:a8a8b369ad40c10e99dc55ebc36ced5b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scroll the scrollback view up by <code>lines</code>. No-op if no history.  <br /></td></tr>
+<tr class="memitem:a8a8b369ad40c10e99dc55ebc36ced5b9" id="r_a8a8b369ad40c10e99dc55ebc36ced5b9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a8a8b369ad40c10e99dc55ebc36ced5b9">fb_console_scrollback_up</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a623795a24149539337e48727a717f616">lines</a>)</td></tr>
+<tr class="memdesc:a8a8b369ad40c10e99dc55ebc36ced5b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show <code>lines</code> older rows, at the next tick. Safe from IRQ.  <br /></td></tr>
 <tr class="separator:a8a8b369ad40c10e99dc55ebc36ced5b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a81d1fb9846695e15207aab71a96d8ff9" id="r_a81d1fb9846695e15207aab71a96d8ff9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a81d1fb9846695e15207aab71a96d8ff9">fb_console_scrollback_down</a> (int lines)</td></tr>
-<tr class="memdesc:a81d1fb9846695e15207aab71a96d8ff9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Scroll the scrollback view down by <code>lines</code>; 0 = live view.  <br /></td></tr>
+<tr class="memitem:a81d1fb9846695e15207aab71a96d8ff9" id="r_a81d1fb9846695e15207aab71a96d8ff9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="fb__console_8h.html#a81d1fb9846695e15207aab71a96d8ff9">fb_console_scrollback_down</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="user_2apps_2shell_2platform_2atlas_8c.html#a623795a24149539337e48727a717f616">lines</a>)</td></tr>
+<tr class="memdesc:a81d1fb9846695e15207aab71a96d8ff9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Show <code>lines</code> newer rows, at the next tick. Safe from IRQ.  <br /></td></tr>
 <tr class="separator:a81d1fb9846695e15207aab71a96d8ff9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Kernel framebuffer text console. </p>
-<p>Runtime terminal that takes over the framebuffer once kmalloc is up. Maintains an in-RAM text cell grid, parses UTF-8 + ANSI/CSI sequences, blits glyphs via either the compiled-in CP437 bitmap or a userspace-supplied Fira atlas (registered via <code>FB_CONSOLE_SET_ATLAS</code>).</p>
-<p>The early boot logger in <code><a class="el" href="console_8c.html" title="Boot/panic logger on the linear framebuffer.">src/drivers/console/console.c</a></code> stays for messages emitted before <a class="el" href="api_8c.html#a102acf1b69477c1b5bf081501a4970c0">fb_console_init</a> runs. </p>
+<p>Runtime terminal that takes over the framebuffer once kmalloc is up. Maintains an in-RAM text cell grid, parses UTF-8 + ANSI/CSI sequences, blits glyphs via either the compiled-in Latin-1 bitmap or a userspace-supplied Fira atlas (registered via <code>FB_CONSOLE_SET_ATLAS</code>).</p>
+<p>The early boot logger in <code><a class="el" href="console_8c.html" title="Messages of the boot and of the panics, on the screen and in the log.">src/drivers/console/console.c</a></code> stays for messages emitted before <a class="el" href="api_8c.html#a102acf1b69477c1b5bf081501a4970c0">fb_console_init</a> runs. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
 <a id="acb3341aad43b4d1cf1c2121189cf2cc2" name="acb3341aad43b4d1cf1c2121189cf2cc2"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#acb3341aad43b4d1cf1c2121189cf2cc2">&#9670;&#160;</a></span>fb_console_app_cursor_keys()</h2>
@@ -162,23 +147,20 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool fb_console_app_cursor_keys </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> fb_console_app_cursor_keys </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>DECCKM state. When true the keyboard layer emits SS3 (<code>\EOA</code>) for cursor keys instead of CSI (<code>\E</code>[A). Toggled by ncurses keypad(). </p>
-<p>DECCKM state. When true the keyboard layer emits SS3 (<code>\EOA</code>) for cursor keys instead of CSI (<code>\E</code>[A). Toggled by ncurses keypad().</p>
-<p>Exposed (rather than letting kbd read <code>fb_ctx</code> directly) so the kbd layer doesn't gain a dependency on the fb_console internal layout — cursor-key encoding depends on this one bit and nothing else.</p>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> when CSI cursor keys should switch to SS3 form. </dd></dl>
+<p>DECCKM state. When true the keyboard layer emits SS3 (<code>\EOA</code>) for cursor keys instead of CSI (<code>\E</code>[A). Toggled by ncurses <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">keypad()</a>. </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_acb3341aad43b4d1cf1c2121189cf2cc2_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_acb3341aad43b4d1cf1c2121189cf2cc2_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -190,7 +172,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fb_console_fill_winsize </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fb_console_fill_winsize </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="structk__winsize__t.html">k_winsize_t</a> *&#160;</td>
           <td class="paramname"><em>out</em></td><td>)</td>
@@ -200,19 +182,9 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Fill <code>out</code> with the live grid dimensions, packaged as a Linux winsize struct ready to be copied to userspace by a TIOCGWINSZ handler. </p>
-<p>Centralised here (rather than re-derived in every TTY chardev) so the fallback policy and clamp lives next to the console that produces the numbers — single source of truth for TIOCGWINSZ payloads.</p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">out</td><td>Destination winsize; must be non-NULL.</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>Fill <code>out</code> with the live grid dimensions, packaged as a Linux winsize struct ready to be copied to userspace by a TIOCGWINSZ handler.</p>
-<p>Pre-seeded with the VT100 fallback and re-clamped after the query because <a class="el" href="api_8c.html#a5c057f90ed9057e3beacb7d7f8b31849">fb_console_get_size</a> returns the raw <code>ctx</code> fields without sanitising — if a TTY ioctl ever races the boot path before <a class="el" href="api_8c.html#a102acf1b69477c1b5bf081501a4970c0">fb_console_init</a> runs we still hand userspace something a TUI can divide by.</p>
-<p>Pixel dimensions are zeroed: the grid is a character matrix, no caller has a use for the underlying pixel span and reporting a wrong value would mislead TUIs into laying out against a non-existent geometry.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">out</td><td>Destination winsize. Caller-owned, no NULL guard (a kernel caller passing NULL is a logic bug — fail fast via crash). </td></tr>
+    <tr><td class="paramname">out</td><td>Destination winsize; must be non-NULL. </td></tr>
   </table>
   </dd>
 </dl>
@@ -224,7 +196,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a03fc9bfa825f574de2ef71f445cdf71c_icgraph.svg" width="304" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a03fc9bfa825f574de2ef71f445cdf71c_icgraph.svg" width="336" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -236,15 +208,15 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fb_console_get_size </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fb_console_get_size </td>
           <td>(</td>
-          <td class="paramtype">int *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> *&#160;</td>
           <td class="paramname"><em>cols</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">int *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> *&#160;</td>
           <td class="paramname"><em>rows</em>&#160;</td>
         </tr>
         <tr>
@@ -256,19 +228,10 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Cell grid dimensions in cells (not pixels). Both pointers may be NULL. Used by TIOCGWINSZ so userspace TUIs lay out against the real grid. </p>
-<p>Cell grid dimensions in cells (not pixels). Both pointers may be NULL. Used by TIOCGWINSZ so userspace TUIs lay out against the real grid.</p>
-<p>Out-parameters because the cell grid is two values; returning a struct would force every caller to introduce a name. NULL pointers are silently skipped, matching what TIOCGWINSZ and similar query paths need.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">cols</td><td>Out: column count (may be NULL). </td></tr>
-    <tr><td class="paramname">rows</td><td>Out: row count (may be NULL). </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a5c057f90ed9057e3beacb7d7f8b31849_icgraph.svg" width="506" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a5c057f90ed9057e3beacb7d7f8b31849_icgraph.svg" width="538" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -280,9 +243,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool fb_console_init </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> fb_console_init </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>fb</em>, </td>
         </tr>
         <tr>
@@ -320,107 +283,22 @@ Here is the caller graph for this function:</div>
 <p>Initialise the runtime console using the same framebuffer the boot logger has been writing to. Allocates the cell grid via kmalloc, so call after heap init. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">fb</td><td>Linear framebuffer base. </td></tr>
-    <tr><td class="paramname">width</td><td>Pixels per row. </td></tr>
-    <tr><td class="paramname">height</td><td>Pixels per column. </td></tr>
     <tr><td class="paramname">pitch</td><td>Bytes per scanline. </td></tr>
     <tr><td class="paramname">bpp</td><td>Bits per pixel (16/24/32). </td></tr>
   </table>
   </dd>
 </dl>
-<dl class="section return"><dt>Returns</dt><dd>true on success, false if allocation fails.</dd></dl>
-<p>Initialise the runtime console using the same framebuffer the boot logger has been writing to. Allocates the cell grid via kmalloc, so call after heap init.</p>
-<p>Sized to fill the framebuffer with the bitmap font (8x16); the grid is resized once a userspace atlas registers a different cell size. Margins stay zero on this path so boot output uses every pixel — the margin is an atlas-era cosmetic, not a fundamental layout property.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">fb</td><td>MMIO base of the framebuffer (kernel-mapped pointer). </td></tr>
-    <tr><td class="paramname">width</td><td>Framebuffer width in pixels. </td></tr>
-    <tr><td class="paramname">height</td><td>Framebuffer height in pixels. </td></tr>
-    <tr><td class="paramname">pitch</td><td>Bytes per scanline (may exceed <code>width</code> * bytes-per-pixel). </td></tr>
-    <tr><td class="paramname">bpp</td><td>Bits per pixel; normalised to 1/2/3/4 bytes-per-pixel. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd><code>true</code> on success, <code>false</code> if the cell grid kmalloc failed (in which case every subsequent fb_console_* call no-ops). </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>true on success, false if allocation fails. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a102acf1b69477c1b5bf081501a4970c0_cgraph.svg" width="100%" height="475"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a102acf1b69477c1b5bf081501a4970c0_cgraph.svg" width="100%" height="514"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a102acf1b69477c1b5bf081501a4970c0_icgraph.svg" width="372" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-
-</div>
-</div>
-<a id="aa639bf800b647c9604c6d51023f009bb" name="aa639bf800b647c9604c6d51023f009bb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa639bf800b647c9604c6d51023f009bb">&#9670;&#160;</a></span>fb_console_push_input()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void fb_console_push_input </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>&#160;</td>
-          <td class="paramname"><em>byte</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Read one input byte from the keyboard layer into the console's input ring. Called from the keyboard IRQ. Plain pass-through queueing — the kernel keyboard already handles line discipline + layout translation. </p>
-<p>Read one input byte from the keyboard layer into the console's input ring. Called from the keyboard IRQ. Plain pass-through queueing — the kernel keyboard already handles line discipline + layout translation.</p>
-<p>Drops on overflow rather than blocking: the IRQ path must not stall. The blink phase is forced visible so the cursor stays solid while the user is actively typing (visible-cursor lag while typing is a known UX problem with raw blink).</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">byte</td><td>Byte produced by the keyboard layer (UTF-8 / xterm seq). </td></tr>
-  </table>
-  </dd>
-</dl>
-
-</div>
-</div>
-<a id="aa3b385c8759c2129bc1a4f6ccb36eb0c" name="aa3b385c8759c2129bc1a4f6ccb36eb0c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa3b385c8759c2129bc1a4f6ccb36eb0c">&#9670;&#160;</a></span>fb_console_read()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">size_t fb_console_read </td>
-          <td>(</td>
-          <td class="paramtype">void *&#160;</td>
-          <td class="paramname"><em>buf</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>max</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Drain up to <code>max</code> bytes of pending input into <code>buf</code>. </p>
-<dl class="section return"><dt>Returns</dt><dd>Bytes copied; 0 if the ring is empty.</dd></dl>
-<p>Drain up to <code>max</code> bytes of pending input into <code>buf</code>.</p>
-<p>Stops at ring-empty rather than blocking; callers handle the partial-read semantics so a poll loop can interleave with other fds.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">buf</td><td>Destination buffer. </td></tr>
-    <tr><td class="paramname">max</td><td>Capacity. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Bytes copied (0..max). </dd></dl>
 
 </div>
 </div>
@@ -431,9 +309,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fb_console_reclaim </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fb_console_reclaim </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -441,17 +319,15 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Resume kernel rendering after <a class="el" href="api_8c.html#a460f3f181a121f95a380c7768036f825">fb_console_yield</a>; repaints the full cell grid. </p>
-<p>Resume kernel rendering after <a class="el" href="api_8c.html#a460f3f181a121f95a380c7768036f825">fb_console_yield</a>; repaints the full cell grid.</p>
-<p>Background-fills the full FB first so margin pixels left behind by the userspace owner (Doom paints inside the cell grid but the margin pixels are out-of-band) get cleaned. Then blits every cell so the full text grid is back in sync. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a69b71c7f1ec9416b4b2246c8583ddd1b_cgraph.svg" width="100%" height="509"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a69b71c7f1ec9416b4b2246c8583ddd1b_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a69b71c7f1ec9416b4b2246c8583ddd1b_icgraph.svg" width="514" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a69b71c7f1ec9416b4b2246c8583ddd1b_icgraph.svg" width="100%" height="456"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -463,33 +339,20 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fb_console_scrollback_down </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fb_console_scrollback_down </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>lines</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Scroll the scrollback view down by <code>lines</code>; 0 = live view. </p>
-<p>Scroll the scrollback view down by <code>lines</code>; 0 = live view.</p>
-<p>Symmetric counterpart to <a class="el" href="scrollback_8c.html#a8a8b369ad40c10e99dc55ebc36ced5b9">fb_console_scrollback_up</a>. Reaching offset 0 routes through <a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#af989847d8b5c175f9a490656bfa1010a">scrollback_exit</a> to mark everything dirty for a clean resume; intermediate positions just repaint the blended view.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">lines</td><td>Positive number of rows to advance toward live. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a81d1fb9846695e15207aab71a96d8ff9_cgraph.svg" width="100%" height="439"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
+<p>Show <code>lines</code> newer rows, at the next tick. Safe from IRQ. </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a81d1fb9846695e15207aab71a96d8ff9_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a81d1fb9846695e15207aab71a96d8ff9_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -501,33 +364,20 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fb_console_scrollback_up </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fb_console_scrollback_up </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>lines</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Scroll the scrollback view up by <code>lines</code>. No-op if no history. </p>
-<p>Scroll the scrollback view up by <code>lines</code>. No-op if no history.</p>
-<p>Public API called by the keyboard layer on Shift-PgUp. Clamps to the number of rows actually stored so a power-user holding the key down doesn't run past the ring.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">lines</td><td>Positive number of rows to reveal from history. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a8a8b369ad40c10e99dc55ebc36ced5b9_cgraph.svg" width="100%" height="439"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
+<p>Show <code>lines</code> older rows, at the next tick. Safe from IRQ. </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a8a8b369ad40c10e99dc55ebc36ced5b9_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a8a8b369ad40c10e99dc55ebc36ced5b9_icgraph.svg" width="100%" height="300"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -539,9 +389,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int fb_console_set_atlas </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> fb_console_set_atlas </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="structfb__console__atlas__t.html">fb_console_atlas_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="structfb__console__atlas__t.html">fb_console_atlas_t</a> *&#160;</td>
           <td class="paramname"><em>meta</em></td><td>)</td>
           <td></td>
         </tr>
@@ -549,15 +399,6 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Register a userspace glyph atlas; subsequent renders use Fira. </p>
-<p>Register a userspace glyph atlas; subsequent renders use Fira.</p>
-<p>Pipeline: validate descriptor → mirror user buffers into kernel copies → reflow the grid if cell geometry changed → repaint + broadcast <code>SIGWINCH</code>. Each phase is its own helper so the failure cases (validation fails, copy OOM, reflow OOM) have unambiguous return paths.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">meta</td><td>Atlas descriptor. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, -1 on any validation or installation failure. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -566,7 +407,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_8h_aa893c0530d1ff8368c0154a908c544c3_icgraph.svg" width="524" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_8h_aa893c0530d1ff8368c0154a908c544c3_icgraph.svg" width="556" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -578,19 +419,26 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fb_console_tick </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fb_console_tick </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Tick the cursor blink phase. Called from the PIT IRQ (100 Hz). </p>
-<p>Internally divides by ~50 → ~2 Hz blink. Any write or input keystroke resets the phase to "on" so the cursor stays visible while the user is interacting.</p>
-<p>Tick the cursor blink phase. Called from the PIT IRQ (100 Hz).</p>
-<p>Two concerns share the tick because both want the same cadence: caret blink at the configured rate, mouse cursor smoothness as fast as the tick itself. The blink branch repaints <a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#ac423b4cb937ae71b7783b9a184b82eaf">FB_ATTR_BLINK</a> cells in one batched flush so the screen doesn't flicker; mouse render early-outs when the pointer hasn't moved, so it's free at rest. </p>
+<p>Draw what is late, blink, scroll and follow the mouse. Called by the timer interrupt. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a43fb2ac849792070c6ad47b5b3c75087_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a43fb2ac849792070c6ad47b5b3c75087_icgraph.svg" width="576" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
 
 </div>
 </div>
@@ -601,15 +449,15 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fb_console_write </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fb_console_write </td>
           <td>(</td>
-          <td class="paramtype">const void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>buf</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a>&#160;</td>
           <td class="paramname"><em>len</em>&#160;</td>
         </tr>
         <tr>
@@ -620,16 +468,7 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Feed <code>len</code> bytes into the terminal. Parses UTF-8 + ANSI/CSI; renders to the framebuffer. Safe to call from interrupt context only if the caller has serialised access — there is no internal locking for now. </p>
-<p>Feed <code>len</code> bytes into the terminal. Parses UTF-8 + ANSI/CSI; renders to the framebuffer. Safe to call from interrupt context only if the caller has serialised access — there is no internal locking for now.</p>
-<p>The default path for a single <code>write(2)</code> — userspace code that doesn't care about batching doesn't need to know batching exists.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">buf</td><td>Bytes to write. </td></tr>
-    <tr><td class="paramname">len</td><td>Byte count. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Print UTF-8 text with ANSI escape sequences. Not for interrupts. The timer draws it, at most 20 ms later. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -638,121 +477,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_aded4c255c4f1f8e44ae3f666ca54aae8_icgraph.svg" width="100%" height="401"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a8c908a73a21b548d5b02de14d05fb068" name="a8c908a73a21b548d5b02de14d05fb068"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8c908a73a21b548d5b02de14d05fb068">&#9670;&#160;</a></span>fb_console_write_begin()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void fb_console_write_begin </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Open a multi-buffer write batch. Call before feeding multiple discontiguous buffers (e.g. writev). Suppresses per-buffer pixel flushes. </p>
-<p>Open a multi-buffer write batch. Call before feeding multiple discontiguous buffers (e.g. writev). Suppresses per-buffer pixel flushes.</p>
-<p>Snaps out of scrollback first (any write implies "user wants the live
-view back"), then invalidates the painted caret so the batched repaint also clears the inverted block — without this the caret leaks through fast output. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a8c908a73a21b548d5b02de14d05fb068_cgraph.svg" width="380" height="102"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a8c908a73a21b548d5b02de14d05fb068_icgraph.svg" width="100%" height="401"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="a7654752ac7d61f4811d1c6b0cd53f56c" name="a7654752ac7d61f4811d1c6b0cd53f56c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7654752ac7d61f4811d1c6b0cd53f56c">&#9670;&#160;</a></span>fb_console_write_end()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void fb_console_write_end </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Close the batch opened by fb_console_write_begin: flush dirty cells, scroll pixels, and repaint the cursor. One call per writev. </p>
-<p>Close the batch opened by fb_console_write_begin: flush dirty cells, scroll pixels, and repaint the cursor. One call per writev.</p>
-<p>Blink-on is reset so the caret is visible immediately after fast output — matches user expectation that typing-and-getting-no-response is a bug. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a7654752ac7d61f4811d1c6b0cd53f56c_cgraph.svg" width="100%" height="598"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a7654752ac7d61f4811d1c6b0cd53f56c_icgraph.svg" width="100%" height="401"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="af6749d9339bf3beb3f2a7d2dfbcf686d" name="af6749d9339bf3beb3f2a7d2dfbcf686d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af6749d9339bf3beb3f2a7d2dfbcf686d">&#9670;&#160;</a></span>fb_console_write_raw()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void fb_console_write_raw </td>
-          <td>(</td>
-          <td class="paramtype">const void *&#160;</td>
-          <td class="paramname"><em>buf</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>len</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Feed <code>len</code> bytes in an open batch (no flush). Must be preceded by <a class="el" href="api_8c.html#a8c908a73a21b548d5b02de14d05fb068">fb_console_write_begin</a>. </p>
-<p>Feed <code>len</code> bytes in an open batch (no flush). Must be preceded by <a class="el" href="api_8c.html#a8c908a73a21b548d5b02de14d05fb068">fb_console_write_begin</a>.</p>
-<p>Must be inside an open <a class="el" href="api_8c.html#a8c908a73a21b548d5b02de14d05fb068">fb_console_write_begin</a> / <a class="el" href="api_8c.html#a7654752ac7d61f4811d1c6b0cd53f56c">fb_console_write_end</a> pair; called by writev to fan multiple iovecs into one paint pass.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">buf</td><td>Bytes to feed. </td></tr>
-    <tr><td class="paramname">len</td><td>Byte count. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_af6749d9339bf3beb3f2a7d2dfbcf686d_cgraph.svg" width="100%" height="551"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_af6749d9339bf3beb3f2a7d2dfbcf686d_icgraph.svg" width="100%" height="401"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_aded4c255c4f1f8e44ae3f666ca54aae8_icgraph.svg" width="100%" height="383"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -764,9 +489,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void fb_console_yield </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> fb_console_yield </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -774,17 +499,10 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Yield the framebuffer to a userspace process for raw pixel access (games, graphics demos). The kernel stops rendering until <a class="el" href="api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b">fb_console_reclaim</a> is called. </p>
-<p>Yield the framebuffer to a userspace process for raw pixel access (games, graphics demos). The kernel stops rendering until <a class="el" href="api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b">fb_console_reclaim</a> is called.</p>
-<p>Subsequent writes from the kernel are no-oped (yielded gate) so the user-program's pixels survive. The mouse cursor is dropped so the next <a class="el" href="api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b">fb_console_reclaim</a> repaints a fresh arrow rather than trying to XOR-erase a position whose underlying pixels have been replaced. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a460f3f181a121f95a380c7768036f825_cgraph.svg" width="339" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a460f3f181a121f95a380c7768036f825_icgraph.svg" width="496" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="fb__console_8h_a460f3f181a121f95a380c7768036f825_icgraph.svg" width="100%" height="456"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>

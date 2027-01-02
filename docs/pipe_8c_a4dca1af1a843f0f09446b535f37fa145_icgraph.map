@@ -1,0 +1,15 @@
+<map id="until_wrap" name="until_wrap">
+<area shape="rect" id="Node000001" title="Bytes of a transfer that fit before the end of the ring." alt="" coords="433,31,524,56"/>
+<area shape="rect" id="Node000002" href="$pipe_8c.html#a0808e79c1f5d4088525ea36f30518d10" title="Read up to count bytes from the pipe&#39;s read end." alt="" coords="270,5,383,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="419,36,383,30,384,25,420,31"/>
+<area shape="rect" id="Node000006" href="$pipe_8c.html#a3d67b2d86535ddef90ead670bbe53f10" title="Write up to count bytes to the pipe&#39;s write end." alt="" coords="268,55,385,80"/>
+<area shape="poly" id="edge4_Node000001_Node000006" title=" " alt="" coords="420,55,386,61,385,55,419,50"/>
+<area shape="rect" id="Node000003" href="$vfs_8c.html#aa43ccf694fc49a889902be97e38e32db" title="Read up to count bytes from fd into buf." alt="" coords="139,5,218,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="256,21,218,21,218,15,256,15"/>
+<area shape="rect" id="Node000004" href="$sys__io_8c.html#ab38ca8a12d444d422110e6cf01668b6f" title="Read up to count bytes from fd into buf." alt="" coords="7,5,87,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="126,21,87,21,87,15,126,15"/>
+<area shape="rect" id="Node000007" href="$vfs_8c.html#a802e2397ea43dd94acf2feae98d44cba" title="Write count bytes from buf to fd." alt="" coords="137,55,220,80"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="254,70,220,70,220,65,254,65"/>
+<area shape="rect" id="Node000008" href="$sys__io_8c.html#a6c066ed23573cca047ccb7a21372fe56" title="Write count bytes from buf to fd." alt="" coords="5,55,89,80"/>
+<area shape="poly" id="edge6_Node000007_Node000008" title=" " alt="" coords="124,70,90,70,90,65,124,65"/>
+</map>

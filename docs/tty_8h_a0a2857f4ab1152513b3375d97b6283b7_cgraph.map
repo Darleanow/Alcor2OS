@@ -1,0 +1,23 @@
+<map id="tty_readable" name="tty_readable">
+<area shape="rect" id="Node000001" title="Whether tty_read would return at once." alt="" coords="5,128,109,153"/>
+<area shape="rect" id="Node000002" href="$tty_8c.html#ac5a33c4f97e5c0588e5251720fa99160" title="Edit the line with the bytes received so far." alt="" coords="157,103,236,128"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="109,129,143,122,144,127,110,134"/>
+<area shape="rect" id="Node000056" href="$tty_8c.html#ad741a6ea2370c18d1c5c0691f80f2ab7" title=" " alt="" coords="302,153,393,179"/>
+<area shape="poly" id="edge11_Node000001_Node000056" title=" " alt="" coords="110,142,289,158,288,164,109,148"/>
+<area shape="rect" id="Node000003" href="$tty_8c.html#aec830cc9037a35135d1735c37bebf34b" title=" " alt="" coords="517,5,570,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="207,100,238,69,259,52,283,40,341,22,401,13,457,11,503,12,503,17,457,16,402,18,342,27,285,44,262,57,242,73,211,104"/>
+<area shape="rect" id="Node000052" href="$tty_8c.html#a5cfef50ab10cd5487ef93324962dac7f" title="Erase the last character of the line, which can be several bytes." alt="" coords="284,55,411,80"/>
+<area shape="poly" id="edge4_Node000002_Node000052" title=" " alt="" coords="235,100,293,82,295,87,237,106"/>
+<area shape="rect" id="Node000053" href="$tty_8c.html#a78b9d964786d17ae02cd35c6a47e4161" title=" " alt="" coords="304,104,391,129"/>
+<area shape="poly" id="edge6_Node000002_Node000053" title=" " alt="" coords="236,113,290,113,290,119,236,118"/>
+<area shape="poly" id="edge9_Node000002_Node000056" title=" " alt="" coords="236,126,296,146,295,151,234,131"/>
+<area shape="rect" id="Node000004" href="$api_8c.html#aded4c255c4f1f8e44ae3f666ca54aae8" title="Print UTF&#45;8 text with ANSI escape sequences. Not for interrupts. The timer draws it,..." alt="" coords="676,5,808,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="570,15,662,15,662,21,570,21"/>
+<area shape="poly" id="edge5_Node000052_Node000003" title=" " alt="" coords="398,52,503,25,504,30,399,57"/>
+<area shape="rect" id="Node000054" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI)." alt="" coords="459,55,628,80"/>
+<area shape="poly" id="edge7_Node000053_Node000054" title=" " alt="" coords="390,103,478,81,480,86,392,108"/>
+<area shape="rect" id="Node000055" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI)." alt="" coords="460,104,627,129"/>
+<area shape="poly" id="edge8_Node000053_Node000055" title=" " alt="" coords="391,114,447,114,447,119,391,119"/>
+<area shape="rect" id="Node000057" href="$tty_8c.html#a639697fb6749fcbed3c23c5c3cc71db1" title=" " alt="" coords="503,153,583,179"/>
+<area shape="poly" id="edge10_Node000056_Node000057" title=" " alt="" coords="393,163,489,163,489,169,393,169"/>
+</map>

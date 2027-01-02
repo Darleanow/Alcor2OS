@@ -1,4 +1,6 @@
 var searchData=
 [
-  ['_7eui_0',['~Ui',['../classfleed_1_1Ui.html#ab0b1602bfa6574c5e99e987f6bd83f17',1,'fleed::Ui']]]
+  ['zero_5fblock_5ftail_0',['zero_block_tail',['../file_8c.html#a2dee84e2b9da0dc0d8158b81023721a7',1,'file.c']]],
+  ['zero_5fops_1',['zero_ops',['../dev__nodes_8c.html#abd796aaeab7b9977712b0548da7ca615',1,'dev_nodes.c']]],
+  ['zero_5fread_2',['zero_read',['../dev__nodes_8c.html#a8f642281a50e7f05d8164881d3a32e09',1,'dev_nodes.c']]]
 ];

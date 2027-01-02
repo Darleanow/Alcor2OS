@@ -1,0 +1,46 @@
+<map id="sys_exit_group" name="sys_exit_group">
+<area shape="rect" id="Node000001" title="Terminate all threads in the current process group." alt="" coords="5,361,125,386"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title=" " alt="" coords="173,361,300,386"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="126,371,160,371,160,376,126,376"/>
+<area shape="rect" id="Node000003" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free memory." alt="" coords="893,161,949,186"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="239,360,260,292,280,244,305,192,337,139,377,91,423,51,449,34,478,22,528,7,570,3,612,9,663,22,733,47,798,82,854,119,895,150,892,154,851,123,795,87,731,52,662,27,611,14,570,8,529,12,480,27,452,39,426,55,380,95,342,142,310,194,285,246,265,294,244,362"/>
+<area shape="rect" id="Node000019" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="348,361,431,386"/>
+<area shape="poly" id="edge5_Node000002_Node000019" title=" " alt="" coords="300,371,334,371,334,376,300,376"/>
+<area shape="rect" id="Node000030" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="729,636,827,661"/>
+<area shape="poly" id="edge23_Node000002_Node000030" title=" " alt="" coords="243,386,254,432,274,498,306,571,326,606,350,639,380,671,407,692,438,707,479,720,530,733,571,738,611,733,662,720,687,710,711,697,751,668,754,672,714,702,689,715,663,725,612,739,571,743,529,738,478,726,436,712,404,696,376,675,346,642,322,609,301,573,269,499,249,433,238,387"/>
+<area shape="rect" id="Node000041" href="$sched_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run." alt="" coords="513,37,628,62"/>
+<area shape="poly" id="edge24_Node000002_Node000041" title=" " alt="" coords="242,359,272,305,323,227,356,185,392,143,433,105,477,71,499,60,502,65,480,76,436,109,396,147,360,188,327,230,277,308,247,362"/>
+<area shape="rect" id="Node000094" href="$sys__misc_8c.html#a6c09e4dee5cd1e026069f56ef52da16e" title=" " alt="" coords="479,685,662,710"/>
+<area shape="poly" id="edge25_Node000002_Node000094" title=" " alt="" coords="247,386,277,439,327,517,360,559,396,600,436,639,480,671,490,677,488,682,477,676,433,643,392,604,356,562,323,520,272,442,242,388"/>
+<area shape="rect" id="Node000004" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title=" " alt="" coords="997,273,1107,298"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="939,184,1028,262,1024,266,936,188"/>
+<area shape="rect" id="Node000014" href="$heap_8c.html#a1bd465302cbb1c97c4e1799f66c8d3fa" title="Free a block, merged with the free blocks around it." alt="" coords="1017,161,1087,186"/>
+<area shape="poly" id="edge4_Node000003_Node000014" title=" " alt="" coords="950,171,1002,171,1002,176,950,176"/>
+<area shape="poly" id="edge6_Node000019_Node000004" title=" " alt="" coords="431,366,983,292,984,297,431,371"/>
+<area shape="rect" id="Node000020" href="$cpu_8c.html#a914a92c64f247056c5432b0caf50f547" title="Halt the CPU indefinitely." alt="" coords="532,386,609,412"/>
+<area shape="poly" id="edge7_Node000019_Node000020" title=" " alt="" coords="431,377,519,389,518,394,430,382"/>
+<area shape="rect" id="Node000022" href="$proc_8c.html#a22df067a93ae28d97a882acdbcb3afd8" title="Wake a process that can be in waitpid." alt="" coords="517,436,625,461"/>
+<area shape="poly" id="edge8_Node000019_Node000022" title=" " alt="" coords="412,384,480,421,504,429,502,434,478,425,409,389"/>
+<area shape="rect" id="Node000027" href="$src_2kernel_2process_2exec_8c.html#a9e41908e08e3c9848e406818a99a75c6" title="Give a vfork child its own memory, never the one of its parent." alt="" coords="483,485,658,510"/>
+<area shape="poly" id="edge9_Node000019_Node000027" title=" " alt="" coords="401,385,432,427,454,450,480,470,494,478,492,482,477,475,451,454,428,430,396,388"/>
+<area shape="poly" id="edge10_Node000019_Node000030" title=" " alt="" coords="397,385,425,450,449,488,480,520,504,535,526,544,567,551,611,555,636,561,664,571,711,597,751,625,748,629,708,602,662,576,635,566,610,561,567,556,524,549,502,540,477,524,445,491,420,452,392,388"/>
+<area shape="rect" id="Node000031" href="$src_2kernel_2process_2exec_8c.html#adb64fdbcf55f33bfc37158fe2f04719c" title="Let go of the executable file of p." alt="" coords="494,586,647,612"/>
+<area shape="poly" id="edge11_Node000019_Node000031" title=" " alt="" coords="396,386,404,421,420,469,445,520,461,544,480,565,500,578,497,583,477,569,457,547,440,523,415,471,399,423,390,387"/>
+<area shape="rect" id="Node000040" href="$sched_8c.html#a96d2a0b6459d5617f76b8896f82dc222" title="Free the kernel stack in use, once another one replaced it." alt="" coords="711,161,845,186"/>
+<area shape="poly" id="edge12_Node000019_Node000040" title=" " alt="" coords="413,358,478,327,530,310,572,301,613,291,661,269,713,232,753,195,757,199,716,237,664,273,614,296,573,306,531,315,480,332,415,363"/>
+<area shape="poly" id="edge14_Node000019_Node000041" title=" " alt="" coords="391,360,435,200,460,114,477,72,499,57,502,62,481,75,465,116,440,201,397,362"/>
+<area shape="rect" id="Node000053" href="$proc_8c.html#a261f1cb195290087853784688bff5789" title="Turn modes on for the current process, or off. A mode stays on as long as a process that asked for it..." alt="" coords="507,636,635,661"/>
+<area shape="poly" id="edge16_Node000019_Node000053" title=" " alt="" coords="396,386,429,509,454,578,467,605,481,622,495,633,492,637,477,626,463,608,449,580,424,511,391,387"/>
+<area shape="rect" id="Node000093" href="$src_2kernel_2process_2exec_8c.html#a0f8cf84f4e642ac203e6dd544e2a5f7a" title="Resume the parent that vfork holds until child lets it go." alt="" coords="480,86,661,112"/>
+<area shape="poly" id="edge18_Node000019_Node000093" title=" " alt="" coords="391,360,424,237,449,167,463,140,477,121,482,117,485,121,481,125,467,143,454,169,429,238,396,362"/>
+<area shape="poly" id="edge19_Node000019_Node000094" title=" " alt="" coords="396,386,435,542,461,627,472,656,481,672,485,676,481,680,477,675,467,659,456,628,430,544,391,387"/>
+<area shape="rect" id="Node000095" href="$sys__misc_8c.html#a629a6367dafd29dc4ec3106aaf4c323c" title=" " alt="" coords="479,136,663,161"/>
+<area shape="poly" id="edge20_Node000019_Node000095" title=" " alt="" coords="390,360,397,323,413,271,438,217,456,192,477,170,483,166,486,170,480,174,460,195,443,220,418,273,402,324,395,361"/>
+<area shape="rect" id="Node000099" href="$proc_8c.html#aecc0d58e23961dc9121faa0c31d95c17" title=" " alt="" coords="515,185,627,210"/>
+<area shape="poly" id="edge21_Node000019_Node000099" title=" " alt="" coords="392,360,402,331,419,293,444,253,477,219,500,207,503,212,480,224,448,257,424,295,407,333,397,362"/>
+<area shape="rect" id="Node000151" href="$vfs_8c.html#a54d444c54dfa18b4b8a15ea152b8d300" title="Release all file descriptors held by an exiting process." alt="" coords="491,234,650,260"/>
+<area shape="poly" id="edge22_Node000019_Node000151" title=" " alt="" coords="397,359,429,319,452,296,477,277,506,262,508,267,480,281,456,300,433,323,402,362"/>
+<area shape="poly" id="edge13_Node000040_Node000003" title=" " alt="" coords="846,171,879,171,879,176,846,176"/>
+<area shape="poly" id="edge15_Node000041_Node000040" title=" " alt="" coords="629,58,664,71,717,109,758,149,755,153,714,113,661,76,627,63"/>
+<area shape="poly" id="edge17_Node000053_Node000030" title=" " alt="" coords="635,646,715,646,715,651,635,651"/>
+</map>

@@ -1,0 +1,19 @@
+<map id="next_dirty" name="next_dirty">
+<area shape="rect" id="Node000001" title="Lowest dirty block from start on, or from the first one." alt="" coords="601,105,689,131"/>
+<area shape="rect" id="Node000002" href="$block__cache_8c.html#a0634a9148c3504f5871b0d78df2b7a9a" title="Write one run of dirty blocks." alt="" coords="471,105,553,131"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="588,121,554,121,554,115,588,115"/>
+<area shape="rect" id="Node000003" href="$block__cache_8c.html#a9085a92d8fe41384884f4b97b666fd55" title="Write everything to the disk." alt="" coords="283,55,423,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="458,104,393,83,394,78,459,99"/>
+<area shape="rect" id="Node000007" href="$block__cache_8c.html#ae474aa5d05b86ec0403aadc7bf8d52a6" title=" " alt="" coords="5,105,105,131"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="457,121,106,121,106,115,457,115"/>
+<area shape="rect" id="Node000012" href="$block__cache_8c.html#a63202c75260ee3de6ee0e8fddea34b74" title="Find or add a block. A new one has any content. NULL on error." alt="" coords="310,156,395,181"/>
+<area shape="poly" id="edge7_Node000002_Node000012" title=" " alt="" coords="459,137,394,158,393,153,458,132"/>
+<area shape="rect" id="Node000004" href="$sys__fs_8c.html#ab7f9db59b284daec8a68f6028558dcbf" title="Write the delayed disk blocks now." alt="" coords="153,5,235,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="297,53,234,33,236,28,299,48"/>
+<area shape="rect" id="Node000006" href="$block__cache_8c.html#ac5bdd6971752a04235ca0a672bceeb92" title="Body of the kernel thread that writes the delayed blocks." alt="" coords="164,55,224,80"/>
+<area shape="poly" id="edge4_Node000003_Node000006" title=" " alt="" coords="269,70,224,70,224,65,269,65"/>
+<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="152,85,92,108,90,103,150,80"/>
+<area shape="poly" id="edge8_Node000012_Node000007" title=" " alt="" coords="296,163,153,139,105,130,106,125,154,134,297,158"/>
+<area shape="rect" id="Node000013" href="$block__cache_8c.html#ab1a031f917c839ad1198e7518cd5122d" title="Read block number and some of the next ones." alt="" coords="169,207,219,232"/>
+<area shape="poly" id="edge9_Node000012_Node000013" title=" " alt="" coords="300,188,220,214,219,209,298,183"/>
+</map>

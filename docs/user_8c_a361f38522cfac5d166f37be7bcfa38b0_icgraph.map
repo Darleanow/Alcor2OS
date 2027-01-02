@@ -1,0 +1,91 @@
+<map id="user_range_writable" name="user_range_writable">
+<area shape="rect" id="Node000001" title="Whether size bytes at ptr can be read and written." alt="" coords="927,882,1081,908"/>
+<area shape="rect" id="Node000002" href="$user_8c.html#aa3f13a1e0c82b4d9b47b63dd1da9588d" title=" " alt="" coords="743,213,851,238"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="996,869,982,786,957,664,922,523,876,381,838,300,804,240,809,237,843,297,881,379,927,521,962,663,987,785,1001,868"/>
+<area shape="rect" id="Node000007" href="$sys__io_8c.html#a9f0e777d863beaf769738e14a7bc6e20" title="Wait until a file of the sets is ready (select)." alt="" coords="557,386,647,412"/>
+<area shape="poly" id="edge34_Node000001_Node000007" title=" " alt="" coords="997,869,983,772,958,639,941,573,922,513,901,464,877,433,851,415,823,402,792,394,761,389,700,388,648,393,647,388,700,382,762,384,794,389,825,397,854,411,881,429,905,462,927,511,946,571,963,638,988,771,1002,869"/>
+<area shape="rect" id="Node000012" href="$signal_8c.html#a1bf7dcec74fbb549ff48036688d47de2" title="Run a handler at the end of the syscall." alt="" coords="201,634,313,660"/>
+<area shape="poly" id="edge12_Node000001_Node000012" title=" " alt="" coords="996,869,981,779,956,659,940,599,921,546,900,504,877,477,856,467,829,461,796,461,759,464,675,482,584,510,493,544,408,580,285,637,283,632,406,575,491,540,583,505,674,477,758,459,796,455,829,456,858,462,880,473,904,501,926,544,945,598,961,658,987,778,1002,868"/>
+<area shape="rect" id="Node000014" href="$sys__fb_8c.html#a20ffaf8166283d78bd26c93f6c1c638b" title=" " alt="" coords="730,488,865,513"/>
+<area shape="poly" id="edge14_Node000001_Node000014" title=" " alt="" coords="999,869,992,801,974,708,958,659,937,611,910,566,877,526,861,515,864,511,880,522,915,563,942,608,963,657,979,707,998,800,1004,868"/>
+<area shape="rect" id="Node000015" href="$sys__misc_8c.html#a6fe52c03f06284fb3b953c1eb2ea6bf9" title=" " alt="" coords="726,537,869,562"/>
+<area shape="poly" id="edge15_Node000001_Node000015" title=" " alt="" coords="998,869,988,808,967,729,952,688,932,647,907,609,877,576,860,565,863,560,880,572,911,606,936,644,956,686,972,728,993,807,1003,868"/>
+<area shape="rect" id="Node000016" href="$sys__proc_8c.html#acbae89b6a5dc8dd359022e01be250846" title="Duplicate the calling process (clone)." alt="" coords="214,1322,301,1348"/>
+<area shape="poly" id="edge16_Node000001_Node000016" title=" " alt="" coords="1003,922,992,1031,969,1182,953,1258,933,1327,909,1382,895,1403,880,1418,843,1443,803,1461,762,1472,718,1478,674,1479,629,1476,541,1459,457,1433,383,1403,279,1350,281,1345,385,1398,459,1428,542,1454,630,1470,674,1473,718,1473,761,1467,802,1456,841,1438,877,1414,891,1400,904,1380,928,1325,947,1257,964,1181,987,1031,998,921"/>
+<area shape="rect" id="Node000017" href="$sys__fs_8c.html#a55c19a120c8db8174f736c5925e4e682" title="Stat the open file descriptor fd into a POSIX stat buffer." alt="" coords="757,636,838,661"/>
+<area shape="poly" id="edge17_Node000001_Node000017" title=" " alt="" coords="993,870,978,827,954,774,920,720,900,696,877,674,858,663,837,656,839,651,860,659,880,670,904,692,925,717,959,772,983,825,998,868"/>
+<area shape="rect" id="Node000018" href="$sys__fs_8c.html#ac3355ebc949d101587bb3088939d1354" title="Copy the calling process&#39;s CWD string into the user buffer buf." alt="" coords="748,685,847,710"/>
+<area shape="poly" id="edge18_Node000001_Node000018" title=" " alt="" coords="989,871,971,837,946,798,915,758,877,724,846,709,848,704,880,719,919,754,951,795,976,835,994,868"/>
+<area shape="rect" id="Node000019" href="$sys__fs_8c.html#a8780050b35650c2c3789426a626641c6" title="Fill dirp with dirent64 entries from the open directory fd." alt="" coords="743,586,851,612"/>
+<area shape="poly" id="edge19_Node000001_Node000019" title=" " alt="" coords="996,869,983,818,961,752,926,683,903,652,877,625,850,610,853,606,880,621,907,649,931,681,966,750,988,816,1001,868"/>
+<area shape="rect" id="Node000021" href="$sys__misc_8c.html#af4b9bcce07756bdc9619d020cfb263d7" title=" " alt="" coords="744,784,851,809"/>
+<area shape="poly" id="edge21_Node000001_Node000021" title=" " alt="" coords="972,877,928,849,878,823,847,812,849,807,880,818,931,845,975,872"/>
+<area shape="rect" id="Node000022" href="$sys__misc_8c.html#aac2d76536decd546d4df1dc89aa69ba3" title=" " alt="" coords="728,833,867,858"/>
+<area shape="poly" id="edge22_Node000001_Node000022" title=" " alt="" coords="936,882,851,861,852,856,938,877"/>
+<area shape="rect" id="Node000023" href="$sys__fs_8c.html#a909349d198ccea749d6af7dff2d464e4" title="newfstatat &#45; supports AT_FDCWD and absolute paths only." alt="" coords="541,1180,663,1205"/>
+<area shape="poly" id="edge23_Node000001_Node000023" title=" " alt="" coords="993,922,951,995,919,1036,880,1071,838,1093,801,1102,762,1107,717,1123,664,1153,622,1182,619,1177,661,1148,715,1118,761,1102,800,1096,836,1088,877,1066,915,1032,946,992,989,919"/>
+<area shape="rect" id="Node000024" href="$sys__fs_8c.html#a1361807f14bd5e1589c54913d1a5cda5" title=" " alt="" coords="758,734,837,760"/>
+<area shape="poly" id="edge24_Node000001_Node000024" title=" " alt="" coords="983,873,938,822,909,796,877,773,836,757,838,752,880,769,913,792,942,819,987,870"/>
+<area shape="rect" id="Node000026" href="$sys__fs_8c.html#ac897a1cc4c3feace952df07d7cc30a63" title="Read at offset, the position of fd does not move." alt="" coords="745,981,849,1006"/>
+<area shape="poly" id="edge26_Node000001_Node000026" title=" " alt="" coords="975,918,931,945,880,972,849,983,847,978,878,967,928,941,972,913"/>
+<area shape="rect" id="Node000027" href="$sys__misc_8c.html#a6503ce6e97dd5d462b905347cd4fcae0" title=" " alt="" coords="742,1030,853,1056"/>
+<area shape="poly" id="edge27_Node000001_Node000027" title=" " alt="" coords="987,920,942,971,913,998,880,1021,854,1033,852,1028,877,1017,909,994,938,968,983,917"/>
+<area shape="rect" id="Node000028" href="$sys__io_8c.html#ab38ca8a12d444d422110e6cf01668b6f" title="Read up to count bytes from fd into buf." alt="" coords="757,882,837,908"/>
+<area shape="poly" id="edge28_Node000001_Node000028" title=" " alt="" coords="913,898,838,898,838,892,913,892"/>
+<area shape="rect" id="Node000030" href="$sys__fs_8c.html#ac1729b5f524e554c1ba82a19a6aeae05" title="Read the target of a symbolic link at path into buf." alt="" coords="745,1132,849,1157"/>
+<area shape="poly" id="edge30_Node000001_Node000030" title=" " alt="" coords="997,921,981,963,956,1014,923,1067,880,1114,847,1134,844,1129,877,1110,919,1064,952,1012,976,961,992,919"/>
+<area shape="rect" id="Node000031" href="$signal_8c.html#afeb5b9ea444f165ed0ae85612782cf30" title="Register or query a signal action." alt="" coords="734,1181,861,1206"/>
+<area shape="poly" id="edge31_Node000001_Node000031" title=" " alt="" coords="1001,922,989,975,966,1042,931,1111,908,1144,880,1172,862,1183,859,1179,877,1168,904,1140,926,1109,961,1040,983,973,996,921"/>
+<area shape="rect" id="Node000032" href="$signal_8c.html#a26bbdd2f368acfdd0dd38b8ae5e4f405" title="Examine and change the blocked signal mask." alt="" coords="722,1230,873,1256"/>
+<area shape="poly" id="edge32_Node000001_Node000032" title=" " alt="" coords="1003,922,994,983,973,1063,957,1106,937,1148,911,1187,880,1221,863,1232,860,1228,877,1217,907,1183,932,1145,952,1104,968,1061,988,981,998,921"/>
+<area shape="rect" id="Node000033" href="$sys__misc_8c.html#a8494b7dd483f2d7d441a8f99eaf6b6c7" title="Stub for sched_getaffinity(pid, cpusetsize, mask)." alt="" coords="716,1280,879,1305"/>
+<area shape="poly" id="edge33_Node000001_Node000033" title=" " alt="" coords="1005,922,998,991,979,1084,963,1134,942,1184,915,1230,880,1270,864,1282,861,1277,877,1266,911,1227,938,1181,958,1133,974,1083,993,990,999,921"/>
+<area shape="rect" id="Node000034" href="$sys__fs_8c.html#afbc7a2f99ef9ba83389499b8a65e4e3b" title="Stat the node at path into a POSIX stat buffer." alt="" coords="759,1329,835,1354"/>
+<area shape="poly" id="edge35_Node000001_Node000034" title=" " alt="" coords="1006,922,1002,999,985,1105,970,1163,948,1219,919,1273,880,1320,860,1333,836,1341,835,1336,857,1329,877,1316,914,1270,943,1217,965,1161,980,1104,997,998,1000,921"/>
+<area shape="rect" id="Node000036" href="$sys__misc_8c.html#a7e7556be7245e3dba458ef274c95d24c" title=" " alt="" coords="749,1378,845,1404"/>
+<area shape="poly" id="edge38_Node000001_Node000036" title=" " alt="" coords="1002,922,987,1020,961,1153,944,1221,925,1283,904,1334,881,1369,865,1381,846,1388,844,1383,862,1376,877,1365,899,1331,920,1281,939,1220,956,1152,981,1019,997,921"/>
+<area shape="rect" id="Node000037" href="$proc_8c.html#aecc0d58e23961dc9121faa0c31d95c17" title=" " alt="" coords="741,932,853,957"/>
+<area shape="poly" id="edge39_Node000001_Node000037" title=" " alt="" coords="938,914,852,934,851,929,936,908"/>
+<area shape="rect" id="Node000003" href="$mouse_8c.html#a0455689d52eba32138beecb02dfcce03" title=" " alt="" coords="536,90,668,116"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="771,206,724,168,667,129,642,118,645,113,669,125,727,163,774,202"/>
+<area shape="rect" id="Node000004" href="$sys__proc_8c.html#a37d3d706252b0b830da2b891b0e2f903" title=" " alt="" coords="545,140,659,165"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="750,211,667,179,637,168,639,163,669,174,752,206"/>
+<area shape="rect" id="Node000005" href="$sys__io_8c.html#a6bf00aba4d72f8897ce7d0fbc2621da9" title="Sleep for req, a struct timespec. rem gets what is left when a signal ends the sleep." alt="" coords="543,189,661,214"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="729,220,661,212,662,206,730,215"/>
+<area shape="rect" id="Node000006" href="$sys__io_8c.html#a317de752ab6b3f4fd07dd4a017d28a91" title="Wait until one of nfds_u files is ready (poll)." alt="" coords="565,238,639,264"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="730,237,640,249,640,244,729,232"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="783,252,736,313,705,346,669,376,646,389,643,384,667,371,701,342,732,309,778,248"/>
+<area shape="rect" id="Node000008" href="$signal_8c.html#a6429b3a3d40bca069b8a0f0137cee253" title=" " alt="" coords="541,288,663,313"/>
+<area shape="poly" id="edge7_Node000002_Node000008" title=" " alt="" coords="751,246,637,290,635,285,749,241"/>
+<area shape="rect" id="Node000009" href="$sys__proc_8c.html#af13fb92f015012135dc7807a1c69d9ca" title="Wait for a child process to change state (wait4)." alt="" coords="559,337,645,362"/>
+<area shape="poly" id="edge8_Node000002_Node000009" title=" " alt="" coords="773,250,727,288,669,327,642,339,640,335,667,322,724,284,770,246"/>
+<area shape="rect" id="Node000010" href="$dev__nodes_8c.html#a475c713fe8b7cdbf2aff48af0a9e8669" title="ioctl on /dev/tty &#45; handles termios, winsize, keyboard layout, and fb_console controls." alt="" coords="371,16,478,41"/>
+<area shape="poly" id="edge9_Node000002_Node000010" title=" " alt="" coords="786,201,770,160,746,112,711,66,690,47,667,31,619,14,567,8,518,11,474,18,473,13,517,6,568,3,620,8,669,26,694,42,715,63,750,110,775,158,791,199"/>
+<area shape="rect" id="Node000011" href="$tty_8c.html#a6b20a1a99171210895e3f6d0090e9c7f" title="Settings and foreground group." alt="" coords="565,41,639,66"/>
+<area shape="poly" id="edge10_Node000002_Node000011" title=" " alt="" coords="778,203,733,142,701,109,667,80,638,66,641,61,669,75,705,105,737,138,783,200"/>
+<area shape="poly" id="edge11_Node000011_Node000010" title=" " alt="" coords="551,49,478,39,478,33,551,44"/>
+<area shape="rect" id="Node000013" href="$signal_8c.html#a7e0b77477f2eea338812adde5f60a1c7" title="Check for deliverable signals and set up signal frame if needed." alt="" coords="5,660,153,685"/>
+<area shape="poly" id="edge13_Node000012_Node000013" title=" " alt="" coords="188,660,154,664,153,659,187,654"/>
+<area shape="rect" id="Node000020" href="$sys__fs_8c.html#af32ea2e80ab9ed4d67b1a6902045abab" title="getdents64 &#45; identical to sys_getdents on this platform." alt="" coords="540,586,664,612"/>
+<area shape="poly" id="edge20_Node000019_Node000020" title=" " alt="" coords="729,602,664,602,664,596,729,596"/>
+<area shape="rect" id="Node000025" href="$sys__fs_8c.html#a934218d9a754bf91e6e04a9224aaf79f" title=" " alt="" coords="559,734,645,760"/>
+<area shape="poly" id="edge25_Node000024_Node000025" title=" " alt="" coords="744,750,646,750,646,744,744,744"/>
+<area shape="rect" id="Node000029" href="$sys__io_8c.html#a50e6c930e881c500bc9ab109bf89dfba" title=" " alt="" coords="558,882,646,908"/>
+<area shape="poly" id="edge29_Node000028_Node000029" title=" " alt="" coords="744,898,646,898,646,892,744,892"/>
+<area shape="poly" id="edge37_Node000034_Node000023" title=" " alt="" coords="745,1334,715,1320,680,1293,650,1261,609,1207,613,1204,654,1258,683,1289,717,1315,747,1329"/>
+<area shape="rect" id="Node000035" href="$sys__fs_8c.html#a6762c1aef55f2a7cb052e3cb2e758f03" title="lstat &#45; no symlink resolution in VFS yet; identical to stat." alt="" coords="562,1329,642,1354"/>
+<area shape="poly" id="edge36_Node000034_Node000035" title=" " alt="" coords="746,1344,642,1344,642,1339,746,1339"/>
+<area shape="rect" id="Node000038" href="$proc_8c.html#a3848d0c4990c787eb0cce2d17e029c38" title="Exit the current process with the given exit code." alt="" coords="561,932,643,957"/>
+<area shape="poly" id="edge40_Node000037_Node000038" title=" " alt="" coords="728,947,643,947,643,942,728,942"/>
+<area shape="rect" id="Node000044" href="$proc_8c.html#a51be5d455a88417d0f6b53890a4b1f19" title=" " alt="" coords="540,1006,664,1032"/>
+<area shape="poly" id="edge45_Node000037_Node000044" title=" " alt="" coords="741,964,717,972,631,1009,629,1004,715,967,739,959"/>
+<area shape="rect" id="Node000039" href="$proc_8c.html#abad26e75c672bcf7df47047de5f1df14" title=" " alt="" coords="361,685,488,710"/>
+<area shape="poly" id="edge41_Node000038_Node000039" title=" " alt="" coords="547,931,534,922,510,897,490,869,458,808,437,752,426,711,431,710,442,750,463,806,494,866,515,894,538,918,550,927"/>
+<area shape="rect" id="Node000043" href="$sys__proc_8c.html#a090eb454e5e775be070239617ab682a6" title="Terminate the calling process with status." alt="" coords="387,932,463,957"/>
+<area shape="poly" id="edge44_Node000038_Node000043" title=" " alt="" coords="547,947,463,947,463,942,547,942"/>
+<area shape="poly" id="edge42_Node000039_Node000012" title=" " alt="" coords="368,684,299,662,301,657,370,678"/>
+<area shape="poly" id="edge43_Node000039_Node000013" title=" " alt="" coords="348,695,153,680,154,675,348,689"/>
+<area shape="rect" id="Node000045" href="$proc_8c.html#a7c40b6ae57090e6129b798be475c9a28" title="Clone the task like fork, but the child resumes with user RSP child_stack when non&#45;zero (musl posix_s..." alt="" coords="379,1112,471,1137"/>
+<area shape="poly" id="edge46_Node000044_Node000045" title=" " alt="" coords="569,1041,449,1114,446,1109,567,1036"/>
+<area shape="poly" id="edge47_Node000045_Node000016" title=" " alt="" coords="407,1150,271,1323,267,1320,403,1147"/>
+</map>

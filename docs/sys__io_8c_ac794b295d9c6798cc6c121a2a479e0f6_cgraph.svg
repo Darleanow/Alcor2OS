@@ -48,7 +48,7 @@
 <script type="application/ecmascript">
 var viewWidth = 547;
 var viewHeight = 101;
-var sectionId = 'dynsection-9';
+var sectionId = 'dynsection-3';
 </script>
 <script type="application/ecmascript" xlink:href="svg.min.js"/>
 <svg id="graph" class="graph">
@@ -99,19 +99,19 @@ var sectionId = 'dynsection-9';
 </a>
 </g>
 </g>
-<!-- Node10 -->
-<g id="Node000010" class="node">
-<title>Node10</title>
-<g id="a_Node000010"><a xlink:href="sys__io_8c.html#aed4832c1dab09925c297ad6e51b40f92" target="_top" xlink:title="Return positive if fd can accept a write, 0 if not, negative on error.">
+<!-- Node11 -->
+<g id="Node000011" class="node">
+<title>Node11</title>
+<g id="a_Node000011"><a xlink:href="sys__io_8c.html#aed4832c1dab09925c297ad6e51b40f92" target="_top" xlink:title="Return positive if fd can accept a write, 0 if not, negative on error.">
 <polygon fill="white" stroke="#666666" points="212,-19 118,-19 118,0 212,0 212,-19"/>
 <text text-anchor="middle" x="165" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">sel_write_ready</text>
 </a>
 </g>
 </g>
-<!-- Node1&#45;&gt;Node10 -->
-<g id="edge8_Node000001_Node000010" class="edge">
-<title>Node1&#45;&gt;Node10</title>
-<g id="a_edge8_Node000001_Node000010"><a xlink:title=" ">
+<!-- Node1&#45;&gt;Node11 -->
+<g id="edge8_Node000001_Node000011" class="edge">
+<title>Node1&#45;&gt;Node11</title>
+<g id="a_edge8_Node000001_Node000011"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M72.68,-36.97C87.77,-32.43 106.02,-26.94 122.22,-22.07"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="123.44,-25.36 132,-19.12 121.42,-18.65 123.44,-25.36"/>
 </a>
@@ -120,7 +120,7 @@ var sectionId = 'dynsection-9';
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="vfs_8c.html#a6bcb1fe4944bfb99bfdb8bf7f325b703" target="_top" xlink:title="Return true if fd is currently open in the calling process.">
+<g id="a_Node000003"><a xlink:href="vfs_8c.html#a6bcb1fe4944bfb99bfdb8bf7f325b703" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="359,-56 270,-56 270,-37 359,-37 359,-56"/>
 <text text-anchor="middle" x="314.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">vfs_fd_is_valid</text>
 </a>
@@ -156,7 +156,7 @@ var sectionId = 'dynsection-9';
 <!-- Node8 -->
 <g id="Node000008" class="node">
 <title>Node8</title>
-<g id="a_Node000008"><a xlink:href="vfs_8c.html#ad9f22619a86ca604e464d7a1def4ce1f" target="_top" xlink:title="Poll fd&#39;s read end for non&#45;blocking readiness.">
+<g id="a_Node000008"><a xlink:href="vfs_8c.html#ad9f22619a86ca604e464d7a1def4ce1f" target="_top" xlink:title="Check whether fd has data available without blocking.">
 <polygon fill="white" stroke="#666666" points="377.5,-93 251.5,-93 251.5,-74 377.5,-74 377.5,-93"/>
 <text text-anchor="middle" x="314.5" y="-81" font-family="Helvetica,sans-Serif" font-size="10.00">vfs_select_read_ready</text>
 </a>
@@ -183,8 +183,8 @@ var sectionId = 'dynsection-9';
 <!-- Node9 -->
 <g id="Node000009" class="node">
 <title>Node9</title>
-<g id="a_Node000009"><a xlink:href="pipe_8c.html#a62f7491c178fbe7b1df4adce79090bb9" target="_top" xlink:title="Check whether a read would return data immediately.">
-<polygon fill="white" stroke="#666666" points="537.5,-93 416.5,-93 416.5,-74 537.5,-74 537.5,-93"/>
+<g id="a_Node000009"><a xlink:href="pipe_8c.html#a8a7c640c534f1e043f4b654728210bc4" target="_top" xlink:title="Check whether a read would return data immediately.">
+<polygon fill="#fff0f0" stroke="red" points="537.5,-93 416.5,-93 416.5,-74 537.5,-74 537.5,-93"/>
 <text text-anchor="middle" x="477" y="-81" font-family="Helvetica,sans-Serif" font-size="10.00">pipe_poll_read_ready</text>
 </a>
 </g>
@@ -198,46 +198,46 @@ var sectionId = 'dynsection-9';
 </a>
 </g>
 </g>
-<!-- Node11 -->
-<g id="Node000011" class="node">
-<title>Node11</title>
-<g id="a_Node000011"><a xlink:href="vfs_8c.html#ada46d60f30b8d948b3d2c6892ce9b9cf" target="_top" xlink:title="Poll fd&#39;s write end for non&#45;blocking readiness.">
+<!-- Node12 -->
+<g id="Node000012" class="node">
+<title>Node12</title>
+<g id="a_Node000012"><a xlink:href="vfs_8c.html#ada46d60f30b8d948b3d2c6892ce9b9cf" target="_top" xlink:title="Check whether fd can accept a write without blocking.">
 <polygon fill="white" stroke="#666666" points="379,-19 250,-19 250,0 379,0 379,-19"/>
 <text text-anchor="middle" x="314.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">vfs_select_write_ready</text>
 </a>
 </g>
 </g>
-<!-- Node10&#45;&gt;Node11 -->
-<g id="edge9_Node000010_Node000011" class="edge">
-<title>Node10&#45;&gt;Node11</title>
-<g id="a_edge9_Node000010_Node000011"><a xlink:title=" ">
+<!-- Node11&#45;&gt;Node12 -->
+<g id="edge9_Node000011_Node000012" class="edge">
+<title>Node11&#45;&gt;Node12</title>
+<g id="a_edge9_Node000011_Node000012"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M212.27,-9.5C221.01,-9.5 230.36,-9.5 239.72,-9.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="239.83,-13 249.83,-9.5 239.83,-6 239.83,-13"/>
 </a>
 </g>
 </g>
-<!-- Node11&#45;&gt;Node4 -->
-<g id="edge10_Node000011_Node000004" class="edge">
-<title>Node11&#45;&gt;Node4</title>
-<g id="a_edge10_Node000011_Node000004"><a xlink:title=" ">
+<!-- Node12&#45;&gt;Node4 -->
+<g id="edge10_Node000012_Node000004" class="edge">
+<title>Node12&#45;&gt;Node4</title>
+<g id="a_edge10_Node000012_Node000004"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M356.83,-19.03C381.7,-24.76 413.15,-32.01 437.49,-37.62"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="436.92,-41.08 447.45,-39.92 438.5,-34.26 436.92,-41.08"/>
 </a>
 </g>
 </g>
-<!-- Node12 -->
-<g id="Node000012" class="node">
-<title>Node12</title>
-<g id="a_Node000012"><a xlink:href="pipe_8c.html#a30403a0609edca58ce6c8bebd7bc6193" target="_top" xlink:title="Check whether a write would proceed without blocking.">
-<polygon fill="white" stroke="#666666" points="539,-19 415,-19 415,0 539,0 539,-19"/>
+<!-- Node13 -->
+<g id="Node000013" class="node">
+<title>Node13</title>
+<g id="a_Node000013"><a xlink:href="pipe_8c.html#a3e977e6e6cea9b381b0aa855f8634955" target="_top" xlink:title="Check whether a write would proceed without blocking.">
+<polygon fill="#fff0f0" stroke="red" points="539,-19 415,-19 415,0 539,0 539,-19"/>
 <text text-anchor="middle" x="477" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">pipe_poll_write_ready</text>
 </a>
 </g>
 </g>
-<!-- Node11&#45;&gt;Node12 -->
-<g id="edge11_Node000011_Node000012" class="edge">
-<title>Node11&#45;&gt;Node12</title>
-<g id="a_edge11_Node000011_Node000012"><a xlink:title=" ">
+<!-- Node12&#45;&gt;Node13 -->
+<g id="edge11_Node000012_Node000013" class="edge">
+<title>Node12&#45;&gt;Node13</title>
+<g id="a_edge11_Node000012_Node000013"><a xlink:title=" ">
 <path fill="none" stroke="#63b8ff" d="M379.4,-9.5C387.72,-9.5 396.3,-9.5 404.74,-9.5"/>
 <polygon fill="#63b8ff" stroke="#63b8ff" points="404.94,-13 414.94,-9.5 404.94,-6 404.94,-13"/>
 </a>

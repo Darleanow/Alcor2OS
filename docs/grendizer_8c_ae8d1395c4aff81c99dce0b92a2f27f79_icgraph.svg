@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Emit formatted usage text for spec to stream.">
+<g id="a_Node000001"><a xlink:title="Print the help of spec to stream, stdout if NULL.">
 <polygon fill="#999999" stroke="#666666" points="233,-38 172,-38 172,-19 233,-19 233,-38"/>
 <text text-anchor="middle" x="202.5" y="-26" font-family="Helvetica,sans-Serif" font-size="10.00">gr_usage</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="grendizer_8c.html#a856ce27279fc9ff59cc800cb6b638444" target="_top" xlink:title="Parse command&#45;line arguments according to spec.">
+<g id="a_Node000002"><a xlink:href="grendizer_8c.html#a856ce27279fc9ff59cc800cb6b638444" target="_top" xlink:title="Parse the options of argv and gather the other arguments.">
 <polygon fill="white" stroke="#666666" points="136,-19 77,-19 77,0 136,0 136,-19"/>
 <text text-anchor="middle" x="106.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">gr_parse</text>
 </a>

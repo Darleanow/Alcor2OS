@@ -1,0 +1,42 @@
+<map id="dev_nodes_init" name="dev_nodes_init">
+<area shape="rect" id="Node000001" title="Create null, zero, tty and fb. To call once /dev is mounted." alt="" coords="5,377,125,403"/>
+<area shape="rect" id="Node000002" href="$console_8c.html#a47df046791fa999ff0b4c7bd98345708" title=" " alt="" coords="204,179,319,204"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="77,375,236,212,240,216,81,379"/>
+<area shape="rect" id="Node000015" href="$ramfs_8c.html#a9d21ebf7315f835ae07f5d47014a72d0" title="Register a character device under path inside the ramfs tree." alt="" coords="173,377,349,403"/>
+<area shape="poly" id="edge9_Node000001_Node000015" title=" " alt="" coords="126,387,160,387,160,393,126,393"/>
+<area shape="rect" id="Node000046" href="$tty_8c.html#a0d6679c5a4b8b74b22afc33d06d64eec" title=" " alt="" coords="227,427,295,452"/>
+<area shape="poly" id="edge18_Node000001_Node000046" title=" " alt="" coords="117,400,214,425,213,430,116,405"/>
+<area shape="rect" id="Node000003" href="$console_8c.html#ac156aa97dae8b45e5aea8f6534d38946" title="Write a character: Latin&#45;1, or one of &#160;&#160;\r \t ." alt="" coords="414,80,542,105"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="289,176,435,109,438,114,291,181"/>
+<area shape="rect" id="Node000012" href="$klog_8c.html#aa37352c1a997e72274e16f9e965fb109" title="Format a message, one character at a time. Knows s c d u x %% and the modifier l, without widths." alt="" coords="441,179,515,204"/>
+<area shape="poly" id="edge6_Node000002_Node000012" title=" " alt="" coords="319,189,427,189,427,194,319,194"/>
+<area shape="rect" id="Node000004" href="$console_8c.html#acf2f66b33ab42cc9330d130c1255778f" title=" " alt="" coords="629,5,727,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="509,77,606,40,625,33,626,38,608,44,511,82"/>
+<area shape="rect" id="Node000007" href="$klog_8c.html#ac18689946f40b3ad705591e979be1825" title=" " alt="" coords="635,55,721,80"/>
+<area shape="poly" id="edge4_Node000003_Node000007" title=" " alt="" coords="542,82,621,72,622,77,543,87"/>
+<area shape="rect" id="Node000009" href="$console_8c.html#ac2a70eb4d61b269e4257b88e53f9d6f7" title=" " alt="" coords="649,104,707,129"/>
+<area shape="poly" id="edge5_Node000003_Node000009" title=" " alt="" coords="543,98,636,109,635,114,542,103"/>
+<area shape="rect" id="Node000013" href="$klog_8c.html#a0de6fea930e5e172213cd40194c979b2" title=" " alt="" coords="628,153,728,179"/>
+<area shape="poly" id="edge7_Node000012_Node000013" title=" " alt="" coords="515,184,614,171,615,177,515,189"/>
+<area shape="rect" id="Node000014" href="$klog_8c.html#a581700029c9c5c0d36866042c15ad564" title=" " alt="" coords="635,203,721,228"/>
+<area shape="poly" id="edge8_Node000012_Node000014" title=" " alt="" coords="515,193,621,206,621,211,515,198"/>
+<area shape="rect" id="Node000016" href="$ramfs_8c.html#ac379e9ac94ddcf8024ae6c15af035615" title="Add a node at path, whose parent has to exist." alt="" coords="435,377,521,403"/>
+<area shape="poly" id="edge10_Node000015_Node000016" title=" " alt="" coords="350,387,421,387,421,393,350,393"/>
+<area shape="rect" id="Node000017" href="$kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" title="Get string length." alt="" coords="645,252,711,277"/>
+<area shape="poly" id="edge11_Node000016_Node000017" title=" " alt="" coords="493,375,542,337,605,294,632,281,634,285,608,299,545,341,496,379"/>
+<area shape="rect" id="Node000018" href="$kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" title="Copy string with maximum length." alt="" coords="797,377,876,403"/>
+<area shape="poly" id="edge12_Node000016_Node000018" title=" " alt="" coords="503,375,550,355,606,338,678,328,710,329,750,338,781,351,809,367,806,371,779,355,749,343,710,335,679,333,607,343,552,360,505,380"/>
+<area shape="rect" id="Node000019" href="$kstdlib_8c.html#a8a0a6ba19f294ca025d4afe7b776444e" title="Find last occurrence of character in string." alt="" coords="642,353,714,379"/>
+<area shape="poly" id="edge13_Node000016_Node000019" title=" " alt="" coords="521,382,628,369,629,375,522,387"/>
+<area shape="rect" id="Node000020" href="$ramfs_8c.html#a12678cdafc9b669f5cdda769c7ace312" title="Prepend child to parent&#39;s children list and set its parent pointer." alt="" coords="616,403,740,428"/>
+<area shape="poly" id="edge14_Node000016_Node000020" title=" " alt="" coords="522,393,602,403,602,408,521,398"/>
+<area shape="rect" id="Node000021" href="$ramfs_8c.html#aec74d885a86466ccf3ca6a7893e9001a" title="Allocate and zero a new ramfs node with the given name and type." alt="" coords="607,452,749,477"/>
+<area shape="poly" id="edge15_Node000016_Node000021" title=" " alt="" coords="513,400,608,437,629,445,627,450,606,442,511,405"/>
+<area shape="rect" id="Node000043" href="$ramfs_8c.html#a4e3acc197dd9bee00d37e6e305106e11" title="Walk path from the ramfs root and return the matching node." alt="" coords="623,501,733,527"/>
+<area shape="poly" id="edge17_Node000016_Node000043" title=" " alt="" coords="494,401,542,443,608,488,621,494,618,499,605,492,539,447,491,405"/>
+<area shape="poly" id="edge16_Node000021_Node000018" title=" " alt="" coords="717,449,748,437,802,408,805,412,750,442,719,454"/>
+<area shape="rect" id="Node000047" href="$ktermios_8c.html#a1a9811c2c69a777da120ed3d4dd28520" title="Reset t to the defaults of a terminal (ICRNL|ONLCR|CS8|CREAD|CLOCAL|ISIG|ICANON|ECHO|IEXTEN,..." alt="" coords="397,500,559,525"/>
+<area shape="poly" id="edge19_Node000046_Node000047" title=" " alt="" coords="296,448,427,493,425,498,295,453"/>
+<area shape="rect" id="Node000030" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero memory region." alt="" coords="649,551,707,576"/>
+<area shape="poly" id="edge20_Node000047_Node000030" title=" " alt="" coords="530,523,636,550,634,555,528,528"/>
+</map>

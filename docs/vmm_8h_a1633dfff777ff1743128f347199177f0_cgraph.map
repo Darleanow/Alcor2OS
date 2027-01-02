@@ -1,0 +1,13 @@
+<map id="vmm_map_range_lazy" name="vmm_map_range_lazy">
+<area shape="rect" id="Node000001" title="Same as vmm_map_range_alloc(), but a page only takes memory at its first access, in vmm_handle_fault(..." alt="" coords="5,55,176,80"/>
+<area shape="rect" id="Node000002" href="$cpu_8c.html#ad54396d8de90b403e89f908d3ea11421" title="Get the current CR3 (PML4) value." alt="" coords="229,5,337,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="140,52,218,32,220,37,141,57"/>
+<area shape="rect" id="Node000003" href="$vmm_8c.html#afcccd8df17b57d71aab22afbb16c06e3" title="Same as find_entry(), from the entry of the previous page." alt="" coords="237,55,329,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="176,65,223,65,223,70,176,70"/>
+<area shape="rect" id="Node000014" href="$pmm_8c.html#aea1ae03cdc1f55d48af371d7c69f24c3" title="Get free physical memory in bytes." alt="" coords="224,104,341,129"/>
+<area shape="poly" id="edge5_Node000001_Node000014" title=" " alt="" coords="141,77,220,98,218,103,140,83"/>
+<area shape="rect" id="Node000004" href="$vmm_8c.html#a3c0f3faa10107d91645fcff63193906d" title=" " alt="" coords="389,55,476,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="329,65,375,65,375,70,329,70"/>
+<area shape="rect" id="Node000005" href="$vmm_8c.html#afb3f6dcb9e6d9562a4a010600a2ebe8d" title="Entry of virt in the table of a level: 1 for its page, 2 for the table that holds this entry." alt="" coords="524,55,609,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="476,65,510,65,510,70,476,70"/>
+</map>

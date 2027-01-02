@@ -1,7 +1,20 @@
 <map id="vega_setvar" name="vega_setvar">
-<area shape="rect" id="Node000001" title="Assign value to vega variable name." alt="" coords="5,31,108,56"/>
-<area shape="rect" id="Node000002" href="$expand_8c.html#a1f81d950bc683addc1556f5a10292a50" title=" " alt="" coords="170,5,245,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="108,32,156,24,157,29,109,37"/>
-<area shape="rect" id="Node000003" href="$expand_8c.html#a260ce47bc8601621fc414e086955dd21" title=" " alt="" coords="156,55,259,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="109,49,143,54,142,60,108,54"/>
+<area shape="rect" id="Node000001" title="Set a variable, for the scripts that run next." alt="" coords="5,55,108,80"/>
+<area shape="rect" id="Node000002" href="$expand_8c.html#aa94e0e1b06aa5165ee01b07b3dc41f38" title=" " alt="" coords="164,5,239,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="94,52,150,33,151,38,95,57"/>
+<area shape="rect" id="Node000003" href="$mem_8c.html#a48fd89853e114e06bf2e4a0accd2462d" title="Allocate and fill with zeros." alt="" coords="156,55,247,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="108,65,142,65,142,70,108,70"/>
+<area shape="rect" id="Node000007" href="$mem_8c.html#a2c7b984b618ae7631f5f70d2c2057877" title="Copy the first len characters of text." alt="" coords="157,104,246,129"/>
+<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="95,78,151,97,149,102,94,83"/>
+<area shape="rect" id="Node000004" href="$mem_8c.html#a79913fb7cbbca21d5e7b6674ebcd5022" title="Resize old, which can be NULL." alt="" coords="295,79,397,104"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="247,72,282,78,281,83,246,77"/>
+<area shape="rect" id="Node000005" href="$compiler__abi_8c.html#a1aeb4017ca34da59589e381fd2d963ee" title=" " alt="" coords="308,29,384,55"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="246,57,294,48,295,54,247,62"/>
+<area shape="rect" id="Node000006" href="$kstdlib_8c.html#a53f4ad004ca51ec3d2aa9dbe906a23c0" title="Set memory to value." alt="" coords="447,29,531,55"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="384,39,433,39,433,45,384,45"/>
+<area shape="poly" id="edge7_Node000007_Node000004" title=" " alt="" coords="246,106,281,100,282,105,247,112"/>
+<area shape="rect" id="Node000008" href="$compiler__abi_8c.html#a2a109329562dd58501331877767b1188" title=" " alt="" coords="307,128,385,153"/>
+<area shape="poly" id="edge8_Node000007_Node000008" title=" " alt="" coords="246,121,294,129,293,135,246,127"/>
+<area shape="rect" id="Node000009" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="445,128,532,153"/>
+<area shape="poly" id="edge9_Node000008_Node000009" title=" " alt="" coords="386,138,431,138,431,143,386,143"/>
 </map>

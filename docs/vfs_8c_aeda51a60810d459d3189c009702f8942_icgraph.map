@@ -1,0 +1,31 @@
+<map id="can_write" name="can_write">
+<area shape="rect" id="Node000001" title=" " alt="" coords="648,157,733,183"/>
+<area shape="rect" id="Node000002" href="$vfs_8c.html#ab143e2161919cec3768dc341b8c26b31" title="Whether a file that exists can be opened with flags." alt="" coords="497,56,596,81"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="662,151,598,103,569,84,572,79,602,98,665,147"/>
+<area shape="rect" id="Node000003" href="$vfs_8c.html#ab5bd80a9a513b26f0163e722c9def638" title="Open or create a file." alt="" coords="350,81,431,107"/>
+<area shape="poly" id="edge10_Node000001_Node000003" title=" " alt="" coords="634,157,599,147,431,106,432,101,601,142,635,152"/>
+<area shape="rect" id="Node000011" href="$vfs_8c.html#a4535fe94909a8928746ddae8c0081991" title="Truncate fd to exactly length bytes." alt="" coords="493,157,600,183"/>
+<area shape="poly" id="edge8_Node000001_Node000011" title=" " alt="" coords="634,173,600,173,600,167,634,167"/>
+<area shape="rect" id="Node000013" href="$vfs_8c.html#a4ac3cebcfd7c76b067e3a150a7ca143e" title=" " alt="" coords="501,207,592,232"/>
+<area shape="poly" id="edge11_Node000001_Node000013" title=" " alt="" coords="641,190,586,209,584,204,639,185"/>
+<area shape="rect" id="Node000015" href="$vfs_8c.html#a802e2397ea43dd94acf2feae98d44cba" title="Write count bytes from buf to fd." alt="" coords="505,256,588,281"/>
+<area shape="poly" id="edge13_Node000001_Node000015" title=" " alt="" coords="668,194,637,221,601,247,581,258,578,253,599,242,634,217,664,190"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="484,81,432,90,431,85,484,76"/>
+<area shape="rect" id="Node000004" href="$proc_8c.html#a3dfe8259e3316c25ce68d15af166a0a0" title="Open the terminal as the files 0, 1 and 2, that children inherit." alt="" coords="172,5,288,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="350,78,257,33,259,28,352,73"/>
+<area shape="rect" id="Node000005" href="$proc_8c.html#af48ef070397b1d4b5ec6de39f59295bd" title="Start the process 1." alt="" coords="5,31,124,56"/>
+<area shape="poly" id="edge5_Node000003_Node000005" title=" " alt="" coords="336,88,124,55,124,50,337,83"/>
+<area shape="rect" id="Node000007" href="$sys__proc_8c.html#aff57529deb872615714a892dfa6ab7bb" title="Run the program at pathname in place of the current one." alt="" coords="181,107,279,132"/>
+<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="337,105,279,114,278,109,336,100"/>
+<area shape="rect" id="Node000008" href="$sys__fs_8c.html#adcd3dedc92d59bac3e8a22803f6d7b8e" title="Open or create a file and return a file descriptor." alt="" coords="189,156,271,181"/>
+<area shape="poly" id="edge7_Node000003_Node000008" title=" " alt="" coords="352,115,289,146,261,158,259,154,287,141,350,110"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="159,32,125,37,124,32,158,26"/>
+<area shape="rect" id="Node000012" href="$sys__fs_8c.html#a21ca8e448559278ca1affa80b962f7a0" title="Truncate the file open as fd to exactly length bytes." alt="" coords="336,157,445,183"/>
+<area shape="poly" id="edge9_Node000011_Node000012" title=" " alt="" coords="479,173,446,173,446,167,479,167"/>
+<area shape="rect" id="Node000014" href="$sys__fs_8c.html#a430c96a16cfcfe001404dc60153f7414" title="Write at offset, the position of fd does not move." alt="" coords="337,207,445,232"/>
+<area shape="poly" id="edge12_Node000013_Node000014" title=" " alt="" coords="487,222,445,222,445,217,487,217"/>
+<area shape="rect" id="Node000016" href="$sys__io_8c.html#a6c066ed23573cca047ccb7a21372fe56" title="Write count bytes from buf to fd." alt="" coords="349,256,433,281"/>
+<area shape="poly" id="edge14_Node000015_Node000016" title=" " alt="" coords="492,271,433,271,433,266,492,266"/>
+<area shape="rect" id="Node000017" href="$sys__io_8c.html#aca4ecdb5d73e9365e2e6d5e8d06c542a" title="Gathered&#45;write across iovcnt iovecs into fd." alt="" coords="184,256,276,281"/>
+<area shape="poly" id="edge15_Node000016_Node000017" title=" " alt="" coords="335,271,276,271,276,266,335,266"/>
+</map>

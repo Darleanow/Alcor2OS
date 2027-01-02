@@ -1,0 +1,70 @@
+<map id="mount_root" name="mount_root">
+<area shape="rect" id="Node000001" title="Mount the disk on /, or the programs of the ISO without one." alt="" coords="5,496,103,521"/>
+<area shape="rect" id="Node000002" href="$src_2kernel_2main_8c.html#a06dcb29ace09bf90167814b75b3d2f7e" title=" " alt="" coords="161,159,271,184"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="54,496,62,447,79,376,107,296,126,256,149,219,179,190,182,194,153,222,130,259,112,298,84,378,67,449,59,496"/>
+<area shape="rect" id="Node000063" href="$src_2kernel_2main_8c.html#a5840daf4c2181ba31d490fb54cd9fbf1" title=" " alt="" coords="159,233,273,259"/>
+<area shape="poly" id="edge5_Node000001_Node000063" title=" " alt="" coords="61,495,197,269,202,272,65,497"/>
+<area shape="rect" id="Node000065" href="$ata_8c.html#a6c140425cb8082852088eefba3f9d1ff" title="Get drive descriptor." alt="" coords="161,597,271,623"/>
+<area shape="poly" id="edge8_Node000001_Node000065" title=" " alt="" coords="73,519,152,576,176,589,173,594,149,580,70,524"/>
+<area shape="rect" id="Node000066" href="$block__cache_8c.html#abc3920f95883aea0a40d0e15fb693c4c" title="Put the cache in front of a disk. There is a single one." alt="" coords="151,421,281,447"/>
+<area shape="poly" id="edge9_Node000001_Node000066" title=" " alt="" coords="82,493,174,450,177,455,84,498"/>
+<area shape="rect" id="Node000014" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title=" " alt="" coords="161,647,271,672"/>
+<area shape="poly" id="edge30_Node000001_Node000014" title=" " alt="" coords="64,520,97,574,122,606,152,633,160,638,157,643,149,637,119,609,93,577,59,523"/>
+<area shape="rect" id="Node000119" href="$super_8c.html#a33024e70ff9fc8299e2c55f91fd17a77" title="Initialize the ext2 driver and register it with the VFS." alt="" coords="177,496,255,521"/>
+<area shape="poly" id="edge31_Node000001_Node000119" title=" " alt="" coords="103,506,163,506,163,511,103,511"/>
+<area shape="rect" id="Node000123" href="$vfs_8c.html#ac4354fc0bb7f7dff4e927b6b2db330d3" title="Mount source at target using the named filesystem driver." alt="" coords="345,636,435,661"/>
+<area shape="poly" id="edge35_Node000001_Node000123" title=" " alt="" coords="99,519,200,551,283,584,307,603,331,622,341,628,338,633,328,627,304,607,280,588,198,556,98,524"/>
+<area shape="rect" id="Node000003" href="$ata_8c.html#a86b1650d02a0245f1c6671a9489ae671" title="Read sectors from drive." alt="" coords="351,32,429,57"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="233,156,359,64,362,68,237,160"/>
+<area shape="rect" id="Node000004" href="$ata_8c.html#a107ba74042f83fcba548956f7e7a7fac" title="Move count sectors, with as many commands as needed." alt="" coords="535,5,609,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="429,36,522,23,522,28,430,42"/>
+<area shape="rect" id="Node000058" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="693,31,796,56"/>
+<area shape="poly" id="edge4_Node000004_Node000058" title=" " alt="" coords="609,21,680,31,679,36,609,26"/>
+<area shape="rect" id="Node000064" href="$ata_8c.html#a14eec1963cfa48aff8940f77398f1e93" title="Write sectors to drive." alt="" coords="349,132,431,157"/>
+<area shape="poly" id="edge6_Node000063_Node000064" title=" " alt="" coords="238,231,354,162,357,167,240,235"/>
+<area shape="poly" id="edge7_Node000064_Node000004" title=" " alt="" coords="402,130,442,91,497,48,523,34,525,39,500,52,446,95,405,134"/>
+<area shape="rect" id="Node000067" href="$block__cache_8c.html#a8ae009cc365467a311f6306c42e8a33d" title=" " alt="" coords="342,459,438,484"/>
+<area shape="poly" id="edge10_Node000066_Node000067" title=" " alt="" coords="276,444,329,456,328,461,275,449"/>
+<area shape="rect" id="Node000090" href="$block__cache_8c.html#ae474aa5d05b86ec0403aadc7bf8d52a6" title=" " alt="" coords="340,284,440,309"/>
+<area shape="poly" id="edge14_Node000066_Node000090" title=" " alt="" coords="231,419,360,316,363,320,235,423"/>
+<area shape="rect" id="Node000118" href="$pmm_8c.html#ac4649a45d2eb87872abcb688e4adffaa" title="Get total physical memory in bytes." alt="" coords="329,409,451,435"/>
+<area shape="poly" id="edge29_Node000066_Node000118" title=" " alt="" coords="281,427,315,424,316,430,282,432"/>
+<area shape="rect" id="Node000068" href="$block__cache_8c.html#a97d19abd6a85cfd1ad12c1b79158009e" title="Block number with its content, read if needed." alt="" coords="525,409,619,435"/>
+<area shape="poly" id="edge11_Node000067_Node000068" title=" " alt="" coords="437,456,511,436,512,441,438,461"/>
+<area shape="rect" id="Node000023" href="$kstdlib_8c.html#a54804dde5f7917f0dffa2b2d15229fa4" title="Copy memory region." alt="" coords="844,435,931,460"/>
+<area shape="poly" id="edge12_Node000067_Node000023" title=" " alt="" coords="435,481,499,494,583,501,648,498,713,488,795,470,831,461,832,466,797,475,714,493,648,504,582,506,498,499,434,487"/>
+<area shape="rect" id="Node000089" href="$block__cache_8c.html#afa1894ccde1d41a78141bfbea46c2336" title=" " alt="" coords="523,459,621,484"/>
+<area shape="poly" id="edge13_Node000067_Node000089" title=" " alt="" coords="438,469,509,469,509,474,438,474"/>
+<area shape="poly" id="edge21_Node000090_Node000058" title=" " alt="" coords="395,283,447,176,476,122,497,92,540,67,588,51,636,43,680,39,680,45,637,48,590,57,543,72,500,96,481,124,452,179,400,285"/>
+<area shape="poly" id="edge19_Node000090_Node000068" title=" " alt="" coords="404,308,443,351,470,375,500,396,513,403,511,407,497,400,467,379,439,354,400,311"/>
+<area shape="poly" id="edge20_Node000090_Node000023" title=" " alt="" coords="441,301,536,319,646,346,757,386,848,426,846,431,755,391,645,351,535,324,440,307"/>
+<area shape="poly" id="edge26_Node000090_Node000089" title=" " alt="" coords="401,308,448,382,477,420,500,445,511,452,509,457,497,449,473,424,444,385,397,311"/>
+<area shape="rect" id="Node000073" href="$block__cache_8c.html#a63202c75260ee3de6ee0e8fddea34b74" title="Find or add a block. A new one has any content. NULL on error." alt="" coords="529,259,615,284"/>
+<area shape="poly" id="edge15_Node000090_Node000073" title=" " alt="" coords="440,287,515,276,516,282,441,292"/>
+<area shape="rect" id="Node000080" href="$block__cache_8c.html#a0634a9148c3504f5871b0d78df2b7a9a" title="Write one run of dirty blocks." alt="" coords="703,233,786,259"/>
+<area shape="poly" id="edge27_Node000090_Node000080" title=" " alt="" coords="410,282,450,261,498,243,548,236,599,233,690,237,689,242,599,238,549,241,499,249,452,265,413,286"/>
+<area shape="rect" id="Node000088" href="$block__cache_8c.html#a5a1d18ed955ad90ced7d09cb2b3bbdd5" title=" " alt="" coords="848,196,927,221"/>
+<area shape="poly" id="edge25_Node000090_Node000088" title=" " alt="" coords="403,282,443,250,469,233,498,221,542,209,589,200,681,193,767,194,835,199,834,204,766,199,682,198,589,205,544,214,500,226,472,238,446,254,406,286"/>
+<area shape="rect" id="Node000091" href="$proc_8c.html#a2221252260e8112f7074204eb9a56eb5" title="Start a process that only runs body, in the kernel. body never returns." alt="" coords="499,360,645,385"/>
+<area shape="poly" id="edge22_Node000090_Node000091" title=" " alt="" coords="422,307,529,352,527,357,420,312"/>
+<area shape="rect" id="Node000116" href="$block__cache_8c.html#ac5bdd6971752a04235ca0a672bceeb92" title="Body of the kernel thread that writes the delayed blocks." alt="" coords="542,107,602,132"/>
+<area shape="poly" id="edge28_Node000090_Node000116" title=" " alt="" coords="396,282,433,220,463,183,497,149,528,131,531,136,500,153,467,186,438,223,400,285"/>
+<area shape="poly" id="edge16_Node000073_Node000080" title=" " alt="" coords="615,262,689,251,690,257,615,268"/>
+<area shape="poly" id="edge17_Node000080_Node000023" title=" " alt="" coords="760,257,798,302,841,366,874,421,870,424,837,368,794,305,756,260"/>
+<area shape="poly" id="edge18_Node000080_Node000088" title=" " alt="" coords="785,233,834,220,835,225,787,238"/>
+<area shape="rect" id="Node000105" href="$kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" title="Copy string with maximum length." alt="" coords="705,661,784,687"/>
+<area shape="poly" id="edge23_Node000091_Node000105" title=" " alt="" coords="629,383,647,396,661,415,675,443,702,513,740,647,735,649,697,514,671,445,657,418,643,400,626,388"/>
+<area shape="rect" id="Node000097" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero memory region." alt="" coords="715,435,774,460"/>
+<area shape="poly" id="edge24_Node000091_Node000097" title=" " alt="" coords="613,383,646,396,709,426,707,431,644,400,612,388"/>
+<area shape="poly" id="edge32_Node000119_Node000097" title=" " alt="" coords="256,510,329,516,427,518,536,513,591,505,645,494,680,481,711,465,714,470,682,486,646,499,592,510,536,518,427,524,329,521,256,516"/>
+<area shape="rect" id="Node000120" href="$vfs_8c.html#accf204077f65d2cb4cf3098f18100985" title="Register a filesystem driver." alt="" coords="331,587,449,612"/>
+<area shape="poly" id="edge33_Node000119_Node000120" title=" " alt="" coords="245,519,283,538,355,577,352,582,280,543,242,524"/>
+<area shape="rect" id="Node000121" href="$kstdlib_8c.html#a13f97656a8217c7abb73091bfb616684" title="Check if strings are equal." alt="" coords="541,611,603,636"/>
+<area shape="poly" id="edge34_Node000120_Node000121" title=" " alt="" coords="450,604,527,615,526,620,449,610"/>
+<area shape="poly" id="edge37_Node000123_Node000105" title=" " alt="" coords="436,649,692,668,691,673,435,655"/>
+<area shape="poly" id="edge36_Node000123_Node000121" title=" " alt="" coords="435,640,527,627,527,632,436,645"/>
+<area shape="rect" id="Node000124" href="$vfs_8c.html#a5d0202f169a3d00d5e2ecc92c208b621" title="Normalise an absolute path in&#45;place." alt="" coords="515,712,629,737"/>
+<area shape="poly" id="edge38_Node000123_Node000124" title=" " alt="" coords="422,659,529,704,527,709,420,664"/>
+<area shape="poly" id="edge39_Node000124_Node000023" title=" " alt="" coords="629,731,669,733,713,729,756,719,794,697,818,674,837,646,852,616,863,585,877,523,883,474,888,474,883,524,869,586,857,618,842,649,822,677,798,701,758,723,714,735,670,738,629,736"/>
+<area shape="poly" id="edge40_Node000124_Node000105" title=" " alt="" coords="615,709,691,687,693,692,617,714"/>
+</map>

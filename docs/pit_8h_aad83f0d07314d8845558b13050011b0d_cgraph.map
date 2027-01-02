@@ -1,24 +1,29 @@
 <map id="pit_init" name="pit_init">
 <area shape="rect" id="Node000001" title="Program the PIT and install the timer IRQ handler." alt="" coords="5,80,72,105"/>
-<area shape="rect" id="Node000002" href="$idt_8c.html#a667ec0b02033ad55d73e9b8b32b034a5" title="Register a callback for a hardware IRQ line." alt="" coords="131,5,227,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="57,77,119,40,131,34,133,39,121,44,60,82"/>
-<area shape="rect" id="Node000003" href="$pic_8c.html#a3e514f789fbbbf7edfd418e7982743fd" title="Unmask (enable) an IRQ line." alt="" coords="129,55,229,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="72,84,115,76,116,81,72,89"/>
-<area shape="rect" id="Node000006" href="$pit_8c.html#a1ec93c1a5802efe9e3925acb8ccb5f64" title=" " alt="" coords="120,153,239,179"/>
-<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="61,103,121,138,136,145,134,150,119,143,59,108"/>
-<area shape="rect" id="Node000076" href="$pit_8c.html#aeb02a58361ba396db774530bfe97be0e" title="Program PIT channel 0 for frequency Hz (clamped to a sane range)." alt="" coords="129,104,230,129"/>
-<area shape="poly" id="edge10_Node000001_Node000076" title=" " alt="" coords="72,96,115,103,114,108,72,101"/>
-<area shape="rect" id="Node000004" href="$io_8h.html#a72469337290ae306e228d538970aef1d" title="Read a byte from an I/O port." alt="" coords="327,55,369,80"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="230,65,313,65,313,70,230,70"/>
-<area shape="rect" id="Node000005" href="$io_8h.html#a6932901bf7ae9a3e81166b99b36b6ecf" title="Write a byte to an I/O port." alt="" coords="323,104,373,129"/>
-<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="224,77,310,103,309,108,223,83"/>
-<area shape="rect" id="Node000007" href="$api_8c.html#a43fb2ac849792070c6ad47b5b3c75087" title="PIT tick callback: advance blink phase and reposition the mouse cursor." alt="" coords="287,153,409,179"/>
-<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="239,163,272,163,272,169,239,169"/>
-<area shape="rect" id="Node000075" href="$proc_8c.html#a916f6799bcbfee16430e01cb28f57514" title="Timer hook: request a reschedule at the next syscall boundary." alt="" coords="307,203,389,228"/>
-<area shape="poly" id="edge9_Node000006_Node000075" title=" " alt="" coords="224,176,295,197,293,202,223,181"/>
-<area shape="rect" id="Node000008" href="$api_8c.html#a28ca04a43ead72c5ecda14458f745a2c" title="Flip the blink phase and repaint every cell that depends on it." alt="" coords="496,129,581,155"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="409,156,482,146,482,152,410,161"/>
-<area shape="rect" id="Node000067" href="$fb__console_2mouse_8c.html#a261a735182368be5acb1566346962626" title="Paint or move the software mouse cursor. Early&#45;outs when the pointer has not moved since the last cal..." alt="" coords="457,179,620,204"/>
-<area shape="poly" id="edge8_Node000007_Node000067" title=" " alt="" coords="410,171,444,176,444,181,409,177"/>
-<area shape="poly" id="edge11_Node000076_Node000005" title=" " alt="" coords="230,114,309,114,309,119,230,119"/>
+<area shape="rect" id="Node000002" href="$idt_8c.html#a667ec0b02033ad55d73e9b8b32b034a5" title="Register a callback for a hardware IRQ line." alt="" coords="141,5,237,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="56,77,119,40,134,33,136,38,121,44,59,82"/>
+<area shape="rect" id="Node000003" href="$pic_8c.html#a3e514f789fbbbf7edfd418e7982743fd" title="Unmask (enable) an IRQ line." alt="" coords="139,55,239,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="72,85,125,75,126,81,73,90"/>
+<area shape="rect" id="Node000006" href="$pit_8c.html#a8d432f6484dd2bc7a0c33d459efe3ac0" title=" " alt="" coords="130,153,249,179"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="61,103,121,138,138,146,136,151,119,143,58,108"/>
+<area shape="rect" id="Node000043" href="$pit_8c.html#a1fa2544090eef3d62fc723f67b0b3c67" title="Change the tick rate, clamped to what the PIT can do." alt="" coords="120,104,259,129"/>
+<area shape="poly" id="edge13_Node000001_Node000043" title=" " alt="" coords="73,95,107,101,106,106,72,101"/>
+<area shape="rect" id="Node000004" href="$io_8h.html#a72469337290ae306e228d538970aef1d" title="Read a byte from an I/O port." alt="" coords="347,55,389,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="240,65,333,65,333,70,240,70"/>
+<area shape="rect" id="Node000005" href="$io_8h.html#a6932901bf7ae9a3e81166b99b36b6ecf" title="Write a byte to an I/O port." alt="" coords="343,104,393,129"/>
+<area shape="poly" id="edge4_Node000003_Node000005" title=" " alt="" coords="237,77,330,104,329,109,235,83"/>
+<area shape="rect" id="Node000007" href="$api_8c.html#a43fb2ac849792070c6ad47b5b3c75087" title="Draw what is late, blink, scroll and follow the mouse. Called by the timer interrupt." alt="" coords="307,153,429,179"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="249,163,292,163,292,169,249,169"/>
+<area shape="rect" id="Node000042" href="$sched_8c.html#a916f6799bcbfee16430e01cb28f57514" title="Timer IRQ hook: request reschedule at next syscall return." alt="" coords="327,203,409,228"/>
+<area shape="poly" id="edge11_Node000006_Node000042" title=" " alt="" coords="237,176,315,198,313,203,235,181"/>
+<area shape="rect" id="Node000008" href="$grid_8c.html#a1bb4cf2659a58637dc2479297ece7fcf" title="Scroll as the keyboard asked since the last call." alt="" coords="477,55,633,80"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="405,151,428,138,442,126,451,114,460,102,476,89,487,83,490,88,479,94,464,105,455,117,446,130,431,143,407,156"/>
+<area shape="rect" id="Node000009" href="$fb__console_2mouse_8c.html#ab37c3208a32ff3861dfc4b084b5ae68f" title="Whether the arrow is not where the mouse is." alt="" coords="500,104,611,129"/>
+<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="416,151,492,130,494,136,418,156"/>
+<area shape="rect" id="Node000012" href="$pit_8c.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes." alt="" coords="511,203,600,228"/>
+<area shape="poly" id="edge9_Node000007_Node000012" title=" " alt="" coords="418,176,498,198,497,203,416,181"/>
+<area shape="rect" id="Node000013" href="$render_8c.html#a6765cdcebe5c8445969d5f76345df457" title="Draw what changed since the last call." alt="" coords="523,153,587,179"/>
+<area shape="poly" id="edge10_Node000007_Node000013" title=" " alt="" coords="430,163,509,163,509,169,430,169"/>
+<area shape="poly" id="edge12_Node000042_Node000012" title=" " alt="" coords="409,213,497,213,497,218,409,218"/>
+<area shape="poly" id="edge14_Node000043_Node000005" title=" " alt="" coords="259,114,328,114,328,119,259,119"/>
 </map>

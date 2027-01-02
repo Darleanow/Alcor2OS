@@ -76,19 +76,19 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>One slot of the scratch pool — the block payload plus a busy flag.  
+<p>One slot of the scratch pool - the block payload plus a busy flag.  
  <a href="structblock__pool__entry__t.html#details">More...</a></p>
 <table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="pub-attribs" name="pub-attribs"></a>
 Public Attributes</h2></td></tr>
 <tr class="memitem:a85ebd6cc902953a7578d558b755207bd" id="r_a85ebd6cc902953a7578d558b755207bd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structblock__pool__entry__t.html#a85ebd6cc902953a7578d558b755207bd">data</a> [<a class="el" href="src_2fs_2ext2_2internal_8h.html#a4ad5942e1fd4fea4cbb1cb88b2dc2d0a">EXT2_MAX_BLOCK_SIZE</a>]</td></tr>
 <tr class="separator:a85ebd6cc902953a7578d558b755207bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a813fbce26857f3f84589256d2c1c6e3f" id="r_a813fbce26857f3f84589256d2c1c6e3f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structblock__pool__entry__t.html#a813fbce26857f3f84589256d2c1c6e3f">in_use</a></td></tr>
+<tr class="memitem:a813fbce26857f3f84589256d2c1c6e3f" id="r_a813fbce26857f3f84589256d2c1c6e3f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structblock__pool__entry__t.html#a813fbce26857f3f84589256d2c1c6e3f">in_use</a></td></tr>
 <tr class="separator:a813fbce26857f3f84589256d2c1c6e3f"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>One slot of the scratch pool — the block payload plus a busy flag. </p>
-<p>Stored as a fixed-size array (not a free-list) because <a class="el" href="cache_8c.html#a3f836c60fb5837ae4127d5de332b462e">cache_put_block</a> has to map an arbitrary <code>u8*</code> back to its slot; pointer-equality against the <code>data</code> field is the cheapest match for that. </p>
+<div class="textblock"><p>One slot of the scratch pool - the block payload plus a busy flag. </p>
+<p><a class="el" href="cache_8c.html#a3f836c60fb5837ae4127d5de332b462e">cache_put_block</a> finds the slot back from the address of <code>data</code>. </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="a85ebd6cc902953a7578d558b755207bd" name="a85ebd6cc902953a7578d558b755207bd"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a85ebd6cc902953a7578d558b755207bd">&#9670;&#160;</a></span>data</h2>
@@ -112,7 +112,7 @@ Public Attributes</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool block_pool_entry_t::in_use</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> block_pool_entry_t::in_use</td>
         </tr>
       </table>
 </div><div class="memdoc">

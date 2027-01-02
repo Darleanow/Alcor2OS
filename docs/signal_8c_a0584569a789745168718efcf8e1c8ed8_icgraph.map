@@ -1,0 +1,15 @@
+<map id="default_is_ignore" name="default_is_ignore">
+<area shape="rect" id="Node000001" title="Whether a process ignores a signal that it has no handler for." alt="" coords="515,55,649,80"/>
+<area shape="rect" id="Node000002" href="$signal_8c.html#a08789ee977693f2620184f9b78f4bd21" title="Lowest pending signal that is not blocked, 0 if none." alt="" coords="369,55,467,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="501,70,467,70,467,65,501,65"/>
+<area shape="rect" id="Node000003" href="$signal_8c.html#a7e0b77477f2eea338812adde5f60a1c7" title="Check for deliverable signals and set up signal frame if needed." alt="" coords="173,5,321,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="359,53,292,33,293,28,361,48"/>
+<area shape="rect" id="Node000004" href="$signal_8c.html#ad1eb7e875daeb8006ab7ee7f374149a5" title="The pending signal that kills p by default, 0 if none." alt="" coords="181,55,314,80"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="355,70,314,70,314,65,355,65"/>
+<area shape="rect" id="Node000006" href="$signal_8c.html#a850113b575729dc3f032e71bc1096020" title="Whether p must stop waiting for a signal. Drops ignored ones." alt="" coords="184,104,311,129"/>
+<area shape="poly" id="edge5_Node000002_Node000006" title=" " alt="" coords="361,87,293,106,292,101,359,81"/>
+<area shape="rect" id="Node000005" href="$sched_8c.html#a85e42547090547fe92f2337caed4cdf9" title="Before an interrupt returns to user code: run another process if one was woken or if the time is over..." alt="" coords="5,55,125,80"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="167,70,126,70,126,65,167,65"/>
+<area shape="rect" id="Node000007" href="$sched_8c.html#aa32a56df588e36a4e7c640d70ff71455" title="Like proc_sleep, but also returns &#45;ERESTART on a signal." alt="" coords="23,104,108,129"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="170,119,109,119,109,114,170,114"/>
+</map>

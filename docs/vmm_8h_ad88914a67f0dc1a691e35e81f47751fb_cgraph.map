@@ -1,23 +1,27 @@
 <map id="vmm_init" name="vmm_init">
-<area shape="rect" id="Node000001" title="Initialize the virtual memory manager." alt="" coords="5,104,89,129"/>
-<area shape="rect" id="Node000002" href="$cpu_8c.html#ad54396d8de90b403e89f908d3ea11421" title="Get the current CR3 (PML4) value." alt="" coords="137,5,245,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="60,102,93,72,136,40,144,35,147,39,139,44,96,76,63,106"/>
-<area shape="rect" id="Node000003" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero&#45;fill a memory region." alt="" coords="162,55,221,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="84,101,148,79,150,84,86,106"/>
-<area shape="rect" id="Node000005" href="$vmm_8h.html#acfde1af0ea5a7f8a4a36bf179efeeab8" title="Convert physical address to virtual (HHDM)." alt="" coords="140,104,243,129"/>
-<area shape="poly" id="edge4_Node000001_Node000005" title=" " alt="" coords="90,114,126,114,126,119,90,119"/>
-<area shape="rect" id="Node000007" href="$pmm_8c.html#aaf1cb4d4ed39fc7c0f16f239076e2817" title="Allocate a single 4KB physical page." alt="" coords="144,153,239,179"/>
-<area shape="poly" id="edge6_Node000001_Node000007" title=" " alt="" coords="86,127,141,146,140,151,84,132"/>
-<area shape="rect" id="Node000010" href="$vmm_8c.html#ab55265f7043436d4b146780d748143dd" title="Switch to a different page table." alt="" coords="139,227,244,252"/>
-<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="66,128,166,215,163,219,62,132"/>
-<area shape="rect" id="Node000004" href="$kstdlib_8c.html#a53f4ad004ca51ec3d2aa9dbe906a23c0" title="Fill memory with a byte value." alt="" coords="315,55,399,80"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="221,65,301,65,301,70,221,70"/>
-<area shape="rect" id="Node000006" href="$vmm_8c.html#ab76ee5d33dce15d1c5c60ba558dffd77" title="Get the higher&#45;half direct map offset." alt="" coords="293,104,421,129"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="243,114,279,114,279,119,243,119"/>
-<area shape="rect" id="Node000008" href="$pmm_8c.html#aaed7a89cb2264555f10bf9e03b06676e" title="Mark page as allocated in bitmap." alt="" coords="310,153,405,179"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="239,163,296,163,296,169,239,169"/>
-<area shape="rect" id="Node000009" href="$pmm_8c.html#a4f500963d3ac59e31b3e3cae70359e3a" title="Test if page is allocated." alt="" coords="307,203,407,228"/>
-<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="236,176,301,196,300,201,234,181"/>
-<area shape="rect" id="Node000011" href="$cpu_8c.html#a3509e1de421fbf18b46fad5dc211d7d1" title="Set the current CR3 (PML4) value and flush the TLB." alt="" coords="301,252,413,277"/>
-<area shape="poly" id="edge10_Node000010_Node000011" title=" " alt="" coords="245,245,288,251,288,257,244,250"/>
+<area shape="rect" id="Node000001" title="Initialize the virtual memory manager." alt="" coords="5,155,89,180"/>
+<area shape="rect" id="Node000002" href="$vmm_8c.html#a71690566f6b6c5db5018fc1c6d79af12" title=" " alt="" coords="137,53,280,79"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="61,152,94,125,136,96,162,82,164,87,139,100,98,129,65,156"/>
+<area shape="rect" id="Node000005" href="$vmm_8h.html#acfde1af0ea5a7f8a4a36bf179efeeab8" title="Convert physical address to virtual (HHDM)." alt="" coords="333,104,435,129"/>
+<area shape="poly" id="edge11_Node000001_Node000005" title=" " alt="" coords="87,152,137,139,232,125,319,118,319,123,233,131,138,145,88,157"/>
+<area shape="rect" id="Node000009" href="$cpu_8c.html#ad54396d8de90b403e89f908d3ea11421" title="Get the current CR3 (PML4) value." alt="" coords="155,155,263,180"/>
+<area shape="poly" id="edge8_Node000001_Node000009" title=" " alt="" coords="90,165,141,165,141,170,90,170"/>
+<area shape="rect" id="Node000010" href="$vmm_8c.html#adc131f125c0a181f2a1c14417bf6ffeb" title=" " alt="" coords="157,204,260,229"/>
+<area shape="poly" id="edge9_Node000001_Node000010" title=" " alt="" coords="90,177,154,197,152,202,89,183"/>
+<area shape="rect" id="Node000011" href="$vmm_8c.html#ab55265f7043436d4b146780d748143dd" title="Switch to a different page table." alt="" coords="156,253,261,279"/>
+<area shape="poly" id="edge12_Node000001_Node000011" title=" " alt="" coords="63,178,95,209,139,240,151,246,148,250,136,244,92,213,59,182"/>
+<area shape="rect" id="Node000003" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero memory region." alt="" coords="355,5,413,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="255,51,341,27,342,32,257,56"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="254,76,326,97,325,103,253,81"/>
+<area shape="rect" id="Node000007" href="$pmm_8c.html#aaf1cb4d4ed39fc7c0f16f239076e2817" title="Allocate a single 4K page." alt="" coords="337,55,431,80"/>
+<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="280,64,323,64,323,70,280,69"/>
+<area shape="rect" id="Node000004" href="$kstdlib_8c.html#a53f4ad004ca51ec3d2aa9dbe906a23c0" title="Set memory to value." alt="" coords="510,5,594,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="413,15,496,15,496,21,413,21"/>
+<area shape="rect" id="Node000006" href="$vmm_8c.html#ab76ee5d33dce15d1c5c60ba558dffd77" title="Get the higher&#45;half direct map offset." alt="" coords="488,104,616,129"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="435,114,474,114,474,119,435,119"/>
+<area shape="rect" id="Node000008" href="$pmm_8c.html#aaed7a89cb2264555f10bf9e03b06676e" title=" " alt="" coords="505,55,599,80"/>
+<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="431,65,490,65,490,70,431,70"/>
+<area shape="poly" id="edge10_Node000010_Node000005" title=" " alt="" coords="253,202,279,190,321,164,356,136,359,141,324,168,281,195,255,206"/>
+<area shape="rect" id="Node000012" href="$cpu_8c.html#a3509e1de421fbf18b46fad5dc211d7d1" title="Set the current CR3 (PML4) value and flush the TLB." alt="" coords="328,253,440,279"/>
+<area shape="poly" id="edge13_Node000011_Node000012" title=" " alt="" coords="261,263,314,263,314,269,261,269"/>
 </map>

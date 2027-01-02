@@ -1,0 +1,14 @@
+<map id="lex_take_word" name="lex_take_word">
+<area shape="rect" id="Node000001" title="Take the text of the current word, and go to the next token." alt="" coords="5,31,121,56"/>
+<area shape="rect" id="Node000002" href="$lexer_8c.html#ac464d0a8194edd9023aa318de0a75bc6" title="Go to the next token. After an error there are only TOK_EOF." alt="" coords="169,31,248,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="121,41,156,41,156,46,121,46"/>
+<area shape="rect" id="Node000003" href="$lexer_8c.html#acc35150e220b1c44c5294bedf0f1c633" title=" " alt="" coords="444,5,515,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="248,37,430,20,430,25,249,42"/>
+<area shape="rect" id="Node000004" href="$lexer_8c.html#aec91de0903545977b0e21a38515c5480" title=" " alt="" coords="296,56,387,81"/>
+<area shape="poly" id="edge3_Node000002_Node000004" title=" " alt="" coords="249,48,283,55,282,60,248,53"/>
+<area shape="poly" id="edge4_Node000004_Node000003" title=" " alt="" coords="376,53,430,33,432,38,378,58"/>
+<area shape="rect" id="Node000005" href="$lexer_8c.html#ae94882c1731dfd96e9b2fb03ccbfbffa" title="Skip a character of a word, or what goes together: an escape, quotes, ${...}, $(....." alt="" coords="441,55,517,80"/>
+<area shape="poly" id="edge5_Node000004_Node000005" title=" " alt="" coords="387,66,428,65,428,70,387,71"/>
+<area shape="rect" id="Node000009" href="$mem_8c.html#a2c7b984b618ae7631f5f70d2c2057877" title="Copy the first len characters of text." alt="" coords="435,104,524,129"/>
+<area shape="poly" id="edge6_Node000004_Node000009" title=" " alt="" coords="379,79,430,97,428,102,378,84"/>
+</map>

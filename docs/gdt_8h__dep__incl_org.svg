@@ -76,7 +76,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="src_2kernel_2main_8c.html" target="_top" xlink:title="Kernel entry point and bring&#45;up sequence.">
+<g id="a_Node000005"><a xlink:href="src_2kernel_2main_8c.html" target="_top" xlink:title="Kernel entry point: start every subsystem, then the first program.">
 <polygon fill="white" stroke="#666666" points="412,-79.5 312,-79.5 312,-60.5 412,-60.5 412,-79.5"/>
 <text text-anchor="middle" x="362" y="-67.5" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/main.c</text>
 </a>
@@ -94,10 +94,10 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="proc_8c.html" target="_top" xlink:title="Process lifecycle, scheduling, fork/exec/exit, and context switching.">
+<g id="a_Node000006"><a xlink:href="sched_8c.html" target="_top" xlink:title="Scheduler: sleep, wake up, and switch between processes.">
 <polygon fill="white" stroke="#666666" points="534,-85 430,-85 430,-55 534,-55 534,-85"/>
 <text text-anchor="start" x="438" y="-73" font-family="Helvetica,sans-Serif" font-size="10.00">src/kernel/process</text>
-<text text-anchor="middle" x="482" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">/proc.c</text>
+<text text-anchor="middle" x="482" y="-62" font-family="Helvetica,sans-Serif" font-size="10.00">/sched.c</text>
 </a>
 </g>
 </g>

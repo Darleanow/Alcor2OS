@@ -1,0 +1,27 @@
+<map id="find" name="find">
+<area shape="rect" id="Node000001" title=" " alt="" coords="923,57,969,82"/>
+<area shape="rect" id="Node000002" href="$block__cache_8c.html#a63202c75260ee3de6ee0e8fddea34b74" title="Find or add a block. A new one has any content. NULL on error." alt="" coords="631,82,717,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="909,75,717,94,717,88,909,70"/>
+<area shape="rect" id="Node000008" href="$block__cache_8c.html#ab1a031f917c839ad1198e7518cd5122d" title="Read block number and some of the next ones." alt="" coords="490,31,541,57"/>
+<area shape="poly" id="edge8_Node000001_Node000008" title=" " alt="" coords="909,68,874,65,541,48,541,42,875,60,909,63"/>
+<area shape="rect" id="Node000009" href="$block__cache_8c.html#a97d19abd6a85cfd1ad12c1b79158009e" title="Block number with its content, read if needed." alt="" coords="332,31,427,57"/>
+<area shape="poly" id="edge7_Node000001_Node000009" title=" " alt="" coords="909,56,874,45,763,22,676,10,587,10,475,21,419,34,418,29,474,16,587,5,676,5,764,17,875,40,911,51"/>
+<area shape="rect" id="Node000011" href="$block__cache_8c.html#a0634a9148c3504f5871b0d78df2b7a9a" title="Write one run of dirty blocks." alt="" coords="792,133,875,158"/>
+<area shape="poly" id="edge9_Node000001_Node000011" title=" " alt="" coords="916,92,855,135,852,131,913,88"/>
+<area shape="rect" id="Node000003" href="$block__cache_8c.html#ae474aa5d05b86ec0403aadc7bf8d52a6" title=" " alt="" coords="184,107,284,133"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="618,101,284,120,284,115,617,95"/>
+<area shape="poly" id="edge4_Node000002_Node000008" title=" " alt="" coords="620,80,540,55,542,49,621,75"/>
+<area shape="rect" id="Node000004" href="$block__cache_8c.html#abc3920f95883aea0a40d0e15fb693c4c" title="Put the cache in front of a disk. There is a single one." alt="" coords="5,107,136,133"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="170,123,136,123,136,117,170,117"/>
+<area shape="poly" id="edge5_Node000008_Node000009" title=" " alt="" coords="476,47,427,47,427,41,476,41"/>
+<area shape="poly" id="edge6_Node000009_Node000003" title=" " alt="" coords="343,66,260,110,258,105,341,61"/>
+<area shape="poly" id="edge15_Node000011_Node000002" title=" " alt="" coords="779,131,714,110,716,105,781,126"/>
+<area shape="poly" id="edge14_Node000011_Node000003" title=" " alt="" coords="778,146,284,125,284,120,778,141"/>
+<area shape="rect" id="Node000012" href="$block__cache_8c.html#a9085a92d8fe41384884f4b97b666fd55" title="Write everything to the disk." alt="" coords="604,183,744,209"/>
+<area shape="poly" id="edge10_Node000011_Node000012" title=" " alt="" coords="781,165,716,186,714,181,779,160"/>
+<area shape="rect" id="Node000013" href="$sys__fs_8c.html#ab7f9db59b284daec8a68f6028558dcbf" title="Write the delayed disk blocks now." alt="" coords="475,183,556,209"/>
+<area shape="poly" id="edge11_Node000012_Node000013" title=" " alt="" coords="590,199,556,199,556,193,590,193"/>
+<area shape="rect" id="Node000015" href="$block__cache_8c.html#ac5bdd6971752a04235ca0a672bceeb92" title="Body of the kernel thread that writes the delayed blocks." alt="" coords="349,209,409,234"/>
+<area shape="poly" id="edge12_Node000012_Node000015" title=" " alt="" coords="613,214,556,224,477,228,410,226,410,221,477,222,556,219,612,209"/>
+<area shape="poly" id="edge13_Node000015_Node000003" title=" " alt="" coords="347,203,252,135,255,131,351,199"/>
+</map>

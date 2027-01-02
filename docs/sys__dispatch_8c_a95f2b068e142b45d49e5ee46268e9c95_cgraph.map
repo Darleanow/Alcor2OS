@@ -1,36 +1,30 @@
 <map id="syscall_dispatch" name="syscall_dispatch">
-<area shape="rect" id="Node000001" title="Dispatch a syscall from the architecture&#45;specific entry point." alt="" coords="5,212,135,237"/>
-<area shape="rect" id="Node000002" href="$klog_8c.html#aea21daace6c756e7867a08fa2e9fc03a" title="Format a message to the kernel debug log (debugcon)." alt="" coords="232,85,287,111"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="89,210,226,116,229,121,92,214"/>
-<area shape="rect" id="Node000008" href="$proc_8c.html#ae82260def3c053c895a522d59223af06" title="If a timer tick requested preemption, run the process scheduler." alt="" coords="183,187,336,212"/>
-<area shape="poly" id="edge11_Node000001_Node000008" title=" " alt="" coords="135,213,169,209,169,214,135,219"/>
-<area shape="rect" id="Node000034" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="208,236,311,261"/>
-<area shape="poly" id="edge18_Node000001_Node000034" title=" " alt="" coords="135,230,194,238,194,243,135,236"/>
-<area shape="rect" id="Node000035" href="$sys__dispatch_8c.html#a134b1ff8578623dd7ab8660f541495aa" title=" " alt="" coords="218,285,301,311"/>
-<area shape="poly" id="edge19_Node000001_Node000035" title=" " alt="" coords="100,235,184,270,206,278,205,283,182,275,98,240"/>
-<area shape="rect" id="Node000003" href="$klog_8c.html#a84403189353e810c4c948c32d95fa9d0" title="Emit a single byte to debugcon." alt="" coords="805,60,890,85"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="274,83,320,49,351,32,383,19,440,8,499,3,557,4,615,10,719,30,799,53,798,58,718,36,614,16,557,10,499,8,441,13,385,25,353,37,323,54,277,87"/>
-<area shape="rect" id="Node000005" href="$klog_8c.html#a7d467ec8cd33c46253b8833bafaf9e51" title="Emit a signed integer in base 10." alt="" coords="394,35,489,60"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="286,88,382,61,383,66,287,93"/>
-<area shape="rect" id="Node000006" href="$klog_8c.html#af9caf386809c0d688fc5ab03d7ba1b5f" title="Emit an unsigned integer in base base." alt="" coords="580,85,683,111"/>
-<area shape="poly" id="edge10_Node000002_Node000006" title=" " alt="" coords="287,95,566,95,566,101,287,101"/>
-<area shape="rect" id="Node000007" href="$klog_8c.html#a9c348d5c2d6195c2e02d0aba3a33ca69" title="Emit a NUL&#45;terminated string to debugcon." alt="" coords="399,136,484,161"/>
-<area shape="poly" id="edge8_Node000002_Node000007" title=" " alt="" coords="287,103,386,131,385,136,286,108"/>
-<area shape="rect" id="Node000004" href="$io_8h.html#a6932901bf7ae9a3e81166b99b36b6ecf" title="Write a byte to an I/O port." alt="" coords="979,60,1029,85"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="890,70,964,70,964,75,890,75"/>
-<area shape="poly" id="edge5_Node000005_Node000003" title=" " alt="" coords="489,48,791,67,791,72,489,53"/>
-<area shape="poly" id="edge6_Node000005_Node000006" title=" " alt="" coords="490,57,571,79,569,84,488,62"/>
-<area shape="poly" id="edge7_Node000006_Node000003" title=" " alt="" coords="682,89,791,77,792,82,683,95"/>
-<area shape="poly" id="edge9_Node000007_Node000003" title=" " alt="" coords="484,145,590,139,653,131,715,119,763,105,805,88,807,93,764,110,717,125,654,136,591,144,485,151"/>
-<area shape="rect" id="Node000009" href="$proc_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next ready process to run." alt="" coords="384,237,499,263"/>
-<area shape="poly" id="edge12_Node000008_Node000009" title=" " alt="" coords="307,210,383,231,381,236,305,215"/>
-<area shape="rect" id="Node000010" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI instruction)." alt="" coords="547,187,716,212"/>
-<area shape="poly" id="edge13_Node000009_Node000010" title=" " alt="" coords="489,235,569,213,570,218,491,240"/>
-<area shape="rect" id="Node000011" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI instruction)." alt="" coords="764,287,931,312"/>
-<area shape="poly" id="edge14_Node000009_Node000011" title=" " alt="" coords="499,251,600,260,716,273,771,282,770,287,716,278,600,265,499,256"/>
-<area shape="rect" id="Node000012" href="$heap_8c.html#a069f85a5001d71bc44d8be6532a4e432" title="Free previously allocated memory." alt="" coords="603,288,659,313"/>
-<area shape="poly" id="edge15_Node000009_Node000012" title=" " alt="" coords="491,260,591,287,589,292,489,265"/>
-<area shape="rect" id="Node000025" href="$proc_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a different process." alt="" coords="582,337,681,363"/>
-<area shape="poly" id="edge16_Node000009_Node000025" title=" " alt="" coords="458,261,497,292,548,324,570,333,568,338,545,328,494,296,455,265"/>
-<area shape="poly" id="edge17_Node000025_Node000011" title=" " alt="" coords="680,336,779,313,780,318,682,341"/>
+<area shape="rect" id="Node000001" title="Syscall dispatcher (called from ASM entry)." alt="" coords="5,179,135,204"/>
+<area shape="rect" id="Node000002" href="$klog_8c.html#aea21daace6c756e7867a08fa2e9fc03a" title=" " alt="" coords="232,92,287,117"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="98,176,218,120,220,125,100,181"/>
+<area shape="rect" id="Node000008" href="$sched_8c.html#ae82260def3c053c895a522d59223af06" title="Syscall exit hook: run scheduler if proc_tick flagged preemption." alt="" coords="183,179,336,204"/>
+<area shape="poly" id="edge7_Node000001_Node000008" title=" " alt="" coords="135,189,169,189,169,194,135,194"/>
+<area shape="rect" id="Node000039" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="208,228,311,253"/>
+<area shape="poly" id="edge14_Node000001_Node000039" title=" " alt="" coords="120,201,197,222,196,227,119,207"/>
+<area shape="rect" id="Node000003" href="$klog_8c.html#ac18689946f40b3ad705591e979be1825" title=" " alt="" coords="399,19,484,44"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="286,92,395,47,397,52,288,96"/>
+<area shape="rect" id="Node000005" href="$klog_8c.html#aa37352c1a997e72274e16f9e965fb109" title="Format a message, one character at a time. Knows s c d u x %% and the modifier l, without widths." alt="" coords="405,92,478,117"/>
+<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="287,102,391,102,391,107,287,107"/>
+<area shape="rect" id="Node000004" href="$io_8h.html#a6932901bf7ae9a3e81166b99b36b6ecf" title="Write a byte to an I/O port." alt="" coords="606,5,657,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="484,26,592,18,593,23,484,31"/>
+<area shape="rect" id="Node000006" href="$klog_8c.html#a0de6fea930e5e172213cd40194c979b2" title=" " alt="" coords="581,55,681,80"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="478,95,567,77,568,82,479,100"/>
+<area shape="rect" id="Node000007" href="$klog_8c.html#a581700029c9c5c0d36866042c15ad564" title=" " alt="" coords="588,104,675,129"/>
+<area shape="poly" id="edge6_Node000005_Node000007" title=" " alt="" coords="479,104,575,110,574,116,478,110"/>
+<area shape="rect" id="Node000009" href="$sched_8c.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run." alt="" coords="384,204,499,229"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="337,199,371,204,370,209,336,205"/>
+<area shape="rect" id="Node000010" href="$cpu_8c.html#a1f3ae9aa674e5b660124c7e9fad54928" title="Disable hardware interrupts (CLI)." alt="" coords="547,153,716,179"/>
+<area shape="poly" id="edge9_Node000009_Node000010" title=" " alt="" coords="489,201,569,180,570,185,491,206"/>
+<area shape="rect" id="Node000011" href="$cpu_8c.html#a741f34982afa41a0146c74aa5cf2c89d" title="Enable hardware interrupts (STI)." alt="" coords="764,255,931,280"/>
+<area shape="poly" id="edge10_Node000009_Node000011" title=" " alt="" coords="499,218,600,226,716,239,774,249,773,255,716,245,600,231,499,223"/>
+<area shape="rect" id="Node000012" href="$sched_8c.html#a96d2a0b6459d5617f76b8896f82dc222" title="Free the kernel stack in use, once another one replaced it." alt="" coords="564,255,699,280"/>
+<area shape="poly" id="edge11_Node000009_Node000012" title=" " alt="" coords="491,227,570,248,569,254,489,232"/>
+<area shape="rect" id="Node000027" href="$sched_8c.html#a42b0a4a25611290b8068406072f8d171" title="Switch to a process (called by scheduler or exec)." alt="" coords="582,304,681,329"/>
+<area shape="poly" id="edge12_Node000009_Node000027" title=" " alt="" coords="458,227,497,259,548,290,570,299,568,304,545,295,494,263,455,232"/>
+<area shape="poly" id="edge13_Node000027_Node000011" title=" " alt="" coords="680,303,777,280,778,286,682,308"/>
 </map>

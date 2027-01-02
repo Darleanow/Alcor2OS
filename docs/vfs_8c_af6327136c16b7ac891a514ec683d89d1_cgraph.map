@@ -1,16 +1,16 @@
 <map id="vfs_proc_close_cloexec_fds" name="vfs_proc_close_cloexec_fds">
 <area shape="rect" id="Node000001" title="Close every fd in the calling process that has FD_CLOEXEC set." alt="" coords="5,55,207,80"/>
-<area shape="rect" id="Node000002" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the currently running process." alt="" coords="264,5,367,31"/>
+<area shape="rect" id="Node000002" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="264,5,367,31"/>
 <area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,52,250,31,251,36,161,57"/>
 <area shape="rect" id="Node000003" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="266,55,365,80"/>
 <area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="207,65,252,65,252,70,207,70"/>
-<area shape="rect" id="Node000004" href="$vfs_8c.html#a717a1fb6f59873ee3957f52bbb945bc7" title="Decrement the OFT refcount for slot idx." alt="" coords="255,104,376,129"/>
+<area shape="rect" id="Node000004" href="$vfs_8c.html#a717a1fb6f59873ee3957f52bbb945bc7" title="Decrement the refcount of OFT slot idx." alt="" coords="255,104,376,129"/>
 <area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="161,77,248,98,247,103,160,83"/>
-<area shape="rect" id="Node000005" href="$pipe_8c.html#a7d66e396964519ed6952f9c60577644f" title="Release the read end of a pipe." alt="" coords="425,79,551,104"/>
+<area shape="rect" id="Node000005" href="$pipe_8c.html#a91679a09e4a3fe0a9bc4eb5d3c1f9c24" title="Release the read end of a pipe." alt="" coords="425,79,551,104"/>
 <area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="376,105,411,100,412,105,377,110"/>
-<area shape="rect" id="Node000007" href="$pipe_8c.html#ac2e75fc6920fc0eca44b783714aa1544" title="Release the write end of a pipe." alt="" coords="424,128,552,153"/>
-<area shape="poly" id="edge6_Node000004_Node000007" title=" " alt="" coords="376,122,411,127,410,133,376,128"/>
-<area shape="rect" id="Node000006" href="$proc_8c.html#ac88ca3415dfbf7f7ceac9528d43b4951" title="Wake p if it is blocked (set state to READY). Safe from IRQ." alt="" coords="600,104,691,129"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="551,99,587,105,586,110,550,104"/>
-<area shape="poly" id="edge7_Node000007_Node000006" title=" " alt="" coords="552,128,586,123,587,128,553,134"/>
+<area shape="rect" id="Node000026" href="$pipe_8c.html#a8f9deba8f5510c36623e8c756c5517f5" title="Release the write end of a pipe." alt="" coords="424,128,552,153"/>
+<area shape="poly" id="edge6_Node000004_Node000026" title=" " alt="" coords="376,122,411,127,410,133,376,128"/>
+<area shape="rect" id="Node000006" href="$pipe_8c.html#a3f713f3b75c2019088bf3d961dfba35b" title=" " alt="" coords="600,104,723,129"/>
+<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="551,98,586,103,586,108,551,103"/>
+<area shape="poly" id="edge7_Node000026_Node000006" title=" " alt="" coords="552,129,586,124,586,130,553,134"/>
 </map>

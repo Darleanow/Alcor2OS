@@ -1,20 +1,11 @@
 <map id="vmm_map_in" name="vmm_map_in">
-<area shape="rect" id="Node000001" title="Map a page in a specific address space." alt="" coords="5,128,116,153"/>
-<area shape="rect" id="Node000002" href="$vmm_8c.html#a9edcd8664adaa1d5febbd974756ca760" title="Get or create next page table level." alt="" coords="164,103,283,128"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,129,150,124,151,129,117,135"/>
-<area shape="rect" id="Node000005" href="$vmm_8h.html#acfde1af0ea5a7f8a4a36bf179efeeab8" title="Convert physical address to virtual (HHDM)." alt="" coords="331,153,433,179"/>
-<area shape="poly" id="edge9_Node000001_Node000005" title=" " alt="" coords="116,142,317,158,317,164,116,148"/>
-<area shape="rect" id="Node000003" href="$kstdlib_8c.html#af89a730289a9a2436276d147a8fa5ff1" title="Zero&#45;fill a memory region." alt="" coords="353,104,411,129"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="283,113,339,114,339,119,283,118"/>
-<area shape="poly" id="edge4_Node000002_Node000005" title=" " alt="" coords="265,126,329,147,328,152,263,131"/>
-<area shape="rect" id="Node000007" href="$pmm_8c.html#aaf1cb4d4ed39fc7c0f16f239076e2817" title="Allocate a single 4KB physical page." alt="" coords="335,55,429,80"/>
-<area shape="poly" id="edge6_Node000002_Node000007" title=" " alt="" coords="265,100,325,82,327,87,267,105"/>
-<area shape="rect" id="Node000004" href="$kstdlib_8c.html#a53f4ad004ca51ec3d2aa9dbe906a23c0" title="Fill memory with a byte value." alt="" coords="503,104,587,129"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="412,114,490,114,490,119,412,119"/>
-<area shape="rect" id="Node000006" href="$vmm_8c.html#ab76ee5d33dce15d1c5c60ba558dffd77" title="Get the higher&#45;half direct map offset." alt="" coords="481,153,609,179"/>
-<area shape="poly" id="edge5_Node000005_Node000006" title=" " alt="" coords="434,163,467,163,467,169,434,169"/>
-<area shape="rect" id="Node000008" href="$pmm_8c.html#aaed7a89cb2264555f10bf9e03b06676e" title="Mark page as allocated in bitmap." alt="" coords="498,5,593,31"/>
-<area shape="poly" id="edge7_Node000007_Node000008" title=" " alt="" coords="424,52,489,32,490,37,425,57"/>
-<area shape="rect" id="Node000009" href="$pmm_8c.html#a4f500963d3ac59e31b3e3cae70359e3a" title="Test if page is allocated." alt="" coords="495,55,595,80"/>
-<area shape="poly" id="edge8_Node000007_Node000009" title=" " alt="" coords="429,65,482,65,482,70,429,70"/>
+<area shape="rect" id="Node000001" title="Map a page in a specific address space." alt="" coords="5,31,116,56"/>
+<area shape="rect" id="Node000002" href="$vmm_8c.html#a3c0f3faa10107d91645fcff63193906d" title=" " alt="" coords="164,31,251,56"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="116,41,150,41,150,46,116,46"/>
+<area shape="rect" id="Node000003" href="$vmm_8c.html#afb3f6dcb9e6d9562a4a010600a2ebe8d" title="Entry of virt in the table of a level: 1 for its page, 2 for the table that holds this entry." alt="" coords="299,31,384,56"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="251,41,285,41,285,46,251,46"/>
+<area shape="rect" id="Node000004" href="$vmm_8c.html#a71690566f6b6c5db5018fc1c6d79af12" title=" " alt="" coords="432,5,575,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="384,34,418,29,419,34,385,39"/>
+<area shape="rect" id="Node000011" href="$vmm_8c.html#adc131f125c0a181f2a1c14417bf6ffeb" title=" " alt="" coords="452,55,555,80"/>
+<area shape="poly" id="edge4_Node000003_Node000011" title=" " alt="" coords="385,47,438,55,438,60,384,52"/>
 </map>

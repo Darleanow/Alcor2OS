@@ -1,7 +1,31 @@
 <map id="fb_put_pixel" name="fb_put_pixel">
-<area shape="rect" id="Node000001" title="Plot one pixel honouring the current framebuffer depth." alt="" coords="387,5,488,31"/>
-<area shape="rect" id="Node000002" href="$pixel_8c.html#a023396f3fb16eb74113e80913b7912a3" title="Draws a monochrome 8x16 glyph onto the framebuffer." alt="" coords="221,5,339,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="373,21,339,21,339,15,373,15"/>
-<area shape="rect" id="Node000003" href="$pixel_8c.html#a39c7b03af1af41414c391ead38e9ec27" title="Draws a fallback character using the built&#45;in VGA font." alt="" coords="5,5,173,31"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="208,21,173,21,173,15,208,15"/>
+<area shape="rect" id="Node000001" title="Write a pixel. Nothing happens outside of the screen." alt="" coords="727,104,828,129"/>
+<area shape="rect" id="Node000002" href="$fb__console_2mouse_8c.html#a7f582fd109f65d70ec0f28b11bc48b24" title=" " alt="" coords="387,5,486,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="753,97,719,68,678,44,628,30,577,21,486,18,487,13,578,16,630,25,680,40,722,64,756,92"/>
+<area shape="rect" id="Node000024" href="$fb__console_2mouse_8c.html#a4cf546f350d7e6ee506491e6bf0337ff" title=" " alt="" coords="558,55,661,80"/>
+<area shape="poly" id="edge5_Node000001_Node000024" title=" " alt="" coords="720,103,653,83,654,78,721,97"/>
+<area shape="rect" id="Node000026" href="$cell_8c.html#a5ecdedf2d8a6a2752ca5cc4fd1b4ba56" title="Same for the other depths, pixel by pixel." alt="" coords="550,104,669,129"/>
+<area shape="poly" id="edge8_Node000001_Node000026" title=" " alt="" coords="713,119,669,119,669,114,713,114"/>
+<area shape="rect" id="Node000028" href="$cell_8c.html#a4ec6d38569f5f050e4ef30bad1cfaff9" title="Built&#45;in Latin&#45;1 font, centred in the cell." alt="" coords="540,153,679,179"/>
+<area shape="poly" id="edge11_Node000001_Node000028" title=" " alt="" coords="721,136,654,156,653,151,720,131"/>
+<area shape="rect" id="Node000029" href="$pixel_8c.html#ac70d955867a9b201dcb047d17e3712dd" title="Fill the screen, margins included, with the default background." alt="" coords="540,203,679,228"/>
+<area shape="poly" id="edge13_Node000001_Node000029" title=" " alt="" coords="753,141,720,168,680,194,654,205,652,200,677,189,717,163,750,137"/>
+<area shape="rect" id="Node000003" href="$render_8c.html#a6765cdcebe5c8445969d5f76345df457" title="Draw what changed since the last call." alt="" coords="235,60,299,85"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="385,37,301,65,299,60,383,32"/>
+<area shape="rect" id="Node000004" href="$api_8c.html#a69b71c7f1ec9416b4b2246c8583ddd1b" title="Resume kernel rendering after fb_console_yield; repaints the full cell grid." alt="" coords="5,116,153,141"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="223,89,124,118,122,113,221,83"/>
+<area shape="rect" id="Node000020" href="$api_8c.html#a43fb2ac849792070c6ad47b5b3c75087" title="Draw what is late, blink, scroll and follow the mouse. Called by the timer interrupt." alt="" coords="18,60,141,85"/>
+<area shape="poly" id="edge4_Node000003_Node000020" title=" " alt="" coords="221,75,141,75,141,70,221,70"/>
+<area shape="rect" id="Node000025" href="$fb__console_2mouse_8c.html#a8c6f4c879881d4fbd252c1ebd0a13ad6" title="Before the cells are drawn: erase the arrow if the mouse moved." alt="" coords="385,55,488,80"/>
+<area shape="poly" id="edge6_Node000024_Node000025" title=" " alt="" coords="544,70,488,70,488,65,544,65"/>
+<area shape="poly" id="edge7_Node000025_Node000003" title=" " alt="" coords="372,72,300,74,300,69,372,67"/>
+<area shape="rect" id="Node000027" href="$cell_8c.html#a158607966570d6c2804a52b2c7881002" title="Draw a cell. Blink and reverse are for the caller." alt="" coords="395,104,479,129"/>
+<area shape="poly" id="edge9_Node000026_Node000027" title=" " alt="" coords="537,119,479,119,479,114,537,114"/>
+<area shape="poly" id="edge10_Node000027_Node000003" title=" " alt="" coords="381,105,299,83,300,78,382,100"/>
+<area shape="poly" id="edge12_Node000028_Node000027" title=" " alt="" coords="551,152,478,131,479,126,552,147"/>
+<area shape="rect" id="Node000030" href="$render_8c.html#ac707fe48c2b7c2a32b470c8ad4351f3d" title="Clear the pixels, and draw everything at the next render." alt="" coords="381,196,492,221"/>
+<area shape="poly" id="edge14_Node000029_Node000030" title=" " alt="" coords="526,215,492,213,492,208,526,209"/>
+<area shape="poly" id="edge15_Node000030_Node000004" title=" " alt="" coords="368,195,333,187,138,144,140,139,334,182,369,190"/>
+<area shape="rect" id="Node000031" href="$api_8c.html#aded4c255c4f1f8e44ae3f666ca54aae8" title="Print UTF&#45;8 text with ANSI escape sequences. Not for interrupts. The timer draws it,..." alt="" coords="201,196,333,221"/>
+<area shape="poly" id="edge16_Node000030_Node000031" title=" " alt="" coords="368,211,334,211,334,206,368,206"/>
 </map>

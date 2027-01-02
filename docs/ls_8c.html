@@ -82,10 +82,12 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>List directory contents with columnar layout and Catppuccin colors.  
+<p>List a directory, in columns.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;dirent.h&gt;</code><br />
+<code>#include &lt;<a class="el" href="errno_8h_source.html">errno.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="grendizer_8h_source.html">grendizer.h</a>&gt;</code><br />
+<code>#include &lt;stdbool.h&gt;</code><br />
 <code>#include &lt;stdio.h&gt;</code><br />
 <code>#include &lt;stdlib.h&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
@@ -105,98 +107,38 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:ad30c77daca10f0c2b941969c01beedee" id="r_ad30c77daca10f0c2b941969c01beedee"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#ad30c77daca10f0c2b941969c01beedee">MAX_ENTRIES</a>&#160;&#160;&#160;1024</td></tr>
-<tr class="separator:ad30c77daca10f0c2b941969c01beedee"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aae9bd1e97274ee1275362cdcb2dd33f6" id="r_aae9bd1e97274ee1275362cdcb2dd33f6"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#aae9bd1e97274ee1275362cdcb2dd33f6">NAME_MAX_LEN</a>&#160;&#160;&#160;256</td></tr>
-<tr class="separator:aae9bd1e97274ee1275362cdcb2dd33f6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6d92e40298af92514ab70e048bce6348" id="r_a6d92e40298af92514ab70e048bce6348"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a6d92e40298af92514ab70e048bce6348">COL_GAP</a>&#160;&#160;&#160;2</td></tr>
+<tr class="memitem:a6d92e40298af92514ab70e048bce6348" id="r_a6d92e40298af92514ab70e048bce6348"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a6d92e40298af92514ab70e048bce6348">COL_GAP</a>&#160;&#160;&#160;2</td></tr>
 <tr class="separator:a6d92e40298af92514ab70e048bce6348"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7e5964c8b349344b28257b1de00eb2d9" id="r_a7e5964c8b349344b28257b1de00eb2d9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a7e5964c8b349344b28257b1de00eb2d9">CLR_DIR</a>&#160;&#160;&#160;<a class="el" href="theme_8h.html#a4ca69328317bd95b099d1b63d1126560">THEME_ANSI_PRIMARY_B</a></td></tr>
-<tr class="separator:a7e5964c8b349344b28257b1de00eb2d9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad9d4d4222c6f522eb043035e7642aba4" id="r_ad9d4d4222c6f522eb043035e7642aba4"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#ad9d4d4222c6f522eb043035e7642aba4">CLR_FILE</a>&#160;&#160;&#160;<a class="el" href="theme_8h.html#acf288b514a59dadf58b6fca83eeaf763">THEME_ANSI_TEXT</a></td></tr>
-<tr class="separator:ad9d4d4222c6f522eb043035e7642aba4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2492279537382c80dba63b767fbc5451" id="r_a2492279537382c80dba63b767fbc5451"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a2492279537382c80dba63b767fbc5451">CLR_EXEC</a>&#160;&#160;&#160;<a class="el" href="theme_8h.html#aa6d898f0da9629226a932474dcc16b31">THEME_ANSI_SUCCESS_B</a></td></tr>
-<tr class="separator:a2492279537382c80dba63b767fbc5451"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a20b25aee9a76251ec4e2edbfabed51d0" id="r_a20b25aee9a76251ec4e2edbfabed51d0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a20b25aee9a76251ec4e2edbfabed51d0">CLR_RESET</a>&#160;&#160;&#160;<a class="el" href="theme_8h.html#a1b328fba22ff83c4dcdf6fabbbf904c4">THEME_ANSI_RESET</a></td></tr>
-<tr class="separator:a20b25aee9a76251ec4e2edbfabed51d0"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a8b4a60d685081d29b3b61256241acaf5" id="r_a8b4a60d685081d29b3b61256241acaf5"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a8b4a60d685081d29b3b61256241acaf5">cmp_entry</a> (const void *a, const void *b)</td></tr>
-<tr class="separator:a8b4a60d685081d29b3b61256241acaf5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a41063036dcbf9820b7c2fd5a7cf2bf3b" id="r_a41063036dcbf9820b7c2fd5a7cf2bf3b"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a41063036dcbf9820b7c2fd5a7cf2bf3b">term_cols</a> (void)</td></tr>
-<tr class="separator:a41063036dcbf9820b7c2fd5a7cf2bf3b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afa7f1f48b7333fc91fc8796d6a1fd7d7" id="r_afa7f1f48b7333fc91fc8796d6a1fd7d7"><td class="memItemLeft" align="right" valign="top">static size_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#afa7f1f48b7333fc91fc8796d6a1fd7d7">buf_add</a> (char **buf, size_t *cap, size_t pos, const char *s)</td></tr>
-<tr class="separator:afa7f1f48b7333fc91fc8796d6a1fd7d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0ddf1224851353fc92bfbff6f499fa97" id="r_a0ddf1224851353fc92bfbff6f499fa97"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a0ddf1224851353fc92bfbff6f499fa97">main</a> (int argc, char *argv[])</td></tr>
+<tr class="memitem:a5ca4cf7d126d1b70e95de936dbf5079d" id="r_a5ca4cf7d126d1b70e95de936dbf5079d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a5ca4cf7d126d1b70e95de936dbf5079d">compare</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">a</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">b</a>)</td></tr>
+<tr class="separator:a5ca4cf7d126d1b70e95de936dbf5079d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a79ea3c650bfc9d48dcbaf61bfd505d48" id="r_a79ea3c650bfc9d48dcbaf61bfd505d48"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a79ea3c650bfc9d48dcbaf61bfd505d48">allocate</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">old</a>, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a> size)</td></tr>
+<tr class="separator:a79ea3c650bfc9d48dcbaf61bfd505d48"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5be3604c2885702ccabdf8df017cf4d4" id="r_a5be3604c2885702ccabdf8df017cf4d4"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a5be3604c2885702ccabdf8df017cf4d4">add</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *name, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> is_dir)</td></tr>
+<tr class="separator:a5be3604c2885702ccabdf8df017cf4d4"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a6594dc7bd208e4c4219ebecee0bd3357" id="r_a6594dc7bd208e4c4219ebecee0bd3357"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a6594dc7bd208e4c4219ebecee0bd3357">terminal_width</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="separator:a6594dc7bd208e4c4219ebecee0bd3357"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a3f83bb7effa60b3ab4294be70c05dab8" id="r_a3f83bb7effa60b3ab4294be70c05dab8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a3f83bb7effa60b3ab4294be70c05dab8">print</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> <a class="el" href="user_2sdk_2vega_2exec_8c.html#a40760fd0f3d1b1bc1204ac380a630af4">terminal</a>)</td></tr>
+<tr class="separator:a3f83bb7effa60b3ab4294be70c05dab8"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0ddf1224851353fc92bfbff6f499fa97" id="r_a0ddf1224851353fc92bfbff6f499fa97"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a0ddf1224851353fc92bfbff6f499fa97">main</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> argc, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *argv[])</td></tr>
 <tr class="separator:a0ddf1224851353fc92bfbff6f499fa97"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:a2215c4aaaa68d6ac800d25ad4f732801" id="r_a2215c4aaaa68d6ac800d25ad4f732801"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="structentry__t.html">entry_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a2215c4aaaa68d6ac800d25ad4f732801">s_entries</a> [<a class="el" href="ls_8c.html#ad30c77daca10f0c2b941969c01beedee">MAX_ENTRIES</a>]</td></tr>
-<tr class="separator:a2215c4aaaa68d6ac800d25ad4f732801"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aee0a45e5329caef59b617145b09fc3fa" id="r_aee0a45e5329caef59b617145b09fc3fa"><td class="memItemLeft" align="right" valign="top">static int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#aee0a45e5329caef59b617145b09fc3fa">s_n</a></td></tr>
-<tr class="separator:aee0a45e5329caef59b617145b09fc3fa"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a016601791703ccc82a2448497fcc90f2" id="r_a016601791703ccc82a2448497fcc90f2"><td class="memItemLeft" >struct {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acee03f85626faaa3899edc0126885b0a" id="r_acee03f85626faaa3899edc0126885b0a"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="structentry__t.html">entry_t</a> *&#160;&#160;&#160;<a class="el" href="ls_8c.html#a2c36f6700e5a6167009af382fc78e85a">items</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:acee03f85626faaa3899edc0126885b0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a75f7b19de7abdfcb1f364e5ea28c9d68" id="r_a75f7b19de7abdfcb1f364e5ea28c9d68"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;&#160;&#160;<a class="el" href="ls_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a75f7b19de7abdfcb1f364e5ea28c9d68"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a016601791703ccc82a2448497fcc90f2" id="r_a016601791703ccc82a2448497fcc90f2"><td class="memItemLeft" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="ls_8c.html#a016601791703ccc82a2448497fcc90f2">list</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a016601791703ccc82a2448497fcc90f2"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>List directory contents with columnar layout and Catppuccin colors. </p>
+<div class="textblock"><p>List a directory, in columns. </p>
 </div><h2 class="groupheader">Macro Definition Documentation</h2>
-<a id="a7e5964c8b349344b28257b1de00eb2d9" name="a7e5964c8b349344b28257b1de00eb2d9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7e5964c8b349344b28257b1de00eb2d9">&#9670;&#160;</a></span>CLR_DIR</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define CLR_DIR&#160;&#160;&#160;<a class="el" href="theme_8h.html#a4ca69328317bd95b099d1b63d1126560">THEME_ANSI_PRIMARY_B</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a2492279537382c80dba63b767fbc5451" name="a2492279537382c80dba63b767fbc5451"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2492279537382c80dba63b767fbc5451">&#9670;&#160;</a></span>CLR_EXEC</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define CLR_EXEC&#160;&#160;&#160;<a class="el" href="theme_8h.html#aa6d898f0da9629226a932474dcc16b31">THEME_ANSI_SUCCESS_B</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ad9d4d4222c6f522eb043035e7642aba4" name="ad9d4d4222c6f522eb043035e7642aba4"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad9d4d4222c6f522eb043035e7642aba4">&#9670;&#160;</a></span>CLR_FILE</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define CLR_FILE&#160;&#160;&#160;<a class="el" href="theme_8h.html#acf288b514a59dadf58b6fca83eeaf763">THEME_ANSI_TEXT</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a20b25aee9a76251ec4e2edbfabed51d0" name="a20b25aee9a76251ec4e2edbfabed51d0"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a20b25aee9a76251ec4e2edbfabed51d0">&#9670;&#160;</a></span>CLR_RESET</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define CLR_RESET&#160;&#160;&#160;<a class="el" href="theme_8h.html#a1b328fba22ff83c4dcdf6fabbbf904c4">THEME_ANSI_RESET</a></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a6d92e40298af92514ab70e048bce6348" name="a6d92e40298af92514ab70e048bce6348"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a6d92e40298af92514ab70e048bce6348">&#9670;&#160;</a></span>COL_GAP</h2>
 
@@ -204,35 +146,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define COL_GAP&#160;&#160;&#160;2</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="ad30c77daca10f0c2b941969c01beedee" name="ad30c77daca10f0c2b941969c01beedee"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ad30c77daca10f0c2b941969c01beedee">&#9670;&#160;</a></span>MAX_ENTRIES</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define MAX_ENTRIES&#160;&#160;&#160;1024</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aae9bd1e97274ee1275362cdcb2dd33f6" name="aae9bd1e97274ee1275362cdcb2dd33f6"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aae9bd1e97274ee1275362cdcb2dd33f6">&#9670;&#160;</a></span>NAME_MAX_LEN</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define NAME_MAX_LEN&#160;&#160;&#160;256</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> COL_GAP&#160;&#160;&#160;2</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -240,8 +154,8 @@ Variables</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="afa7f1f48b7333fc91fc8796d6a1fd7d7" name="afa7f1f48b7333fc91fc8796d6a1fd7d7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afa7f1f48b7333fc91fc8796d6a1fd7d7">&#9670;&#160;</a></span>buf_add()</h2>
+<a id="a5be3604c2885702ccabdf8df017cf4d4" name="a5be3604c2885702ccabdf8df017cf4d4"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5be3604c2885702ccabdf8df017cf4d4">&#9670;&#160;</a></span>add()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -250,28 +164,16 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static size_t buf_add </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> add </td>
           <td>(</td>
-          <td class="paramtype">char **&#160;</td>
-          <td class="paramname"><em>buf</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>name</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">size_t *&#160;</td>
-          <td class="paramname"><em>cap</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>pos</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>s</em>&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td>
+          <td class="paramname"><em>is_dir</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -288,18 +190,18 @@ Variables</h2></td></tr>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="ls_8c_afa7f1f48b7333fc91fc8796d6a1fd7d7_cgraph.svg" width="347" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="ls_8c_a5be3604c2885702ccabdf8df017cf4d4_cgraph.svg" width="180" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="ls_8c_afa7f1f48b7333fc91fc8796d6a1fd7d7_icgraph.svg" width="188" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="ls_8c_a5be3604c2885702ccabdf8df017cf4d4_icgraph.svg" width="160" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="a8b4a60d685081d29b3b61256241acaf5" name="a8b4a60d685081d29b3b61256241acaf5"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a8b4a60d685081d29b3b61256241acaf5">&#9670;&#160;</a></span>cmp_entry()</h2>
+<a id="a79ea3c650bfc9d48dcbaf61bfd505d48" name="a79ea3c650bfc9d48dcbaf61bfd505d48"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a79ea3c650bfc9d48dcbaf61bfd505d48">&#9670;&#160;</a></span>allocate()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -308,15 +210,56 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int cmp_entry </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> * allocate </td>
           <td>(</td>
-          <td class="paramtype">const void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
+          <td class="paramname"><em>old</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">size_t</a>&#160;</td>
+          <td class="paramname"><em>size</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="ls_8c_a79ea3c650bfc9d48dcbaf61bfd505d48_icgraph.svg" width="283" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a5ca4cf7d126d1b70e95de936dbf5079d" name="a5ca4cf7d126d1b70e95de936dbf5079d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5ca4cf7d126d1b70e95de936dbf5079d">&#9670;&#160;</a></span>compare()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> compare </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>a</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>b</em>&#160;</td>
         </tr>
         <tr>
@@ -334,7 +277,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="ls_8c_a8b4a60d685081d29b3b61256241acaf5_icgraph.svg" width="204" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="ls_8c_a5ca4cf7d126d1b70e95de936dbf5079d_icgraph.svg" width="192" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -346,15 +289,15 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">int main </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> main </td>
           <td>(</td>
-          <td class="paramtype">int&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
           <td class="paramname"><em>argc</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>argv</em>[]&#160;</td>
         </tr>
         <tr>
@@ -372,8 +315,8 @@ Here is the call graph for this function:</div>
 
 </div>
 </div>
-<a id="a41063036dcbf9820b7c2fd5a7cf2bf3b" name="a41063036dcbf9820b7c2fd5a7cf2bf3b"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a41063036dcbf9820b7c2fd5a7cf2bf3b">&#9670;&#160;</a></span>term_cols()</h2>
+<a id="a3f83bb7effa60b3ab4294be70c05dab8" name="a3f83bb7effa60b3ab4294be70c05dab8"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a3f83bb7effa60b3ab4294be70c05dab8">&#9670;&#160;</a></span>print()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -382,9 +325,40 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static int term_cols </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> print </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a>&#160;</td>
+          <td class="paramname"><em>terminal</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+  </td>
+  <td class="mlabels-right">
+<span class="mlabels"><span class="mlabel">static</span></span>  </td>
+  </tr>
+</table>
+</div><div class="memdoc">
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="ls_8c_a3f83bb7effa60b3ab4294be70c05dab8_icgraph.svg" width="624" height="132"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a6594dc7bd208e4c4219ebecee0bd3357" name="a6594dc7bd208e4c4219ebecee0bd3357"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a6594dc7bd208e4c4219ebecee0bd3357">&#9670;&#160;</a></span>terminal_width()</h2>
+
+<div class="memitem">
+<div class="memproto">
+<table class="mlabels">
+  <tr>
+  <td class="mlabels-left">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> terminal_width </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -398,52 +372,50 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="ls_8c_a41063036dcbf9820b7c2fd5a7cf2bf3b_icgraph.svg" width="200" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="ls_8c_a6594dc7bd208e4c4219ebecee0bd3357_icgraph.svg" width="234" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
 <h2 class="groupheader">Variable Documentation</h2>
-<a id="a2215c4aaaa68d6ac800d25ad4f732801" name="a2215c4aaaa68d6ac800d25ad4f732801"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2215c4aaaa68d6ac800d25ad4f732801">&#9670;&#160;</a></span>s_entries</h2>
+<a id="ad43c3812e6d13e0518d9f8b8f463ffcf" name="ad43c3812e6d13e0518d9f8b8f463ffcf"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ad43c3812e6d13e0518d9f8b8f463ffcf">&#9670;&#160;</a></span>count</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="structentry__t.html">entry_t</a> s_entries[<a class="el" href="ls_8c.html#ad30c77daca10f0c2b941969c01beedee">MAX_ENTRIES</a>]</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">int</a> count</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
 </div><div class="memdoc">
 
 </div>
 </div>
-<a id="aee0a45e5329caef59b617145b09fc3fa" name="aee0a45e5329caef59b617145b09fc3fa"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aee0a45e5329caef59b617145b09fc3fa">&#9670;&#160;</a></span>s_n</h2>
+<a id="a2c36f6700e5a6167009af382fc78e85a" name="a2c36f6700e5a6167009af382fc78e85a"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2c36f6700e5a6167009af382fc78e85a">&#9670;&#160;</a></span>items</h2>
 
 <div class="memitem">
 <div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">int s_n</td>
+          <td class="memname"><a class="el" href="structentry__t.html">entry_t</a>* items</td>
         </tr>
       </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a016601791703ccc82a2448497fcc90f2" name="a016601791703ccc82a2448497fcc90f2"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a016601791703ccc82a2448497fcc90f2">&#9670;&#160;</a></span>[struct]</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">struct  { ... }  list</td>
+        </tr>
+      </table>
 </div><div class="memdoc">
 
 </div>

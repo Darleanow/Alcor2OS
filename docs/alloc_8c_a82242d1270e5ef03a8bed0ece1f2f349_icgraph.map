@@ -1,0 +1,20 @@
+<map id="take_bit" name="take_bit">
+<area shape="rect" id="Node000001" title="Take a free bit of a bitmap." alt="" coords="571,104,645,129"/>
+<area shape="rect" id="Node000002" href="$alloc_8c.html#ad132e225f76cc34a8971d2fcd30e55b8" title="Allocate one block on vol, biased toward preferred_group." alt="" coords="427,79,522,104"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="557,110,522,103,523,98,558,105"/>
+<area shape="rect" id="Node000021" href="$alloc_8c.html#ad5ce0f6a48bd8f159250205d87f776fe" title="Allocate one inode on vol, biased toward preferred_group." alt="" coords="427,129,523,155"/>
+<area shape="poly" id="edge7_Node000001_Node000021" title=" " alt="" coords="558,129,523,136,522,130,557,124"/>
+<area shape="rect" id="Node000003" href="$blockmap_8c.html#a4888ff3d79af7bc66c91c7f9d349c3c0" title="Allocate a fresh block, zero it, and bill the inode for it." alt="" coords="219,29,366,55"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="414,78,340,57,341,52,415,73"/>
+<area shape="rect" id="Node000020" href="$dir_8c.html#ae8b1d460d057e6b7e793044f392a1274" title="Allocate the first data block, seed it with ./.., persist it, and wire it into inode." alt="" coords="207,79,379,104"/>
+<area shape="poly" id="edge5_Node000002_Node000020" title=" " alt="" coords="414,94,379,94,379,89,414,89"/>
+<area shape="rect" id="Node000004" href="$blockmap_8c.html#a871be77d1ce03e491179610dd24933b6" title="Resolve slot slot_idx of indirect_block; allocate it if hole." alt="" coords="5,5,159,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="205,35,159,29,159,24,206,29"/>
+<area shape="rect" id="Node000019" href="$blockmap_8c.html#a2d96b97f05d3673cdd0ec0d5683fb866" title="Resolve top&#45;level inode slot slot_idx; allocate it if hole." alt="" coords="12,55,152,80"/>
+<area shape="poly" id="edge4_Node000003_Node000019" title=" " alt="" coords="206,55,153,62,152,56,205,50"/>
+<area shape="rect" id="Node000012" href="$dir_8c.html#a28d0deef2247c3e0c95faa3a132818cb" title="Create a new directory." alt="" coords="34,104,130,129"/>
+<area shape="poly" id="edge6_Node000020_Node000012" title=" " alt="" coords="193,106,131,114,130,108,192,101"/>
+<area shape="poly" id="edge9_Node000021_Node000012" title=" " alt="" coords="413,141,130,122,131,117,413,135"/>
+<area shape="rect" id="Node000008" href="$file_8c.html#a93dba0625842f0a18359cd5290d49b2b" title="Create an empty file." alt="" coords="243,180,342,205"/>
+<area shape="poly" id="edge8_Node000021_Node000008" title=" " alt="" coords="416,161,340,182,339,177,414,156"/>
+</map>

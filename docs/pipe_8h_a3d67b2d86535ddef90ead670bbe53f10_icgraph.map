@@ -1,0 +1,9 @@
+<map id="pipe_write_obj" name="pipe_write_obj">
+<area shape="rect" id="Node000001" title="Write up to count bytes to the pipe&#39;s write end." alt="" coords="408,5,525,31"/>
+<area shape="rect" id="Node000002" href="$vfs_8c.html#a802e2397ea43dd94acf2feae98d44cba" title="Write count bytes from buf to fd." alt="" coords="277,5,360,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="394,21,360,21,360,15,394,15"/>
+<area shape="rect" id="Node000003" href="$sys__io_8c.html#a6c066ed23573cca047ccb7a21372fe56" title="Write count bytes from buf to fd." alt="" coords="145,5,229,31"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="264,21,230,21,230,15,264,15"/>
+<area shape="rect" id="Node000004" href="$sys__io_8c.html#aca4ecdb5d73e9365e2e6d5e8d06c542a" title="Gathered&#45;write across iovcnt iovecs into fd." alt="" coords="5,5,97,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="132,21,98,21,98,15,132,15"/>
+</map>

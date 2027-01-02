@@ -1,11 +1,42 @@
 <map id="memset" name="memset">
-<area shape="rect" id="Node000001" title=" " alt="" coords="453,31,529,56"/>
-<area shape="rect" id="Node000002" href="$ls_8c.html#a0ddf1224851353fc92bfbff6f499fa97" title=" " alt="" coords="325,5,380,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="439,37,380,25,381,20,440,31"/>
-<area shape="rect" id="Node000003" href="$complete_8c.html#a95e6a6a7a934dd84cddf2a15ac83b1c8" title="Compute completions for prefix." alt="" coords="300,55,405,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="440,55,406,61,405,56,440,50"/>
-<area shape="rect" id="Node000004" href="$edit_8c.html#aef85398be164e56341e0058981c07026" title="Handle a Tab keypress: complete or list candidates." alt="" coords="157,55,252,80"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="286,70,252,70,252,65,286,65"/>
-<area shape="rect" id="Node000005" href="$edit_8c.html#afeaf7d18f14c15bf8b69712bc666e9f8" title="Read one logical input line, with history navigation, tab completion, and UTF&#45;8&#45;aware cursor movement..." alt="" coords="5,55,109,80"/>
-<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="144,70,109,70,109,65,144,65"/>
+<area shape="rect" id="Node000001" title=" " alt="" coords="496,400,572,425"/>
+<area shape="rect" id="Node000002" href="$mem_8c.html#a48fd89853e114e06bf2e4a0accd2462d" title="Allocate and fill with zeros." alt="" coords="350,351,441,376"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="484,398,431,379,433,374,486,393"/>
+<area shape="rect" id="Node000044" href="$complete_8c.html#a95e6a6a7a934dd84cddf2a15ac83b1c8" title="Compute completions for prefix." alt="" coords="343,424,448,449"/>
+<area shape="poly" id="edge20_Node000001_Node000044" title=" " alt="" coords="483,424,449,430,448,425,482,419"/>
+<area shape="rect" id="Node000003" href="$ast_8c.html#adc35e30625072a4cd238ef21110f80c3" title="Node with everything else at zero." alt="" coords="201,227,277,252"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="366,344,255,254,258,250,369,340"/>
+<area shape="rect" id="Node000011" href="$parse_8c.html#a4635a0b7fe6597cdef98e734e98631c0" title=" " alt="" coords="31,5,110,31"/>
+<area shape="poly" id="edge13_Node000002_Node000011" title=" " alt="" coords="379,340,344,280,290,200,219,116,178,78,135,44,109,31,112,27,137,40,182,74,223,112,294,197,348,277,383,337"/>
+<area shape="rect" id="Node000030" href="$user_2sdk_2vega_2exec_8c.html#aa0e601be25268fd4890f5b98fb992fdb" title=" " alt="" coords="184,325,295,351"/>
+<area shape="poly" id="edge12_Node000002_Node000030" title=" " alt="" coords="336,356,294,350,295,344,337,351"/>
+<area shape="rect" id="Node000042" href="$parse_8c.html#a31afbd9ac526a95430c86bf669d328c5" title=" " alt="" coords="192,375,287,400"/>
+<area shape="poly" id="edge14_Node000002_Node000042" title=" " alt="" coords="337,375,287,383,287,377,336,370"/>
+<area shape="rect" id="Node000043" href="$expand_8c.html#a8d600c1ad95fcb65708123c14c09769b" title="Set a variable, for the scripts that run next." alt="" coords="188,424,291,449"/>
+<area shape="poly" id="edge16_Node000002_Node000043" title=" " alt="" coords="357,384,296,414,269,426,267,421,294,409,355,379"/>
+<area shape="rect" id="Node000004" href="$parse_8c.html#a330decd754d0a49b66f6807ec30fcd0b" title=" " alt="" coords="47,55,94,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="224,215,189,154,164,122,134,93,114,82,94,75,95,70,117,77,138,89,168,118,194,151,229,213"/>
+<area shape="rect" id="Node000040" href="$parse_8c.html#a775193f6336032670b352a20e85d285e" title=" " alt="" coords="5,375,136,400"/>
+<area shape="poly" id="edge4_Node000003_Node000040" title=" " alt="" coords="223,265,179,321,138,364,114,377,112,372,134,360,175,317,219,261"/>
+<area shape="poly" id="edge5_Node000003_Node000011" title=" " alt="" coords="224,215,175,115,150,68,134,44,109,29,111,25,138,40,155,66,180,112,228,212"/>
+<area shape="rect" id="Node000012" href="$parse_8c.html#abbb9015753d5edd74637797ef6aa31f6" title=" " alt="" coords="29,104,112,129"/>
+<area shape="poly" id="edge6_Node000003_Node000012" title=" " alt="" coords="217,217,181,180,135,143,111,131,113,126,137,138,184,176,221,214"/>
+<area shape="rect" id="Node000006" href="$parse_8c.html#a93abb93871d02074f4a2845c38757a14" title=" " alt="" coords="33,177,108,203"/>
+<area shape="poly" id="edge7_Node000003_Node000006" title=" " alt="" coords="187,227,107,203,109,198,189,222"/>
+<area shape="rect" id="Node000041" href="$parse_8c.html#a2ab9483165c41eda4318644c81e83c4f" title=" " alt="" coords="29,227,112,252"/>
+<area shape="poly" id="edge9_Node000003_Node000041" title=" " alt="" coords="188,242,112,242,112,237,188,237"/>
+<area shape="rect" id="Node000008" href="$parse_8c.html#a19abe304b05eca20ec5933e2c198b562" title=" " alt="" coords="12,276,129,301"/>
+<area shape="poly" id="edge10_Node000003_Node000008" title=" " alt="" coords="189,257,116,278,114,273,187,252"/>
+<area shape="rect" id="Node000013" href="$parse_8c.html#ac5f6335ca813620bc7b8f8b10a75f0ce" title=" " alt="" coords="21,325,121,351"/>
+<area shape="poly" id="edge11_Node000003_Node000013" title=" " alt="" coords="214,263,178,289,137,315,110,328,107,323,135,310,175,285,211,258"/>
+<area shape="poly" id="edge8_Node000006_Node000006" title=" " alt="" coords="100,167,91,159,71,156,53,158,44,163,42,168,47,176,43,179,37,169,40,159,51,153,71,151,94,154,104,163"/>
+<area shape="poly" id="edge15_Node000042_Node000040" title=" " alt="" coords="178,390,137,390,137,385,178,385"/>
+<area shape="rect" id="Node000028" href="$user_2sdk_2vega_2exec_8c.html#a67e8c0a229987eaec78de9e3d87b24de" title=" " alt="" coords="18,424,123,449"/>
+<area shape="poly" id="edge17_Node000043_Node000028" title=" " alt="" coords="174,439,124,439,124,434,174,434"/>
+<area shape="rect" id="Node000029" href="$user_2sdk_2vega_2exec_8c.html#af33e5bb4029b694d060b4530e59a4f9a" title=" " alt="" coords="32,473,109,499"/>
+<area shape="poly" id="edge18_Node000043_Node000029" title=" " alt="" coords="183,456,110,477,109,472,182,451"/>
+<area shape="rect" id="Node000035" href="$user_2sdk_2vega_2exec_8c.html#a0f3a65cbd9d9ad792857cdeba58f7d4b" title=" " alt="" coords="33,523,109,548"/>
+<area shape="poly" id="edge19_Node000043_Node000035" title=" " alt="" coords="193,458,186,463,171,476,162,488,153,501,137,514,110,527,108,522,135,509,149,497,158,485,167,472,182,459,190,453"/>
+<area shape="rect" id="Node000045" href="$edit_8c.html#a52d9611d7545b151b121ce1fd8aaf83c" title=" " alt="" coords="198,473,281,499"/>
+<area shape="poly" id="edge21_Node000044_Node000045" title=" " alt="" coords="343,456,281,476,280,471,341,451"/>
 </map>

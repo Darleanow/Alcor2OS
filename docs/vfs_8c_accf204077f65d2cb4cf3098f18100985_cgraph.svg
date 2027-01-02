@@ -21,7 +21,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Register a filesystem driver in the type registry.">
+<g id="a_Node000001"><a xlink:title="Register a filesystem driver.">
 <polygon fill="#999999" stroke="#666666" points="89,-19 0,-19 0,0 89,0 89,-19"/>
 <text text-anchor="middle" x="44.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">vfs_register_fs</text>
 </a>
@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="kstdlib_8c.html#a13f97656a8217c7abb73091bfb616684" target="_top" xlink:title="Check if two strings are equal.">
+<g id="a_Node000002"><a xlink:href="kstdlib_8c.html#a13f97656a8217c7abb73091bfb616684" target="_top" xlink:title="Check if strings are equal.">
 <polygon fill="white" stroke="#666666" points="172,-19 125,-19 125,0 172,0 172,-19"/>
 <text text-anchor="middle" x="148.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">kstreq</text>
 </a>
@@ -48,7 +48,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="kstdlib_8c.html#ac76d947802db6f4391f575d987f48b06" target="_top" xlink:title="Compare two strings lexicographically.">
+<g id="a_Node000003"><a xlink:href="kstdlib_8c.html#ac76d947802db6f4391f575d987f48b06" target="_top" xlink:title="Compare two strings.">
 <polygon fill="white" stroke="#666666" points="264,-19 208,-19 208,0 264,0 264,-19"/>
 <text text-anchor="middle" x="236" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">kstrcmp</text>
 </a>

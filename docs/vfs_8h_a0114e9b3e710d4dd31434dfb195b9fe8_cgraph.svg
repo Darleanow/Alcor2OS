@@ -48,7 +48,7 @@
 <!-- Node5 -->
 <g id="Node000005" class="node">
 <title>Node5</title>
-<g id="a_Node000005"><a xlink:href="kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" target="_top" xlink:title="Get the length of a null&#45;terminated string.">
+<g id="a_Node000005"><a xlink:href="kstdlib_8c.html#a31caf3300c489531baba99bcea216c59" target="_top" xlink:title="Get string length.">
 <polygon fill="white" stroke="#666666" points="170.5,-56 120.5,-56 120.5,-37 170.5,-37 170.5,-56"/>
 <text text-anchor="middle" x="145.5" y="-44" font-family="Helvetica,sans-Serif" font-size="10.00">kstrlen</text>
 </a>
@@ -66,7 +66,7 @@
 <!-- Node6 -->
 <g id="Node000006" class="node">
 <title>Node6</title>
-<g id="a_Node000006"><a xlink:href="kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" target="_top" xlink:title="Copy a string with a size limit.">
+<g id="a_Node000006"><a xlink:href="kstdlib_8c.html#a17077b431dac6188d17946bde91629f6" target="_top" xlink:title="Copy string with maximum length.">
 <polygon fill="white" stroke="#666666" points="175,-19 116,-19 116,0 175,0 175,-19"/>
 <text text-anchor="middle" x="145.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">kstrncpy</text>
 </a>
@@ -84,7 +84,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" target="_top" xlink:title="Get the currently running process.">
+<g id="a_Node000003"><a xlink:href="proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" target="_top" xlink:title="Get the current running process.">
 <polygon fill="white" stroke="#666666" points="288,-111 211,-111 211,-92 288,-92 288,-111"/>
 <text text-anchor="middle" x="249.5" y="-99" font-family="Helvetica,sans-Serif" font-size="10.00">proc_current</text>
 </a>

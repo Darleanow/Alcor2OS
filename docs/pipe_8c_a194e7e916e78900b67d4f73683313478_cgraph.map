@@ -1,0 +1,8 @@
+<map id="pipe_changed" name="pipe_changed">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,31,117,56"/>
+<area shape="rect" id="Node000002" href="$sched_8c.html#af8f3f5035ec10e028284cbb3207f3dd1" title="Tell the waiting processes that a file became ready. Safe from IRQ." alt="" coords="165,5,279,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="117,32,151,26,152,32,118,37"/>
+<area shape="rect" id="Node000003" href="$sched_8c.html#a26d1a4bc7237cf451b99db084047f695" title="Wake every process that sleeps on channel. Safe from IRQ." alt="" coords="327,31,433,56"/>
+<area shape="poly" id="edge3_Node000001_Node000003" title=" " alt="" coords="117,41,313,41,313,46,117,46"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="279,24,314,30,313,35,279,30"/>
+</map>

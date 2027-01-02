@@ -93,8 +93,6 @@ Public Attributes</h2></td></tr>
 <tr class="separator:ad037addbbeba4ba5fda82d9f6328d80d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a319a04da5131a040ab1f5a718096cc67" id="r_a319a04da5131a040ab1f5a718096cc67"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structk__termios__t.html#a319a04da5131a040ab1f5a718096cc67">c_line</a></td></tr>
 <tr class="separator:a319a04da5131a040ab1f5a718096cc67"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3f30b9899c48462b8110269180abce7d" id="r_a3f30b9899c48462b8110269180abce7d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structk__termios__t.html#a3f30b9899c48462b8110269180abce7d">pad</a> [3]</td></tr>
-<tr class="separator:a3f30b9899c48462b8110269180abce7d"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:acce19e56fdb1dabfe694a366feae28cc" id="r_acce19e56fdb1dabfe694a366feae28cc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structk__termios__t.html#acce19e56fdb1dabfe694a366feae28cc">c_cc</a> [<a class="el" href="ktermios_8h.html#ac5947aaaaa7b7b2a80fb13921921ee04">KTERM_MUSL_NCCS</a>]</td></tr>
 <tr class="separator:acce19e56fdb1dabfe694a366feae28cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a035e25b1226aeb4227a44e94120b244c" id="r_a035e25b1226aeb4227a44e94120b244c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="structk__termios__t.html#a035e25b1226aeb4227a44e94120b244c">__c_ispeed</a></td></tr>
@@ -104,7 +102,7 @@ Public Attributes</h2></td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Kernel mirror of musl's <code>struct</code> <code>termios</code>. </p>
-<p>Layout/size are frozen by the syscall ABI (TCGETS/TCSETS copy 60 bytes verbatim). Adding fields means breaking userspace; instead, store kernel- private TTY state next to the per-proc termios in <code>proc_t</code>. </p>
+<p>Layout is frozen by the syscall ABI (TCGETS/TCSETS copy the first <a class="el" href="ktermios_8h.html#a7554dbba6a38d65935f2fb6105d4824e">KTERM_WIRE_SZ</a> bytes verbatim). </p>
 </div><h2 class="groupheader">Member Data Documentation</h2>
 <a id="a035e25b1226aeb4227a44e94120b244c" name="a035e25b1226aeb4227a44e94120b244c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a035e25b1226aeb4227a44e94120b244c">&#9670;&#160;</a></span>__c_ispeed</h2>
@@ -212,20 +210,6 @@ Public Attributes</h2></td></tr>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> k_termios_t::c_oflag</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="a3f30b9899c48462b8110269180abce7d" name="a3f30b9899c48462b8110269180abce7d"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3f30b9899c48462b8110269180abce7d">&#9670;&#160;</a></span>pad</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> k_termios_t::pad[3]</td>
         </tr>
       </table>
 </div><div class="memdoc">

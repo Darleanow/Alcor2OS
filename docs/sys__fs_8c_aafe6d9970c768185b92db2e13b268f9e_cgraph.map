@@ -1,0 +1,23 @@
+<map id="sys_fsync" name="sys_fsync">
+<area shape="rect" id="Node000001" title=" " alt="" coords="5,107,92,132"/>
+<area shape="rect" id="Node000002" href="$sys__fs_8c.html#ab7f9db59b284daec8a68f6028558dcbf" title="Write the delayed disk blocks now." alt="" coords="159,81,240,107"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="92,110,144,100,145,106,92,115"/>
+<area shape="rect" id="Node000074" href="$vfs_8c.html#a6bcb1fe4944bfb99bfdb8bf7f325b703" title=" " alt="" coords="140,131,259,156"/>
+<area shape="poly" id="edge8_Node000001_Node000074" title=" " alt="" coords="92,124,127,129,126,134,92,129"/>
+<area shape="rect" id="Node000003" href="$block__cache_8c.html#a9085a92d8fe41384884f4b97b666fd55" title="Write everything to the disk." alt="" coords="307,55,447,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="240,85,293,77,293,83,241,91"/>
+<area shape="rect" id="Node000004" href="$block__cache_8c.html#a39e57a696f98eb357e48c775a9b4ec31" title=" " alt="" coords="645,5,716,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="399,52,442,31,494,14,566,7,632,10,632,15,566,12,495,19,444,36,401,57"/>
+<area shape="rect" id="Node000064" href="$block__cache_8c.html#a609c959725cdad9af9ab870a51260750" title=" " alt="" coords="645,55,716,80"/>
+<area shape="poly" id="edge4_Node000003_Node000064" title=" " alt="" coords="447,65,631,65,631,70,447,70"/>
+<area shape="rect" id="Node000065" href="$block__cache_8c.html#a0634a9148c3504f5871b0d78df2b7a9a" title="Write one run of dirty blocks." alt="" coords="505,29,587,55"/>
+<area shape="poly" id="edge5_Node000003_Node000065" title=" " alt="" coords="446,54,490,48,491,53,447,60"/>
+<area shape="poly" id="edge6_Node000065_Node000004" title=" " alt="" coords="587,32,631,24,632,29,588,37"/>
+<area shape="poly" id="edge7_Node000065_Node000064" title=" " alt="" coords="588,47,632,56,631,61,587,52"/>
+<area shape="rect" id="Node000075" href="$vfs_8c.html#afedf0b113f1d413c09f139d8012346f1" title="Translate a process fd number to its OFT index." alt="" coords="337,131,416,156"/>
+<area shape="poly" id="edge9_Node000074_Node000075" title=" " alt="" coords="259,141,324,141,324,146,259,146"/>
+<area shape="rect" id="Node000059" href="$proc_8c.html#ad849c5156bdc5fb8229a60a9fc0157ac" title="Get the current running process." alt="" coords="495,131,597,156"/>
+<area shape="poly" id="edge10_Node000075_Node000059" title=" " alt="" coords="416,141,481,141,481,146,416,146"/>
+<area shape="rect" id="Node000076" href="$proc_8h.html#ab7bc9c30773a592b17f64407e705532c" title=" " alt="" coords="497,180,595,205"/>
+<area shape="poly" id="edge11_Node000075_Node000076" title=" " alt="" coords="417,152,489,173,488,179,415,157"/>
+</map>

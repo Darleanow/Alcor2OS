@@ -93,6 +93,7 @@ $(function() {
 <code>#include &lt;<a class="el" href="kstdlib_8h_source.html">alcor2/kstdlib.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="vmm_8h_source.html">alcor2/mm/vmm.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="sched_8h_source.html">alcor2/proc/sched.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="user_8h_source.html">alcor2/sys/user.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for mouse.c:</div>
 <div class="dyncontent">
@@ -106,83 +107,78 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:ad027a13ce39a6c6675fd8b71ac90d13c" id="r_ad027a13ce39a6c6675fd8b71ac90d13c"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#ad027a13ce39a6c6675fd8b71ac90d13c">RING_CAP</a>&#160;&#160;&#160;256</td></tr>
+<tr class="memitem:ad027a13ce39a6c6675fd8b71ac90d13c" id="r_ad027a13ce39a6c6675fd8b71ac90d13c"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#ad027a13ce39a6c6675fd8b71ac90d13c">RING_CAP</a>&#160;&#160;&#160;256</td></tr>
 <tr class="separator:ad027a13ce39a6c6675fd8b71ac90d13c"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:afed7e7efe587c54d7af20d4235fc93cf" id="r_afed7e7efe587c54d7af20d4235fc93cf"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#afed7e7efe587c54d7af20d4235fc93cf">ring_count</a> (void)</td></tr>
+<tr class="memitem:afed7e7efe587c54d7af20d4235fc93cf" id="r_afed7e7efe587c54d7af20d4235fc93cf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#afed7e7efe587c54d7af20d4235fc93cf">ring_count</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:afed7e7efe587c54d7af20d4235fc93cf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8f853150215c23b533736d67b98fbb69" id="r_a8f853150215c23b533736d67b98fbb69"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a8f853150215c23b533736d67b98fbb69">ring_empty</a> (void)</td></tr>
+<tr class="memitem:a8f853150215c23b533736d67b98fbb69" id="r_a8f853150215c23b533736d67b98fbb69"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a8f853150215c23b533736d67b98fbb69">ring_empty</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:a8f853150215c23b533736d67b98fbb69"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a891abdb34285e0a8f405c83e3f2857ff" id="r_a891abdb34285e0a8f405c83e3f2857ff"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a891abdb34285e0a8f405c83e3f2857ff">ring_full</a> (void)</td></tr>
+<tr class="memitem:a891abdb34285e0a8f405c83e3f2857ff" id="r_a891abdb34285e0a8f405c83e3f2857ff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a891abdb34285e0a8f405c83e3f2857ff">ring_full</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="separator:a891abdb34285e0a8f405c83e3f2857ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2054494320b53dbc851b211c63700a1e" id="r_a2054494320b53dbc851b211c63700a1e"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a2054494320b53dbc851b211c63700a1e">mouse_dev_read</a> (void *<a class="el" href="console_8c.html#a6c58c0b7e757c866629f96d8ca6e9c92">ctx</a>, void *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> count, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> offset)</td></tr>
-<tr class="separator:a2054494320b53dbc851b211c63700a1e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aff1fa63c6f19db26bafe24decf19e849" id="r_aff1fa63c6f19db26bafe24decf19e849"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#aff1fa63c6f19db26bafe24decf19e849">mouse_dev_write</a> (void *<a class="el" href="console_8c.html#a6c58c0b7e757c866629f96d8ca6e9c92">ctx</a>, const void *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> count, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> offset)</td></tr>
-<tr class="separator:aff1fa63c6f19db26bafe24decf19e849"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6a9d99d1b6a76daa23c970a7bf45b6a1" id="r_a6a9d99d1b6a76daa23c970a7bf45b6a1"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a6a9d99d1b6a76daa23c970a7bf45b6a1">mouse_dev_ioctl</a> (void *<a class="el" href="console_8c.html#a6c58c0b7e757c866629f96d8ca6e9c92">ctx</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> request, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> arg)</td></tr>
-<tr class="separator:a6a9d99d1b6a76daa23c970a7bf45b6a1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5dc0eec4384a9c71ab2708c978853724" id="r_a5dc0eec4384a9c71ab2708c978853724"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a5dc0eec4384a9c71ab2708c978853724">mouse_dev_poll</a> (void *<a class="el" href="console_8c.html#a6c58c0b7e757c866629f96d8ca6e9c92">ctx</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> events)</td></tr>
-<tr class="memdesc:a5dc0eec4384a9c71ab2708c978853724"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report read-readiness for <code>/dev/mouse</code>.  <br /></td></tr>
-<tr class="separator:a5dc0eec4384a9c71ab2708c978853724"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaa387243b8a8817be409b44abf308ac3" id="r_aaa387243b8a8817be409b44abf308ac3"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#aaa387243b8a8817be409b44abf308ac3">mouse_init</a> (void)</td></tr>
-<tr class="memdesc:aaa387243b8a8817be409b44abf308ac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise the broker: clear the ring, cursor, and waiter slot.  <br /></td></tr>
+<tr class="memitem:a1fb3f86eb398b8d7cab1dff8e147c66c" id="r_a1fb3f86eb398b8d7cab1dff8e147c66c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a1fb3f86eb398b8d7cab1dff8e147c66c">mouse_dev_read</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *buf, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="ls_8c.html#ad43c3812e6d13e0518d9f8b8f463ffcf">count</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td></tr>
+<tr class="separator:a1fb3f86eb398b8d7cab1dff8e147c66c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:afeb10101359b52dca0882e8f94df2b40" id="r_afeb10101359b52dca0882e8f94df2b40"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#afeb10101359b52dca0882e8f94df2b40">mouse_dev_write</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>)</td></tr>
+<tr class="separator:afeb10101359b52dca0882e8f94df2b40"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a0455689d52eba32138beecb02dfcce03" id="r_a0455689d52eba32138beecb02dfcce03"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a0455689d52eba32138beecb02dfcce03">mouse_dev_ioctl</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">request</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">arg</a>)</td></tr>
+<tr class="separator:a0455689d52eba32138beecb02dfcce03"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:abee67604d6e11c798c64b6176a775e72" id="r_abee67604d6e11c798c64b6176a775e72"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#abee67604d6e11c798c64b6176a775e72">mouse_dev_poll</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> events)</td></tr>
+<tr class="memdesc:abee67604d6e11c798c64b6176a775e72"><td class="mdescLeft">&#160;</td><td class="mdescRight">Report read-readiness for <code>/dev/mouse</code>.  <br /></td></tr>
+<tr class="separator:abee67604d6e11c798c64b6176a775e72"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aaa387243b8a8817be409b44abf308ac3" id="r_aaa387243b8a8817be409b44abf308ac3"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#aaa387243b8a8817be409b44abf308ac3">mouse_init</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:aaa387243b8a8817be409b44abf308ac3"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialise the broker: clear the ring and the cursor.  <br /></td></tr>
 <tr class="separator:aaa387243b8a8817be409b44abf308ac3"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a597c2f242c19da6bf6b3284cfebc5e92" id="r_a597c2f242c19da6bf6b3284cfebc5e92"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a597c2f242c19da6bf6b3284cfebc5e92">mouse_set_screen</a> (<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="console_8c.html#a3493a463d6aea4f34d10929b9d41a8b1">width</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="console_8c.html#a5b9da636866e72320203b01f40d9c02f">height</a>)</td></tr>
+<tr class="memitem:a597c2f242c19da6bf6b3284cfebc5e92" id="r_a597c2f242c19da6bf6b3284cfebc5e92"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a597c2f242c19da6bf6b3284cfebc5e92">mouse_set_screen</a> (<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="console_8c.html#a3493a463d6aea4f34d10929b9d41a8b1">width</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="console_8c.html#a5b9da636866e72320203b01f40d9c02f">height</a>)</td></tr>
 <tr class="memdesc:a597c2f242c19da6bf6b3284cfebc5e92"><td class="mdescLeft">&#160;</td><td class="mdescRight">Set the screen geometry used to clamp the cursor.  <br /></td></tr>
 <tr class="separator:a597c2f242c19da6bf6b3284cfebc5e92"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7549de64e1ca943611685af5f4907fd9" id="r_a7549de64e1ca943611685af5f4907fd9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a7549de64e1ca943611685af5f4907fd9">mouse_post_event</a> (<a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> dx, <a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> dy, <a class="el" href="types_8h.html#ad309dbcaeea13aa602d686964156ea0b">i16</a> dwheel, <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> buttons)</td></tr>
+<tr class="memitem:a7549de64e1ca943611685af5f4907fd9" id="r_a7549de64e1ca943611685af5f4907fd9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a7549de64e1ca943611685af5f4907fd9">mouse_post_event</a> (<a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> dx, <a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> dy, <a class="el" href="types_8h.html#ad309dbcaeea13aa602d686964156ea0b">i16</a> dwheel, <a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> buttons)</td></tr>
 <tr class="memdesc:a7549de64e1ca943611685af5f4907fd9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Post one movement/button report into the broker.  <br /></td></tr>
 <tr class="separator:a7549de64e1ca943611685af5f4907fd9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6362117f962512857d60ae1344e0f756" id="r_a6362117f962512857d60ae1344e0f756"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a6362117f962512857d60ae1344e0f756">mouse_read_block</a> (<a class="el" href="mouse_8h.html#a0840a6ebb7e228b6d6f6464b89126ea6">alcor2_mouse_event_t</a> *out)</td></tr>
-<tr class="memdesc:a6362117f962512857d60ae1344e0f756"><td class="mdescLeft">&#160;</td><td class="mdescRight">Block until one event is available, then dequeue it.  <br /></td></tr>
-<tr class="separator:a6362117f962512857d60ae1344e0f756"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:abf17473a267e0d4c04fe3d6e89835775" id="r_abf17473a267e0d4c04fe3d6e89835775"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#abf17473a267e0d4c04fe3d6e89835775">mouse_set_relative</a> (bool enabled)</td></tr>
+<tr class="memitem:abf17473a267e0d4c04fe3d6e89835775" id="r_abf17473a267e0d4c04fe3d6e89835775"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#abf17473a267e0d4c04fe3d6e89835775">mouse_set_relative</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">enabled</a>)</td></tr>
 <tr class="memdesc:abf17473a267e0d4c04fe3d6e89835775"><td class="mdescLeft">&#160;</td><td class="mdescRight">Enable or disable relative mode (cursor pinned to centre, raw deltas passed through). Drains the ring on every mode change.  <br /></td></tr>
 <tr class="separator:abf17473a267e0d4c04fe3d6e89835775"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5819ecb99d973c5c33866c983dd79f1f" id="r_a5819ecb99d973c5c33866c983dd79f1f"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a5819ecb99d973c5c33866c983dd79f1f">mouse_is_relative</a> (void)</td></tr>
+<tr class="memitem:a5819ecb99d973c5c33866c983dd79f1f" id="r_a5819ecb99d973c5c33866c983dd79f1f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a5819ecb99d973c5c33866c983dd79f1f">mouse_is_relative</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="memdesc:a5819ecb99d973c5c33866c983dd79f1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Query the current mode.  <br /></td></tr>
 <tr class="separator:a5819ecb99d973c5c33866c983dd79f1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5fac1665f6a22d0d0c8f82978394a7e5" id="r_a5fac1665f6a22d0d0c8f82978394a7e5"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a5fac1665f6a22d0d0c8f82978394a7e5">mouse_get_cursor</a> (<a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> *out_x, <a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> *out_y)</td></tr>
+<tr class="memitem:a5fac1665f6a22d0d0c8f82978394a7e5" id="r_a5fac1665f6a22d0d0c8f82978394a7e5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a5fac1665f6a22d0d0c8f82978394a7e5">mouse_get_cursor</a> (<a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out_x</a>, <a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">out_y</a>)</td></tr>
 <tr class="memdesc:a5fac1665f6a22d0d0c8f82978394a7e5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the rendered cursor position (the centre in relative mode).  <br /></td></tr>
 <tr class="separator:a5fac1665f6a22d0d0c8f82978394a7e5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6811e40dadb781c9dd066da379b89db8" id="r_a6811e40dadb781c9dd066da379b89db8"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a6811e40dadb781c9dd066da379b89db8">mouse_has_moved</a> (void)</td></tr>
+<tr class="memitem:a6811e40dadb781c9dd066da379b89db8" id="r_a6811e40dadb781c9dd066da379b89db8"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a6811e40dadb781c9dd066da379b89db8">mouse_has_moved</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="memdesc:a6811e40dadb781c9dd066da379b89db8"><td class="mdescLeft">&#160;</td><td class="mdescRight">Whether the pointer has moved at least once since boot.  <br /></td></tr>
 <tr class="separator:a6811e40dadb781c9dd066da379b89db8"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:ac0db02efdb3aa5b338c922e36c4e2cd2" id="r_ac0db02efdb3aa5b338c922e36c4e2cd2"><td class="memItemLeft" >struct {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="memitem:a1950c48db3da68c423c2621c015b409d" id="r_a1950c48db3da68c423c2621c015b409d"><td class="memItemLeft" >struct {&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
 <tr class="separator:"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab4860b11d78568a64be446edbefb1f66" id="r_ab4860b11d78568a64be446edbefb1f66"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="mouse_8h.html#a0840a6ebb7e228b6d6f6464b89126ea6">alcor2_mouse_event_t</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#a59a154fd6433c67d039d2bff9262f0d5">ring</a> [<a class="el" href="mouse_8c.html#ad027a13ce39a6c6675fd8b71ac90d13c">RING_CAP</a>]&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:ab4860b11d78568a64be446edbefb1f66"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a59a87be6920d0e4899935bbbecb0d715" id="r_a59a87be6920d0e4899935bbbecb0d715"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#af64959126027914a80ff20a6d8bca22a">head</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:a59a87be6920d0e4899935bbbecb0d715"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa661e259d9d9daf83fc079699424cf19" id="r_aa661e259d9d9daf83fc079699424cf19"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#a91bac01266b0b7c6c8582d255ebce32f">tail</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:aa661e259d9d9daf83fc079699424cf19"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae206de9f180f423eaebbbd48dbb1abe7" id="r_ae206de9f180f423eaebbbd48dbb1abe7"><td class="memItemLeft" >&#160;&#160;&#160;bool&#160;&#160;&#160;<a class="el" href="mouse_8c.html#a67448d2fdb584d7fb7cdccc6bff3e47c">relative</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:ae206de9f180f423eaebbbd48dbb1abe7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a734cd0fde5f63549a2c9042d4499fbf7" id="r_a734cd0fde5f63549a2c9042d4499fbf7"><td class="memItemLeft" >&#160;&#160;&#160;bool&#160;&#160;&#160;<a class="el" href="mouse_8c.html#accdb2d42dce7c47aca0df1d5b3e147ec">moved</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:a734cd0fde5f63549a2c9042d4499fbf7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a51c323156a8ecc516ce5cdc1a51a01a5" id="r_a51c323156a8ecc516ce5cdc1a51a01a5"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#a0641249f5ef9e1b82916663ce8ade700">cursor_x</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:a51c323156a8ecc516ce5cdc1a51a01a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0da93b5843b20305904da641bc44e0bc" id="r_a0da93b5843b20305904da641bc44e0bc"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#a1d7bbf1a6139d7129113a76f914f6f6a">cursor_y</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:a0da93b5843b20305904da641bc44e0bc"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1216886ed6a4ab0b868df568585b0e87" id="r_a1216886ed6a4ab0b868df568585b0e87"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#ac76ef52c934e72430cb11c6695b49a0a">screen_w</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:a1216886ed6a4ab0b868df568585b0e87"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac318e664b25d88e6d2ecadf69803bec4" id="r_ac318e664b25d88e6d2ecadf69803bec4"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#a5845becf7086876da7f5740d9af7e4f8">screen_h</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:ac318e664b25d88e6d2ecadf69803bec4"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a8282b71ce4f1830ba80ee4dca558ba46" id="r_a8282b71ce4f1830ba80ee4dca558ba46"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;&#160;&#160;<a class="el" href="mouse_8c.html#aec20bda5c83ce7fa696a1e2f8d2c4161">waiter</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:a8282b71ce4f1830ba80ee4dca558ba46"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac0db02efdb3aa5b338c922e36c4e2cd2" id="r_ac0db02efdb3aa5b338c922e36c4e2cd2"><td class="memItemLeft" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#ac0db02efdb3aa5b338c922e36c4e2cd2">g</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
-<tr class="separator:ac0db02efdb3aa5b338c922e36c4e2cd2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a680d144f36ebaed84a97d010d3e95398" id="r_a680d144f36ebaed84a97d010d3e95398"><td class="memItemLeft" align="right" valign="top">static const <a class="el" href="ramfs_8h.html#ab4549e1e6060441db1b1e4aa40349e6b">ramfs_chardev_ops_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a680d144f36ebaed84a97d010d3e95398">mouse_chardev_ops</a></td></tr>
+<tr class="memitem:affc2dd8e281935d773c2eee31310c0c1" id="r_affc2dd8e281935d773c2eee31310c0c1"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="mouse_8h.html#a0840a6ebb7e228b6d6f6464b89126ea6">alcor2_mouse_event_t</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#a59a154fd6433c67d039d2bff9262f0d5">ring</a> [<a class="el" href="mouse_8c.html#ad027a13ce39a6c6675fd8b71ac90d13c">RING_CAP</a>]&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:affc2dd8e281935d773c2eee31310c0c1"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ae26e0c271efc1d5b68288ec923dd093c" id="r_ae26e0c271efc1d5b68288ec923dd093c"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#af64959126027914a80ff20a6d8bca22a">head</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:ae26e0c271efc1d5b68288ec923dd093c"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ac2f057a5ddc187a4283ed67e6aebd3c9" id="r_ac2f057a5ddc187a4283ed67e6aebd3c9"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#a91bac01266b0b7c6c8582d255ebce32f">tail</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:ac2f057a5ddc187a4283ed67e6aebd3c9"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7fcc5c5f4964acebb6fc5321959a2209" id="r_a7fcc5c5f4964acebb6fc5321959a2209"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#a67448d2fdb584d7fb7cdccc6bff3e47c">relative</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a7fcc5c5f4964acebb6fc5321959a2209"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a795a4bb85cadc65793dc0dddd5c19f98" id="r_a795a4bb85cadc65793dc0dddd5c19f98"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#accdb2d42dce7c47aca0df1d5b3e147ec">moved</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a795a4bb85cadc65793dc0dddd5c19f98"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af17b90ca2b68df41969ef2e453ddbdaf" id="r_af17b90ca2b68df41969ef2e453ddbdaf"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#a0641249f5ef9e1b82916663ce8ade700">cursor_x</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:af17b90ca2b68df41969ef2e453ddbdaf"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a986f088975f0df97673a5074e90e655f" id="r_a986f088975f0df97673a5074e90e655f"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#a1d7bbf1a6139d7129113a76f914f6f6a">cursor_y</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a986f088975f0df97673a5074e90e655f"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aa2ae92a93196b81b044889dc54be93b0" id="r_aa2ae92a93196b81b044889dc54be93b0"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#ac76ef52c934e72430cb11c6695b49a0a">screen_w</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:aa2ae92a93196b81b044889dc54be93b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aff49677af050e3d385ee69d73708be0d" id="r_aff49677af050e3d385ee69d73708be0d"><td class="memItemLeft" >&#160;&#160;&#160;<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;&#160;&#160;<a class="el" href="mouse_8c.html#a5845becf7086876da7f5740d9af7e4f8">screen_h</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:aff49677af050e3d385ee69d73708be0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1950c48db3da68c423c2621c015b409d" id="r_a1950c48db3da68c423c2621c015b409d"><td class="memItemLeft" valign="top">}&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a1950c48db3da68c423c2621c015b409d">g</a>&#160;</td><td class="memItemRight" valign="bottom"></td></tr>
+<tr class="separator:a1950c48db3da68c423c2621c015b409d"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a680d144f36ebaed84a97d010d3e95398" id="r_a680d144f36ebaed84a97d010d3e95398"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="ramfs_8h.html#ab4549e1e6060441db1b1e4aa40349e6b">ramfs_chardev_ops_t</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="mouse_8c.html#a680d144f36ebaed84a97d010d3e95398">mouse_chardev_ops</a></td></tr>
 <tr class="separator:a680d144f36ebaed84a97d010d3e95398"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Kernel mouse broker. </p>
-<p>Owns the cursor position and the event ring served via /dev/mouse. The producer is the PS/2 mouse IRQ handler (via <a class="el" href="mouse_8c.html#a7549de64e1ca943611685af5f4907fd9">mouse_post_event</a>); consumers are syscalls that drain via <a class="el" href="mouse_8c.html#a6362117f962512857d60ae1344e0f756">mouse_read_block</a>. Single-waiter model: one process can sleep on the ring; additional pollers get -EAGAIN. </p>
+<p>Owns the cursor position and the event ring served via /dev/mouse. The producer is the PS/2 mouse IRQ handler (via <a class="el" href="mouse_8c.html#a7549de64e1ca943611685af5f4907fd9">mouse_post_event</a>); readers get -EAGAIN when the ring is empty and use poll()/select() to wait. </p>
 </div><h2 class="groupheader">Macro Definition Documentation</h2>
 <a id="ad027a13ce39a6c6675fd8b71ac90d13c" name="ad027a13ce39a6c6675fd8b71ac90d13c"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ad027a13ce39a6c6675fd8b71ac90d13c">&#9670;&#160;</a></span>RING_CAP</h2>
@@ -191,7 +187,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define RING_CAP&#160;&#160;&#160;256</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> RING_CAP&#160;&#160;&#160;256</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -199,8 +195,8 @@ Variables</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="a6a9d99d1b6a76daa23c970a7bf45b6a1" name="a6a9d99d1b6a76daa23c970a7bf45b6a1"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6a9d99d1b6a76daa23c970a7bf45b6a1">&#9670;&#160;</a></span>mouse_dev_ioctl()</h2>
+<a id="a0455689d52eba32138beecb02dfcce03" name="a0455689d52eba32138beecb02dfcce03"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a0455689d52eba32138beecb02dfcce03">&#9670;&#160;</a></span>mouse_dev_ioctl()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -209,10 +205,10 @@ Variables</h2></td></tr>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> mouse_dev_ioctl </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> mouse_dev_ioctl </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
-          <td class="paramname"><em>ctx</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -241,13 +237,13 @@ Variables</h2></td></tr>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="mouse_8c_a6a9d99d1b6a76daa23c970a7bf45b6a1_cgraph.svg" width="562" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="mouse_8c_a0455689d52eba32138beecb02dfcce03_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
-<a id="a5dc0eec4384a9c71ab2708c978853724" name="a5dc0eec4384a9c71ab2708c978853724"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5dc0eec4384a9c71ab2708c978853724">&#9670;&#160;</a></span>mouse_dev_poll()</h2>
+<a id="abee67604d6e11c798c64b6176a775e72" name="abee67604d6e11c798c64b6176a775e72"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#abee67604d6e11c798c64b6176a775e72">&#9670;&#160;</a></span>mouse_dev_poll()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -256,10 +252,10 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> mouse_dev_poll </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> mouse_dev_poll </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
-          <td class="paramname"><em>ctx</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -281,25 +277,17 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Report read-readiness for <code>/dev/mouse</code>. </p>
-<p>POLL_IN is set when the event ring has at least one pending event. Writes always fail with <code>-EROFS</code>, so POLL_OUT is reported as unavailable.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">ctx</td><td>Unused. </td></tr>
-    <tr><td class="paramname">events</td><td>Requested events. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Subset of <code>events</code> that are actionable now. </dd></dl>
+<p>POLL_IN is set when the event ring has at least one pending event. Writes always fail with <code>-EROFS</code>, so POLL_OUT is reported as unavailable. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="mouse_8c_a5dc0eec4384a9c71ab2708c978853724_cgraph.svg" width="283" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="mouse_8c_abee67604d6e11c798c64b6176a775e72_cgraph.svg" width="283" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="a2054494320b53dbc851b211c63700a1e" name="a2054494320b53dbc851b211c63700a1e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a2054494320b53dbc851b211c63700a1e">&#9670;&#160;</a></span>mouse_dev_read()</h2>
+<a id="a1fb3f86eb398b8d7cab1dff8e147c66c" name="a1fb3f86eb398b8d7cab1dff8e147c66c"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1fb3f86eb398b8d7cab1dff8e147c66c">&#9670;&#160;</a></span>mouse_dev_read()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -308,15 +296,15 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> mouse_dev_read </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> mouse_dev_read </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
-          <td class="paramname"><em>ctx</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>buf</em>, </td>
         </tr>
         <tr>
@@ -329,7 +317,7 @@ Here is the call graph for this function:</div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>offset</em>&#160;</td>
+          <td class="paramname">&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -346,13 +334,13 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="mouse_8c_a2054494320b53dbc851b211c63700a1e_cgraph.svg" width="362" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="mouse_8c_a1fb3f86eb398b8d7cab1dff8e147c66c_cgraph.svg" width="362" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="aff1fa63c6f19db26bafe24decf19e849" name="aff1fa63c6f19db26bafe24decf19e849"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aff1fa63c6f19db26bafe24decf19e849">&#9670;&#160;</a></span>mouse_dev_write()</h2>
+<a id="afeb10101359b52dca0882e8f94df2b40" name="afeb10101359b52dca0882e8f94df2b40"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#afeb10101359b52dca0882e8f94df2b40">&#9670;&#160;</a></span>mouse_dev_write()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -361,28 +349,28 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> mouse_dev_write </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> mouse_dev_write </td>
           <td>(</td>
-          <td class="paramtype">void *&#160;</td>
-          <td class="paramname"><em>ctx</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">const void *&#160;</td>
-          <td class="paramname"><em>buf</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>count</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
+          <td class="paramname">, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>offset</em>&#160;</td>
+          <td class="paramname">, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname">&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -406,7 +394,7 @@ Here is the call graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void mouse_get_cursor </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> mouse_get_cursor </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> *&#160;</td>
           <td class="paramname"><em>out_x</em>, </td>
@@ -436,7 +424,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="mouse_8c_a5fac1665f6a22d0d0c8f82978394a7e5_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="mouse_8c_a5fac1665f6a22d0d0c8f82978394a7e5_icgraph.svg" width="100%" height="402"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -448,9 +436,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool mouse_has_moved </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> mouse_has_moved </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -474,16 +462,16 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void mouse_init </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> mouse_init </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Initialise the broker: clear the ring, cursor, and waiter slot. </p>
+<p>Initialise the broker: clear the ring and the cursor. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -492,7 +480,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="mouse_8c_aaa387243b8a8817be409b44abf308ac3_icgraph.svg" width="236" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="mouse_8c_aaa387243b8a8817be409b44abf308ac3_icgraph.svg" width="347" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -504,9 +492,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool mouse_is_relative </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> mouse_is_relative </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -530,7 +518,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void mouse_post_event </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> mouse_post_event </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a>&#160;</td>
           <td class="paramname"><em>dx</em>, </td>
@@ -562,7 +550,7 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Post one movement/button report into the broker. </p>
-<p>Called from the mouse IRQ handler (interrupts already off). Updates the cursor (clamped to the screen in free mode, pinned to centre in relative mode), enqueues the event, and wakes any blocked reader. </p><dl class="params"><dt>Parameters</dt><dd>
+<p>Called from the mouse IRQ handler (interrupts already off). Updates the cursor (clamped to the screen in free mode, pinned to centre in relative mode) and enqueues the event. </p><dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
     <tr><td class="paramname">dx</td><td>X delta (right positive). </td></tr>
     <tr><td class="paramname">dy</td><td>Y delta (down positive). </td></tr>
@@ -574,44 +562,12 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="mouse_8c_a7549de64e1ca943611685af5f4907fd9_cgraph.svg" width="434" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="mouse_8c_a7549de64e1ca943611685af5f4907fd9_cgraph.svg" width="472" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="mouse_8c_a7549de64e1ca943611685af5f4907fd9_icgraph.svg" width="627" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a6362117f962512857d60ae1344e0f756" name="a6362117f962512857d60ae1344e0f756"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6362117f962512857d60ae1344e0f756">&#9670;&#160;</a></span>mouse_read_block()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> mouse_read_block </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="mouse_8h.html#a0840a6ebb7e228b6d6f6464b89126ea6">alcor2_mouse_event_t</a> *&#160;</td>
-          <td class="paramname"><em>out</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Block until one event is available, then dequeue it. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">out</td><td>Destination event. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, or a negative errno. </dd></dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="mouse_8c_a6362117f962512857d60ae1344e0f756_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -623,9 +579,9 @@ Here is the call graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void mouse_set_relative </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> mouse_set_relative </td>
           <td>(</td>
-          <td class="paramtype">bool&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td>
           <td class="paramname"><em>enabled</em></td><td>)</td>
           <td></td>
         </tr>
@@ -633,12 +589,6 @@ Here is the call graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Enable or disable relative mode (cursor pinned to centre, raw deltas passed through). Drains the ring on every mode change. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">enabled</td><td>Non-zero for relative mode. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -647,7 +597,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="mouse_8c_abf17473a267e0d4c04fe3d6e89835775_icgraph.svg" width="100%" height="438"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="mouse_8c_abf17473a267e0d4c04fe3d6e89835775_icgraph.svg" width="100%" height="456"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -659,7 +609,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void mouse_set_screen </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> mouse_set_screen </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
           <td class="paramname"><em>width</em>, </td>
@@ -679,13 +629,6 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Set the screen geometry used to clamp the cursor. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">width</td><td>Screen width in pixels. </td></tr>
-    <tr><td class="paramname">height</td><td>Screen height in pixels. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -694,7 +637,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="mouse_8c_a597c2f242c19da6bf6b3284cfebc5e92_icgraph.svg" width="284" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="mouse_8c_a597c2f242c19da6bf6b3284cfebc5e92_icgraph.svg" width="395" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -709,9 +652,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a> ring_count </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a> ring_count </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -740,9 +683,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static bool ring_empty </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> ring_empty </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -756,7 +699,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="mouse_8c_a8f853150215c23b533736d67b98fbb69_icgraph.svg" width="299" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="mouse_8c_a8f853150215c23b533736d67b98fbb69_icgraph.svg" width="288" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -771,9 +714,9 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static bool ring_full </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> ring_full </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -826,8 +769,8 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="ac0db02efdb3aa5b338c922e36c4e2cd2" name="ac0db02efdb3aa5b338c922e36c4e2cd2"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac0db02efdb3aa5b338c922e36c4e2cd2">&#9670;&#160;</a></span>[struct]</h2>
+<a id="a1950c48db3da68c423c2621c015b409d" name="a1950c48db3da68c423c2621c015b409d"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1950c48db3da68c423c2621c015b409d">&#9670;&#160;</a></span>[struct]</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -864,7 +807,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">const <a class="el" href="ramfs_8h.html#ab4549e1e6060441db1b1e4aa40349e6b">ramfs_chardev_ops_t</a> mouse_chardev_ops</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="ramfs_8h.html#ab4549e1e6060441db1b1e4aa40349e6b">ramfs_chardev_ops_t</a> mouse_chardev_ops</td>
         </tr>
       </table>
   </td>
@@ -874,15 +817,15 @@ Here is the caller graph for this function:</div>
 </table>
 </div><div class="memdoc">
 <b>Initial value:</b><div class="fragment"><div class="line">= {</div>
-<div class="line">    .read  = <a class="code hl_function" href="mouse_8c.html#a2054494320b53dbc851b211c63700a1e">mouse_dev_read</a>,</div>
-<div class="line">    .write = <a class="code hl_function" href="mouse_8c.html#aff1fa63c6f19db26bafe24decf19e849">mouse_dev_write</a>,</div>
-<div class="line">    .ioctl = <a class="code hl_function" href="mouse_8c.html#a6a9d99d1b6a76daa23c970a7bf45b6a1">mouse_dev_ioctl</a>,</div>
-<div class="line">    .poll  = <a class="code hl_function" href="mouse_8c.html#a5dc0eec4384a9c71ab2708c978853724">mouse_dev_poll</a>,</div>
+<div class="line">    .read  = <a class="code hl_function" href="mouse_8c.html#a1fb3f86eb398b8d7cab1dff8e147c66c">mouse_dev_read</a>,</div>
+<div class="line">    .write = <a class="code hl_function" href="mouse_8c.html#afeb10101359b52dca0882e8f94df2b40">mouse_dev_write</a>,</div>
+<div class="line">    .ioctl = <a class="code hl_function" href="mouse_8c.html#a0455689d52eba32138beecb02dfcce03">mouse_dev_ioctl</a>,</div>
+<div class="line">    .poll  = <a class="code hl_function" href="mouse_8c.html#abee67604d6e11c798c64b6176a775e72">mouse_dev_poll</a>,</div>
 <div class="line">}</div>
-<div class="ttc" id="amouse_8c_html_a2054494320b53dbc851b211c63700a1e"><div class="ttname"><a href="mouse_8c.html#a2054494320b53dbc851b211c63700a1e">mouse_dev_read</a></div><div class="ttdeci">static i64 mouse_dev_read(void *ctx, void *buf, u64 count, u64 offset)</div><div class="ttdef"><b>Definition</b> mouse.c:52</div></div>
-<div class="ttc" id="amouse_8c_html_a5dc0eec4384a9c71ab2708c978853724"><div class="ttname"><a href="mouse_8c.html#a5dc0eec4384a9c71ab2708c978853724">mouse_dev_poll</a></div><div class="ttdeci">static u32 mouse_dev_poll(void *ctx, u32 events)</div><div class="ttdoc">Report read-readiness for /dev/mouse.</div><div class="ttdef"><b>Definition</b> mouse.c:133</div></div>
-<div class="ttc" id="amouse_8c_html_a6a9d99d1b6a76daa23c970a7bf45b6a1"><div class="ttname"><a href="mouse_8c.html#a6a9d99d1b6a76daa23c970a7bf45b6a1">mouse_dev_ioctl</a></div><div class="ttdeci">static i64 mouse_dev_ioctl(void *ctx, u64 request, u64 arg)</div><div class="ttdef"><b>Definition</b> mouse.c:91</div></div>
-<div class="ttc" id="amouse_8c_html_aff1fa63c6f19db26bafe24decf19e849"><div class="ttname"><a href="mouse_8c.html#aff1fa63c6f19db26bafe24decf19e849">mouse_dev_write</a></div><div class="ttdeci">static i64 mouse_dev_write(void *ctx, const void *buf, u64 count, u64 offset)</div><div class="ttdef"><b>Definition</b> mouse.c:76</div></div>
+<div class="ttc" id="amouse_8c_html_a0455689d52eba32138beecb02dfcce03"><div class="ttname"><a href="mouse_8c.html#a0455689d52eba32138beecb02dfcce03">mouse_dev_ioctl</a></div><div class="ttdeci">static i64 mouse_dev_ioctl(void *, u64 request, u64 arg)</div><div class="ttdef"><b>Definition</b> mouse.c:82</div></div>
+<div class="ttc" id="amouse_8c_html_a1fb3f86eb398b8d7cab1dff8e147c66c"><div class="ttname"><a href="mouse_8c.html#a1fb3f86eb398b8d7cab1dff8e147c66c">mouse_dev_read</a></div><div class="ttdeci">static i64 mouse_dev_read(void *, void *buf, u64 count, u64)</div><div class="ttdef"><b>Definition</b> mouse.c:51</div></div>
+<div class="ttc" id="amouse_8c_html_abee67604d6e11c798c64b6176a775e72"><div class="ttname"><a href="mouse_8c.html#abee67604d6e11c798c64b6176a775e72">mouse_dev_poll</a></div><div class="ttdeci">static u32 mouse_dev_poll(void *, u32 events)</div><div class="ttdoc">Report read-readiness for /dev/mouse.</div><div class="ttdef"><b>Definition</b> mouse.c:112</div></div>
+<div class="ttc" id="amouse_8c_html_afeb10101359b52dca0882e8f94df2b40"><div class="ttname"><a href="mouse_8c.html#afeb10101359b52dca0882e8f94df2b40">mouse_dev_write</a></div><div class="ttdeci">static i64 mouse_dev_write(void *, const void *, u64, u64)</div><div class="ttdef"><b>Definition</b> mouse.c:71</div></div>
 </div><!-- fragment -->
 </div>
 </div>
@@ -893,7 +836,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool moved</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> moved</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -907,7 +850,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool relative</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> relative</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -964,20 +907,6 @@ Here is the caller graph for this function:</div>
       <table class="memname">
         <tr>
           <td class="memname"><a class="el" href="types_8h.html#ace9d960e74685e2cd84b36132dbbf8aa">u16</a> tail</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aec20bda5c83ce7fa696a1e2f8d2c4161" name="aec20bda5c83ce7fa696a1e2f8d2c4161"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aec20bda5c83ce7fa696a1e2f8d2c4161">&#9670;&#160;</a></span>waiter</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a>* waiter</td>
         </tr>
       </table>
 </div><div class="memdoc">

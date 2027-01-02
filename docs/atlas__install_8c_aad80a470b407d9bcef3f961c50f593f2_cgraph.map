@@ -1,7 +1,13 @@
 <map id="validate_atlas_meta" name="validate_atlas_meta">
-<area shape="rect" id="Node000001" title="Validate meta and the user buffers it points at." alt="" coords="5,31,160,56"/>
-<area shape="rect" id="Node000002" href="$src_2kernel_2drivers_2fb__console_2atlas_8c.html#a80010209c461f64d700230b38fc907dd" title="Reject a userspace atlas descriptor whose fields would misbehave inside the renderer." alt="" coords="209,5,360,31"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,31,195,27,196,32,161,36"/>
-<area shape="rect" id="Node000003" href="$vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" title="Check if a memory range is entirely in user space." alt="" coords="208,55,361,80"/>
-<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="161,50,194,54,194,59,160,55"/>
+<area shape="rect" id="Node000001" title="Check the sizes and the addresses, before anything is allocated." alt="" coords="5,31,160,56"/>
+<area shape="rect" id="Node000002" href="$src_2kernel_2drivers_2fb__console_2atlas_8c.html#a80010209c461f64d700230b38fc907dd" title="Whether the sizes given by user space are within the limits." alt="" coords="208,5,359,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="160,31,194,27,194,32,161,36"/>
+<area shape="rect" id="Node000003" href="$user_8c.html#a6b6058c70ffe2fb9cefb432244dafa13" title="Whether size bytes at ptr can be read." alt="" coords="225,55,342,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="161,50,211,56,210,61,160,55"/>
+<area shape="rect" id="Node000004" href="$user_8c.html#a95e6dcc9ce85abe943a46598dc4331d5" title=" " alt="" coords="407,55,525,80"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="342,65,393,65,393,70,342,70"/>
+<area shape="rect" id="Node000005" href="$user_8c.html#ae0792461d4ec7c9df9c52b6427655e79" title=" " alt="" coords="594,29,706,55"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="525,57,580,49,580,54,526,62"/>
+<area shape="rect" id="Node000071" href="$vmm_8c.html#a4f6a03fb7bcaf9d0f016d7d16297ec39" title="Check if range is in user space." alt="" coords="573,79,727,104"/>
+<area shape="poly" id="edge5_Node000004_Node000071" title=" " alt="" coords="526,72,560,77,559,82,525,78"/>
 </map>

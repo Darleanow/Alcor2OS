@@ -85,19 +85,20 @@ $(function() {
 
 <p>Process management and scheduling.  
 <a href="#details">More...</a></p>
-<div class="textblock"><code>#include &lt;<a class="el" href="limits_8h_source.html">alcor2/fs/limits.h</a>&gt;</code><br />
-<code>#include &lt;<a class="el" href="ktermios_8h_source.html">alcor2/ktermios.h</a>&gt;</code><br />
+<div class="textblock"><code>#include &lt;<a class="el" href="fpu_8h_source.html">alcor2/arch/fpu.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="limits_8h_source.html">alcor2/fs/limits.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="sched_8h_source.html">alcor2/proc/sched.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="signal_8h_source.html">alcor2/proc/signal.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="types_8h_source.html">alcor2/types.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for proc.h:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h__incl.svg" width="526" height="271"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h__incl.svg" width="515" height="344"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><div class="textblock"><div class="dynheader">
 This graph shows which files directly or indirectly include this file:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h__dep__incl.svg" width="100%" height="404"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h__dep__incl.svg" width="100%" height="470"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div>
 <p><a href="proc_8h_source.html">Go to the source code of this file.</a></p>
@@ -110,67 +111,71 @@ Classes</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:a7648709c2941ff911acfa97aee9955a9" id="r_a7648709c2941ff911acfa97aee9955a9"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a7648709c2941ff911acfa97aee9955a9">PROC_MAX</a>&#160;&#160;&#160;64</td></tr>
+<tr class="memitem:a7648709c2941ff911acfa97aee9955a9" id="r_a7648709c2941ff911acfa97aee9955a9"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a7648709c2941ff911acfa97aee9955a9">PROC_MAX</a>&#160;&#160;&#160;64</td></tr>
 <tr class="memdesc:a7648709c2941ff911acfa97aee9955a9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum number of processes.  <br /></td></tr>
 <tr class="separator:a7648709c2941ff911acfa97aee9955a9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaeb64b4c74ad192113330d7ff514d8ce" id="r_aaeb64b4c74ad192113330d7ff514d8ce"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#aaeb64b4c74ad192113330d7ff514d8ce">PROC_MAX_ARGV</a>&#160;&#160;&#160;128</td></tr>
-<tr class="memdesc:aaeb64b4c74ad192113330d7ff514d8ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max argv entries for execve / ELF stack build (clang → cc1 needs many).  <br /></td></tr>
+<tr class="memitem:aaeb64b4c74ad192113330d7ff514d8ce" id="r_aaeb64b4c74ad192113330d7ff514d8ce"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#aaeb64b4c74ad192113330d7ff514d8ce">PROC_MAX_ARGV</a>&#160;&#160;&#160;128</td></tr>
+<tr class="memdesc:aaeb64b4c74ad192113330d7ff514d8ce"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max argv entries for execve / ELF stack build (clang -&gt; cc1 needs many).  <br /></td></tr>
 <tr class="separator:aaeb64b4c74ad192113330d7ff514d8ce"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2f7a0ccbb039a8b456986011aa938201" id="r_a2f7a0ccbb039a8b456986011aa938201"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a2f7a0ccbb039a8b456986011aa938201">PROC_MAX_ARG_STRLEN</a>&#160;&#160;&#160;384</td></tr>
+<tr class="memitem:a2f7a0ccbb039a8b456986011aa938201" id="r_a2f7a0ccbb039a8b456986011aa938201"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a2f7a0ccbb039a8b456986011aa938201">PROC_MAX_ARG_STRLEN</a>&#160;&#160;&#160;384</td></tr>
 <tr class="memdesc:a2f7a0ccbb039a8b456986011aa938201"><td class="mdescLeft">&#160;</td><td class="mdescRight">Max length of one argv string / exec path snapshot (bytes).  <br /></td></tr>
 <tr class="separator:a2f7a0ccbb039a8b456986011aa938201"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af1e6854f450443a8e54c13996a515f91" id="r_af1e6854f450443a8e54c13996a515f91"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#af1e6854f450443a8e54c13996a515f91">PROC_NAME_MAX</a>&#160;&#160;&#160;32</td></tr>
+<tr class="memitem:af1e6854f450443a8e54c13996a515f91" id="r_af1e6854f450443a8e54c13996a515f91"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#af1e6854f450443a8e54c13996a515f91">PROC_NAME_MAX</a>&#160;&#160;&#160;32</td></tr>
 <tr class="memdesc:af1e6854f450443a8e54c13996a515f91"><td class="mdescLeft">&#160;</td><td class="mdescRight">Maximum process name length.  <br /></td></tr>
 <tr class="separator:af1e6854f450443a8e54c13996a515f91"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae52205e439c54dee85d649e57a0b1570" id="r_ae52205e439c54dee85d649e57a0b1570"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#ae52205e439c54dee85d649e57a0b1570">PROC_KBD_LINE_CAP</a>&#160;&#160;&#160;256</td></tr>
-<tr class="memdesc:ae52205e439c54dee85d649e57a0b1570"><td class="mdescLeft">&#160;</td><td class="mdescRight">Canonical kbd line edit + ready buffers (stdin discipline).  <br /></td></tr>
-<tr class="separator:ae52205e439c54dee85d649e57a0b1570"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7fc6cf8ca11263f6b2744350206d3f6a" id="r_a7fc6cf8ca11263f6b2744350206d3f6a"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a7fc6cf8ca11263f6b2744350206d3f6a">PROC_EXE_PATH_MAX</a>&#160;&#160;&#160;256</td></tr>
+<tr class="memitem:a7fc6cf8ca11263f6b2744350206d3f6a" id="r_a7fc6cf8ca11263f6b2744350206d3f6a"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a7fc6cf8ca11263f6b2744350206d3f6a">PROC_EXE_PATH_MAX</a>&#160;&#160;&#160;256</td></tr>
 <tr class="memdesc:a7fc6cf8ca11263f6b2744350206d3f6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Stored path for <code>/proc/self/exe</code> (LLVM, musl <code>realpath</code>).  <br /></td></tr>
 <tr class="separator:a7fc6cf8ca11263f6b2744350206d3f6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9b41782b81b0d7548d8e84423b6879b0" id="r_a9b41782b81b0d7548d8e84423b6879b0"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a9b41782b81b0d7548d8e84423b6879b0">PROC_KERNEL_STACK</a>&#160;&#160;&#160;(8ULL * 1024)</td></tr>
+<tr class="memitem:ab2eadcd3a2f3655c8f3b293bb04de477" id="r_ab2eadcd3a2f3655c8f3b293bb04de477"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#ab2eadcd3a2f3655c8f3b293bb04de477">INIT_PID</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memdesc:ab2eadcd3a2f3655c8f3b293bb04de477"><td class="mdescLeft">&#160;</td><td class="mdescRight">First process. It gets the processes that lose their parent.  <br /></td></tr>
+<tr class="separator:ab2eadcd3a2f3655c8f3b293bb04de477"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a9b41782b81b0d7548d8e84423b6879b0" id="r_a9b41782b81b0d7548d8e84423b6879b0"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a9b41782b81b0d7548d8e84423b6879b0">PROC_KERNEL_STACK</a>&#160;&#160;&#160;(8<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ULL</a> * 1024)</td></tr>
 <tr class="memdesc:a9b41782b81b0d7548d8e84423b6879b0"><td class="mdescLeft">&#160;</td><td class="mdescRight">Kernel stack size per process.  <br /></td></tr>
 <tr class="separator:a9b41782b81b0d7548d8e84423b6879b0"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6663442b8592a274e22623a571c7fa1f" id="r_a6663442b8592a274e22623a571c7fa1f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a6663442b8592a274e22623a571c7fa1f">PROC_USER_STACK</a>&#160;&#160;&#160;(8ULL * 1024 * 1024)</td></tr>
-<tr class="memdesc:a6663442b8592a274e22623a571c7fa1f"><td class="mdescLeft">&#160;</td><td class="mdescRight">User stack size per process.  <br /></td></tr>
-<tr class="separator:a6663442b8592a274e22623a571c7fa1f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7294ffe960b4b52872ee2122d0cf4924" id="r_a7294ffe960b4b52872ee2122d0cf4924"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a7294ffe960b4b52872ee2122d0cf4924">ALCOR_CLONE_VM</a>&#160;&#160;&#160;0x00000100u</td></tr>
+<tr class="memitem:a7294ffe960b4b52872ee2122d0cf4924" id="r_a7294ffe960b4b52872ee2122d0cf4924"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a7294ffe960b4b52872ee2122d0cf4924">ALCOR_CLONE_VM</a>&#160;&#160;&#160;0x00000100u</td></tr>
 <tr class="separator:a7294ffe960b4b52872ee2122d0cf4924"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7638c38fcb5dcbc9a2f0ab1aa0124f33" id="r_a7638c38fcb5dcbc9a2f0ab1aa0124f33"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a7638c38fcb5dcbc9a2f0ab1aa0124f33">ALCOR_CLONE_FS</a>&#160;&#160;&#160;0x00000200u</td></tr>
+<tr class="memitem:a7638c38fcb5dcbc9a2f0ab1aa0124f33" id="r_a7638c38fcb5dcbc9a2f0ab1aa0124f33"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a7638c38fcb5dcbc9a2f0ab1aa0124f33">ALCOR_CLONE_FS</a>&#160;&#160;&#160;0x00000200u</td></tr>
 <tr class="separator:a7638c38fcb5dcbc9a2f0ab1aa0124f33"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acf95986f20b50614d81b5352f761eeb1" id="r_acf95986f20b50614d81b5352f761eeb1"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#acf95986f20b50614d81b5352f761eeb1">ALCOR_CLONE_FILES</a>&#160;&#160;&#160;0x00000400u</td></tr>
+<tr class="memitem:acf95986f20b50614d81b5352f761eeb1" id="r_acf95986f20b50614d81b5352f761eeb1"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#acf95986f20b50614d81b5352f761eeb1">ALCOR_CLONE_FILES</a>&#160;&#160;&#160;0x00000400u</td></tr>
 <tr class="separator:acf95986f20b50614d81b5352f761eeb1"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a35cbd3c6256fe2be84560378f6dfab53" id="r_a35cbd3c6256fe2be84560378f6dfab53"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a35cbd3c6256fe2be84560378f6dfab53">ALCOR_CLONE_SIGHAND</a>&#160;&#160;&#160;0x00000800u</td></tr>
+<tr class="memitem:a35cbd3c6256fe2be84560378f6dfab53" id="r_a35cbd3c6256fe2be84560378f6dfab53"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a35cbd3c6256fe2be84560378f6dfab53">ALCOR_CLONE_SIGHAND</a>&#160;&#160;&#160;0x00000800u</td></tr>
 <tr class="separator:a35cbd3c6256fe2be84560378f6dfab53"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acac38800542539310ecd57552fd88f41" id="r_acac38800542539310ecd57552fd88f41"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#acac38800542539310ecd57552fd88f41">ALCOR_CLONE_VFORK</a>&#160;&#160;&#160;0x00004000u</td></tr>
+<tr class="memitem:acac38800542539310ecd57552fd88f41" id="r_acac38800542539310ecd57552fd88f41"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#acac38800542539310ecd57552fd88f41">ALCOR_CLONE_VFORK</a>&#160;&#160;&#160;0x00004000u</td></tr>
 <tr class="separator:acac38800542539310ecd57552fd88f41"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ab1f7bb978f3d5bc1da1ddb745c8e0c6e" id="r_ab1f7bb978f3d5bc1da1ddb745c8e0c6e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#ab1f7bb978f3d5bc1da1ddb745c8e0c6e">ALCOR_CLONE_THREAD</a>&#160;&#160;&#160;0x00010000u</td></tr>
+<tr class="memitem:ab1f7bb978f3d5bc1da1ddb745c8e0c6e" id="r_ab1f7bb978f3d5bc1da1ddb745c8e0c6e"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#ab1f7bb978f3d5bc1da1ddb745c8e0c6e">ALCOR_CLONE_THREAD</a>&#160;&#160;&#160;0x00010000u</td></tr>
 <tr class="separator:ab1f7bb978f3d5bc1da1ddb745c8e0c6e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a57cae3540bee9eadf8f8eb8233538f72" id="r_a57cae3540bee9eadf8f8eb8233538f72"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a57cae3540bee9eadf8f8eb8233538f72">ALCOR_CLONE_SYSVSEM</a>&#160;&#160;&#160;0x00040000u</td></tr>
+<tr class="memitem:a57cae3540bee9eadf8f8eb8233538f72" id="r_a57cae3540bee9eadf8f8eb8233538f72"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a57cae3540bee9eadf8f8eb8233538f72">ALCOR_CLONE_SYSVSEM</a>&#160;&#160;&#160;0x00040000u</td></tr>
 <tr class="separator:a57cae3540bee9eadf8f8eb8233538f72"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a072c633adacfbb7548dc5d6d9564b267" id="r_a072c633adacfbb7548dc5d6d9564b267"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a072c633adacfbb7548dc5d6d9564b267">ALCOR_CLONE_SETTLS</a>&#160;&#160;&#160;0x00080000u</td></tr>
+<tr class="memitem:a072c633adacfbb7548dc5d6d9564b267" id="r_a072c633adacfbb7548dc5d6d9564b267"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a072c633adacfbb7548dc5d6d9564b267">ALCOR_CLONE_SETTLS</a>&#160;&#160;&#160;0x00080000u</td></tr>
 <tr class="separator:a072c633adacfbb7548dc5d6d9564b267"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6a7be1860605a39812fe33266528f482" id="r_a6a7be1860605a39812fe33266528f482"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a6a7be1860605a39812fe33266528f482">ALCOR_CLONE_PARENT_SETTID</a>&#160;&#160;&#160;0x00100000u</td></tr>
+<tr class="memitem:a6a7be1860605a39812fe33266528f482" id="r_a6a7be1860605a39812fe33266528f482"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a6a7be1860605a39812fe33266528f482">ALCOR_CLONE_PARENT_SETTID</a>&#160;&#160;&#160;0x00100000u</td></tr>
 <tr class="separator:a6a7be1860605a39812fe33266528f482"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a12a38906249629c685b1529289e9951e" id="r_a12a38906249629c685b1529289e9951e"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a12a38906249629c685b1529289e9951e">ALCOR_CLONE_CHILD_CLEARTID</a>&#160;&#160;&#160;0x00200000u</td></tr>
+<tr class="memitem:a12a38906249629c685b1529289e9951e" id="r_a12a38906249629c685b1529289e9951e"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a12a38906249629c685b1529289e9951e">ALCOR_CLONE_CHILD_CLEARTID</a>&#160;&#160;&#160;0x00200000u</td></tr>
 <tr class="separator:a12a38906249629c685b1529289e9951e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a834416afe5a77cd8395c2d46531d8ad2" id="r_a834416afe5a77cd8395c2d46531d8ad2"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a834416afe5a77cd8395c2d46531d8ad2">ALCOR_CLONE_DETACHED</a>&#160;&#160;&#160;0x00400000u</td></tr>
+<tr class="memitem:a834416afe5a77cd8395c2d46531d8ad2" id="r_a834416afe5a77cd8395c2d46531d8ad2"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a834416afe5a77cd8395c2d46531d8ad2">ALCOR_CLONE_DETACHED</a>&#160;&#160;&#160;0x00400000u</td></tr>
 <tr class="separator:a834416afe5a77cd8395c2d46531d8ad2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af62456331f781fbdf2ac3dfca8c1f7b5" id="r_af62456331f781fbdf2ac3dfca8c1f7b5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#af62456331f781fbdf2ac3dfca8c1f7b5">ALCOR_CLONE_CHILD_SETTID</a>&#160;&#160;&#160;0x01000000u</td></tr>
+<tr class="memitem:af62456331f781fbdf2ac3dfca8c1f7b5" id="r_af62456331f781fbdf2ac3dfca8c1f7b5"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#af62456331f781fbdf2ac3dfca8c1f7b5">ALCOR_CLONE_CHILD_SETTID</a>&#160;&#160;&#160;0x01000000u</td></tr>
 <tr class="separator:af62456331f781fbdf2ac3dfca8c1f7b5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af59b8df4724e2402c6bf057181415357" id="r_af59b8df4724e2402c6bf057181415357"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#af59b8df4724e2402c6bf057181415357">ALCOR_CSIGNAL</a>&#160;&#160;&#160;0x000000ffu</td></tr>
+<tr class="memitem:af59b8df4724e2402c6bf057181415357" id="r_af59b8df4724e2402c6bf057181415357"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#af59b8df4724e2402c6bf057181415357">ALCOR_CSIGNAL</a>&#160;&#160;&#160;0x000000ffu</td></tr>
 <tr class="separator:af59b8df4724e2402c6bf057181415357"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afa288d86b242c3005425a9c0f1682544" id="r_afa288d86b242c3005425a9c0f1682544"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#afa288d86b242c3005425a9c0f1682544">WNOHANG</a>&#160;&#160;&#160;1</td></tr>
+<tr class="memitem:afa288d86b242c3005425a9c0f1682544" id="r_afa288d86b242c3005425a9c0f1682544"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#afa288d86b242c3005425a9c0f1682544">WNOHANG</a>&#160;&#160;&#160;1</td></tr>
 <tr class="memdesc:afa288d86b242c3005425a9c0f1682544"><td class="mdescLeft">&#160;</td><td class="mdescRight">waitpid option: return immediately if no child has exited.  <br /></td></tr>
 <tr class="separator:afa288d86b242c3005425a9c0f1682544"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr><td colspan="2"><div class="groupHeader">Page fault error code</div></td></tr>
+<tr class="memitem:a9fd0f7093a9041e006475429833625a5" id="r_a9fd0f7093a9041e006475429833625a5"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a9fd0f7093a9041e006475429833625a5">PF_ERROR_PRESENT</a>&#160;&#160;&#160;(1u &lt;&lt; 0)</td></tr>
+<tr class="separator:a9fd0f7093a9041e006475429833625a5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a7c5edf3073f5bb45e99d539e9a1b9119" id="r_a7c5edf3073f5bb45e99d539e9a1b9119"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a7c5edf3073f5bb45e99d539e9a1b9119">PF_ERROR_WRITE</a>&#160;&#160;&#160;(1u &lt;&lt; 1)</td></tr>
+<tr class="separator:a7c5edf3073f5bb45e99d539e9a1b9119"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a45915ab71b5e80c0cab0d6cbdc9d17d7" id="r_a45915ab71b5e80c0cab0d6cbdc9d17d7"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a45915ab71b5e80c0cab0d6cbdc9d17d7">PF_ERROR_RESERVED</a>&#160;&#160;&#160;(1u &lt;&lt; 3)</td></tr>
+<tr class="separator:a45915ab71b5e80c0cab0d6cbdc9d17d7"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="typedef-members" name="typedef-members"></a>
 Typedefs</h2></td></tr>
-<tr class="memitem:ab88d5d2d07b3f7e4419bb63165bb65fe" id="r_ab88d5d2d07b3f7e4419bb63165bb65fe"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structsyscall__frame.html">syscall_frame</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a></td></tr>
+<tr class="memitem:ab88d5d2d07b3f7e4419bb63165bb65fe" id="r_ab88d5d2d07b3f7e4419bb63165bb65fe"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structsyscall__frame.html">syscall_frame</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a></td></tr>
 <tr class="separator:ab88d5d2d07b3f7e4419bb63165bb65fe"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aff7d513701a4cbe7d48bb7ecf2cb3d06" id="r_aff7d513701a4cbe7d48bb7ecf2cb3d06"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structelf__image.html">elf_image</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a></td></tr>
+<tr class="memitem:aff7d513701a4cbe7d48bb7ecf2cb3d06" id="r_aff7d513701a4cbe7d48bb7ecf2cb3d06"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structelf__image.html">elf_image</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a></td></tr>
 <tr class="separator:aff7d513701a4cbe7d48bb7ecf2cb3d06"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a410389226d852146a969a8bca7b175ff" id="r_a410389226d852146a969a8bca7b175ff"><td class="memItemLeft" align="right" valign="top">typedef struct <a class="el" href="structproc.html">proc</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a></td></tr>
+<tr class="memitem:a410389226d852146a969a8bca7b175ff" id="r_a410389226d852146a969a8bca7b175ff"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structproc.html">proc</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a></td></tr>
 <tr class="memdesc:a410389226d852146a969a8bca7b175ff"><td class="mdescLeft">&#160;</td><td class="mdescRight">Process Control Block.  <br /></td></tr>
 <tr class="separator:a410389226d852146a969a8bca7b175ff"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
@@ -191,76 +196,64 @@ Enumerations</h2></td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:ab7bc9c30773a592b17f64407e705532c" id="r_ab7bc9c30773a592b17f64407e705532c"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#ab7bc9c30773a592b17f64407e705532c">proc_leader</a> (<a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *p)</td></tr>
+<tr class="memitem:ab7bc9c30773a592b17f64407e705532c" id="r_ab7bc9c30773a592b17f64407e705532c"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#ab7bc9c30773a592b17f64407e705532c">proc_leader</a> (<a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">p</a>)</td></tr>
 <tr class="separator:ab7bc9c30773a592b17f64407e705532c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afdd9e124a2e47f620d4165b86713c516" id="r_afdd9e124a2e47f620d4165b86713c516"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#afdd9e124a2e47f620d4165b86713c516">proc_init</a> (void)</td></tr>
+<tr class="memitem:afdd9e124a2e47f620d4165b86713c516" id="r_afdd9e124a2e47f620d4165b86713c516"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#afdd9e124a2e47f620d4165b86713c516">proc_init</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="memdesc:afdd9e124a2e47f620d4165b86713c516"><td class="mdescLeft">&#160;</td><td class="mdescRight">Initialize process subsystem.  <br /></td></tr>
 <tr class="separator:afdd9e124a2e47f620d4165b86713c516"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ad849c5156bdc5fb8229a60a9fc0157ac" id="r_ad849c5156bdc5fb8229a60a9fc0157ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#ad849c5156bdc5fb8229a60a9fc0157ac">proc_current</a> (void)</td></tr>
+<tr class="memitem:ad849c5156bdc5fb8229a60a9fc0157ac" id="r_ad849c5156bdc5fb8229a60a9fc0157ac"><td class="memItemLeft" align="right" valign="top"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#ad849c5156bdc5fb8229a60a9fc0157ac">proc_current</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="memdesc:ad849c5156bdc5fb8229a60a9fc0157ac"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get the current running process.  <br /></td></tr>
 <tr class="separator:ad849c5156bdc5fb8229a60a9fc0157ac"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a11b3f2c233e420311b91d58b4cf1c777" id="r_a11b3f2c233e420311b91d58b4cf1c777"><td class="memItemLeft" align="right" valign="top">int&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a11b3f2c233e420311b91d58b4cf1c777">proc_table_index</a> (const <a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *p)</td></tr>
-<tr class="memdesc:a11b3f2c233e420311b91d58b4cf1c777"><td class="mdescLeft">&#160;</td><td class="mdescRight">Index of <code>in</code> the kernel process table (0 .. PROC_MAX-1), or -1 if <code>is</code> NULL or not a current table slot.  <br /></td></tr>
-<tr class="separator:a11b3f2c233e420311b91d58b4cf1c777"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af54f572ae171e2176cb67d7b16b30f50" id="r_af54f572ae171e2176cb67d7b16b30f50"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#af54f572ae171e2176cb67d7b16b30f50">proc_create_mem</a> (const char *name, const void *elf_data, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> elf_size, char *const argv[], char *const envp[])</td></tr>
-<tr class="memdesc:af54f572ae171e2176cb67d7b16b30f50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Create a process from an ELF image held in kernel memory.  <br /></td></tr>
-<tr class="separator:af54f572ae171e2176cb67d7b16b30f50"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a916f6799bcbfee16430e01cb28f57514" id="r_a916f6799bcbfee16430e01cb28f57514"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a916f6799bcbfee16430e01cb28f57514">proc_tick</a> (void)</td></tr>
+<tr class="memitem:a916f6799bcbfee16430e01cb28f57514" id="r_a916f6799bcbfee16430e01cb28f57514"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a916f6799bcbfee16430e01cb28f57514">proc_tick</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="memdesc:a916f6799bcbfee16430e01cb28f57514"><td class="mdescLeft">&#160;</td><td class="mdescRight">Timer IRQ hook: request reschedule at next syscall return.  <br /></td></tr>
 <tr class="separator:a916f6799bcbfee16430e01cb28f57514"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ae82260def3c053c895a522d59223af06" id="r_ae82260def3c053c895a522d59223af06"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#ae82260def3c053c895a522d59223af06">proc_check_resched</a> (void)</td></tr>
-<tr class="memdesc:ae82260def3c053c895a522d59223af06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Syscall exit hook: run scheduler if <a class="el" href="proc_8c.html#a916f6799bcbfee16430e01cb28f57514">proc_tick</a> flagged preemption.  <br /></td></tr>
+<tr class="memitem:ae82260def3c053c895a522d59223af06" id="r_ae82260def3c053c895a522d59223af06"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#ae82260def3c053c895a522d59223af06">proc_check_resched</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:ae82260def3c053c895a522d59223af06"><td class="mdescLeft">&#160;</td><td class="mdescRight">Syscall exit hook: run scheduler if <a class="el" href="sched_8c.html#a916f6799bcbfee16430e01cb28f57514">proc_tick</a> flagged preemption.  <br /></td></tr>
 <tr class="separator:ae82260def3c053c895a522d59223af06"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5860343a3cab699fd674ef9dc96a859f" id="r_a5860343a3cab699fd674ef9dc96a859f"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a5860343a3cab699fd674ef9dc96a859f">proc_exit</a> (<a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> code) <a class="el" href="struct____attribute____.html">__attribute__</a>((noreturn))</td></tr>
+<tr class="memitem:a5860343a3cab699fd674ef9dc96a859f" id="r_a5860343a3cab699fd674ef9dc96a859f"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a5860343a3cab699fd674ef9dc96a859f">proc_exit</a> (<a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">code</a>) <a class="el" href="struct____attribute____.html">__attribute__</a>((<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">noreturn</a>))</td></tr>
 <tr class="memdesc:a5860343a3cab699fd674ef9dc96a859f"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exit the current process with the given exit code.  <br /></td></tr>
 <tr class="separator:a5860343a3cab699fd674ef9dc96a859f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:acdd7550e98445485599c7d9a022aead2" id="r_acdd7550e98445485599c7d9a022aead2"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#acdd7550e98445485599c7d9a022aead2">proc_exit_group</a> (<a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> code) <a class="el" href="struct____attribute____.html">__attribute__</a>((noreturn))</td></tr>
-<tr class="memdesc:acdd7550e98445485599c7d9a022aead2"><td class="mdescLeft">&#160;</td><td class="mdescRight">Exit the current process with the given exit code.  <br /></td></tr>
+<tr class="memitem:acdd7550e98445485599c7d9a022aead2" id="r_acdd7550e98445485599c7d9a022aead2"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#acdd7550e98445485599c7d9a022aead2">proc_exit_group</a> (<a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">code</a>) <a class="el" href="struct____attribute____.html">__attribute__</a>((<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">noreturn</a>))</td></tr>
 <tr class="separator:acdd7550e98445485599c7d9a022aead2"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a0acb0ee4337dd7c6df34ab5c64feff50" id="r_a0acb0ee4337dd7c6df34ab5c64feff50"><td class="memItemLeft" align="right" valign="top">bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a0acb0ee4337dd7c6df34ab5c64feff50">proc_handle_page_fault</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> address, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> error_code)</td></tr>
-<tr class="memdesc:a0acb0ee4337dd7c6df34ab5c64feff50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Resolve a fault in a demand-paged ELF segment or user stack.  <br /></td></tr>
+<tr class="memitem:a0acb0ee4337dd7c6df34ab5c64feff50" id="r_a0acb0ee4337dd7c6df34ab5c64feff50"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a0acb0ee4337dd7c6df34ab5c64feff50">proc_handle_page_fault</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="sys__misc_8c.html#ab3deb0dc6a58eade3e9134726e72d9d6">address</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> error_code)</td></tr>
+<tr class="memdesc:a0acb0ee4337dd7c6df34ab5c64feff50"><td class="mdescLeft">&#160;</td><td class="mdescRight">Give the page that a user address lacks: executable, stack, lazy mapping, or copy of a page shared by <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fork()</a>.  <br /></td></tr>
 <tr class="separator:a0acb0ee4337dd7c6df34ab5c64feff50"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a6a505a763018bb704b23f24074faf131" id="r_a6a505a763018bb704b23f24074faf131"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a6a505a763018bb704b23f24074faf131">proc_wait</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pid)</td></tr>
-<tr class="memdesc:a6a505a763018bb704b23f24074faf131"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wait for a child process to exit.  <br /></td></tr>
-<tr class="separator:a6a505a763018bb704b23f24074faf131"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a6915d539f11de3b93e8316c67f23301b" id="r_a6915d539f11de3b93e8316c67f23301b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a6915d539f11de3b93e8316c67f23301b">proc_waitpid</a> (<a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> pid, <a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> *status, <a class="el" href="types_8h.html#a48d6cd8e4135fb2ff7e7f2dac84089ec">i32</a> options)</td></tr>
 <tr class="memdesc:a6915d539f11de3b93e8316c67f23301b"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wait for any child or specific child process.  <br /></td></tr>
 <tr class="separator:a6915d539f11de3b93e8316c67f23301b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a343bbb181246db8a2491f82d14f9d26e" id="r_a343bbb181246db8a2491f82d14f9d26e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a343bbb181246db8a2491f82d14f9d26e">proc_fork</a> (const void *<a class="el" href="structsyscall__frame.html">syscall_frame</a>)</td></tr>
+<tr class="memitem:a343bbb181246db8a2491f82d14f9d26e" id="r_a343bbb181246db8a2491f82d14f9d26e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a343bbb181246db8a2491f82d14f9d26e">proc_fork</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *<a class="el" href="structsyscall__frame.html">syscall_frame</a>)</td></tr>
 <tr class="memdesc:a343bbb181246db8a2491f82d14f9d26e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Fork the current process.  <br /></td></tr>
 <tr class="separator:a343bbb181246db8a2491f82d14f9d26e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a80b44e07e0b28d0fc3c77cbdc533e0de" id="r_a80b44e07e0b28d0fc3c77cbdc533e0de"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a80b44e07e0b28d0fc3c77cbdc533e0de">proc_clone</a> (const <a class="el" href="cpu_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a> *frame, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> child_stack, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> clone_flags, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> parent_tid, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> child_tid, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> tls)</td></tr>
-<tr class="memdesc:a80b44e07e0b28d0fc3c77cbdc533e0de"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clone the task like fork, but the child resumes with user RSP <code>child_stack</code> when non-zero (musl <code>posix_spawn</code>, <code>faccessat</code> helper); when zero, same as fork (parent RSP).  <br /></td></tr>
-<tr class="separator:a80b44e07e0b28d0fc3c77cbdc533e0de"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a5e1231c2ae377d286aa81bc975ce6c70" id="r_a5e1231c2ae377d286aa81bc975ce6c70"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a5e1231c2ae377d286aa81bc975ce6c70">proc_notify_exec</a> (const <a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *p)</td></tr>
-<tr class="memdesc:a5e1231c2ae377d286aa81bc975ce6c70"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wake a vfork-blocked parent after exec succeeds and cloexec fds are closed. Call from sys_execve AFTER <a class="el" href="vfs_8c.html#af6327136c16b7ac891a514ec683d89d1" title="Close every fd in the calling process that has FD_CLOEXEC set.">vfs_proc_close_cloexec_fds()</a>.  <br /></td></tr>
-<tr class="separator:a5e1231c2ae377d286aa81bc975ce6c70"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a9e54e9500784e83d9e222135c963b730" id="r_a9e54e9500784e83d9e222135c963b730"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a9e54e9500784e83d9e222135c963b730">proc_exec_replace_image</a> (<a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *p, const char *name, <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> elf_fd, char *const argv[], char *const envp[])</td></tr>
-<tr class="memdesc:a9e54e9500784e83d9e222135c963b730"><td class="mdescLeft">&#160;</td><td class="mdescRight">POSIX-style exec: replace <code>p's</code> user image with the ELF read from <code>elf_fd</code>. Tears down the current user mappings, loads the new ELF, and builds a fresh user stack with <code>argv</code>.  <br /></td></tr>
-<tr class="separator:a9e54e9500784e83d9e222135c963b730"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a519d80de2936bf56c8e7190072ed98a7" id="r_a519d80de2936bf56c8e7190072ed98a7"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a519d80de2936bf56c8e7190072ed98a7">proc_capture_default_fpu</a> (bool avx)</td></tr>
-<tr class="separator:a519d80de2936bf56c8e7190072ed98a7"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a42b0a4a25611290b8068406072f8d171" id="r_a42b0a4a25611290b8068406072f8d171"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a42b0a4a25611290b8068406072f8d171">proc_switch</a> (<a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *next)</td></tr>
+<tr class="memitem:a7c40b6ae57090e6129b798be475c9a28" id="r_a7c40b6ae57090e6129b798be475c9a28"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a7c40b6ae57090e6129b798be475c9a28">proc_clone</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="cpu_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a> *frame, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">child_stack</a>, <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">clone_flags</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ptid</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ctid</a>, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">tls</a>)</td></tr>
+<tr class="memdesc:a7c40b6ae57090e6129b798be475c9a28"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clone the task like fork, but the child resumes with user RSP <code>child_stack</code> when non-zero (musl <code>posix_spawn</code>, <code>faccessat</code> helper); when zero, same as fork (parent RSP).  <br /></td></tr>
+<tr class="separator:a7c40b6ae57090e6129b798be475c9a28"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1f9519ca3355a435d06b73e0fdd09c8e" id="r_a1f9519ca3355a435d06b73e0fdd09c8e"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a1f9519ca3355a435d06b73e0fdd09c8e">proc_exec</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path, <a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> fd, <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> argv[], <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> envp[])</td></tr>
+<tr class="memdesc:a1f9519ca3355a435d06b73e0fdd09c8e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Replace the program of the current process.  <br /></td></tr>
+<tr class="separator:a1f9519ca3355a435d06b73e0fdd09c8e"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a42b0a4a25611290b8068406072f8d171" id="r_a42b0a4a25611290b8068406072f8d171"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a42b0a4a25611290b8068406072f8d171">proc_switch</a> (<a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *next)</td></tr>
 <tr class="memdesc:a42b0a4a25611290b8068406072f8d171"><td class="mdescLeft">&#160;</td><td class="mdescRight">Switch to a process (called by scheduler or exec).  <br /></td></tr>
 <tr class="separator:a42b0a4a25611290b8068406072f8d171"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af5326db3dd023e5ba163fb0b7c4cfc78" id="r_af5326db3dd023e5ba163fb0b7c4cfc78"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#af5326db3dd023e5ba163fb0b7c4cfc78">proc_schedule</a> (void)</td></tr>
+<tr class="memitem:af5326db3dd023e5ba163fb0b7c4cfc78" id="r_af5326db3dd023e5ba163fb0b7c4cfc78"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#af5326db3dd023e5ba163fb0b7c4cfc78">proc_schedule</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="memdesc:af5326db3dd023e5ba163fb0b7c4cfc78"><td class="mdescLeft">&#160;</td><td class="mdescRight">Schedule the next process to run.  <br /></td></tr>
 <tr class="separator:af5326db3dd023e5ba163fb0b7c4cfc78"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7252d4cb0ebec561f76091963a6dbe6a" id="r_a7252d4cb0ebec561f76091963a6dbe6a"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a7252d4cb0ebec561f76091963a6dbe6a">proc_block</a> (<a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *p)</td></tr>
-<tr class="memdesc:a7252d4cb0ebec561f76091963a6dbe6a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Block <code>p</code> (set state to BLOCKED). Call before <a class="el" href="proc_8h.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run.">proc_schedule()</a>.  <br /></td></tr>
-<tr class="separator:a7252d4cb0ebec561f76091963a6dbe6a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac88ca3415dfbf7f7ceac9528d43b4951" id="r_ac88ca3415dfbf7f7ceac9528d43b4951"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#ac88ca3415dfbf7f7ceac9528d43b4951">proc_wake</a> (<a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *p)</td></tr>
-<tr class="memdesc:ac88ca3415dfbf7f7ceac9528d43b4951"><td class="mdescLeft">&#160;</td><td class="mdescRight">Wake <code>p</code> if it is blocked (set state to READY). Safe from IRQ.  <br /></td></tr>
-<tr class="separator:ac88ca3415dfbf7f7ceac9528d43b4951"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a85e42547090547fe92f2337caed4cdf9" id="r_a85e42547090547fe92f2337caed4cdf9"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a85e42547090547fe92f2337caed4cdf9">proc_irq_return</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:a85e42547090547fe92f2337caed4cdf9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Before an interrupt returns to user code: run another process if one was woken or if the time is over, and obey a signal that kills.  <br /></td></tr>
+<tr class="separator:a85e42547090547fe92f2337caed4cdf9"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:a83048efe1b9806dbf8041cf77680cae6" id="r_a83048efe1b9806dbf8041cf77680cae6"><td class="memItemLeft" align="right" valign="top"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a83048efe1b9806dbf8041cf77680cae6">proc_get</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pid)</td></tr>
 <tr class="memdesc:a83048efe1b9806dbf8041cf77680cae6"><td class="mdescLeft">&#160;</td><td class="mdescRight">Get process by PID.  <br /></td></tr>
 <tr class="separator:a83048efe1b9806dbf8041cf77680cae6"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a05d8256bb38d6c73fef205ea13c91871" id="r_a05d8256bb38d6c73fef205ea13c91871"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a05d8256bb38d6c73fef205ea13c91871">proc_start_first</a> (const void *elf_data, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> elf_size, const char *name, const char *exe_path)</td></tr>
-<tr class="memdesc:a05d8256bb38d6c73fef205ea13c91871"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the first user process (from kernel main).  <br /></td></tr>
-<tr class="separator:a05d8256bb38d6c73fef205ea13c91871"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3975f56865124cda72a802095c64b267" id="r_a3975f56865124cda72a802095c64b267"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a3975f56865124cda72a802095c64b267">proc_enter_first_time</a> (void)</td></tr>
-<tr class="memdesc:a3975f56865124cda72a802095c64b267"><td class="mdescLeft">&#160;</td><td class="mdescRight">Entry point for newly created processes (defined in proc.asm).  <br /></td></tr>
-<tr class="separator:a3975f56865124cda72a802095c64b267"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a28321efb5bc69f64611f0c84121c14f5" id="r_a28321efb5bc69f64611f0c84121c14f5"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a28321efb5bc69f64611f0c84121c14f5">proc_group_session</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pgid)</td></tr>
+<tr class="memdesc:a28321efb5bc69f64611f0c84121c14f5"><td class="mdescLeft">&#160;</td><td class="mdescRight">Session of a process group, 0 if the group does not exist.  <br /></td></tr>
+<tr class="separator:a28321efb5bc69f64611f0c84121c14f5"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a2cd4af0483598d20a91af097ef269e31" id="r_a2cd4af0483598d20a91af097ef269e31"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#a2cd4af0483598d20a91af097ef269e31">proc_set_group</a> (<a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pid, <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pgid)</td></tr>
+<tr class="memdesc:a2cd4af0483598d20a91af097ef269e31"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">setpgid(2)</a>: move a process or a child to the group <code>pgid</code>.  <br /></td></tr>
+<tr class="separator:a2cd4af0483598d20a91af097ef269e31"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:acc800d1fbd7c9770b93b8e2b1185f3cc" id="r_acc800d1fbd7c9770b93b8e2b1185f3cc"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#acc800d1fbd7c9770b93b8e2b1185f3cc">proc_new_session</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:acc800d1fbd7c9770b93b8e2b1185f3cc"><td class="mdescLeft">&#160;</td><td class="mdescRight"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">setsid(2)</a>.  <br /></td></tr>
+<tr class="separator:acc800d1fbd7c9770b93b8e2b1185f3cc"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:af48ef070397b1d4b5ec6de39f59295bd" id="r_af48ef070397b1d4b5ec6de39f59295bd"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="proc_8h.html#af48ef070397b1d4b5ec6de39f59295bd">proc_start_first</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *path)</td></tr>
+<tr class="memdesc:af48ef070397b1d4b5ec6de39f59295bd"><td class="mdescLeft">&#160;</td><td class="mdescRight">Start the process 1.  <br /></td></tr>
+<tr class="separator:af48ef070397b1d4b5ec6de39f59295bd"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>Process management and scheduling. </p>
@@ -273,7 +266,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define ALCOR_CLONE_CHILD_CLEARTID&#160;&#160;&#160;0x00200000u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> ALCOR_CLONE_CHILD_CLEARTID&#160;&#160;&#160;0x00200000u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -287,7 +280,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define ALCOR_CLONE_CHILD_SETTID&#160;&#160;&#160;0x01000000u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> ALCOR_CLONE_CHILD_SETTID&#160;&#160;&#160;0x01000000u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -301,7 +294,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define ALCOR_CLONE_DETACHED&#160;&#160;&#160;0x00400000u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> ALCOR_CLONE_DETACHED&#160;&#160;&#160;0x00400000u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -315,7 +308,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define ALCOR_CLONE_FILES&#160;&#160;&#160;0x00000400u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> ALCOR_CLONE_FILES&#160;&#160;&#160;0x00000400u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -329,7 +322,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define ALCOR_CLONE_FS&#160;&#160;&#160;0x00000200u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> ALCOR_CLONE_FS&#160;&#160;&#160;0x00000200u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -343,7 +336,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define ALCOR_CLONE_PARENT_SETTID&#160;&#160;&#160;0x00100000u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> ALCOR_CLONE_PARENT_SETTID&#160;&#160;&#160;0x00100000u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -357,7 +350,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define ALCOR_CLONE_SETTLS&#160;&#160;&#160;0x00080000u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> ALCOR_CLONE_SETTLS&#160;&#160;&#160;0x00080000u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -371,7 +364,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define ALCOR_CLONE_SIGHAND&#160;&#160;&#160;0x00000800u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> ALCOR_CLONE_SIGHAND&#160;&#160;&#160;0x00000800u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -385,7 +378,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define ALCOR_CLONE_SYSVSEM&#160;&#160;&#160;0x00040000u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> ALCOR_CLONE_SYSVSEM&#160;&#160;&#160;0x00040000u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -399,7 +392,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define ALCOR_CLONE_THREAD&#160;&#160;&#160;0x00010000u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> ALCOR_CLONE_THREAD&#160;&#160;&#160;0x00010000u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -413,7 +406,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define ALCOR_CLONE_VFORK&#160;&#160;&#160;0x00004000u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> ALCOR_CLONE_VFORK&#160;&#160;&#160;0x00004000u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -427,7 +420,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define ALCOR_CLONE_VM&#160;&#160;&#160;0x00000100u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> ALCOR_CLONE_VM&#160;&#160;&#160;0x00000100u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -442,7 +435,65 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define ALCOR_CSIGNAL&#160;&#160;&#160;0x000000ffu</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> ALCOR_CSIGNAL&#160;&#160;&#160;0x000000ffu</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="ab2eadcd3a2f3655c8f3b293bb04de477" name="ab2eadcd3a2f3655c8f3b293bb04de477"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ab2eadcd3a2f3655c8f3b293bb04de477">&#9670;&#160;</a></span>INIT_PID</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> INIT_PID&#160;&#160;&#160;1</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>First process. It gets the processes that lose their parent. </p>
+
+</div>
+</div>
+<a id="a9fd0f7093a9041e006475429833625a5" name="a9fd0f7093a9041e006475429833625a5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a9fd0f7093a9041e006475429833625a5">&#9670;&#160;</a></span>PF_ERROR_PRESENT</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> PF_ERROR_PRESENT&#160;&#160;&#160;(1u &lt;&lt; 0)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a45915ab71b5e80c0cab0d6cbdc9d17d7" name="a45915ab71b5e80c0cab0d6cbdc9d17d7"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a45915ab71b5e80c0cab0d6cbdc9d17d7">&#9670;&#160;</a></span>PF_ERROR_RESERVED</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> PF_ERROR_RESERVED&#160;&#160;&#160;(1u &lt;&lt; 3)</td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+</div>
+</div>
+<a id="a7c5edf3073f5bb45e99d539e9a1b9119" name="a7c5edf3073f5bb45e99d539e9a1b9119"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c5edf3073f5bb45e99d539e9a1b9119">&#9670;&#160;</a></span>PF_ERROR_WRITE</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> PF_ERROR_WRITE&#160;&#160;&#160;(1u &lt;&lt; 1)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -456,28 +507,12 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PROC_EXE_PATH_MAX&#160;&#160;&#160;256</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> PROC_EXE_PATH_MAX&#160;&#160;&#160;256</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Stored path for <code>/proc/self/exe</code> (LLVM, musl <code>realpath</code>). </p>
-
-</div>
-</div>
-<a id="ae52205e439c54dee85d649e57a0b1570" name="ae52205e439c54dee85d649e57a0b1570"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ae52205e439c54dee85d649e57a0b1570">&#9670;&#160;</a></span>PROC_KBD_LINE_CAP</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define PROC_KBD_LINE_CAP&#160;&#160;&#160;256</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Canonical kbd line edit + ready buffers (stdin discipline). </p>
 
 </div>
 </div>
@@ -488,7 +523,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PROC_KERNEL_STACK&#160;&#160;&#160;(8ULL * 1024)</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> PROC_KERNEL_STACK&#160;&#160;&#160;(8<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">ULL</a> * 1024)</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -504,7 +539,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PROC_MAX&#160;&#160;&#160;64</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> PROC_MAX&#160;&#160;&#160;64</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -520,7 +555,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PROC_MAX_ARG_STRLEN&#160;&#160;&#160;384</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> PROC_MAX_ARG_STRLEN&#160;&#160;&#160;384</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -536,12 +571,12 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PROC_MAX_ARGV&#160;&#160;&#160;128</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> PROC_MAX_ARGV&#160;&#160;&#160;128</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Max argv entries for execve / ELF stack build (clang → cc1 needs many). </p>
+<p>Max argv entries for execve / ELF stack build (clang -&gt; cc1 needs many). </p>
 
 </div>
 </div>
@@ -552,28 +587,12 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PROC_NAME_MAX&#160;&#160;&#160;32</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> PROC_NAME_MAX&#160;&#160;&#160;32</td>
         </tr>
       </table>
 </div><div class="memdoc">
 
 <p>Maximum process name length. </p>
-
-</div>
-</div>
-<a id="a6663442b8592a274e22623a571c7fa1f" name="a6663442b8592a274e22623a571c7fa1f"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6663442b8592a274e22623a571c7fa1f">&#9670;&#160;</a></span>PROC_USER_STACK</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">#define PROC_USER_STACK&#160;&#160;&#160;(8ULL * 1024 * 1024)</td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>User stack size per process. </p>
 
 </div>
 </div>
@@ -584,7 +603,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define WNOHANG&#160;&#160;&#160;1</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> WNOHANG&#160;&#160;&#160;1</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -601,7 +620,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">typedef struct <a class="el" href="structelf__image.html">elf_image</a> <a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a></td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structelf__image.html">elf_image</a> <a class="el" href="elf_8h.html#aff7d513701a4cbe7d48bb7ecf2cb3d06">elf_image_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -615,7 +634,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">typedef struct <a class="el" href="structproc.html">proc</a> <a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a></td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structproc.html">proc</a> <a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -631,7 +650,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">typedef struct <a class="el" href="structsyscall__frame.html">syscall_frame</a> <a class="el" href="cpu_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a></td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">typedef</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">struct</a> <a class="el" href="structsyscall__frame.html">syscall_frame</a> <a class="el" href="cpu_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -646,7 +665,7 @@ Functions</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">enum <a class="el" href="proc_8h.html#a59775280f5f039f80ce5d63993e40484">proc_state_t</a></td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">enum</a> <a class="el" href="proc_8h.html#a59775280f5f039f80ce5d63993e40484">proc_state_t</a></td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -664,55 +683,6 @@ Functions</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="a7252d4cb0ebec561f76091963a6dbe6a" name="a7252d4cb0ebec561f76091963a6dbe6a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7252d4cb0ebec561f76091963a6dbe6a">&#9670;&#160;</a></span>proc_block()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void proc_block </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td>
-          <td class="paramname"><em>p</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Block <code>p</code> (set state to BLOCKED). Call before <a class="el" href="proc_8h.html#af5326db3dd023e5ba163fb0b7c4cfc78" title="Schedule the next process to run.">proc_schedule()</a>. </p>
-
-</div>
-</div>
-<a id="a519d80de2936bf56c8e7190072ed98a7" name="a519d80de2936bf56c8e7190072ed98a7"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a519d80de2936bf56c8e7190072ed98a7">&#9670;&#160;</a></span>proc_capture_default_fpu()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void proc_capture_default_fpu </td>
-          <td>(</td>
-          <td class="paramtype">bool&#160;</td>
-          <td class="paramname"><em>avx</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-<p>After XCR0 setup: snapshot a clean FPU/SSE state (see cpu_enable_sse). </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a519d80de2936bf56c8e7190072ed98a7_cgraph.svg" width="327" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a519d80de2936bf56c8e7190072ed98a7_icgraph.svg" width="371" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
 <a id="ae82260def3c053c895a522d59223af06" name="ae82260def3c053c895a522d59223af06"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#ae82260def3c053c895a522d59223af06">&#9670;&#160;</a></span>proc_check_resched()</h2>
 
@@ -720,18 +690,16 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void proc_check_resched </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> proc_check_resched </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Syscall exit hook: run scheduler if <a class="el" href="proc_8c.html#a916f6799bcbfee16430e01cb28f57514">proc_tick</a> flagged preemption. </p>
-<p>Syscall exit hook: run scheduler if <a class="el" href="proc_8c.html#a916f6799bcbfee16430e01cb28f57514">proc_tick</a> flagged preemption.</p>
-<p>Called from syscall_dispatch before returning to user mode. </p>
+<p>Syscall exit hook: run scheduler if <a class="el" href="sched_8c.html#a916f6799bcbfee16430e01cb28f57514">proc_tick</a> flagged preemption. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -740,13 +708,13 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_ae82260def3c053c895a522d59223af06_icgraph.svg" width="342" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_ae82260def3c053c895a522d59223af06_icgraph.svg" width="342" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="a80b44e07e0b28d0fc3c77cbdc533e0de" name="a80b44e07e0b28d0fc3c77cbdc533e0de"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a80b44e07e0b28d0fc3c77cbdc533e0de">&#9670;&#160;</a></span>proc_clone()</h2>
+<a id="a7c40b6ae57090e6129b798be475c9a28" name="a7c40b6ae57090e6129b798be475c9a28"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a7c40b6ae57090e6129b798be475c9a28">&#9670;&#160;</a></span>proc_clone()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -754,7 +722,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> proc_clone </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="cpu_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a> *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="cpu_8h.html#ab88d5d2d07b3f7e4419bb63165bb65fe">syscall_frame_t</a> *&#160;</td>
           <td class="paramname"><em>frame</em>, </td>
         </tr>
         <tr>
@@ -773,13 +741,13 @@ Here is the caller graph for this function:</div>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>parent_tid</em>, </td>
+          <td class="paramname"><em>ptid</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>child_tid</em>, </td>
+          <td class="paramname"><em>ctid</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
@@ -799,71 +767,12 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a80b44e07e0b28d0fc3c77cbdc533e0de_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a7c40b6ae57090e6129b798be475c9a28_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a80b44e07e0b28d0fc3c77cbdc533e0de_icgraph.svg" width="363" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="af54f572ae171e2176cb67d7b16b30f50" name="af54f572ae171e2176cb67d7b16b30f50"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af54f572ae171e2176cb67d7b16b30f50">&#9670;&#160;</a></span>proc_create_mem()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> proc_create_mem </td>
-          <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>name</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const void *&#160;</td>
-          <td class="paramname"><em>elf_data</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>elf_size</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *const&#160;</td>
-          <td class="paramname"><em>argv</em>[], </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">char *const&#160;</td>
-          <td class="paramname"><em>envp</em>[]&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Create a process from an ELF image held in kernel memory. </p>
-<p>Loading from an open file descriptor is internal (exec path uses <code>proc_exec_replace_image</code>). </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_af54f572ae171e2176cb67d7b16b30f50_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_af54f572ae171e2176cb67d7b16b30f50_icgraph.svg" width="568" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a7c40b6ae57090e6129b798be475c9a28_icgraph.svg" width="363" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -877,7 +786,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> * proc_current </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -885,74 +794,38 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Get the current running process. </p>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to current process or NULL.</dd></dl>
-<p>Get the current running process.</p>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to current process, or NULL if none. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to current process or NULL. </dd></dl>
 
 </div>
 </div>
-<a id="a3975f56865124cda72a802095c64b267" name="a3975f56865124cda72a802095c64b267"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3975f56865124cda72a802095c64b267">&#9670;&#160;</a></span>proc_enter_first_time()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">void proc_enter_first_time </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">extern</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Entry point for newly created processes (defined in proc.asm). </p>
-
-</div>
-</div>
-<a id="a9e54e9500784e83d9e222135c963b730" name="a9e54e9500784e83d9e222135c963b730"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a9e54e9500784e83d9e222135c963b730">&#9670;&#160;</a></span>proc_exec_replace_image()</h2>
+<a id="a1f9519ca3355a435d06b73e0fdd09c8e" name="a1f9519ca3355a435d06b73e0fdd09c8e"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a1f9519ca3355a435d06b73e0fdd09c8e">&#9670;&#160;</a></span>proc_exec()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> proc_exec_replace_image </td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> proc_exec </td>
           <td>(</td>
-          <td class="paramtype"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td>
-          <td class="paramname"><em>p</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>name</em>, </td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>path</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td>
-          <td class="paramname"><em>elf_fd</em>, </td>
+          <td class="paramname"><em>fd</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *const&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a>&#160;</td>
           <td class="paramname"><em>argv</em>[], </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
-          <td class="paramtype">char *const&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a>&#160;</td>
           <td class="paramname"><em>envp</em>[]&#160;</td>
         </tr>
         <tr>
@@ -963,19 +836,18 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>POSIX-style exec: replace <code>p's</code> user image with the ELF read from <code>elf_fd</code>. Tears down the current user mappings, loads the new ELF, and builds a fresh user stack with <code>argv</code>. </p>
-<p>On success <code>p-&gt;user_rip</code> / <code>p-&gt;user_rsp</code> point at the new entry; the caller is responsible for updating its in-flight syscall frame so the sysret return path lands in the new image. On catastrophic failure the old image has already been destroyed and the process can no longer continue — the caller should <code>proc_exit</code>.</p>
-<p>Does not <code>vfs_close</code> <code>elf_fd</code>; the syscall wrapper closes scratch fds after success when appropriate (see <code>sys_execve</code>).</p>
-<dl class="section return"><dt>Returns</dt><dd>0 on success, negative -errno on failure. </dd></dl>
+<p>Replace the program of the current process. </p>
+<p>The new one starts at <code>user_rip</code> with the stack <code>user_rsp:</code> the caller puts them in the frame of its syscall. <code>fd</code> stays open.</p>
+<dl class="section return"><dt>Returns</dt><dd>0, or a negative errno: the old program is then still there. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a9e54e9500784e83d9e222135c963b730_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a1f9519ca3355a435d06b73e0fdd09c8e_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a9e54e9500784e83d9e222135c963b730_icgraph.svg" width="347" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a1f9519ca3355a435d06b73e0fdd09c8e_icgraph.svg" width="375" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -987,7 +859,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void proc_exit </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> proc_exit </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td>
           <td class="paramname"><em>code</em></td><td>)</td>
@@ -997,12 +869,6 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Exit the current process with the given exit code. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">code</td><td>Exit code. </td></tr>
-  </table>
-  </dd>
-</dl>
 
 </div>
 </div>
@@ -1013,7 +879,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void proc_exit_group </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> proc_exit_group </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a>&#160;</td>
           <td class="paramname"><em>code</em></td><td>)</td>
@@ -1021,15 +887,6 @@ Here is the caller graph for this function:</div>
         </tr>
       </table>
 </div><div class="memdoc">
-
-<p>Exit the current process with the given exit code. </p>
-<p>Marks the process as PROC_STATE_ZOMBIE, wakes up the parent if waiting, and schedules another process. Never returns.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">code</td><td>Exit code (typically 0 for success, non-zero for error). </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
@@ -1038,7 +895,7 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_acdd7550e98445485599c7d9a022aead2_icgraph.svg" width="530" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_acdd7550e98445485599c7d9a022aead2_icgraph.svg" width="502" height="236"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1052,7 +909,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> proc_fork </td>
           <td>(</td>
-          <td class="paramtype">const void *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> *&#160;</td>
           <td class="paramname"><em>syscall_frame</em></td><td>)</td>
           <td></td>
         </tr>
@@ -1060,12 +917,6 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Fork the current process. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname"><a class="el" href="structsyscall__frame.html" title="Saved registers on syscall entry (x86_64 System V layout).">syscall_frame</a></td><td>Saved syscall frame. </td></tr>
-  </table>
-  </dd>
-</dl>
 <dl class="section return"><dt>Returns</dt><dd>Child PID in parent, 0 in child, negative on error. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
@@ -1097,24 +948,41 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Get process by PID. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">pid</td><td>Process ID. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to process or NULL.</dd></dl>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">pid</td><td>Process ID to find. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Pointer to process, or NULL if not found. </dd></dl>
+<dl class="section return"><dt>Returns</dt><dd>Pointer to process or NULL. </dd></dl>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a83048efe1b9806dbf8041cf77680cae6_icgraph.svg" width="100%" height="598"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a83048efe1b9806dbf8041cf77680cae6_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+
+</div>
+</div>
+<a id="a28321efb5bc69f64611f0c84121c14f5" name="a28321efb5bc69f64611f0c84121c14f5"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a28321efb5bc69f64611f0c84121c14f5">&#9670;&#160;</a></span>proc_group_session()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> proc_group_session </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>pgid</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Session of a process group, 0 if the group does not exist. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a28321efb5bc69f64611f0c84121c14f5_cgraph.svg" width="300" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a28321efb5bc69f64611f0c84121c14f5_icgraph.svg" width="651" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1126,7 +994,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">bool proc_handle_page_fault </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> proc_handle_page_fault </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
           <td class="paramname"><em>address</em>, </td>
@@ -1145,16 +1013,17 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Resolve a fault in a demand-paged ELF segment or user stack. </p>
+<p>Give the page that a user address lacks: executable, stack, lazy mapping, or copy of a page shared by <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">fork()</a>. </p>
+<dl class="section return"><dt>Returns</dt><dd>false if the access is an error. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a0acb0ee4337dd7c6df34ab5c64feff50_cgraph.svg" width="100%" height="597"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a0acb0ee4337dd7c6df34ab5c64feff50_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a0acb0ee4337dd7c6df34ab5c64feff50_icgraph.svg" width="384" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a0acb0ee4337dd7c6df34ab5c64feff50_icgraph.svg" width="100%" height="382"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -1166,9 +1035,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void proc_init </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> proc_init </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1176,8 +1045,36 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Initialize process subsystem. </p>
-<p>Initialize process subsystem.</p>
-<p>Clears the process table and sets all process slots to FREE state. </p>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_afdd9e124a2e47f620d4165b86713c516_icgraph.svg" width="200" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="a85e42547090547fe92f2337caed4cdf9" name="a85e42547090547fe92f2337caed4cdf9"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a85e42547090547fe92f2337caed4cdf9">&#9670;&#160;</a></span>proc_irq_return()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> proc_irq_return </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Before an interrupt returns to user code: run another process if one was woken or if the time is over, and obey a signal that kills. </p>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a85e42547090547fe92f2337caed4cdf9_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
 
 </div>
 </div>
@@ -1191,7 +1088,7 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static <a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> * proc_leader </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> * proc_leader </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td>
           <td class="paramname"><em>p</em></td><td>)</td>
@@ -1212,34 +1109,33 @@ Here is the caller graph for this function:</div>
 
 </div>
 </div>
-<a id="a5e1231c2ae377d286aa81bc975ce6c70" name="a5e1231c2ae377d286aa81bc975ce6c70"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a5e1231c2ae377d286aa81bc975ce6c70">&#9670;&#160;</a></span>proc_notify_exec()</h2>
+<a id="acc800d1fbd7c9770b93b8e2b1185f3cc" name="acc800d1fbd7c9770b93b8e2b1185f3cc"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#acc800d1fbd7c9770b93b8e2b1185f3cc">&#9670;&#160;</a></span>proc_new_session()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void proc_notify_exec </td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> proc_new_session </td>
           <td>(</td>
-          <td class="paramtype">const <a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td>
-          <td class="paramname"><em>p</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Wake a vfork-blocked parent after exec succeeds and cloexec fds are closed. Call from sys_execve AFTER <a class="el" href="vfs_8c.html#af6327136c16b7ac891a514ec683d89d1" title="Close every fd in the calling process that has FD_CLOEXEC set.">vfs_proc_close_cloexec_fds()</a>. </p>
-<p>Wake a vfork-blocked parent after exec succeeds and cloexec fds are closed. Call from sys_execve AFTER <a class="el" href="vfs_8c.html#af6327136c16b7ac891a514ec683d89d1" title="Close every fd in the calling process that has FD_CLOEXEC set.">vfs_proc_close_cloexec_fds()</a>.</p>
-<p>Wakes a parent that blocked in CLONE_VFORK. Must be called AFTER <a class="el" href="vfs_8c.html#af6327136c16b7ac891a514ec683d89d1" title="Close every fd in the calling process that has FD_CLOEXEC set.">vfs_proc_close_cloexec_fds()</a> so the parent's errpipe read gets EOF. </p>
+<p><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">setsid(2)</a>. </p>
+<dl class="section return"><dt>Returns</dt><dd>The new session, or a negative errno. </dd></dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a5e1231c2ae377d286aa81bc975ce6c70_cgraph.svg" width="498" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_acc800d1fbd7c9770b93b8e2b1185f3cc_cgraph.svg" width="488" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a5e1231c2ae377d286aa81bc975ce6c70_icgraph.svg" width="287" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_acc800d1fbd7c9770b93b8e2b1185f3cc_icgraph.svg" width="290" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1251,9 +1147,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void proc_schedule </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> proc_schedule </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1261,40 +1157,26 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Schedule the next process to run. </p>
-<p>Schedule the next process to run.</p>
-<p>Performs simple round-robin scheduling. Searches for the next PROC_STATE_READY process starting from the current process. If no ready process is found, halts the CPU. </p>
 
 </div>
 </div>
-<a id="a05d8256bb38d6c73fef205ea13c91871" name="a05d8256bb38d6c73fef205ea13c91871"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a05d8256bb38d6c73fef205ea13c91871">&#9670;&#160;</a></span>proc_start_first()</h2>
+<a id="a2cd4af0483598d20a91af097ef269e31" name="a2cd4af0483598d20a91af097ef269e31"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a2cd4af0483598d20a91af097ef269e31">&#9670;&#160;</a></span>proc_set_group()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void proc_start_first </td>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> proc_set_group </td>
           <td>(</td>
-          <td class="paramtype">const void *&#160;</td>
-          <td class="paramname"><em>elf_data</em>, </td>
+          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
+          <td class="paramname"><em>pid</em>, </td>
         </tr>
         <tr>
           <td class="paramkey"></td>
           <td></td>
           <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>elf_size</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>name</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">const char *&#160;</td>
-          <td class="paramname"><em>exe_path</em>&#160;</td>
+          <td class="paramname"><em>pgid</em>&#160;</td>
         </tr>
         <tr>
           <td></td>
@@ -1304,34 +1186,47 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Start the first user process (from kernel main). </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">elf_data</td><td>Pointer to ELF data. </td></tr>
-    <tr><td class="paramname">elf_size</td><td>Size of ELF data. </td></tr>
-    <tr><td class="paramname">name</td><td>Process name.</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>Start the first user process (from kernel main).</p>
-<p>Creates a process from the given ELF data, switches to its address space, and jumps to user mode. Never returns.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">elf_data</td><td>Pointer to ELF file data in memory. </td></tr>
-    <tr><td class="paramname">elf_size</td><td>Size of the ELF file in bytes. </td></tr>
-    <tr><td class="paramname">name</td><td>Name for the process. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">setpgid(2)</a>: move a process or a child to the group <code>pgid</code>. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a05d8256bb38d6c73fef205ea13c91871_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a2cd4af0483598d20a91af097ef269e31_cgraph.svg" width="470" height="156"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a05d8256bb38d6c73fef205ea13c91871_icgraph.svg" width="382" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a2cd4af0483598d20a91af097ef269e31_icgraph.svg" width="279" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+
+</div>
+</div>
+<a id="af48ef070397b1d4b5ec6de39f59295bd" name="af48ef070397b1d4b5ec6de39f59295bd"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#af48ef070397b1d4b5ec6de39f59295bd">&#9670;&#160;</a></span>proc_start_first()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> proc_start_first </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
+          <td class="paramname"><em>path</em></td><td>)</td>
+          <td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Start the process 1. </p>
+<dl class="section return"><dt>Returns</dt><dd>Only on error, a negative errno. </dd></dl>
+<div class="dynheader">
+Here is the call graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_af48ef070397b1d4b5ec6de39f59295bd_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_af48ef070397b1d4b5ec6de39f59295bd_icgraph.svg" width="240" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -1343,7 +1238,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void proc_switch </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> proc_switch </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td>
           <td class="paramname"><em>next</em></td><td>)</td>
@@ -1353,52 +1248,16 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Switch to a process (called by scheduler or exec). </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">next</td><td>Process to switch to.</td></tr>
-  </table>
-  </dd>
-</dl>
-<p>Switch to a process (called by scheduler or exec).</p>
-<p>Updates process states, switches address spaces (CR3), updates TSS kernel stack, restores TLS (FS base), and performs the context switch.</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">next</td><td>Process to switch to. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a42b0a4a25611290b8068406072f8d171_cgraph.svg" width="484" height="382"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a42b0a4a25611290b8068406072f8d171_cgraph.svg" width="490" height="431"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a42b0a4a25611290b8068406072f8d171_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a42b0a4a25611290b8068406072f8d171_icgraph.svg" width="100%" height="517"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
-
-</div>
-</div>
-<a id="a11b3f2c233e420311b91d58b4cf1c777" name="a11b3f2c233e420311b91d58b4cf1c777"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a11b3f2c233e420311b91d58b4cf1c777">&#9670;&#160;</a></span>proc_table_index()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">int proc_table_index </td>
-          <td>(</td>
-          <td class="paramtype">const <a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td>
-          <td class="paramname"><em>p</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Index of <code>in</code> the kernel process table (0 .. PROC_MAX-1), or -1 if <code>is</code> NULL or not a current table slot. </p>
-<p>Used for per-slot counters (e.g. syscall preemption) — do not use PID as an array index.</p>
-<p>Index of <code>in</code> the kernel process table (0 .. PROC_MAX-1), or -1 if <code>is</code> NULL or not a current table slot. </p>
 
 </div>
 </div>
@@ -1409,9 +1268,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void proc_tick </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> proc_tick </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -1419,40 +1278,6 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Timer IRQ hook: request reschedule at next syscall return. </p>
-<p>Timer IRQ hook: request reschedule at next syscall return.</p>
-<p>Called from the PIT IRQ when preemptive scheduling is enabled. </p>
-
-</div>
-</div>
-<a id="a6a505a763018bb704b23f24074faf131" name="a6a505a763018bb704b23f24074faf131"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a6a505a763018bb704b23f24074faf131">&#9670;&#160;</a></span>proc_wait()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a85cb35fbe5bf2961d7ad5f26814a91a2">i64</a> proc_wait </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td>
-          <td class="paramname"><em>pid</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Wait for a child process to exit. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">pid</td><td>Child PID to wait for. </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Child's exit code. </dd></dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a6a505a763018bb704b23f24074faf131_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
 
 </div>
 </div>
@@ -1491,20 +1316,9 @@ Here is the call graph for this function:</div>
 <p>Wait for any child or specific child process. </p>
 <dl class="params"><dt>Parameters</dt><dd>
   <table class="params">
-    <tr><td class="paramname">pid</td><td>-1 = any child, &gt;0 = specific child. </td></tr>
+    <tr><td class="paramname">pid</td><td>-1 = any child, &gt;0 = specific child, 0 = any child of the group of the caller, &lt; -1 = any child of the group -pid. </td></tr>
     <tr><td class="paramname">status</td><td>Pointer to store exit status (can be NULL). </td></tr>
     <tr><td class="paramname">options</td><td>WNOHANG etc (0 = block). </td></tr>
-  </table>
-  </dd>
-</dl>
-<dl class="section return"><dt>Returns</dt><dd>Child PID on success, 0 if WNOHANG and no child ready, negative on error.</dd></dl>
-<p>Wait for any child or specific child process.</p>
-<p>Implements waitpid syscall semantics. Can wait for a specific child (pid &gt; 0), any child (pid == -1), or return immediately if no child is ready (WNOHANG).</p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">pid</td><td>Process ID: -1 for any child, &gt;0 for specific child. </td></tr>
-    <tr><td class="paramname">status</td><td>Pointer to store child's exit status (can be NULL). </td></tr>
-    <tr><td class="paramname">options</td><td>Wait options (e.g., WNOHANG for non-blocking). </td></tr>
   </table>
   </dd>
 </dl>
@@ -1512,33 +1326,13 @@ Here is the call graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a6915d539f11de3b93e8316c67f23301b_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="proc_8h_a6915d539f11de3b93e8316c67f23301b_cgraph.svg" width="100%" height="594"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><iframe scrolling="no" frameborder="0" src="proc_8h_a6915d539f11de3b93e8316c67f23301b_icgraph.svg" width="251" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
-
-</div>
-</div>
-<a id="ac88ca3415dfbf7f7ceac9528d43b4951" name="ac88ca3415dfbf7f7ceac9528d43b4951"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac88ca3415dfbf7f7ceac9528d43b4951">&#9670;&#160;</a></span>proc_wake()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void proc_wake </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="proc_8h.html#a410389226d852146a969a8bca7b175ff">proc_t</a> *&#160;</td>
-          <td class="paramname"><em>p</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Wake <code>p</code> if it is blocked (set state to READY). Safe from IRQ. </p>
 
 </div>
 </div>

@@ -87,74 +87,48 @@ $(function() {
 <code>#include &lt;<a class="el" href="io_8h_source.html">alcor2/arch/io.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="pic_8h_source.html">alcor2/arch/pic.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="pit_8h_source.html">alcor2/arch/pit.h</a>&gt;</code><br />
+<code>#include &lt;<a class="el" href="fb__console_8h_source.html">alcor2/drivers/fb_console.h</a>&gt;</code><br />
 <code>#include &lt;<a class="el" href="sched_8h_source.html">alcor2/proc/sched.h</a>&gt;</code><br />
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for pit.c:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pit_8c__incl.svg" width="100%" height="492"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pit_8c__incl.svg" width="100%" height="547"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="define-members" name="define-members"></a>
 Macros</h2></td></tr>
-<tr class="memitem:abba319c44ca53f3dd53947be93a177c5" id="r_abba319c44ca53f3dd53947be93a177c5"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#abba319c44ca53f3dd53947be93a177c5">PIT_CHANNEL0</a>&#160;&#160;&#160;0x40</td></tr>
+<tr class="memitem:abba319c44ca53f3dd53947be93a177c5" id="r_abba319c44ca53f3dd53947be93a177c5"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#abba319c44ca53f3dd53947be93a177c5">PIT_CHANNEL0</a>&#160;&#160;&#160;0x40</td></tr>
 <tr class="separator:abba319c44ca53f3dd53947be93a177c5"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac38122135cfb93429f06535fc073ca8f" id="r_ac38122135cfb93429f06535fc073ca8f"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#ac38122135cfb93429f06535fc073ca8f">PIT_CMD</a>&#160;&#160;&#160;0x43</td></tr>
+<tr class="memitem:ac38122135cfb93429f06535fc073ca8f" id="r_ac38122135cfb93429f06535fc073ca8f"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#ac38122135cfb93429f06535fc073ca8f">PIT_CMD</a>&#160;&#160;&#160;0x43</td></tr>
 <tr class="separator:ac38122135cfb93429f06535fc073ca8f"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaad9208d1f30cc40267fdeb44f593a35" id="r_aaad9208d1f30cc40267fdeb44f593a35"><td class="memItemLeft" align="right" valign="top">#define&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#aaad9208d1f30cc40267fdeb44f593a35">PIT_FREQ</a>&#160;&#160;&#160;1193182u</td></tr>
+<tr class="memitem:aaad9208d1f30cc40267fdeb44f593a35" id="r_aaad9208d1f30cc40267fdeb44f593a35"><td class="memItemLeft" align="right" valign="top">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#aaad9208d1f30cc40267fdeb44f593a35">PIT_FREQ</a>&#160;&#160;&#160;1193182u</td></tr>
 <tr class="separator:aaad9208d1f30cc40267fdeb44f593a35"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:a43fb2ac849792070c6ad47b5b3c75087" id="r_a43fb2ac849792070c6ad47b5b3c75087"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a43fb2ac849792070c6ad47b5b3c75087">fb_console_tick</a> (void)</td></tr>
-<tr class="memdesc:a43fb2ac849792070c6ad47b5b3c75087"><td class="mdescLeft">&#160;</td><td class="mdescRight">PIT tick callback: advance blink phase and reposition the mouse cursor.  <br /></td></tr>
-<tr class="separator:a43fb2ac849792070c6ad47b5b3c75087"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1ec93c1a5802efe9e3925acb8ccb5f64" id="r_a1ec93c1a5802efe9e3925acb8ccb5f64"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a1ec93c1a5802efe9e3925acb8ccb5f64">pit_irq_handler</a> (<a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a> irq)</td></tr>
-<tr class="separator:a1ec93c1a5802efe9e3925acb8ccb5f64"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aeb02a58361ba396db774530bfe97be0e" id="r_aeb02a58361ba396db774530bfe97be0e"><td class="memItemLeft" align="right" valign="top">static void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#aeb02a58361ba396db774530bfe97be0e">pit_program</a> (<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> frequency)</td></tr>
-<tr class="memdesc:aeb02a58361ba396db774530bfe97be0e"><td class="mdescLeft">&#160;</td><td class="mdescRight">Program PIT channel 0 for <code>frequency</code> Hz (clamped to a sane range).  <br /></td></tr>
-<tr class="separator:aeb02a58361ba396db774530bfe97be0e"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aad83f0d07314d8845558b13050011b0d" id="r_aad83f0d07314d8845558b13050011b0d"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#aad83f0d07314d8845558b13050011b0d">pit_init</a> (<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> frequency)</td></tr>
+<tr class="memitem:a8d432f6484dd2bc7a0c33d459efe3ac0" id="r_a8d432f6484dd2bc7a0c33d459efe3ac0"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a8d432f6484dd2bc7a0c33d459efe3ac0">pit_irq_handler</a> (<a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>)</td></tr>
+<tr class="separator:a8d432f6484dd2bc7a0c33d459efe3ac0"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a1fa2544090eef3d62fc723f67b0b3c67" id="r_a1fa2544090eef3d62fc723f67b0b3c67"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a1fa2544090eef3d62fc723f67b0b3c67">pit_set_frequency</a> (<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">frequency</a>)</td></tr>
+<tr class="memdesc:a1fa2544090eef3d62fc723f67b0b3c67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Change the tick rate, clamped to what the PIT can do.  <br /></td></tr>
+<tr class="separator:a1fa2544090eef3d62fc723f67b0b3c67"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:aad83f0d07314d8845558b13050011b0d" id="r_aad83f0d07314d8845558b13050011b0d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#aad83f0d07314d8845558b13050011b0d">pit_init</a> (<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">frequency</a>)</td></tr>
 <tr class="memdesc:aad83f0d07314d8845558b13050011b0d"><td class="mdescLeft">&#160;</td><td class="mdescRight">Program the PIT and install the timer IRQ handler.  <br /></td></tr>
 <tr class="separator:aad83f0d07314d8845558b13050011b0d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1fa2544090eef3d62fc723f67b0b3c67" id="r_a1fa2544090eef3d62fc723f67b0b3c67"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a1fa2544090eef3d62fc723f67b0b3c67">pit_set_frequency</a> (<a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> frequency)</td></tr>
-<tr class="memdesc:a1fa2544090eef3d62fc723f67b0b3c67"><td class="mdescLeft">&#160;</td><td class="mdescRight">Change the tick rate at runtime.  <br /></td></tr>
-<tr class="separator:a1fa2544090eef3d62fc723f67b0b3c67"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a34bc6ce1911abcca62f65e45e8afaf0a" id="r_a34bc6ce1911abcca62f65e45e8afaf0a"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a34bc6ce1911abcca62f65e45e8afaf0a">pit_get_frequency</a> (void)</td></tr>
-<tr class="memdesc:a34bc6ce1911abcca62f65e45e8afaf0a"><td class="mdescLeft">&#160;</td><td class="mdescRight">Current tick rate in Hz.  <br /></td></tr>
-<tr class="separator:a34bc6ce1911abcca62f65e45e8afaf0a"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:afbb1440cae170bf53f12baad3967b1df" id="r_afbb1440cae170bf53f12baad3967b1df"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#afbb1440cae170bf53f12baad3967b1df">pit_request_fast</a> (void)</td></tr>
-<tr class="memdesc:afbb1440cae170bf53f12baad3967b1df"><td class="mdescLeft">&#160;</td><td class="mdescRight">Add a vote for <a class="el" href="pit_8h.html#a50ed26c04e584f747235c870d4691fa1" title="Elevated tick rate for latency-sensitive apps.">PIT_TICK_HZ_FAST</a> (refcounted).  <br /></td></tr>
-<tr class="separator:afbb1440cae170bf53f12baad3967b1df"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a7648353ebceab14930fa5ff52956590c" id="r_a7648353ebceab14930fa5ff52956590c"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a7648353ebceab14930fa5ff52956590c">pit_release_fast</a> (void)</td></tr>
-<tr class="memdesc:a7648353ebceab14930fa5ff52956590c"><td class="mdescLeft">&#160;</td><td class="mdescRight">Remove one fast-rate vote.  <br /></td></tr>
-<tr class="separator:a7648353ebceab14930fa5ff52956590c"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a3337be496f83d39022cfe60700673475" id="r_a3337be496f83d39022cfe60700673475"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a3337be496f83d39022cfe60700673475">pit_reset_fast</a> (void)</td></tr>
-<tr class="memdesc:a3337be496f83d39022cfe60700673475"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear all fast-rate votes; called on process exit.  <br /></td></tr>
-<tr class="separator:a3337be496f83d39022cfe60700673475"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a2313126b212ea1f3f119b317f5de6245" id="r_a2313126b212ea1f3f119b317f5de6245"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a2313126b212ea1f3f119b317f5de6245">pit_enable_sched</a> (void)</td></tr>
+<tr class="memitem:a2313126b212ea1f3f119b317f5de6245" id="r_a2313126b212ea1f3f119b317f5de6245"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a2313126b212ea1f3f119b317f5de6245">pit_enable_sched</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="memdesc:a2313126b212ea1f3f119b317f5de6245"><td class="mdescLeft">&#160;</td><td class="mdescRight">Run the scheduler on each tick (enable preemption).  <br /></td></tr>
 <tr class="separator:a2313126b212ea1f3f119b317f5de6245"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac61ebc963a51ac1c203c1a8cd918babf" id="r_ac61ebc963a51ac1c203c1a8cd918babf"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#ac61ebc963a51ac1c203c1a8cd918babf">pit_get_ticks</a> (void)</td></tr>
-<tr class="memdesc:ac61ebc963a51ac1c203c1a8cd918babf"><td class="mdescLeft">&#160;</td><td class="mdescRight">Raw tick count since init.  <br /></td></tr>
-<tr class="separator:ac61ebc963a51ac1c203c1a8cd918babf"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a57f01ab62705bacced51d5850a8b20db" id="r_a57f01ab62705bacced51d5850a8b20db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a57f01ab62705bacced51d5850a8b20db">pit_get_ns</a> (void)</td></tr>
+<tr class="memitem:a57f01ab62705bacced51d5850a8b20db" id="r_a57f01ab62705bacced51d5850a8b20db"><td class="memItemLeft" align="right" valign="top"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a57f01ab62705bacced51d5850a8b20db">pit_get_ns</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
 <tr class="memdesc:a57f01ab62705bacced51d5850a8b20db"><td class="mdescLeft">&#160;</td><td class="mdescRight">Monotonic time since init, continuous across rate changes.  <br /></td></tr>
 <tr class="separator:a57f01ab62705bacced51d5850a8b20db"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="var-members" name="var-members"></a>
 Variables</h2></td></tr>
-<tr class="memitem:aaae8f5763d267f5d2e956a1040a49fcb" id="r_aaae8f5763d267f5d2e956a1040a49fcb"><td class="memItemLeft" align="right" valign="top">static volatile <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#aaae8f5763d267f5d2e956a1040a49fcb">ticks</a> = 0</td></tr>
-<tr class="separator:aaae8f5763d267f5d2e956a1040a49fcb"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a69dbd039645576a210303bb3cdf8a672" id="r_a69dbd039645576a210303bb3cdf8a672"><td class="memItemLeft" align="right" valign="top">static volatile <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a69dbd039645576a210303bb3cdf8a672">mono_ns</a> = 0</td></tr>
+<tr class="memitem:a69dbd039645576a210303bb3cdf8a672" id="r_a69dbd039645576a210303bb3cdf8a672"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">volatile</a> <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a69dbd039645576a210303bb3cdf8a672">mono_ns</a> = 0</td></tr>
 <tr class="separator:a69dbd039645576a210303bb3cdf8a672"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a1d42f7bc8c7848d838c459595725f234" id="r_a1d42f7bc8c7848d838c459595725f234"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a1d42f7bc8c7848d838c459595725f234">current_hz</a> = <a class="el" href="pit_8h.html#aec9c23a90f479f46a48169ed838aa762">PIT_TICK_HZ</a></td></tr>
-<tr class="separator:a1d42f7bc8c7848d838c459595725f234"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aaa7f05e12002d7fd2efcf64d6d359f1b" id="r_aaa7f05e12002d7fd2efcf64d6d359f1b"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#aaa7f05e12002d7fd2efcf64d6d359f1b">ns_per_tick</a> = 1000000000u / <a class="el" href="pit_8h.html#aec9c23a90f479f46a48169ed838aa762">PIT_TICK_HZ</a></td></tr>
+<tr class="memitem:aaa7f05e12002d7fd2efcf64d6d359f1b" id="r_aaa7f05e12002d7fd2efcf64d6d359f1b"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#aaa7f05e12002d7fd2efcf64d6d359f1b">ns_per_tick</a> = 1000000000u / <a class="el" href="pit_8h.html#aec9c23a90f479f46a48169ed838aa762">PIT_TICK_HZ</a></td></tr>
 <tr class="separator:aaa7f05e12002d7fd2efcf64d6d359f1b"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:a095058b79a6ea07d40e88f090784053d" id="r_a095058b79a6ea07d40e88f090784053d"><td class="memItemLeft" align="right" valign="top">static bool&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a095058b79a6ea07d40e88f090784053d">preempt_enabled</a> = false</td></tr>
+<tr class="memitem:a095058b79a6ea07d40e88f090784053d" id="r_a095058b79a6ea07d40e88f090784053d"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#a095058b79a6ea07d40e88f090784053d">preempt_enabled</a> = <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">false</a></td></tr>
 <tr class="separator:a095058b79a6ea07d40e88f090784053d"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af47916b43c84162127a4291c48f5193a" id="r_af47916b43c84162127a4291c48f5193a"><td class="memItemLeft" align="right" valign="top">static <a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="pit_8c.html#af47916b43c84162127a4291c48f5193a">fast_votes</a> = 0</td></tr>
-<tr class="separator:af47916b43c84162127a4291c48f5193a"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
 <div class="textblock"><p>8253/8254 PIT timer driver with a runtime-adjustable tick rate. </p>
@@ -167,7 +141,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PIT_CHANNEL0&#160;&#160;&#160;0x40</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> PIT_CHANNEL0&#160;&#160;&#160;0x40</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -181,7 +155,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PIT_CMD&#160;&#160;&#160;0x43</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> PIT_CMD&#160;&#160;&#160;0x43</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -195,7 +169,7 @@ Variables</h2></td></tr>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">#define PIT_FREQ&#160;&#160;&#160;1193182u</td>
+          <td class="memname">#<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">define</a> PIT_FREQ&#160;&#160;&#160;1193182u</td>
         </tr>
       </table>
 </div><div class="memdoc">
@@ -203,37 +177,6 @@ Variables</h2></td></tr>
 </div>
 </div>
 <h2 class="groupheader">Function Documentation</h2>
-<a id="a43fb2ac849792070c6ad47b5b3c75087" name="a43fb2ac849792070c6ad47b5b3c75087"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a43fb2ac849792070c6ad47b5b3c75087">&#9670;&#160;</a></span>fb_console_tick()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void fb_console_tick </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>PIT tick callback: advance blink phase and reposition the mouse cursor. </p>
-<p>Two concerns share the tick because both want the same cadence: caret blink at the configured rate, mouse cursor smoothness as fast as the tick itself. The blink branch repaints <a class="el" href="src_2kernel_2drivers_2fb__console_2internal_8h.html#ac423b4cb937ae71b7783b9a184b82eaf">FB_ATTR_BLINK</a> cells in one batched flush so the screen doesn't flicker; mouse render early-outs when the pointer hasn't moved, so it's free at rest. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pit_8c_a43fb2ac849792070c6ad47b5b3c75087_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_a43fb2ac849792070c6ad47b5b3c75087_icgraph.svg" width="576" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
 <a id="a2313126b212ea1f3f119b317f5de6245" name="a2313126b212ea1f3f119b317f5de6245"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a2313126b212ea1f3f119b317f5de6245">&#9670;&#160;</a></span>pit_enable_sched()</h2>
 
@@ -241,9 +184,9 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void pit_enable_sched </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> pit_enable_sched </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -254,32 +197,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_a2313126b212ea1f3f119b317f5de6245_icgraph.svg" width="307" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a34bc6ce1911abcca62f65e45e8afaf0a" name="a34bc6ce1911abcca62f65e45e8afaf0a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a34bc6ce1911abcca62f65e45e8afaf0a">&#9670;&#160;</a></span>pit_get_frequency()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> pit_get_frequency </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Current tick rate in Hz. </p>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pit_8c_a34bc6ce1911abcca62f65e45e8afaf0a_icgraph.svg" width="100%" height="364"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_a2313126b212ea1f3f119b317f5de6245_icgraph.svg" width="418" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -293,7 +211,7 @@ Here is the caller graph for this function:</div>
         <tr>
           <td class="memname"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pit_get_ns </td>
           <td>(</td>
-          <td class="paramtype">void&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
           <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
@@ -305,33 +223,7 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_a57f01ab62705bacced51d5850a8b20db_icgraph.svg" width="291" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="ac61ebc963a51ac1c203c1a8cd918babf" name="ac61ebc963a51ac1c203c1a8cd918babf"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#ac61ebc963a51ac1c203c1a8cd918babf">&#9670;&#160;</a></span>pit_get_ticks()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> pit_get_ticks </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Raw tick count since init. </p>
-<dl class="section return"><dt>Returns</dt><dd>Ticks elapsed. Rate-dependent — use <a class="el" href="pit_8h.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes.">pit_get_ns</a> for wall time. </dd></dl>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_ac61ebc963a51ac1c203c1a8cd918babf_icgraph.svg" width="555" height="135"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pit_8c_a57f01ab62705bacced51d5850a8b20db_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
@@ -343,7 +235,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void pit_init </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> pit_init </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
           <td class="paramname"><em>frequency</em></td><td>)</td>
@@ -353,27 +245,21 @@ Here is the caller graph for this function:</div>
 </div><div class="memdoc">
 
 <p>Program the PIT and install the timer IRQ handler. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">frequency</td><td>Initial tick rate in Hz. </td></tr>
-  </table>
-  </dd>
-</dl>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_aad83f0d07314d8845558b13050011b0d_cgraph.svg" width="626" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_aad83f0d07314d8845558b13050011b0d_cgraph.svg" width="639" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_aad83f0d07314d8845558b13050011b0d_icgraph.svg" width="239" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_aad83f0d07314d8845558b13050011b0d_icgraph.svg" width="350" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
 </div>
-<a id="a1ec93c1a5802efe9e3925acb8ccb5f64" name="a1ec93c1a5802efe9e3925acb8ccb5f64"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1ec93c1a5802efe9e3925acb8ccb5f64">&#9670;&#160;</a></span>pit_irq_handler()</h2>
+<a id="a8d432f6484dd2bc7a0c33d459efe3ac0" name="a8d432f6484dd2bc7a0c33d459efe3ac0"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a8d432f6484dd2bc7a0c33d459efe3ac0">&#9670;&#160;</a></span>pit_irq_handler()</h2>
 
 <div class="memitem">
 <div class="memproto">
@@ -382,10 +268,10 @@ Here is the caller graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">static void pit_irq_handler </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">static</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> pit_irq_handler </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#a92c50087ca0e64fa93fc59402c55f8ca">u8</a>&#160;</td>
-          <td class="paramname"><em>irq</em></td><td>)</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
@@ -398,141 +284,12 @@ Here is the caller graph for this function:</div>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pit_8c_a1ec93c1a5802efe9e3925acb8ccb5f64_cgraph.svg" width="100%" height="586"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pit_8c_a8d432f6484dd2bc7a0c33d459efe3ac0_cgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_a1ec93c1a5802efe9e3925acb8ccb5f64_icgraph.svg" width="406" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="aeb02a58361ba396db774530bfe97be0e" name="aeb02a58361ba396db774530bfe97be0e"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aeb02a58361ba396db774530bfe97be0e">&#9670;&#160;</a></span>pit_program()</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">static void pit_program </td>
-          <td>(</td>
-          <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
-          <td class="paramname"><em>frequency</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-<p>Program PIT channel 0 for <code>frequency</code> Hz (clamped to a sane range). </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_aeb02a58361ba396db774530bfe97be0e_cgraph.svg" width="211" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_aeb02a58361ba396db774530bfe97be0e_icgraph.svg" width="635" height="234"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a7648353ebceab14930fa5ff52956590c" name="a7648353ebceab14930fa5ff52956590c"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a7648353ebceab14930fa5ff52956590c">&#9670;&#160;</a></span>pit_release_fast()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void pit_release_fast </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Remove one fast-rate vote. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_a7648353ebceab14930fa5ff52956590c_cgraph.svg" width="386" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_a7648353ebceab14930fa5ff52956590c_icgraph.svg" width="260" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="afbb1440cae170bf53f12baad3967b1df" name="afbb1440cae170bf53f12baad3967b1df"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#afbb1440cae170bf53f12baad3967b1df">&#9670;&#160;</a></span>pit_request_fast()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void pit_request_fast </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Add a vote for <a class="el" href="pit_8h.html#a50ed26c04e584f747235c870d4691fa1" title="Elevated tick rate for latency-sensitive apps.">PIT_TICK_HZ_FAST</a> (refcounted). </p>
-<p>The rate is raised while any vote is outstanding and restored to <a class="el" href="pit_8h.html#aec9c23a90f479f46a48169ed838aa762" title="Default tick rate in Hz (idle/system rate).">PIT_TICK_HZ</a> when the last is released. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_afbb1440cae170bf53f12baad3967b1df_cgraph.svg" width="386" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_afbb1440cae170bf53f12baad3967b1df_icgraph.svg" width="260" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="a3337be496f83d39022cfe60700673475" name="a3337be496f83d39022cfe60700673475"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a3337be496f83d39022cfe60700673475">&#9670;&#160;</a></span>pit_reset_fast()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void pit_reset_fast </td>
-          <td>(</td>
-          <td class="paramtype">void&#160;</td>
-          <td class="paramname"></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Clear all fast-rate votes; called on process exit. </p>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_a3337be496f83d39022cfe60700673475_cgraph.svg" width="370" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-<div class="dynheader">
-Here is the caller graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_a3337be496f83d39022cfe60700673475_icgraph.svg" width="623" height="184"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_a8d432f6484dd2bc7a0c33d459efe3ac0_icgraph.svg" width="516" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -544,7 +301,7 @@ Here is the caller graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void pit_set_frequency </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> pit_set_frequency </td>
           <td>(</td>
           <td class="paramtype"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a>&#160;</td>
           <td class="paramname"><em>frequency</em></td><td>)</td>
@@ -553,66 +310,21 @@ Here is the caller graph for this function:</div>
       </table>
 </div><div class="memdoc">
 
-<p>Change the tick rate at runtime. </p>
-<p>Timekeeping is unaffected: <a class="el" href="pit_8h.html#a57f01ab62705bacced51d5850a8b20db" title="Monotonic time since init, continuous across rate changes.">pit_get_ns</a> advances by the per-tick interval in effect, so the rate may change freely. </p><dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">frequency</td><td>New tick rate in Hz. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Change the tick rate, clamped to what the PIT can do. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_a1fa2544090eef3d62fc723f67b0b3c67_cgraph.svg" width="398" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="pit_8c_a1fa2544090eef3d62fc723f67b0b3c67_cgraph.svg" width="248" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+</div>
+<div class="dynheader">
+Here is the caller graph for this function:</div>
+<div class="dyncontent">
+<div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="pit_8c_a1fa2544090eef3d62fc723f67b0b3c67_icgraph.svg" width="100%" height="475"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
 </div>
 
 </div>
 </div>
 <h2 class="groupheader">Variable Documentation</h2>
-<a id="a1d42f7bc8c7848d838c459595725f234" name="a1d42f7bc8c7848d838c459595725f234"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#a1d42f7bc8c7848d838c459595725f234">&#9670;&#160;</a></span>current_hz</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> current_hz = <a class="el" href="pit_8h.html#aec9c23a90f479f46a48169ed838aa762">PIT_TICK_HZ</a></td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="af47916b43c84162127a4291c48f5193a" name="af47916b43c84162127a4291c48f5193a"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af47916b43c84162127a4291c48f5193a">&#9670;&#160;</a></span>fast_votes</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname"><a class="el" href="types_8h.html#afaa62991928fb9fb18ff0db62a040aba">u32</a> fast_votes = 0</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
 <a id="a69dbd039645576a210303bb3cdf8a672" name="a69dbd039645576a210303bb3cdf8a672"></a>
 <h2 class="memtitle"><span class="permalink"><a href="#a69dbd039645576a210303bb3cdf8a672">&#9670;&#160;</a></span>mono_ns</h2>
 
@@ -623,7 +335,7 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">volatile <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> mono_ns = 0</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">volatile</a> <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> mono_ns = 0</td>
         </tr>
       </table>
   </td>
@@ -667,29 +379,7 @@ Here is the call graph for this function:</div>
   <td class="mlabels-left">
       <table class="memname">
         <tr>
-          <td class="memname">bool preempt_enabled = false</td>
-        </tr>
-      </table>
-  </td>
-  <td class="mlabels-right">
-<span class="mlabels"><span class="mlabel">static</span></span>  </td>
-  </tr>
-</table>
-</div><div class="memdoc">
-
-</div>
-</div>
-<a id="aaae8f5763d267f5d2e956a1040a49fcb" name="aaae8f5763d267f5d2e956a1040a49fcb"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aaae8f5763d267f5d2e956a1040a49fcb">&#9670;&#160;</a></span>ticks</h2>
-
-<div class="memitem">
-<div class="memproto">
-<table class="mlabels">
-  <tr>
-  <td class="mlabels-left">
-      <table class="memname">
-        <tr>
-          <td class="memname">volatile <a class="el" href="types_8h.html#a3f7e2bcbb0b4c338f3c4f6c937cd4234">u64</a> ticks = 0</td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">bool</a> preempt_enabled = <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">false</a></td>
         </tr>
       </table>
   </td>

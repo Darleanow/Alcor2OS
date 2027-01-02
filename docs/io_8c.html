@@ -79,7 +79,7 @@ $(function() {
 </div><!--header-->
 <div class="contents">
 
-<p>Shell I/O helpers: character output and string writing.  
+<p>Output of the shell itself, written straight to the terminal.  
 <a href="#details">More...</a></p>
 <div class="textblock"><code>#include &lt;<a class="el" href="shell_8h_source.html">shell/shell.h</a>&gt;</code><br />
 <code>#include &lt;string.h&gt;</code><br />
@@ -87,90 +87,47 @@ $(function() {
 </div><div class="textblock"><div class="dynheader">
 Include dependency graph for io.c:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="io_8c__incl.svg" width="495" height="183"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="io_8c__incl.svg" width="347" height="183"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 </div><table class="memberdecls">
 <tr class="heading"><td colspan="2"><h2 class="groupheader"><a id="func-members" name="func-members"></a>
 Functions</h2></td></tr>
-<tr class="memitem:abbcf40b333390b085e60b958797ff888" id="r_abbcf40b333390b085e60b958797ff888"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="io_8c.html#abbcf40b333390b085e60b958797ff888">sh_putchar</a> (char c)</td></tr>
-<tr class="memdesc:abbcf40b333390b085e60b958797ff888"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a single byte to stdout.  <br /></td></tr>
-<tr class="separator:abbcf40b333390b085e60b958797ff888"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:ac3e98303df49d2058bbde227fbe73286" id="r_ac3e98303df49d2058bbde227fbe73286"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="io_8c.html#ac3e98303df49d2058bbde227fbe73286">sh_puts</a> (const char *s)</td></tr>
-<tr class="memdesc:ac3e98303df49d2058bbde227fbe73286"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a NUL-terminated string to stdout, retrying on short writes.  <br /></td></tr>
+<tr class="memitem:ac3e98303df49d2058bbde227fbe73286" id="r_ac3e98303df49d2058bbde227fbe73286"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="io_8c.html#ac3e98303df49d2058bbde227fbe73286">sh_puts</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">s</a>)</td></tr>
+<tr class="memdesc:ac3e98303df49d2058bbde227fbe73286"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write a string to the terminal.  <br /></td></tr>
 <tr class="separator:ac3e98303df49d2058bbde227fbe73286"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:af7a7e2ef848c9db0e584a8cf87d618b9" id="r_af7a7e2ef848c9db0e584a8cf87d618b9"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="io_8c.html#af7a7e2ef848c9db0e584a8cf87d618b9">sh_stdout_bytes</a> (const void *buf, size_t len)</td></tr>
-<tr class="memdesc:af7a7e2ef848c9db0e584a8cf87d618b9"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write <code>len</code> raw bytes from <code>buf</code> to stdout (no NUL semantics).  <br /></td></tr>
-<tr class="separator:af7a7e2ef848c9db0e584a8cf87d618b9"><td class="memSeparator" colspan="2">&#160;</td></tr>
-<tr class="memitem:aa03e00d3f562c21548de4a3584755b09" id="r_aa03e00d3f562c21548de4a3584755b09"><td class="memItemLeft" align="right" valign="top">void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="io_8c.html#aa03e00d3f562c21548de4a3584755b09">sh_putnum</a> (long n)</td></tr>
-<tr class="memdesc:aa03e00d3f562c21548de4a3584755b09"><td class="mdescLeft">&#160;</td><td class="mdescRight">Write <code>n</code> as a decimal integer to stdout (handles negative).  <br /></td></tr>
-<tr class="separator:aa03e00d3f562c21548de4a3584755b09"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:a5684320039ca73989a9526373bf5da01" id="r_a5684320039ca73989a9526373bf5da01"><td class="memItemLeft" align="right" valign="top"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="io_8c.html#a5684320039ca73989a9526373bf5da01">sh_clear</a> (<a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>)</td></tr>
+<tr class="memdesc:a5684320039ca73989a9526373bf5da01"><td class="mdescLeft">&#160;</td><td class="mdescRight">Clear the terminal and move the cursor to the top left.  <br /></td></tr>
+<tr class="separator:a5684320039ca73989a9526373bf5da01"><td class="memSeparator" colspan="2">&#160;</td></tr>
 </table>
 <a name="details" id="details"></a><h2 class="groupheader">Detailed Description</h2>
-<div class="textblock"><p>Shell I/O helpers: character output and string writing. </p>
+<div class="textblock"><p>Output of the shell itself, written straight to the terminal. </p>
 </div><h2 class="groupheader">Function Documentation</h2>
-<a id="abbcf40b333390b085e60b958797ff888" name="abbcf40b333390b085e60b958797ff888"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#abbcf40b333390b085e60b958797ff888">&#9670;&#160;</a></span>sh_putchar()</h2>
+<a id="a5684320039ca73989a9526373bf5da01" name="a5684320039ca73989a9526373bf5da01"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#a5684320039ca73989a9526373bf5da01">&#9670;&#160;</a></span>sh_clear()</h2>
 
 <div class="memitem">
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void sh_putchar </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> sh_clear </td>
           <td>(</td>
-          <td class="paramtype">char&#160;</td>
-          <td class="paramname"><em>c</em></td><td>)</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a>&#160;</td>
+          <td class="paramname"></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Write a single byte to stdout. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">c</td><td>Byte to emit. </td></tr>
-  </table>
-  </dd>
-</dl>
+<p>Clear the terminal and move the cursor to the top left. </p>
 <div class="dynheader">
 Here is the call graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="io_8c_abbcf40b333390b085e60b958797ff888_cgraph.svg" width="230" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="io_8c_a5684320039ca73989a9526373bf5da01_cgraph.svg" width="207" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="io_8c_abbcf40b333390b085e60b958797ff888_icgraph.svg" width="408" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
-
-</div>
-</div>
-<a id="aa03e00d3f562c21548de4a3584755b09" name="aa03e00d3f562c21548de4a3584755b09"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#aa03e00d3f562c21548de4a3584755b09">&#9670;&#160;</a></span>sh_putnum()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void sh_putnum </td>
-          <td>(</td>
-          <td class="paramtype">long&#160;</td>
-          <td class="paramname"><em>n</em></td><td>)</td>
-          <td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Write <code>n</code> as a decimal integer to stdout (handles negative). </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">n</td><td>Signed integer to print. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="io_8c_aa03e00d3f562c21548de4a3584755b09_cgraph.svg" width="372" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
+<div class="center"><iframe scrolling="no" frameborder="0" src="io_8c_a5684320039ca73989a9526373bf5da01_icgraph.svg" width="452" height="86"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>
@@ -182,73 +139,20 @@ Here is the call graph for this function:</div>
 <div class="memproto">
       <table class="memname">
         <tr>
-          <td class="memname">void sh_puts </td>
+          <td class="memname"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">void</a> sh_puts </td>
           <td>(</td>
-          <td class="paramtype">const char *&#160;</td>
+          <td class="paramtype"><a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">const</a> <a class="el" href="block__cache_8c.html#a07b25f8e81c55781f782985b6b5ed802">char</a> *&#160;</td>
           <td class="paramname"><em>s</em></td><td>)</td>
           <td></td>
         </tr>
       </table>
 </div><div class="memdoc">
 
-<p>Write a NUL-terminated string to stdout, retrying on short writes. </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">s</td><td>String to emit. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="io_8c_ac3e98303df49d2058bbde227fbe73286_cgraph.svg" width="208" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
-</div>
+<p>Write a string to the terminal. </p>
 <div class="dynheader">
 Here is the caller graph for this function:</div>
 <div class="dyncontent">
 <div class="center"><div class="zoom"><iframe scrolling="no" frameborder="0" src="io_8c_ac3e98303df49d2058bbde227fbe73286_icgraph.svg" width="100%" height="600"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div></div>
-</div>
-
-</div>
-</div>
-<a id="af7a7e2ef848c9db0e584a8cf87d618b9" name="af7a7e2ef848c9db0e584a8cf87d618b9"></a>
-<h2 class="memtitle"><span class="permalink"><a href="#af7a7e2ef848c9db0e584a8cf87d618b9">&#9670;&#160;</a></span>sh_stdout_bytes()</h2>
-
-<div class="memitem">
-<div class="memproto">
-      <table class="memname">
-        <tr>
-          <td class="memname">void sh_stdout_bytes </td>
-          <td>(</td>
-          <td class="paramtype">const void *&#160;</td>
-          <td class="paramname"><em>buf</em>, </td>
-        </tr>
-        <tr>
-          <td class="paramkey"></td>
-          <td></td>
-          <td class="paramtype">size_t&#160;</td>
-          <td class="paramname"><em>len</em>&#160;</td>
-        </tr>
-        <tr>
-          <td></td>
-          <td>)</td>
-          <td></td><td></td>
-        </tr>
-      </table>
-</div><div class="memdoc">
-
-<p>Write <code>len</code> raw bytes from <code>buf</code> to stdout (no NUL semantics). </p>
-<dl class="params"><dt>Parameters</dt><dd>
-  <table class="params">
-    <tr><td class="paramname">buf</td><td>Source buffer. </td></tr>
-    <tr><td class="paramname">len</td><td>Byte count. </td></tr>
-  </table>
-  </dd>
-</dl>
-<div class="dynheader">
-Here is the call graph for this function:</div>
-<div class="dyncontent">
-<div class="center"><iframe scrolling="no" frameborder="0" src="io_8c_af7a7e2ef848c9db0e584a8cf87d618b9_cgraph.svg" width="264" height="36"><p><b>This browser is not able to show SVG: try Firefox, Chrome, Safari, or Opera instead.</b></p></iframe></div>
 </div>
 
 </div>

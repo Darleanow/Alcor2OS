@@ -1,0 +1,24 @@
+<map id="walk_path" name="walk_path">
+<area shape="rect" id="Node000001" title="Walk path from the root of the volume." alt="" coords="472,129,561,155"/>
+<area shape="rect" id="Node000002" href="$path_8c.html#a5d04658cc302b4f1d3255b01715c427b" title=" " alt="" coords="353,129,424,155"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="458,145,424,145,424,139,458,139"/>
+<area shape="rect" id="Node000003" href="$path_8c.html#af61379faa3b7a6fbbe0eb946aa120140" title="Like resolve_path, but a link at the end of the path is the result instead of what it points to." alt="" coords="201,104,303,129"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="339,136,303,129,304,123,340,130"/>
+<area shape="rect" id="Node000016" href="$path_8c.html#a52cd8a353f2fd5f102cc93c1c54edc15" title="Resolve a full path to an inode number + inode struct." alt="" coords="199,153,305,179"/>
+<area shape="poly" id="edge7_Node000002_Node000016" title=" " alt="" coords="340,153,306,159,305,154,339,148"/>
+<area shape="rect" id="Node000004" href="$path_8c.html#a26da330aa71fa2bf5d5c8c70862c4030" title="Read symlink target (final path component only). Path is mount&#45;relative (e.g. &quot;bin/clang&quot;),..." alt="" coords="23,5,133,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="225,97,190,70,149,44,123,33,125,28,152,40,193,66,228,93"/>
+<area shape="rect" id="Node000006" href="$dir_8c.html#aa4c996b297c8e722153eb3b32cd065ca" title="Remove an empty directory." alt="" coords="31,55,125,80"/>
+<area shape="poly" id="edge4_Node000003_Node000006" title=" " alt="" coords="193,103,123,83,125,78,194,98"/>
+<area shape="rect" id="Node000008" href="$dir_8c.html#ab2db24d7e702d63816085153ecf3eef7" title="Remove a file from an ext2 volume." alt="" coords="29,104,127,129"/>
+<area shape="poly" id="edge5_Node000003_Node000008" title=" " alt="" coords="188,119,128,119,128,114,188,114"/>
+<area shape="rect" id="Node000010" href="$dir_8c.html#a7b57fb2e3b865cc7da7501a5fae58bcb" title="Find where to create path, that must not exist." alt="" coords="5,153,151,179"/>
+<area shape="poly" id="edge6_Node000003_Node000010" title=" " alt="" coords="194,136,125,156,123,151,193,131"/>
+<area shape="poly" id="edge9_Node000016_Node000006" title=" " alt="" coords="207,149,197,143,182,129,173,117,164,105,149,94,124,81,126,77,152,89,167,102,177,114,186,126,200,139,209,145"/>
+<area shape="poly" id="edge11_Node000016_Node000008" title=" " alt="" coords="193,152,123,132,125,127,194,147"/>
+<area shape="poly" id="edge12_Node000016_Node000010" title=" " alt="" coords="185,169,151,169,151,163,185,163"/>
+<area shape="rect" id="Node000017" href="$file_8c.html#a44480ce10fd065fd4b2284bdcf226743" title="Open a file or directory." alt="" coords="33,203,123,228"/>
+<area shape="poly" id="edge8_Node000016_Node000017" title=" " alt="" coords="194,185,125,205,123,200,193,180"/>
+<area shape="rect" id="Node000018" href="$path_8c.html#aecf245e7de6ece833406905140c35e24" title="Get file/directory info." alt="" coords="37,252,119,277"/>
+<area shape="poly" id="edge10_Node000016_Node000018" title=" " alt="" coords="227,190,193,216,152,242,121,255,118,250,149,237,190,212,224,185"/>
+</map>

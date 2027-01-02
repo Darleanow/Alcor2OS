@@ -8,11 +8,13 @@ var searchData=
   ['offset_5fmid_5',['offset_mid',['../structPACKED.html#a9d92a7bd9576b1bd9ed83f9d65d83ca9',1,'PACKED']]],
   ['oft_6',['oft',['../vfs_8c.html#adf304effb996f8ff83f8c454d199b64f',1,'vfs.c']]],
   ['oft_5fidx_7',['oft_idx',['../structvfs__file__ref.html#a47fd2fdf4dd8251e20f5da13b89ddc69',1,'vfs_file_ref']]],
-  ['open_8',['open',['../structfs__ops__t.html#a8ad303c73da85eacd38e5309366d418f',1,'fs_ops_t']]],
-  ['ops_9',['ops',['../structfs__type__t.html#ab8c547b42e188de266b654f836b9a799',1,'fs_type_t::ops'],['../structvfs__oft__entry__t.html#ae3d2738efc3fa56baeadf10fe2e1db17',1,'vfs_oft_entry_t::ops'],['../structvfs__mount__t.html#abe9297def9a8abbe93eeb08158245cf1',1,'vfs_mount_t::ops']]],
-  ['options_10',['options',['../structgr__spec.html#af1dcee6cb3c2863cfea6b49a63970bdb',1,'gr_spec']]],
-  ['out_5fpend_5fbuf_11',['out_pend_buf',['../kbd__layout_8c.html#ad0da9fbca0997063a21b80f675044303',1,'kbd_layout.c']]],
-  ['out_5fpend_5fr_12',['out_pend_r',['../kbd__layout_8c.html#af180d1c44fd9eff2668f90a637a14cdf',1,'kbd_layout.c']]],
-  ['out_5fpend_5fw_13',['out_pend_w',['../kbd__layout_8c.html#ace5e83dbb744302d7a3f3709e2fd1843',1,'kbd_layout.c']]],
-  ['outer_14',['outer',['../structspz__pad.html#ad89995a85370d634679c893e62291591',1,'spz_pad']]]
+  ['older_8',['older',['../structblock.html#a0d51cb6e61e39c982c8b030b45e2d49e',1,'block']]],
+  ['oldest_9',['oldest',['../block__cache_8c.html#afab00d3806ef6bf0eb978740d68ff52f',1,'block_cache.c']]],
+  ['open_10',['open',['../structfs__ops__t.html#a8ad303c73da85eacd38e5309366d418f',1,'fs_ops_t']]],
+  ['open_5fcount_11',['open_count',['../structram__node.html#a53f12ca4441852a44cc90b2d5be24593',1,'ram_node']]],
+  ['operators_12',['operators',['../lexer_8c.html#a58aec7bd09689e10a3c99bd6d4263e18',1,'lexer.c']]],
+  ['ops_13',['ops',['../structfs__type__t.html#ab8c547b42e188de266b654f836b9a799',1,'fs_type_t::ops'],['../structvfs__oft__entry__t.html#ae3d2738efc3fa56baeadf10fe2e1db17',1,'vfs_oft_entry_t::ops'],['../structvfs__mount__t.html#abe9297def9a8abbe93eeb08158245cf1',1,'vfs_mount_t::ops']]],
+  ['options_14',['options',['../structgr__spec.html#af1dcee6cb3c2863cfea6b49a63970bdb',1,'gr_spec']]],
+  ['outer_15',['outer',['../structspz__pad.html#ad89995a85370d634679c893e62291591',1,'spz_pad']]],
+  ['owners_16',['owners',['../structfn.html#a41520123e0ba5ba81979546a01e6d4b7',1,'fn']]]
 ];

@@ -30,7 +30,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="file_8c.html#ac244024eb57350647fc868bd02827b03" target="_top" xlink:title="Read up to count bytes from file at byte offset.">
+<g id="a_Node000002"><a xlink:href="file_8c.html#ac244024eb57350647fc868bd02827b03" target="_top" xlink:title="Read from file.">
 <polygon fill="white" stroke="#666666" points="189,-19 124,-19 124,0 189,0 189,-19"/>
 <text text-anchor="middle" x="156.5" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">ext2_read</text>
 </a>
@@ -48,7 +48,7 @@
 <!-- Node3 -->
 <g id="Node000003" class="node">
 <title>Node3</title>
-<g id="a_Node000003"><a xlink:href="ops_8c.html#a7d4c82aac4f89abf698c21972978b332" target="_top" xlink:title="fs_ops_t.read shim.">
+<g id="a_Node000003"><a xlink:href="ops_8c.html#a7d4c82aac4f89abf698c21972978b332" target="_top" xlink:title=" ">
 <polygon fill="white" stroke="#666666" points="88,-19 0,-19 0,0 88,0 88,-19"/>
 <text text-anchor="middle" x="44" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">ext2_ops_read</text>
 </a>

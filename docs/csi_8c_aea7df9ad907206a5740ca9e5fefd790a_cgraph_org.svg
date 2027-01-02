@@ -11,7 +11,7 @@
 <!-- Node1 -->
 <g id="Node000001" class="node">
 <title>Node1</title>
-<g id="a_Node000001"><a xlink:title="Set the scrolling margins with CSI r (DECSTBM).">
+<g id="a_Node000001"><a xlink:title=" ">
 <polygon fill="#999999" stroke="#666666" points="118,-19 0,-19 0,0 118,0 118,-19"/>
 <text text-anchor="middle" x="59" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">csi_set_scroll_region</text>
 </a>
@@ -20,7 +20,7 @@
 <!-- Node2 -->
 <g id="Node000002" class="node">
 <title>Node2</title>
-<g id="a_Node000002"><a xlink:href="csi_8c.html#a12726087c8c2716aab2cf78cff0f2a79" target="_top" xlink:title="Parse up to maxn decimal parameters from esc_buf into pv.">
+<g id="a_Node000002"><a xlink:href="csi_8c.html#a12726087c8c2716aab2cf78cff0f2a79" target="_top" xlink:title="Read the numbers of esc_buf. An empty one is 0, as in xterm.">
 <polygon fill="white" stroke="#666666" points="226,-19 154,-19 154,0 226,0 226,-19"/>
 <text text-anchor="middle" x="190" y="-7" font-family="Helvetica,sans-Serif" font-size="10.00">csi_params</text>
 </a>

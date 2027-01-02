@@ -1,22 +1,19 @@
 <map id="syscall_init" name="syscall_init">
-<area shape="rect" id="Node000001" title="Initialize syscall mechanism (set MSRs)." alt="" coords="5,155,100,180"/>
-<area shape="rect" id="Node000002" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title="Write a null&#45;terminated string to the console." alt="" coords="148,80,257,105"/>
-<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,152,147,114,158,109,161,114,149,119,78,157"/>
-<area shape="rect" id="Node000014" href="$syscall__arch_8c.html#af908de068f853f0ef1e912af50497a43" title=" " alt="" coords="173,129,233,155"/>
-<area shape="poly" id="edge8_Node000001_Node000014" title=" " alt="" coords="100,157,159,147,160,152,101,162"/>
-<area shape="rect" id="Node000015" href="$syscall__arch_8c.html#acb026f235ea1f3cf01f77bdcfa31fd12" title=" " alt="" coords="149,179,257,204"/>
-<area shape="poly" id="edge9_Node000001_Node000015" title=" " alt="" coords="101,172,136,178,135,183,100,177"/>
-<area shape="rect" id="Node000016" href="$syscall__arch_8c.html#adec6dc2bdaca4b4036caf60f985cef00" title=" " alt="" coords="171,228,234,253"/>
-<area shape="poly" id="edge10_Node000001_Node000016" title=" " alt="" coords="79,178,149,214,161,220,158,225,147,219,76,182"/>
-<area shape="rect" id="Node000003" href="$console_8c.html#ac156aa97dae8b45e5aea8f6534d38946" title="Write a single character to the console." alt="" coords="305,80,433,105"/>
-<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="258,90,292,90,292,95,258,95"/>
-<area shape="rect" id="Node000004" href="$console_8c.html#a8a7849c6502a6ab4f937bf95625cde81" title="Mirror a byte to the debug&#45;console port." alt="" coords="481,5,601,31"/>
-<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="397,77,480,40,495,33,497,38,482,44,399,82"/>
-<area shape="rect" id="Node000006" href="$console_8c.html#a9dab109008b0029f53536481cb3d8181" title="Render glyph c from the Latin&#45;1 atlas at (px, py)." alt="" coords="493,55,590,80"/>
-<area shape="poly" id="edge4_Node000003_Node000006" title=" " alt="" coords="433,81,478,74,479,79,434,86"/>
-<area shape="rect" id="Node000007" href="$console_8c.html#ae9c3b5db44210cdbd47ac966f140000d" title="Paint one pixel at (x, y) honoring the framebuffer&#39;s bpp." alt="" coords="649,80,751,105"/>
-<area shape="poly" id="edge6_Node000003_Node000007" title=" " alt="" coords="434,90,635,90,635,95,434,95"/>
-<area shape="rect" id="Node000011" href="$console_8c.html#ac2a70eb4d61b269e4257b88e53f9d6f7" title="Shift the framebuffer up by one cell row and clear the bottom row." alt="" coords="513,156,570,181"/>
-<area shape="poly" id="edge7_Node000003_Node000011" title=" " alt="" coords="400,103,501,148,498,153,398,108"/>
-<area shape="poly" id="edge5_Node000006_Node000007" title=" " alt="" coords="591,72,636,80,635,85,590,78"/>
+<area shape="rect" id="Node000001" title="Initialize syscall mechanism (set MSRs)." alt="" coords="5,129,100,155"/>
+<area shape="rect" id="Node000002" href="$console_8c.html#a84d730ed3d7296809059cb503c36d415" title=" " alt="" coords="152,55,261,80"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="75,127,147,89,159,83,162,88,149,94,77,132"/>
+<area shape="rect" id="Node000012" href="$cpu_8c.html#aead4e31b0bc3d59ea3b6b24ef3924ee8" title=" " alt="" coords="150,104,263,129"/>
+<area shape="poly" id="edge6_Node000001_Node000012" title=" " alt="" coords="100,132,136,126,137,131,101,137"/>
+<area shape="rect" id="Node000013" href="$cpu_8c.html#a81a5ff0c9d12ebfeeeb6b01ae111c845" title=" " alt="" coords="148,153,265,179"/>
+<area shape="poly" id="edge7_Node000001_Node000013" title=" " alt="" coords="101,147,135,152,134,157,100,152"/>
+<area shape="rect" id="Node000014" href="$syscall__arch_8c.html#acb026f235ea1f3cf01f77bdcfa31fd12" title=" " alt="" coords="153,203,261,228"/>
+<area shape="poly" id="edge8_Node000001_Node000014" title=" " alt="" coords="79,152,149,188,164,195,162,199,147,192,77,157"/>
+<area shape="rect" id="Node000003" href="$console_8c.html#ac156aa97dae8b45e5aea8f6534d38946" title="Write a character: Latin&#45;1, or one of &#160;&#160;\r \t ." alt="" coords="313,55,441,80"/>
+<area shape="poly" id="edge2_Node000002_Node000003" title=" " alt="" coords="262,65,299,65,299,70,262,70"/>
+<area shape="rect" id="Node000004" href="$console_8c.html#acf2f66b33ab42cc9330d130c1255778f" title=" " alt="" coords="489,5,587,31"/>
+<area shape="poly" id="edge3_Node000003_Node000004" title=" " alt="" coords="419,52,482,32,483,37,420,57"/>
+<area shape="rect" id="Node000007" href="$klog_8c.html#ac18689946f40b3ad705591e979be1825" title=" " alt="" coords="495,55,581,80"/>
+<area shape="poly" id="edge4_Node000003_Node000007" title=" " alt="" coords="442,65,482,65,482,70,442,70"/>
+<area shape="rect" id="Node000009" href="$console_8c.html#ac2a70eb4d61b269e4257b88e53f9d6f7" title=" " alt="" coords="509,104,567,129"/>
+<area shape="poly" id="edge5_Node000003_Node000009" title=" " alt="" coords="420,77,497,101,495,107,419,83"/>
 </map>

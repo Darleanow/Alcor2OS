@@ -1,0 +1,21 @@
+<map id="tty_input" name="tty_input">
+<area shape="rect" id="Node000001" title="Queue one input byte. Called from the keyboard interrupt." alt="" coords="5,80,85,105"/>
+<area shape="rect" id="Node000002" href="$tty_8c.html#a3cb2d17fd82b8314f57fb846e4f8d724" title=" " alt="" coords="158,5,249,31"/>
+<area shape="poly" id="edge1_Node000001_Node000002" title=" " alt="" coords="65,78,132,40,148,33,150,38,135,44,67,82"/>
+<area shape="rect" id="Node000003" href="$tty_8c.html#a23fdf59d71f048a4a0a05d52a76cd2cf" title="Signal of an interrupt key, 0 for the others." alt="" coords="158,55,249,80"/>
+<area shape="poly" id="edge2_Node000001_Node000003" title=" " alt="" coords="85,84,144,74,145,79,86,89"/>
+<area shape="rect" id="Node000004" href="$sched_8c.html#af8f3f5035ec10e028284cbb3207f3dd1" title="Tell the waiting processes that a file became ready. Safe from IRQ." alt="" coords="147,104,260,129"/>
+<area shape="poly" id="edge3_Node000001_Node000004" title=" " alt="" coords="86,96,133,103,132,109,85,101"/>
+<area shape="rect" id="Node000006" href="$group_8c.html#aeac6d8dc8c5b075d5fea5a1d85ff5758" title="Deliver signum to a process group, 0 only checks that it exists." alt="" coords="133,153,273,179"/>
+<area shape="poly" id="edge5_Node000001_Node000006" title=" " alt="" coords="69,103,134,138,153,146,151,151,132,143,66,108"/>
+<area shape="rect" id="Node000005" href="$sched_8c.html#a26d1a4bc7237cf451b99db084047f695" title="Wake every process that sleeps on channel. Safe from IRQ." alt="" coords="321,104,428,129"/>
+<area shape="poly" id="edge4_Node000004_Node000005" title=" " alt="" coords="260,114,308,114,308,119,260,119"/>
+<area shape="rect" id="Node000007" href="$group_8c.html#a14fa25260602fb7fece5d4ba16b3b06a" title="Whether p is a process: not a thread, nor a part of the kernel." alt="" coords="329,153,420,179"/>
+<area shape="poly" id="edge6_Node000006_Node000007" title=" " alt="" coords="274,163,316,163,316,169,274,169"/>
+<area shape="rect" id="Node000008" href="$signal_8c.html#a7074927000ae63eff0dbe4b580f4036e" title="Asynchronously deliver a signal to a process." alt="" coords="327,203,423,228"/>
+<area shape="poly" id="edge7_Node000006_Node000008" title=" " alt="" coords="249,176,317,196,315,201,247,181"/>
+<area shape="rect" id="Node000009" href="$proc_8c.html#a83048efe1b9806dbf8041cf77680cae6" title="Get process by PID." alt="" coords="476,177,555,203"/>
+<area shape="poly" id="edge8_Node000008_Node000009" title=" " alt="" coords="422,204,462,197,463,202,423,209"/>
+<area shape="rect" id="Node000010" href="$signal_8c.html#a66a3c7cdd5ca64cccccd8058f9346895" title=" " alt="" coords="483,227,548,252"/>
+<area shape="poly" id="edge9_Node000008_Node000010" title=" " alt="" coords="423,221,469,229,468,234,422,226"/>
+</map>
