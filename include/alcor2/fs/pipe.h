@@ -45,8 +45,6 @@ bool pipe_poll_write_ready(const void *pipe);
  * Blocks if the buffer is empty and the write end is still open. Returns 0
  * (EOF) when the write end is closed and the buffer is drained.
  *
- * @param pipe  Opaque pipe pointer.
- * @param buf   Destination buffer.
  * @param count Maximum bytes to read.
  * @return Bytes read (>= 0), or negative @c -errno on error.
  */
@@ -58,8 +56,6 @@ i64 pipe_read_obj(void *pipe, void *buf, u64 count);
  * Blocks when the ring buffer is full and the read end is still open.
  * Returns @c -EPIPE if the read end has been closed.
  *
- * @param pipe  Opaque pipe pointer.
- * @param buf   Source buffer.
  * @param count Bytes to write.
  * @return Bytes written (>= 0), or negative @c -errno on error.
  */
@@ -71,8 +67,6 @@ i64 pipe_write_obj(void *pipe, const void *buf, u64 count);
  * Decrements the read-open counter. When it reaches zero, any blocked writer
  * is woken so it can return @c -EPIPE. Frees the pipe object if both ends are
  * now closed.
- *
- * @param pipe Opaque pipe pointer.
  */
 void pipe_rd_release(void *pipe);
 
@@ -82,8 +76,6 @@ void pipe_rd_release(void *pipe);
  * Decrements the write-open counter. When it reaches zero, any blocked reader
  * is woken so it can return EOF (0). Frees the pipe object if both ends are
  * now closed.
- *
- * @param pipe Opaque pipe pointer.
  */
 void pipe_wr_release(void *pipe);
 

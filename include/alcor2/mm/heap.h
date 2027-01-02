@@ -54,10 +54,7 @@ void *kmalloc(u64 size);
  */
 void *kzalloc(u64 size);
 
-/**
- * @brief Free memory.
- * @param ptr Pointer previously returned by kmalloc/kzalloc.
- */
+/** @brief Free memory. */
 void kfree(void *ptr);
 
 /**

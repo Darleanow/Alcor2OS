@@ -15,69 +15,59 @@
 #define VMM_PRESENT (1ULL << 0)
 #define VMM_WRITE   (1ULL << 1)
 #define VMM_USER    (1ULL << 2)
-#define VMM_PWT     (1ULL << 3) /* Page Write-Through; PAT index bit 0 */
-#define VMM_PCD     (1ULL << 4) /* Page Cache Disable; PAT index bit 1 */
-/* CAUTION: bit 7 is the PAT index high bit only on a 4 KiB PTE. On a PDE/PDPTE
- * the same bit is PS (page size), so VMM_PAT must never be set on those levels.
- * Only VMM_WC below is used today; VMM_PCD/VMM_PAT are provided for
- * completeness and are currently unused. */
-#define VMM_PAT (1ULL << 7)
-#define VMM_MMIO                                                               \
-  (1ULL << 9) /* Software bit: Do not free physical page on teardown */
-#define VMM_NX (1ULL << 63)
+/** Write-combining: with PWT and PCD clear, the PAT bit selects entry 4, set by
+ * cpu_init_pat(). Only for a 4 KiB page: in the tables above, it is PS. */
+#define VMM_WC (1ULL << 7)
 /** @} */
 
-/* Write-Combining: selects PAT entry 4 (PAT=1, PCD=0, PWT=0) on a 4 KiB PTE,
- * which cpu_init_pat() programs to WC. Keeping PWT/PCD clear avoids touching
- * the low PAT entries Limine uses for the HHDM. */
-#define VMM_WC (VMM_PAT)
+/** @name Page table entry flags ignored by the processor
+ * @{ */
+#define VMM_MMIO (1ULL << 9)  /**< Not memory: never freed or copied. */
+#define VMM_COW  (1ULL << 10) /**< Writable, but copied first if shared. */
+#define VMM_LAZY (1ULL << 11) /**< Not present, zeroed at the first access. */
+/** @} */
 
 /** @brief Kernel higher-half base address. */
 #define KERNEL_BASE 0xFFFFFFFF80000000ULL
 
-/**
- * @brief Initialize the virtual memory manager.
- * @param hhdm_offset Higher-half direct map offset.
- */
+/** @brief Initialize the virtual memory manager. */
 void vmm_init(u64 hhdm_offset);
 
 /**
- * @brief Map a virtual page to a physical page.
- * @param virt Virtual address.
- * @param phys Physical address.
- * @param flags Page flags (VMM_PRESENT, VMM_WRITE, etc.).
- */
-void vmm_map(u64 virt, u64 phys, u64 flags);
-
-/**
- * @brief Allocate and map a range of consecutive virtual pages.
+ * @brief Map zeroed pages in the current address space.
  *
- * More efficient than calling vmm_map() in a loop: reads CR3 once and caches
- * intermediate page table levels across pages. Within the same 2 MB region
- * only one PT lookup is needed for up to 512 pages.
- * Skips already-mapped pages (safe for overlapping ELF segments).
+ * Skips the pages that are already mapped.
  *
  * @param virt_start First virtual address (page-aligned).
  * @param count      Number of 4 KiB pages.
- * @param flags      Page flags (VMM_WRITE, VMM_USER, ...); VMM_PRESENT is
- * added.
- * @return true on success, false if physical memory is exhausted.
+ * @return false if there is not enough memory. Some pages can be mapped.
  */
 bool vmm_map_range_alloc(u64 virt_start, u64 count, u64 flags);
 
-/**
- * @brief Unmap a virtual page.
- * @param virt Virtual address.
- */
-void vmm_unmap(u64 virt);
+/** @brief Same as vmm_map_range_alloc(), but a page only takes memory at its
+ * first access, in vmm_handle_fault(). */
+bool vmm_map_range_lazy(u64 virt_start, u64 count, u64 flags);
+
+/** @brief Unmap pages of the current address space and give up their memory. */
+void vmm_unmap_range(u64 virt_start, u64 count);
+
+/** @brief Allow or forbid writes to the mapped pages of a range. */
+void vmm_protect_range(u64 virt_start, u64 count, bool writable);
 
 /**
  * @brief Get physical address for virtual address.
- * @param virt Virtual address.
  * @return Physical address or 0 if not mapped.
  */
-u64  vmm_get_phys(u64 virt);
-bool vmm_user_word_writable(u64 addr);
+u64 vmm_get_phys(u64 virt);
+
+/** @brief Whether user code can write to this page without a fault. */
+bool vmm_is_user_writable(u64 virt);
+
+/**
+ * @brief Give the page of a lazy mapping, or copy a shared page on a write.
+ * @return false if the access is not allowed, or if the memory is full.
+ */
+bool vmm_handle_fault(u64 virt, bool write);
 
 /**
  * @brief Switch to a different page table.
@@ -100,35 +90,23 @@ u64 vmm_create_address_space(void);
 /**
  * @brief Map a page in a specific address space.
  * @param pml4_phys Physical address of PML4.
- * @param virt Virtual address.
- * @param phys Physical address.
- * @param flags Page flags.
  */
 bool vmm_map_in(u64 pml4_phys, u64 virt, u64 phys, u64 flags);
 
 /**
  * @brief Clone user mappings for fork.
- * @param src_pml4 Source PML4 physical address.
- * @return New PML4 physical address with cloned mappings.
+ *
+ * The pages are shared until one side writes to them (::VMM_COW).
+ *
+ * @return Physical address of the new PML4, 0 if the memory is full.
  */
 u64 vmm_clone_address_space(u64 src_pml4_phys);
 
-/**
- * @brief Destroy all user mappings in an address space.
- * @param pml4_phys Physical address of PML4.
- */
+/** @brief Free an address space: user pages, tables and PML4. */
 void vmm_destroy_user_mappings(u64 pml4_phys);
 
-/**
- * @brief Free every user-space mapping in an address space (pages, PT, PD,
- * PDPT) and zero the user-space PML4 entries, but keep the PML4 page itself
- * intact.
- *
- * Used by @c execve to wipe the calling process's old image while preserving
- * the address space so the new image can be loaded into the same @c cr3.
- *
- * @param pml4_phys Physical address of PML4.
- */
+/** @brief Free the user pages and tables but keep the address space, for
+ * execve(). */
 void vmm_clear_user_mappings(u64 pml4_phys);
 
 /**
@@ -139,7 +117,6 @@ u64 vmm_get_current_pml4(void);
 
 /**
  * @brief Convert physical address to virtual (HHDM).
- * @param phys Physical address.
  * @return Virtual address in HHDM region.
  */
 static inline void *phys_to_virt(u64 phys)
@@ -149,14 +126,12 @@ static inline void *phys_to_virt(u64 phys)
 
 /**
  * @brief Check if pointer is in user space.
- * @param ptr Pointer to check.
  * @return true if in user address range.
  */
 bool vmm_is_user_ptr(const void *ptr);
 
 /**
  * @brief Check if range is in user space.
- * @param ptr  Start of range.
  * @param size Size in bytes.
  * @return true if entire range is in user address space.
  */

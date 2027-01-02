@@ -47,11 +47,7 @@ extern ext2_file_t g_files[EXT2_MAX_FILES];
  */
 u8 *cache_get_block(u32 size);
 
-/**
- * @brief Release a buffer previously returned by @ref cache_get_block.
- *
- * @param buf  Buffer to release.
- */
+/** @brief Release a buffer previously returned by @ref cache_get_block. */
 void cache_put_block(u8 *buf);
 
 /**
@@ -59,10 +55,6 @@ void cache_put_block(u8 *buf);
  *
  * Adds the partition LBA so callers stay in partition-local sector coordinates.
  *
- * @param vol     Source volume.
- * @param sector  Sector offset within the partition.
- * @param count   Sector count.
- * @param buf     Destination buffer.
  * @return Bytes read on success, negative errno on I/O failure.
  */
 static inline i64
@@ -74,10 +66,6 @@ static inline i64
 /**
  * @brief Companion of @ref vol_read_sectors for writes.
  *
- * @param vol     Target volume.
- * @param sector  Sector offset within the partition.
- * @param count   Sector count.
- * @param buf     Source buffer.
  * @return Bytes written on success, negative errno on I/O failure.
  */
 static inline i64 vol_write_sectors(
@@ -92,7 +80,6 @@ static inline i64 vol_write_sectors(
 /**
  * @brief Read one filesystem block (vol-relative) into @p buf.
  *
- * @param vol    Source volume.
  * @param block  Block number (0 = superblock area).
  * @param buf    Destination buffer of @c vol->block_size bytes.
  * @return 0 on success, negative errno on I/O failure.
@@ -102,8 +89,6 @@ i64 vol_read_block(const ext2_volume_t *vol, u32 block, void *buf);
 /**
  * @brief Companion of @ref vol_read_block for writes.
  *
- * @param vol    Target volume.
- * @param block  Block number.
  * @param buf    Source buffer of @c vol->block_size bytes.
  * @return 0 on success, negative errno on I/O failure.
  */
@@ -112,7 +97,6 @@ i64 vol_write_block(const ext2_volume_t *vol, u32 block, const void *buf);
 /**
  * @brief Flush the in-memory superblock + group descriptor table back to disk.
  *
- * @param vol  Volume to flush.
  * @return 0 on success, negative errno on I/O failure.
  */
 i64 flush_metadata(ext2_volume_t *vol);
@@ -123,9 +107,7 @@ extern const fs_type_t g_ext2_fstype;
 /**
  * @brief Resolve a file-block index into its on-disk block number.
  *
- * @param vol         Source volume.
  * @param inode       File inode (read-only - no allocation happens here).
- * @param file_block  Zero-based file block index.
  * @return On-disk block number, or 0 when the index is unallocated.
  */
 u32 get_block_num(
@@ -138,10 +120,8 @@ u32 get_block_num(
  * Allocates the data block, plus any indirect blocks along the way, then
  * patches them into @p inode 's block array.
  *
- * @param vol              Target volume.
  * @param inode            File inode; mutated in place when new blocks are
  *                         added.
- * @param file_block       Zero-based file block index.
  * @param preferred_group  Group hint passed through to @ref alloc_block -
  *                         pass the inode's group to keep allocations local.
  * @return On-disk block number, or 0 on allocation failure.
@@ -171,10 +151,6 @@ bool dirent_valid(const u8 *block, u32 block_size, u32 off);
  *
  * Symlinks are followed, the last one included.
  *
- * @param vol         Source volume.
- * @param path        Absolute path.
- * @param out_ino     Out: resolved inode number.
- * @param out_inode   Out: resolved inode struct.
  * @return 0 on success, @c -ENOENT when any component is missing.
  */
 i64 resolve_path(
@@ -201,7 +177,6 @@ void drop_inode_link(ext2_volume_t *vol, u32 ino, ext2_inode_t *inode);
 /**
  * @brief Split a path into its parent and final component.
  *
- * @param path    Input path.
  * @param parent  Out: parent path (or @c "/" when at root).
  * @param name    Out: final component, truncated to @c EXT2_NAME_MAX.
  */
@@ -210,10 +185,7 @@ void path_split(const char *path, char *parent, char *name);
 /**
  * @brief Look up an entry by @p name inside directory @p dir_inode.
  *
- * @param vol        Source volume.
- * @param dir_inode  Directory inode to search.
  * @param name       Entry name (NUL-terminated).
- * @param out_ino    Out: matching inode number.
  * @param out_type   Out: directory entry's @c file_type byte.
  * @return 0 on hit, @c -ENOENT on miss, @c -EIO on read failure.
  */
@@ -226,11 +198,7 @@ i64 dir_find_entry(
  * @brief Insert a new entry into @p dir_inode (creating a new data block if
  *        no existing block has room).
  *
- * @param vol        Target volume.
  * @param dir_ino    Directory inode number (needed to persist size growth).
- * @param dir_inode  Directory inode; mutated in place.
- * @param name       Entry name.
- * @param inode_num  Inode number to point at.
  * @param file_type  @c EXT2_FT_* byte for the new entry.
  * @return 0 on success, negative errno on OOM / I/O failure.
  */
@@ -245,9 +213,6 @@ i64 dir_add_entry(
  * Merges the deleted entry's @c rec_len into its predecessor when one exists,
  * else clears its @c inode to mark it free.
  *
- * @param vol        Target volume.
- * @param dir_inode  Directory inode.
- * @param name       Entry name to drop.
  * @return 0 on hit, @c -ENOENT on miss, @c -EIO on I/O failure.
  */
 i64 dir_remove_entry(
@@ -265,9 +230,7 @@ bool dir_is_empty(const ext2_volume_t *vol, const ext2_inode_t *dir_inode);
 /**
  * @brief Read inode @p ino from disk into @p inode.
  *
- * @param vol    Source volume.
  * @param ino    1-based inode number.
- * @param inode  Destination inode struct.
  * @return 0 on success, negative errno on invalid @p ino or I/O failure.
  */
 i64 read_inode(const ext2_volume_t *vol, u32 ino, ext2_inode_t *inode);
@@ -277,8 +240,6 @@ i64 read_inode(const ext2_volume_t *vol, u32 ino, ext2_inode_t *inode);
  *
  * The other groups are tried in order when it is full.
  *
- * @param vol              Target volume.
- * @param preferred_group  Group to consult first.
  * @return Block number on success, 0 when every group is full.
  */
 u32 alloc_block(ext2_volume_t *vol, u32 preferred_group);
@@ -286,7 +247,6 @@ u32 alloc_block(ext2_volume_t *vol, u32 preferred_group);
 /**
  * @brief Mark @p block free on @p vol.
  *
- * @param vol    Source volume.
  * @param block  Block number to free.
  * @return 0 on success, negative errno on out-of-range / I/O failure.
  */
@@ -295,8 +255,6 @@ i64 free_block(ext2_volume_t *vol, u32 block);
 /**
  * @brief Allocate one inode on @p vol, biased toward @p preferred_group.
  *
- * @param vol              Target volume.
- * @param preferred_group  Group to consult first.
  * @param is_dir           When true, also bumps @c bg_used_dirs_count.
  * @return Inode number on success, 0 when every group is full.
  */
@@ -305,9 +263,7 @@ u32 alloc_inode(ext2_volume_t *vol, u32 preferred_group, bool is_dir);
 /**
  * @brief Mark inode @p ino free on @p vol.
  *
- * @param vol     Source volume.
  * @param ino     1-based inode number.
- * @param is_dir  When true, decrements @c bg_used_dirs_count.
  * @return 0 on success, negative errno on out-of-range / I/O failure.
  */
 i64 free_inode(ext2_volume_t *vol, u32 ino, bool is_dir);
@@ -315,9 +271,7 @@ i64 free_inode(ext2_volume_t *vol, u32 ino, bool is_dir);
 /**
  * @brief Persist @p inode for inode number @p ino back to disk.
  *
- * @param vol    Target volume.
  * @param ino    1-based inode number.
- * @param inode  Inode struct to persist.
  * @return 0 on success, negative errno on invalid @p ino or I/O failure.
  */
 i64 write_inode(const ext2_volume_t *vol, u32 ino, const ext2_inode_t *inode);

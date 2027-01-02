@@ -1,14 +1,4 @@
-/**
- * @file tests/unit/test_fb_console_caret_cell.c
- * @brief Unit tests for fb_console/caret.c and fb_console/cell.c pure-state
- * paths.
- *
- * caret.c owns the s_drawn_x/s_drawn_y tracker and exposes four functions:
- * caret_erase, caret_paint, caret_refresh, caret_clear_drawn, and
- * caret_invalidate. cell.c provides atlas_pixel_stride,
- * atlas_blit_width/height, and blit_cell_data / blit_cell - all of which
- * branch on fb_ctx state that can be set up without real hardware.
- */
+/* Pixels of one cell, with each font and each depth. */
 
 #include "test_common.h"
 
@@ -47,7 +37,7 @@ u32        atlas_lookup(u32 cp)
   (void)cp;
   return g_atlas_glyph_idx;
 }
-u32 atlas_lookup_attr(u32 cp, u16 attr)
+u32 atlas_lookup_attr(u32 cp, u32 attr)
 {
   (void)cp;
   (void)attr;
@@ -59,190 +49,35 @@ bool atlas_meta_is_sane(const fb_console_atlas_t *m)
   return false;
 }
 
-/* scrollback / mouse / flush stubs */
-void scroll_one(void) {}
-void scrollback_repaint(void) {}
-void scrollback_exit(void) {}
-void flush_pending_scroll(void) {}
-void scrollback_alloc_for(int c)
-{
-  (void)c;
-}
-void scrollback_drop_pending(void) {}
-void mouse_cursor_invalidate_for_scroll(void) {}
-void mouse_cursor_render(void) {}
-void mouse_cursor_drop(void) {}
-void flush_batch(void) {}
-void put_cp_at_cursor(u32 cp)
-{
-  (void)cp;
-}
-
-#include "../../src/kernel/drivers/fb_console/caret.c"
 #include "../../src/kernel/drivers/fb_console/cell.c"
 
 #define COLS 10
 #define ROWS 5
-static fb_cell_t g_cells[ROWS * COLS];
 
 static int       setup(void **state)
 {
   (void)state;
   memset(&fb_ctx, 0, sizeof(fb_ctx));
-  memset(g_cells, 0, sizeof(g_cells));
   g_pixel_count = 0;
 
   fb_ctx.cols           = COLS;
   fb_ctx.rows           = ROWS;
   fb_ctx.cell_w         = FONT_W;
   fb_ctx.cell_h         = FONT_H;
-  fb_ctx.cells          = g_cells;
-  fb_ctx.cursor_visible = 1;
-  fb_ctx.blink_on       = 1;
-  fb_ctx.yielded        = false;
   fb_ctx.atlas_active   = false;
-  fb_ctx.cx             = 0;
-  fb_ctx.cy             = 0;
   g_atlas_glyph_idx     = ATLAS_NO_GLYPH;
-
-  /* Reset caret tracker */
-  caret_clear_drawn();
   return 0;
 }
 
-static void caret_erase_with_no_drawn_is_noop(void **state)
-{
-  (void)state;
-  /* s_drawn_x = -1 initially - should not touch pixel buffer */
-  caret_erase();
-  assert_int_equal(g_pixel_count, 0);
-}
-
-static void caret_clear_drawn_resets_tracker(void **state)
-{
-  (void)state;
-  /* Paint then clear: after clear, erase should be a noop again */
-  caret_paint(); /* will write pixels because cursor_visible & blink_on */
-  g_pixel_count = 0;
-  caret_clear_drawn();
-  caret_erase();
-  assert_int_equal(g_pixel_count, 0);
-}
-
-static void caret_paint_yielded_skips(void **state)
-{
-  (void)state;
-  fb_ctx.yielded = true;
-  caret_paint();
-  assert_int_equal(g_pixel_count, 0);
-}
-
-static void caret_paint_invisible_cursor_skips(void **state)
-{
-  (void)state;
-  fb_ctx.cursor_visible = 0;
-  caret_paint();
-  assert_int_equal(g_pixel_count, 0);
-}
-
-static void caret_paint_blink_off_skips(void **state)
-{
-  (void)state;
-  fb_ctx.blink_on = 0;
-  caret_paint();
-  assert_int_equal(g_pixel_count, 0);
-}
-
-static void caret_paint_null_cells_skips(void **state)
-{
-  (void)state;
-  fb_ctx.cells = NULL;
-  caret_paint();
-  assert_int_equal(g_pixel_count, 0);
-}
-
-static void caret_paint_writes_pixels(void **state)
-{
-  (void)state;
-  /* With bitmap fallback (no atlas, no base) put_pixel is called for the
-   * bg fill of the cell. At least one pixel must be written. */
-  fb_ctx.cx = 0;
-  fb_ctx.cy = 0;
-  caret_paint();
-  /* The caret swaps fg/bg and calls blit_cell -> blit_bitmap_glyph which
-   * calls fb_put_pixel for each pixel in the cell rectangle. */
-  assert_true(g_pixel_count > 0);
-}
-
-static void caret_paint_restores_cell_colors(void **state)
-{
-  (void)state;
-  g_cells[0].fg = 0xFF0000u;
-  g_cells[0].bg = 0x0000FFu;
-  fb_ctx.cx     = 0;
-  fb_ctx.cy     = 0;
-  caret_paint();
-  /* Cell colors must be restored after the inverted blit */
-  assert_int_equal(g_cells[0].fg, 0xFF0000u);
-  assert_int_equal(g_cells[0].bg, 0x0000FFu);
-}
-
-static void caret_refresh_erase_then_paint(void **state)
-{
-  (void)state;
-  /* First paint so there is something to erase */
-  caret_paint();
-  int after_first_paint = g_pixel_count;
-  caret_refresh();
-  /* refresh must generate at least as many pixel writes as the initial paint */
-  assert_true(g_pixel_count >= after_first_paint);
-}
-
-static void caret_invalidate_no_drawn_noop(void **state)
-{
-  (void)state;
-  fb_ctx.batch_r0 = 99;
-  fb_ctx.batch_r1 = 0;
-  caret_invalidate();
-  /* No drawn position -> batch range unchanged */
-  assert_int_equal(fb_ctx.batch_r0, 99);
-}
-
-static void caret_invalidate_marks_dirty(void **state)
-{
-  (void)state;
-  fb_ctx.cx       = 2;
-  fb_ctx.cy       = 1;
-  fb_ctx.batch_r0 = ROWS - 1;
-  fb_ctx.batch_r1 = 0;
-  caret_paint(); /* record drawn position */
-  g_pixel_count = 0;
-  caret_invalidate();
-  /* The cell must now be dirty */
-  assert_true(g_cells[1 * COLS + 2].dirty);
-}
-
-static void blit_cell_data_reverse_swaps_colors(void **state)
-{
-  (void)state;
-  fb_cell_t c =
-      {.cp = ' ', .fg = 0xFF0000, .bg = 0x00FF00, .attr = FB_ATTR_REVERSE};
-  g_pixel_count = 0;
-  blit_cell_data(&c, 0, 0);
-  assert_int_equal(g_pixel_count, FONT_W * FONT_H);
-  for(int i = 0; i < g_pixel_count; i++)
-    assert_int_equal(g_pixel_c[i], 0xFF0000);
-}
-
 /* Without a framebuffer, the glyph is drawn but not the underline */
-static void blit_cell_data_no_base_skips_underline(void **state)
+static void draw_cell_no_base_skips_underline(void **state)
 {
   (void)state;
   fb_ctx.base = NULL;
   fb_cell_t c =
       {.cp = 'A', .fg = 0xFFFFFF, .bg = 0x000000, .attr = FB_ATTR_UNDERLINE};
   g_pixel_count = 0;
-  blit_cell_data(&c, 0, 0);
+  draw_cell(&c, 0, 0);
   assert_true(g_pixel_count > FONT_W * FONT_H); /* background and glyph */
 }
 
@@ -298,18 +133,16 @@ static void setup_fb(void)
   fb_ctx.bytes_pp = 4;
   fb_ctx.cell_w   = FONT_W;
   fb_ctx.cell_h   = FONT_H;
-  fb_ctx.margin_x = 0;
-  fb_ctx.margin_y = 0;
 }
 
-/* blit_cell_data: bitmap fallback for printable char */
-static void blit_cell_data_bitmap_fallback_paints(void **state)
+/* draw_cell: bitmap fallback for printable char */
+static void draw_cell_bitmap_fallback_paints(void **state)
 {
   (void)state;
   setup_fb();
   g_pixel_count = 0;
   fb_cell_t c   = {.cp = 'A', .fg = 0xFFFFFF, .bg = 0x000000, .attr = 0};
-  blit_cell_data(&c, 0, 0);
+  draw_cell(&c, 0, 0);
   /* Bitmap path uses fb_put_pixel; check the pixel spy for fg pixels */
   int fg_count = 0;
   for(int i = 0; i < g_pixel_count; i++)
@@ -318,14 +151,14 @@ static void blit_cell_data_bitmap_fallback_paints(void **state)
   assert_true(fg_count > 0);
 }
 
-/* blit_cell_data: underline attribute triggers underline bar */
-static void blit_cell_data_underline_paints_bar(void **state)
+/* draw_cell: underline attribute triggers underline bar */
+static void draw_cell_underline_paints_bar(void **state)
 {
   (void)state;
   setup_fb();
   fb_cell_t c =
       {.cp = ' ', .fg = 0xFF0000, .bg = 0x000000, .attr = FB_ATTR_UNDERLINE};
-  blit_cell_data(&c, 0, 0);
+  draw_cell(&c, 0, 0);
   /* The underline fills the last UNDERLINE_THICKNESS_PX rows of the cell.
      With fg=0xFF0000 (packed red) the underline color should appear. */
   int found = 0;
@@ -354,7 +187,7 @@ static void blit_atlas_32bpp_space_fills_bg(void **state)
   g_atlas_glyph_idx     = ATLAS_NO_GLYPH; /* space uses fast path regardless */
 
   fb_cell_t c = {.cp = ' ', .fg = 0xFFFFFF, .bg = 0x0000FF, .attr = 0};
-  blit_cell_data(&c, 0, 0);
+  draw_cell(&c, 0, 0);
 
   /* bg = 0x0000FF; all pixels should be 0xFF0000FF (BGRA: B=FF, G=0, R=0) */
   u32 expected = BGRA_OPAQUE_ALPHA | 0x0000FF;
@@ -389,7 +222,7 @@ static void blit_atlas_32bpp_glyph_hit(void **state)
   g_atlas_glyph_idx     = 0; /* valid glyph */
 
   fb_cell_t c = {.cp = 'B', .fg = 0xFF0000, .bg = 0x000000, .attr = 0};
-  blit_cell_data(&c, 0, 0);
+  draw_cell(&c, 0, 0);
   /* At least one pixel should be non-zero */
   int nonzero = 0;
   for(int i = 0; i < FB_W * FB_H; i++)
@@ -419,7 +252,7 @@ static void blit_atlas_slow_8bpp_glyph(void **state)
 
   fb_cell_t c   = {.cp = 'C', .fg = 0xFF0000, .bg = 0x000000, .attr = 0};
   g_pixel_count = 0;
-  blit_cell_data(&c, 0, 0);
+  draw_cell(&c, 0, 0);
   /* Slow path uses fb_put_pixel - verify pixels were recorded */
   assert_true(g_pixel_count > 0);
 }
@@ -444,7 +277,7 @@ static void blend_atlas_pixel_transparent(void **state)
 
   fb_cell_t c   = {.cp = 'D', .fg = 0xFF0000, .bg = 0x00FF00, .attr = 0};
   g_pixel_count = 0;
-  blit_cell_data(&c, 0, 0);
+  draw_cell(&c, 0, 0);
   /* All transparent -> all pixels should be bg color */
   for(int i = 0; i < g_pixel_count; i++)
     assert_int_equal(g_pixel_c[i], 0x00FF00);
@@ -470,7 +303,7 @@ static void blend_atlas_pixel_partial_alpha(void **state)
 
   fb_cell_t c   = {.cp = 'E', .fg = 0xFF0000, .bg = 0x0000FF, .attr = 0};
   g_pixel_count = 0;
-  blit_cell_data(&c, 0, 0);
+  draw_cell(&c, 0, 0);
   /* Blended pixels should differ from both pure fg and pure bg */
   assert_true(g_pixel_count > 0);
 }
@@ -499,35 +332,9 @@ static void blit_atlas_32bpp_small_glyph_prefills(void **state)
   g_atlas_glyph_idx     = 0;
 
   fb_cell_t c = {.cp = 'F', .fg = 0xFF0000, .bg = 0x0000FF, .attr = 0};
-  blit_cell_data(&c, 0, 0);
+  draw_cell(&c, 0, 0);
   assert_int_equal(g_fb[0] & 0xFFFFFF, 0xFF0000); /* glyph */
   assert_int_equal(g_fb[4] & 0xFFFFFF, 0x0000FF); /* margin */
-}
-
-static void caret_paint_cx_oob_clamped(void **state)
-{
-  (void)state;
-  fb_ctx.cx = COLS;
-  caret_paint();
-  assert_int_equal(s_drawn_x, COLS - 1);
-  assert_int_equal(s_drawn_y, 0);
-}
-
-static void caret_paint_cy_oob_clamped(void **state)
-{
-  (void)state;
-  fb_ctx.cy = ROWS;
-  caret_paint();
-  assert_int_equal(s_drawn_x, 0);
-  assert_int_equal(s_drawn_y, ROWS - 1);
-}
-
-static void caret_paint_zero_cols_paints_nothing(void **state)
-{
-  (void)state;
-  fb_ctx.cols = 0;
-  caret_paint();
-  assert_int_equal(g_pixel_count, 0);
 }
 
 /* blit_atlas_32bpp: glyph miss (ATLAS_NO_GLYPH) -> returns false */
@@ -541,7 +348,7 @@ static void blit_atlas_32bpp_glyph_miss_returns_false(void **state)
   g_atlas_glyph_idx     = ATLAS_NO_GLYPH; /* miss */
 
   fb_cell_t c = {.cp = 'X', .fg = 0xFF0000, .bg = 0x000000, .attr = 0};
-  bool      r = blit_atlas_32bpp(&c, 0, 0, 0xFF0000, 0x000000);
+  bool      r = blit_atlas_32bpp(&c, 0, 0);
   assert_false(r);
 }
 
@@ -556,23 +363,23 @@ static void blit_atlas_slow_glyph_miss_returns_false(void **state)
   g_atlas_glyph_idx     = ATLAS_NO_GLYPH;
 
   fb_cell_t c = {.cp = 'Y', .fg = 0xFF0000, .bg = 0x000000, .attr = 0};
-  bool      r = blit_atlas_slow(&c, 0, 0, 0xFF0000, 0x000000);
+  bool      r = blit_atlas_slow(&c, 0, 0);
   assert_false(r);
 }
 
 /* The bitmap font stops at 0xFF, anything above is drawn as '?' */
-static void blit_cell_data_beyond_bitmap_font(void **state)
+static void draw_cell_beyond_bitmap_font(void **state)
 {
   (void)state;
   static u32 expected[4096];
   fb_cell_t  c = {.cp = '?', .fg = 0xFFFFFF, .bg = 0x000000, .attr = 0};
-  blit_cell_data(&c, 0, 0);
+  draw_cell(&c, 0, 0);
   int count = g_pixel_count;
   memcpy(expected, g_pixel_x, sizeof(expected));
 
   g_pixel_count = 0;
   c.cp          = 0x2500;
-  blit_cell_data(&c, 0, 0);
+  draw_cell(&c, 0, 0);
   assert_int_equal(g_pixel_count, count);
   assert_memory_equal(g_pixel_x, expected, (size_t)count * sizeof(u32));
 }
@@ -580,24 +387,8 @@ static void blit_cell_data_beyond_bitmap_font(void **state)
 int main(void)
 {
   const struct CMUnitTest tests[] = {
-      /* caret_erase */
-      cmocka_unit_test_setup(caret_erase_with_no_drawn_is_noop, setup),
-      cmocka_unit_test_setup(caret_clear_drawn_resets_tracker, setup),
-      /* caret_paint */
-      cmocka_unit_test_setup(caret_paint_yielded_skips, setup),
-      cmocka_unit_test_setup(caret_paint_invisible_cursor_skips, setup),
-      cmocka_unit_test_setup(caret_paint_blink_off_skips, setup),
-      cmocka_unit_test_setup(caret_paint_null_cells_skips, setup),
-      cmocka_unit_test_setup(caret_paint_writes_pixels, setup),
-      cmocka_unit_test_setup(caret_paint_restores_cell_colors, setup),
-      /* caret_refresh */
-      cmocka_unit_test_setup(caret_refresh_erase_then_paint, setup),
-      /* caret_invalidate */
-      cmocka_unit_test_setup(caret_invalidate_no_drawn_noop, setup),
-      cmocka_unit_test_setup(caret_invalidate_marks_dirty, setup),
-      /* blit_cell_data */
-      cmocka_unit_test_setup(blit_cell_data_reverse_swaps_colors, setup),
-      cmocka_unit_test_setup(blit_cell_data_no_base_skips_underline, setup),
+      /* draw_cell */
+      cmocka_unit_test_setup(draw_cell_no_base_skips_underline, setup),
       /* atlas helpers */
       cmocka_unit_test_setup(atlas_pixel_stride_32bpp, setup),
       cmocka_unit_test_setup(atlas_pixel_stride_8bpp, setup),
@@ -605,21 +396,17 @@ int main(void)
       cmocka_unit_test_setup(atlas_blit_width_full, setup),
       cmocka_unit_test_setup(atlas_blit_height_clamped, setup),
       /* fb-backed blit tests */
-      cmocka_unit_test_setup(blit_cell_data_bitmap_fallback_paints, setup),
-      cmocka_unit_test_setup(blit_cell_data_underline_paints_bar, setup),
+      cmocka_unit_test_setup(draw_cell_bitmap_fallback_paints, setup),
+      cmocka_unit_test_setup(draw_cell_underline_paints_bar, setup),
       cmocka_unit_test_setup(blit_atlas_32bpp_space_fills_bg, setup),
       cmocka_unit_test_setup(blit_atlas_32bpp_glyph_hit, setup),
       cmocka_unit_test_setup(blit_atlas_slow_8bpp_glyph, setup),
       cmocka_unit_test_setup(blend_atlas_pixel_transparent, setup),
       cmocka_unit_test_setup(blend_atlas_pixel_partial_alpha, setup),
       cmocka_unit_test_setup(blit_atlas_32bpp_small_glyph_prefills, setup),
-      /* caret clamping */
-      cmocka_unit_test_setup(caret_paint_cx_oob_clamped, setup),
-      cmocka_unit_test_setup(caret_paint_cy_oob_clamped, setup),
-      cmocka_unit_test_setup(caret_paint_zero_cols_paints_nothing, setup),
       cmocka_unit_test_setup(blit_atlas_32bpp_glyph_miss_returns_false, setup),
       cmocka_unit_test_setup(blit_atlas_slow_glyph_miss_returns_false, setup),
-      cmocka_unit_test_setup(blit_cell_data_beyond_bitmap_font, setup),
+      cmocka_unit_test_setup(draw_cell_beyond_bitmap_font, setup),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

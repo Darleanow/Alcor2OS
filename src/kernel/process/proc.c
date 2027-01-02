@@ -27,15 +27,13 @@
 #include <alcor2/proc/signal.h>
 
 #include <alcor2/sys/internal.h>
+#include <alcor2/sys/user.h>
 
 /* Single CPU: retire the outgoing thread's stack after switching away. */
 static void *retired_stack;
 
 enum
 {
-  PF_ERROR_PRESENT  = 1 << 0,
-  PF_ERROR_RESERVED = 1 << 3,
-
   AUXV_AT_NULL   = 0,
   AUXV_AT_PHDR   = 3,
   AUXV_AT_PHENT  = 4,
@@ -56,6 +54,8 @@ static proc_t *current_proc = NULL;
 static u64     next_pid     = 1;
 /** @brief Set by proc_tick; syscall exit runs proc_schedule when true. */
 static volatile bool need_resched = false;
+/** @brief A process was woken since the last interrupt. */
+static volatile bool woken = false;
 
 /** @brief Current kernel stack for syscall entry. */
 u64  current_kernel_rsp = 0;
@@ -121,10 +121,24 @@ static bool
   return true;
 }
 
-static void *load_image_page(const elf_image_t *image, u64 page)
+/** @brief Whether a page of memory only holds aligned content of the file. */
+static bool is_file_page(const elf_load_segment_t *seg, u64 page)
+{
+  return page >= seg->vaddr && page + PAGE_SIZE <= seg->vaddr + seg->filesz &&
+         (seg->file_offset + (page - seg->vaddr)) % PAGE_SIZE == 0;
+}
+
+/**
+ * @brief Get the page of an executable at address @p page.
+ *
+ * @param flags Set to the access that the segment allows.
+ * @return Physical address, NULL if there is no segment there or on error.
+ */
+static void *load_image_page(const elf_image_t *image, u64 page, u64 *flags)
 {
   void *phys = NULL;
   u64   end  = page + PAGE_SIZE;
+  *flags     = VMM_USER;
 
   /* Adjacent segments can share a page. Leave gaps and BSS zeroed. */
   for(u16 i = 0; i < image->segment_count; i++) {
@@ -132,11 +146,25 @@ static void *load_image_page(const elf_image_t *image, u64 page)
     if(end <= seg->vaddr || page >= seg->vaddr + seg->memsz)
       continue;
 
+    u64 cached;
+    if(is_file_page(seg, page) &&
+       file_cache_get_page(
+           image->file, image->mount_id, image->ino,
+           seg->file_offset + (page - seg->vaddr), image->file_size, &cached
+       ) == 0) {
+      pmm_share((void *)cached);
+      if(seg->flags & PF_W)
+        *flags |= VMM_COW;
+      return (void *)cached;
+    }
+
     if(!phys) {
       phys = proc_alloc_zeroed_page();
       if(!phys)
         return NULL;
     }
+    if(seg->flags & PF_W)
+      *flags |= VMM_WRITE;
 
     u64 start = page > seg->vaddr ? page : seg->vaddr;
     u64 stop  = seg->vaddr + seg->filesz;
@@ -157,24 +185,31 @@ static void *load_image_page(const elf_image_t *image, u64 page)
 
 bool proc_handle_page_fault(u64 address, u64 error_code)
 {
-  if(!current_proc || (error_code & (PF_ERROR_PRESENT | PF_ERROR_RESERVED)))
+  if(!current_proc || (error_code & PF_ERROR_RESERVED))
+    return false;
+  if(vmm_handle_fault(address, error_code & PF_ERROR_WRITE))
+    return true;
+  if(error_code & PF_ERROR_PRESENT)
     return false;
 
   const proc_t *owner = proc_leader(current_proc);
   u64           page  = address & ~(PAGE_SIZE - 1ULL);
+  u64           flags = VMM_USER | VMM_WRITE;
   void         *phys  = NULL;
   if(address >= USER_STACK_BASE && address < USER_STACK_TOP)
     phys = proc_alloc_zeroed_page();
   else if(owner->elf_image)
-    phys = load_image_page(owner->elf_image, page);
+    phys = load_image_page(owner->elf_image, page, &flags);
 
   if(!phys)
     return false;
-  if(vmm_map_in(owner->cr3, page, (u64)phys, VMM_WRITE | VMM_USER))
+  /* Another thread can have loaded the page during a disk read. */
+  bool mapped = vmm_get_phys(page) != 0;
+  if(!mapped && vmm_map_in(owner->cr3, page, (u64)phys, flags))
     return true;
 
   pmm_free(phys);
-  return false;
+  return mapped;
 }
 
 static void save_fpu(u8 *state)
@@ -223,8 +258,6 @@ void proc_signal_broadcast(int signum)
  * @brief Allocate a free process slot from the process table.
  *
  * The slot is zeroed, so nothing of its previous owner survives.
- *
- * @return Pointer to free process slot, or NULL if table is full.
  */
 static proc_t *proc_alloc(void)
 {
@@ -255,10 +288,6 @@ static proc_t *proc_alloc(void)
  * Must be called while in the process's address space.
  * The string is copied with null terminator and the stack pointer is aligned to
  * 8 bytes.
- *
- * @param sp Current stack pointer.
- * @param str String to push (null-terminated).
- * @return New stack pointer after pushing the string.
  */
 static u64 push_string(u64 sp, const char *str)
 {
@@ -357,12 +386,6 @@ static bool proc_initial_stack_pages(
  *
  * Allocates a process slot, sets up the address space, loads the ELF,
  * and prepares it for scheduling.
- *
- * @param name     Process name.
- * @param elf_data Pointer to ELF file data.
- * @param elf_size Size of the ELF data in bytes.
- * @param argv     Null-terminated argument array.
- * @return PID of the new process, or 0 on failure.
  */
 /* Allocate a user stack and load an ELF into @p p's address space, then
  * build the System V AMD64 startup stack (argc / argv / envp / auxv) and
@@ -550,6 +573,33 @@ static u64 proc_create_inner(
   return p->pid;
 }
 
+bool proc_kernel_thread(const char *name, void (*body)(void))
+{
+  proc_t *p = proc_alloc();
+  if(!p)
+    return false;
+  p->cr3          = vmm_create_address_space();
+  p->kernel_stack = kmalloc(PROC_KERNEL_STACK);
+  if(!p->cr3 || !p->kernel_stack) {
+    if(p->cr3)
+      vmm_destroy_user_mappings(p->cr3);
+    kfree(p->kernel_stack);
+    return false;
+  }
+  p->kernel_stack_top = (void *)((u64)p->kernel_stack + PROC_KERNEL_STACK);
+  p->pid              = next_pid++;
+  kstrncpy(p->name, name, PROC_NAME_MAX);
+  kzero(&p->termios, sizeof(p->termios)); /* not concerned by Ctrl-C */
+
+  /* context_switch pops six registers, then returns to the body. */
+  u64 *ksp = (u64 *)p->kernel_stack_top - 8;
+  kzero(ksp, 8 * sizeof(u64));
+  ksp[6]       = (u64)body;
+  p->saved_rsp = (u64)ksp;
+  p->state     = PROC_STATE_READY;
+  return true;
+}
+
 u64 proc_create_mem(
     const char *name, const void *elf_data, u64 elf_size, char *const argv[],
     char *const envp[]
@@ -670,6 +720,12 @@ void proc_exit_group(i64 code)
   proc_exit(code);
 }
 
+static bool user_word_ok(u64 address)
+{
+  return address % sizeof(u32) == 0 &&
+         user_range_writable(address, sizeof(u32));
+}
+
 void proc_exit(i64 code)
 {
   proc_t *p = current_proc;
@@ -681,7 +737,7 @@ void proc_exit(i64 code)
 
   proc_t *leader = proc_leader(p);
   sys_futex_cancel_waiter(p->pid);
-  if(vmm_user_word_writable(p->clear_child_tid)) {
+  if(user_word_ok(p->clear_child_tid)) {
     *(volatile u32 *)p->clear_child_tid = 0;
     sys_futex_wake_address(p->clear_child_tid, 1);
   }
@@ -798,8 +854,10 @@ void proc_wakeup(const void *channel)
 {
   for(int i = 0; i < PROC_MAX; i++) {
     proc_t *p = &proc_table[i];
-    if(p->state == PROC_STATE_BLOCKED && p->wait_channel == channel)
+    if(p->state == PROC_STATE_BLOCKED && p->wait_channel == channel) {
       p->state = PROC_STATE_READY;
+      woken    = true;
+    }
   }
 }
 
@@ -845,8 +903,13 @@ bool proc_interrupt(u8 byte)
   return sent;
 }
 
-void proc_check_killed(void)
+void proc_irq_return(void)
 {
+  if(woken)
+    need_resched = true; /* do not keep a device waiting until the next tick */
+  woken = false;
+  proc_check_resched();
+
   int signum = current_proc ? proc_fatal_signal(current_proc) : 0;
   if(signum)
     proc_exit_group(-signum);
@@ -918,9 +981,6 @@ void proc_schedule(void)
  *
  * Defined in context.asm. Saves the current stack pointer to *old_rsp,
  * loads new_rsp into RSP, and performs the context switch.
- *
- * @param old_rsp Pointer to save current RSP (can be NULL for initial switch).
- * @param new_rsp New stack pointer to load.
  */
 extern void context_switch(u64 *old_rsp, u64 new_rsp);
 
@@ -1067,10 +1127,10 @@ static i64 validate_thread(
     return -EBUSY;
   if((clone_flags & ALCOR_CLONE_SETTLS) && !vmm_is_user_ptr((void *)tls))
     return -EINVAL;
-  if((clone_flags & ALCOR_CLONE_PARENT_SETTID) && !vmm_user_word_writable(ptid))
+  if((clone_flags & ALCOR_CLONE_PARENT_SETTID) && !user_word_ok(ptid))
     return -EFAULT;
   if((clone_flags & (ALCOR_CLONE_CHILD_SETTID | ALCOR_CLONE_CHILD_CLEARTID)) &&
-     !vmm_user_word_writable(ctid))
+     !user_word_ok(ctid))
     return -EFAULT;
   return 0;
 }

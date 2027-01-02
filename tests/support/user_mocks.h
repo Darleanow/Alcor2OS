@@ -16,6 +16,11 @@ bool user_range_ok(u64 ptr, u64 size)
   return ptr && vmm_is_user_range((void *)ptr, size);
 }
 
+bool user_range_writable(u64 ptr, u64 size)
+{
+  return user_range_ok(ptr, size);
+}
+
 bool user_string_ok(u64 ptr)
 {
   return ptr && (!vmm_is_user_ptr || vmm_is_user_ptr((void *)ptr));

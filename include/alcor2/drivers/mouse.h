@@ -35,17 +35,12 @@ bool mouse_ps2_init(void);
  */
 void mouse_post_event(i32 dx, i32 dy, i16 dwheel, u8 buttons);
 
-/**
- * @brief Set the screen geometry used to clamp the cursor.
- * @param width  Screen width in pixels.
- * @param height Screen height in pixels.
- */
+/** @brief Set the screen geometry used to clamp the cursor. */
 void mouse_set_screen(u32 width, u32 height);
 
 /**
  * @brief Enable or disable relative mode (cursor pinned to centre, raw deltas
  *        passed through). Drains the ring on every mode change.
- * @param enabled Non-zero for relative mode.
  */
 void mouse_set_relative(bool enabled);
 

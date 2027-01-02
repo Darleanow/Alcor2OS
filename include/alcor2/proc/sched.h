@@ -26,6 +26,10 @@ proc_t *proc_current(void);
 /** @brief Return the name string of @p p (NULL-safe). */
 const char *proc_name(const proc_t *p);
 
+/** @brief Start a process that only runs @p body, in the kernel. @p body never
+ * returns. */
+bool proc_kernel_thread(const char *name, void (*body)(void));
+
 /** @brief Exit the current process with @p code. Does not return. */
 void proc_exit(i64 code) __attribute__((noreturn));
 
@@ -36,7 +40,6 @@ void proc_exit(i64 code) __attribute__((noreturn));
  * sleep, then check it again: a wake-up does not promise that it holds.
  * Returns with interrupts disabled.
  *
- * @param channel   What to wait for.
  * @param deadline  Time limit, compared to ::pit_get_ns. 0 for none.
  * @return 0, or @c -ETIMEDOUT once the time limit is reached.
  */

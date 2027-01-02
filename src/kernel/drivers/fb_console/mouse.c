@@ -1,29 +1,14 @@
 /**
  * @file src/kernel/drivers/fb_console/mouse.c
- * @brief Software mouse cursor overlay for the framebuffer console.
- *
- * 12x19 white arrow with a one-pixel black halo so the pointer stays
- * legible on any background. Erase is destructive: it paints the framebuffer
- * default-bg over the cursor footprint and re-blits the cells underneath,
- * which is correct as long as the underlying cells are still valid (the
- * scroll path calls @ref mouse_cursor_invalidate_for_scroll before moving
- * pixels so a stale copy never gets dragged along).
+ * @brief Arrow of the mouse: white, with a black border to be visible on any
+ * background. Where it was, the cells are drawn again.
  */
 
 #include <alcor2/drivers/mouse.h>
 #include <alcor2/types.h>
 #include <kernel/drivers/fb_console/internal.h>
 
-/**
- * @brief Opaque arrow cursor bitmap, @ref MOUSE_CURSOR_W wide x
- * @ref MOUSE_CURSOR_H tall.
- *
- * Each @c u16 is one row of the cursor; bit @c (BIT_MSB_16 @c >> @c col) is
- * set when that pixel is part of the white body. The halo pass in
- * @ref mouse_cursor_paint walks one cell past every edge so an unset cell with
- * a set neighbour gets painted black first, then the body pass overpaints the
- * set cells white.
- */
+/** @brief One row per entry, the most significant bit on the left. */
 static const u16 cursor_bitmap[19] = {
     0x8000, /* 1............... */
     0xC000, /* 11.............. */
@@ -46,47 +31,23 @@ static const u16 cursor_bitmap[19] = {
     0x0100, /* .......1........ */
 };
 
-/** @brief Width of the @ref cursor_bitmap in pixels. */
-#define MOUSE_CURSOR_W 12
+#define MOUSE_CURSOR_W    12
+#define MOUSE_CURSOR_H    19
 
-/** @brief Height of the @ref cursor_bitmap in pixels. */
-#define MOUSE_CURSOR_H 19
-
-/** @brief Fill (white) colour for the cursor body. */
 #define MOUSE_CURSOR_FILL 0xFFFFFFu
-
-/** @brief Halo (black) colour painted around the body for contrast. */
 #define MOUSE_CURSOR_HALO 0x000000u
+#define BIT_MSB_16        0x8000u
 
-/** @brief Leftmost pixel of a @ref cursor_bitmap row. */
-#define BIT_MSB_16 0x8000u
-
-/**
- * @brief Position and paint-state of the software mouse cursor.
- *
- * @c drawn defaults to @c false so a fresh boot does not show a stray cursor at
- * (0,0) before the user moves the mouse for the first time. The position is
- * where the cursor was last painted, to erase it.
- */
-struct mouse_cur_state
+/** @brief Where the arrow is on the screen. */
+static struct
 {
-  bool drawn; /**< true when the arrow is currently on the framebuffer. */
-  i32  x;     /**< Last painted x in framebuffer pixels. */
-  i32  y;     /**< Last painted y in framebuffer pixels. */
-};
+  bool drawn;
+  i32  x;
+  i32  y;
+} arrow;
 
-static struct mouse_cur_state mouse_cur;
-
-/**
- * @brief Test whether the (row, col) of the arrow bitmap is set.
- *
- * Out-of-range coordinates return false so the halo loop can probe one cell
- * past every edge without bounds-checking the bitmap itself.
- *
- * @param row  Row index (may be negative for halo probing).
- * @param col  Column index (may be negative for halo probing).
- * @return @c true when the bitmap bit is set, @c false otherwise.
- */
+/** @brief Whether the arrow has this pixel. It has none outside of its rows
+ * and columns. */
 static inline bool cursor_bit(int row, int col)
 {
   if(row < 0 || row >= MOUSE_CURSOR_H || col < 0 || col >= MOUSE_CURSOR_W)
@@ -94,17 +55,11 @@ static inline bool cursor_bit(int row, int col)
   return (cursor_bitmap[row] & (BIT_MSB_16 >> col)) != 0;
 }
 
-/**
- * @brief Paint the arrow at (@p cx, @p cy) in two passes.
- *
- * The halo pass paints each unset cell that has at least one set neighbour,
- * giving a one-pixel black outline; the fill pass paints the set cells white.
- *
- * @param cx  Cursor x in framebuffer coordinates (top-left of the arrow).
- * @param cy  Cursor y in framebuffer coordinates.
- */
-static void mouse_cursor_paint(i32 cx, i32 cy)
+/* First a halo on the unset pixels that touch a set one, then the body. */
+void arrow_draw(void)
 {
+  i32 cx = arrow.x;
+  i32 cy = arrow.y;
   for(int row = -1; row <= MOUSE_CURSOR_H; row++) {
     for(int col = -1; col <= MOUSE_CURSOR_W; col++) {
       if(cursor_bit(row, col))
@@ -126,118 +81,56 @@ static void mouse_cursor_paint(i32 cx, i32 cy)
   }
 }
 
-/**
- * @brief Bg-fill the cursor footprint plus the one-pixel halo border.
- *
- * Clamps against the framebuffer because the halo extends one pixel past
- * each side of the cursor, and a cursor right at the edge can reach into
- * negative or out-of-bounds coordinates that @ref fb_put_pixel would silently
- * drop. Doing the clamp here keeps the inner loop branch-free.
- *
- * @param x0  Inclusive left-edge of the footprint, post-clamp.
- * @param y0  Inclusive top-edge of the footprint, post-clamp.
- * @param x1  Inclusive right-edge of the footprint, post-clamp.
- * @param y1  Inclusive bottom-edge of the footprint, post-clamp.
- */
-static void fill_cursor_footprint_bg(int x0, int y0, int x1, int y1)
+/** @brief Cell column or row of a pixel, or one outside of the grid. */
+static int cell_of(i32 pixel, int cell_size)
 {
-  for(int y = y0; y <= y1; y++)
-    for(int x = x0; x <= x1; x++)
+  return pixel < fb_ctx.margin ? -1 : (pixel - fb_ctx.margin) / cell_size;
+}
+
+/* The fill is for the margins, which belong to no cell. */
+static void arrow_erase(void)
+{
+  i32 x1 = arrow.x + MOUSE_CURSOR_W;
+  i32 y1 = arrow.y + MOUSE_CURSOR_H;
+  for(i32 y = arrow.y - 1; y <= y1; y++)
+    for(i32 x = arrow.x - 1; x <= x1; x++)
       fb_put_pixel((u32)x, (u32)y, fb_ctx.default_bg);
+  forget_cells(
+      cell_of(arrow.x - 1, fb_ctx.cell_w), cell_of(arrow.y - 1, fb_ctx.cell_h),
+      cell_of(x1, fb_ctx.cell_w), cell_of(y1, fb_ctx.cell_h)
+  );
+  arrow.drawn = false;
 }
 
-/**
- * @brief Re-blit every cell that the cursor footprint touched, restoring the
- *        characters under it.
- *
- * The bg-fill before this would otherwise leave a default-bg rectangle behind -
- * the cell repaint puts the underlying text back. @c cell_w / @c cell_h fall
- * back to 1 before the console is set up.
- *
- * @param x0  Inclusive left-edge of the footprint, post-clamp.
- * @param y0  Inclusive top-edge of the footprint, post-clamp.
- * @param x1  Inclusive right-edge of the footprint, post-clamp.
- * @param y1  Inclusive bottom-edge of the footprint, post-clamp.
- */
-static void reblit_cells_under_footprint(int x0, int y0, int x1, int y1)
+bool arrow_moved(void)
 {
-  int cw = fb_ctx.cell_w ? fb_ctx.cell_w : 1;
-  int ch = fb_ctx.cell_h ? fb_ctx.cell_h : 1;
-  int c0 = (x0 - fb_ctx.margin_x) / cw;
-  int c1 = (x1 - fb_ctx.margin_x) / cw;
-  int r0 = (y0 - fb_ctx.margin_y) / ch;
-  int r1 = (y1 - fb_ctx.margin_y) / ch;
-  if(c0 < 0)
-    c0 = 0;
-  if(r0 < 0)
-    r0 = 0;
-  if(c1 >= fb_ctx.cols)
-    c1 = fb_ctx.cols - 1;
-  if(r1 >= fb_ctx.rows)
-    r1 = fb_ctx.rows - 1;
-  for(int r = r0; r <= r1; r++)
-    for(int c = c0; c <= c1; c++)
-      blit_cell(c, r);
-}
-
-/**
- * @brief Wipe the arrow's footprint and restore the cells beneath.
- *
- * bg-fills first so margin pixels (outside the cell grid) get cleaned -
- * @ref blit_cell only repaints whole cells, so an arrow that overhangs the
- * margin would otherwise leave a residual rectangle there.
- *
- * @param cx  Last-painted cursor x.
- * @param cy  Last-painted cursor y.
- */
-static void mouse_cursor_erase(i32 cx, i32 cy)
-{
-  int x0 = cx - 1;
-  int y0 = cy - 1;
-  int x1 = cx + MOUSE_CURSOR_W;
-  int y1 = cy + MOUSE_CURSOR_H;
-  if(x0 < 0)
-    x0 = 0;
-  if(y0 < 0)
-    y0 = 0;
-  if(x1 >= (int)fb_ctx.width)
-    x1 = (int)fb_ctx.width - 1;
-  if(y1 >= (int)fb_ctx.height)
-    y1 = (int)fb_ctx.height - 1;
-  fill_cursor_footprint_bg(x0, y0, x1, y1);
-  reblit_cells_under_footprint(x0, y0, x1, y1);
-}
-
-void mouse_cursor_render(void)
-{
-  if(fb_ctx.yielded || !fb_ctx.cells)
-    return;
   if(!mouse_has_moved())
-    return;
-  i32 nx, ny;
-  mouse_get_cursor(&nx, &ny);
-
-  if(mouse_cur.drawn && nx == mouse_cur.x && ny == mouse_cur.y)
-    return;
-
-  if(mouse_cur.drawn)
-    mouse_cursor_erase(mouse_cur.x, mouse_cur.y);
-  mouse_cursor_erase(nx, ny);
-  mouse_cursor_paint(nx, ny);
-  mouse_cur.drawn = true;
-  mouse_cur.x     = nx;
-  mouse_cur.y     = ny;
+    return false;
+  i32 x, y;
+  mouse_get_cursor(&x, &y);
+  return !arrow.drawn || x != arrow.x || y != arrow.y;
 }
 
-void mouse_cursor_invalidate_for_scroll(void)
+bool arrow_begin(void)
 {
-  if(!mouse_cur.drawn)
-    return;
-  mouse_cursor_erase(mouse_cur.x, mouse_cur.y);
-  mouse_cur.drawn = false;
+  if(!arrow_moved())
+    return false;
+  if(arrow.drawn)
+    arrow_erase();
+  mouse_get_cursor(&arrow.x, &arrow.y);
+  arrow.drawn = true;
+  return true;
 }
 
-void mouse_cursor_drop(void)
+bool arrow_covers(int col, int row)
 {
-  mouse_cur.drawn = false;
+  return arrow.drawn && col >= cell_of(arrow.x - 1, fb_ctx.cell_w) &&
+         col <= cell_of(arrow.x + MOUSE_CURSOR_W, fb_ctx.cell_w) &&
+         row >= cell_of(arrow.y - 1, fb_ctx.cell_h) &&
+         row <= cell_of(arrow.y + MOUSE_CURSOR_H, fb_ctx.cell_h);
+}
+
+void arrow_forget(void)
+{
+  arrow.drawn = false;
 }

@@ -125,7 +125,6 @@ void proc_check_signals(void *frame);
  * Sets the signal bit in the target process's pending mask and
  * wakes it if it is blocked.
  *
- * @param pid    Target process ID.
  * @param signum Signal number (1 ... NSIG-1).
  */
 void proc_signal(u64 pid, int signum);

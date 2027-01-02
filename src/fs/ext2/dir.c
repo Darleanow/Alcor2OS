@@ -24,35 +24,18 @@
  */
 #define EXT2_DOT_DIRENT_LEN 12u
 
-/**
- * @brief Fill @p entry with the public-facing view of a dirent.
- *
- * Copies the name (truncating to @ref EXT2_NAME_MAX), type, inode number, then
- * resolves the target inode to surface its size (0 when that inode cannot be
- * read).
- *
- * @param vol    Volume.
- * @param de     Source dirent.
- * @param entry  Output entry.
- */
-static void fill_entry_from_dirent(
-    const ext2_volume_t *vol, const ext2_dirent_t *de, ext2_entry_t *entry
-)
+static void fill_entry(const ext2_dirent_t *de, ext2_entry_t *entry)
 {
-  u32   name_len = de->name_len;
-  char *dst      = (char *)entry->name;
-  kmemcpy(dst, de->name, name_len);
-  dst[name_len]    = '\0';
-  entry->inode     = de->inode;
-  entry->file_type = de->file_type;
-
-  ext2_inode_t file_inode;
-  entry->size =
-      (read_inode(vol, de->inode, &file_inode) == 0) ? file_inode.i_size : 0;
+  kmemcpy(entry->name, de->name, de->name_len);
+  entry->name[de->name_len] = '\0';
+  entry->inode              = de->inode;
+  entry->file_type          = de->file_type;
+  entry->size               = 0;
 }
 
-/* Entries have a variable length, so entry N is found by walking from the
- * first one. */
+/* The size of the entries varies. The walk starts where the last call stopped,
+ * or from the first entry after a seek. In the first block, it goes through all
+ * the entries to find this place: a deletion can have merged them. */
 i64 ext2_readdir(ext2_file_t *dir, u64 index, ext2_entry_t *entry)
 {
   if(!dir || !dir->in_use || !dir->is_dir)
@@ -60,43 +43,39 @@ i64 ext2_readdir(ext2_file_t *dir, u64 index, ext2_entry_t *entry)
 
   const ext2_volume_t *vol        = dir->vol;
   u32                  block_size = vol->block_size;
-  u8                  *block_buf  = cache_get_block(block_size);
-  if(!block_buf)
+  u8                  *block      = cache_get_block(block_size);
+  if(!block)
     return -ENOMEM;
 
-  u32 current_entry = 0;
-  u32 pos           = 0;
-
-  while(pos < dir->inode.i_size) {
-    u32 file_block   = pos / block_size;
-    u32 block_offset = pos % block_size;
-    u32 block_num    = get_block_num(vol, &dir->inode, file_block);
-    if(block_num == 0) {
-      pos = (file_block + 1) * block_size;
+  bool resume  = index == dir->dir_index;
+  u32  start   = resume ? dir->dir_pos : 0;
+  u64  current = resume ? index : 0;
+  i64  ret     = 0;
+  for(u32 base = start - start % block_size;
+      base < dir->inode.i_size && ret == 0; base += block_size) {
+    u32 block_num = get_block_num(vol, &dir->inode, base / block_size);
+    if(block_num == 0)
       continue;
+    if(vol_read_block(vol, block_num, block) < 0) {
+      ret = -EIO;
+      break;
     }
-    if(vol_read_block(vol, block_num, block_buf) < 0) {
-      cache_put_block(block_buf);
-      return -EIO;
-    }
-    const ext2_dirent_t *de = (const ext2_dirent_t *)(block_buf + block_offset);
-    if(!dirent_valid(block_buf, block_size, block_offset)) {
-      pos = (file_block + 1) * block_size;
-      continue;
-    }
-    if(de->inode != 0) {
-      if(current_entry == index) {
-        fill_entry_from_dirent(vol, de, entry);
-        cache_put_block(block_buf);
-        return 1;
+    for(u32 off = 0; dirent_valid(block, block_size, off);) {
+      const ext2_dirent_t *de     = (const ext2_dirent_t *)(block + off);
+      bool                 usable = de->inode != 0 && base + off >= start;
+      off += de->rec_len;
+      if(usable && current++ == index) {
+        fill_entry(de, entry);
+        dir->dir_index = index + 1;
+        dir->dir_pos   = base + off;
+        ret            = 1;
+        break;
       }
-      current_entry++;
     }
-    pos += de->rec_len;
   }
 
-  cache_put_block(block_buf);
-  return 0;
+  cache_put_block(block);
+  return ret;
 }
 
 /**

@@ -102,7 +102,6 @@ extern "C"
    *
    * Owned by the panel; do not @c delwin it. Valid until @ref spz_panel_del.
    *
-   * @param p  Panel.
    * @return   Body @c WINDOW pointer, or NULL if @p p is NULL.
    */
   WINDOW *spz_panel_body(spz_panel_t *p);
@@ -110,7 +109,6 @@ extern "C"
   /**
    * @brief Replace the title and force a frame repaint on next refresh.
    *
-   * @param p      Panel.
    * @param title  New title text, NULL to clear.
    */
   void spz_panel_set_title(spz_panel_t *p, const char *title);
@@ -119,8 +117,6 @@ extern "C"
    * @brief Push the panel's frame + body to the screen.
    *
    * Internally uses @c wnoutrefresh on both windows and a single @c doupdate.
-   *
-   * @param p  Panel.
    */
   void spz_panel_refresh(spz_panel_t *p);
 
@@ -130,8 +126,6 @@ extern "C"
    *
    * Use after a resize, after toggling colour pairs at runtime, or after a
    * low-level escape sequence bypassed ncurses' virtual screen.
-   *
-   * @param p  Panel.
    */
   void                   spz_panel_invalidate(spz_panel_t *p);
 
@@ -148,7 +142,6 @@ extern "C"
    * @param virt    Virtual size of the underlying pad; @c virt.y / @c virt.x
    *                are ignored.
    * @param title   Border title, NULL for none.
-   * @param b       Border style.
    * @return        Heap-allocated handle, NULL on failure.
    */
   spz_pad_t *spz_pad_new(
@@ -167,7 +160,6 @@ extern "C"
    *
    * Owned by the pad; do not @c delwin it.
    *
-   * @param p  Pad.
    * @return   Pad @c WINDOW pointer, or NULL if @p p is NULL.
    */
   WINDOW *spz_pad_buffer(spz_pad_t *p);
@@ -178,7 +170,6 @@ extern "C"
    * Negative values clamp to 0; values past @c virt - viewport_size clamp
    * to the last fully-visible row/column.
    *
-   * @param p    Pad.
    * @param row  Top-left row of the viewport, in pad coordinates.
    * @param col  Top-left column of the viewport, in pad coordinates.
    */
@@ -187,18 +178,10 @@ extern "C"
   /**
    * @brief Set the cursor in pad-virtual coordinates and slide the viewport
    *        so the cursor stays visible.
-   *
-   * @param p    Pad.
-   * @param row  Cursor row, in pad coordinates.
-   * @param col  Cursor column, in pad coordinates.
    */
   void spz_pad_set_cursor(spz_pad_t *p, int row, int col);
 
-  /**
-   * @brief Push pad viewport + frame to the screen.
-   *
-   * @param p  Pad.
-   */
+  /** @brief Push pad viewport + frame to the screen. */
   void spz_pad_refresh(spz_pad_t *p);
 
   /**
@@ -209,7 +192,6 @@ extern "C"
    * a desired @c (rows, cols) without first reading the current geometry.
    * To shrink a pad, destroy it and create a new one.
    *
-   * @param p          Pad.
    * @param virt_rows  Desired row count; clamped to >= current.
    * @param virt_cols  Desired column count; clamped to >= current.
    * @return           0 on success, -1 on allocation failure or invalid args.
@@ -263,11 +245,7 @@ extern "C"
   /**
    * @brief Draw a styled label at @p (y, x) in @p win.
    *
-   * @param win    Target window.
-   * @param y      Row in @p win.
-   * @param x      Column in @p win.
    * @param text   UTF-8 text. NULL is a no-op.
-   * @param style  Style preset; see @ref spz_style_t.
    */
   void
       spz_label(WINDOW *win, int y, int x, const char *text, spz_style_t style);
@@ -275,24 +253,12 @@ extern "C"
   /**
    * @brief Render a horizontal progress bar @p width cells wide.
    *
-   * @param win    Target window.
-   * @param y      Row in @p win.
-   * @param x      Column in @p win.
    * @param width  Total cell width of the bar.
-   * @param num    Filled units.
    * @param den    Total units; clamped to 1 to avoid division by zero.
    */
   void spz_progress(WINDOW *win, int y, int x, int width, int num, int den);
 
-  /**
-   * @brief Blank a region using the window's current background attribute.
-   *
-   * @param win   Target window.
-   * @param y     Top row in @p win.
-   * @param x     Left column in @p win.
-   * @param rows  Row count.
-   * @param cols  Column count.
-   */
+  /** @brief Blank a region using the window's current background attribute. */
   void spz_clear_region(WINDOW *win, int y, int x, int rows, int cols);
 
   typedef enum

@@ -23,10 +23,7 @@
  */
 #define ALCOR2_IOC_TIMER_FAST ((1U << 30) | (0x54U << 8) | 1U | (4U << 16))
 
-/**
- * @brief Program the PIT and install the timer IRQ handler.
- * @param frequency Initial tick rate in Hz.
- */
+/** @brief Program the PIT and install the timer IRQ handler. */
 void pit_init(u32 frequency);
 
 /**

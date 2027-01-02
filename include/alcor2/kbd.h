@@ -42,6 +42,10 @@
 #define ALCOR2_IOC_KBD_RELEASE_EVENTS                                          \
   ((1U << 30) | (0x4BU << 8) | 2U | (sizeof(uint32_t) << 16))
 
+/** ioctl(0, ALCOR2_IOC_KBD_GET_LAYOUT, &uint32_t id): current layout. */
+#define ALCOR2_IOC_KBD_GET_LAYOUT                                              \
+  ((2U << 30) | (0x4BU << 8) | 3U | (sizeof(uint32_t) << 16))
+
 /** @brief Selectable keyboard layouts. */
 typedef enum
 {
@@ -56,7 +60,8 @@ typedef enum
  *
  * @param layout One of ::kbd_layout_t; out-of-range falls back to US.
  */
-void kbd_set_layout(kbd_layout_t layout);
+void         kbd_set_layout(kbd_layout_t layout);
+kbd_layout_t kbd_get_layout(void);
 
 /** @brief Turn on or off the @c \\x00<char> sent when a character key goes up.
  */

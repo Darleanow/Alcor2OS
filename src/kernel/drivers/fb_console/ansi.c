@@ -1,28 +1,12 @@
 /**
  * @file src/kernel/drivers/fb_console/ansi.c
- * @brief ANSI/CSI escape parser and UTF-8 decoder of the framebuffer console.
- *
- * The entry point @ref feed_byte is the state machine: bytes coming from
- * @ref fb_console_write_raw pass through the ANSI ESC/CSI / G0-charset
- * states before falling through to UTF-8 decoding and finally
- * @ref put_cp_at_cursor.
+ * @brief Escape sequences and UTF-8: turns the bytes into characters.
  */
 
 #include <alcor2/types.h>
 #include <kernel/drivers/fb_console/internal.h>
 
-/**
- * @brief Translate a DEC ACS (Special Graphics) printable ASCII byte to its
- * Unicode equivalent.
- *
- * Active only while @c ESC @c ( @c 0 has selected G0=ACS. The kernel's Latin-1
- * bitmap lacks most of these glyphs; the userspace atlas provides them when
- * loaded. Unrecognised bytes pass through unchanged so ncurses falling back
- * to ACS still draws plain text where a translation isn't defined.
- *
- * @param b  Input byte in the printable ASCII range.
- * @return Translated codepoint, or @p b unchanged when no mapping exists.
- */
+/** @brief DEC Special Graphics: the line drawing letters of ncurses. */
 static u32 acs_to_unicode(u8 b)
 {
   switch(b) {
@@ -69,13 +53,6 @@ static u32 acs_to_unicode(u8 b)
   }
 }
 
-/**
- * @brief Apply one C0 control character to the cursor/grid state.
- *
- * LF, CR, BS and HT are honoured, the others (BEL...) are dropped.
- *
- * @param b  Control byte (< 0x20 or 0x7F).
- */
 static void handle_control(u8 b)
 {
   switch(b) {
@@ -100,15 +77,9 @@ static void handle_control(u8 b)
   }
 }
 
-/** @brief First byte remapped by the DEC Special Graphics set. */
+/** @brief First letter that DEC Special Graphics replaces. */
 #define ACS_FIRST 0x60u
 
-/**
- * @brief Emit a single ASCII byte to the cursor, applying DEC ACS translation
- *        when the G0 set is the special-graphics one.
- *
- * @param b  Byte in the 0x20..0x7E printable range.
- */
 static void emit_ascii(u8 b)
 {
   if(fb_ctx.g0_acs && b >= ACS_FIRST) {
@@ -118,12 +89,7 @@ static void emit_ascii(u8 b)
   put_cp_at_cursor((u32)b);
 }
 
-/**
- * @brief Start a multi-byte UTF-8 sequence.
- *
- * @param b  Byte >= 0x80.
- * @return @c false if @p b is not a lead byte.
- */
+/** @return false if @p b cannot start a sequence. */
 static bool utf8_try_start(u8 b)
 {
   if((b & 0xE0u) == 0xC0u) { /* 110xxxxx */
@@ -141,17 +107,6 @@ static bool utf8_try_start(u8 b)
   return true;
 }
 
-/**
- * @brief Stream one byte through the UTF-8 decoder; emit a codepoint when a
- *        sequence completes.
- *
- * Self-restarting on broken sequences (stray continuation, invalid lead): emits
- * a @c ? and replays the offending byte fresh. ANSI/CSI sequences are stripped
- * upstream by
- * @ref feed_byte so this only ever sees printable / control bytes.
- *
- * @param b  Input byte.
- */
 static void feed_utf8(u8 b)
 {
   if(fb_ctx.utf8_rem == 0) {
@@ -168,7 +123,7 @@ static void feed_utf8(u8 b)
     return;
   }
   if((b & 0xC0u) != 0x80u) {
-    /* Broken sequence; recover by replaying this byte fresh. */
+    /* Cut sequence: this byte starts something else. */
     fb_ctx.utf8_rem = 0;
     put_cp_at_cursor((u32)'?');
     feed_utf8(b);
@@ -182,16 +137,7 @@ static void feed_utf8(u8 b)
   }
 }
 
-/**
- * @brief Handle one byte while the parser is in the @c ESC-was-just-seen state.
- *
- * Recognises the next byte's role (CSI introducer, DEC save/restore, charset
- * designator) and transitions or commits accordingly. Unrecognised bytes drop
- * back to normal so a stray escape (DECKPAM @c =, DECKPNM @c >, etc.) does not
- * poison subsequent output.
- *
- * @param b  Byte following ESC.
- */
+/** @brief Byte after ESC. The sequences that we do not know are dropped. */
 static void feed_byte_esc(u8 b)
 {
   if(b == '[') {
@@ -226,15 +172,7 @@ static void feed_byte_esc(u8 b)
   fb_ctx.esc_state = ESC_NONE;
 }
 
-/**
- * @brief Handle one byte while the parser is accumulating a CSI sequence.
- *
- * Parameter bytes (digits, @c;, @c ?) append to @c esc_buf; anything else is
- * the final byte, which gets appended too and triggers @ref handle_csi.
- * Overlong sequences are truncated.
- *
- * @param b  Byte received inside the CSI sequence.
- */
+/** @brief Byte of a CSI sequence: the first that is not a parameter ends it. */
 static void feed_byte_csi(u8 b)
 {
   bool is_param = ((b >= '0' && b <= '9') || b == ';' || b == '?');
@@ -246,15 +184,7 @@ static void feed_byte_csi(u8 b)
   fb_ctx.esc_state = ESC_NONE;
 }
 
-/**
- * @brief Handle one byte while the parser is waiting for a G0 charset
- *        designator after @c ESC@c (/@c ).
- *
- * Only @c 0 (DEC Special Graphics) and the @c B/A/U/1/2 family (US ASCII / UK /
- * line-drawing reset) are recognised; any other byte still exits the state.
- *
- * @param b  Designator byte.
- */
+/** @brief Byte after ESC ( or ESC ): 0 is DEC Special Graphics. */
 static void feed_byte_charset(u8 b)
 {
   if(b == '0')

@@ -25,44 +25,18 @@
  * logger has been writing to. Allocates the cell grid via kmalloc, so call
  * after heap init.
  *
- * @param fb         Linear framebuffer base.
- * @param width      Pixels per row.
- * @param height     Pixels per column.
  * @param pitch      Bytes per scanline.
  * @param bpp        Bits per pixel (16/24/32).
  * @return true on success, false if allocation fails.
  */
 bool fb_console_init(void *fb, u64 width, u64 height, u64 pitch, u16 bpp);
 
-/**
- * @brief Feed @p len bytes into the terminal. Parses UTF-8 + ANSI/CSI; renders
- * to the framebuffer. Safe to call from interrupt context only if the caller
- * has serialised access - there is no internal locking for now.
- */
+/** @brief Print UTF-8 text with ANSI escape sequences. Not for interrupts. The
+ * timer draws it, at most 20 ms later. */
 void fb_console_write(const void *buf, size_t len);
 
-/**
- * @brief Open a multi-buffer write batch. Call before feeding multiple
- * discontiguous buffers (e.g. writev). Suppresses per-buffer pixel flushes.
- */
-void fb_console_write_begin(void);
-
-/**
- * @brief Feed @p len bytes in an open batch (no flush). Must be preceded by
- * @ref fb_console_write_begin.
- */
-void fb_console_write_raw(const void *buf, size_t len);
-
-/**
- * @brief Close the batch opened by @ref fb_console_write_begin: flush dirty
- * cells, scroll pixels, and repaint the cursor. One call per writev.
- */
-void fb_console_write_end(void);
-
-/**
- * @brief Tick the cursor blink phase. Called from the PIT IRQ.
- * Any write makes the cursor visible again.
- */
+/** @brief Draw what is late, blink, scroll and follow the mouse. Called by the
+ * timer interrupt. */
 void fb_console_tick(void);
 
 /* fb_console_atlas_t and ioctl constants are in <alcor2/fb_console_ioctl.h>. */

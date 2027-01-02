@@ -32,9 +32,7 @@ extern char **environ;
 #define MAX_EXEC_PATH   256
 #define MAX_PIPE_STAGES 16
 
-/** musl/clang treat argv[0] like /proc/self/exe - must be the resolved path.
- *  @return 0 on success, -1 if strdup fails (caller should _exit in the child).
- */
+/** musl/clang treat argv[0] like /proc/self/exe - must be the resolved path. */
 static int child_argv0_to_resolved_path(char **argv, const char *path)
 {
   if(!argv || !argv[0] || !path)

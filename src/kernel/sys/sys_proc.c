@@ -34,9 +34,6 @@
  * Reads up to @c MAX_EXEC_ARGS pointers from @p user_vec, validates each with
  * VMM, and copies the string contents into @p store.  Pointer entries are
  * written to @p ptrs (null-terminated).  @p *out_count receives the count.
- *
- * @return 0 on success, @c -EFAULT if a pointer is invalid, @c -E2BIG if a
- *         string or the vector is too long.
  */
 static i64 copy_user_strvec(
     char **user_vec, char store[][MAX_ARG_LEN], char *ptrs[], int *out_count
@@ -130,11 +127,11 @@ kern_err_t
       return -EINVAL;
 
     if((clone_flags & ALCOR_CLONE_PARENT_SETTID) &&
-       !user_range_ok(ptid, sizeof(u32)))
+       !user_range_writable(ptid, sizeof(u32)))
       return -EFAULT;
     if((clone_flags &
         (ALCOR_CLONE_CHILD_SETTID | ALCOR_CLONE_CHILD_CLEARTID)) &&
-       !user_range_ok(ctid, sizeof(u32)))
+       !user_range_writable(ctid, sizeof(u32)))
       return -EFAULT;
   } else if(clone_flags &
             ~(ALCOR_CLONE_VM | ALCOR_CLONE_VFORK | ALCOR_CSIGNAL)) {

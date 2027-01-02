@@ -27,7 +27,7 @@ void cpu_init_pat(void)
   /* Entries 0-3 keep their x86 reset values; only entry 4 is repurposed to WC.
    * Limine maps the HHDM (framebuffer included) through the low entries, so
    * redefining those would change the FB's memory type and make console scroll
-   * reads uncached. Entry 4 is reached only by VMM_PAT on a 4 KiB PTE. */
+   * reads uncached. Entry 4 is reached only by VMM_WC on a 4 KiB PTE. */
   u64 pat = 0;
   pat |= (u64)6 << (0 * 8); /* WB  */
   pat |= (u64)4 << (1 * 8); /* WT  */

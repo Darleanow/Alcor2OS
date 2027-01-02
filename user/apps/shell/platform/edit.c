@@ -29,14 +29,7 @@ int sh_edit_init(void)
   return 0;
 }
 
-/**
- * @brief Repaint the input row in-place: clear, prompt, buffer, cursor.
- *
- * @param prompt       Prompt text (may include ANSI escapes).
- * @param prompt_cols  Visible column width of @p prompt.
- * @param buf          Current input buffer.
- * @param cur_cols     Visible column offset of the cursor inside @p buf.
- */
+/** @brief Repaint the input row in-place: clear, prompt, buffer, cursor. */
 static void redraw_line(
     const char *prompt, int prompt_cols, const char *buf, int cur_cols
 )
@@ -54,12 +47,7 @@ static void redraw_line(
     sh_puts("\r");
 }
 
-/**
- * @brief Count visible UTF-8 glyphs in @p s.
- *
- * @param s  NUL-terminated UTF-8 string.
- * @return Number of code points (continuation bytes are skipped).
- */
+/** @brief Count visible UTF-8 glyphs in @p s. */
 static int utf8_cols(const char *s)
 {
   int n = 0;
@@ -69,12 +57,7 @@ static int utf8_cols(const char *s)
   return n;
 }
 
-/**
- * @brief Count visible columns in @p s, skipping @c ESC[...m sequences.
- *
- * @param s  NUL-terminated string that may contain ANSI escape sequences.
- * @return Visible column width (escape bytes contribute 0).
- */
+/** @brief Count visible columns in @p s, skipping @c ESC[...m sequences. */
 static int visible_cols(const char *s)
 {
   int n = 0;
@@ -117,14 +100,7 @@ static int prev_char_boundary(const char *buf, int idx)
   return idx;
 }
 
-/**
- * @brief Move @p idx right to the next UTF-8 character boundary.
- *
- * @param buf  UTF-8 buffer.
- * @param len  Byte length of @p buf.
- * @param idx  Current byte offset.
- * @return New byte offset; @p len if already at the end.
- */
+/** @brief Move @p idx right to the next UTF-8 character boundary. */
 static int next_char_boundary(const char *buf, int len, int idx)
 {
   if(idx >= len)
@@ -135,12 +111,7 @@ static int next_char_boundary(const char *buf, int len, int idx)
   return idx;
 }
 
-/**
- * @brief Return the display name for a completion entry (strip dir prefix).
- *
- * @param entry  Full entry string (may contain path separators).
- * @return Pointer into @p entry past the last directory component.
- */
+/** @brief Return the display name for a completion entry (strip dir prefix). */
 static const char *display_basename(const char *entry)
 {
   const char *sl = strrchr(entry, '/');
@@ -160,12 +131,6 @@ static const char *display_basename(const char *entry)
  *
  * Layout matches @c ls: column-major order, column width derived from the
  * longest entry, column count from the terminal width.
- *
- * @param comp         Completion result set.
- * @param prompt       Current prompt (reprinted after the listing).
- * @param buf          Current line buffer (reprinted after the listing).
- * @param cur_b        Cursor byte-index within @p buf (for repositioning).
- * @param prompt_cols  Visible column width of @p prompt.
  */
 static void list_candidates(
     const comp_result_t *comp, const char *prompt, const char *buf, int cur_b,
@@ -228,14 +193,6 @@ static void list_candidates(
  *
  * Single Tab inserts the longest common prefix; double Tab (same as previous
  * keystroke) prints all candidates in coloured columns.
- *
- * @param buf           Line buffer (modified in place on completion).
- * @param len           Pointer to byte length of @p buf content.
- * @param cur_b         Pointer to cursor byte-index within @p buf.
- * @param cap           Total capacity of @p buf.
- * @param last_was_tab  Pointer to the double-tab flag; updated on return.
- * @param prompt        Current prompt string (for redrawing after listing).
- * @param prompt_cols   Visible column width of @p prompt.
  */
 static void handle_tab(
     char *buf, int *len, int *cur_b, size_t cap, int *last_was_tab,

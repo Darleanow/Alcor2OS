@@ -27,15 +27,7 @@
 #include <alcor2/tty.h>
 #include <alcor2/types.h>
 
-/**
- * @brief Read from /dev/null - always returns 0 (EOF).
- *
- * @param ctx     Unused.
- * @param buf     Destination buffer (untouched).
- * @param count   Requested byte count (ignored).
- * @param offset  File offset (ignored).
- * @return Always 0.
- */
+/** @brief Read from /dev/null - always returns 0 (EOF). */
 static i64 null_read(void *ctx, void *buf, u64 count, u64 offset)
 {
   (void)ctx;
@@ -45,15 +37,7 @@ static i64 null_read(void *ctx, void *buf, u64 count, u64 offset)
   return 0;
 }
 
-/**
- * @brief Write to /dev/null - silently discards all data.
- *
- * @param ctx     Unused.
- * @param buf     Source buffer (ignored).
- * @param count   Number of bytes to "write".
- * @param offset  File offset (ignored).
- * @return @p count (pretends all bytes were written).
- */
+/** @brief Write to /dev/null - silently discards all data. */
 static i64 null_write(void *ctx, const void *buf, u64 count, u64 offset)
 {
   (void)ctx;
@@ -62,15 +46,7 @@ static i64 null_write(void *ctx, const void *buf, u64 count, u64 offset)
   return (i64)count;
 }
 
-/**
- * @brief Read from /dev/zero - fills the buffer with zero bytes.
- *
- * @param ctx     Unused.
- * @param buf     Destination buffer; filled with 0x00.
- * @param count   Number of bytes to produce.
- * @param offset  File offset (ignored).
- * @return @p count.
- */
+/** @brief Read from /dev/zero - fills the buffer with zero bytes. */
 static i64 zero_read(void *ctx, void *buf, u64 count, u64 offset)
 {
   (void)ctx;
@@ -79,15 +55,7 @@ static i64 zero_read(void *ctx, void *buf, u64 count, u64 offset)
   return (i64)count;
 }
 
-/**
- * @brief Read from /dev/tty - delegates to the keyboard line discipline.
- *
- * @param ctx     Unused.
- * @param buf     Destination buffer.
- * @param count   Maximum bytes to read.
- * @param offset  File offset (ignored for a TTY).
- * @return Bytes read, or 0 on EOF.
- */
+/** @brief Read from /dev/tty - delegates to the keyboard line discipline. */
 static i64 tty_dev_read(void *ctx, void *buf, u64 count, u64 offset)
 {
   (void)ctx;
@@ -95,15 +63,7 @@ static i64 tty_dev_read(void *ctx, void *buf, u64 count, u64 offset)
   return tty_read(proc_current(), buf, count);
 }
 
-/**
- * @brief Write to /dev/tty - delegates to fb_console.
- *
- * @param ctx     Unused.
- * @param buf     Source buffer.
- * @param count   Number of bytes to write.
- * @param offset  File offset (ignored for a TTY).
- * @return @p count.
- */
+/** @brief Write to /dev/tty - delegates to fb_console. */
 static i64 tty_write(void *ctx, const void *buf, u64 count, u64 offset)
 {
   (void)ctx;
@@ -117,12 +77,6 @@ static i64 tty_write(void *ctx, const void *buf, u64 count, u64 offset)
  *
  * Handles @c FB_CONSOLE_SET_ATLAS, @c FB_CONSOLE_YIELD, @c FB_CONSOLE_RECLAIM.
  * Used by both @c tty_ioctl and @c fb_ioctl to keep the two surfaces in sync.
- *
- * @param request  ioctl request code.
- * @param arg      User-space pointer to the ioctl argument (only used for
- *                 @c FB_CONSOLE_SET_ATLAS).
- * @return 0 on success, @c -ENOTTY if @p request is not an fb_console control,
- *         negative @c -errno on validation failure.
  */
 static i64 fb_console_ioctl_forward(u64 request, u64 arg)
 {
@@ -146,11 +100,6 @@ static i64 fb_console_ioctl_forward(u64 request, u64 arg)
 /**
  * @brief ioctl on /dev/tty - handles termios, winsize, keyboard layout, and
  * fb_console controls.
- *
- * @param ctx      Unused.
- * @param request  ioctl request code.
- * @param arg      User-space pointer to the ioctl argument.
- * @return 0 on success, negative @c -errno on failure.
  */
 static i64 tty_ioctl(void *ctx, u64 request, u64 arg)
 {
@@ -185,6 +134,10 @@ static i64 tty_ioctl(void *ctx, u64 request, u64 arg)
     kbd_set_layout((kbd_layout_t)lid);
     return 0;
   }
+  case ALCOR2_IOC_KBD_GET_LAYOUT: {
+    u32 lid = kbd_get_layout();
+    return copy_to_user(arg, &lid, sizeof(lid));
+  }
   case ALCOR2_IOC_KBD_RELEASE_EVENTS: {
     u32 on;
     if(copy_from_user(&on, arg, sizeof(on)) < 0)
@@ -216,12 +169,6 @@ static i64 tty_ioctl(void *ctx, u64 request, u64 arg)
  *
  * The first @c sizeof(alcor_fb_info_t) bytes yield the geometry struct.
  * Reads beyond that return 0 (EOF).
- *
- * @param ctx     Unused.
- * @param buf     Destination buffer.
- * @param count   Maximum bytes to read.
- * @param offset  Byte offset into the virtual info "file".
- * @return Bytes copied, or 0 at EOF.
  */
 static i64 fb_read(void *ctx, void *buf, u64 count, u64 offset)
 {
@@ -241,11 +188,6 @@ static i64 fb_read(void *ctx, void *buf, u64 count, u64 offset)
 /**
  * @brief ioctl on /dev/fb - forwards FB_CONSOLE_YIELD, FB_CONSOLE_RECLAIM,
  * and FB_CONSOLE_SET_ATLAS.
- *
- * @param ctx      Unused.
- * @param request  ioctl request code.
- * @param arg      User-space pointer to the ioctl argument (for SET_ATLAS).
- * @return 0 on success, negative @c -errno on failure.
  */
 static i64 fb_ioctl(void *ctx, u64 request, u64 arg)
 {
@@ -269,10 +211,6 @@ static const ramfs_chardev_ops_t zero_ops = {
  * POLL_IN consults the keyboard line discipline against the calling process's
  * termios (canonical mode reports ready only once a full line is buffered).
  * POLL_OUT is always available - fb_console writes never block.
- *
- * @param ctx     Unused.
- * @param events  Requested events.
- * @return Subset of @p events that are actionable now.
  */
 static u32 tty_poll(void *ctx, u32 events)
 {

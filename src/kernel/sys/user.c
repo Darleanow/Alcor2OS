@@ -13,19 +13,32 @@
 
 #define USER_STRING_MAX 4096
 
-static bool user_page_ok(u64 address)
+static bool user_page_ok(u64 address, bool write)
 {
-  return vmm_get_phys(address) || proc_handle_page_fault(address, 0);
+  if(!vmm_get_phys(address) && !proc_handle_page_fault(address, 0))
+    return false;
+  return !write || vmm_is_user_writable(address) ||
+         proc_handle_page_fault(address, PF_ERROR_PRESENT | PF_ERROR_WRITE);
 }
 
-bool user_range_ok(u64 ptr, u64 size)
+static bool user_pages_ok(u64 ptr, u64 size, bool write)
 {
   if(!ptr || !vmm_is_user_range((void *)ptr, size))
     return false;
   for(u64 page = ptr & ~PAGE_OFFSET_MASK; page < ptr + size; page += PAGE_SIZE)
-    if(!user_page_ok(page))
+    if(!user_page_ok(page, write))
       return false;
   return true;
+}
+
+bool user_range_ok(u64 ptr, u64 size)
+{
+  return user_pages_ok(ptr, size, false);
+}
+
+bool user_range_writable(u64 ptr, u64 size)
+{
+  return user_pages_ok(ptr, size, true);
 }
 
 bool user_string_ok(u64 ptr)
@@ -43,7 +56,7 @@ bool user_string_ok(u64 ptr)
 
 i64 copy_to_user(u64 dst, const void *src, u64 size)
 {
-  if(!user_range_ok(dst, size))
+  if(!user_range_writable(dst, size))
     return -EFAULT;
   kmemcpy((void *)dst, src, size);
   return 0;

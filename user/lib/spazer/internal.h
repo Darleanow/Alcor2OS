@@ -20,8 +20,6 @@ extern "C"
    *
    * Labels, bars and menus share the same style table.
    *
-   * @param style  Style preset.
-   * @param pair   Out: ncurses colour-pair index.
    * @param attr   Out: ncurses attribute mask (e.g. @c A_BOLD).
    */
   void spz_style_resolve(spz_style_t style, int *pair, chtype *attr);
@@ -33,8 +31,6 @@ extern "C"
    * the @c ACS_* glyphs at runtime.
    *
    * @param win    Target window (a frame).
-   * @param rows   Total rows of the frame.
-   * @param cols   Total columns of the frame.
    * @param title  Centred title, NULL for none.
    * @param style  Border style; out-of-range values fall back to single.
    */
@@ -53,7 +49,6 @@ extern "C"
   /**
    * @brief Clamp @p val to @c [0, max] inclusive.
    *
-   * @param val  Value to clamp.
    * @param max  Upper bound; values below 0 collapse the range to @c {0}.
    * @return     Clamped value.
    */
@@ -63,7 +58,6 @@ extern "C"
    * @brief Clamp @p r to the visible screen so out-of-bounds geometry never
    *        crashes ncurses with a NULL window.
    *
-   * @param r  Rectangle to clamp.
    * @return   The clamped rectangle.
    */
   spz_rect_t spz_clamp_to_screen(spz_rect_t r);

@@ -99,14 +99,6 @@ void fb_user_fill_info(alcor_fb_info_t *out)
   out->map_size = g_fb.map_size;
 }
 
-bool fb_user_phys_page_is_framebuffer(u64 phys_page)
-{
-  if(!g_fb.valid)
-    return false;
-  u64 hi = g_fb.phys_base + g_fb.map_size;
-  return phys_page >= g_fb.phys_base && phys_page < hi;
-}
-
 u64 fb_user_phys_base(void)
 {
   return g_fb.valid ? g_fb.phys_base : 0;

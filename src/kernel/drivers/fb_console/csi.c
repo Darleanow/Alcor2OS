@@ -1,12 +1,8 @@
 /**
  * @file src/kernel/drivers/fb_console/csi.c
- * @brief @c CSI sequence parser and dispatcher.
+ * @brief @c CSI sequences: cursor, erase, scroll and modes.
  *
- * Owns the @c CSI param parser shared with @c sgr.c, the per-final-byte
- * command helpers (cursor movement, erase, save/restore, REP, DEC private
- * modes), and the @ref handle_csi switch that drives them. The complementary
- * UTF-8 / ESC state machine and SGR colour handling live in @c ansi.c and
- * @c sgr.c respectively.
+ * Colours are in sgr.c, the rest of the parser in ansi.c.
  */
 
 #include <alcor2/kstdlib.h>
@@ -35,11 +31,7 @@ int csi_params(int *pv, int maxn)
   return np;
 }
 
-/**
- * @brief First parameter of a sequence, 1 when missing or zero.
- *
- * @return First parameter or 1.
- */
+/** @brief First parameter of a sequence, 1 when missing or zero. */
 static int csi_param1(void)
 {
   int pv[8];
@@ -49,39 +41,7 @@ static int csi_param1(void)
   return pv[0];
 }
 
-/**
- * @brief Blank the inclusive rectangle [(y0, x0), (y1, x1)] using the current
- * SGR fg/bg.
- *
- * The part of the rectangle outside of the screen is ignored.
- *
- * @param y0  Top row (inclusive).
- * @param x0  Left column (inclusive).
- * @param y1  Bottom row (inclusive).
- * @param x1  Right column (inclusive).
- */
-static void erase_rect(int y0, int x0, int y1, int x1)
-{
-  y0 = y0 < 0 ? 0 : y0;
-  x0 = x0 < 0 ? 0 : x0;
-  y1 = y1 >= fb_ctx.rows ? fb_ctx.rows - 1 : y1;
-  x1 = x1 >= fb_ctx.cols ? fb_ctx.cols - 1 : x1;
-  for(int y = y0; y <= y1; y++)
-    for(int x = x0; x <= x1; x++) {
-      fb_cell_t *c = cell_at(x, y);
-      c->cp        = ' ';
-      c->fg        = fb_ctx.cur_fg;
-      c->bg        = fb_ctx.cur_bg;
-      c->attr      = 0;
-      c->dirty     = 1;
-    }
-  batch_add_rows(y0, y1);
-}
-
-/**
- * @brief @c CSI @c H / @c f - cursor position. Row and column are 1-based on
- * the wire; the cell grid is 0-based, so each gets a @c -1.
- */
+/* CSI H, CSI f: move to a row and a column, which start at 1. */
 static void csi_cup(void)
 {
   int pv[4];
@@ -96,32 +56,17 @@ static void csi_cup(void)
   fb_ctx.cx = col - 1;
 }
 
-/** @brief Capacity of the DEC private-mode param vector. */
 #define DEC_PM_MAX_PARAMS 4
 
-/**
- * @brief Apply one parsed DEC private-mode number with set/reset polarity.
- *
- * Only the modes the renderer honours are tracked: cursor visibility (25) and
- * application cursor keys (1). Mode @c ?1049 (alt screen) is ignored, there is
- * only one grid.
- *
- * @param mode  DEC private-mode number.
- * @param on    @c true for @c h (set), @c false for @c l (reset).
- */
+/* ?1049 (second screen) is ignored: there is only one grid. */
 static void dec_pm_apply(int mode, bool on)
 {
   if(mode == DEC_PM_CURSOR_VISIBLE)
-    fb_ctx.cursor_visible = (u8)(on ? 1u : 0u);
+    fb_ctx.cursor_visible = on;
   else if(mode == DEC_PM_APP_CURSOR_KEYS)
     fb_ctx.app_cursor_keys = on;
 }
 
-/**
- * @brief @c CSI @c ?N @c h / @c CSI @c ?N @c l - DEC private mode set/reset.
- *
- * @param cmd  @c 'h' for set, @c 'l' for reset.
- */
 static void csi_dec_private(char cmd)
 {
   int pv[DEC_PM_MAX_PARAMS];
@@ -130,12 +75,7 @@ static void csi_dec_private(char cmd)
     dec_pm_apply(pv[k], cmd == 'h');
 }
 
-/**
- * @brief @c CSI @c A/@c B/@c C/@c D - relative cursor motion, clamped to the
- *        grid edge.
- *
- * @param cmd  Final byte, one of @c A / @c B / @c C / @c D.
- */
+/* CSI A, B, C, D: up, down, right, left. */
 static void csi_cursor_move(char cmd)
 {
   int n = csi_param1();
@@ -167,12 +107,7 @@ static void csi_cursor_move(char cmd)
   }
 }
 
-/**
- * @brief @c CSI @c G (CHA) / @c CSI @c d (VPA) - absolute column or row
- *        positioning. Both are 1-based on the wire and clamped to the grid.
- *
- * @param cmd  Final byte: @c G for column, @c d for row.
- */
+/* CSI G: column, CSI d: row. */
 static void csi_absolute_axis(char cmd)
 {
   int n = csi_param1();
@@ -187,12 +122,7 @@ static void csi_absolute_axis(char cmd)
   }
 }
 
-/**
- * @brief @c CSI @c J (ED) - erase in display (mode 0/1/2).
- *
- * Empty param defaults to mode 0 (cursor -> end of display). Unknown modes are
- * ignored.
- */
+/* CSI J. 0: from the cursor, 1: up to the cursor, 2: everything. */
 static void csi_erase_display(void)
 {
   int pv[2];
@@ -211,11 +141,7 @@ static void csi_erase_display(void)
   }
 }
 
-/**
- * @brief @c CSI @c K (EL) - erase in line (mode 0/1/2).
- *
- * Same default + drop-unknown rule as @ref csi_erase_display.
- */
+/* CSI K: same as J, in the line. */
 static void csi_erase_line(void)
 {
   int pv[2];
@@ -229,9 +155,7 @@ static void csi_erase_line(void)
     erase_rect(fb_ctx.cy, 0, fb_ctx.cy, fb_ctx.cols - 1);
 }
 
-/**
- * @brief @c CSI @c X (ECH) - erase Pn chars at the cursor, no cursor move.
- */
+/* CSI X: blank characters without moving. */
 static void csi_erase_chars(void)
 {
   int n  = csi_param1();
@@ -241,13 +165,7 @@ static void csi_erase_chars(void)
   erase_rect(fb_ctx.cy, fb_ctx.cx, fb_ctx.cy, x1);
 }
 
-/**
- * @brief Set the scrolling margins with CSI r (DECSTBM).
- *
- * Terminal rows start at 1 and both margins are inclusive. Omitted margins
- * default to the screen edges. Invalid regions reset to full screen. The cursor
- * returns to the origin.
- */
+/* CSI r: an invalid region is the full screen. */
 static void csi_set_scroll_region(void)
 {
   int pv[2];
@@ -270,52 +188,15 @@ static void csi_set_scroll_region(void)
   fb_ctx.cy         = 0;
 }
 
-void move_rows(int top, int bot, int n)
-{
-  int height = bot - top + 1;
-  int shift  = n < 0 ? -n : n;
-  if(top < 0 || bot >= fb_ctx.rows || height <= 0 || shift == 0)
-    return;
-  if(shift > height)
-    shift = height;
-
-  for(int i = 0; i < height - shift; i++) {
-    /* Start from the side that is overwritten last. */
-    int        row = n > 0 ? bot - i : top + i;
-    fb_cell_t *dst = cell_at(0, row);
-    kmemcpy(
-        dst, cell_at(0, n > 0 ? row - shift : row + shift),
-        (size_t)fb_ctx.cols * sizeof(fb_cell_t)
-    );
-    for(int col = 0; col < fb_ctx.cols; col++)
-      dst[col].dirty = 1;
-  }
-  if(n > 0)
-    erase_rect(top, 0, top + shift - 1, fb_ctx.cols - 1);
-  else
-    erase_rect(bot - shift + 1, 0, bot, fb_ctx.cols - 1);
-  batch_add_rows(top, bot);
-}
-
-/**
- * @brief @c CSI @c L (IL) and @c CSI @c M (DL) - insert or delete lines.
- *
- * The lines below the cursor move inside the scrolling region. Nothing happens
- * when the cursor is outside of it.
- *
- * @param direction  1 to insert, -1 to delete.
- */
+/* CSI L (1) and CSI M (-1): insert or delete lines, inside of the scrolling
+ * region only. */
 static void csi_move_lines(int direction)
 {
   if(fb_ctx.cy >= fb_ctx.scroll_top && fb_ctx.cy <= fb_ctx.scroll_bot)
     move_rows(fb_ctx.cy, fb_ctx.scroll_bot, direction * csi_param1());
 }
 
-/**
- * @brief @c CSI @c b (REP) - repeat the last emitted codepoint Pn times.
- *
- * No-op when no codepoint has been emitted yet - there is nothing to repeat.
- */
+/* CSI b: repeat the last character. */
 static void csi_repeat(void)
 {
   if(fb_ctx.last_cp == 0)
@@ -325,14 +206,12 @@ static void csi_repeat(void)
     put_cp_at_cursor(fb_ctx.last_cp);
 }
 
-/** @brief @c CSI @c s - save cursor (paired with @c CSI @c u). */
 static void csi_save_cursor(void)
 {
   fb_ctx.saved_cx = fb_ctx.cx;
   fb_ctx.saved_cy = fb_ctx.cy;
 }
 
-/** @brief @c CSI @c u - restore cursor saved by @c CSI @c s. */
 static void csi_restore_cursor(void)
 {
   fb_ctx.cx = fb_ctx.saved_cx;

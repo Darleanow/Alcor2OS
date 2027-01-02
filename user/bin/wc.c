@@ -25,14 +25,6 @@ typedef struct
 /**
  * @brief Print the requested subset of counters followed by an optional
  * filename.
- *
- * @param c    Counters to print.
- * @param l    Non-zero to print the line count.
- * @param w    Non-zero to print the word count.
- * @param b    Non-zero to print the byte count.
- * @param m    Non-zero to print the character count.
- * @param L    Non-zero to print the maximum line length.
- * @param name Filename to append after the counts, or NULL for stdin output.
  */
 static void print_counts(
     wc_counts_t c, int l, int w, int b, int m, int L, const char *name
@@ -60,15 +52,10 @@ static void print_counts(
  *
  * Reads the descriptor in 512-byte chunks until EOF or an error.  The caller
  * is responsible for opening and closing @p fd.
- *
- * @param fd  Open, readable file descriptor to process.
- * @param out Pointer to the counter struct that will be populated on success.
- *            Always zeroed before counting begins.
- * @return 0 on success, -1 if a read error occurred.
  */
 static int count_fd(int fd, wc_counts_t *out)
 {
-  unsigned char      buf[512];
+  unsigned char      buf[64 * 1024];
   ssize_t            n;
   int                in_word  = 0;
   unsigned long long cur_line = 0;
@@ -114,10 +101,6 @@ static int count_fd(int fd, wc_counts_t *out)
  * Parses command-line flags (-c, -m, -l, -w, -L) and counts the requested
  * statistics for each file operand, or from standard input when no files are
  * given.  When more than one file is processed a grand-total line is printed.
- *
- * @param argc Argument count from the shell.
- * @param argv Argument vector from the shell.
- * @return 0 on success, 1 if any file could not be opened or read.
  */
 int main(int argc, char *argv[])
 {

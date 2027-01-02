@@ -16,12 +16,7 @@
 #include <alcor2/types.h>
 #include <fs/ext2/internal.h>
 
-/**
- * @brief Number of u32 block-pointer slots per indirect block.
- *
- * @param vol  Volume (block size is per-mount).
- * @return Fan-out of one indirect block.
- */
+/** @brief Number of u32 block-pointer slots per indirect block. */
 static inline u32 ptrs_per_block(const ext2_volume_t *vol)
 {
   return vol->block_size / sizeof(u32);
@@ -31,11 +26,6 @@ static inline u32 ptrs_per_block(const ext2_volume_t *vol)
  * @brief Allocate a fresh block, zero it, and bill the inode for it.
  *
  * For data and indirect blocks alike.
- *
- * @param vol              Target volume.
- * @param preferred_group  Locality hint for @ref alloc_block.
- * @param inode            Inode whose @c i_blocks gets bumped on success.
- * @return Block number on success, 0 if @ref alloc_block returns 0.
  */
 static u32 alloc_zeroed_block(
     ext2_volume_t *vol, u32 preferred_group, ext2_inode_t *inode
@@ -61,11 +51,6 @@ static u32 alloc_zeroed_block(
  *
  * @p indirect_block @c == @c 0 means "this branch of the tree was never
  * allocated". I/O errors read as holes too.
- *
- * @param vol             Volume.
- * @param indirect_block  Block number of the indirect block, or 0 for hole.
- * @param slot_idx        Index inside the indirect block.
- * @return Slot value, or 0 on hole / OOM / I/O failure.
  */
 static u32 read_indirect_slot(
     const ext2_volume_t *vol, u32 indirect_block, u32 slot_idx
@@ -91,14 +76,6 @@ static u32 read_indirect_slot(
  * Read-modify-write of one indirect-block slot. On hole, allocates a fresh
  * zeroed child block via @ref alloc_zeroed_block, plugs it into the slot, and
  * writes the parent indirect block back.
- *
- * @param vol              Volume.
- * @param inode            Inode being grown (forwarded to @ref
- * alloc_zeroed_block).
- * @param indirect_block   Parent indirect block (must already exist).
- * @param slot_idx         Slot inside the parent.
- * @param preferred_group  Locality hint.
- * @return Slot value (existing or freshly allocated), 0 on OOM / I/O fail.
  */
 static u32 ensure_indirect_slot(
     ext2_volume_t *vol, ext2_inode_t *inode, u32 indirect_block, u32 slot_idx,
@@ -137,12 +114,6 @@ static u32 ensure_indirect_slot(
  * lives inside the inode itself rather than in a separately-stored
  * indirect block. No read-modify-write because the inode is the caller's
  * own in-memory copy.
- *
- * @param vol              Volume.
- * @param inode            Inode (mutated in place).
- * @param slot_idx         Index into @c inode->i_block[].
- * @param preferred_group  Locality hint.
- * @return Block number (existing or freshly allocated), 0 on alloc fail.
  */
 static u32 ensure_inode_slot(
     ext2_volume_t *vol, ext2_inode_t *inode, u32 slot_idx, u32 preferred_group

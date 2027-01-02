@@ -1,8 +1,9 @@
 /**
  * @file src/mm/pmm.c
- * @brief Physical memory manager using bitmap allocator.
+ * @brief Physical memory manager using a bitmap.
  */
 
+#include <alcor2/kstdlib.h>
 #include <alcor2/limine.h>
 #include <alcor2/mm/memory_layout.h>
 #include <alcor2/mm/pmm.h>
@@ -10,35 +11,23 @@
 
 #define BITS_PER_ENTRY 64
 
-static u64 *bitmap;
+static u64 *bitmap;       /**< One bit per page, set when it is used. */
+static u8  *extra_owners; /**< Owners of each page after the first one. */
 static u64  bitmap_size;
 static u64  total_pages;
 static u64  free_pages;
-static u64  hhdm;
+static u64  first_free; /**< The bitmap has no free page before this entry. */
 
-/**
- * @brief Mark page as allocated in bitmap.
- * @param page Page number.
- */
 static inline void bitmap_set(u64 page)
 {
-  bitmap[page / BITS_PER_ENTRY] |= (1ULL << (page % BITS_PER_ENTRY));
+  bitmap[page / BITS_PER_ENTRY] |= 1ULL << (page % BITS_PER_ENTRY);
 }
 
-/**
- * @brief Mark page as free in bitmap.
- * @param page Page number.
- */
 static inline void bitmap_clear(u64 page)
 {
   bitmap[page / BITS_PER_ENTRY] &= ~(1ULL << (page % BITS_PER_ENTRY));
 }
 
-/**
- * @brief Test if page is allocated.
- * @param page Page number.
- * @return true if allocated.
- */
 static inline bool bitmap_test(u64 page)
 {
   return bitmap[page / BITS_PER_ENTRY] & (1ULL << (page % BITS_PER_ENTRY));
@@ -46,41 +35,38 @@ static inline bool bitmap_test(u64 page)
 
 void pmm_init(struct limine_memmap_response *memmap, u64 hhdm_offset)
 {
-  hhdm   = hhdm_offset;
-  bitmap = NULL;
-
+  /* The reserved regions above the memory are not counted. */
   u64 highest_addr = 0;
   for(u64 i = 0; i < memmap->entry_count; i++) {
     const struct limine_memmap_entry *e   = memmap->entries[i];
     u64                               top = e->base + e->length;
-    if(top > highest_addr) {
+    if(e->type == LIMINE_MEMMAP_USABLE && top > highest_addr)
       highest_addr = top;
-    }
   }
 
+  bitmap      = NULL;
+  free_pages  = 0;
+  first_free  = 0;
   total_pages = highest_addr / PAGE_SIZE;
   bitmap_size =
       (total_pages + BITS_PER_ENTRY - 1) / BITS_PER_ENTRY * sizeof(u64);
 
+  u64 tables_size = bitmap_size + total_pages;
   for(u64 i = 0; i < memmap->entry_count; i++) {
     struct limine_memmap_entry *e = memmap->entries[i];
-    if(e->type == LIMINE_MEMMAP_USABLE && e->length >= bitmap_size) {
-      bitmap = (u64 *)(e->base + hhdm);
-      e->base += bitmap_size;
-      e->length -= bitmap_size;
+    if(e->type == LIMINE_MEMMAP_USABLE && e->length >= tables_size) {
+      bitmap       = (u64 *)(e->base + hhdm_offset);
+      extra_owners = (u8 *)bitmap + bitmap_size;
+      e->base += tables_size;
+      e->length -= tables_size;
       break;
     }
   }
-
-  if(!bitmap) {
-    free_pages = 0;
+  if(!bitmap)
     return;
-  }
 
-  for(u64 i = 0; i < bitmap_size / sizeof(u64); i++) {
-    bitmap[i] = ALL_BITS_SET;
-  }
-  free_pages = 0;
+  kmemset(bitmap, 0xFF, bitmap_size);
+  kzero(extra_owners, total_pages);
 
   for(u64 i = 0; i < memmap->entry_count; i++) {
     const struct limine_memmap_entry *e = memmap->entries[i];
@@ -99,66 +85,64 @@ void *pmm_alloc(void)
 {
   if(free_pages == 0)
     return NULL;
+  while(bitmap[first_free] == ALL_BITS_SET)
+    first_free++;
 
-  for(u64 i = 0; i < bitmap_size / sizeof(u64); i++) {
-    if(bitmap[i] != ALL_BITS_SET) {
-      for(int b = 0; b < BITS_PER_ENTRY; b++) {
-        u64 page = i * BITS_PER_ENTRY + b;
-        if(!bitmap_test(page)) {
-          bitmap_set(page);
-          free_pages--;
-          return (void *)(page * PAGE_SIZE);
-        }
-      }
-    }
-  }
-  return 0;
+  u64 page =
+      first_free * BITS_PER_ENTRY + (u64)__builtin_ctzll(~bitmap[first_free]);
+  bitmap_set(page);
+  free_pages--;
+  return (void *)(page * PAGE_SIZE);
 }
 
 void *pmm_alloc_pages(u64 count)
 {
   if(count == 0 || free_pages < count)
     return NULL;
-  u64 consecutive = 0;
-  u64 start_page  = 0;
 
-  for(u64 p = 0; p < total_pages; p++) {
-    if(!bitmap_test(p)) {
-      if(consecutive == 0)
-        start_page = p;
-      consecutive++;
-      if(consecutive == count) {
-        for(u64 i = start_page; i < start_page + count; i++) {
-          bitmap_set(i);
-        }
-        free_pages -= count;
-        return (void *)(start_page * PAGE_SIZE);
-      }
-    } else {
-      consecutive = 0;
+  u64 found = 0;
+  for(u64 page = first_free * BITS_PER_ENTRY; page < total_pages; page++) {
+    found = bitmap_test(page) ? 0 : found + 1;
+    if(found == count) {
+      u64 start = page + 1 - count;
+      for(u64 i = start; i <= page; i++)
+        bitmap_set(i);
+      free_pages -= count;
+      return (void *)(start * PAGE_SIZE);
     }
   }
-  return 0;
+  return NULL;
 }
 
 void pmm_free(void *addr)
 {
   u64 page = (u64)addr / PAGE_SIZE;
-  if(page < total_pages && bitmap_test(page)) {
-    bitmap_clear(page);
-    free_pages++;
+  if(page >= total_pages || !bitmap_test(page))
+    return;
+  if(extra_owners[page] > 0) {
+    extra_owners[page]--;
+    return;
   }
+  bitmap_clear(page);
+  free_pages++;
+  if(page / BITS_PER_ENTRY < first_free)
+    first_free = page / BITS_PER_ENTRY;
 }
 
 void pmm_free_pages(void *addr, usize count)
 {
-  u64 page = (u64)addr / PAGE_SIZE;
-  for(usize i = 0; i < count; i++) {
-    if(page + i < total_pages && bitmap_test(page + i)) {
-      bitmap_clear(page + i);
-      free_pages++;
-    }
-  }
+  for(usize i = 0; i < count; i++)
+    pmm_free((u8 *)addr + i * PAGE_SIZE);
+}
+
+void pmm_share(void *addr)
+{
+  extra_owners[(u64)addr / PAGE_SIZE]++;
+}
+
+bool pmm_is_shared(const void *addr)
+{
+  return extra_owners[(u64)addr / PAGE_SIZE] > 0;
 }
 
 u64 pmm_get_total(void)

@@ -42,12 +42,7 @@ static int delim_matches(const parse_state_t *st)
   return 1;
 }
 
-/**
- * @brief Heredoc body: accumulate one line at a time, exit on delim match.
- *
- * @param st  State (mutated).
- * @param c   Current char.
- */
+/** @brief Heredoc body: accumulate one line at a time, exit on delim match. */
 static void handle_hd_body(parse_state_t *st, char c)
 {
   if(c != '\n') {
@@ -68,9 +63,6 @@ static void handle_hd_body(parse_state_t *st, char c)
  *
  * Newline (with at least one delimiter char) transitions into the heredoc
  * body. Whitespace ends the delimiter; subsequent chars are normal input.
- *
- * @param st  State (mutated).
- * @param c   Current char.
  */
 static void handle_want_delim(parse_state_t *st, char c)
 {
@@ -94,10 +86,6 @@ static void handle_want_delim(parse_state_t *st, char c)
 /**
  * @brief Double-quoted state: handle @c \\" @c \\\\ @c \\$ escapes, exit on
  *        closing quote.
- *
- * @param st       State (mutated).
- * @param cursor   Pointer to the cursor into the source string; may be
- *                 advanced one position to consume an escape pair.
  */
 static void handle_dquote(parse_state_t *st, const char **cursor)
 {
@@ -117,10 +105,6 @@ static void handle_dquote(parse_state_t *st, const char **cursor)
  * @brief Top-level dispatch: brace counting, quote/heredoc triggers.
  *
  * Only called when no specialised state is active.
- *
- * @param st       State (mutated).
- * @param cursor   Pointer to the cursor into the source string; may be
- *                 advanced to skip @c <<< or the second @c < of @c <<.
  */
 static void handle_normal(parse_state_t *st, const char **cursor)
 {
@@ -169,9 +153,6 @@ static void handle_normal(parse_state_t *st, const char **cursor)
  * suppressed inside either quote. One heredoc per command. A negative brace
  * depth (@c } without @c {) is treated as complete: let the parser surface
  * the error rather than wedge the REPL.
- *
- * @param buf  NUL-terminated input buffer.
- * @return Non-zero if the input is complete, 0 if more input is needed.
  */
 static int is_input_complete(const char *buf)
 {

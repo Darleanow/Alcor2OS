@@ -273,11 +273,6 @@ static int setup(void **state)
   memset(&g_cur_proc, 0, sizeof(g_cur_proc));
   memset(&g_pci_dev, 0, sizeof(g_pci_dev));
   ata_init();
-  /* Reset cache between tests */
-  for(int i = 0; i < CACHE_NUM_ENTRIES; i++)
-    g_ata_cache[i].block_lba = CACHE_INVALID_LBA;
-  g_cache_inited  = 0;
-  g_cache_counter = 0;
   return 0;
 }
 
@@ -310,7 +305,6 @@ static void test_stream_read(void **state)
   memset(bounce, 0x5a, sizeof bounce);
   assert_int_equal(ata_read(0, 3, DMA_MAX_SECTORS, dst), 0);
   assert_memory_equal(dst, bounce, sizeof dst);
-  assert_int_equal(g_cache_counter, 0);
   assert_int_equal(table[0].byte_count, 0xe000);
   assert_int_equal(table[0].flags, 0);
   assert_int_equal(table[1].phys_addr, 0x20000);
@@ -449,91 +443,6 @@ static void ata_get_drive_secondary_null(void **state)
   assert_null(ata_get_drive(4));
 }
 
-/* cache functions */
-static void cache_init_once_idempotent(void **state)
-{
-  (void)state;
-  cache_init_once();
-  cache_init_once(); /* second call is noop */
-  assert_int_equal(g_cache_inited, 1);
-}
-
-static void cache_lookup_miss(void **state)
-{
-  (void)state;
-  cache_init_once();
-  assert_null(cache_lookup(0, 42));
-}
-
-static void cache_lookup_hit(void **state)
-{
-  (void)state;
-  cache_init_once();
-  g_ata_cache[0].block_lba = 8;
-  g_ata_cache[0].drive     = 0;
-  g_ata_cache[0].last_used = 1;
-  ata_cache_entry_t *e     = cache_lookup(0, 8);
-  assert_non_null(e);
-  assert_int_equal(e->block_lba, 8);
-}
-
-static void cache_alloc_prefers_free_slot(void **state)
-{
-  (void)state;
-  cache_init_once();
-  ata_cache_entry_t *e = cache_alloc();
-  assert_non_null(e);
-  assert_int_equal(e->block_lba, CACHE_INVALID_LBA);
-}
-
-static void cache_alloc_evicts_lru_when_full(void **state)
-{
-  (void)state;
-  cache_init_once();
-  /* Fill all entries with different last_used values */
-  for(int i = 0; i < CACHE_NUM_ENTRIES; i++) {
-    g_ata_cache[i].block_lba = (u64)(i + 1);
-    g_ata_cache[i].drive     = 0;
-    g_ata_cache[i].last_used = (u64)(i + 1);
-  }
-  ata_cache_entry_t *e = cache_alloc();
-  assert_non_null(e);
-  /* Should evict entry with last_used=1 (oldest) */
-  assert_int_equal(e->block_lba, 1);
-}
-
-static void cache_invalidate_range_invalidates_overlap(void **state)
-{
-  (void)state;
-  cache_init_once();
-  g_ata_cache[0].block_lba = 0;
-  g_ata_cache[0].drive     = 0;
-  /* Invalidate range overlapping block_lba=0 */
-  cache_invalidate_range(0, 0, CACHE_BLOCK_SECTORS);
-  assert_int_equal(g_ata_cache[0].block_lba, CACHE_INVALID_LBA);
-}
-
-static void cache_invalidate_range_skips_different_drive(void **state)
-{
-  (void)state;
-  cache_init_once();
-  g_ata_cache[0].block_lba = 0;
-  g_ata_cache[0].drive     = 1; /* different drive */
-  cache_invalidate_range(0, 0, CACHE_BLOCK_SECTORS);
-  /* Should not be invalidated */
-  assert_int_equal(g_ata_cache[0].block_lba, 0);
-}
-
-static void cache_invalidate_range_skips_non_overlapping(void **state)
-{
-  (void)state;
-  cache_init_once();
-  g_ata_cache[0].block_lba = 1000; /* far away */
-  g_ata_cache[0].drive     = 0;
-  cache_invalidate_range(0, 0, 1); /* only lba 0 */
-  assert_int_equal(g_ata_cache[0].block_lba, 1000);
-}
-
 /* ata_irq */
 static void ata_irq_clears_state(void **state)
 {
@@ -619,29 +528,6 @@ static void ata_read_partial_block_at_eof(void **state)
   (void)state;
   u8 buf[512] = {0};
   assert_int_equal(ata_read(0, 999, 1, buf), 0);
-}
-
-/* ata_read: cache hit on second read */
-static void ata_read_cache_hit_on_second_read(void **state)
-{
-  (void)state;
-  u8 buf1[512] = {0};
-  u8 buf2[512] = {0};
-  /* First read populates cache */
-  assert_int_equal(ata_read(0, 0, 1, buf1), 0);
-  /* Second read should hit cache */
-  assert_int_equal(ata_read(0, 0, 1, buf2), 0);
-}
-
-static void ata_write_invalidates_cache(void **state)
-{
-  (void)state;
-  u8 rbuf[512] = {0};
-  u8 wbuf[512] = {1};
-  ata_read(0, 0, 1, rbuf);
-  assert_non_null(cache_lookup(0, 0));
-  ata_write(0, 0, 1, wbuf);
-  assert_null(cache_lookup(0, 0));
 }
 
 /* ata_init with PCI DMA: bar4 == 0 -> DMA disabled */
@@ -872,21 +758,6 @@ static void ata_read_falls_back_to_pio(void **state)
   drives[0].dma = false;
 }
 
-static void cache_partial_block_zeroes_tail(void **state)
-{
-  (void)state;
-  drives[0].sectors = 995; /* the block at 992 has 3 sectors left */
-  memset(g_ata_cache[0].data, 0xFF, CACHE_BLOCK_BYTES);
-  u8 buf[512];
-  assert_int_equal(ata_read(0, 992, 1, buf), 0);
-
-  const ata_cache_entry_t *e = cache_lookup(0, 992);
-  assert_non_null(e);
-  for(u32 i = 3 * 512; i < CACHE_BLOCK_BYTES; i++)
-    assert_int_equal(e->data[i], 0);
-  drives[0].sectors = 1000;
-}
-
 int main(void)
 {
   const struct CMUnitTest tests[] = {
@@ -913,25 +784,11 @@ int main(void)
       cmocka_unit_test_setup(ata_write_drive_not_present_enodev, setup),
       cmocka_unit_test_setup(ata_get_drive_secondary_null, setup),
       /* cache */
-      cmocka_unit_test_setup(cache_init_once_idempotent, setup),
-      cmocka_unit_test_setup(cache_lookup_miss, setup),
-      cmocka_unit_test_setup(cache_lookup_hit, setup),
-      cmocka_unit_test_setup(cache_alloc_prefers_free_slot, setup),
-      cmocka_unit_test_setup(cache_alloc_evicts_lru_when_full, setup),
-      cmocka_unit_test_setup(cache_invalidate_range_invalidates_overlap, setup),
-      cmocka_unit_test_setup(
-          cache_invalidate_range_skips_different_drive, setup
-      ),
-      cmocka_unit_test_setup(
-          cache_invalidate_range_skips_non_overlapping, setup
-      ),
       /* ata_irq */
       cmocka_unit_test_setup(ata_irq_clears_state, setup),
       cmocka_unit_test_setup(ata_irq_out_of_range_noop, setup),
       cmocka_unit_test_setup(ata_irq_wakes_waiter, setup),
       /* cache integration */
-      cmocka_unit_test_setup(ata_read_cache_hit_on_second_read, setup),
-      cmocka_unit_test_setup(ata_write_invalidates_cache, setup),
       /* wait_irq + proc paths */
       cmocka_unit_test_setup(wait_irq_with_proc_completes, setup),
       cmocka_unit_test_setup(ata_write_with_proc, setup),
@@ -958,7 +815,6 @@ int main(void)
       cmocka_unit_test_setup(ata_irq_secondary_calls_channel1, setup),
       cmocka_unit_test_setup(pio_write_lba48_path, setup),
       cmocka_unit_test_setup(ata_read_falls_back_to_pio, setup),
-      cmocka_unit_test_setup(cache_partial_block_zeroes_tail, setup),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

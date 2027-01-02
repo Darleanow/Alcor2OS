@@ -10,15 +10,7 @@
 
 #define GLYPH_ARROW '>'
 
-/**
- * @brief Paint one row of the menu inside the panel body.
- *
- * @param body     Body window.
- * @param row      Row index in the body (0-based).
- * @param item     Item text, NULL replaced with empty.
- * @param inner_w  Width of the body row to pad with trailing spaces.
- * @param selected Non-zero if this row is highlighted.
- */
+/** @brief Paint one row of the menu inside the panel body. */
 static void paint_row(
     WINDOW *body, int row, const char *item, int inner_w, bool selected
 )
@@ -39,13 +31,7 @@ static void paint_row(
   wattroff(body, COLOR_PAIR(pair) | attrs);
 }
 
-/**
- * @brief Compute the body size needed to host every menu item.
- *
- * @param m        Menu spec.
- * @param out_w    Out: required inner width.
- * @param out_h    Out: required inner height.
- */
+/** @brief Compute the body size needed to host every menu item. */
 static void measure(const spz_menu_t *m, int *out_w, int *out_h)
 {
   int max_w = m->title ? (int)strlen(m->title) : 0;

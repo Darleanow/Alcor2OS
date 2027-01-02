@@ -35,9 +35,17 @@ static u64            cache_clock;
  * Hash collisions only cause an extra read. */
 static u64 revisions[REVISION_BUCKETS];
 
+/* Pages of the files of each bucket: most of the files written have none. */
+static u32 cached_pages[REVISION_BUCKETS];
+
 static u32 file_hash(u64 mount_id, u64 ino)
 {
   return (u32)((mount_id * 2654435761u) ^ ino ^ (ino >> 32));
+}
+
+static u32 file_bucket(u64 mount_id, u64 ino)
+{
+  return file_hash(mount_id, ino) % REVISION_BUCKETS;
 }
 
 static cache_entry_t **bucket_for(u64 mount_id, u64 ino, u64 offset)
@@ -63,6 +71,7 @@ static void unlink_page(cache_entry_t *entry)
   while(*link != entry)
     link = &(*link)->next;
   *link = entry->next;
+  cached_pages[file_bucket(entry->mount_id, entry->ino)]--;
 }
 
 static cache_entry_t *reserve_page(void)
@@ -73,6 +82,13 @@ static cache_entry_t *reserve_page(void)
     for(u32 i = 1; i < used_slots; i++)
       if(entries[i].last_used < oldest->last_used)
         oldest = &entries[i];
+    if(pmm_is_shared((void *)oldest->phys)) { /* a process runs it */
+      void *page = pmm_alloc();
+      if(!page)
+        return NULL;
+      pmm_free((void *)oldest->phys);
+      oldest->phys = (u64)page;
+    }
     unlink_page(oldest);
     return oldest;
   }
@@ -125,6 +141,7 @@ static cache_entry_t *
   cache_entry_t **bucket = bucket_for(mount_id, ino, offset);
   entry->next            = *bucket;
   *bucket                = entry;
+  cached_pages[file_bucket(mount_id, ino)]++;
   return entry;
 }
 
@@ -154,7 +171,7 @@ i64 file_cache_get_page(
   if(!window)
     return -ENOMEM;
 
-  u32 slot     = file_hash(mount_id, ino) % REVISION_BUCKETS;
+  u32 slot     = file_bucket(mount_id, ino);
   u64 revision = revisions[slot];
   i64 rc       = file_cache_read_window(file, start, length, window);
   if(rc < 0)
@@ -186,7 +203,10 @@ out:
 
 void file_cache_invalidate(u64 mount_id, u64 ino)
 {
-  revisions[file_hash(mount_id, ino) % REVISION_BUCKETS]++;
+  u32 bucket = file_bucket(mount_id, ino);
+  revisions[bucket]++;
+  if(cached_pages[bucket] == 0)
+    return;
   for(u32 i = 0; i < used_slots; i++) {
     cache_entry_t *entry = &entries[i];
     if(!entry->phys || entry->mount_id != mount_id || entry->ino != ino)

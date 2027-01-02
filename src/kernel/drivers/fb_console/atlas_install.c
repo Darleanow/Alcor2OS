@@ -1,10 +1,6 @@
 /**
  * @file src/kernel/drivers/fb_console/atlas_install.c
- * @brief Userspace atlas submission pipeline for the framebuffer console.
- *
- * Implements @ref fb_console_set_atlas and its phases: validate descriptor ->
- * mirror user buffers into kernel copies -> reflow the cell grid when cell
- * geometry changes -> repaint + broadcast @c SIGWINCH.
+ * @brief Installs the glyph atlas that the shell gives.
  */
 
 #include <alcor2/drivers/fb_console.h>
@@ -16,17 +12,7 @@
 #include <alcor2/types.h>
 #include <kernel/drivers/fb_console/internal.h>
 
-/**
- * @brief Validate @p meta and the user buffers it points at.
- *
- * Nothing is allocated before both the sizes and the user addresses are
- * checked.
- *
- * @param meta      Atlas descriptor copied from userspace.
- * @param cp_bytes  Out: size of the codepoint map in bytes, for the install
- *                  step to reuse.
- * @return @c true if the descriptor is safe to copy; @c false otherwise.
- */
+/** @brief Check the sizes and the addresses, before anything is allocated. */
 static bool validate_atlas_meta(const fb_console_atlas_t *meta, u64 *cp_bytes)
 {
   if(!meta || !atlas_meta_is_sane(meta))
@@ -39,18 +25,7 @@ static bool validate_atlas_meta(const fb_console_atlas_t *meta, u64 *cp_bytes)
   return true;
 }
 
-/**
- * @brief Mirror the user-side atlas into kernel-owned buffers and publish
- *        every field of @p meta into @c fb_ctx.atlas_*.
- *
- * The copy is what lets the kernel keep rendering after the submitting process
- * @c munmap's its source. The previous atlas is freed.
- *
- * @param meta      Validated descriptor.
- * @param cp_bytes  Size of the codepoint map (from @ref validate_atlas_meta).
- * @return 0 on success, -1 if either copy buffer kmalloc failed (state
- *         unchanged in that case).
- */
+/** @brief Copy the atlas: the program that gave it can end. */
 static int install_atlas_payload(const fb_console_atlas_t *meta, u64 cp_bytes)
 {
   u8  *new_pixels = kmalloc(meta->pixels_size);
@@ -62,7 +37,6 @@ static int install_atlas_payload(const fb_console_atlas_t *meta, u64 cp_bytes)
       kfree(new_cp_map);
     return -1;
   }
-  /* Current proc's CR3 is active during the syscall: user VAs are mapped. */
   kmemcpy(new_pixels, (const void *)(u64)meta->pixels_user, meta->pixels_size);
   kmemcpy(new_cp_map, (const void *)(u64)meta->cp_map_user, cp_bytes);
 
@@ -86,17 +60,6 @@ static int install_atlas_payload(const fb_console_atlas_t *meta, u64 cp_bytes)
   return 0;
 }
 
-/**
- * @brief Compute the new column/row counts that fit @p new_cell_w/h pixels
- * inside the framebuffer with @ref FB_CONSOLE_MARGIN on each side.
- *
- * At least 1x1.
- *
- * @param new_cell_w  Cell width in pixels.
- * @param new_cell_h  Cell height in pixels.
- * @param new_cols    Out: column count.
- * @param new_rows    Out: row count.
- */
 static void compute_grid_dims(
     int new_cell_w, int new_cell_h, int *new_cols, int *new_rows
 )
@@ -110,92 +73,26 @@ static void compute_grid_dims(
 }
 
 /**
- * @brief Allocate a fresh empty grid sized @p cols x @p rows and replace
- *        @c fb_ctx.cells with it.
+ * @brief Resize the grid when the cells of the new atlas have another size.
  *
- * The old cells are dropped. On kmalloc failure, the old grid stays in place.
- *
- * @param cols  New column count.
- * @param rows  New row count.
- * @return @c true on success, @c false on allocation failure.
- */
-static bool swap_grid_for_dims(int cols, int rows)
-{
-  size_t     total = (size_t)cols * (size_t)rows;
-  fb_cell_t *nc    = kmalloc(total * sizeof(fb_cell_t));
-  if(!nc)
-    return false;
-  for(size_t i = 0; i < total; i++) {
-    nc[i].cp    = ' ';
-    nc[i].fg    = fb_ctx.default_fg;
-    nc[i].bg    = fb_ctx.default_bg;
-    nc[i].attr  = 0;
-    nc[i].dirty = 0;
-  }
-  if(fb_ctx.cells)
-    kfree(fb_ctx.cells);
-  fb_ctx.cells = nc;
-  return true;
-}
-
-/**
- * @brief Reflow the cell grid when the new atlas's cell size differs from
- *        the live one.
- *
- * No-op when the cell geometry matches what's already on screen (atlas reload
- * with same metrics). On grid resize, the previous cell content is discarded.
- * On kmalloc failure the existing grid is left in place and the atlas blit
- * clips to the old @c cell_w/cell_h instead.
- *
- * @param meta  Validated descriptor.
+ * The content is lost. Without memory the old grid stays, and the glyphs are
+ * cut to its cells.
  */
 static void reflow_grid_for_atlas(const fb_console_atlas_t *meta)
 {
-  int new_cell_w = (int)meta->cell_w;
-  int new_cell_h = (int)meta->cell_h;
-  int new_marg_x = FB_CONSOLE_MARGIN;
-  int new_marg_y = FB_CONSOLE_MARGIN;
-  if(new_cell_w == fb_ctx.cell_w && new_cell_h == fb_ctx.cell_h &&
-     new_marg_x == fb_ctx.margin_x && new_marg_y == fb_ctx.margin_y)
+  int cell_w = (int)meta->cell_w;
+  int cell_h = (int)meta->cell_h;
+  if(cell_w == fb_ctx.cell_w && cell_h == fb_ctx.cell_h &&
+     fb_ctx.margin == FB_CONSOLE_MARGIN)
     return;
 
-  int new_cols, new_rows;
-  compute_grid_dims(new_cell_w, new_cell_h, &new_cols, &new_rows);
-  if(!swap_grid_for_dims(new_cols, new_rows))
+  int cols, rows;
+  compute_grid_dims(cell_w, cell_h, &cols, &rows);
+  if(!grid_resize(cols, rows))
     return;
-
-  fb_ctx.cols     = new_cols;
-  fb_ctx.rows     = new_rows;
-  fb_ctx.cell_w   = new_cell_w;
-  fb_ctx.cell_h   = new_cell_h;
-  fb_ctx.margin_x = new_marg_x;
-  fb_ctx.margin_y = new_marg_y;
-  fb_ctx.cx = fb_ctx.cy = 0;
-  fb_ctx.saved_cx = fb_ctx.saved_cy = 0;
-  fb_ctx.scroll_top                 = 0;
-  fb_ctx.scroll_bot                 = new_rows - 1;
-  scrollback_alloc_for(new_cols);
-  clear_framebuffer();
-}
-
-/**
- * @brief Repaint the whole grid and wake every TUI when the geometry changed.
- *
- * @c SIGWINCH is sent only when the grid dimensions actually changed.
- *
- * @param old_cols  Column count captured before @ref reflow_grid_for_atlas.
- * @param old_rows  Row count captured before @ref reflow_grid_for_atlas.
- */
-static void repaint_and_notify_winsize(int old_cols, int old_rows)
-{
-  scrollback_drop_pending();
-  for(int r = 0; r < fb_ctx.rows; r++)
-    for(int c = 0; c < fb_ctx.cols; c++)
-      blit_cell(c, r);
-  caret_clear_drawn();
-  caret_paint();
-  if(fb_ctx.cols != old_cols || fb_ctx.rows != old_rows)
-    proc_signal_broadcast(SIGWINCH);
+  fb_ctx.cell_w = cell_w;
+  fb_ctx.cell_h = cell_h;
+  fb_ctx.margin = FB_CONSOLE_MARGIN;
 }
 
 int fb_console_set_atlas(const fb_console_atlas_t *meta)
@@ -204,16 +101,18 @@ int fb_console_set_atlas(const fb_console_atlas_t *meta)
   if(!validate_atlas_meta(meta, &cp_bytes))
     return -1;
 
+  int old_cols   = fb_ctx.cols;
+  int old_rows   = fb_ctx.rows;
   fb_ctx.writing = true;
-  if(install_atlas_payload(meta, cp_bytes) < 0) {
-    fb_ctx.writing = false;
-    return -1;
+  int ret        = install_atlas_payload(meta, cp_bytes);
+  if(ret == 0) {
+    reflow_grid_for_atlas(meta);
+    if(!fb_ctx.yielded)
+      fb_console_reclaim();
   }
-
-  int old_cols = fb_ctx.cols;
-  int old_rows = fb_ctx.rows;
-  reflow_grid_for_atlas(meta);
-  repaint_and_notify_winsize(old_cols, old_rows);
   fb_ctx.writing = false;
-  return 0;
+
+  if(fb_ctx.cols != old_cols || fb_ctx.rows != old_rows)
+    proc_signal_broadcast(SIGWINCH);
+  return ret;
 }

@@ -176,7 +176,7 @@ static i64
     kstrncpy(name, entry.name, VFS_NAME_MAX);
     if(st) {
       st->type = (entry.file_type == EXT2_FT_DIR) ? VFS_DIRECTORY : VFS_FILE;
-      st->size = entry.size;
+      st->size = 0; /* would cost a read of its inode */
       st->ino  = entry.inode;
     }
   }

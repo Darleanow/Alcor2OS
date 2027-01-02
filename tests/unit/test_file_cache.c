@@ -41,6 +41,11 @@ void pmm_free(void *page)
 {
   free(page);
 }
+static void *mapped_page; /* by a process */
+bool         pmm_is_shared(const void *page)
+{
+  return page == mapped_page;
+}
 u64 vmm_get_hhdm(void)
 {
   return 0;

@@ -42,10 +42,6 @@ static init_file_t *files = NULL;
  *
  * Paths from the VFS are always absolute (start with @c /). Returns the
  * empty string for the root, which the open/stat paths treat specially.
- *
- * @param path  VFS-relative path, may be @c NULL.
- * @return Pointer past the leading slash, the original pointer when no
- *         slash is present, or @c NULL when @p path is @c NULL.
  */
 static const char *strip_slash(const char *path)
 {
@@ -56,12 +52,7 @@ static const char *strip_slash(const char *path)
   return path;
 }
 
-/**
- * @brief Linear lookup in the registered-file list.
- *
- * @param name  Filename to match (case-sensitive, no slashes).
- * @return Matching node or @c NULL if no entry has that name.
- */
+/** @brief Linear lookup in the registered-file list. */
 static init_file_t *lookup(const char *name)
 {
   for(init_file_t *f = files; f; f = f->next) {
@@ -76,12 +67,6 @@ static init_file_t *lookup(const char *name)
  *
  * Initfs is read-only; any write-side flag fails the open. The namespace is
  * flat (no nested paths).
- *
- * @param fs_data  Ignored - initfs holds a single global table.
- * @param path     Mount-relative path; "/" returns the root sentinel.
- * @param flags    POSIX open flags; only read-side combinations are allowed.
- * @return Root sentinel for "/", a node pointer for a registered file, or
- *         @c NULL on error / write-side flags / missing file.
  */
 static fs_handle_t init_open(void *fs_data, const char *path, u32 flags)
 {
@@ -110,15 +95,7 @@ static void init_close(fs_handle_t fh)
   (void)fh;
 }
 
-/**
- * @brief Copy bytes from a registered file into a caller buffer.
- *
- * @param fh      Open file handle (root sentinel returns @c -EISDIR).
- * @param buf     Destination buffer.
- * @param count   Maximum bytes to copy.
- * @param offset  Byte offset within the file.
- * @return Bytes copied (0 at EOF), or negative @c -errno on error.
- */
+/** @brief Copy bytes from a registered file into a caller buffer. */
 static i64 init_read(fs_handle_t fh, void *buf, u64 count, u64 offset)
 {
   if(fh == INITFS_ROOT_HANDLE)
@@ -133,15 +110,7 @@ static i64 init_read(fs_handle_t fh, void *buf, u64 count, u64 offset)
   return (i64)count;
 }
 
-/**
- * @brief Always fails with @c -EROFS; initfs is read-only.
- *
- * @param fh      Ignored.
- * @param buf     Ignored.
- * @param count   Ignored.
- * @param offset  Ignored.
- * @return Always @c -EROFS.
- */
+/** @brief Always fails with @c -EROFS; initfs is read-only. */
 static i64 init_write(fs_handle_t fh, const void *buf, u64 count, u64 offset)
 {
   (void)fh;
@@ -154,9 +123,6 @@ static i64 init_write(fs_handle_t fh, const void *buf, u64 count, u64 offset)
 /**
  * @brief Populate a stat buffer from a file node, or fill the directory
  * stub when no node is given.
- *
- * @param st  Destination stat buffer.
- * @param f   File node, or @c NULL to describe the root directory.
  */
 static void fill_stat(vfs_stat_t *st, const init_file_t *f)
 {
@@ -174,14 +140,7 @@ static void fill_stat(vfs_stat_t *st, const init_file_t *f)
   st->modified = 0;
 }
 
-/**
- * @brief Stat a path. The empty/root path resolves to the directory stub.
- *
- * @param fs_data  Ignored.
- * @param path     Mount-relative path.
- * @param st       Destination stat buffer.
- * @return 0 on success, @c -ENOENT if the path does not exist.
- */
+/** @brief Stat a path. The empty/root path resolves to the directory stub. */
 static i64 init_stat(const void *fs_data, const char *path, vfs_stat_t *st)
 {
   (void)fs_data;
@@ -197,13 +156,7 @@ static i64 init_stat(const void *fs_data, const char *path, vfs_stat_t *st)
   return 0;
 }
 
-/**
- * @brief Stat an open handle (root sentinel or file node).
- *
- * @param fh  Handle returned by ::init_open.
- * @param st  Destination stat buffer.
- * @return Always 0.
- */
+/** @brief Stat an open handle (root sentinel or file node). */
 static i64 init_fstat(fs_handle_t fh, vfs_stat_t *st)
 {
   if(fh == INITFS_ROOT_HANDLE) {
@@ -214,16 +167,7 @@ static i64 init_fstat(fs_handle_t fh, vfs_stat_t *st)
   return 0;
 }
 
-/**
- * @brief Yield the @p index'th entry in the root directory.
- *
- * @param fh     Must be the root sentinel; non-root handles get @c -ENOTDIR.
- * @param index  Zero-based entry index.
- * @param name   Caller buffer of at least ::VFS_NAME_MAX + 1 bytes.
- * @param st     Optional stat buffer for the entry; may be @c NULL.
- * @return 1 when an entry is yielded, 0 at end-of-directory, negative @c
- *         -errno otherwise.
- */
+/** @brief Yield the @p index'th entry in the root directory. */
 static i64 init_readdir(fs_handle_t fh, u64 index, char *name, vfs_stat_t *st)
 {
   if(fh != INITFS_ROOT_HANDLE)
@@ -252,13 +196,7 @@ static const fs_ops_t init_ops = {
     .readdir = init_readdir,
 };
 
-/**
- * @brief Mount callback. Single global table; non-NULL signals success.
- *
- * @param source  Ignored.
- * @param flags   Ignored.
- * @return Sentinel non-NULL pointer.
- */
+/** @brief Mount callback. Single global table; non-NULL signals success. */
 static void *init_mount_cb(const char *source, u32 flags)
 {
   (void)source;

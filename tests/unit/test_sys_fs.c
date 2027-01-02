@@ -220,6 +220,17 @@ const char *vfs_getcwd(void)
 }
 
 /* pipe stubs */
+static int g_flushes;
+i64        block_cache_flush(void)
+{
+  g_flushes++;
+  return 0;
+}
+bool vfs_fd_is_valid(i64 fd)
+{
+  return fd == 3;
+}
+
 static void *g_pipe_obj = (void *)0xCAFE;
 void        *pipe_alloc_obj(void)
 {
@@ -736,6 +747,16 @@ static void creat_returns_fd(void **state)
 }
 
 /* sys_pipe */
+static void sync_writes_the_blocks(void **state)
+{
+  (void)state;
+  g_flushes = 0;
+  assert_int_equal(sys_sync(0, 0, 0, 0, 0, 0), 0);
+  assert_int_equal(sys_fsync(3, 0, 0, 0, 0, 0), 0);
+  assert_int_equal(sys_fsync(9, 0, 0, 0, 0, 0), -EBADF);
+  assert_int_equal(g_flushes, 2);
+}
+
 static void pipe_efault_on_null(void **state)
 {
   (void)state;
@@ -1277,6 +1298,7 @@ int main(void)
       cmocka_unit_test_setup(access_success, setup),
       cmocka_unit_test_setup(creat_efault_on_bad_path, setup),
       cmocka_unit_test_setup(creat_returns_fd, setup),
+      cmocka_unit_test_setup(sync_writes_the_blocks, setup),
       cmocka_unit_test_setup(pipe_efault_on_null, setup),
       cmocka_unit_test_setup(pipe_efault_on_bad_range, setup),
       cmocka_unit_test_setup(pipe_no_proc_returns_einval, setup),

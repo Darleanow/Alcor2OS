@@ -137,9 +137,6 @@ ata_drive_t *ata_get_drive(u8 idx);
 
 /**
  * @brief Read sectors from drive.
- * @param drive Drive index.
- * @param lba   Starting logical block address.
- * @param count Number of sectors to read.
  * @param buf   Output buffer (must hold count * 512 bytes).
  * @return 0 on success, negative errno on error.
  */
@@ -147,9 +144,6 @@ i64 ata_read(u8 drive, u64 lba, u32 count, void *buf);
 
 /**
  * @brief Write sectors to drive.
- * @param drive Drive index.
- * @param lba   Starting logical block address.
- * @param count Number of sectors to write.
  * @param buf   Input buffer (count * 512 bytes).
  * @return 0 on success, negative errno on error.
  */

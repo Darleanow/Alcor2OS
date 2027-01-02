@@ -8,6 +8,7 @@
  */
 
 #include <alcor2/errno.h>
+#include <alcor2/fs/block_cache.h>
 #include <alcor2/fs/pipe.h>
 #include <alcor2/fs/vfs.h>
 #include <alcor2/kstdlib.h>
@@ -126,7 +127,8 @@ kern_err_t sys_stat(u64 path, u64 statbuf, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_string_ok(path) || !user_range_ok(statbuf, sizeof(struct stat_buf)))
+  if(!user_string_ok(path) ||
+     !user_range_writable(statbuf, sizeof(struct stat_buf)))
     return -EFAULT;
 
   if(path_is_proc_self_exe((const char *)path)) {
@@ -156,7 +158,7 @@ kern_err_t sys_fstat(u64 fd, u64 statbuf, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_range_ok(statbuf, sizeof(struct stat_buf)))
+  if(!user_range_writable(statbuf, sizeof(struct stat_buf)))
     return -EFAULT;
 
   struct stat_buf *st = (struct stat_buf *)statbuf;
@@ -262,7 +264,7 @@ kern_err_t sys_newfstatat(
   }
 
   if(!user_string_ok(pathname) ||
-     !user_range_ok(statbuf, sizeof(struct stat_buf)))
+     !user_range_writable(statbuf, sizeof(struct stat_buf)))
     return -EFAULT;
 
   const char *p = (const char *)pathname;
@@ -370,7 +372,7 @@ kern_err_t sys_getdents(u64 fd, u64 dirp, u64 count, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_range_ok(dirp, count))
+  if(!user_range_writable(dirp, count))
     return -EFAULT;
   if(count < 32)
     return -EINVAL;
@@ -397,7 +399,7 @@ kern_err_t sys_getcwd(u64 buf, u64 size, u64 a3, u64 a4, u64 a5, u64 a6)
     return -EFAULT;
   if(size == 0)
     return -EINVAL;
-  if(!user_range_ok(buf, size))
+  if(!user_range_writable(buf, size))
     return -EFAULT;
 
   const char *cwd = vfs_getcwd();
@@ -492,6 +494,24 @@ kern_err_t sys_rename(u64 oldpath, u64 newpath, u64 a3, u64 a4, u64 a5, u64 a6)
   return (result < 0) ? result : 0;
 }
 
+/** @brief Write the delayed disk blocks now. */
+kern_err_t sys_sync(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+{
+  (void)a1;
+  (void)a2;
+  (void)a3;
+  (void)a4;
+  (void)a5;
+  (void)a6;
+  return block_cache_flush();
+}
+
+/* The blocks are not tracked by file: this is sync() with a check. */
+kern_err_t sys_fsync(u64 fd, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+{
+  return vfs_fd_is_valid((i64)fd) ? sys_sync(0, a2, a3, a4, a5, a6) : -EBADF;
+}
+
 /** @brief Truncate the file open as @p fd to exactly @p length bytes. */
 kern_err_t sys_ftruncate(u64 fd, u64 length, u64 a3, u64 a4, u64 a5, u64 a6)
 {
@@ -519,7 +539,7 @@ kern_err_t sys_pread64(u64 fd, u64 buf, u64 count, u64 offset, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_range_ok(buf, count))
+  if(!user_range_writable(buf, count))
     return -EFAULT;
   i64 saved = vfs_seek((i64)fd, 0, SEEK_CUR);
   if(saved < 0)
@@ -590,7 +610,7 @@ kern_err_t sys_readlink(u64 path, u64 buf, u64 bufsiz, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_string_ok(path) || !user_range_ok(buf, bufsiz))
+  if(!user_string_ok(path) || !user_range_writable(buf, bufsiz))
     return -EFAULT;
   if(bufsiz == 0)
     return -EINVAL;
@@ -628,7 +648,7 @@ kern_err_t sys_pipe(u64 pipefd, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
 
   if(!pipefd)
     return -EFAULT;
-  if(!user_range_ok(pipefd, sizeof(int) * 2))
+  if(!user_range_writable(pipefd, sizeof(int) * 2))
     return -EFAULT;
   if(!proc_current())
     return -EINVAL;

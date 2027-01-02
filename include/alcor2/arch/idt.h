@@ -85,8 +85,6 @@ void idt_init(void);
 /**
  * @brief Set an IDT entry.
  * @param vector Interrupt vector number (0-255).
- * @param handler Address of the handler function.
- * @param flags Gate type and DPL.
  */
 void idt_set_gate(u8 vector, void *handler, u8 flags);
 

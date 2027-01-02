@@ -2,185 +2,88 @@
  * @file src/kernel/drivers/fb_console/api.c
  * @brief Runtime framebuffer text console with UTF-8 and ANSI/CSI support.
  *
- * Maintains an in-RAM cell grid, blits glyphs via the compiled-in Latin-1
- * bitmap or a userspace-supplied Fira atlas, and renders scrollback history.
+ * A write changes the cells (ansi.c, csi.c, grid.c), then they are drawn
+ * (render.c, cell.c) with the built-in Latin-1 font or the atlas that the shell
+ * gives.
  * Takes over the framebuffer from the early boot logger once kmalloc is up.
  */
 
+#include <alcor2/arch/pit.h>
 #include <alcor2/drivers/fb_console.h>
-#include <alcor2/drivers/mouse.h>
-#include <alcor2/kstdlib.h>
-#include <alcor2/mm/heap.h>
 #include <alcor2/types.h>
-#include <drivers/console/font.h>
 #include <kernel/drivers/fb_console/internal.h>
 
 fb_console_ctx_t fb_ctx;
 
-/**
- * @brief Populate @c fb_ctx with the geometry from Limine + the boot-time
- * defaults (Latin-1 cell size, zero margin, Catppuccin palette).
- *
- * @param fb      MMIO base of the framebuffer.
- * @param width   Framebuffer width in pixels.
- * @param height  Framebuffer height in pixels.
- * @param pitch   Bytes per scanline.
- * @param bpp     Bits per pixel.
- */
-static void
-    fb_console_init_ctx(void *fb, u64 width, u64 height, u64 pitch, u16 bpp)
-{
-  fb_ctx.base       = fb;
-  fb_ctx.width      = width;
-  fb_ctx.height     = height;
-  fb_ctx.pitch      = pitch;
-  fb_ctx.bytes_pp   = bytes_pp_from_bpp(bpp);
-  fb_ctx.cell_w     = FONT_W;
-  fb_ctx.cell_h     = FONT_H;
-  fb_ctx.margin_x   = 0;
-  fb_ctx.margin_y   = 0;
-  fb_ctx.cols       = (int)(width / (u64)fb_ctx.cell_w);
-  fb_ctx.rows       = (int)(height / (u64)fb_ctx.cell_h);
-  fb_ctx.default_fg = CATPPUCCIN_MOCHA_TEXT;
-  fb_ctx.default_bg = CATPPUCCIN_MOCHA_BASE;
-  fb_ctx.cur_fg     = fb_ctx.default_fg;
-  fb_ctx.cur_bg     = fb_ctx.default_bg;
-  fb_ctx.cx = fb_ctx.cy = 0;
-  fb_ctx.scroll_top     = 0;
-  fb_ctx.scroll_bot     = fb_ctx.rows - 1;
-  fb_ctx.utf8_rem       = 0;
-  fb_ctx.blink_ticks    = FB_BLINK_PERIOD_TICKS;
-  fb_ctx.blink_on       = 1;
-  fb_ctx.cell_blink_on  = 1;
-  fb_ctx.cur_attr       = 0;
-  fb_ctx.cursor_visible = 1;
-  fb_ctx.yielded        = false;
-}
+/* The timer draws, once the program stops writing: an update made of several
+ * writes must not show its steps, like a cursor at the start of the line. A
+ * program that never stops is drawn at 60 Hz. */
+#define QUIET_NS        2000000ull
+#define RENDER_LATE_NS  16000000ull
 
-/**
- * @brief Allocate the cell grid and prime every cell with the default empty
- * state.
- *
- * @return @c true on success, @c false on kmalloc failure.
- */
-static bool fb_console_alloc_grid(void)
-{
-  size_t total = (size_t)fb_ctx.rows * (size_t)fb_ctx.cols;
-  fb_ctx.cells = kmalloc(total * sizeof(fb_cell_t));
-  if(!fb_ctx.cells)
-    return false;
-  for(size_t i = 0; i < total; i++) {
-    fb_ctx.cells[i].cp    = ' ';
-    fb_ctx.cells[i].fg    = fb_ctx.default_fg;
-    fb_ctx.cells[i].bg    = fb_ctx.default_bg;
-    fb_ctx.cells[i].attr  = 0;
-    fb_ctx.cells[i].dirty = 0;
-  }
-  return true;
-}
+#define BLINK_PERIOD_NS 500000000ull
 
 bool fb_console_init(void *fb, u64 width, u64 height, u64 pitch, u16 bpp)
 {
-  fb_console_init_ctx(fb, width, height, pitch, bpp);
-  if(!fb_console_alloc_grid())
-    return false;
-  scrollback_alloc_for(fb_ctx.cols);
-  return true;
-}
-
-void fb_console_write_begin(void)
-{
-  static bool started;
-  if(fb_ctx.yielded || !fb_ctx.cells)
-    return;
-  if(!started) /* the boot messages are still on the screen */
-    clear_framebuffer();
-  started        = true;
-  fb_ctx.writing = true;
-  scrollback_exit();
-  fb_ctx.batch_r0 = fb_ctx.rows;
-  fb_ctx.batch_r1 = -1;
-  caret_invalidate();
-}
-
-void fb_console_write_raw(const void *buf, size_t len)
-{
-  if(fb_ctx.yielded || !fb_ctx.cells)
-    return;
-  const u8 *p = buf;
-  for(size_t i = 0; i < len; i++)
-    feed_byte(p[i]);
-}
-
-void fb_console_write_end(void)
-{
-  if(fb_ctx.yielded || !fb_ctx.cells)
-    return;
-  flush_pending_scroll();
-  flush_batch();
-  fb_ctx.blink_ticks = FB_BLINK_PERIOD_TICKS;
-  fb_ctx.blink_on    = 1;
-  caret_paint();
-  fb_ctx.writing = false;
+  fb_ctx.base           = fb;
+  fb_ctx.width          = width;
+  fb_ctx.height         = height;
+  fb_ctx.pitch          = pitch;
+  fb_ctx.bytes_pp       = bytes_pp_from_bpp(bpp);
+  fb_ctx.cell_w         = FONT_W;
+  fb_ctx.cell_h         = FONT_H;
+  fb_ctx.default_fg     = CATPPUCCIN_MOCHA_TEXT;
+  fb_ctx.default_bg     = CATPPUCCIN_MOCHA_BASE;
+  fb_ctx.cur_fg         = fb_ctx.default_fg;
+  fb_ctx.cur_bg         = fb_ctx.default_bg;
+  fb_ctx.blink_on       = true;
+  fb_ctx.cursor_visible = true;
+  return grid_resize((int)(width / FONT_W), (int)(height / FONT_H));
 }
 
 void fb_console_write(const void *buf, size_t len)
 {
-  fb_console_write_begin();
-  fb_console_write_raw(buf, len);
-  fb_console_write_end();
-}
+  if(fb_ctx.yielded || !fb_ctx.cells)
+    return;
+  fb_ctx.writing = true;
+  if(!fb_ctx.started) /* the boot messages are still on the screen */
+    forget_screen();
+  fb_ctx.started = true;
 
-/**
- * @brief Mark every blinking cell dirty and update the dirty-row range.
- *
- * Called once per blink half-period so SGR-blink cells get repainted with the
- * new phase.
- */
-static void mark_blink_cells_dirty(void)
-{
-  fb_ctx.batch_r0 = fb_ctx.rows;
-  fb_ctx.batch_r1 = -1;
-  for(int r = 0; r < fb_ctx.rows; r++)
-    for(int c = 0; c < fb_ctx.cols; c++) {
-      fb_cell_t *cell = cell_at(c, r);
-      if(!(cell->attr & FB_ATTR_BLINK))
-        continue;
-      cell->dirty = 1;
-      batch_add_rows(r, r);
-    }
-}
+  const u8 *bytes = buf;
+  for(size_t i = 0; i < len; i++)
+    feed_byte(bytes[i]);
 
-/**
- * @brief Flip the blink phase and repaint every cell that depends on it.
- *
- * Repaint is batched (one VRAM pass for every blinking cell) and the mouse
- * cursor is dropped beforehand because the same scanlines are about to be
- * overwritten - the next @ref mouse_cursor_render redraws cleanly.
- */
-static void blink_tick(void)
-{
-  fb_ctx.blink_on      = !fb_ctx.blink_on;
-  fb_ctx.cell_blink_on = fb_ctx.blink_on;
-  fb_ctx.blink_ticks   = FB_BLINK_PERIOD_TICKS;
-  mark_blink_cells_dirty();
-  if(fb_ctx.batch_r0 <= fb_ctx.batch_r1) {
-    flush_batch();
-    mouse_cursor_drop();
-  }
-  caret_refresh();
+  u64 now           = pit_get_ns();
+  fb_ctx.view       = 0;
+  fb_ctx.blink_on   = true;
+  fb_ctx.next_blink = now + BLINK_PERIOD_NS;
+  fb_ctx.last_write = now;
+  if(!fb_ctx.render_pending)
+    fb_ctx.first_write = now;
+  fb_ctx.render_pending = true;
+  fb_ctx.writing        = false;
 }
 
 void fb_console_tick(void)
 {
-  if(fb_ctx.yielded || fb_ctx.writing || !fb_ctx.cells)
+  if(fb_ctx.yielded || fb_ctx.writing || !fb_ctx.started)
     return;
-  scrollback_apply_request();
-  if(fb_ctx.blink_ticks == 0)
-    blink_tick();
-  else
-    fb_ctx.blink_ticks--;
-  mouse_cursor_render();
+  u64 now = pit_get_ns();
+  if(now >= fb_ctx.next_blink) {
+    fb_ctx.blink_on       = !fb_ctx.blink_on;
+    fb_ctx.next_blink     = now + BLINK_PERIOD_NS;
+    fb_ctx.render_pending = true;
+  }
+  if(apply_scroll_request() || arrow_moved())
+    fb_ctx.render_pending = true;
+
+  bool quiet = now - fb_ctx.last_write >= QUIET_NS;
+  bool late  = now - fb_ctx.first_write >= RENDER_LATE_NS;
+  if(fb_ctx.render_pending && (quiet || late)) {
+    render();
+    fb_ctx.render_pending = false;
+  }
 }
 
 void fb_console_get_size(int *cols, int *rows)
@@ -214,21 +117,16 @@ bool fb_console_app_cursor_keys(void)
 void fb_console_yield(void)
 {
   fb_ctx.yielded = true;
-  mouse_cursor_drop();
 }
 
 /* Fills the margins too: the program may have painted over them. */
 void fb_console_reclaim(void)
 {
+  if(fb_ctx.cells) {
+    fb_ctx.started = true;
+    forget_screen();
+    render();
+    fb_ctx.render_pending = false;
+  }
   fb_ctx.yielded = false;
-  mouse_cursor_drop();
-  if(!fb_ctx.cells)
-    return;
-  clear_framebuffer();
-  scrollback_drop_pending();
-  for(int r = 0; r < fb_ctx.rows; r++)
-    for(int c = 0; c < fb_ctx.cols; c++)
-      blit_cell(c, r);
-  caret_clear_drawn();
-  caret_paint();
 }

@@ -22,6 +22,7 @@ typedef struct
   i64   (*read)(void *ctx, u64 lba, u32 count, void *buf);
   i64   (*write)(void *ctx, u64 lba, u32 count, const void *buf);
   void *ctx;
+  u64   sectors; /**< Size of the device, in sectors of 512 bytes. */
 } blockdev_t;
 
 #endif /* ALCOR2_FS_BLOCKDEV_H */

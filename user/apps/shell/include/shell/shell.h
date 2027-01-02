@@ -22,7 +22,6 @@ void sh_clear(void);
 /**
  * @brief Check whether @p name is a shell builtin command.
  *
- * @param name  Command name to look up.
  * @return true if @p name matches a registered builtin, false otherwise.
  */
 bool sh_is_builtin(const char *name);
@@ -65,7 +64,6 @@ typedef struct
 /**
  * @brief Compute completions for @p prefix.
  *
- * @param prefix     The partial word to complete.
  * @param is_command true if completing a command name (first word), false for
  *                   path completion.
  * @param out        Filled with matching entries and the longest common prefix.
@@ -91,7 +89,6 @@ int sh_hist_count(void);
 /**
  * @brief Look up history entry at @p idx (0 = oldest).
  *
- * @param idx  Zero-based index.
  * @return Pointer to internal storage (valid until next ::sh_hist_push), or
  *         @c NULL if @p idx is out of range.
  */

@@ -27,18 +27,12 @@ typedef struct
 
 /**
  * @brief Initialize the console with the given framebuffer.
- * @param fb Pointer to the linear framebuffer.
- * @param width Width in pixels.
- * @param height Height in pixels.
  * @param pitch_bytes Bytes per scanline (Limine @c pitch field).
  * @param bpp Bits per pixel (typically 24 or 32).
  */
 void console_init(void *fb, u64 width, u64 height, u64 pitch_bytes, u16 bpp);
 
-/**
- * @brief Set the console color theme.
- * @param theme Color theme to use.
- */
+/** @brief Set the console color theme. */
 void console_set_theme(console_theme_t theme);
 
 /**
@@ -46,23 +40,13 @@ void console_set_theme(console_theme_t theme);
  */
 void console_clear(void);
 
-/**
- * @brief Write a single character to the console.
- * @param c Character to display.
- */
+/** @brief Write a single character to the console. */
 void console_putchar(char c);
 
-/**
- * @brief Write a null-terminated string to the console.
- * @param s String to display.
- */
+/** @brief Write a null-terminated string to the console. */
 void console_print(const char *s);
 
-/**
- * @brief Formatted console output (printf-style).
- * @param fmt Format string.
- * @param ... Variable arguments.
- */
+/** @brief Formatted console output (printf-style). */
 void console_printf(const char *fmt, ...);
 
 #endif

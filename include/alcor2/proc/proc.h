@@ -189,14 +189,20 @@ void proc_tick(void);
  */
 void proc_check_resched(void);
 
-/**
- * @brief Exit the current process with the given exit code.
- * @param code Exit code.
- */
+/** @brief Exit the current process with the given exit code. */
 void proc_exit(i64 code) __attribute__((noreturn));
 void proc_exit_group(i64 code) __attribute__((noreturn));
 
-/** @brief Resolve a fault in a demand-paged ELF segment or user stack. */
+/** @name Page fault error code
+ * @{ */
+#define PF_ERROR_PRESENT  (1u << 0)
+#define PF_ERROR_WRITE    (1u << 1)
+#define PF_ERROR_RESERVED (1u << 3)
+/** @} */
+
+/** @brief Give the page that a user address lacks: executable, stack, lazy
+ * mapping, or copy of a page shared by fork().
+ * @return false if the access is an error. */
 bool proc_handle_page_fault(u64 address, u64 error_code);
 
 /**
@@ -211,7 +217,6 @@ i64 proc_waitpid(i64 pid, i32 *status, i32 options);
 
 /**
  * @brief Fork the current process.
- * @param syscall_frame Saved syscall frame.
  * @return Child PID in parent, 0 in child, negative on error.
  */
 i64 proc_fork(const void *syscall_frame);
@@ -256,10 +261,7 @@ i64 proc_exec_replace_image(
 /** After XCR0 setup: snapshot a clean FPU/SSE state (see cpu_enable_sse). */
 void proc_capture_default_fpu(bool avx);
 
-/**
- * @brief Switch to a process (called by scheduler or exec).
- * @param next Process to switch to.
- */
+/** @brief Switch to a process (called by scheduler or exec). */
 void proc_switch(proc_t *next);
 
 /**
@@ -277,23 +279,17 @@ void proc_schedule(void);
  */
 bool proc_interrupt(u8 byte);
 
-/** @brief End the current process if a pending signal kills it. Called before a
- * return to user code from the timer interrupt. */
-void proc_check_killed(void);
+/** @brief Before an interrupt returns to user code: run another process if one
+ * was woken or if the time is over, and obey a signal that kills. */
+void proc_irq_return(void);
 
 /**
  * @brief Get process by PID.
- * @param pid Process ID.
  * @return Pointer to process or NULL.
  */
 proc_t *proc_get(u64 pid);
 
-/**
- * @brief Start the first user process (from kernel main).
- * @param elf_data Pointer to ELF data.
- * @param elf_size Size of ELF data.
- * @param name Process name.
- */
+/** @brief Start the first user process (from kernel main). */
 void proc_start_first(
     const void *elf_data, u64 elf_size, const char *name, const char *exe_path
 );

@@ -38,9 +38,10 @@ void sys_futex_cancel_waiter(u64 tid)
 {
   (void)tid;
 }
-bool vmm_user_word_writable(u64 addr)
+bool user_range_writable(u64 addr, u64 size)
 {
-  return addr && !(addr & 3);
+  (void)size;
+  return addr != 0;
 }
 bool vmm_is_user_ptr(const void *ptr)
 {
@@ -76,10 +77,28 @@ u64 vmm_get_hhdm(void)
 {
   return 0;
 }
-bool vmm_map_in(u64 cr3, u64 virt, u64 phys, u64 flags)
+static bool g_vmm_resolves; /* lazy page or copy on write */
+bool        vmm_handle_fault(u64 virt, bool write)
+{
+  (void)virt;
+  return g_vmm_resolves && write;
+}
+static u64 g_present;
+u64        vmm_get_phys(u64 virt)
+{
+  return virt == g_present ? 0x5000 : 0;
+}
+static int g_shares;
+void       pmm_share(void *page)
+{
+  (void)page;
+  g_shares++;
+}
+static u64 g_mapped_flags;
+bool       vmm_map_in(u64 cr3, u64 virt, u64 phys, u64 flags)
 {
   (void)cr3;
-  (void)flags;
+  g_mapped_flags = flags;
   g_mapped_virt = virt;
   g_mapped_page = (u8 *)phys;
   return true;
@@ -369,6 +388,22 @@ static void test_preemption_stress(void **state)
   assert_ptr_equal(current_proc, &proc_table[0]);
 }
 
+static void thread_body(void) {}
+
+static void test_kernel_thread_starts_in_its_body(void **state)
+{
+  (void)state;
+  assert_true(proc_kernel_thread("worker", thread_body));
+  const proc_t *p = NULL;
+  for(int i = 0; i < PROC_MAX; i++)
+    if(strcmp(proc_table[i].name, "worker") == 0)
+      p = &proc_table[i];
+  assert_non_null(p);
+  assert_int_equal(p->state, PROC_STATE_READY);
+  assert_int_equal(p->saved_rsp % 16, 0);
+  assert_ptr_equal(((u64 *)p->saved_rsp)[6], thread_body);
+}
+
 static void test_wakeup_only_its_channel(void **state)
 {
   (void)state;
@@ -505,6 +540,7 @@ static void test_proc_page_fault_loads_segment_page(void **state)
         .memsz       = PAGE_SIZE,
         .filesz      = 3,
         .file_offset = 5,
+        .flags       = PF_R | PF_W,
   };
 
   proc_t process      = {0};
@@ -524,10 +560,39 @@ static void test_proc_page_fault_loads_segment_page(void **state)
   assert_int_equal(g_mapped_page[5], 'c');
   assert_int_equal(g_mapped_page[6], 0);
   assert_int_equal(g_mapped_page[PAGE_SIZE - 1], 0);
+  assert_int_equal(g_mapped_flags, VMM_USER | VMM_WRITE);
   assert_false(proc_handle_page_fault(0x400010, 1));
   assert_false(proc_handle_page_fault(0x500000, 4));
-
   free(g_mapped_page);
+
+  /* A thread loaded the page while this one was reading it */
+  g_mapped_page = NULL;
+  g_present     = 0x400000;
+  assert_true(proc_handle_page_fault(0x400010, 4));
+  assert_null(g_mapped_page);
+  g_present = 0;
+
+  /* A whole page of the file is not copied */
+  image.segments[0] = (elf_load_segment_t) {
+      .vaddr  = 0x400000,
+      .memsz  = PAGE_SIZE,
+      .filesz = PAGE_SIZE,
+      .flags  = PF_R | PF_X,
+  };
+  assert_true(proc_handle_page_fault(0x400010, 4));
+  assert_ptr_equal(g_mapped_page, cached_page);
+  assert_int_equal(g_mapped_flags, VMM_USER);
+  image.segments[0].flags |= PF_W;
+  assert_true(proc_handle_page_fault(0x400010, 4));
+  assert_int_equal(g_mapped_flags, VMM_USER | VMM_COW);
+  assert_int_equal(g_shares, 2);
+
+  /* A write to a shared page */
+  g_vmm_resolves = true;
+  assert_true(proc_handle_page_fault(0x400010, 7));
+  assert_false(proc_handle_page_fault(0x400010, 5));
+  g_vmm_resolves = false;
+
   g_mapped_page = NULL;
   current_proc  = NULL;
 }
@@ -1285,6 +1350,7 @@ int main(void)
   const struct CMUnitTest tests[] = {
       cmocka_unit_test_setup_teardown(test_pid_exhaustion, setup, teardown),
       cmocka_unit_test_setup_teardown(test_preemption_stress, setup, teardown),
+      cmocka_unit_test_setup_teardown(test_kernel_thread_starts_in_its_body, setup, teardown),
       cmocka_unit_test_setup_teardown(test_wakeup_only_its_channel, setup, teardown),
       cmocka_unit_test_setup_teardown(test_tick_ends_timed_waits, setup, teardown),
       cmocka_unit_test_setup_teardown(test_interrupt_keys, setup, teardown),

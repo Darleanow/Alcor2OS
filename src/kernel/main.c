@@ -19,6 +19,7 @@
 #include <alcor2/drivers/fb_user.h>
 #include <alcor2/drivers/keyboard.h>
 #include <alcor2/drivers/mouse.h>
+#include <alcor2/fs/block_cache.h>
 #include <alcor2/fs/blockdev.h>
 #include <alcor2/fs/ext2.h>
 #include <alcor2/fs/file_cache.h>
@@ -88,8 +89,6 @@ static void print_banner(void)
  * @brief Initialize early boot subsystems.
  *
  * Sets up console, memory managers, and heap.
- *
- * @param fb Limine framebuffer for console output.
  */
 static void init_early(
     struct limine_framebuffer *fb, struct limine_memmap_response *memmap,
@@ -137,13 +136,7 @@ static void init_early(
  * ::launch_init when starting PID 1. */
 static struct limine_file *g_shell_module = NULL;
 
-/**
- * @brief Return @c true when @p path starts with @p prefix.
- *
- * @param path    NUL-terminated path to test.
- * @param prefix  NUL-terminated prefix.
- * @return @c true if every byte of @p prefix matches the head of @p path.
- */
+/** @brief Return @c true when @p path starts with @p prefix. */
 static bool path_has_prefix(const char *path, const char *prefix)
 {
   while(*prefix) {
@@ -153,13 +146,7 @@ static bool path_has_prefix(const char *path, const char *prefix)
   return true;
 }
 
-/**
- * @brief Return @c true when @p path ends with @p suffix (case-sensitive).
- *
- * @param path    NUL-terminated path to test.
- * @param suffix  NUL-terminated suffix.
- * @return @c true if the tail of @p path equals @p suffix.
- */
+/** @brief Return @c true when @p path ends with @p suffix (case-sensitive). */
 static bool path_has_suffix(const char *path, const char *suffix)
 {
   u64 lp = kstrlen(path);
@@ -173,9 +160,6 @@ static bool path_has_suffix(const char *path, const char *suffix)
  * @brief Strip a trailing @c .elf extension in-place.
  *
  * @c "ls.elf" becomes @c "ls" so initfs lookups can use unsuffixed names.
- *
- * @param name  NUL-terminated string mutated in place; no-op when it does
- *              not end in @c .elf.
  */
 static void strip_elf_suffix(char *name)
 {
@@ -307,12 +291,12 @@ static void init_storage(void)
 {
   ata_init();
 
-  static const blockdev_t ata0_dev = {ata0_bd_read, ata0_bd_write, (void *)0};
-  ext2_init(&ata0_dev);
-
   /* Mount root filesystem */
-  const ata_drive_t *hda = ata_get_drive(0);
+  static blockdev_t  ata0_dev = {.read = ata0_bd_read, .write = ata0_bd_write};
+  const ata_drive_t *hda      = ata_get_drive(0);
   if(hda && hda->present) {
+    ata0_dev.sectors = hda->sectors;
+    ext2_init(block_cache_init(&ata0_dev));
     if(vfs_mount("/dev/hda", "/", "ext2") == 0) {
       console_print("[INIT] Mounted /dev/hda (ext2) on /\n");
       vfs_mount(NULL, "/dev", "ramfs");
