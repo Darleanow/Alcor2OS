@@ -326,7 +326,7 @@ i64 ext2_readlink(
 );
 
 /**
- * @brief Create a new file.
+ * @brief Create a file, or open it if it exists.
  * @param vol Volume to create file on.
  * @param path Path to the new file.
  * @return File handle, or NULL on error.
@@ -342,7 +342,7 @@ ext2_file_t *ext2_create(ext2_volume_t *vol, const char *path);
 i64 ext2_mkdir(ext2_volume_t *vol, const char *path);
 
 /**
- * @brief Truncate a file to zero length.
+ * @brief Cut or extend a file to @p length bytes.
  * @param file File handle.
  * @return 0 on success, negative on error.
  */

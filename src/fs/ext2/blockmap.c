@@ -147,19 +147,6 @@ static u32 ensure_inode_slot(
   return inode->i_block[slot_idx];
 }
 
-/**
- * @brief Resolve a file-relative block index to an on-disk block number.
- *
- * Four ranges, mapped left-to-right: 12 direct slots -> single -> double ->
- * triple. The @c file_block subtraction at each boundary lets the same
- * range check (@c file_block @c < @c ppb) repeat at each level instead of
- * accumulating offsets.
- *
- * @param vol         Source volume.
- * @param inode       Inode owning the file.
- * @param file_block  File-relative block index (0 = first block).
- * @return On-disk block number, or 0 when the block is a hole.
- */
 u32 get_block_num(
     const ext2_volume_t *vol, const ext2_inode_t *inode, u32 file_block
 )
@@ -186,21 +173,6 @@ u32 get_block_num(
   return read_indirect_slot(vol, ind, rem % ppb);
 }
 
-/**
- * @brief Reserve the block at file-relative index @p file_block.
- *
- * Mirrors @ref get_block_num's level structure but each step uses the
- * @c ensure_* helpers so a hole at any level along the path becomes a
- * freshly allocated zeroed block. Early-out on every alloc failure so a
- * partial alloc doesn't strand metadata blocks the inode now thinks it
- * owns but can't reach.
- *
- * @param vol              Target volume.
- * @param inode            Inode being grown.
- * @param file_block       File-relative block index.
- * @param preferred_group  Locality hint for new blocks.
- * @return Block number on success, 0 if any underlying alloc failed.
- */
 u32 alloc_file_block(
     ext2_volume_t *vol, ext2_inode_t *inode, u32 file_block, u32 preferred_group
 )
@@ -276,18 +248,6 @@ static void free_indirect_subtree(ext2_volume_t *vol, u32 block_num, u32 depth)
   free_block(vol, block_num);
 }
 
-/**
- * @brief Free every block referenced by @p inode and reset its counters.
- *
- * Walks the three indirect roots via @ref free_indirect_subtree and the
- * 12 direct entries inline. Clears @c i_block[] entries as it goes so
- * a partial failure (mid-free crash) leaves the inode pointing at fewer
- * stale blocks rather than dangling references.
- *
- * @param vol    Volume.
- * @param inode  Inode (mutated in place).
- * @return Always 0.
- */
 i64 free_inode_blocks(ext2_volume_t *vol, ext2_inode_t *inode)
 {
   for(u32 i = 0; i < EXT2_NDIR_BLOCKS; i++) {

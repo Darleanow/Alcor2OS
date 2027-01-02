@@ -295,18 +295,6 @@ static i64 resolve_path_depth(
   return 0;
 }
 
-/**
- * @brief Resolve a path to an inode.
- *
- * Entry point for callers that don't track recursion depth; seeds the
- * follow counter to 0.
- *
- * @param vol        Volume.
- * @param path       Path to resolve.
- * @param out_ino    Output inode number.
- * @param out_inode  Output inode structure.
- * @return 0 on success, negative errno on error.
- */
 i64 resolve_path(
     const ext2_volume_t *vol, const char *path, u32 *out_ino,
     ext2_inode_t *out_inode
@@ -315,12 +303,6 @@ i64 resolve_path(
   return resolve_path_depth(vol, path, out_ino, out_inode, 0);
 }
 
-/**
- * @brief Get parent directory path and filename from a path.
- * @param path Full path.
- * @param parent Output buffer for parent path.
- * @param name Output buffer for filename.
- */
 void path_split(const char *path, char *parent, char *name)
 {
   u32 len        = kstrlen(path);
@@ -397,14 +379,6 @@ static void extract_basename(const char *path, char *name)
     kstrncpy(name, path + last_slash + 1, EXT2_NAME_MAX);
 }
 
-/**
- * @brief Get file status information.
- *
- * @param vol   Volume handle.
- * @param path  Path to the file or directory.
- * @param entry Output entry with inode, size, and type.
- * @return 0 on success, negative errno on error.
- */
 i64 ext2_stat(const ext2_volume_t *vol, const char *path, ext2_entry_t *entry)
 {
   if(!vol || !vol->mounted || !path || !entry)
@@ -422,21 +396,7 @@ i64 ext2_stat(const ext2_volume_t *vol, const char *path, ext2_entry_t *entry)
   return 0;
 }
 
-/**
- * @brief Read the target of the symlink at @p path into @p buf.
- *
- * Splits the path so the target's *containing directory* is resolved (not the
- * symlink itself - that would follow it). The final component is then looked up
- * directly, its inode validated as a symlink, and the target read with @ref
- * read_symlink_target.
- *
- * @param vol   Volume handle.
- * @param path  Absolute path of the symlink.
- * @param buf   Output buffer (no terminating NUL appended).
- * @param cap   Capacity of @p buf.
- * @return Bytes written, or negative errno (-EINVAL for non-symlinks,
- *         -ENAMETOOLONG when the target exceeds @p cap).
- */
+/* Resolves the directory, not the link itself: that would follow it. */
 i64 ext2_readlink(
     const ext2_volume_t *vol, const char *path, char *buf, u64 cap
 )

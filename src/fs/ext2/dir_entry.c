@@ -205,18 +205,6 @@ static void dir_init_first_entry(
   kmemcpy(de->name, name, name_len);
 }
 
-/**
- * @brief Find a directory entry by name.
- *
- * Holes (sparse blocks) hold no entries and are skipped.
- *
- * @param vol        Volume.
- * @param dir_inode  Directory inode.
- * @param name       Entry name to find.
- * @param out_ino    Output inode number if found.
- * @param out_type   Output file type if found.
- * @return 0 on success, -ENOENT if not found, -ENOMEM / -EIO on failure.
- */
 i64 dir_find_entry(
     const ext2_volume_t *vol, const ext2_inode_t *dir_inode, const char *name,
     u32 *out_ino, u8 *out_type
@@ -326,20 +314,6 @@ static i64 dir_grow_with_entry(
   return (write_inode(vol, dir_ino, dir_inode) < 0) ? -EIO : 0;
 }
 
-/**
- * @brief Add a directory entry.
- *
- * Two-phase: try @ref dir_try_insert_into_existing first; on -ENOENT, fall
- * through to @ref dir_grow_with_entry.
- *
- * @param vol        Volume.
- * @param dir_ino    Directory inode number.
- * @param dir_inode  Directory inode (mutated if the directory grows).
- * @param name       Entry name.
- * @param inode_num  Inode number for new entry.
- * @param file_type  File type (EXT2_FT_*).
- * @return 0 on success, -ENOMEM / -ENOSPC / -EIO on failure.
- */
 i64 dir_add_entry(
     ext2_volume_t *vol, u32 dir_ino, ext2_inode_t *dir_inode, const char *name,
     u32 inode_num, u8 file_type
@@ -401,15 +375,6 @@ i64 dir_remove_entry(
   return -ENOENT;
 }
 
-/**
- * @brief Check if a directory is empty.
- *
- * @param vol        Volume.
- * @param dir_inode  Directory inode.
- * @return true if only . and .. are present, false otherwise (including
- *         on allocation / I/O failure - safer to refuse rmdir than to
- *         delete a directory we couldn't fully inspect).
- */
 bool dir_is_empty(const ext2_volume_t *vol, const ext2_inode_t *dir_inode)
 {
   u32 dir_size   = dir_inode->i_size;

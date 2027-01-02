@@ -15,48 +15,32 @@
 #include <alcor2/fs/vfs.h>
 #include <alcor2/types.h>
 
-/** @brief Maximum mounted ext2 volumes. Picked at 4 because each volume holds
- * a copy of the superblock + group descriptor table; 4 keeps the static state
- * around 16 KiB while still allowing root + a few mountpoints. */
+/** @brief Maximum mounted ext2 volumes. */
 #define EXT2_MAX_VOLUMES 4
 
-/** @brief Maximum concurrent open files. 256 covers a typical shell session
- * plus background daemons without ever evicting a handle. */
+/** @brief Maximum open files, all volumes included. */
 #define EXT2_MAX_FILES 256
 
-/** @brief Size of the block scratch buffer pool. 8 is enough to overlap the
- * deepest indirect-block walk (triple-indirect = 3 nested reads) without
- * touching @c kmalloc, plus a handful for concurrent metadata I/O. */
+/** @brief Scratch blocks in the pool, enough for nested indirect reads. */
 #define EXT2_BLOCK_CACHE_SIZE 8
 
-/** @brief Largest block size the scratch pool supports. ext2 allows up to
- * 64 KiB blocks; we cap at 4 KiB because anything larger requires reworking
- * the static pool sizing and no shipped image uses one. */
+/** @brief Largest block size held by the scratch pool. */
 #define EXT2_MAX_BLOCK_SIZE 4096
 
-/** @brief Max contiguous blocks coalesced in a single @ref ext2_read pass
- * (16 × 4 KiB = 64 KiB). Picks the sweet spot between ATA DMA throughput
- * and the kernel stack scratch needed for the run buffer. */
+/** @brief Most contiguous blocks read by one disk command (64 KiB). */
 #define EXT2_READ_RUN_MAX 16
 
-/** @brief Mounted-volume pool. Defined in @c super.c. */
+/** @brief Mounted volumes. */
 extern ext2_volume_t g_volumes[EXT2_MAX_VOLUMES];
 
-/** @brief Default block device - first to register, used by mount("ext2")
- * when no @c source path is supplied. Defined in @c super.c. */
+/** @brief Block device mounted when no source is given. */
 extern const blockdev_t *g_default_dev;
 
-/** @brief Open-file pool - every @ref ext2_file_t handed back to userspace
- * lives here. Defined in @c file.c. */
+/** @brief Open files. */
 extern ext2_file_t g_files[EXT2_MAX_FILES];
 
 /**
- * @brief Acquire a single-block scratch buffer from the static pool.
- *
- * Pool entries are @ref EXT2_MAX_BLOCK_SIZE bytes each so any block size we
- * support fits without reallocation. Falls back to @c kmalloc when the pool
- * is exhausted or @p size exceeds the pool entry size - the caller's
- * @ref cache_put_block knows which side to free.
+ * @brief Borrow a scratch buffer, from the pool if it fits.
  *
  * @param size  Required buffer size in bytes.
  * @return Pointer to a usable buffer (pool or heap), or @c NULL on OOM.
@@ -65,8 +49,6 @@ u8 *cache_get_block(u32 size);
 
 /**
  * @brief Release a buffer previously returned by @ref cache_get_block.
- *
- * Detects pool vs heap origin by pointer identity against the pool entries.
  *
  * @param buf  Buffer to release.
  */
@@ -110,9 +92,6 @@ static inline i64 vol_write_sectors(
 /**
  * @brief Read one filesystem block (vol-relative) into @p buf.
  *
- * Defined in @c super.c. Bridges the byte-addressed block layer to the
- * blockdev's sector-based read by multiplying by @c sectors_per_block.
- *
  * @param vol    Source volume.
  * @param block  Block number (0 = superblock area).
  * @param buf    Destination buffer of @c vol->block_size bytes.
@@ -133,25 +112,16 @@ i64 vol_write_block(const ext2_volume_t *vol, u32 block, const void *buf);
 /**
  * @brief Flush the in-memory superblock + group descriptor table back to disk.
  *
- * Called after any allocation / free that mutates metadata so a power loss
- * doesn't leave the on-disk view diverged from the live state. Defined in
- * @c super.c.
- *
  * @param vol  Volume to flush.
  * @return 0 on success, negative errno on I/O failure.
  */
 i64 flush_metadata(ext2_volume_t *vol);
 
-/** @brief @c fs_ops_t / @c fs_type_t registration record for ext2. Defined in
- * @c ops.c; @ref ext2_init publishes it via @c vfs_register_fs. */
+/** @brief Driver record given to the VFS by @ref ext2_init. */
 extern const fs_type_t g_ext2_fstype;
 
 /**
  * @brief Resolve a file-block index into its on-disk block number.
- *
- * Walks direct -> single -> double -> triple indirect blocks as needed. Defined
- * in @c blockmap.c. Returns 0 (the disk's "no block" marker for ext2) when
- * the index falls in a hole.
  *
  * @param vol         Source volume.
  * @param inode       File inode (read-only - no allocation happens here).
@@ -166,7 +136,7 @@ u32 get_block_num(
  * @brief Ensure a block is allocated for file-block index @p file_block.
  *
  * Allocates the data block, plus any indirect blocks along the way, then
- * patches them into @p inode 's block array. Defined in @c blockmap.c.
+ * patches them into @p inode 's block array.
  *
  * @param vol              Target volume.
  * @param inode            File inode; mutated in place when new blocks are
@@ -197,9 +167,7 @@ i64 free_inode_blocks(ext2_volume_t *vol, ext2_inode_t *inode);
 /**
  * @brief Resolve a full path to an inode number + inode struct.
  *
- * Follows symlinks transparently and walks across directories. Defined in
- * @c path.c; the public entry points (@c ext2_open / @c ext2_stat /
- * @c ext2_unlink / etc.) all route through this.
+ * Symlinks are followed, the last one included.
  *
  * @param vol         Source volume.
  * @param path        Absolute path.
@@ -215,9 +183,6 @@ i64 resolve_path(
 /**
  * @brief Split a path into its parent and final component.
  *
- * Used by mutating ops (@c ext2_mkdir / @c ext2_unlink / @c ext2_rmdir) to
- * resolve the parent separately from the new/old name. Defined in @c path.c.
- *
  * @param path    Input path.
  * @param parent  Out: parent path (or @c "/" when at root).
  * @param name    Out: final component, truncated to @c EXT2_NAME_MAX.
@@ -226,9 +191,6 @@ void path_split(const char *path, char *parent, char *name);
 
 /**
  * @brief Look up an entry by @p name inside directory @p dir_inode.
- *
- * Defined in @c dir.c. Walks the directory's data blocks via the indirect
- * resolver until the entry is found or the size is exhausted.
  *
  * @param vol        Source volume.
  * @param dir_inode  Directory inode to search.
@@ -285,10 +247,6 @@ bool dir_is_empty(const ext2_volume_t *vol, const ext2_inode_t *dir_inode);
 /**
  * @brief Read inode @p ino from disk into @p inode.
  *
- * Defined in @c inode.c. Locates the inode by walking
- * @c group -> @c inode_table -> @c offset; the block read goes through
- * @ref vol_read_block.
- *
  * @param vol    Source volume.
  * @param ino    1-based inode number.
  * @param inode  Destination inode struct.
@@ -299,9 +257,7 @@ i64 read_inode(const ext2_volume_t *vol, u32 ino, ext2_inode_t *inode);
 /**
  * @brief Allocate one block on @p vol, biased toward @p preferred_group.
  *
- * Tries @p preferred_group first to keep allocations spatially local (good
- * for the indirect-block walker); falls back to a linear scan over the rest.
- * Defined in @c alloc.c.
+ * The other groups are tried in order when it is full.
  *
  * @param vol              Target volume.
  * @param preferred_group  Group to consult first.
@@ -340,9 +296,6 @@ i64 free_inode(ext2_volume_t *vol, u32 ino, bool is_dir);
 
 /**
  * @brief Persist @p inode for inode number @p ino back to disk.
- *
- * Read-modify-write: the inode lives inside a block that also holds other
- * inodes, so we need to preserve them.
  *
  * @param vol    Target volume.
  * @param ino    1-based inode number.

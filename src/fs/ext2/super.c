@@ -45,17 +45,6 @@ const blockdev_t *g_default_dev;
  */
 #define EXT2_REV0_INODE_SIZE 128u
 
-/**
- * @brief Read one ext2 block worth of bytes into @p buf.
- *
- * Translates the ext2-level block number to the underlying device's sector
- * range. Every read of the driver goes through this.
- *
- * @param vol    Source volume.
- * @param block  Ext2 block number.
- * @param buf    Destination buffer (>= @c vol->block_size bytes).
- * @return Bytes transferred on success, negative errno on I/O failure.
- */
 i64 vol_read_block(const ext2_volume_t *vol, u32 block, void *buf)
 {
   const u32 sectors_per_block = vol->block_size / EXT2_SECTOR_SIZE;
@@ -63,14 +52,6 @@ i64 vol_read_block(const ext2_volume_t *vol, u32 block, void *buf)
   return vol_read_sectors(vol, sector, sectors_per_block, buf);
 }
 
-/**
- * @brief Write one ext2 block worth of bytes from @p buf.
- *
- * @param vol    Target volume.
- * @param block  Ext2 block number.
- * @param buf    Source buffer (>= @c vol->block_size bytes).
- * @return Bytes transferred on success, negative errno on I/O failure.
- */
 i64 vol_write_block(const ext2_volume_t *vol, u32 block, const void *buf)
 {
   const u32 sectors_per_block = vol->block_size / EXT2_SECTOR_SIZE;
@@ -139,16 +120,6 @@ static i64 write_group_descriptors(ext2_volume_t *vol)
   return 0;
 }
 
-/**
- * @brief Persist superblock + GDT in a single call.
- *
- * Called by every mutating op (mkdir, unlink, write...) so a crash between
- * the in-memory mutation and the next flush only loses content, never the
- * structural metadata that points at it.
- *
- * @param vol  Volume whose in-memory metadata is dirty.
- * @return 0 on success, the first negative errno encountered otherwise.
- */
 i64 flush_metadata(ext2_volume_t *vol)
 {
   i64 ret = write_superblock(vol);
@@ -157,13 +128,6 @@ i64 flush_metadata(ext2_volume_t *vol)
   return write_group_descriptors(vol);
 }
 
-/**
- * @brief Initialise the ext2 driver: clear the volume + file pools and
- * register the fs type with the VFS.
- *
- * @param dev  Default block device that subsequent @c mount("ext2") calls
- *             will pick up when no @c source is supplied.
- */
 void ext2_init(const blockdev_t *dev)
 {
   g_default_dev = dev;
@@ -284,16 +248,6 @@ static i64 load_group_descriptors(ext2_volume_t *vol)
   return 0;
 }
 
-/**
- * @brief Mount an ext2 partition: read the superblock, validate the magic,
- * load the group descriptor table into RAM, mark the slot live.
- *
- * Errors are printed on the console.
- *
- * @param dev            Block device backing the volume.
- * @param partition_lba  Partition start, in sectors.
- * @return Volume handle on success, NULL on slot exhaustion / bad magic / OOM.
- */
 ext2_volume_t *ext2_mount(const blockdev_t *dev, u32 partition_lba)
 {
   ext2_volume_t *vol = claim_free_volume_slot();
@@ -329,13 +283,6 @@ ext2_volume_t *ext2_mount(const blockdev_t *dev, u32 partition_lba)
   return vol;
 }
 
-/**
- * @brief Unmount an ext2 partition.
- *
- * Flushes metadata and frees the volume descriptor slot.
- *
- * @param vol Volume to unmount.
- */
 void ext2_unmount(ext2_volume_t *vol)
 {
   if(!vol || !vol->mounted)

@@ -15,66 +15,25 @@
 #include <alcor2/types.h>
 #include <fs/ext2/internal.h>
 
-/** @brief Bit-position width of one bitmap byte (8 bits per byte). */
-#define BITMAP_BITS_PER_BYTE 8u
-
-/** @brief Mask for "all bits set" in a single bitmap byte. */
-#define BITMAP_BYTE_FULL 0xFFu
-
-/** @brief Mask isolating the low bit-index inside one byte (@c bit @c & @c 7).
- */
-#define BITMAP_BIT_INDEX_MASK 7u
-
-/** @brief Shift count to derive a byte index from a bit index (@c bit @c >>
- * @c 3). */
-#define BITMAP_BIT_INDEX_SHIFT 3u
-
-/**
- * @brief Set bit @p bit in the bitmap rooted at @p bitmap.
- * @param bitmap  Bitmap buffer (mutated in place).
- * @param bit     Bit index to set; caller guarantees in-range.
- */
 static inline void bitmap_set(u8 *bitmap, u32 bit)
 {
-  bitmap[bit >> BITMAP_BIT_INDEX_SHIFT] |=
-      (u8)(1u << (bit & BITMAP_BIT_INDEX_MASK));
+  bitmap[bit / 8] |= (u8)(1u << (bit % 8));
 }
 
-/**
- * @brief Clear bit @p bit in the bitmap rooted at @p bitmap.
- * @param bitmap  Bitmap buffer (mutated in place).
- * @param bit     Bit index to clear; caller guarantees in-range.
- */
 static inline void bitmap_clear(u8 *bitmap, u32 bit)
 {
-  bitmap[bit >> BITMAP_BIT_INDEX_SHIFT] &=
-      (u8) ~(1u << (bit & BITMAP_BIT_INDEX_MASK));
+  bitmap[bit / 8] &= (u8) ~(1u << (bit % 8));
 }
 
-/**
- * @brief Locate the first clear bit in a bitmap.
- *
- * Walks byte-by-byte; on a partially-clear byte, falls into the per-bit
- * loop. Stops at @p size bits so a bitmap padded out to a block boundary
- * doesn't return a phantom bit past the live range.
- *
- * @param bitmap  Bitmap buffer.
- * @param size    Number of valid bits.
- * @return Bit index, or @c (u32)-1 when every bit in range is set.
- */
+/** @brief First clear bit among @p size, or @c (u32)-1 if all are set. */
 static u32 bitmap_find_clear(const u8 *bitmap, u32 size)
 {
-  for(u32 byte = 0;
-      byte < (size + BITMAP_BITS_PER_BYTE - 1u) / BITMAP_BITS_PER_BYTE;
-      byte++) {
-    if(bitmap[byte] == BITMAP_BYTE_FULL)
+  for(u32 bit = 0; bit < size; bit += 8) {
+    u8 byte = bitmap[bit / 8];
+    if(byte == 0xFF)
       continue;
-    for(u32 bit = 0; bit < BITMAP_BITS_PER_BYTE &&
-                     (byte * BITMAP_BITS_PER_BYTE + bit) < size;
-        bit++) {
-      if(!(bitmap[byte] & (1u << bit)))
-        return byte * BITMAP_BITS_PER_BYTE + bit;
-    }
+    bit += (u32)__builtin_ctz(~(u32)byte);
+    return bit < size ? bit : (u32)-1;
   }
   return (u32)-1;
 }
@@ -129,18 +88,6 @@ static u32 alloc_block_in_group(ext2_volume_t *vol, u32 group)
   return group * vol->blocks_per_group + bit + vol->first_data_block;
 }
 
-/**
- * @brief Allocate a free block, preferring @p preferred_group.
- *
- * Tries the preferred group first to keep related blocks (file + its
- * indirect blocks, file + its parent directory) clustered for locality;
- * falls back to a linear sweep so a full preferred group doesn't fail
- * the allocation while space exists elsewhere.
- *
- * @param vol              Target volume.
- * @param preferred_group  Locality hint (usually the inode's own group).
- * @return Block number on success, 0 when the whole volume is full.
- */
 u32 alloc_block(ext2_volume_t *vol, u32 preferred_group)
 {
   u32 block = alloc_block_in_group(vol, preferred_group);
@@ -156,16 +103,6 @@ u32 alloc_block(ext2_volume_t *vol, u32 preferred_group)
   return 0;
 }
 
-/**
- * @brief Mark @p block as free in its owning group's bitmap.
- *
- * Bumps the per-group and superblock free counters so subsequent allocs see the
- * space.
- *
- * @param vol    Target volume.
- * @param block  Absolute block number to free.
- * @return 0 on success, -EINVAL for out-of-range, -ENOMEM / -EIO otherwise.
- */
 i64 free_block(ext2_volume_t *vol, u32 block)
 {
   if(block < vol->first_data_block || block >= vol->blocks_count)
@@ -252,19 +189,6 @@ static u32 alloc_inode_in_group(ext2_volume_t *vol, u32 group, bool is_dir)
   return group * vol->inodes_per_group + bit + 1;
 }
 
-/**
- * @brief Allocate a free inode, preferring @p preferred_group.
- *
- * Same locality strategy as @ref alloc_block: preferred group first, then
- * linear fallback. @p is_dir is forwarded so the per-group dir count tracks
- * actual usage - Orlov-style placement uses it to spread directories.
- *
- * @param vol              Target volume.
- * @param preferred_group  Locality hint (parent directory's group for files,
- *                         best-fit for new directories).
- * @param is_dir           True when allocating an inode for a directory.
- * @return Inode number on success, 0 when the volume is out of inodes.
- */
 u32 alloc_inode(ext2_volume_t *vol, u32 preferred_group, bool is_dir)
 {
   u32 ino = alloc_inode_in_group(vol, preferred_group, is_dir);
@@ -280,17 +204,6 @@ u32 alloc_inode(ext2_volume_t *vol, u32 preferred_group, bool is_dir)
   return 0;
 }
 
-/**
- * @brief Mark inode @p ino as free in its owning group's bitmap.
- *
- * Mirror of @ref free_block on the inode bitmap. The @p is_dir guard matches
- * the bump done at alloc time so the per-group dir count stays accurate.
- *
- * @param vol     Target volume.
- * @param ino     Inode number to free (1-indexed).
- * @param is_dir  True when the inode was allocated as a directory.
- * @return 0 on success, -EINVAL for out-of-range, -ENOMEM / -EIO otherwise.
- */
 i64 free_inode(ext2_volume_t *vol, u32 ino, bool is_dir)
 {
   if(ino < 1 || ino > vol->inodes_count)

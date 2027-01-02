@@ -53,13 +53,6 @@ static void fill_file_handle(
   file->dirty     = false;
 }
 
-/**
- * @brief Open a file or directory on an ext2 volume.
- *
- * @param vol  Volume handle.
- * @param path Path to open.
- * @return File handle, or NULL on failure.
- */
 ext2_file_t *ext2_open(ext2_volume_t *vol, const char *path)
 {
   if(!vol || !vol->mounted || !path)
@@ -75,13 +68,6 @@ ext2_file_t *ext2_open(ext2_volume_t *vol, const char *path)
   return file;
 }
 
-/**
- * @brief Close an ext2 file handle.
- *
- * Writes back dirty inode data before releasing the handle.
- *
- * @param file File handle to close.
- */
 void ext2_close(ext2_file_t *file)
 {
   if(!file || !file->in_use)
@@ -301,18 +287,6 @@ static i64 read_with_buffers(
   return (i64)bytes_read;
 }
 
-/**
- * @brief Read up to @p count bytes from @p file at byte @p offset.
- *
- * Pread-style: takes @p offset directly instead of mutating an internal file
- * position, the VFS keeps one position per descriptor.
- *
- * @param file    Open file handle.
- * @param buf     Destination buffer.
- * @param count   Maximum bytes to read.
- * @param offset  Byte offset within the file.
- * @return Bytes read, 0 at EOF, or negative errno on error.
- */
 i64 ext2_read(ext2_file_t *file, void *buf, u64 count, u64 offset)
 {
   if(!file || !file->in_use || file->is_dir)
@@ -532,16 +506,6 @@ static bool validate_parent_for_create(
   return (out_inode->i_mode & EXT2_S_IFMT) == EXT2_S_IFDIR;
 }
 
-/**
- * @brief Create a new file on an ext2 volume.
- *
- * If the file already exists, opens it instead - matches POSIX
- * @c O_CREAT semantics without @c O_EXCL.
- *
- * @param vol  Volume handle.
- * @param path Path for the new file.
- * @return File handle, or NULL on failure.
- */
 ext2_file_t *ext2_create(ext2_volume_t *vol, const char *path)
 {
   if(!vol || !vol->mounted || !path)
@@ -577,17 +541,7 @@ ext2_file_t *ext2_create(ext2_volume_t *vol, const char *path)
   return file;
 }
 
-/**
- * @brief Truncate an ext2 file to @p length bytes.
- *
- * If shrinking past zero, free all data blocks; if extending, simply record the
- * new size - ext2_read returns zeros for unallocated holes, matching POSIX
- * sparse-file semantics. Blocks past a non-zero new tail are not freed yet.
- *
- * @param file   Open file handle.
- * @param length Target length in bytes.
- * @return 0 on success, negative errno on error.
- */
+/* Growing leaves a hole, which ext2_read returns as zeros. */
 i64 ext2_truncate(ext2_file_t *file, u64 length)
 {
   if(!file || !file->in_use || file->is_dir)

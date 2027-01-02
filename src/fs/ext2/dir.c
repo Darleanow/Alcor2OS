@@ -51,18 +51,8 @@ static void fill_entry_from_dirent(
       (read_inode(vol, de->inode, &file_inode) == 0) ? file_inode.i_size : 0;
 }
 
-/**
- * @brief Read the entry at @p index from an open directory.
- *
- * Walks the directory's data blocks from the start each call, counting
- * non-deleted entries until it reaches @p index. Entries are variable-length,
- * so there is no way to seek to entry N.
- *
- * @param dir    Open directory handle.
- * @param index  Zero-based entry index to fetch.
- * @param entry  Output entry structure.
- * @return 1 if an entry was read, 0 at end, or negative errno on error.
- */
+/* Entries have a variable length, so entry N is found by walking from the
+ * first one. */
 i64 ext2_readdir(ext2_file_t *dir, u64 index, ext2_entry_t *entry)
 {
   if(!dir || !dir->in_use || !dir->is_dir)
@@ -264,16 +254,6 @@ static i64 mkdir_finalize_or_rollback(
   return seed_ret < 0 ? seed_ret : -EIO;
 }
 
-/**
- * @brief Create a directory on an ext2 volume.
- *
- * Linear bring-up with rollback delegated to @ref
- * mkdir_finalize_or_rollback.
- *
- * @param vol  Volume handle.
- * @param path Path for the new directory.
- * @return 0 on success, negative errno on error.
- */
 i64 ext2_mkdir(ext2_volume_t *vol, const char *path)
 {
   if(!vol || !vol->mounted || !path)
@@ -365,15 +345,6 @@ i64 ext2_unlink(ext2_volume_t *vol, const char *path)
   return 0;
 }
 
-/**
- * @brief Remove an empty directory from an ext2 volume.
- *
- * Refuses non-empty directories (-ENOTEMPTY) and the root (-EINVAL).
- *
- * @param vol  Volume handle.
- * @param path Path to the directory.
- * @return 0 on success, negative errno on error.
- */
 i64 ext2_rmdir(ext2_volume_t *vol, const char *path)
 {
   if(!vol || !vol->mounted || !path)
