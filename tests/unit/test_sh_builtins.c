@@ -2,23 +2,25 @@
 #include <setjmp.h>
 #include <stdbool.h>
 #include <string.h>
+#include <unistd.h>
 
 /* Mock the sh_* primitives used by builtins.c */
-void mock_sh_puts(const char *s);
-void mock_sh_putchar(char c);
-int  mock_sh_chdir(const char *path);
-char *mock_sh_getcwd(char *buf, size_t size);
-void mock_sh_clear(void);
+void    mock_sh_puts(const char *s);
+int     mock_chdir(const char *path);
+char   *mock_getcwd(char *buf, size_t size);
+void    mock_sh_clear(void);
 
 jmp_buf exit_jmp;
-void mock_exit(int code) { longjmp(exit_jmp, code + 1); }
+void    mock_exit(int code)
+{
+  longjmp(exit_jmp, code + 1);
+}
 
-#define sh_puts     mock_sh_puts
-#define sh_putchar  mock_sh_putchar
-#define sh_chdir    mock_sh_chdir
-#define sh_getcwd   mock_sh_getcwd
-#define sh_clear    mock_sh_clear
-#define exit        mock_exit
+#define sh_puts    mock_sh_puts
+#define chdir      mock_chdir
+#define getcwd     mock_getcwd
+#define sh_clear   mock_sh_clear
+#define exit       mock_exit
 
 #include "../../user/apps/shell/platform/builtins.c"
 
@@ -27,27 +29,23 @@ void mock_sh_puts(const char *s)
   check_expected(s);
 }
 
-void mock_sh_putchar(char c)
-{
-  (void)c;
-}
-
-int mock_sh_chdir(const char *path)
+int mock_chdir(const char *path)
 {
   check_expected(path);
   return mock_type(int);
 }
 
-char *mock_sh_getcwd(char *buf, size_t size)
+char *mock_getcwd(char *buf, size_t size)
 {
   const char *val = mock_ptr_type(const char *);
-  if(!val) return NULL;
+  if(!val)
+    return NULL;
   strncpy(buf, val, size - 1);
   buf[size - 1] = '\0';
   return buf;
 }
 
-void mock_sh_clear(void) {}
+void        mock_sh_clear(void) {}
 
 static void test_is_builtin_known(void **state)
 {
@@ -81,8 +79,8 @@ static void test_cmd_cd_success(void **state)
 {
   (void)state;
   char *argv[] = {"cd", "/tmp"};
-  expect_string(mock_sh_chdir, path, "/tmp");
-  will_return(mock_sh_chdir, 0);
+  expect_string(mock_chdir, path, "/tmp");
+  will_return(mock_chdir, 0);
   assert_int_equal(sh_run_builtin(2, argv), 0);
 }
 
@@ -90,8 +88,8 @@ static void test_cmd_cd_fail(void **state)
 {
   (void)state;
   char *argv[] = {"cd", "/no/such/dir"};
-  expect_string(mock_sh_chdir, path, "/no/such/dir");
-  will_return(mock_sh_chdir, -1);
+  expect_string(mock_chdir, path, "/no/such/dir");
+  will_return(mock_chdir, -1);
   /* sh_puts called 3 times: "cd: ", path, ": no such directory\n" */
   expect_any(mock_sh_puts, s);
   expect_any(mock_sh_puts, s);
@@ -103,8 +101,8 @@ static void test_cmd_cd_no_arg_goes_to_root(void **state)
 {
   (void)state;
   char *argv[] = {"cd"};
-  expect_string(mock_sh_chdir, path, "/");
-  will_return(mock_sh_chdir, 0);
+  expect_string(mock_chdir, path, "/");
+  will_return(mock_chdir, 0);
   assert_int_equal(sh_run_builtin(1, argv), 0);
 }
 
@@ -112,8 +110,9 @@ static void test_cmd_pwd_success(void **state)
 {
   (void)state;
   char *argv[] = {"pwd"};
-  will_return(mock_sh_getcwd, "/home/user");
-  expect_any(mock_sh_puts, s);
+  will_return(mock_getcwd, "/home/user");
+  expect_string(mock_sh_puts, s, "/home/user");
+  expect_string(mock_sh_puts, s, "\n");
   assert_int_equal(sh_run_builtin(1, argv), 0);
 }
 
@@ -121,7 +120,7 @@ static void test_cmd_pwd_fail(void **state)
 {
   (void)state;
   char *argv[] = {"pwd"};
-  will_return(mock_sh_getcwd, NULL);
+  will_return(mock_getcwd, NULL);
   expect_any(mock_sh_puts, s);
   assert_int_equal(sh_run_builtin(1, argv), 1);
 }
@@ -154,7 +153,7 @@ static void test_cmd_exit(void **state)
 {
   (void)state;
   char *argv[] = {"exit"};
-  int jumped = setjmp(exit_jmp);
+  int   jumped = setjmp(exit_jmp);
   if(jumped == 0)
     sh_run_builtin(1, argv);
   /* longjmp value = code + 1 = 0 + 1 = 1 */

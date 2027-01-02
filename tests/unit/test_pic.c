@@ -1,4 +1,4 @@
-/* Unit tests for src/drivers/pic/pic.c — ICW sequence and mask logic.
+/* Unit tests for src/drivers/pic/pic.c - ICW sequence and mask logic.
  * All port access captured via macro override + test-by-inclusion. */
 
 #include "test_common.h"
@@ -148,7 +148,7 @@ static void unmask_slave_irq_clears_bit_on_slave(void **state)
   (void)state;
   port_state[0xA1] = 0xFF;
   port_state[0x21] = 0xFF;
-  pic_unmask(10); /* IRQ 10 → slave bit 2 */
+  pic_unmask(10); /* IRQ 10 -> slave bit 2 */
   assert_int_equal(port_state[0xA1] & (1 << 2), 0);
 }
 

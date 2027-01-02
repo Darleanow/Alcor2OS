@@ -1,0 +1,6 @@
+Welcome to Alcor2!
+  C   : cc file.c     (or clang)
+  C++ : c++ file.cpp
+  Run : ./a.out
+  TUI : cc ui.c -lncurses -ltinfo   (sample: /home/ncurses-demo.c)
+  Doom: cd /games/doom && ./doom

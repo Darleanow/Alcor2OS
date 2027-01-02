@@ -5,12 +5,12 @@
  * Minimal text output for the kernel: an 8x16 ISO Latin-1 bitmap font,
  * cursor advance, scroll, plus @c \\n / @c \\r / @c \\b / @c \\t. No escape
  * sequences, no SGR, no charset switching, no UTF-8 multibyte. Anything
- * richer (ncurses, ANSI colors, line drawing, Fira) lives in the user-space
- * terminal at @c user/shell/platform/fb_tty.c.
+ * richer (ncurses, ANSI colors, line drawing, Fira) lives in the terminal at @c
+ * src/kernel/drivers/fb_console.
  *
  * Reached from kernel boot prints (main.c, sched, mm, ...) and from
  * @c sys_write whenever a process writes to stdout/stderr without an OFT
- * entry — which after the shell takes over is essentially never.
+ * entry - which after the shell takes over is essentially never.
  */
 
 #include "font.h"
@@ -24,7 +24,7 @@
  *
  * Every byte written here lands in whatever backend the host has wired
  * up (a developer terminal during emulation, nothing when nobody is
- * listening). Always safe to enable — unattached hosts silently discard
+ * listening). Always safe to enable - unattached hosts silently discard
  * the writes. */
 #define DEBUGCON_PORT 0xE9
 
@@ -170,13 +170,7 @@ void console_clear(void)
  */
 static void draw_glyph(char c, u32 px, u32 py)
 {
-  int gi = font_glyph_index((u8)c);
-  if(gi < 0)
-    gi = font_glyph_index((unsigned char)'?');
-  if(gi < 0)
-    return;
-
-  const u8 *glyph = font_latin1[gi];
+  const u8 *glyph = font_latin1[(u8)c];
   for(int row = 0; row < FONT_H; row++) {
     u8 bits = glyph[row];
     for(int col = 0; col < FONT_W; col++) {

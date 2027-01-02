@@ -76,7 +76,7 @@ bool pci_for_each(
       for(u8 func = 0; func < 8; func++) {
         u16 vendor = pci_read16(bus, slot, func, PCI_VENDOR_ID);
         if(vendor == 0xFFFF) {
-          /* No function 0 → empty slot; otherwise just gap, keep scanning. */
+          /* No function 0 -> empty slot; otherwise just gap, keep scanning. */
           if(func == 0)
             break;
           continue;
@@ -116,74 +116,6 @@ bool pci_find_device(u8 class_code, u8 subclass, pci_device_t *dev)
 {
   class_match_t m = {class_code, subclass};
   return pci_for_each(match_class, &m, dev);
-}
-
-bool pci_bar_is_mmio(const pci_device_t *dev, int idx)
-{
-  if(idx < 0 || idx > 5)
-    return false;
-  return (dev->bar[idx] & 0x1) == 0;
-}
-
-bool pci_bar_is_64(const pci_device_t *dev, int idx)
-{
-  if(idx < 0 || idx > 4)
-    return false;
-  if(dev->bar[idx] & 0x1)
-    return false;
-  return ((dev->bar[idx] >> 1) & 0x3) == 0x2;
-}
-
-u64 pci_bar_base64(const pci_device_t *dev, int idx)
-{
-  if(idx < 0 || idx > 5)
-    return 0;
-  u32 lo = dev->bar[idx];
-  if(lo & 0x1)
-    return lo & ~0x3u; /* I/O port */
-  if(pci_bar_is_64(dev, idx)) {
-    u32 hi = dev->bar[idx + 1];
-    return ((u64)hi << 32) | (lo & ~0xFu);
-  }
-  return lo & ~0xFu;
-}
-
-bool pci_find_capability(const pci_device_t *dev, u8 cap_id, u8 *out)
-{
-  u16 status = pci_read16(dev->bus, dev->slot, dev->func, PCI_STATUS);
-  if(!(status & PCI_STATUS_CAP_LIST))
-    return false;
-
-  u8  off  = pci_read8(dev->bus, dev->slot, dev->func, PCI_CAP_PTR) & 0xFC;
-  int safe = 48; /* PCI cap chain is bounded to config space (256 bytes / 4). */
-  while(off && safe-- > 0) {
-    u8 id = pci_read8(dev->bus, dev->slot, dev->func, off);
-    if(id == cap_id) {
-      if(out)
-        *out = off;
-      return true;
-    }
-    off = pci_read8(dev->bus, dev->slot, dev->func, off + 1) & 0xFC;
-  }
-  return false;
-}
-
-bool pci_find_capability_next(
-    const pci_device_t *dev, u8 current, u8 cap_id, u8 *out
-)
-{
-  u8  off  = pci_read8(dev->bus, dev->slot, dev->func, current + 1) & 0xFC;
-  int safe = 48;
-  while(off && safe-- > 0) {
-    u8 id = pci_read8(dev->bus, dev->slot, dev->func, off);
-    if(id == cap_id) {
-      if(out)
-        *out = off;
-      return true;
-    }
-    off = pci_read8(dev->bus, dev->slot, dev->func, off + 1) & 0xFC;
-  }
-  return false;
 }
 
 void pci_enable_bus_master(const pci_device_t *dev)

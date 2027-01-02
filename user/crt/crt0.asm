@@ -1,7 +1,7 @@
 ;;
 ;; Alcor2 User CRT0 - C Runtime Startup (NASM)
 ;;
-;; Matches musl entry: no TLS before __libc_start_main — libc sets %fs in
+;; Matches musl entry: no TLS before __libc_start_main - libc sets %fs in
 ;; __init_tls/__init_tp. A minimal self-pointer block here was misleading
 ;; pthread layout and broke %fs-relative access in libc/ncurses.
 ;;

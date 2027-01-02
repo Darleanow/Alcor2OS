@@ -2,9 +2,10 @@
  * @file src/kernel/main.c
  * @brief Kernel entry point and bring-up sequence.
  *
- * Typical order: console → PMM (Limine map) → VMM (HHDM) → GDT/IDT → PIC/PIT →
- * kernel heap → ATA disk → ext2 volume on `/` → VFS → keyboard → syscall MSRs →
- * scheduler → first user program (shell or binary from module).
+ * Typical order: console -> PMM (Limine map) -> VMM (HHDM) -> GDT/IDT ->
+ * PIC/PIT -> kernel heap -> ATA disk -> ext2 volume on `/` -> VFS -> keyboard
+ * -> syscall MSRs -> scheduler -> first user program (shell or binary from
+ * module).
  */
 
 #include <alcor2/arch/cpu.h>
@@ -196,7 +197,7 @@ static void init_bin_overlay(void)
   const u64         bin_prefix_n = sizeof(bin_prefix) - 1;
 
   if(!module_request.response || module_request.response->module_count == 0) {
-    console_print("[INIT] No boot modules — /init overlay disabled.\n");
+    console_print("[INIT] No boot modules - /init overlay disabled.\n");
     return;
   }
 
@@ -241,7 +242,7 @@ static void init_bin_overlay(void)
 static void launch_init(void)
 {
   if(!g_shell_module) {
-    console_print("[KERNEL] No shell module (/boot/shell.elf) — halting.\n");
+    console_print("[KERNEL] No shell module (/boot/shell.elf) - halting.\n");
     return;
   }
 
@@ -287,7 +288,7 @@ static void init_input(void)
   }
 
   if(!mouse_ps2_init())
-    console_print("[INIT] No PS/2 mouse — /dev/mouse will be quiet.\n");
+    console_print("[INIT] No PS/2 mouse - /dev/mouse will be quiet.\n");
 }
 
 /**
@@ -390,7 +391,7 @@ void kmain(void)
     cpu_halt();
   }
 
-  /* Early init (console, memory) — required for any output or allocation. */
+  /* Early init (console, memory) - required for any output or allocation. */
   init_early(
       fb_request.response->framebuffers[0], memmap_request.response,
       hhdm_request.response
@@ -403,7 +404,7 @@ void kmain(void)
       console_printf("[INIT] %s initialized.\n", p->name);
   }
 
-  /* Launch the init process from boot module 0. */
+  /* The first process is the shell. */
   launch_init();
 
   /* Idle loop (fallback if no init) */

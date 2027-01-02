@@ -7,7 +7,6 @@
 
 #include <string.h>
 
-
 void *kmalloc(u64 n)
 {
   (void)n;
@@ -78,15 +77,15 @@ bool        fb_user_phys_page_is_framebuffer(u64 p)
   return g_is_fb;
 }
 
-static proc_t  g_proc;
-static bool    g_no_proc = false;
-struct proc   *proc_current(void)
+static proc_t g_proc;
+static bool   g_no_proc = false;
+struct proc  *proc_current(void)
 {
   return g_no_proc ? NULL : &g_proc;
 }
 void proc_schedule(void) {}
 
-i64 vfs_seek(i64 fd, i64 off, int w)
+i64  vfs_seek(i64 fd, i64 off, int w)
 {
   (void)fd;
   (void)off;
@@ -94,10 +93,12 @@ i64 vfs_seek(i64 fd, i64 off, int w)
   return 0;
 }
 static bool g_vfs_read_ok = false;
+static int  g_vfs_reads   = 0;
 i64         vfs_read(i64 fd, void *b, u64 n)
 {
   (void)fd;
   (void)b;
+  g_vfs_reads++;
   if(!g_vfs_read_ok || n == 0)
     return 0;
   return (i64)n; /* pretend we read n bytes */
@@ -108,13 +109,14 @@ void        *pmm_alloc(void)
 {
   return g_pmm_page;
 }
-void pmm_free(void *p)
+static int g_pmm_frees = 0;
+void       pmm_free(void *p)
 {
   (void)p;
+  g_pmm_frees++;
 }
 
 #include "../../src/kernel/sys/sys_mm.c"
-
 
 static int setup(void **state)
 {
@@ -128,10 +130,11 @@ static int setup(void **state)
   g_is_fb              = false;
   g_no_proc            = false;
   g_pmm_page           = NULL;
+  g_pmm_frees          = 0;
+  g_vfs_reads          = 0;
   g_vfs_read_ok        = false;
   return 0;
 }
-
 
 static void align_down_already_aligned(void **state)
 {
@@ -154,7 +157,6 @@ static void align_down_zero(void **state)
   assert_int_equal(page_align_down(0), 0);
 }
 
-
 static void align_up_already_aligned(void **state)
 {
   (void)state;
@@ -175,7 +177,6 @@ static void align_up_zero(void **state)
   (void)state;
   assert_int_equal(page_align_up(0), 0);
 }
-
 
 static void build_flags_read_only(void **state)
 {
@@ -201,7 +202,6 @@ static void build_flags_no_prot(void **state)
   assert_false(f & VMM_WRITE);
 }
 
-
 static void mmap_zero_length_einval(void **state)
 {
   (void)state;
@@ -213,7 +213,8 @@ static void mmap_fixed_addr_zero_einval(void **state)
 {
   (void)state;
   /* MAP_FIXED with addr=0 is rejected */
-  u64 ret = sys_mmap(0, 0x1000, PROT_READ, MAP_FIXED | MAP_ANONYMOUS, (u64)-1, 0);
+  u64 ret =
+      sys_mmap(0, 0x1000, PROT_READ, MAP_FIXED | MAP_ANONYMOUS, (u64)-1, 0);
   assert_int_equal((i64)ret, -EINVAL);
 }
 
@@ -229,7 +230,9 @@ static void mmap_anon_succeeds_and_advances_base(void **state)
 {
   (void)state;
   u64 base_before = g_proc.mmap_base;
-  u64 ret = sys_mmap(0, 0x1000, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, (u64)-1, 0);
+  u64 ret         = sys_mmap(
+      0, 0x1000, PROT_READ | PROT_WRITE, MAP_ANONYMOUS | MAP_PRIVATE, (u64)-1, 0
+  );
   /* vmm_map_range_alloc succeeds (g_map_ok=true) so we get the base back */
   assert_true((i64)ret >= 0);
   /* mmap_base must have advanced */
@@ -240,10 +243,10 @@ static void mmap_alloc_fail_returns_enomem(void **state)
 {
   (void)state;
   g_map_ok = false;
-  u64 ret  = sys_mmap(0, 0x1000, PROT_READ, MAP_ANONYMOUS | MAP_PRIVATE, (u64)-1, 0);
+  u64 ret =
+      sys_mmap(0, 0x1000, PROT_READ, MAP_ANONYMOUS | MAP_PRIVATE, (u64)-1, 0);
   assert_int_equal((i64)ret, -ENOMEM);
 }
-
 
 static void mprotect_zero_length_is_noop(void **state)
 {
@@ -259,7 +262,6 @@ static void mprotect_nonzero_succeeds(void **state)
   assert_int_equal((i64)ret, 0);
 }
 
-
 static void munmap_zero_length_is_noop(void **state)
 {
   (void)state;
@@ -273,7 +275,6 @@ static void munmap_nonzero_succeeds(void **state)
   u64 ret = sys_munmap(0x1000, 0x1000, 0, 0, 0, 0);
   assert_int_equal((i64)ret, 0);
 }
-
 
 static void brk_zero_returns_current_break(void **state)
 {
@@ -290,12 +291,13 @@ static void brk_below_current_noop(void **state)
   assert_int_equal(brk, g_proc.program_break);
 }
 
-/* sys_mmap: no proc → ENOMEM */
+/* sys_mmap: no proc -> ENOMEM */
 static void mmap_no_proc_returns_enomem(void **state)
 {
   (void)state;
   g_no_proc = true;
-  u64 ret = sys_mmap(0, 0x1000, PROT_READ, MAP_ANONYMOUS | MAP_PRIVATE, (u64)-1, 0);
+  u64 ret =
+      sys_mmap(0, 0x1000, PROT_READ, MAP_ANONYMOUS | MAP_PRIVATE, (u64)-1, 0);
   assert_int_equal((i64)ret, -ENOMEM);
 }
 
@@ -304,8 +306,10 @@ static void mmap_fixed_valid_addr_does_not_advance_base(void **state)
 {
   (void)state;
   u64 base_before = g_proc.mmap_base;
-  u64 ret = sys_mmap(0x400000, 0x1000, PROT_READ | PROT_WRITE,
-                     MAP_FIXED | MAP_ANONYMOUS | MAP_PRIVATE, (u64)-1, 0);
+  u64 ret         = sys_mmap(
+      0x400000, 0x1000, PROT_READ | PROT_WRITE,
+      MAP_FIXED | MAP_ANONYMOUS | MAP_PRIVATE, (u64)-1, 0
+  );
   assert_int_equal(ret, 0x400000);
   assert_int_equal(g_proc.mmap_base, base_before); /* base not moved */
 }
@@ -314,9 +318,11 @@ static void mmap_fixed_valid_addr_does_not_advance_base(void **state)
 static void mmap_fixed_with_existing_mapping_unmaps_first(void **state)
 {
   (void)state;
-  g_phys = 0x1000; /* pretend the page is already mapped */
-  u64 ret = sys_mmap(0x400000, 0x1000, PROT_READ | PROT_WRITE,
-                     MAP_FIXED | MAP_ANONYMOUS, (u64)-1, 0);
+  g_phys  = 0x1000; /* pretend the page is already mapped */
+  u64 ret = sys_mmap(
+      0x400000, 0x1000, PROT_READ | PROT_WRITE, MAP_FIXED | MAP_ANONYMOUS,
+      (u64)-1, 0
+  );
   assert_int_equal(ret, 0x400000);
 }
 
@@ -326,10 +332,11 @@ static void mmap_fixed_fb_page_not_freed(void **state)
   (void)state;
   g_phys  = 0x2000;
   g_is_fb = true;
-  u64 ret = sys_mmap(0x400000, 0x1000, PROT_READ,
-                     MAP_FIXED | MAP_ANONYMOUS, (u64)-1, 0);
-  /* just ensure it didn't crash and returned valid address */
+  u64 ret = sys_mmap(
+      0x400000, 0x1000, PROT_READ, MAP_FIXED | MAP_ANONYMOUS, (u64)-1, 0
+  );
   assert_int_equal(ret, 0x400000);
+  assert_int_equal(g_pmm_frees, 0);
 }
 
 /* sys_mmap PROT_READ only: apply_final_prot called */
@@ -337,8 +344,8 @@ static void mmap_read_only_applies_final_prot(void **state)
 {
   (void)state;
   g_phys = 0x3000; /* page is mapped after vmm_map_range_alloc */
-  u64 ret = sys_mmap(0, 0x1000, PROT_READ,
-                     MAP_ANONYMOUS | MAP_PRIVATE, (u64)-1, 0);
+  u64 ret =
+      sys_mmap(0, 0x1000, PROT_READ, MAP_ANONYMOUS | MAP_PRIVATE, (u64)-1, 0);
   assert_true((i64)ret >= 0);
 }
 
@@ -349,8 +356,7 @@ static void mmap_file_backed_reads_data(void **state)
   g_phys        = 0x5000; /* backing page for reads */
   g_vfs_read_ok = true;
   /* fd=3, page-aligned offset, non-anonymous */
-  u64 ret = sys_mmap(0, 0x1000, PROT_READ | PROT_WRITE,
-                     MAP_PRIVATE, 3, 0x0000);
+  u64 ret = sys_mmap(0, 0x1000, PROT_READ | PROT_WRITE, MAP_PRIVATE, 3, 0x0000);
   assert_true((i64)ret >= 0);
 }
 
@@ -360,7 +366,7 @@ static void mmap_file_backed_read_only(void **state)
   (void)state;
   g_phys        = 0x5000;
   g_vfs_read_ok = true;
-  u64 ret = sys_mmap(0, 0x1000, PROT_READ, MAP_PRIVATE, 3, 0);
+  u64 ret       = sys_mmap(0, 0x1000, PROT_READ, MAP_PRIVATE, 3, 0);
   assert_true((i64)ret >= 0);
 }
 
@@ -368,8 +374,8 @@ static void mmap_file_backed_read_only(void **state)
 static void mmap_fd_minus1_is_anonymous(void **state)
 {
   (void)state;
-  u64 ret = sys_mmap(0, 0x1000, PROT_READ | PROT_WRITE,
-                     MAP_PRIVATE, (u64)-1, 0);
+  u64 ret =
+      sys_mmap(0, 0x1000, PROT_READ | PROT_WRITE, MAP_PRIVATE, (u64)-1, 0);
   assert_true((i64)ret >= 0);
 }
 
@@ -391,82 +397,79 @@ static void munmap_frees_mapped_page(void **state)
   assert_int_equal((i64)ret, 0);
 }
 
-/* sys_brk: no proc → returns 0 */
+/* sys_brk: no proc -> returns 0 */
 static void brk_no_proc_returns_zero(void **state)
 {
   (void)state;
-  g_no_proc   = true;
-  u64 brk     = sys_brk(0, 0, 0, 0, 0, 0);
+  g_no_proc = true;
+  u64 brk   = sys_brk(0, 0, 0, 0, 0, 0);
   assert_int_equal(brk, 0);
 }
 
-/* sys_brk: addr > program_break, pmm_alloc fails → returns current break */
+/* sys_brk: addr > program_break, pmm_alloc fails -> returns current break */
 static void brk_grow_pmm_fail_stays_at_current(void **state)
 {
   (void)state;
-  g_pmm_page = NULL; /* pmm_alloc returns NULL */
+  g_pmm_page  = NULL; /* pmm_alloc returns NULL */
   u64 new_brk = g_proc.program_break + PAGE_SIZE;
   u64 brk     = sys_brk(new_brk, 0, 0, 0, 0, 0);
   assert_int_equal(brk, g_proc.program_break); /* unchanged */
 }
 
-/* sys_brk: addr > program_break, pmm_alloc succeeds → advances break */
+/* sys_brk: addr > program_break, pmm_alloc succeeds -> advances break */
 static void brk_grow_succeeds(void **state)
 {
   (void)state;
   static u8 page[4096];
-  g_pmm_page           = page; /* valid page pointer */
-  u64 old_brk          = g_proc.program_break;
-  u64 new_brk          = old_brk + PAGE_SIZE;
-  u64 brk              = sys_brk(new_brk, 0, 0, 0, 0, 0);
+  g_pmm_page  = page; /* valid page pointer */
+  u64 old_brk = g_proc.program_break;
+  u64 new_brk = old_brk + PAGE_SIZE;
+  u64 brk     = sys_brk(new_brk, 0, 0, 0, 0, 0);
   assert_int_equal(brk, new_brk);
   assert_int_equal(g_proc.program_break, new_brk);
 }
 
-/* sys_mmap: aligned_len wraps (huge length) → -ENOMEM (line 122) */
-static void mmap_aligned_len_overflow_enomem(void **state) {
+/* sys_mmap: aligned_len wraps (huge length) -> -ENOMEM */
+static void mmap_aligned_len_overflow_enomem(void **state)
+{
   (void)state;
-  /* length near UINT64_MAX → page_align_up wraps → aligned_len < length */
-  u64 ret = sys_mmap(0, (u64)-1ULL, PROT_READ, MAP_ANONYMOUS | MAP_PRIVATE, (u64)-1, 0);
+  /* length near UINT64_MAX -> page_align_up wraps -> aligned_len < length */
+  u64 ret = sys_mmap(
+      0, (u64)-1ULL, PROT_READ, MAP_ANONYMOUS | MAP_PRIVATE, (u64)-1, 0
+  );
   assert_int_equal((i64)ret, -ENOMEM);
 }
 
-/* sys_mmap: end overflows or exceeds USER_SPACE_END → -ENOMEM (line 128) */
-static void mmap_end_overflow_enomem(void **state) {
+/* sys_mmap: end overflows or exceeds USER_SPACE_END -> -ENOMEM */
+static void mmap_end_overflow_enomem(void **state)
+{
   (void)state;
   /* Use MAP_FIXED with a very high addr so base+len > USER_SPACE_END */
-  u64 ret = sys_mmap(USER_SPACE_END - 0x1000, 0x10000,
-                     PROT_READ, MAP_FIXED | MAP_ANONYMOUS | MAP_PRIVATE,
-                     (u64)-1, 0);
+  u64 ret = sys_mmap(
+      USER_SPACE_END - 0x1000, 0x10000, PROT_READ,
+      MAP_FIXED | MAP_ANONYMOUS | MAP_PRIVATE, (u64)-1, 0
+  );
   assert_int_equal((i64)ret, -ENOMEM);
 }
 
-/* sys_mmap: file-backed with non-page-aligned offset → -EINVAL (line 191) */
-static void mmap_file_unaligned_offset_einval2(void **state) {
+/* sys_mmap: file-backed with non-page-aligned offset -> -EINVAL */
+static void mmap_file_unaligned_offset_einval2(void **state)
+{
   (void)state;
-  /* fd=3 (not -1), offset=1 (not page-aligned) → EINVAL */
+  /* fd=3 (not -1), offset=1 (not page-aligned) -> EINVAL */
   u64 ret = sys_mmap(0, 0x1000, PROT_READ, MAP_PRIVATE, 3, 1);
   assert_int_equal((i64)ret, -EINVAL);
 }
 
-/* fill_file_backed_pages: vfs_read returns 0 → break (line 100) */
-static void fill_file_backed_vfs_read_zero_breaks(void **state) {
+/* A file shorter than its mapping: the read stops at its end */
+static void fill_file_backed_vfs_read_zero_breaks(void **state)
+{
   (void)state;
-  /* g_vfs_read_ok=false → vfs_read returns 0 → break on first iteration */
-  /* g_phys=0 → vmm_get_phys returns 0 → break at line 91 instead */
-  /* Set g_phys non-zero and g_vfs_read_ok=false to hit line 100 */
-  g_phys         = 0x1000; /* non-zero so we pass line 90-91 */
-  g_vfs_read_ok  = false;  /* vfs_read returns 0 */
-  g_map_ok       = true;
-  g_pmm_page     = (void *)0x1000;
-  /* Call sys_mmap with file-backed anonymous-like but fd valid */
-  /* Actually call fill_file_backed_pages directly — it's static.
-   * Trigger via sys_mmap with file fd and g_vfs_read_ok=false. */
-  /* sys_mmap with file: g_vfs_read_ok=false → vfs_read=0 → fill does nothing */
-  u64 ret = sys_mmap(0, 0x1000, PROT_READ | PROT_WRITE, MAP_PRIVATE, 3, 0);
-  /* With g_map_ok=true and pmm_page non-null → succeeds (0 bytes filled) */
-  /* Just verify no crash */
-  (void)ret;
+  g_phys        = 0x1000;
+  g_vfs_read_ok = false;
+  u64 ret = sys_mmap(0, 0x2000, PROT_READ | PROT_WRITE, MAP_PRIVATE, 3, 0);
+  assert_int_equal(ret, 0x100000);
+  assert_int_equal(g_vfs_reads, 1);
 }
 
 int main(void)
@@ -498,8 +501,12 @@ int main(void)
       cmocka_unit_test_setup(munmap_nonzero_succeeds, setup),
       /* sys_mmap extra paths */
       cmocka_unit_test_setup(mmap_no_proc_returns_enomem, setup),
-      cmocka_unit_test_setup(mmap_fixed_valid_addr_does_not_advance_base, setup),
-      cmocka_unit_test_setup(mmap_fixed_with_existing_mapping_unmaps_first, setup),
+      cmocka_unit_test_setup(
+          mmap_fixed_valid_addr_does_not_advance_base, setup
+      ),
+      cmocka_unit_test_setup(
+          mmap_fixed_with_existing_mapping_unmaps_first, setup
+      ),
       cmocka_unit_test_setup(mmap_fixed_fb_page_not_freed, setup),
       cmocka_unit_test_setup(mmap_read_only_applies_final_prot, setup),
       cmocka_unit_test_setup(mmap_file_backed_reads_data, setup),

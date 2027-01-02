@@ -25,7 +25,7 @@
 
 #include "ata_internal.h"
 
-#define TIMEOUT_TICKS    500 /* 5 s at 100 Hz */
+#define TIMEOUT_TICKS    500 /* 2 s at 250 Hz */
 #define LBA28_LIMIT      0x10000000ULL
 #define MAX_RETRIES      3
 #define POLL_ITERS       500000
@@ -520,7 +520,7 @@ static i64 pio_write(ata_drive_t *d, u64 lba, u32 count, const void *buf)
  *
  * 4 KB blocks (8 sectors), 1024 entries = 4 MB total. LRU eviction by
  * monotonic counter. Hits (the common case after warm-up) skip DMA/PIO
- * entirely — clang's repeated ELF page reads now cost a memcpy. Misses
+ * entirely - clang's repeated ELF page reads now cost a memcpy. Misses
  * fetch a full 4 KB block so adjacent reads land hot.
  */
 
@@ -591,14 +591,6 @@ static i64 ata_read_raw(ata_drive_t *d, u64 lba, u32 count, void *buf)
   return r;
 }
 
-/**
- * @brief Read sectors from an ATA drive (cache + DMA/PIO fallback).
- * @param drive Drive index (0-3).
- * @param lba   Starting sector.
- * @param count Number of sectors.
- * @param buf   Output buffer.
- * @return 0 on success, negative errno on failure.
- */
 i64 ata_read(u8 drive, u64 lba, u32 count, void *buf)
 {
   if(drive >= 4 || !buf || count == 0)
@@ -658,14 +650,6 @@ i64 ata_read(u8 drive, u64 lba, u32 count, void *buf)
   return 0;
 }
 
-/**
- * @brief Write sectors to an ATA drive (DMA if available, else PIO).
- * @param drive Drive index (0-3).
- * @param lba   Starting sector.
- * @param count Number of sectors.
- * @param buf   Input buffer.
- * @return 0 on success, negative errno on failure.
- */
 i64 ata_write(u8 drive, u64 lba, u32 count, const void *buf)
 {
   if(drive >= 4 || !buf || count == 0)
@@ -693,10 +677,6 @@ i64 ata_write(u8 drive, u64 lba, u32 count, const void *buf)
   return r;
 }
 
-/**
- * @brief ATA IRQ handler — reading status clears the device's IRQ line.
- * @param channel Channel index (0 = primary, 1 = secondary).
- */
 void ata_irq(u8 channel)
 {
   if(channel >= 2)
@@ -774,7 +754,6 @@ static void init_dma(void)
   console_print("[ATA] DMA enabled\n");
 }
 
-/** @brief Initialize the ATA subsystem (channels, drives, IRQs, DMA). */
 void ata_init(void)
 {
   channels[0] = (ata_channel_t) {.base  = ATA_PRIMARY_DATA,
@@ -818,11 +797,6 @@ void ata_init(void)
   console_print("[ATA] Ready\n");
 }
 
-/**
- * @brief Get drive descriptor by index.
- * @param idx Drive index (0-3).
- * @return Drive pointer, or NULL if not present.
- */
 ata_drive_t *ata_get_drive(u8 idx)
 {
   if(idx >= 4 || !drives[idx].present)

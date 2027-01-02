@@ -52,29 +52,29 @@ static void ansi256_cube_index_16_is_black(void **state)
 static void ansi256_cube_index_231_is_max(void **state)
 {
   (void)state;
-  /* r=g=b=5 → axis(5)=215=0xD7 */
-  assert_int_equal(ansi256_to_rgb(231), 0xD7D7D7u);
+  /* r=g=b=5 -> level(5)=255 */
+  assert_int_equal(ansi256_to_rgb(231), 0xFFFFFFu);
 }
 
 static void ansi256_cube_pure_red(void **state)
 {
   (void)state;
-  /* index 196: r=5,g=0,b=0 → 0xD70000 */
-  assert_int_equal(ansi256_to_rgb(196), 0xD70000u);
+  /* index 196: r=5,g=0,b=0 -> 0xFF0000 */
+  assert_int_equal(ansi256_to_rgb(196), 0xFF0000u);
 }
 
 static void ansi256_cube_pure_green(void **state)
 {
   (void)state;
-  /* index 46: r=0,g=5,b=0 → 0x00D700 */
-  assert_int_equal(ansi256_to_rgb(46), 0x00D700u);
+  /* index 46: r=0,g=5,b=0 -> 0x00FF00 */
+  assert_int_equal(ansi256_to_rgb(46), 0x00FF00u);
 }
 
 static void ansi256_cube_pure_blue(void **state)
 {
   (void)state;
-  /* index 21: r=0,g=0,b=5 → 0x0000D7 */
-  assert_int_equal(ansi256_to_rgb(21), 0x0000D7u);
+  /* index 21: r=0,g=0,b=5 -> 0x0000FF */
+  assert_int_equal(ansi256_to_rgb(21), 0x0000FFu);
 }
 
 static void ansi256_grey_base(void **state)

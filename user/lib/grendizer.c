@@ -1,6 +1,6 @@
 /**
  * @file grendizer.c
- * @brief Grendizer argument-parsing library — flags, options, subcommands, and
+ * @brief Grendizer argument-parsing library - flags, options, subcommands, and
  * help generation.
  */
 
@@ -327,7 +327,7 @@ void gr_usage(const gr_spec *spec, FILE *stream)
   if(col > 32)
     col = 32;
 
-  /* Pass 2: print options — skip the section entirely when the table is empty.
+  /* Pass 2: print options - skip the section entirely when the table is empty.
    */
   if(spec->options->kind != GR_KIND_END) {
     (void)fprintf(stream, "\nOptions:\n");

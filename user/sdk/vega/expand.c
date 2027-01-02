@@ -3,8 +3,7 @@
  * @brief vega expansion: $-syntax in words, special vars, user vars.
  *
  * The expander writes into a growing heap buffer to keep the implementation
- * straightforward. User variable storage is a tiny static table — fine for
- * MVP; will be revisited if/when scoping gets richer.
+ * straightforward. User variables are in a small static table.
  */
 
 #include <stdlib.h>
@@ -113,10 +112,6 @@ static int buf_append(
     *buf = new_buf;
     *cap = new_cap;
   }
-  /* Guarantee *buf is non-null before the copy loop (realloc above ensures
-   * this; the explicit check gives the static analyser a definitive proof). */
-  if(!*buf)
-    return -1;
   char  *dst = *buf;
   size_t pos = *len_out;
   if(n > 0 && src)
@@ -232,7 +227,7 @@ static char *run_substitution(const char *cmd_str)
  * is malformed (no closing '}'), emits the literal '{' and returns 0 so the
  * caller continues past it.
  *
- * Used only inside double-quoted strings to interpolate variables — vega's
+ * Used only inside double-quoted strings to interpolate variables - vega's
  * cleaner alternative to ${NAME} (which still works via the $-prefix path). */
 static int expand_brace(const char *cur, char **buf, size_t *cap, size_t *len)
 {
@@ -276,7 +271,7 @@ static int expand_brace(const char *cur, char **buf, size_t *cap, size_t *len)
  * advance src + 1 + returned). On allocation failure returns -1. */
 static int expand_one(const char *cur, char **buf, size_t *cap, size_t *len)
 {
-  /* $? — last status */
+  /* $? - last status */
   if(*cur == '?') {
     char s[16] = {0};
     render_int(last_status, s);
@@ -285,7 +280,7 @@ static int expand_one(const char *cur, char **buf, size_t *cap, size_t *len)
     return 1;
   }
 
-  /* $$ — current PID */
+  /* $$ - current PID */
   if(*cur == '$') {
     if(pid_buf[0] == '\0')
       render_uint((unsigned long)getpid(), pid_buf);
@@ -294,7 +289,7 @@ static int expand_one(const char *cur, char **buf, size_t *cap, size_t *len)
     return 1;
   }
 
-  /* $(cmd) — command substitution */
+  /* $(cmd) - command substitution */
   if(*cur == '(') {
     const char *body_start = cur + 1;
     const char *p          = body_start;
@@ -358,7 +353,7 @@ static int expand_one(const char *cur, char **buf, size_t *cap, size_t *len)
     return (int)(p - cur) + 1; /* consumed { ... } */
   }
 
-  /* $NAME — bareword variable */
+  /* $NAME - bareword variable */
   if(is_name_start(*cur)) {
     const char *p = cur;
     while(is_name_cont(*p))
@@ -377,7 +372,7 @@ static int expand_one(const char *cur, char **buf, size_t *cap, size_t *len)
     return (int)(p - cur);
   }
 
-  /* Lone '$' followed by something non-special — emit the '$' literally. */
+  /* Lone '$' followed by something non-special - emit the '$' literally. */
   if(buf_append(buf, cap, len, "$", 1) < 0)
     return -1;
   return 0;
@@ -389,7 +384,7 @@ char *expand_word(const char *src)
     return NULL;
 
   /* Single-quoted tokens are prefixed with VEGA_LITERAL_SENTINEL by the
-   * lexer — emit the remainder verbatim, no $ or {} interpolation. */
+   * lexer - emit the remainder verbatim, no $ or {} interpolation. */
   if(src[0] == VEGA_LITERAL_SENTINEL) {
     return strdup_alcor(src + 1);
   }
@@ -410,7 +405,7 @@ char *expand_word(const char *src)
       p += consumed;
       continue;
     }
-    /* {name} interpolation — only kicks in when '{' is followed by a name
+    /* {name} interpolation - only kicks in when '{' is followed by a name
      * character, $, or ?, so stray literal braces stay literal. Inside
      * unquoted barewords '{' is a structural token (lexer-split), so this
      * effectively only matters for double-quoted strings. */
@@ -432,7 +427,7 @@ char *expand_word(const char *src)
   }
 
   if(!buf) {
-    /* Empty input — return empty heap string so caller can free uniformly. */
+    /* Empty input - return empty heap string so caller can free uniformly. */
     buf = (char *)malloc(1);
     if(buf)
       buf[0] = '\0';

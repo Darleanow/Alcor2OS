@@ -8,39 +8,16 @@
 #ifndef SHELL_H
 #define SHELL_H
 
-#include <dirent.h>
 #include <stdbool.h>
 #include <stddef.h>
-#include <stdint.h>
-#include <sys/stat.h>
 
 #define MAX_CMD_LEN 256
 #define MAX_PATH    256
 
-/* I/O */
-void sh_putchar(char c);
+/** @brief Write a string to the terminal. */
 void sh_puts(const char *s);
-void sh_putnum(long n);
-void sh_stdout_bytes(const void *buf, size_t len);
-
-/* Process / terminal */
-void sh_exit(int code);
-long sh_read(int fd, void *buf, size_t len);
-long sh_write(int fd, const void *buf, size_t len);
-int  sh_ioctl(int fd, unsigned long request, void *arg);
+/** @brief Clear the terminal and move the cursor to the top left. */
 void sh_clear(void);
-
-/* Filesystem */
-int            sh_open(const char *path, int flags);
-int            sh_close(int fd);
-DIR           *sh_opendir(const char *path);
-struct dirent *sh_readdir(DIR *dir);
-int            sh_closedir(DIR *dir);
-int            sh_stat(const char *path, struct stat *st);
-int            sh_mkdir(const char *path);
-int            sh_chdir(const char *path);
-char          *sh_getcwd(char *buf, size_t size);
-int            sh_unlink(const char *path);
 
 /**
  * @brief Check whether @p name is a shell builtin command.
@@ -130,8 +107,8 @@ const char *sh_hist_at(int idx);
 typedef enum
 {
   RL_EOF       = -1, /**< Ctrl-D on an empty line. */
-  RL_INTERRUPT = -2, /**< Ctrl-C — in-progress line is discarded. */
-  RL_CLEAR     = -3, /**< Ctrl-L — caller should clear the screen. */
+  RL_INTERRUPT = -2, /**< Ctrl-C - in-progress line is discarded. */
+  RL_CLEAR     = -3, /**< Ctrl-L - caller should clear the screen. */
 } rl_result_t;
 
 /**
@@ -162,7 +139,7 @@ void sh_write_prompt_header(void);
  * @brief Format the bottom-line prompt (`╰─ $ `) into @p out.
  *
  * @param out  Destination buffer (NUL-terminated on return).
- * @param cap  Capacity of @p out (≥ 32 bytes recommended for full prompt).
+ * @param cap  Capacity of @p out (>= 32 bytes recommended for full prompt).
  */
 void sh_format_prompt(char *out, size_t cap);
 
@@ -179,7 +156,7 @@ int sh_read_complete_statement(char *buf, size_t size);
 /**
  * @brief Source @p path as a vega script with stdout redirected to /dev/null.
  *
- * Acts like @c .bashrc — silently ignored if @p path doesn't exist. Restores
+ * Acts like @c .bashrc - silently ignored if @p path doesn't exist. Restores
  * the original stdout on return.
  *
  * @param path  Absolute path to the config file (e.g. @c "/home/.vconf").

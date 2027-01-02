@@ -3,7 +3,7 @@
  * @brief Read-only, buffer-backed filesystem populated from Limine modules.
  *
  * initfs ships the small userland utilities (@c /bin) inside the boot ISO
- * so they survive a wipe-free reboot — the persistent ext2 disk only needs
+ * so they survive a wipe-free reboot - the persistent ext2 disk only needs
  * to hold user data (@c /home, @c /tmp, @c /etc) and the heavier @c apps/
  * binaries that live under @c /usr/bin.
  *
@@ -22,7 +22,7 @@ void initfs_init(void);
 /**
  * @brief Add a virtual file to initfs.
  *
- * @p data must remain valid for the lifetime of the kernel — typically a
+ * @p data must remain valid for the lifetime of the kernel - typically a
  * Limine-loaded module address, which the bootloader keeps mapped.
  *
  * @param name  Filename without any path component (e.g. @c "ls").

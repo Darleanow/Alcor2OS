@@ -1,5 +1,4 @@
-/* Test-only: expose ATA cache and trim helpers for unit testing.
- * Included by ata.c (for prototypes) and by tests/unit/test_ata.c. */
+/* Sector cache of the ATA driver, shared with its unit tests. */
 
 #ifndef ALCOR2_DRIVERS_ATA_INTERNAL_H
 #define ALCOR2_DRIVERS_ATA_INTERNAL_H

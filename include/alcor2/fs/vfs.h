@@ -3,20 +3,14 @@
  * @brief Virtual File System orchestration layer.
  *
  * The VFS presents a uniform file-descriptor interface to processes while
- * dispatching I/O to interchangeable filesystem drivers.  Three distinct
- * layers are stacked on top of each other:
+ * dispatching I/O to interchangeable filesystem drivers.
  *
- * @par Architecture
- * - **Filesystem drivers** expose a ::fs_ops_t table.  Each driver registers
- *   a ::fs_type_t with ::vfs_register_fs and is selected by name at mount
- *   time.
- * - **Open File Table (OFT)** holds the kernel-side state for every open file
- *   description (a kernel-side open file description).  An OFT entry lives
- *   as long as at least one file descriptor references it; the reference count
- *   is managed by ::vfs_oft_retain and ::vfs_oft_release.
- * - **Per-process fd table** maps small integers (file descriptors) to OFT
- *   indices.  File descriptors 0–2 are reserved for stdio and handled by
- *   fallback paths in the I/O syscall layer.
+ * - **Filesystem drivers** expose a ::fs_ops_t table. Each one registers a
+ *   ::fs_type_t with ::vfs_register_fs and is selected by name at mount time.
+ * - The **open file table** holds the state of every open file. An entry lives
+ *   as long as a descriptor refers to it, see ::vfs_oft_retain and
+ *   ::vfs_oft_release.
+ * - The **per-process fd table** maps file descriptors to open files.
  *
  * @par Pipe integration
  * Pipes bypass the filesystem driver: their ::vfs_oft_entry_t carries a
@@ -25,8 +19,8 @@
  *
  * @par Mount resolution
  * Path lookup performs longest-prefix matching over the mount table.  All
- * paths are normalised before any driver call — consecutive slashes collapsed,
- * @c . and @c .. resolved — so drivers always receive a clean relative path.
+ * paths are normalised before any driver call - consecutive slashes collapsed,
+ * @c . and @c .. resolved - so drivers always receive a clean relative path.
  *
  * @par Working directory
  * The current working directory is stored per-process in @c proc_t::cwd.
@@ -47,7 +41,7 @@
  */
 #define VFS_FILE      1 /**< Regular file. */
 #define VFS_DIRECTORY 2 /**< Directory. */
-#define VFS_FIFO      3 /**< Pipe / FIFO — returned by ::vfs_fstat on pipe fds. */
+#define VFS_FIFO      3 /**< Pipe / FIFO - returned by ::vfs_fstat on pipe fds. */
 /** @} */
 
 /**
@@ -76,7 +70,7 @@ typedef struct
   u8  type;     /**< Node type: ::VFS_FILE, ::VFS_DIRECTORY, or ::VFS_FIFO. */
   u64 created;  /**< Creation timestamp (driver-defined units). */
   u64 modified; /**< Last-modified timestamp (driver-defined units). */
-  u64 dev;      /**< Device ID — mount index or a per-driver magic value. */
+  u64 dev;      /**< Device ID - mount index or a per-driver magic value. */
   u64 ino;      /**< Inode number; unique within a mounted volume. */
 } vfs_stat_t;
 
@@ -179,7 +173,7 @@ typedef struct
   /**
    * @brief Device control on an open handle.
    *
-   * Filesystem drivers without device semantics may leave this @c NULL — the
+   * Filesystem drivers without device semantics may leave this @c NULL - the
    * VFS reports @c -ENOTTY in that case.  Used by ramfs to surface character-
    * device callbacks (e.g. @c /dev/mouse).
    *
@@ -190,7 +184,7 @@ typedef struct
   /**
    * @brief Report I/O readiness for @c select / @c poll.
    *
-   * May be @c NULL — VFS treats an absent op as "always ready" (regular-file
+   * May be @c NULL - VFS treats an absent op as "always ready" (regular-file
    * semantics).
    *
    * @param fh      Open handle.
@@ -200,13 +194,13 @@ typedef struct
   u32 (*poll)(fs_handle_t fh, u32 events);
 } fs_ops_t;
 
-/** @name poll/select event bits — match Linux POLLIN / POLLOUT. */
+/** @name poll/select event bits - match Linux POLLIN / POLLOUT. */
 #define POLL_IN  0x001u
 #define POLL_OUT 0x004u
 /** @} */
 
 /**
- * @brief Filesystem type descriptor — registered once, instantiated per mount.
+ * @brief Filesystem type descriptor - registered once, instantiated per mount.
  */
 typedef struct
 {
@@ -295,7 +289,7 @@ typedef struct
   bool in_use;            /**< @c true when this slot is allocated. */
 } vfs_oft_entry_t;
 
-/** @name OFT kind — also used as pipe-direction argument to @c pipe_oft_release
+/** @name OFT kind - also used as pipe-direction argument to @c pipe_oft_release
  * @{ */
 #define VFS_KIND_FILE    0 /**< Regular file. */
 #define VFS_KIND_PIPE_RD 1 /**< Pipe, read end. */
@@ -338,11 +332,11 @@ i64 vfs_mount(const char *source, const char *target, const char *fstype);
  *
  * Resolves @p path (relative paths are anchored to the calling process's CWD),
  * finds the responsible mount via longest-prefix matching, and calls the
- * driver's @c open.  The resulting fd is the lowest available slot ≥ 3.
+ * driver's @c open.  The resulting fd is the lowest available slot >= 3.
  *
  * @param path   Absolute or CWD-relative path.
  * @param flags  Open flags: @c O_RDONLY, @c O_WRONLY, @c O_CREAT, etc.
- * @return New file descriptor (≥ 3) on success, or negative @c -errno.
+ * @return New file descriptor (>= 3) on success, or negative @c -errno.
  */
 i64 vfs_open(const char *path, u32 flags);
 
@@ -358,8 +352,10 @@ i64 vfs_open(const char *path, u32 flags);
  */
 vfs_file_ref_t *vfs_file_ref_create(i64 fd);
 void            vfs_file_ref_release(vfs_file_ref_t *ref);
-i64 vfs_file_ref_read_at(vfs_file_ref_t *ref, void *buf, u64 count, u64 offset);
-i64 vfs_file_ref_stat(vfs_file_ref_t *ref, vfs_stat_t *st);
+i64             vfs_file_ref_read_at(
+                const vfs_file_ref_t *ref, void *buf, u64 count, u64 offset
+            );
+i64 vfs_file_ref_stat(const vfs_file_ref_t *ref, vfs_stat_t *st);
 u64 vfs_file_ref_mount_id(const vfs_file_ref_t *ref);
 
 /** @brief File-cache invalidation callback, invoked after content changes. */
@@ -454,8 +450,9 @@ i64 vfs_rmdir(const char *path);
  *
  * @param fd     File descriptor for an open directory.
  * @param buf    Output buffer aligned to 8 bytes.
- * @param count  Buffer size in bytes (must be at least 32).
- * @return Total bytes written, 0 at end-of-directory, or negative @c -errno.
+ * @param count  Buffer size in bytes.
+ * @return Total bytes written, 0 at end-of-directory, @c -EINVAL if @p buf
+ *         cannot hold the next entry, or another negative @c -errno.
  */
 i64 vfs_getdents(i64 fd, void *buf, u64 count);
 
@@ -563,7 +560,7 @@ void vfs_proc_release_fds(i32 *fds);
 void vfs_proc_close_cloexec_fds(void);
 
 /**
- * @brief Duplicate @p oldfd, placing the clone at the lowest free fd ≥ 3.
+ * @brief Duplicate @p oldfd, placing the clone at the lowest free fd >= 3.
  * @return New file descriptor on success, @c -EBADF if @p oldfd is invalid.
  */
 i64 vfs_dup(i64 oldfd);
@@ -590,17 +587,14 @@ i32 vfs_select_read_ready(i64 fd);
  */
 i32 vfs_select_write_ready(i64 fd);
 
-/** @return @c true if @p fd refers to either end of a pipe. */
-bool vfs_fd_is_pipe(u64 fd);
-
 /** @return @c true if @p fd is currently open in the calling process. */
 bool vfs_fd_is_valid(i64 fd);
 
 /**
  * @brief Install a new fd pointing to an existing OFT slot.
  *
- * Searches for the lowest free fd ≥ 3 in the calling process.  Does NOT
- * increment the OFT refcount — the caller is responsible.
+ * Searches for the lowest free fd >= 3 in the calling process.  Does NOT
+ * increment the OFT refcount - the caller is responsible.
  *
  * @param oft_idx  Index of the target OFT slot.
  * @return New fd on success, @c -EMFILE if the process table is full.
@@ -619,7 +613,7 @@ i32 vfs_oft_alloc_pipe(i32 kind, void *pipe);
 /**
  * @brief Increment the refcount of OFT slot @p idx.
  *
- * Call when a new fd is made to share an existing file description — after
+ * Call when a new fd is made to share an existing file description - after
  * @c fork (via ::vfs_proc_inherit_fds) or after @c dup.
  *
  * @param idx  OFT slot index; silently ignored if out of range or not in use.

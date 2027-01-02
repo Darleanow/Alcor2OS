@@ -1,15 +1,44 @@
 /**
  * @file src/kernel/drivers/fb_console/sgr.c
- * @brief Select Graphic Rendition (SGR) handling — @c CSI @c m parsing.
+ * @brief Select Graphic Rendition (SGR) handling - @c CSI @c m parsing.
  *
  * SGR is the largest @c CSI subset by parameter count: bold/italic/underline
- * attrs, 8/16/256/truecolour fg+bg, and their resets. Lives in its own file
- * because @ref csi_sgr fans out to four kinds of param consumer (reset, attr,
- * basic colour, extended colour) and each is non-trivial on its own.
+ * attrs, 8/16/256/truecolour fg+bg, and their resets.
  */
 
 #include <alcor2/types.h>
 #include <kernel/drivers/fb_console/internal.h>
+
+/** @brief SGR codes, from ECMA-48 and xterm. */
+enum
+{
+  SGR_RESET          = 0,
+  SGR_BOLD           = 1,
+  SGR_ITALIC         = 3,
+  SGR_UNDERLINE      = 4,
+  SGR_BLINK          = 5,
+  SGR_REVERSE        = 7,
+  SGR_NO_BOLD        = 22,
+  SGR_NO_ITALIC      = 23,
+  SGR_NO_UNDERLINE   = 24,
+  SGR_NO_BLINK       = 25,
+  SGR_NO_REVERSE     = 27,
+  SGR_FG_BASE        = 30,
+  SGR_FG_END         = 37,
+  SGR_FG_EXTENDED    = 38,
+  SGR_FG_DEFAULT     = 39,
+  SGR_BG_BASE        = 40,
+  SGR_BG_END         = 47,
+  SGR_BG_EXTENDED    = 48,
+  SGR_BG_DEFAULT     = 49,
+  SGR_FG_BRIGHT_BASE = 90,
+  SGR_FG_BRIGHT_END  = 97,
+  SGR_BG_BRIGHT_BASE = 100,
+  SGR_BG_BRIGHT_END  = 107,
+  /* Second parameter of 38 and 48. */
+  SGR_EXT_FORM_TRUECOLOR = 2,
+  SGR_EXT_FORM_256       = 5
+};
 
 /**
  * @brief Reset @c cur_fg / @c cur_bg / @c cur_attr to the boot defaults.
@@ -26,7 +55,7 @@ static void sgr_reset(void)
 
 /**
  * @brief Update @c cur_attr from a single-param attribute code (bold,
- *        italic, …, or the corresponding @c 21/22/23/… reset).
+ *        italic, ..., or the corresponding @c 21/22/23/... reset).
  *
  * @param p  SGR code already known to be in the attribute range.
  * @return @c true if @p p matched an attribute code; @c false if the caller
@@ -96,11 +125,11 @@ static bool sgr_apply_basic_color(int p)
     return true;
   }
   if(p >= SGR_BG_BASE && p <= SGR_BG_END) {
-    fb_ctx.cur_bg = ansi16_bg[p - SGR_BG_BASE];
+    fb_ctx.cur_bg = ansi16_fg[p - SGR_BG_BASE];
     return true;
   }
   if(p >= SGR_BG_BRIGHT_BASE && p <= SGR_BG_BRIGHT_END) {
-    fb_ctx.cur_bg = ansi16_bg[p - SGR_BG_BRIGHT_BASE];
+    fb_ctx.cur_bg = ansi16_fg[p - SGR_BG_BRIGHT_BASE];
     return true;
   }
   return false;
@@ -132,10 +161,8 @@ static bool sgr_apply_extended_color(const int *pv, int np, int *pi)
     colour = ansi256_to_rgb((unsigned)pv[*pi + 2]);
     *pi += 2;
   } else if(form == SGR_EXT_FORM_TRUECOLOR && *pi + 4 < np) {
-    u32 r  = (u32)pv[*pi + 2] & BYTE_MASK;
-    u32 g  = (u32)pv[*pi + 3] & BYTE_MASK;
-    u32 b  = (u32)pv[*pi + 4] & BYTE_MASK;
-    colour = (r << BGRA_RED_SHIFT) | (g << BGRA_GREEN_SHIFT) | b;
+    colour = ((u32)pv[*pi + 2] & 0xFFu) << 16 |
+             ((u32)pv[*pi + 3] & 0xFFu) << 8 | ((u32)pv[*pi + 4] & 0xFFu);
     *pi += 4;
   } else {
     return false;
@@ -148,8 +175,7 @@ static bool sgr_apply_extended_color(const int *pv, int np, int *pi)
 }
 
 /** @brief Maximum SGR params consumed in one @c CSI @c m sequence. xterm caps
- * at 16; 32 gives headroom for pathological RGB stacks without growing the
- * kernel stack noticeably. */
+ * at 16. */
 #define SGR_MAX_PARAMS 32
 
 void csi_sgr(void)

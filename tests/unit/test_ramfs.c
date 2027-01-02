@@ -189,11 +189,12 @@ static void ram_open_directory(void **state) {
   assert_non_null(fh);
 }
 
-/* ram_close: does not crash */
+/* ram_close: the file outlives its handle */
 static void ram_close_is_noop(void **state) {
   (void)state;
   fs_handle_t fh = ram_open(NULL, "/f", O_CREAT | O_WRONLY);
   ram_close(fh);
+  assert_ptr_equal(ram_open(NULL, "/f", O_RDONLY), fh);
 }
 
 /* ram_read: offset past end returns 0 */
@@ -271,9 +272,9 @@ static void ram_readdir_returns_children(void **state) {
   char name[64];
   vfs_stat_t st;
   assert_int_equal(ram_readdir(fh, 0, name, &st), 1);
-  assert_int_equal(ram_readdir(fh, 0, name, NULL), 1); /* st==NULL → if(st) false branch */
+  assert_int_equal(ram_readdir(fh, 0, name, NULL), 1); /* st==NULL -> if(st) false branch */
   assert_int_equal(ram_readdir(fh, 1, name, &st), 1);
-  assert_int_equal(ram_readdir(fh, 3, name, NULL), 0); /* index > count → child==NULL in loop */
+  assert_int_equal(ram_readdir(fh, 3, name, NULL), 0); /* index > count -> child==NULL in loop */
 }
 
 /* ram_readdir: on non-directory returns -ENOTDIR */
@@ -345,7 +346,7 @@ static void ram_unlink_non_first_child(void **state) {
   ram_open(NULL, "/f1", O_CREAT | O_WRONLY);
   ram_open(NULL, "/f2", O_CREAT | O_WRONLY);
   ram_open(NULL, "/f3", O_CREAT | O_WRONLY);
-  /* prepend: f3->f2->f1; delete f1 (third) → prev traverses f3, then f2 */
+  /* prepend: f3->f2->f1; delete f1 (third) -> prev traverses f3, then f2 */
   assert_int_equal(ram_unlink(NULL, "/f1"), 0);
   assert_null(ram__resolve("/f1"));
   assert_non_null(ram__resolve("/f2"));
@@ -452,7 +453,7 @@ static void ram_mkdir_already_exists(void **state) {
   assert_int_equal((i64)ram_mkdir(NULL, "/existdir"), -EEXIST);
 }
 
-/* ram_read: count > available bytes — truncated to avail */
+/* ram_read: count > available bytes - truncated to avail */
 static void ram_read_count_clamped_to_avail(void **state) {
   (void)state;
   fs_handle_t fh = ram_open(NULL, "/clamp", O_CREAT | O_WRONLY);
@@ -469,13 +470,13 @@ static void ram_rmdir_non_first_child(void **state) {
   ram_mkdir(NULL, "/sub1");
   ram_mkdir(NULL, "/sub2");
   ram_mkdir(NULL, "/sub3");
-  /* prepend: sub3->sub2->sub1; delete sub1 (third) → prev traverses sub3, then sub2 */
+  /* prepend: sub3->sub2->sub1; delete sub1 (third) -> prev traverses sub3, then sub2 */
   assert_int_equal(ram_rmdir(NULL, "/sub1"), 0);
   assert_null(ram__resolve("/sub1"));
   assert_non_null(ram__resolve("/sub2"));
 }
 
-/* ram_mkdir: no last slash → -EINVAL */
+/* ram_mkdir: no last slash -> -EINVAL */
 static void ram_mkdir_no_slash_einval(void **state) {
   (void)state;
   /* Path with no slash at all is caught by the no-last-slash guard */
@@ -491,7 +492,7 @@ static void ram_write_near_overflow_efbig(void **state) {
   assert_int_equal((i64)ram_write(fh, "x", 10, big_offset), -EFBIG);
 }
 
-/* ram__create_node OOM → ram_open O_CREAT returns NULL */
+/* ram__create_node OOM -> ram_open O_CREAT returns NULL */
 static void ram_open_creat_oom(void **state) {
   (void)state;
   /* root node consumed 1 kzalloc in ramfs_init; next kzalloc fails */
@@ -513,49 +514,49 @@ static void ram_open_trunc_resets_size(void **state) {
   assert_int_equal(node->size, 0);
 }
 
-/* ram_write: krealloc fails when capacity needs to grow → -ENOMEM */
+/* ram_write: krealloc fails when capacity needs to grow -> -ENOMEM */
 static void ram_write_krealloc_fail_enomem(void **state) {
   (void)state;
   fs_handle_t fh = ram_open(NULL, "/f", O_CREAT | O_WRONLY);
   g_krealloc_fail_after = 0;
   char buf[64];
-  /* Write past current capacity (0) → krealloc needed → fails */
+  /* Write past current capacity (0) -> krealloc needed -> fails */
   assert_int_equal((i64)ram_write(fh, buf, 64, 0), -ENOMEM);
 }
 
-/* ram_mkdir: ram__create_node OOM → -ENOMEM */
+/* ram_mkdir: ram__create_node OOM -> -ENOMEM */
 static void ram_mkdir_oom(void **state) {
   (void)state;
   g_kzalloc_fail_after = 0;
   assert_int_equal((i64)ram_mkdir(NULL, "/newdir"), -ENOMEM);
 }
 
-/* ram__resolve: path with trailing slash component → breaks cleanly */
+/* ram__resolve: path with trailing slash component -> breaks cleanly */
 static void ram_resolve_trailing_slash(void **state) {
   (void)state;
-  /* "/testdir/" — the trailing slash creates an empty component after split */
+  /* "/testdir/" - the trailing slash creates an empty component after split */
   ram_mkdir(NULL, "/testdir");
   ram_node_t *node = ram__resolve("/testdir/");
   /* Should return the directory node */
   assert_non_null(node);
 }
 
-/* ramfs_chardev_register: null ops → -EINVAL */
+/* ramfs_chardev_register: null ops -> -EINVAL */
 static void ramfs_chardev_register_null_ops_einval(void **state) {
   (void)state;
   assert_int_equal((i64)ramfs_chardev_register("/x", NULL, NULL), -EINVAL);
 }
 
-/* ramfs_chardev_register: path already exists → -EEXIST */
+/* ramfs_chardev_register: path already exists -> -EEXIST */
 static void ramfs_chardev_register_eexist(void **state) {
   (void)state;
   ramfs_chardev_ops_t cops = {0};
-  /* Register directly under root — parent is "/" which exists */
+  /* Register directly under root - parent is "/" which exists */
   assert_int_equal(ramfs_chardev_register("/mydev", &cops, NULL), 0);
   assert_int_equal((i64)ramfs_chardev_register("/mydev", &cops, NULL), -EEXIST);
 }
 
-/* ramfs_chardev_register: OOM → -ENOMEM */
+/* ramfs_chardev_register: OOM -> -ENOMEM */
 static void ramfs_chardev_register_oom_enomem(void **state) {
   (void)state;
   ramfs_chardev_ops_t cops = {0};
@@ -564,10 +565,10 @@ static void ramfs_chardev_register_oom_enomem(void **state) {
   assert_int_equal((i64)ramfs_chardev_register("/newdev2", &cops, NULL), -ENOMEM);
 }
 
-/* ramfs_init: idempotent — second call returns early (line 421) */
+/* ramfs_init: idempotent - second call returns early */
 static void ramfs_init_idempotent(void **state) {
   (void)state;
-  ramfs_init(); /* root already set → early return */
+  ramfs_init(); /* root already set -> early return */
   assert_non_null(root);
 }
 
@@ -585,31 +586,31 @@ static void ram_unlink_frees_data(void **state) {
   assert_null(ram__resolve("/withdata"));
 }
 
-/* ram_open O_CREAT: path has no slash → NULL (line 113) */
+/* ram_open O_CREAT: path has no slash -> NULL */
 static void ram_open_creat_no_slash_null(void **state) {
   (void)state;
   fs_handle_t fh = ram_open(NULL, "noslash", O_CREAT | O_WRONLY);
   assert_null(fh);
 }
 
-/* ram_open O_CREAT: parent is a file not a dir → NULL (line 126) */
+/* ram_open O_CREAT: parent is a file not a dir -> NULL */
 static void ram_open_creat_parent_not_dir_null(void **state) {
   (void)state;
   /* Create a file, then try to create inside it */
   ram_open(NULL, "/myfile", O_CREAT | O_WRONLY);
-  /* Try /myfile/sub — parent is a file not a dir */
+  /* Try /myfile/sub - parent is a file not a dir */
   fs_handle_t fh = ram_open(NULL, "/myfile/sub", O_CREAT | O_WRONLY);
   assert_null(fh);
 }
 
-/* ram_write: end wraps around (offset + count overflows) → -EFBIG (line 186) */
+/* ram_write: end wraps around (offset + count overflows) -> -EFBIG */
 static void ram_write_end_overflow_efbig(void **state) {
   (void)state;
   fs_handle_t fh = ram_open(NULL, "/f", O_CREAT | O_WRONLY);
-  /* offset near UINT64_MAX → end = offset + count wraps → end > UINT64_MAX - 1023 */
+  /* offset near UINT64_MAX -> end = offset + count wraps -> end > UINT64_MAX - 1023 */
   u64 huge_offset = (u64)-1023ULL - 1ULL; /* end = huge + 1 wraps */
   char buf[1] = "x";
-  /* end = huge_offset + 1 > (u64)-1 - 1023u → -EFBIG */
+  /* end = huge_offset + 1 > (u64)-1 - 1023u -> -EFBIG */
   i64 ret = (i64)ram_write(fh, buf, 1, huge_offset);
   assert_int_equal(ret, -EFBIG);
 }
@@ -679,7 +680,6 @@ int main(void) {
       cmocka_unit_test_setup(ram_rmdir_non_first_child, reset_ramfs),
       cmocka_unit_test_setup(ram_mkdir_no_slash_einval, reset_ramfs),
       cmocka_unit_test_setup(ram_write_near_overflow_efbig, reset_ramfs),
-      /* new coverage */
       cmocka_unit_test_setup(ram_open_creat_oom, reset_ramfs),
       cmocka_unit_test_setup(ram_open_trunc_resets_size, reset_ramfs),
       cmocka_unit_test_setup(ram_write_krealloc_fail_enomem, reset_ramfs),

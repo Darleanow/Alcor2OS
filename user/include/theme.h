@@ -1,16 +1,16 @@
 /**
  * @file theme.h
- * @brief Semantic colour roles — swap this file to change the active theme.
+ * @brief Semantic colour roles - swap this file to change the active theme.
  *
  * All application code should include <theme.h>, never a palette directly.
  * Roles:
- *   PRIMARY  — main interactive element (directories, borders, selection)
- *   ACCENT   — secondary highlight (hostname, status bar, titles)
- *   SUCCESS  — positive / executable
- *   WARNING  — caution
- *   TEXT     — normal readable text
- *   SUBTEXT  — secondary / dimmer text (paths, hints)
- *   DIM      — muted chrome (separator lines, overlay)
+ *   PRIMARY  - main interactive element (directories, borders, selection)
+ *   ACCENT   - secondary highlight (hostname, status bar, titles)
+ *   SUCCESS  - positive / executable
+ *   WARNING  - caution
+ *   TEXT     - normal readable text
+ *   SUBTEXT  - secondary / dimmer text (paths, hints)
+ *   DIM      - muted chrome (separator lines, overlay)
  */
 
 #pragma once

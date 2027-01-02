@@ -65,8 +65,8 @@
 #define SA_SIGINFO   0x00000004u /* inert */
 #define SA_RESTORER  0x04000000u /* inert */
 #define SA_RESTART   0x10000000u /* inert */
-#define SA_NODEFER   0x40000000u /* honored — see proc_check_signals */
-#define SA_RESETHAND 0x80000000u /* honored — see proc_check_signals */
+#define SA_NODEFER   0x40000000u /* honored - see proc_check_signals */
+#define SA_RESETHAND 0x80000000u /* honored - see proc_check_signals */
 /** @} */
 
 /** @name rt_sigprocmask 'how' values
@@ -85,7 +85,7 @@ typedef struct
 {
   u64 sa_handler;  /**< Handler address, SIG_DFL (0), or SIG_IGN (1) */
   u64 sa_flags;    /**< SA_* flags */
-  u64 sa_restorer; /**< Restorer trampoline — calls rt_sigreturn */
+  u64 sa_restorer; /**< Restorer trampoline - calls rt_sigreturn */
   u64 sa_mask;     /**< Additional signals to block during handler */
 } k_sigaction_t;
 
@@ -125,14 +125,14 @@ void proc_check_signals(void *frame);
  * wakes it if it is blocked.
  *
  * @param pid    Target process ID.
- * @param signum Signal number (1 … NSIG-1).
+ * @param signum Signal number (1 ... NSIG-1).
  */
 void proc_signal(u64 pid, int signum);
 
 /**
  * @brief Deliver @p signum to every live process.
  *
- * Used by kernel-side events that touch all processes — currently SIGWINCH
+ * Used by kernel-side events that touch all processes - currently SIGWINCH
  * when the framebuffer cell grid reflows. Skips FREE and ZOMBIE slots.
  */
 void proc_signal_broadcast(int signum);

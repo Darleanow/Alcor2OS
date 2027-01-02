@@ -15,7 +15,7 @@
 #define STORE_BLOCKS 16
 #define BLOCK_SZ     1024u
 
-static u8 g_blocks[STORE_BLOCKS][BLOCK_SZ];
+static u8   g_blocks[STORE_BLOCKS][BLOCK_SZ];
 
 static bool g_malloc_fail = false;
 static bool g_read_fail   = false;
@@ -23,7 +23,7 @@ static bool g_write_fail  = false;
 static bool g_sparse      = false;
 static bool g_alloc_fail  = false;
 
-static int reset(void **s)
+static int  reset(void **s)
 {
   (void)s;
   memset(g_blocks, 0, sizeof(g_blocks));
@@ -171,7 +171,7 @@ static void aligned_len_already_aligned(void **state)
   /* Find name_len such that base + name_len % 4 == 0. */
   u32 pad =
       (EXT2_DIRENT_ALIGN - (base % EXT2_DIRENT_ALIGN)) % EXT2_DIRENT_ALIGN;
-  u32 n = pad; /* total = base + pad → aligned */
+  u32 n = pad; /* total = base + pad -> aligned */
   assert_int_equal(dirent_aligned_len(n) % EXT2_DIRENT_ALIGN, 0);
 }
 
@@ -182,7 +182,7 @@ static void aligned_len_always_multiple_of_4(void **state)
     assert_int_equal(dirent_aligned_len(n) % EXT2_DIRENT_ALIGN, 0);
 }
 
-/* dir_block_find_name — build a minimal in-memory dirent block. */
+/* dir_block_find_name - build a minimal in-memory dirent block. */
 
 static void build_dirent(u8 *buf, u32 *off, u32 ino, const char *name)
 {
@@ -243,7 +243,7 @@ static void find_name_stops_on_zero_rec_len(void **state)
   (void)state;
   u8 block[512];
   memset(block, 0, sizeof(block));
-  /* rec_len=0 at start → immediate stop, no entry found. */
+  /* rec_len=0 at start -> immediate stop, no entry found. */
   assert_null(dir_block_find_name(block, sizeof(block), "foo", 3));
 }
 
@@ -385,167 +385,182 @@ static void try_insert_fails_when_no_slack(void **state)
 }
 
 /* Public API Tests */
-static ext2_volume_t make_vol(void) {
+static ext2_volume_t make_vol(void)
+{
   ext2_volume_t v;
   memset(&v, 0, sizeof(v));
-  v.block_size = BLOCK_SZ;
-  v.inode_size = 128;
+  v.block_size       = BLOCK_SZ;
+  v.inode_size       = 128;
   v.inodes_per_group = 8;
   return v;
 }
 
-static void pub_dir_is_empty_true(void **state) {
+static void pub_dir_is_empty_true(void **state)
+{
   (void)state;
   ext2_volume_t v = make_vol();
-  ext2_inode_t dir;
+  ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size = BLOCK_SZ;
-  
+
   u32 block_num = get_block_num(&v, &dir, 0);
-  u32 off = 0;
+  u32 off       = 0;
   build_dirent(g_blocks[block_num], &off, 1, ".");
   build_dirent(g_blocks[block_num], &off, 2, "..");
-  
+
   assert_true(dir_is_empty(&v, &dir));
 }
 
-static void pub_dir_is_empty_false(void **state) {
+static void pub_dir_is_empty_false(void **state)
+{
   (void)state;
   ext2_volume_t v = make_vol();
-  ext2_inode_t dir;
+  ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size = BLOCK_SZ;
-  
+
   u32 block_num = get_block_num(&v, &dir, 0);
-  u32 off = 0;
+  u32 off       = 0;
   build_dirent(g_blocks[block_num], &off, 1, ".");
   build_dirent(g_blocks[block_num], &off, 2, "..");
   build_dirent(g_blocks[block_num], &off, 3, "foo");
-  
+
   assert_false(dir_is_empty(&v, &dir));
 }
 
-static void pub_dir_find_entry_success(void **state) {
+static void pub_dir_find_entry_success(void **state)
+{
   (void)state;
   ext2_volume_t v = make_vol();
-  ext2_inode_t dir;
+  ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size = 2 * BLOCK_SZ;
-  
+
   u32 b1 = get_block_num(&v, &dir, 0);
   u32 b2 = get_block_num(&v, &dir, 1);
-  
+
   u32 off1 = 0;
   build_dirent(g_blocks[b1], &off1, 10, "foo");
-  
+
   u32 off2 = 0;
   build_dirent(g_blocks[b2], &off2, 20, "bar");
-  
+
   u32 out_ino;
-  u8 out_type;
+  u8  out_type;
   assert_int_equal(dir_find_entry(&v, &dir, "bar", &out_ino, &out_type), 0);
   assert_int_equal(out_ino, 20);
 }
 
-static void pub_dir_find_entry_failure(void **state) {
+static void pub_dir_find_entry_failure(void **state)
+{
   (void)state;
   ext2_volume_t v = make_vol();
-  ext2_inode_t dir;
+  ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size = BLOCK_SZ;
-  
-  u32 b1 = get_block_num(&v, &dir, 0);
+
+  u32 b1   = get_block_num(&v, &dir, 0);
   u32 off1 = 0;
   build_dirent(g_blocks[b1], &off1, 10, "foo");
-  
+
   u32 out_ino;
-  u8 out_type;
-  assert_int_equal(dir_find_entry(&v, &dir, "baz", &out_ino, &out_type), -ENOENT);
+  u8  out_type;
+  assert_int_equal(
+      dir_find_entry(&v, &dir, "baz", &out_ino, &out_type), -ENOENT
+  );
 }
 
-static void pub_dir_add_entry_slack(void **state) {
+static void pub_dir_add_entry_slack(void **state)
+{
   (void)state;
   ext2_volume_t v = make_vol();
-  ext2_inode_t dir;
+  ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size = BLOCK_SZ;
-  
-  u32 b1 = get_block_num(&v, &dir, 0);
+
+  u32            b1   = get_block_num(&v, &dir, 0);
   ext2_dirent_t *seed = (ext2_dirent_t *)g_blocks[b1];
-  seed->inode = 1;
-  seed->rec_len = BLOCK_SZ;
-  seed->name_len = 1;
-  seed->name[0] = '.';
-  
-  assert_int_equal(dir_add_entry(&v, 100, &dir, "new", 42, EXT2_FT_REG_FILE), 0);
-  
+  seed->inode         = 1;
+  seed->rec_len       = BLOCK_SZ;
+  seed->name_len      = 1;
+  seed->name[0]       = '.';
+
+  assert_int_equal(
+      dir_add_entry(&v, 100, &dir, "new", 42, EXT2_FT_REG_FILE), 0
+  );
+
   u32 out_ino;
-  u8 out_type;
+  u8  out_type;
   assert_int_equal(dir_find_entry(&v, &dir, "new", &out_ino, &out_type), 0);
   assert_int_equal(out_ino, 42);
 }
 
-static void pub_dir_add_entry_new_block(void **state) {
+static void pub_dir_add_entry_new_block(void **state)
+{
   (void)state;
   ext2_volume_t v = make_vol();
-  ext2_inode_t dir;
+  ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size = BLOCK_SZ;
-  
-  u32 b1 = get_block_num(&v, &dir, 0);
+
+  u32 b1  = get_block_num(&v, &dir, 0);
   u32 off = 0;
-  // Fill the 1024-byte block perfectly.
-  // 1024 / 256 = 4 entries of rec_len 256.
-  // A rec_len of 256 requires a name_len of at least 256 - 8 - 3 = 245.
-  // We'll use name_len = 248 to get exact 256 aligned size.
+  /* Four entries of 8 + 248 bytes leave no room in the block */
   for(int i = 0; i < 4; i++) {
     ext2_dirent_t *de = (ext2_dirent_t *)(g_blocks[b1] + off);
-    de->inode = 1;
-    de->rec_len = 256;
-    de->name_len = 248;
+    de->inode         = 1;
+    de->rec_len       = 256;
+    de->name_len      = 248;
     off += 256;
   }
-  
-  assert_int_equal(dir_add_entry(&v, 100, &dir, "new2", 43, EXT2_FT_REG_FILE), 0);
+
+  assert_int_equal(
+      dir_add_entry(&v, 100, &dir, "new2", 43, EXT2_FT_REG_FILE), 0
+  );
   assert_int_equal(dir.i_size, 2 * BLOCK_SZ);
-  
+
   u32 out_ino;
-  u8 out_type;
+  u8  out_type;
   assert_int_equal(dir_find_entry(&v, &dir, "new2", &out_ino, &out_type), 0);
   assert_int_equal(out_ino, 43);
 }
 
-static void pub_dir_remove_entry_success(void **state) {
+static void pub_dir_remove_entry_success(void **state)
+{
   (void)state;
   ext2_volume_t v = make_vol();
-  ext2_inode_t dir;
+  ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size = BLOCK_SZ;
-  
-  u32 b1 = get_block_num(&v, &dir, 0);
+
+  u32 b1  = get_block_num(&v, &dir, 0);
   u32 off = 0;
   build_dirent(g_blocks[b1], &off, 10, "foo");
-  
+
   assert_int_equal(dir_remove_entry(&v, &dir, "foo"), 0);
-  
+
   u32 out_ino;
-  u8 out_type;
-  assert_int_equal(dir_find_entry(&v, &dir, "foo", &out_ino, &out_type), -ENOENT);
+  u8  out_type;
+  assert_int_equal(
+      dir_find_entry(&v, &dir, "foo", &out_ino, &out_type), -ENOENT
+  );
 }
 
-static void pub_dir_remove_entry_failure(void **state) {
+static void pub_dir_remove_entry_failure(void **state)
+{
   (void)state;
   ext2_volume_t v = make_vol();
-  ext2_inode_t dir;
+  ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size = BLOCK_SZ;
 
-  u32 b1 = get_block_num(&v, &dir, 0);
+  u32 b1  = get_block_num(&v, &dir, 0);
   u32 off = 0;
   build_dirent(g_blocks[b1], &off, 10, "foo");
-  /* Extend last entry rec_len to fill the entire block → loop exits normally */
+  /* Extend last entry rec_len to fill the entire block -> loop exits normally
+   */
   ext2_dirent_t *de = (ext2_dirent_t *)g_blocks[b1];
-  de->rec_len = BLOCK_SZ;
+  de->rec_len       = BLOCK_SZ;
 
   assert_int_equal(dir_remove_entry(&v, &dir, "bar"), -ENOENT);
 }
@@ -554,40 +569,31 @@ static void pub_dir_remove_entry_failure(void **state) {
 static void dir_find_entry_kmalloc_fail(void **state)
 {
   (void)state;
-  ext2_volume_t  vol = {.block_size = BLOCK_SZ};
-  ext2_inode_t   dir_inode;
+  ext2_volume_t vol = {.block_size = BLOCK_SZ};
+  ext2_inode_t  dir_inode;
   memset(&dir_inode, 0, sizeof(dir_inode));
   dir_inode.i_size = BLOCK_SZ;
   u32 out_ino;
   u8  out_type;
   g_malloc_fail = true;
-  i64 ret = dir_find_entry(&vol, &dir_inode, "foo", &out_ino, &out_type);
+  i64 ret       = dir_find_entry(&vol, &dir_inode, "foo", &out_ino, &out_type);
   assert_int_equal(ret, -ENOMEM);
 }
 
-/* dir_find_entry: vol_read_block fails → -EIO */
-static void dir_find_entry_read_fails(void **state)
+static void dir_find_entry_empty_dir(void **state)
 {
   (void)state;
-  /* get_block_num returns fb+1, so file_block 0 → disk block 1.
-     Block 1 is in range so read_block succeeds normally.
-     Use STORE_BLOCKS as the return to force -EIO. */
-  /* Override get_block_num to return STORE_BLOCKS (out of range) */
-  /* Can't easily override static mock. Instead make block size tiny so
-     inode.i_size causes the scan to access a block num >= STORE_BLOCKS. */
-  ext2_volume_t  vol = {.block_size = BLOCK_SZ};
-  ext2_inode_t   dir_inode;
-  memset(&dir_inode, 0, sizeof(dir_inode));
-  /* i_size = 0 → loop doesn't execute */
-  dir_inode.i_size = 0;
+  ext2_volume_t vol = make_vol();
+  ext2_inode_t  dir;
+  memset(&dir, 0, sizeof(dir));
   u32 out_ino;
   u8  out_type;
-  /* With i_size=0, loop never runs, returns -ENOENT */
-  i64 ret = dir_find_entry(&vol, &dir_inode, "foo", &out_ino, &out_type);
-  assert_int_equal(ret, -ENOENT);
+  assert_int_equal(
+      dir_find_entry(&vol, &dir, "foo", &out_ino, &out_type), -ENOENT
+  );
 }
 
-/* dir_add_entry: kmalloc fails → -ENOMEM */
+/* dir_add_entry: kmalloc fails -> -ENOMEM */
 static void dir_add_entry_kmalloc_fail(void **state)
 {
   (void)state;
@@ -600,7 +606,7 @@ static void dir_add_entry_kmalloc_fail(void **state)
   assert_int_equal(ret, -ENOMEM);
 }
 
-/* dir_is_empty: kmalloc fails → returns false */
+/* dir_is_empty: kmalloc fails -> returns false */
 static void dir_is_empty_kmalloc_fail(void **state)
 {
   (void)state;
@@ -612,7 +618,7 @@ static void dir_is_empty_kmalloc_fail(void **state)
   assert_false(dir_is_empty(&vol, &dir_inode));
 }
 
-/* dir_remove_entry: kmalloc fails → returns false */
+/* dir_remove_entry: kmalloc fails -> returns false */
 static void dir_remove_entry_kmalloc_fail(void **state)
 {
   (void)state;
@@ -621,12 +627,13 @@ static void dir_remove_entry_kmalloc_fail(void **state)
   memset(&dir_inode, 0, sizeof(dir_inode));
   dir_inode.i_size = BLOCK_SZ;
   g_malloc_fail    = true;
-  i64 ret = dir_remove_entry(&vol, &dir_inode, "foo");
+  i64 ret          = dir_remove_entry(&vol, &dir_inode, "foo");
   assert_int_equal(ret, -ENOMEM);
 }
 
 /* Helper: build a minimal volume */
-static ext2_volume_t make_dirent_vol(void) {
+static ext2_volume_t make_dirent_vol(void)
+{
   ext2_volume_t vol;
   memset(&vol, 0, sizeof(vol));
   vol.block_size       = BLOCK_SZ;
@@ -634,43 +641,52 @@ static ext2_volume_t make_dirent_vol(void) {
   return vol;
 }
 
-/* dir_block_try_insert: rec_len == 0 → return false (line 174) */
-static void dir_block_try_insert_zero_rec_len(void **state) {
+/* dir_block_try_insert: rec_len == 0 -> return false */
+static void dir_block_try_insert_zero_rec_len(void **state)
+{
   (void)state;
   u8 block[BLOCK_SZ];
-  memset(block, 0, sizeof(block)); /* all zero → first rec_len=0 → return false */
-  bool r = dir_block_try_insert(block, BLOCK_SZ, "file", 4, 5, EXT2_FT_REG_FILE);
+  memset(
+      block, 0, sizeof(block)
+  ); /* all zero -> first rec_len=0 -> return false */
+  bool r =
+      dir_block_try_insert(block, BLOCK_SZ, "file", 4, 5, EXT2_FT_REG_FILE);
   assert_false(r);
 }
 
-/* dir_find_entry: sparse block (block_num=0) → continue */
-static void dir_find_entry_sparse_block(void **state) {
+/* dir_find_entry: sparse block (block_num=0) -> continue */
+static void dir_find_entry_sparse_block(void **state)
+{
   (void)state;
   ext2_volume_t vol = make_dirent_vol();
   ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size = BLOCK_SZ;
-  g_sparse   = true; /* get_block_num returns 0 → continue */
-  u32 ino; u8 type;
+  g_sparse   = true; /* get_block_num returns 0 -> continue */
+  u32 ino;
+  u8  type;
   i64 ret = dir_find_entry(&vol, &dir, "x", &ino, &type);
   assert_int_equal(ret, -ENOENT);
 }
 
-/* dir_find_entry: read fail → -EIO */
-static void dir_find_entry_read_fail(void **state) {
+/* dir_find_entry: read fail -> -EIO */
+static void dir_find_entry_read_fail(void **state)
+{
   (void)state;
   ext2_volume_t vol = make_dirent_vol();
   ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size  = BLOCK_SZ;
   g_read_fail = true;
-  u32 ino; u8 type;
+  u32 ino;
+  u8  type;
   i64 ret = dir_find_entry(&vol, &dir, "x", &ino, &type);
   assert_int_equal(ret, -EIO);
 }
 
-/* dir_try_insert_into_existing: sparse block → continue */
-static void dir_try_insert_sparse_block(void **state) {
+/* dir_try_insert_into_existing: sparse block -> continue */
+static void dir_try_insert_sparse_block(void **state)
+{
   (void)state;
   ext2_volume_t vol = make_dirent_vol();
   ext2_inode_t  dir;
@@ -678,88 +694,103 @@ static void dir_try_insert_sparse_block(void **state) {
   dir.i_size = BLOCK_SZ;
   g_sparse   = true;
   u8 block_buf[BLOCK_SZ];
-  /* sparse → skipped → returns -ENOENT (no block to insert into) */
-  i64 ret = dir_try_insert_into_existing(&vol, &dir, "f", 1, 5, EXT2_FT_REG_FILE, block_buf);
+  /* sparse -> skipped -> returns -ENOENT (no block to insert into) */
+  i64 ret = dir_try_insert_into_existing(
+      &vol, &dir, "f", 1, 5, EXT2_FT_REG_FILE, block_buf
+  );
   assert_int_equal(ret, -ENOENT);
 }
 
-/* dir_try_insert_into_existing: read fail → continue */
-static void dir_try_insert_read_fail(void **state) {
+/* dir_try_insert_into_existing: read fail -> continue */
+static void dir_try_insert_read_fail(void **state)
+{
   (void)state;
   ext2_volume_t vol = make_dirent_vol();
   ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size  = BLOCK_SZ;
   g_read_fail = true;
-  u8 block_buf[BLOCK_SZ];
-  i64 ret = dir_try_insert_into_existing(&vol, &dir, "f", 1, 5, EXT2_FT_REG_FILE, block_buf);
-  assert_int_equal(ret, -ENOENT); /* read failed → continue → -ENOENT */
+  u8  block_buf[BLOCK_SZ];
+  i64 ret = dir_try_insert_into_existing(
+      &vol, &dir, "f", 1, 5, EXT2_FT_REG_FILE, block_buf
+  );
+  assert_int_equal(ret, -ENOENT); /* read failed -> continue -> -ENOENT */
 }
 
-/* dir_grow_with_entry: alloc_file_block fails → -ENOSPC */
-static void dir_grow_alloc_fail_enospc(void **state) {
+/* dir_grow_with_entry: alloc_file_block fails -> -ENOSPC */
+static void dir_grow_alloc_fail_enospc(void **state)
+{
   (void)state;
   ext2_volume_t vol = make_dirent_vol();
   ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size   = BLOCK_SZ;
   g_alloc_fail = true;
-  u8 block_buf[BLOCK_SZ];
-  i64 ret = dir_grow_with_entry(&vol, 2, &dir, "f", 1, 5, EXT2_FT_REG_FILE, block_buf);
+  u8  block_buf[BLOCK_SZ];
+  i64 ret = dir_grow_with_entry(
+      &vol, 2, &dir, "f", 1, 5, EXT2_FT_REG_FILE, block_buf
+  );
   assert_int_equal(ret, -ENOSPC);
 }
 
-/* dir_grow_with_entry: vol_write_block fails → -EIO */
-static void dir_grow_write_fail_eio(void **state) {
+/* dir_grow_with_entry: vol_write_block fails -> -EIO */
+static void dir_grow_write_fail_eio(void **state)
+{
   (void)state;
   ext2_volume_t vol = make_dirent_vol();
   ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size   = BLOCK_SZ;
   g_write_fail = true;
-  u8 block_buf[BLOCK_SZ];
-  i64 ret = dir_grow_with_entry(&vol, 2, &dir, "f", 1, 5, EXT2_FT_REG_FILE, block_buf);
+  u8  block_buf[BLOCK_SZ];
+  i64 ret = dir_grow_with_entry(
+      &vol, 2, &dir, "f", 1, 5, EXT2_FT_REG_FILE, block_buf
+  );
   assert_int_equal(ret, -EIO);
 }
 
-/* dir_remove_entry: sparse block → continue */
-static void dir_remove_entry_sparse_block(void **state) {
+/* dir_remove_entry: sparse block -> continue */
+static void dir_remove_entry_sparse_block(void **state)
+{
   (void)state;
   ext2_volume_t vol = make_dirent_vol();
   ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size = BLOCK_SZ;
   g_sparse   = true;
-  i64 ret = dir_remove_entry(&vol, &dir, "x");
+  i64 ret    = dir_remove_entry(&vol, &dir, "x");
   assert_int_equal(ret, -ENOENT);
 }
 
-/* dir_remove_entry: read fail → -EIO */
-static void dir_remove_entry_read_fail(void **state) {
+/* dir_remove_entry: read fail -> -EIO */
+static void dir_remove_entry_read_fail(void **state)
+{
   (void)state;
   ext2_volume_t vol = make_dirent_vol();
   ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size  = BLOCK_SZ;
   g_read_fail = true;
-  i64 ret = dir_remove_entry(&vol, &dir, "x");
+  i64 ret     = dir_remove_entry(&vol, &dir, "x");
   assert_int_equal(ret, -EIO);
 }
 
-/* dir_is_empty: sparse block → continue */
-static void dir_is_empty_sparse_block(void **state) {
+/* dir_is_empty: sparse block -> continue */
+static void dir_is_empty_sparse_block(void **state)
+{
   (void)state;
   ext2_volume_t vol = make_dirent_vol();
   ext2_inode_t  dir;
   memset(&dir, 0, sizeof(dir));
   dir.i_size = BLOCK_SZ;
   g_sparse   = true;
-  /* All blocks sparse → no entries scanned → returns true */
+  /* All blocks sparse -> no entries scanned -> returns true */
   assert_true(dir_is_empty(&vol, &dir));
 }
 
-/* dir_is_empty: read fail → return false */
-static void dir_is_empty_read_fail(void **state) {
+/* dir_is_empty: read fail -> return false */
+static void dir_is_empty_read_fail(void **state)
+{
   (void)state;
   ext2_volume_t vol = make_dirent_vol();
   ext2_inode_t  dir;
@@ -799,11 +830,10 @@ int main(void)
       cmocka_unit_test_setup(pub_dir_remove_entry_failure, reset),
       /* OOM and I/O error paths */
       cmocka_unit_test_setup(dir_find_entry_kmalloc_fail, reset),
-      cmocka_unit_test_setup(dir_find_entry_read_fails, reset),
+      cmocka_unit_test_setup(dir_find_entry_empty_dir, reset),
       cmocka_unit_test_setup(dir_add_entry_kmalloc_fail, reset),
       cmocka_unit_test_setup(dir_is_empty_kmalloc_fail, reset),
       cmocka_unit_test_setup(dir_remove_entry_kmalloc_fail, reset),
-      /* new coverage */
       cmocka_unit_test_setup(dir_block_try_insert_zero_rec_len, reset),
       cmocka_unit_test_setup(dir_find_entry_sparse_block, reset),
       cmocka_unit_test_setup(dir_find_entry_read_fail, reset),

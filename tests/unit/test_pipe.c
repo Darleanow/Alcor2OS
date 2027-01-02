@@ -23,10 +23,10 @@ void console_print(const char *s)
   (void)s;
 }
 
-/* proc stubs — controllable for blocking path tests */
-static proc_t  g_proc;
-static bool    g_has_proc = false;
-proc_t *proc_current(void)
+/* proc stubs - controllable for blocking path tests */
+static proc_t g_proc;
+static bool   g_has_proc = false;
+proc_t       *proc_current(void)
 {
   return g_has_proc ? &g_proc : NULL;
 }
@@ -36,13 +36,14 @@ void proc_block(proc_t *p)
 }
 void proc_wake(proc_t *p)
 {
-  (void)p;
+  p->state = PROC_STATE_READY;
 }
 /* proc_schedule callback: used to simulate another process providing data */
 static void (*g_schedule_cb)(void) = NULL;
-void proc_schedule(void)
+void        proc_schedule(void)
 {
-  if(g_schedule_cb) g_schedule_cb();
+  if(g_schedule_cb)
+    g_schedule_cb();
 }
 
 #include "../../src/kernel/sys/pipe.c"
@@ -287,13 +288,14 @@ static void wr_release_null_is_noop(void **state)
   pipe_wr_release(NULL); /* must not crash */
 }
 
-/* poll_write_ready: read end closed but write end open → true (EPIPE signal) */
+/* poll_write_ready: read end closed but write end open -> true (EPIPE signal)
+ */
 static void poll_write_ready_read_end_closed(void **state)
 {
   (void)state;
   pipe_t *p    = new_pipe();
   p->read_open = 0;
-  assert_true(pipe_poll_write_ready(p)); /* write allowed — gets EPIPE */
+  assert_true(pipe_poll_write_ready(p)); /* write allowed - gets EPIPE */
   p->allocated = 0;
 }
 
@@ -303,10 +305,11 @@ static void wr_release_wakes_waiting_reader(void **state)
   (void)state;
   pipe_t       *p = new_pipe();
   static proc_t reader;
-  reader.state       = PROC_STATE_BLOCKED;
-  p->waiting_reader  = &reader;
-  p->read_open       = 1;
+  reader.state      = PROC_STATE_BLOCKED;
+  p->waiting_reader = &reader;
+  p->read_open      = 1;
   pipe_wr_release(p);
+  assert_int_equal(reader.state, PROC_STATE_READY);
   assert_null(p->waiting_reader);
   p->allocated = 0;
 }
@@ -317,21 +320,12 @@ static void rd_release_wakes_waiting_writer(void **state)
   (void)state;
   pipe_t       *p = new_pipe();
   static proc_t writer;
-  writer.state       = PROC_STATE_BLOCKED;
-  p->waiting_writer  = &writer;
-  p->write_open      = 1;
+  writer.state      = PROC_STATE_BLOCKED;
+  p->waiting_writer = &writer;
+  p->write_open     = 1;
   pipe_rd_release(p);
+  assert_int_equal(writer.state, PROC_STATE_READY);
   p->allocated = 0;
-}
-
-/* wr_release: both ends close → deallocated */
-static void wr_release_both_closed_frees_pipe(void **state)
-{
-  (void)state;
-  pipe_t *p    = new_pipe();
-  p->read_open = 0; /* read end already gone */
-  pipe_wr_release(p);
-  assert_false(p->allocated);
 }
 
 /* pipe_write_obj wakes a waiting reader after writing data */
@@ -370,80 +364,74 @@ static void read_wakes_waiting_writer(void **state)
   p->allocated = 0;
 }
 
-/* pipe_write_obj: read_end closes mid-write with partial data already written */
-static void write_partial_then_read_end_closes_returns_written(void **state)
+/* Room left in the buffer does not matter once the reader is gone */
+static void write_with_room_but_no_reader_epipe(void **state)
 {
   (void)state;
   pipe_t *p = new_pipe();
-  /* Fill the buffer almost full, then close read end */
-  char fill[PIPE_BUF_SIZE - 4];
+  char    fill[PIPE_BUF_SIZE - 4];
   memset(fill, 'Z', sizeof(fill));
   pipe_write_obj(p, fill, sizeof(fill));
-  /* Write 4 more bytes: these fit, then the buffer becomes full.
-     Next iteration would block — but we close read_open to trigger the
-     "read end closed" return path with partial written count. */
-  char more[8] = {1, 2, 3, 4, 5, 6, 7, 8};
-  /* After writing the first 4 bytes the buffer is full. Since proc_current
-     returns NULL, the inner while loop doesn't block — it just calls
-     proc_schedule() once and re-checks. Close read_open so the outer
-     !read_open path fires and returns the partial count. */
   p->read_open = 0;
-  i64 ret = pipe_write_obj(p, more, 8);
-  /* read_open=0 → EPIPE (no bytes written yet from `more`) */
-  assert_int_equal(ret, -EPIPE);
+  assert_int_equal(pipe_write_obj(p, "12345678", 8), -EPIPE);
   p->allocated = 0;
 }
 
-/* Blocking read: proc blocks, then write end closes → returns 0 */
+/* Blocking read: proc blocks, then write end closes -> returns 0 */
 static pipe_t *g_block_pipe;
-static void schedule_close_write(void) {
+static void    schedule_close_write(void)
+{
   g_block_pipe->write_open = 0;
-  g_schedule_cb = NULL; /* one-shot */
+  g_schedule_cb            = NULL; /* one-shot */
 }
-static void read_blocks_until_write_closes(void **state) {
+static void read_blocks_until_write_closes(void **state)
+{
   (void)state;
-  pipe_t *p = new_pipe();
+  pipe_t *p     = new_pipe();
   g_block_pipe  = p;
   g_has_proc    = true;
   g_schedule_cb = schedule_close_write;
   char buf[4];
-  i64 ret = pipe_read_obj(p, buf, 4);
-  assert_int_equal(ret, 0); /* write closed → EOF */
+  i64  ret = pipe_read_obj(p, buf, 4);
+  assert_int_equal(ret, 0); /* write closed -> EOF */
   p->allocated = 0;
 }
 
 /* Blocking read: proc blocks, then data arrives */
-static void schedule_write_data(void) {
-  const char *data = "hi";
+static void schedule_write_data(void)
+{
   g_block_pipe->buffer[0] = 'h';
   g_block_pipe->buffer[1] = 'i';
   g_block_pipe->write_pos = 2;
   g_block_pipe->count     = 2;
-  g_schedule_cb = NULL;
+  g_schedule_cb           = NULL;
 }
-static void read_blocks_then_data_arrives(void **state) {
+static void read_blocks_then_data_arrives(void **state)
+{
   (void)state;
-  pipe_t *p = new_pipe();
+  pipe_t *p     = new_pipe();
   g_block_pipe  = p;
   g_has_proc    = true;
   g_schedule_cb = schedule_write_data;
-  char buf[4] = {0};
-  i64 ret = pipe_read_obj(p, buf, 4);
+  char buf[4]   = {0};
+  i64  ret      = pipe_read_obj(p, buf, 4);
   assert_int_equal(ret, 2);
   assert_int_equal(buf[0], 'h');
   p->allocated = 0;
 }
 
-/* Blocking write: buffer full, read end closes → EPIPE with partial written */
-static void schedule_close_read(void) {
+/* Blocking write: buffer full, read end closes -> EPIPE with partial written */
+static void schedule_close_read(void)
+{
   g_block_pipe->read_open = 0;
-  g_schedule_cb = NULL;
+  g_schedule_cb           = NULL;
 }
-static void write_blocks_then_read_closes_partial(void **state) {
+static void write_blocks_then_read_closes_partial(void **state)
+{
   (void)state;
-  pipe_t *p = new_pipe();
-  g_block_pipe  = p;
-  g_has_proc    = true;
+  pipe_t *p    = new_pipe();
+  g_block_pipe = p;
+  g_has_proc   = true;
 
   /* Fill buffer almost full: leave 4 bytes */
   char fill[PIPE_BUF_SIZE - 4];
@@ -451,9 +439,9 @@ static void write_blocks_then_read_closes_partial(void **state) {
   pipe_write_obj(p, fill, sizeof(fill));
   /* Now write 8 bytes: 4 will fit, then block. On schedule, read closes. */
   g_schedule_cb = schedule_close_read;
-  char more[8] = {1,2,3,4,5,6,7,8};
-  i64 ret = pipe_write_obj(p, more, 8);
-  /* 4 bytes written before blocking; after schedule read closed → returns 4 */
+  char more[8]  = {1, 2, 3, 4, 5, 6, 7, 8};
+  i64  ret      = pipe_write_obj(p, more, 8);
+  /* 4 bytes written before blocking; after schedule read closed -> returns 4 */
   assert_true(ret == 4 || ret == -EPIPE);
   p->allocated = 0;
 }
@@ -493,13 +481,10 @@ int main(void)
       /* wake paths */
       cmocka_unit_test_setup(wr_release_wakes_waiting_reader, setup),
       cmocka_unit_test_setup(rd_release_wakes_waiting_writer, setup),
-      cmocka_unit_test_setup(wr_release_both_closed_frees_pipe, setup),
       cmocka_unit_test_setup(write_wakes_waiting_reader, setup),
       cmocka_unit_test_setup(read_wakes_waiting_writer, setup),
       /* partial write with read end close */
-      cmocka_unit_test_setup(
-          write_partial_then_read_end_closes_returns_written, setup
-      ),
+      cmocka_unit_test_setup(write_with_room_but_no_reader_epipe, setup),
       /* blocking paths */
       cmocka_unit_test_setup(read_blocks_until_write_closes, setup),
       cmocka_unit_test_setup(read_blocks_then_data_arrives, setup),

@@ -12,7 +12,7 @@ It is designed with the following principles:
 
 ## 1. Integration
 
-Link `libgrendizer.a` in your build system. If you are developing an Alcor2 userland application, this is automatically handled by `user/common.mk`.
+Link `libgrendizer.a` in your build system. If you are developing an Alcor2 userland application, this is automatically handled by `user/programs.lua`.
 
 Include the header in your source files:
 ```c

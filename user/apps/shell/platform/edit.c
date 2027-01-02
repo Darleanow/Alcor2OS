@@ -9,7 +9,6 @@
  */
 
 #include <curses.h>
-#include <shell/atlas.h>
 #include <shell/shell.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -19,13 +18,7 @@
 
 static WINDOW *s_input_pad;
 
-/**
- * @brief Create the off-screen pad and enable extended key + flush flags.
- *
- * Must be called once after @c newterm() and before the first ::sh_read_line.
- *
- * @return 0 on success, -1 if @c newpad failed.
- */
+/* Off-screen: refreshing stdscr would clobber what write() printed. */
 int sh_edit_init(void)
 {
   s_input_pad = newpad(1, 256);
@@ -49,11 +42,11 @@ static void redraw_line(
 )
 {
   char tail[16];
-  /* \r → col 0; \033[K → clear to end of line. */
+  /* \r -> col 0; \033[K -> clear to end of line. */
   sh_puts("\r\033[K");
   sh_puts(prompt);
   sh_puts(buf);
-  /* CHA — Cursor Horizontal Absolute (1-based). */
+  /* CHA - Cursor Horizontal Absolute (1-based). */
   (void)snprintf(tail, sizeof tail, "\r\033[%dC", prompt_cols + cur_cols);
   if(cur_cols + prompt_cols > 0)
     sh_puts(tail);
@@ -304,19 +297,6 @@ static void handle_tab(
   *last_was_tab = (comp.count > 1) ? 1 : 0;
 }
 
-/**
- * @brief Read one input line with editing, history, and tab completion.
- *
- * Blocks until the user presses Enter, Ctrl-C, Ctrl-D, or Ctrl-L. Cursor
- * motion (←/→, Home, End, Backspace, Delete) and history navigation (↑/↓)
- * are handled in-place via ::redraw_line.
- *
- * @param buf     Caller-owned buffer; receives a NUL-terminated line.
- * @param cap     Capacity of @p buf in bytes.
- * @param prompt  Prompt string (may include ANSI escapes).
- * @return Byte length of the line, @c RL_EOF (Ctrl-D on empty line),
- *         @c RL_INTERRUPT (Ctrl-C), or @c RL_CLEAR (Ctrl-L).
- */
 int sh_read_line(char *buf, size_t cap, const char *prompt)
 {
   int prompt_cols  = visible_cols(prompt);

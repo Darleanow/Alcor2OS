@@ -78,7 +78,7 @@ void cpu_enable_sse(void);
 /**
  * @brief Initialize the Page Attribute Table MSR.
  *
- * Programs IA32_PAT so that PWT=1 (VMM_PWT / VMM_WC) selects Write-Combining.
+ * Programs IA32_PAT so that the PAT bit (VMM_WC) selects Write-Combining.
  * Must be called before any WC framebuffer mapping is established.
  */
 void cpu_init_pat(void);

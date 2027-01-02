@@ -30,7 +30,32 @@ int mock_pipe(int pipefd[2])
 }
 #define pipe mock_pipe
 
-int mock_dup2(int oldfd, int newfd) { return mock_type(int); }
+/* What the code under test did, cleared by mock_reset() */
+int  mock_exit_status;
+int  mock_dup2_calls[4][2];
+int  mock_dup2_count;
+char mock_written[256];
+char mock_exec_path[256];
+unsigned long mock_closed; /* one bit per descriptor */
+
+void mock_reset(void)
+{
+  mock_exit_status  = -1;
+  mock_dup2_count   = 0;
+  mock_written[0]   = '\0';
+  mock_exec_path[0] = '\0';
+  mock_closed       = 0;
+}
+
+int mock_dup2(int oldfd, int newfd)
+{
+  if(mock_dup2_count < 4) {
+    mock_dup2_calls[mock_dup2_count][0] = oldfd;
+    mock_dup2_calls[mock_dup2_count][1] = newfd;
+  }
+  mock_dup2_count++;
+  return mock_type(int);
+}
 #define dup2 mock_dup2
 
 int mock_dup(int oldfd) { return mock_type(int); }
@@ -39,10 +64,23 @@ int mock_dup(int oldfd) { return mock_type(int); }
 ssize_t mock_read(int fd, void *buf, size_t count) { return (ssize_t)mock(); }
 #define read mock_read
 
-ssize_t mock_write(int fd, const void *buf, size_t count) { return (ssize_t)count; }
+ssize_t mock_write(int fd, const void *buf, size_t count)
+{
+  size_t len = strlen(mock_written);
+  if(len + count < sizeof(mock_written)) {
+    memcpy(mock_written + len, buf, count);
+    mock_written[len + count] = '\0';
+  }
+  return (ssize_t)count;
+}
 #define write mock_write
 
-int mock_close(int fd) { return 0; }
+int mock_close(int fd)
+{
+  if(fd >= 0 && fd < 64)
+    mock_closed |= 1UL << fd;
+  return 0;
+}
 #define close mock_close
 
 int mock_open(const char *pathname, int flags, mode_t mode) { return mock_type(int); }
@@ -57,12 +95,17 @@ pid_t mock_waitpid(pid_t pid, int *status, int options)
 
 int mock_execve(const char *pathname, char *const argv[], char *const envp[])
 {
+  strncpy(mock_exec_path, pathname, sizeof(mock_exec_path) - 1);
   return mock_type(int);
 }
 #define execve mock_execve
 
 jmp_buf mock_exit_jmp;
-void    mock__exit(int status) { longjmp(mock_exit_jmp, status); }
+_Noreturn void mock__exit(int status)
+{
+  mock_exit_status = status;
+  longjmp(mock_exit_jmp, 1);
+}
 #define _exit mock__exit
 #define exit  mock__exit
 

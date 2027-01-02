@@ -62,7 +62,7 @@ static void pend_csi(char tail)
   out_pend_push((unsigned char)tail);
 }
 
-/* ESC [ N ~ — Home/End/Ins/PgUp/PgDn/F5-F12 (each has a distinct N). */
+/* ESC [ N ~ - Home/End/Ins/PgUp/PgDn/F5-F12 (each has a distinct N). */
 static void pend_csi_tilde(unsigned n)
 {
   out_pend_push(0x1b);
@@ -73,7 +73,7 @@ static void pend_csi_tilde(unsigned n)
   out_pend_push('~');
 }
 
-/* ESC O X — F1..F4 in xterm convention. */
+/* ESC O X - F1..F4 in xterm convention. */
 static void pend_ss3(char tail)
 {
   out_pend_push(0x1b);
@@ -94,8 +94,8 @@ static bool emit_user_cp(unsigned char cp, unsigned char *out, bool dry)
     *out = cp;
     return true;
   }
-  /* Latin-1 → UTF-8: 0xC0|(cp>>6), 0x80|(cp&0x3F).  No need for the 3/4-byte
-   * cases — the layout tables only hold codepoints up to 0xff. */
+  /* Latin-1 -> UTF-8: 0xC0|(cp>>6), 0x80|(cp&0x3F).  No need for the 3/4-byte
+   * cases - the layout tables only hold codepoints up to 0xff. */
   out_pend_push((unsigned char)(0xc0u | (cp >> 6u)));
   out_pend_push((unsigned char)(0x80u | (cp & 0x3fu)));
   return false;
@@ -306,19 +306,9 @@ void                kbd_set_layout(kbd_layout_t layout)
   g_kbd.ralt_dn           = false;
 }
 
-kbd_layout_t kbd_get_layout(void)
-{
-  return g_layout;
-}
-
 void kbd_set_release_events(bool enabled)
 {
   release_events = enabled;
-}
-
-bool kbd_get_release_events(void)
-{
-  return release_events;
 }
 
 /* dry=true: report whether the scancode would emit without touching state
@@ -381,12 +371,12 @@ static bool
       else
         pend_csi('C');
       break;
-    case 0x47: /* Home → SS3 H (xterm-256color khome = \EOH). */
+    case 0x47: /* Home -> SS3 H (xterm-256color khome = \EOH). */
       if(dry)
         return true;
       pend_ss3('H');
       break;
-    case 0x4f: /* End → SS3 F (xterm-256color kend = \EOF). */
+    case 0x4f: /* End -> SS3 F (xterm-256color kend = \EOF). */
       if(dry)
         return true;
       pend_ss3('F');
@@ -414,7 +404,7 @@ static bool
         return true;
       pend_csi_tilde(2u);
       break;
-    case 0x53: /* Delete → ESC[3~ (KEY_DC in ncurses). */
+    case 0x53: /* Delete -> ESC[3~ (KEY_DC in ncurses). */
       if(dry)
         return true;
       pend_csi_tilde(3u);
@@ -658,7 +648,7 @@ static u64 kbd_deliver_ready(proc_t *p, char *buf, u64 count)
     u32 rest = p->kbd_ready_len - (u32)to_copy;
     kmemcpy(
         p->kbd_ready, p->kbd_ready + to_copy, rest
-    ); /* src > dst, no overlap */
+    ); /* overlaps, but copies forward */
     p->kbd_ready_len = rest;
   } else
     p->kbd_ready_len = 0;

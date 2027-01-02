@@ -1,13 +1,10 @@
 /**
  * @file src/fs/ext2/dir.c
- * @brief High-level directory operations — readdir, mkdir, unlink, rmdir.
+ * @brief High-level directory operations - readdir, mkdir, unlink, rmdir.
  *
  * Sits on top of the on-disk dirent primitives in @c dir_entry.c
  * (@c dir_find_entry / @c dir_add_entry / @c dir_remove_entry /
- * @c dir_is_empty) and the path/inode/block-allocation layers. The
- * separation keeps the rec_len byte arithmetic in one file so the VFS-
- * facing ops here read as policy (link-count rules, free-on-zero-links,
- * empty-on-rmdir) rather than dirent layout details.
+ * @c dir_is_empty) and the path/inode/block-allocation layers.
  */
 
 #include <alcor2/errno.h>
@@ -18,25 +15,21 @@
 #include <alcor2/types.h>
 #include <fs/ext2/internal.h>
 
-/** @brief Default Unix mode for new directories — drwxr-xr-x. */
+/** @brief Default Unix mode for new directories - drwxr-xr-x. */
 #define EXT2_DEFAULT_DIR_MODE 0755
 
 /**
  * @brief On-disk size of a "." dirent: 8-byte header + 1 name byte aligned
  *        to @ref EXT2_DIRENT_ALIGN (4 bytes).
- *
- * Named so the @c rec_len math in @ref seed_dot_dotdot reads as "size of
- * the dot entry" rather than the literal @c 12 it computes to.
  */
 #define EXT2_DOT_DIRENT_LEN 12u
 
 /**
  * @brief Fill @p entry with the public-facing view of a dirent.
  *
- * Copies the name (truncating to @ref EXT2_NAME_MAX), type, inode number,
- * then resolves the target inode to surface its size — the size is a
- * read-only summary, not authoritative state, so a stale-on-disk inode
- * silently produces size=0 rather than failing the readdir.
+ * Copies the name (truncating to @ref EXT2_NAME_MAX), type, inode number, then
+ * resolves the target inode to surface its size (0 when that inode cannot be
+ * read).
  *
  * @param vol    Volume.
  * @param de     Source dirent.
@@ -58,20 +51,8 @@ static void fill_entry_from_dirent(
       (read_inode(vol, de->inode, &file_inode) == 0) ? file_inode.i_size : 0;
 }
 
-/**
- * @brief Read the entry at @p index from an open directory.
- *
- * Walks the directory's data blocks from the start each call, counting
- * non-deleted entries until it reaches @p index. Linear scan is the
- * correct choice here: dir entries are variable-length, so a "seek to N"
- * is meaningless on disk; the only authoritative way to find entry N is
- * to walk N entries. Callers (readdir loops) just increment @p index.
- *
- * @param dir    Open directory handle.
- * @param index  Zero-based entry index to fetch.
- * @param entry  Output entry structure.
- * @return 1 if an entry was read, 0 at end, or negative errno on error.
- */
+/* Entries have a variable length, so entry N is found by walking from the
+ * first one. */
 i64 ext2_readdir(ext2_file_t *dir, u64 index, ext2_entry_t *entry)
 {
   if(!dir || !dir->in_use || !dir->is_dir)
@@ -125,7 +106,7 @@ i64 ext2_readdir(ext2_file_t *dir, u64 index, ext2_entry_t *entry)
  * fresh @c . dirent count as links to the directory.
  *
  * @param inode       Inode (zeroed and then populated).
- * @param block_size  Block size — the seed block is one full block.
+ * @param block_size  Block size - the seed block is one full block.
  */
 static void init_directory_inode(ext2_inode_t *inode, u32 block_size)
 {
@@ -171,9 +152,6 @@ static void
  * @brief Allocate the first data block, seed it with ./.., persist it,
  *        and wire it into @p inode.
  *
- * Owns the buffer / block-alloc lifecycle so @ref ext2_mkdir reads as a
- * linear policy chain rather than carrying the alloc-rollback in line.
- *
  * @param vol             Volume.
  * @param self_ino        Inode number of the new directory (for @c .).
  * @param inode           Directory inode being populated.
@@ -212,15 +190,13 @@ static i64 mkdir_seed_first_block(
 /**
  * @brief Validate the path-target / split-name / resolve-parent triple.
  *
- * Same shape as @c ext2_create's parent validation but called out here
- * because mkdir also needs the "not already an entry" check (vs. create
- * which routes existing paths to open).
+ * Also checks that the entry does not exist yet.
  *
  * @param vol           Volume.
  * @param path          Path to create.
  * @param out_parent_ino    Output parent inode number.
  * @param out_parent_inode  Output parent inode struct.
- * @param out_name      Output basename (≥ @c EXT2_NAME_MAX+1 bytes).
+ * @param out_name      Output basename (>= @c EXT2_NAME_MAX+1 bytes).
  * @return 0 on success, negative errno on validation failure.
  */
 static i64 mkdir_validate_target(
@@ -278,16 +254,6 @@ static i64 mkdir_finalize_or_rollback(
   return seed_ret < 0 ? seed_ret : -EIO;
 }
 
-/**
- * @brief Create a directory on an ext2 volume.
- *
- * Linear bring-up with rollback delegated to @ref
- * mkdir_finalize_or_rollback.
- *
- * @param vol  Volume handle.
- * @param path Path for the new directory.
- * @return 0 on success, negative errno on error.
- */
 i64 ext2_mkdir(ext2_volume_t *vol, const char *path)
 {
   if(!vol || !vol->mounted || !path)
@@ -326,9 +292,8 @@ i64 ext2_mkdir(ext2_volume_t *vol, const char *path)
 /**
  * @brief Remove a file from an ext2 volume.
  *
- * Decrements the link count; frees blocks/inode only when it reaches
- * zero — preserves hard-link semantics even though the rest of the
- * driver doesn't expose link/2.
+ * Decrements the link count; frees blocks/inode only when it reaches zero (hard
+ * links).
  *
  * @param vol  Volume handle.
  * @param path Path to the file.
@@ -380,17 +345,6 @@ i64 ext2_unlink(ext2_volume_t *vol, const char *path)
   return 0;
 }
 
-/**
- * @brief Remove an empty directory from an ext2 volume.
- *
- * Refuses non-empty directories (-ENOTEMPTY) and the root (-EINVAL) up
- * front so the destructive frees only run on cases that genuinely
- * collapse to "no longer reachable".
- *
- * @param vol  Volume handle.
- * @param path Path to the directory.
- * @return 0 on success, negative errno on error.
- */
 i64 ext2_rmdir(ext2_volume_t *vol, const char *path)
 {
   if(!vol || !vol->mounted || !path)

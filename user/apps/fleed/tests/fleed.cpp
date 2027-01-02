@@ -199,6 +199,8 @@ void bindings()
 
 } // namespace
 
+// An exception that escapes fails the test.
+// NOLINTNEXTLINE(bugprone-exception-escape)
 int main(int argc, char **argv)
 {
   assert(argc == 2);

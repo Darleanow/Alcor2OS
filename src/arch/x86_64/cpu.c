@@ -20,14 +20,8 @@ static void wrmsr_cpu(u32 msr, u64 value)
   );
 }
 
-/**
- * @brief Program IA32_PAT so entry 4 (PAT=1, PCD=0, PWT=0) selects
- * Write-Combining.
- *
- * Only entry 4 deviates from the x86 reset defaults; the framebuffer mapping
- * uses it (via VMM_WC) for fast, coalesced stores. Entries are encoded one
- * memory type per byte: WB=6, WC=1, WP=5, UC-=7, UC=0.
- */
+/* One memory type per byte: WB=6, WC=1, WP=5, UC-=7, UC=0. Only entry 4
+ * differs from the reset values. */
 void cpu_init_pat(void)
 {
   /* Entries 0-3 keep their x86 reset values; only entry 4 is repurposed to WC.
@@ -53,47 +47,21 @@ NORETURN void cpu_halt(void)
     __asm__ volatile("hlt");
 }
 
-/**
- * @brief CPU pause instruction for spinlock optimization.
- *
- * Hints to the CPU that we're in a spinlock loop, improving performance
- * and reducing power consumption.
- */
 void cpu_pause(void)
 {
   __asm__ volatile("pause");
 }
 
-/**
- * @brief Disable hardware interrupts (CLI instruction).
- *
- * Prevents the CPU from handling external interrupts. Used for
- * critical sections that must be atomic.
- */
 void cpu_disable_interrupts(void)
 {
   __asm__ volatile("cli");
 }
 
-/**
- * @brief Enable hardware interrupts (STI instruction).
- *
- * Allows the CPU to handle external interrupts. Must be called after
- * cpu_disable_interrupts() to restore normal interrupt handling.
- */
 void cpu_enable_interrupts(void)
 {
   __asm__ volatile("sti");
 }
 
-/**
- * @brief Set the FS base MSR for thread-local storage.
- *
- * Sets the base address for the FS segment register, typically used
- * for thread-local storage in user applications.
- *
- * @param addr Linear address for FS segment base.
- */
 void cpu_set_fs_base(u64 addr)
 {
   u32 lo = (u32)addr;
@@ -101,13 +69,6 @@ void cpu_set_fs_base(u64 addr)
   __asm__ volatile("wrmsr" ::"a"(lo), "d"(hi), "c"(MSR_FS_BASE));
 }
 
-/**
- * @brief Get the current FS base MSR value.
- *
- * Reads the base address of the FS segment register.
- *
- * @return FS base address.
- */
 u64 cpu_get_fs_base(void)
 {
   u32 lo, hi;
@@ -129,13 +90,6 @@ u64 cpu_get_gs_base(void)
   return ((u64)hi << 32) | lo;
 }
 
-/**
- * @brief Enable SSE and FPU instructions.
- *
- * Configures CR0 and CR4 to enable SSE/SSE2 instructions and floating-point
- * operations. Initializes the FPU state. Must be called during kernel
- * initialization.
- */
 void cpu_enable_sse(void)
 {
   u64 cr0, cr4;

@@ -2,9 +2,7 @@
  * @file vega/internal/lexer.h
  * @brief vega tokenizer.
  *
- * Splits a line of input into tokens. The full vega token vocabulary is
- * recognised here so the lexer is stable across later phases — only the
- * parser/executor grow.
+ * Splits a line of input into tokens.
  */
 
 #ifndef VEGA_LEXER_H
@@ -18,7 +16,7 @@ typedef enum
 {
   TOK_EOF = 0,
   TOK_WORD,         /* bareword or single-quoted literal */
-  TOK_STRING,       /* double-quoted; expansion lands later */
+  TOK_STRING,       /* double-quoted, expanded at run time */
   TOK_PIPE,         /* |  */
   TOK_AND,          /* && */
   TOK_OR,           /* || */

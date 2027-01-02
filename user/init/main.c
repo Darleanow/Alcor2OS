@@ -1,6 +1,6 @@
 /**
  * @file main.c
- * @brief Userland init process — first Ring 3 program launched by the kernel.
+ * @brief Userland init process - first Ring 3 program launched by the kernel.
  */
 
 #include <stdio.h>

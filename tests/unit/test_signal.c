@@ -25,7 +25,7 @@ void kzero(void *d, u64 n)
   memset(d, 0, n);
 }
 static bool g_vmm_user_range_fail = false;
-bool vmm_is_user_range(const void *p, u64 n)
+bool        vmm_is_user_range(const void *p, u64 n)
 {
   (void)p;
   (void)n;
@@ -33,14 +33,14 @@ bool vmm_is_user_range(const void *p, u64 n)
 }
 
 static syscall_frame_t g_frame;
-static bool g_return_frame = false;
-syscall_frame_t *syscall_get_current_frame(void)
+static bool            g_return_frame = false;
+syscall_frame_t       *syscall_get_current_frame(void)
 {
   return g_return_frame ? &g_frame : NULL;
 }
 
-static proc_t  g_proc;
-static bool    g_no_proc = false;
+static proc_t g_proc;
+static bool   g_no_proc = false;
 proc_t       *proc_current(void)
 {
   return g_no_proc ? NULL : &g_proc;
@@ -74,15 +74,14 @@ static int setup(void **state)
 {
   (void)state;
   memset(&g_proc, 0, sizeof(g_proc));
-  g_proc.pid             = 1;
-  g_proc.state           = PROC_STATE_RUNNING;
-  g_proc.sig_mask        = 0;
-  g_no_proc              = false;
-  g_vmm_user_range_fail  = false;
-  g_return_frame         = false;
+  g_proc.pid            = 1;
+  g_proc.state          = PROC_STATE_RUNNING;
+  g_proc.sig_mask       = 0;
+  g_no_proc             = false;
+  g_vmm_user_range_fail = false;
+  g_return_frame        = false;
   return 0;
 }
-
 
 static void sig_default_ignore_known_signals(void **state)
 {
@@ -101,7 +100,6 @@ static void sig_default_ignore_fatal_signals(void **state)
   assert_int_equal(sig_default_ignore(SIGTERM), 0);
   assert_int_equal(sig_default_ignore(1), 0);
 }
-
 
 static void proc_signal_sets_pending_bit(void **state)
 {
@@ -122,6 +120,7 @@ static void proc_signal_ignores_unknown_pid(void **state)
 {
   (void)state;
   proc_signal(9999, SIGUSR1);
+  assert_int_equal(g_proc.sig_pending, 0);
 }
 
 static void proc_signal_rejects_signum_zero(void **state)
@@ -137,7 +136,6 @@ static void proc_signal_rejects_signum_nsig(void **state)
   proc_signal(g_proc.pid, NSIG);
   assert_int_equal(g_proc.sig_pending, 0);
 }
-
 
 static void sigprocmask_block(void **state)
 {
@@ -205,7 +203,6 @@ static void sigprocmask_bad_how(void **state)
   assert_int_equal((i64)ret, -EINVAL);
 }
 
-
 static void sys_kill_signal_zero_is_existence_check(void **state)
 {
   (void)state;
@@ -243,7 +240,6 @@ static void sys_kill_pid_minus1_succeeds(void **state)
   assert_int_equal((i64)ret, 0);
 }
 
-
 static void sys_tkill_sends_signal(void **state)
 {
   (void)state;
@@ -274,7 +270,6 @@ static void sys_tkill_signal_zero_existence_check(void **state)
   assert_int_equal(g_proc.sig_pending, 0);
 }
 
-
 static void sys_tgkill_sends_signal(void **state)
 {
   (void)state;
@@ -297,7 +292,6 @@ static void sys_tgkill_invalid_sig_returns_einval(void **state)
   u64 ret = sys_tgkill(g_proc.pid, g_proc.pid, NSIG, 0, 0, 0);
   assert_int_equal((i64)ret, -EINVAL);
 }
-
 
 static void sigaction_registers_handler(void **state)
 {
@@ -352,7 +346,6 @@ static void sigaction_rejects_bad_sigsetsize(void **state)
   assert_int_equal((i64)ret, -EINVAL);
 }
 
-
 static void sigaltstack_zeros_old_ss(void **state)
 {
   (void)state;
@@ -371,7 +364,6 @@ static void sigaltstack_no_old_ss_is_noop(void **state)
   u64 ret = sys_sigaltstack(0, 0, 0, 0, 0, 0);
   assert_int_equal((i64)ret, 0);
 }
-
 
 static void proc_check_signals_delivers_pending(void **state)
 {
@@ -425,15 +417,15 @@ static void sigaction_no_proc_returns_esrch(void **state)
 {
   (void)state;
   k_sigaction_t act = {0};
-  g_no_proc = true;
-  u64 ret = sys_rt_sigaction(SIGUSR1, (u64)&act, 0, 8, 0, 0);
+  g_no_proc         = true;
+  u64 ret           = sys_rt_sigaction(SIGUSR1, (u64)&act, 0, 8, 0, 0);
   assert_int_equal((i64)ret, -ESRCH);
 }
 
 static void sigaction_bad_oldact_ptr_returns_efault(void **state)
 {
   (void)state;
-  k_sigaction_t act = {0};
+  k_sigaction_t act     = {0};
   g_vmm_user_range_fail = true;
   /* oldact pointer fails user-range check */
   u64 ret = sys_rt_sigaction(SIGUSR1, 0, (u64)&act, 8, 0, 0);
@@ -443,7 +435,7 @@ static void sigaction_bad_oldact_ptr_returns_efault(void **state)
 static void sigaction_bad_act_ptr_returns_efault(void **state)
 {
   (void)state;
-  k_sigaction_t act = {0};
+  k_sigaction_t act     = {0};
   g_vmm_user_range_fail = true;
   /* act pointer fails user-range check */
   u64 ret = sys_rt_sigaction(SIGUSR1, (u64)&act, 0, 8, 0, 0);
@@ -453,105 +445,115 @@ static void sigaction_bad_act_ptr_returns_efault(void **state)
 static void sigprocmask_no_proc_returns_esrch(void **state)
 {
   (void)state;
-  u64 set = 0;
+  u64 set   = 0;
   g_no_proc = true;
-  u64 ret = sys_rt_sigprocmask(SIG_BLOCK, (u64)&set, 0, 8, 0, 0);
+  u64 ret   = sys_rt_sigprocmask(SIG_BLOCK, (u64)&set, 0, 8, 0, 0);
   assert_int_equal((i64)ret, -ESRCH);
 }
 
 static void sigprocmask_bad_oldset_returns_efault(void **state)
 {
   (void)state;
-  u64 old = 0;
+  u64 old               = 0;
   g_vmm_user_range_fail = true;
-  u64 ret = sys_rt_sigprocmask(SIG_BLOCK, 0, (u64)&old, 8, 0, 0);
+  u64 ret               = sys_rt_sigprocmask(SIG_BLOCK, 0, (u64)&old, 8, 0, 0);
   assert_int_equal((i64)ret, -EFAULT);
 }
 
 static void sigprocmask_bad_set_returns_efault(void **state)
 {
   (void)state;
-  u64 set = 0;
+  u64 set               = 0;
   g_vmm_user_range_fail = true;
-  u64 ret = sys_rt_sigprocmask(SIG_BLOCK, (u64)&set, 0, 8, 0, 0);
+  u64 ret               = sys_rt_sigprocmask(SIG_BLOCK, (u64)&set, 0, 8, 0, 0);
   assert_int_equal((i64)ret, -EFAULT);
 }
 
 static void sigreturn_no_frame_returns_einval(void **state)
 {
   (void)state;
-  /* syscall_get_current_frame returns NULL → sys_rt_sigreturn returns -EINVAL */
+  /* syscall_get_current_frame returns NULL -> sys_rt_sigreturn returns -EINVAL
+   */
   g_return_frame = false;
-  u64 ret = sys_rt_sigreturn(0, 0, 0, 0, 0, 0);
+  u64 ret        = sys_rt_sigreturn(0, 0, 0, 0, 0, 0);
   assert_int_equal((i64)ret, -EINVAL);
 }
 
-/* sig_ucontext_t needs a matching struct layout — look at signal.h */
+/* sig_ucontext_t needs a matching struct layout - look at signal.h */
 #include <alcor2/proc/signal.h>
 
-/* proc_check_signals: no current proc → early return (line 320) */
-static void proc_check_signals_no_proc_noop(void **state) {
+/* proc_check_signals: no current proc -> early return */
+static void proc_check_signals_no_proc_noop(void **state)
+{
   (void)state;
-  g_no_proc = true;
-  proc_check_signals(&g_frame); /* must not crash */
-  g_no_proc = false;
+  g_no_proc              = true;
+  g_proc.sig_pending     = 1ULL << SIGUSR1;
+  syscall_frame_t before = g_frame;
+  proc_check_signals(&g_frame);
+  assert_memory_equal(&g_frame, &before, sizeof(before));
+  assert_int_equal(g_proc.sig_pending, 1ULL << SIGUSR1);
 }
 
-
-/* proc_check_signals: SIG_DFL on ignore-default signal → return (line 349,351) */
-static void proc_check_signals_sig_dfl_fatal_exits(void **state) {
+/* proc_check_signals: SIG_DFL on ignore-default signal -> return */
+static void proc_check_signals_sig_dfl_fatal_exits(void **state)
+{
   (void)state;
-  /* SIGCHLD is default-ignore → hits line 349 (!sig_default_ignore = false) → return */
-  g_proc.sig_pending                    = 1ULL << SIGCHLD;
-  g_proc.sig_mask                       = 0;
+  g_proc.sig_pending                     = 1ULL << SIGCHLD;
+  g_proc.sig_mask                        = 0;
   g_proc.sig_actions[SIGCHLD].sa_handler = SIG_DFL;
-  proc_check_signals(&g_frame); /* must not crash, returns at line 351 */
+  proc_check_signals(&g_frame); /* must not crash */
   assert_int_equal(g_proc.sig_pending & (1ULL << SIGCHLD), 0);
 }
 
-/* proc_check_signals: SIG_IGN → silently discard (already tested via existing tests) */
-static void proc_check_signals_sigkill_exits(void **state) {
+/* proc_check_signals: SIG_IGN -> silently discard (already tested via existing
+ * tests) */
+static void proc_check_signals_sigkill_exits(void **state)
+{
   (void)state;
   /* SIG_IGN: no delivery, signal cleared */
-  g_proc.sig_pending                    = 1ULL << SIGUSR1;
-  g_proc.sig_mask                       = 0;
+  g_proc.sig_pending                     = 1ULL << SIGUSR1;
+  g_proc.sig_mask                        = 0;
   g_proc.sig_actions[SIGUSR1].sa_handler = SIG_IGN;
   proc_check_signals(&g_frame);
   assert_int_equal(g_proc.sig_pending & (1ULL << SIGUSR1), 0);
 }
 
-/* proc_check_signals: SA_RESETHAND → resets handler to SIG_DFL (line 414) */
-static void proc_check_signals_sa_resethand(void **state) {
+/* proc_check_signals: SA_RESETHAND -> resets handler to SIG_DFL */
+static void proc_check_signals_sa_resethand(void **state)
+{
   (void)state;
-  g_proc.sig_pending = 1ULL << SIGUSR2;
-  g_proc.sig_mask    = 0;
+  g_proc.sig_pending                      = 1ULL << SIGUSR2;
+  g_proc.sig_mask                         = 0;
   g_proc.sig_actions[SIGUSR2].sa_handler  = (u64)0x400000UL;
   g_proc.sig_actions[SIGUSR2].sa_flags    = SA_RESETHAND;
   g_proc.sig_actions[SIGUSR2].sa_restorer = 0x401000;
-  g_return_frame = true;
-  /* Set up user stack — frame->rsp points to writable memory */
+  g_return_frame                          = true;
+  /* Set up user stack - frame->rsp points to writable memory */
   static u8 fake_stack[256];
-  g_frame.rsp = (u64)(fake_stack + 128); /* mid-buffer */
+  g_frame.rsp           = (u64)(fake_stack + 128); /* mid-buffer */
   g_proc.user_stack     = fake_stack;
   g_proc.user_stack_top = (void *)(fake_stack + 256);
 
   proc_check_signals(&g_frame);
-  /* SA_RESETHAND → handler reset to SIG_DFL */
+  /* SA_RESETHAND -> handler reset to SIG_DFL */
   assert_ptr_equal(g_proc.sig_actions[SIGUSR2].sa_handler, SIG_DFL);
 }
 
-/* sigreturn: frame valid but ctx vmm check fails → -EFAULT */
-static void sigreturn_bad_ctx_returns_efault(void **state) {
+/* sigreturn: frame valid but ctx vmm check fails -> -EFAULT */
+static void sigreturn_bad_ctx_returns_efault(void **state)
+{
   (void)state;
-  g_return_frame = true;
-  g_frame.rsp    = 0x1000; /* any value */
-  g_vmm_user_range_fail = true; /* vmm_is_user_range fails for ctx */
-  u64 ret = sys_rt_sigreturn(0, 0, 0, 0, 0, 0);
+  g_return_frame        = true;
+  g_frame.rsp           = 0x1000; /* any value */
+  g_vmm_user_range_fail = true;   /* vmm_is_user_range fails for ctx */
+  u64 ret               = sys_rt_sigreturn(0, 0, 0, 0, 0, 0);
   assert_int_equal((i64)ret, -EFAULT);
 }
 
-/* sigreturn: frame valid, ctx valid → restores signal mask and returns ctx->rax */
-static void sigreturn_restores_registers(void **state) {
+/* sigreturn: frame valid, ctx valid -> restores signal mask and returns
+ * ctx->rax */
+static void sigreturn_restores_registers(void **state)
+{
   (void)state;
   g_return_frame = true;
 
@@ -559,11 +561,11 @@ static void sigreturn_restores_registers(void **state) {
   memset(&ctx, 0, sizeof(ctx));
   ctx.sig_mask = 0xAB;
   /* rax is at offset 14*8 = 112 bytes from start of ctx:
-   * r15,r14,r13,r12,r11,r10,r9,r8 (8×8=64), rbp,rdi,rsi,rdx,rcx,rbx (6×8=48), rax
-   * So index [14] in a u64 array gives rax */
+   * r15,r14,r13,r12,r11,r10,r9,r8 (8x8=64), rbp,rdi,rsi,rdx,rcx,rbx (6x8=48),
+   * rax So index [14] in a u64 array gives rax */
   ((u64 *)&ctx)[14] = 0x1111; /* ctx.rax = 0x1111 */
 
-  g_frame.rsp = (u64)&ctx; /* frame->rsp → ctx */
+  g_frame.rsp = (u64)&ctx; /* frame->rsp -> ctx */
 
   u64 ret = sys_rt_sigreturn(0, 0, 0, 0, 0, 0);
   /* sys_rt_sigreturn returns ctx->rax */
@@ -629,7 +631,6 @@ int main(void)
       cmocka_unit_test_setup(sigprocmask_bad_oldset_returns_efault, setup),
       cmocka_unit_test_setup(sigprocmask_bad_set_returns_efault, setup),
       cmocka_unit_test_setup(sigreturn_no_frame_returns_einval, setup),
-      /* new coverage */
       cmocka_unit_test_setup(sigreturn_bad_ctx_returns_efault, setup),
       cmocka_unit_test_setup(sigreturn_restores_registers, setup),
       cmocka_unit_test_setup(proc_check_signals_no_proc_noop, setup),

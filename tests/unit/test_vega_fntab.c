@@ -37,13 +37,13 @@ static void test_fntab_get_missing(void **state)
 static void test_fntab_overwrite_with_arg_names(void **state)
 {
   (void)state;
-  /* Register fn with arg_names, then overwrite → free_entry frees arg_names */
+  /* Register fn with arg_names, then overwrite -> free_entry frees arg_names */
   char **names1 = malloc(2 * sizeof(char *));
   names1[0]     = strdup("x");
   names1[1]     = strdup("y");
   char *n1      = strdup("withargs");
 
-  int rc = fntab_set(n1, names1, 2, NULL);
+  int   rc = fntab_set(n1, names1, 2, NULL);
   assert_int_equal(rc, 0);
 
   /* Overwrite with a simpler registration */

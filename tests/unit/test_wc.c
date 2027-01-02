@@ -1,5 +1,6 @@
 #include "test_common.h"
 #include <fcntl.h>
+#include <stdarg.h>
 #include <stdio.h>
 #include <string.h>
 #include <unistd.h>
@@ -22,10 +23,16 @@ int     mock_close(int fd);
 #include "../../user/bin/wc.c"
 #undef main
 
-int mock_printf(const char *format, ...)
+static char output[256];
+
+int         mock_printf(const char *format, ...)
 {
-  check_expected(format);
-  return 0;
+  size_t  len = strlen(output);
+  va_list args;
+  va_start(args, format);
+  int n = vsnprintf(output + len, sizeof(output) - len, format, args);
+  va_end(args);
+  return n;
 }
 
 int mock_fprintf(FILE *stream, const char *format, ...)
@@ -58,10 +65,11 @@ int mock_close(int fd)
   return 0;
 }
 
-static void expect_printf_n(int n)
+static int reset_output(void **state)
 {
-  for(int i = 0; i < n; i++)
-    expect_any(mock_printf, format);
+  (void)state;
+  output[0] = '\0';
+  return 0;
 }
 
 static void test_wc_default_lwb_stdin(void **state)
@@ -76,9 +84,8 @@ static void test_wc_default_lwb_stdin(void **state)
   expect_value(mock_read, fd, STDIN_FILENO);
   will_return(mock_read, 0);
 
-  expect_printf_n(4); /* lines words bytes \n */
-
   assert_int_equal(wc_main(1, argv), 0);
+  assert_string_equal(output, "1 2 12 \n");
 }
 
 static void test_wc_lines_flag(void **state)
@@ -98,9 +105,8 @@ static void test_wc_lines_flag(void **state)
 
   expect_value(mock_close, fd, 5);
 
-  expect_printf_n(3); /* lines filename \n */
-
   assert_int_equal(wc_main(3, argv), 0);
+  assert_string_equal(output, "3 f.txt\n");
 }
 
 static void test_wc_words_flag(void **state)
@@ -120,9 +126,8 @@ static void test_wc_words_flag(void **state)
 
   expect_value(mock_close, fd, 5);
 
-  expect_printf_n(3);
-
   assert_int_equal(wc_main(3, argv), 0);
+  assert_string_equal(output, "2 f.txt\n");
 }
 
 static void test_wc_bytes_flag(void **state)
@@ -142,9 +147,8 @@ static void test_wc_bytes_flag(void **state)
 
   expect_value(mock_close, fd, 5);
 
-  expect_printf_n(3);
-
   assert_int_equal(wc_main(3, argv), 0);
+  assert_string_equal(output, "4 f.txt\n");
 }
 
 static void test_wc_max_line_flag(void **state)
@@ -164,9 +168,8 @@ static void test_wc_max_line_flag(void **state)
 
   expect_value(mock_close, fd, 5);
 
-  expect_printf_n(3);
-
   assert_int_equal(wc_main(3, argv), 0);
+  assert_string_equal(output, "5 f.txt\n");
 }
 
 static void test_wc_chars_flag(void **state)
@@ -186,9 +189,8 @@ static void test_wc_chars_flag(void **state)
 
   expect_value(mock_close, fd, 5);
 
-  expect_printf_n(3);
-
   assert_int_equal(wc_main(3, argv), 0);
+  assert_string_equal(output, "3 f.txt\n");
 }
 
 static void test_wc_open_fail(void **state)
@@ -243,7 +245,7 @@ static void test_wc_dash_reads_stdin(void **state)
   (void)state;
   char *argv[] = {"wc", "-l", "-"};
 
-  /* "-" as filename → STDIN_FILENO, no open/close */
+  /* "-" as filename -> STDIN_FILENO, no open/close */
   expect_value(mock_read, fd, STDIN_FILENO);
   will_return(mock_read, 2);
   will_return(mock_read, "a\n");
@@ -251,9 +253,8 @@ static void test_wc_dash_reads_stdin(void **state)
   expect_value(mock_read, fd, STDIN_FILENO);
   will_return(mock_read, 0);
 
-  expect_printf_n(3);
-
   assert_int_equal(wc_main(3, argv), 0);
+  assert_string_equal(output, "1 -\n");
 }
 
 static void test_wc_multi_file_total(void **state)
@@ -265,26 +266,22 @@ static void test_wc_multi_file_total(void **state)
   expect_string(mock_open, pathname, "a.txt");
   will_return(mock_open, 3);
   expect_value(mock_read, fd, 3);
-  will_return(mock_read, 2); will_return(mock_read, "a\n");
+  will_return(mock_read, 2);
+  will_return(mock_read, "a\n");
   expect_value(mock_read, fd, 3);
   will_return(mock_read, 0);
   expect_value(mock_close, fd, 3);
-  expect_printf_n(3); /* lines a.txt \n */
-
   /* b.txt */
   expect_string(mock_open, pathname, "b.txt");
   will_return(mock_open, 4);
   expect_value(mock_read, fd, 4);
-  will_return(mock_read, 4); will_return(mock_read, "b\nb\n");
+  will_return(mock_read, 4);
+  will_return(mock_read, "b\nb\n");
   expect_value(mock_read, fd, 4);
   will_return(mock_read, 0);
   expect_value(mock_close, fd, 4);
-  expect_printf_n(3); /* lines b.txt \n */
-
-  /* total line */
-  expect_printf_n(3);
-
   assert_int_equal(wc_main(4, argv), 0);
+  assert_string_equal(output, "1 a.txt\n2 b.txt\n3 total\n");
 }
 
 static void test_wc_help(void **state)
@@ -320,30 +317,27 @@ static void test_wc_all_flags(void **state)
 
   expect_value(mock_close, fd, 5);
 
-  /* lines words bytes chars max_line_len filename \n */
-  for(int i = 0; i < 7; i++)
-    expect_any(mock_printf, format);
-
   assert_int_equal(wc_main(7, argv), 0);
+  assert_string_equal(output, "1 2 12 12 11 f.txt\n");
 }
 
 int main(void)
 {
   const struct CMUnitTest tests[] = {
-      cmocka_unit_test(test_wc_default_lwb_stdin),
-      cmocka_unit_test(test_wc_lines_flag),
-      cmocka_unit_test(test_wc_words_flag),
-      cmocka_unit_test(test_wc_bytes_flag),
-      cmocka_unit_test(test_wc_max_line_flag),
-      cmocka_unit_test(test_wc_chars_flag),
-      cmocka_unit_test(test_wc_open_fail),
-      cmocka_unit_test(test_wc_read_error),
-      cmocka_unit_test(test_wc_stdin_read_error),
-      cmocka_unit_test(test_wc_dash_reads_stdin),
-      cmocka_unit_test(test_wc_multi_file_total),
-      cmocka_unit_test(test_wc_help),
-      cmocka_unit_test(test_wc_bad_option),
-      cmocka_unit_test(test_wc_all_flags),
+      cmocka_unit_test_setup(test_wc_default_lwb_stdin, reset_output),
+      cmocka_unit_test_setup(test_wc_lines_flag, reset_output),
+      cmocka_unit_test_setup(test_wc_words_flag, reset_output),
+      cmocka_unit_test_setup(test_wc_bytes_flag, reset_output),
+      cmocka_unit_test_setup(test_wc_max_line_flag, reset_output),
+      cmocka_unit_test_setup(test_wc_chars_flag, reset_output),
+      cmocka_unit_test_setup(test_wc_open_fail, reset_output),
+      cmocka_unit_test_setup(test_wc_read_error, reset_output),
+      cmocka_unit_test_setup(test_wc_stdin_read_error, reset_output),
+      cmocka_unit_test_setup(test_wc_dash_reads_stdin, reset_output),
+      cmocka_unit_test_setup(test_wc_multi_file_total, reset_output),
+      cmocka_unit_test_setup(test_wc_help, reset_output),
+      cmocka_unit_test_setup(test_wc_bad_option, reset_output),
+      cmocka_unit_test_setup(test_wc_all_flags, reset_output),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

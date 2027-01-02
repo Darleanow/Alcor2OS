@@ -1,6 +1,6 @@
 /**
  * @file catppuccin.h
- * @brief Catppuccin Mocha palette — xterm-256 indices and true-colour ANSI
+ * @brief Catppuccin Mocha palette - xterm-256 indices and true-colour ANSI
  * escapes.
  */
 

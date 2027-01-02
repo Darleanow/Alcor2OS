@@ -1,4 +1,4 @@
-/* Unit tests for src/drivers/pit/pit.c — divisor clamping, frequency
+/* Unit tests for src/drivers/pit/pit.c - divisor clamping, frequency
  * tracking, and the fast-mode vote counter. */
 
 #include "test_common.h"
@@ -53,25 +53,25 @@ static void init_sets_requested_frequency(void **state)
   assert_int_equal(pit_get_frequency(), PIT_TICK_HZ);
 }
 
-static void set_frequency_updates_getter(void **state)
+static void program_updates_getter(void **state)
 {
   (void)state;
-  pit_set_frequency(500);
+  pit_program(500);
   assert_int_equal(pit_get_frequency(), 500);
 }
 
 static void frequency_clamped_below_min(void **state)
 {
   (void)state;
-  /* Divisor must fit in 16 bits: min valid = PIT_FREQ/65535 ≈ 19. */
-  pit_set_frequency(1);
+  /* Divisor must fit in 16 bits: min valid = PIT_FREQ/65535 ~ 19. */
+  pit_program(1);
   assert_int_equal(pit_get_frequency(), 19);
 }
 
 static void frequency_clamped_above_max(void **state)
 {
   (void)state;
-  pit_set_frequency(0xFFFFFFFF);
+  pit_program(0xFFFFFFFF);
   assert_int_equal(pit_get_frequency(), PIT_FREQ);
 }
 
@@ -80,7 +80,7 @@ static void frequency_clamped_above_max(void **state)
 static void ns_per_tick_matches_hz(void **state)
 {
   (void)state;
-  pit_set_frequency(1000);
+  pit_program(1000);
   assert_int_equal(ns_per_tick, 1000000000u / 1000u);
 }
 
@@ -159,7 +159,7 @@ static void reset_fast_noop_when_not_fast(void **state)
 static void pit_irq_increments_ticks(void **state)
 {
   (void)state;
-  pit_set_frequency(1000);
+  pit_program(1000);
   u64 before = pit_get_ticks();
   pit_irq_handler(0);
   assert_int_equal(pit_get_ticks(), before + 1);
@@ -187,7 +187,7 @@ int main(void)
 {
   const struct CMUnitTest tests[] = {
       cmocka_unit_test_setup(init_sets_requested_frequency, reset),
-      cmocka_unit_test_setup(set_frequency_updates_getter, reset),
+      cmocka_unit_test_setup(program_updates_getter, reset),
       cmocka_unit_test_setup(frequency_clamped_below_min, reset),
       cmocka_unit_test_setup(frequency_clamped_above_max, reset),
       cmocka_unit_test_setup(ns_per_tick_matches_hz, reset),
@@ -200,7 +200,9 @@ int main(void)
       cmocka_unit_test_setup(reset_fast_clears_all_votes, reset),
       cmocka_unit_test_setup(reset_fast_noop_when_not_fast, reset),
       cmocka_unit_test_setup(pit_irq_increments_ticks, reset),
-      cmocka_unit_test_setup(pit_irq_calls_proc_tick_when_preempt_enabled, reset),
+      cmocka_unit_test_setup(
+          pit_irq_calls_proc_tick_when_preempt_enabled, reset
+      ),
       cmocka_unit_test_setup(pit_enable_sched_sets_flag, reset),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);

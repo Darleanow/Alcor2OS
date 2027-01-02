@@ -21,11 +21,8 @@
  * @see commands for adding shortcuts.
  *
  * @par Testing on the host
- * From @c user/apps/fleed, run @c make @c test with C++17, POSIX and
- * the ncursesw development files installed. The session tests use the
- * xterm-256color terminfo entry and a temporary directory per test.
- * Use @c test-unit for the buffer and key mapping tests, or @c test-ui
- * for sessions that exercise Spazer, ncurses and the editor together.
+ * @c xmake @c test runs the buffer and key tests, then drives the editor in a
+ * terminal.
  */
 namespace fleed {
 

@@ -3,7 +3,7 @@
  * @brief libvega embedding interface.
  *
  * The kernel framebuffer console handles glyph rendering, ANSI parsing, and
- * blink — so libvega doesn't intercept output. The host only needs to provide
+ * blink - so libvega doesn't intercept output. The host only needs to provide
  * a handful of things the language itself can't decide:
  *
  *   - which builtin commands are available in this host (shell has cd/pwd/...,
@@ -19,7 +19,7 @@
 #include <stdbool.h>
 #include <stddef.h>
 
-/** Cap on path-string buffers used inside libvega (cwd, redir targets, …). */
+/** Cap on path-string buffers used inside libvega (cwd, redir targets, ...). */
 #define MAX_PATH 256
 
 /**

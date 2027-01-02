@@ -3,7 +3,7 @@
  * - TTY stdin: unbuffered so getchar/wgetch sees keys without line delay.
  * - TTY or pipe stdout: when the shell relays child stdout through a pipe into
  *   the FB terminal, isatty(1) is false and musl uses *full* buffering.
- *   ncurses refresh() then keeps CSI output in memory until exit — blank
+ *   ncurses refresh() then keeps CSI output in memory until exit - blank
  *   screen until getch returns. Force unbuffered stdout (and stderr) so every
  *   write reaches the relay immediately.
  *

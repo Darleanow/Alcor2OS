@@ -4,8 +4,7 @@
  *
  * Owns the per-volume state (@ref g_volumes) and the default device pointer
  * (@ref g_default_dev), plus the low-level block read/write primitives every
- * other ext2 module routes through. Mount and init also live here because
- * they are the only callers that touch the raw superblock layout.
+ * other ext2 module routes through.
  */
 
 #include <alcor2/drivers/console.h>
@@ -42,22 +41,10 @@ const blockdev_t *g_default_dev;
  * @brief Default on-disk inode size for revision-0 ext2 volumes.
  *
  * Revision 0 has no @c s_inode_size field; the size is fixed at 128.
- * Revision ≥ 1 reads it from the superblock instead.
+ * Revision >= 1 reads it from the superblock instead.
  */
 #define EXT2_REV0_INODE_SIZE 128u
 
-/**
- * @brief Read one ext2 block worth of bytes into @p buf.
- *
- * Translates the ext2-level block number to the underlying device's sector
- * range. Every metadata + data read in the driver goes through this so the
- * block-to-sector ratio lives in exactly one place.
- *
- * @param vol    Source volume.
- * @param block  Ext2 block number.
- * @param buf    Destination buffer (≥ @c vol->block_size bytes).
- * @return Bytes transferred on success, negative errno on I/O failure.
- */
 i64 vol_read_block(const ext2_volume_t *vol, u32 block, void *buf)
 {
   const u32 sectors_per_block = vol->block_size / EXT2_SECTOR_SIZE;
@@ -65,17 +52,6 @@ i64 vol_read_block(const ext2_volume_t *vol, u32 block, void *buf)
   return vol_read_sectors(vol, sector, sectors_per_block, buf);
 }
 
-/**
- * @brief Write one ext2 block worth of bytes from @p buf.
- *
- * Counterpart of @ref vol_read_block; same single-source-of-truth rationale
- * for the block-to-sector translation.
- *
- * @param vol    Target volume.
- * @param block  Ext2 block number.
- * @param buf    Source buffer (≥ @c vol->block_size bytes).
- * @return Bytes transferred on success, negative errno on I/O failure.
- */
 i64 vol_write_block(const ext2_volume_t *vol, u32 block, const void *buf)
 {
   const u32 sectors_per_block = vol->block_size / EXT2_SECTOR_SIZE;
@@ -108,9 +84,7 @@ static i64 write_superblock(ext2_volume_t *vol)
 /**
  * @brief Persist the group descriptor table back to disk.
  *
- * Walks block-by-block so a single huge GDT split across many blocks doesn't
- * need a contiguous kmalloc the size of the whole table — only one block's
- * worth of scratch.
+ * Walks block-by-block to only need one block of scratch memory.
  *
  * @param vol  Volume with the mutated @c vol->groups.
  * @return 0 on success, negative errno on I/O failure or OOM.
@@ -146,16 +120,6 @@ static i64 write_group_descriptors(ext2_volume_t *vol)
   return 0;
 }
 
-/**
- * @brief Persist superblock + GDT in a single call.
- *
- * Called by every mutating op (mkdir, unlink, write…) so a crash between
- * the in-memory mutation and the next flush only loses content, never the
- * structural metadata that points at it.
- *
- * @param vol  Volume whose in-memory metadata is dirty.
- * @return 0 on success, the first negative errno encountered otherwise.
- */
 i64 flush_metadata(ext2_volume_t *vol)
 {
   i64 ret = write_superblock(vol);
@@ -164,13 +128,6 @@ i64 flush_metadata(ext2_volume_t *vol)
   return write_group_descriptors(vol);
 }
 
-/**
- * @brief Initialise the ext2 driver: clear the volume + file pools and
- * register the fs type with the VFS.
- *
- * @param dev  Default block device that subsequent @c mount("ext2") calls
- *             will pick up when no @c source is supplied.
- */
 void ext2_init(const blockdev_t *dev)
 {
   g_default_dev = dev;
@@ -197,7 +154,7 @@ static ext2_volume_t *claim_free_volume_slot(void)
  * @brief Read the on-disk superblock and validate its magic.
  *
  * Goes via the raw @c dev->read because the volume isn't bootstrapped yet
- * — @ref vol_read_sectors needs a populated @c vol.
+ * - @ref vol_read_sectors needs a populated @c vol.
  *
  * @param dev            Block device.
  * @param partition_lba  Sector offset of the partition start.
@@ -220,8 +177,8 @@ static i64 read_partition_superblock(
 /**
  * @brief Populate @p vol's cached fields from the on-disk superblock.
  *
- * Caches the derived counts (block size, inode size, group count) so the
- * rest of the driver doesn't recompute them per call. Revision 0 has no
+ * Caches the derived counts (block size, inode size, group count). Revision 0
+ * has no
  * @c s_inode_size, so the default @ref EXT2_REV0_INODE_SIZE is used.
  *
  * @param vol            Volume to populate.
@@ -253,8 +210,7 @@ static void populate_volume_from_sb(
  * @brief Allocate @p vol->groups and fill it from disk.
  *
  * Uses a temporary contiguous buffer to absorb the multi-block read, then
- * copies into the typed @c groups array. Two allocations are required —
- * @c groups must outlive the function but @c gdt_buf doesn't.
+ * copies into the typed @c groups array.
  *
  * @param vol  Volume (already populated by @ref populate_volume_from_sb).
  * @return 0 on success, -ENOMEM / -EIO otherwise; on failure @c vol->groups
@@ -292,18 +248,6 @@ static i64 load_group_descriptors(ext2_volume_t *vol)
   return 0;
 }
 
-/**
- * @brief Mount an ext2 partition: read the superblock, validate the magic,
- * load the group descriptor table into RAM, mark the slot live.
- *
- * Linear bring-up: each helper either succeeds or rolls back what it
- * allocated. Errors funnel to a single NULL return with a console message,
- * so the caller doesn't need an errno channel.
- *
- * @param dev            Block device backing the volume.
- * @param partition_lba  Partition start, in sectors.
- * @return Volume handle on success, NULL on slot exhaustion / bad magic / OOM.
- */
 ext2_volume_t *ext2_mount(const blockdev_t *dev, u32 partition_lba)
 {
   ext2_volume_t *vol = claim_free_volume_slot();
@@ -339,13 +283,6 @@ ext2_volume_t *ext2_mount(const blockdev_t *dev, u32 partition_lba)
   return vol;
 }
 
-/**
- * @brief Unmount an ext2 partition.
- *
- * Flushes metadata and frees the volume descriptor slot.
- *
- * @param vol Volume to unmount.
- */
 void ext2_unmount(ext2_volume_t *vol)
 {
   if(!vol || !vol->mounted)

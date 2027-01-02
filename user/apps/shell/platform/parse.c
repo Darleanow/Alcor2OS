@@ -15,8 +15,7 @@
 /**
  * @brief Persistent walker state for ::is_input_complete.
  *
- * Bundled so each sub-state handler can read/update one struct rather than
- * juggling individual ints and char arrays. Zero-init = "outside any state".
+ * Zero-init = "outside any state".
  */
 typedef struct
 {
@@ -165,7 +164,7 @@ static void handle_normal(parse_state_t *st, const char **cursor)
 /**
  * @brief True if @p buf parses as a complete vega statement.
  *
- * Mirrors the lexer's quoting rules — single quotes are literal, double
+ * Mirrors the lexer's quoting rules - single quotes are literal, double
  * quotes recognise @c \\" @c \\\\ @c \\$ as escapes. Brace counting is
  * suppressed inside either quote. One heredoc per command. A negative brace
  * depth (@c } without @c {) is treated as complete: let the parser surface
@@ -201,26 +200,12 @@ static int is_input_complete(const char *buf)
          !st.want_delim && !st.in_hd_body;
 }
 
-/**
- * @brief Drive ::sh_read_line in a loop until @p buf forms a complete
- *        statement (closed quotes, balanced braces, finished heredoc).
- *
- * The primary prompt (with decorative header) is used for the first line and
- * the @c │ » continuation prompt for subsequent lines. Each successful line
- * is appended to @p buf followed by @c \\n.
- *
- * @param buf   Destination accumulator (NUL-terminated on return).
- * @param size  Capacity of @p buf in bytes.
- * @return Total bytes accumulated (including separator newlines), @c RL_EOF
- *         if Ctrl-D was pressed on an empty primary prompt, or 0 if
- *         interrupted with Ctrl-C.
- */
 int sh_read_complete_statement(char *buf, size_t size)
 {
   size_t pos = 0;
   buf[0]     = '\0';
 
-  /* Static bottom-line prompt — same every time: ╰─ $  */
+  /* Static bottom-line prompt - same every time: ╰─ $  */
   char prompt[128];
   sh_format_prompt(prompt, sizeof prompt);
 

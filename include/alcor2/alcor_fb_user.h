@@ -6,7 +6,7 @@
  * Include this header in userspace programs that need direct framebuffer
  * access (renderers, compositors, graphics demos).
  *
- * Requires a libc with @c syscall() — musl is the tested implementation.
+ * Requires a libc with @c syscall() - musl is the tested implementation.
  * Compile with SSE enabled for x86_64 float ABI compatibility with stb /
  * FreeType code.
  */
@@ -18,7 +18,7 @@
 #include <sys/syscall.h>
 #include <unistd.h>
 
-/** @name Custom syscall numbers — must match the kernel's syscall.h. @{ */
+/** @name Custom syscall numbers - must match the kernel's syscall.h. @{ */
 #ifndef SYS_ALCOR_FB_INFO
   #define SYS_ALCOR_FB_INFO 498
 #endif
@@ -47,7 +47,7 @@ static inline long alcor_fb_info(alcor_fb_info_t *info)
 static inline void *
     alcor_fb_mmap_hint(unsigned long addr_or_zero, unsigned long size_or_zero)
 {
-  long r = syscall(SYS_ALCOR_FB_MMAP, addr_or_zero, size_or_zero);
+  const long r = syscall(SYS_ALCOR_FB_MMAP, addr_or_zero, size_or_zero);
   if(r < 0)
     return (void *)-1;
   return (void *)r;

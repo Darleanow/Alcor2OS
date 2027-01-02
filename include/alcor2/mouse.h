@@ -31,7 +31,7 @@ typedef struct alcor2_mouse_event
   (((dir) << 30) | ((u32)(size) << 16) | ('M' << 8) | (nr))
 
 /** ioctl(fd, ALCOR2_IOC_MOUSE_SET_RELATIVE, &uint32_t enabled).
- *  enabled != 0 → relative mode (cursor pinned, deltas flow). */
+ *  enabled != 0 -> relative mode (cursor pinned, deltas flow). */
 #define ALCOR2_IOC_MOUSE_SET_RELATIVE                                          \
   ALCOR2_MOUSE_IOC_MAKE(ALCOR2_MOUSE_IOC_DIR_W, 4, 1)
 

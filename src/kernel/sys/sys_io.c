@@ -99,8 +99,7 @@ kern_err_t sys_ioctl(u64 fd, u64 request, u64 arg, u64 a4, u64 a5, u64 a6)
 /**
  * @brief Sleep for the duration described by @p req (@c struct @c timespec).
  *
- * Implemented as a sequence of STI/HLT pairs, each ~10 ms.  @p rem is not
- * filled because preemption is cooperative and we don't track elapsed time.
+ * @p rem is not filled, a sleep is never interrupted.
  */
 kern_err_t sys_nanosleep(u64 req, u64 rem, u64 a3, u64 a4, u64 a5, u64 a6)
 {
@@ -167,21 +166,19 @@ kern_err_t sys_readv(u64 fd, u64 iov_ptr, u64 iovcnt, u64 a4, u64 a5, u64 a6)
 
     u64 chunk = sys_read(fd, (u64)vec[i].iov_base, vec[i].iov_len, 0, 0, 0);
     if((i64)chunk < 0)
-      return chunk;
+      return (kern_err_t)chunk;
     total += chunk;
     if(chunk < vec[i].iov_len)
       break;
   }
 
-  return total;
+  return (kern_err_t)total;
 }
 
 /**
  * @brief Gathered-write across @p iovcnt iovecs into @p fd.
  *
- * Each iov is dispatched as a separate ::sys_write - the VFS driver decides
- * how to coalesce. @c tty_write goes through @c fb_console_write whose
- * begin/end pair is idempotent enough that a multi-iov refresh stays cheap.
+ * Each iovec is a separate ::sys_write.
  *
  * @param fd      File descriptor to write to.
  * @param iov     User-space pointer to @c struct @c iovec array.
@@ -204,11 +201,11 @@ kern_err_t sys_writev(u64 fd, u64 iov, u64 iovcnt, u64 a4, u64 a5, u64 a6)
       u64 written =
           sys_write(fd, (u64)vec[i].iov_base, vec[i].iov_len, 0, 0, 0);
       if((i64)written < 0)
-        return written;
+        return (kern_err_t)written;
       total += written;
     }
   }
-  return total;
+  return (kern_err_t)total;
 }
 
 #define SEL_NFDBITS    64
@@ -421,13 +418,12 @@ static i32 parse_timeval(u64 timeout_ptr, bool *poll_immediate, u64 *wait_ticks)
   return 0;
 }
 
-/** @brief Yield the CPU for one ~10 ms timer tick, then yield to any other
+/** @brief Yield the CPU for one timer tick, then yield to any other
  *         READY user proc.
  *
  * Syscall context runs with interrupts masked, so the timer alone doesn't
- * preempt this proc into another one (see "Pipe busy-wait must yield" in
- * user/shell/README.md). Without the explicit @c proc_schedule() call, a
- * select/poll loop here would hog the CPU for the full timeout, and any
+ * preempt this proc into another one. Without the explicit @c proc_schedule()
+ * call, a select/poll loop here would hog the CPU for the full timeout, and any
  * child it's polling on (e.g. an ncurses app writing into the shell's
  * relay pipe) would never run.
  *

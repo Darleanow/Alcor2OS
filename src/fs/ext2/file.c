@@ -1,13 +1,11 @@
 /**
  * @file src/fs/ext2/file.c
- * @brief File open / close / read / write / truncate / flush — the public
+ * @brief File open / close / read / write / truncate / flush - the public
  *        ext2 byte-oriented API.
  *
  * Owns the open-file pool (@ref g_files) and bridges between the public
  * @c ext2_* API and the block-mapping / inode helpers in the rest of the
- * module. The read / write loops delegate one-iteration chunks to small
- * helpers so the public functions read as a control flow instead of as
- * three nested concerns at once.
+ * module.
  */
 
 #include <alcor2/errno.h>
@@ -18,15 +16,11 @@
 #include <alcor2/types.h>
 #include <fs/ext2/internal.h>
 
-/** @brief Open-file pool. Sized at @ref EXT2_MAX_FILES to cover a typical
- * shell session plus background daemons without ever evicting a handle. */
+/** @brief Open-file pool. */
 ext2_file_t g_files[EXT2_MAX_FILES];
 
 /**
  * @brief Claim the first free slot in @ref g_files.
- *
- * Linear scan is fine at @ref EXT2_MAX_FILES: the pool is small enough
- * that a freelist would be overhead without measurable benefit.
  *
  * @return Slot pointer, or NULL when the pool is exhausted.
  */
@@ -41,10 +35,6 @@ static ext2_file_t *claim_free_file_slot(void)
 
 /**
  * @brief Populate a file handle from a resolved inode.
- *
- * Both @ref ext2_open and @ref ext2_create end on the same field-fill
- * pattern; centralising it keeps the "what does an opened handle look
- * like" definition in one place.
  *
  * @param file   Slot to fill (already claimed via @ref claim_free_file_slot).
  * @param vol    Owning volume.
@@ -63,13 +53,6 @@ static void fill_file_handle(
   file->dirty     = false;
 }
 
-/**
- * @brief Open a file or directory on an ext2 volume.
- *
- * @param vol  Volume handle.
- * @param path Path to open.
- * @return File handle, or NULL on failure.
- */
 ext2_file_t *ext2_open(ext2_volume_t *vol, const char *path)
 {
   if(!vol || !vol->mounted || !path)
@@ -85,13 +68,6 @@ ext2_file_t *ext2_open(ext2_volume_t *vol, const char *path)
   return file;
 }
 
-/**
- * @brief Close an ext2 file handle.
- *
- * Writes back dirty inode data before releasing the handle.
- *
- * @param file File handle to close.
- */
 void ext2_close(ext2_file_t *file)
 {
   if(!file || !file->in_use)
@@ -125,9 +101,8 @@ void ext2_close(ext2_file_t *file)
 /**
  * @brief Fill @p dst with zeros for a sparse-file hole.
  *
- * Sparse blocks aren't on disk, but POSIX read must still return zeros
- * for them. Centralised so the read loop is symmetric with the on-disk
- * paths.
+ * Sparse blocks aren't on disk, but POSIX read must still return zeros for
+ * them.
  *
  * @param dst           Destination buffer.
  * @param block_offset  Starting byte inside the missing block.
@@ -149,15 +124,14 @@ static u64
  * @brief Count how many on-disk blocks following @p base_block_num are
  *        contiguous to it for this inode.
  *
- * Bounded by @p max_run because run reads consume one large buffer and
- * we don't want to balloon the read past what the caller still needs.
+ * Never more than @p max_run.
  *
  * @param vol             Volume.
  * @param inode           Inode owning the file.
  * @param file_block      File-relative index of the first block in the run.
  * @param base_block_num  On-disk block number of the first block in the run.
  * @param max_run         Cap on the returned run length.
- * @return Number of contiguous blocks (always ≥ 1).
+ * @return Number of contiguous blocks (always >= 1).
  */
 static u32 detect_run_length(
     const ext2_volume_t *vol, const ext2_inode_t *inode, u32 file_block,
@@ -177,9 +151,8 @@ static u32 detect_run_length(
 /**
  * @brief Read one block, copy a slice of it into @p dst.
  *
- * Single-block path used both when no run buffer is available and when
- * the run detector returns 1. Uses the small @p block_buf cache so we
- * don't kmalloc per iteration.
+ * Single-block path used both when no run buffer is available and when the run
+ * detector returns 1.
  *
  * @param vol           Volume.
  * @param block_num     Block to read.
@@ -208,14 +181,12 @@ static i64 read_single_block_chunk(
  * @brief Read @p run consecutive blocks in one device call, copy slice
  *        into @p dst.
  *
- * Saves N-1 device round trips when blocks are contiguous on disk. Falls
- * back automatically: if the run detector returns 1, the caller picks
- * @ref read_single_block_chunk instead.
+ * Saves N-1 device round trips when blocks are contiguous on disk.
  *
  * @param vol           Volume.
  * @param base_block    First block in the run.
- * @param run           Run length (≥ 2 in practice).
- * @param run_buf       Caller-provided buffer ≥ @c run @c * @c block_size.
+ * @param run           Run length (>= 2 in practice).
+ * @param run_buf       Caller-provided buffer >= @c run @c * @c block_size.
  * @param block_offset  Starting byte inside @p base_block.
  * @param dst           Destination.
  * @param remaining     Bytes still wanted by the caller.
@@ -246,9 +217,7 @@ static i64 read_run_chunk(
  * @brief One iteration of the read loop: pick the right path for one
  *        block and copy as much as fits.
  *
- * Three-way dispatch — sparse hole / multi-block run / single block —
- * pulled out so @ref ext2_read reads as a "loop until done, handle
- * errors" wrapper instead of carrying the dispatch inside the loop.
+ * A sparse hole, a run of blocks, or a single block.
  *
  * @param vol           Volume.
  * @param inode         Inode owning the file.
@@ -289,9 +258,7 @@ static i64 read_one_iteration(
 /**
  * @brief Drive the read loop with pre-allocated buffers.
  *
- * Pulled out so @ref ext2_read can own buffer lifecycle without inlining
- * a 15-line loop. Partial-read on chunk error matches POSIX: surface the
- * data the caller already received instead of discarding it.
+ * An error after some data was read returns that data, as POSIX wants.
  *
  * @param file        Open file handle.
  * @param buf         Destination buffer.
@@ -320,19 +287,6 @@ static i64 read_with_buffers(
   return (i64)bytes_read;
 }
 
-/**
- * @brief Read up to @p count bytes from @p file at byte @p offset.
- *
- * Pread-style: takes @p offset directly instead of mutating an
- * internal file position, so the VFS layer can keep per-fd state and
- * concurrent reads on the same handle don't trample each other.
- *
- * @param file    Open file handle.
- * @param buf     Destination buffer.
- * @param count   Maximum bytes to read.
- * @param offset  Byte offset within the file.
- * @return Bytes read, 0 at EOF, or negative errno on error.
- */
 i64 ext2_read(ext2_file_t *file, void *buf, u64 count, u64 offset)
 {
   if(!file || !file->in_use || file->is_dir)
@@ -359,9 +313,7 @@ i64 ext2_read(ext2_file_t *file, void *buf, u64 count, u64 offset)
 /**
  * @brief Resolve @p file_block to an on-disk block, allocating on hole.
  *
- * Pulled out of @ref write_one_chunk so the write-path "ensure the slot
- * exists" step reads as one call; sets @c file->dirty so the size update
- * that follows a fresh alloc travels back to disk.
+ * Sets @c file->dirty when it allocates.
  *
  * @param file           File being written (mutated: dirty flag).
  * @param file_block     File-relative block index.
@@ -500,9 +452,8 @@ i64 ext2_write(ext2_file_t *file, const void *buf, u64 count, u64 offset)
  * @brief Allocate a fresh inode, link it into @p parent_inode under
  *        @p filename, and persist the metadata.
  *
- * Wraps the alloc / write-inode / dir-add / flush sequence so
- * @ref ext2_create stays a control-flow wrapper. Rolls back the inode
- * alloc on any downstream failure so a half-created file doesn't leak.
+ * Rolls back the inode alloc on any downstream failure so a half-created file
+ * doesn't leak.
  *
  * @param vol           Volume.
  * @param parent_ino    Parent directory inode number.
@@ -539,10 +490,6 @@ static u32 create_file_inode_and_link(
 /**
  * @brief Resolve and validate the parent directory for a creation op.
  *
- * Two pieces are joined here so the caller doesn't repeat the "resolve
- * then check S_IFDIR" pattern: if either step fails, the parent isn't
- * usable for creating a child entry.
- *
  * @param vol         Volume.
  * @param parent_path Absolute path of the directory.
  * @param out_ino     Output inode number.
@@ -559,16 +506,6 @@ static bool validate_parent_for_create(
   return (out_inode->i_mode & EXT2_S_IFMT) == EXT2_S_IFDIR;
 }
 
-/**
- * @brief Create a new file on an ext2 volume.
- *
- * If the file already exists, opens it instead — matches POSIX
- * @c O_CREAT semantics without @c O_EXCL.
- *
- * @param vol  Volume handle.
- * @param path Path for the new file.
- * @return File handle, or NULL on failure.
- */
 ext2_file_t *ext2_create(ext2_volume_t *vol, const char *path)
 {
   if(!vol || !vol->mounted || !path)
@@ -604,20 +541,7 @@ ext2_file_t *ext2_create(ext2_volume_t *vol, const char *path)
   return file;
 }
 
-/**
- * @brief Truncate an ext2 file to @p length bytes.
- *
- * If shrinking past zero, free all data blocks; if extending, simply
- * record the new size — ext2_read returns zeros for unallocated holes,
- * matching POSIX sparse-file semantics. (Future: free blocks beyond the
- * new tail when shrinking to a non-zero size — for now the user payload
- * we care about is "extend to N then write N bytes" which is the lld
- * codepath.)
- *
- * @param file   Open file handle.
- * @param length Target length in bytes.
- * @return 0 on success, negative errno on error.
- */
+/* Growing leaves a hole, which ext2_read returns as zeros. */
 i64 ext2_truncate(ext2_file_t *file, u64 length)
 {
   if(!file || !file->in_use || file->is_dir)
@@ -637,28 +561,4 @@ i64 ext2_truncate(ext2_file_t *file, u64 length)
     return -EIO;
 
   return flush_metadata(vol);
-}
-
-/**
- * @brief Flush a file's dirty inode and metadata to disk.
- *
- * @param file Open file handle.
- * @return 0 on success, negative errno on error.
- */
-i64 ext2_flush(ext2_file_t *file)
-{
-  if(!file || !file->in_use)
-    return -EINVAL;
-
-  if(!file->dirty)
-    return 0;
-
-  if(write_inode(file->vol, file->inode_num, &file->inode) < 0)
-    return -EIO;
-
-  if(flush_metadata(file->vol) < 0)
-    return -EIO;
-
-  file->dirty = false;
-  return 0;
 }

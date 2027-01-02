@@ -6,7 +6,7 @@
  * Thin wrapper around /bin/clang.real. Derives C/C++ mode from argv[0] and
  * input file extensions; injects all include and link search paths explicitly
  * so Clang needs no auto-detection. argv[0] forwarded to clang.real must be
- * an absolute path — LLVM’s getMainExecutable() has no procfs fallback.
+ * an absolute path - LLVM's getMainExecutable() has no procfs fallback.
  */
 
 #include <stdio.h>
@@ -17,14 +17,12 @@
 #define REAL_CLANG "/bin/clang.real"
 
 /* Canonical paths on the Alcor2 guest disk. Kept in one place so the wrapper
- * and the disk-populate target agree on the layout. */
+ * and scripts/disk.sh agree on the layout. */
 #define SYS_LIB       "/usr/lib"
 #define SYS_INC       "/usr/include"
-#define CLANG_RES_INC "/usr/lib/clang/18/include"
-/* Must match libstdc++ layout installed by scripts/disk-populate.sh
- * (musl-cross). */
-#define CXX_INC        "/usr/include/c++/9.4.0"
-#define CXX_INC_TARGET "/usr/include/c++/9.4.0/x86_64-linux-musl"
+#define CLANG_RES     "/usr/lib/clang/18"
+#define CLANG_RES_INC CLANG_RES "/include"
+#define CXX_INC       "/usr/include/c++/v1"
 
 static int wants_cxx(int argc, char *argv[])
 {
@@ -32,7 +30,7 @@ static int wants_cxx(int argc, char *argv[])
   const char *base = strrchr(prog, '/');
   base             = base ? base + 1 : prog;
 
-  if(strstr(base, "++") || !strcmp(base, "cxx") || !strcmp(base, "g++"))
+  if(strstr(base, "++") || !strcmp(base, "cxx"))
     return 1;
 
   for(int i = 1; i < argc; i++) {
@@ -70,38 +68,36 @@ int main(int argc, char *argv[])
   /* argv[0]: absolute path + driver basename for mode (see file comment). */
   push(fwd, &n, cxx ? "/bin/clang++" : "/bin/clang");
 
-  /* Target + linker. Static link against musl, lld is /bin/lld.
-   * Force libstdc++ for C++ — Clang's default for the musl target is libc++,
-   * which we don't ship; libstdc++ comes from musl-cross gcc. */
+  /* Same options as user/clang.cfg: static musl, LLVM's libraries, lld. */
   push(fwd, &n, "--target=x86_64-linux-musl");
-  push(fwd, &n, "-fuse-ld=lld");
   push(fwd, &n, "-static");
-  if(cxx)
-    push(fwd, &n, "-stdlib=libstdc++");
+  push(fwd, &n, "-fuse-ld=lld");
+  push(fwd, &n, "-rtlib=compiler-rt");
+  push(fwd, &n, "-unwindlib=libunwind");
+  push(fwd, &n, "-stdlib=libc++");
+  push(fwd, &n, "-resource-dir=" CLANG_RES);
 
   /* Tell Clang where to look for crt files (-B/usr/lib for crt1.o etc., -B/bin
-   * for ld.lld). No --sysroot — we provide every search path explicitly below
+   * for ld.lld). No --sysroot - we provide every search path explicitly below
    * so Clang's auto-detection can't sneak in surprise directories that would
    * cause include loops. */
   push(fwd, &n, "-B" SYS_LIB);
   push(fwd, &n, "-B/bin");
 
-  /* Headers — fully explicit. -nostdinc disables ALL of Clang's default
+  /* Headers - fully explicit. -nostdinc disables ALL of Clang's default
    * search paths (resource dir, target-derived sysroot includes, /usr/local,
    * etc.). We then add back exactly what's on disk, in the right order:
    *
-   *   1. libstdc++ (only for C++; defines C++ headers like <iostream>)
-   *   2. Clang resource dir (provides <stddef.h>, <stdint.h>, <stdarg.h>, …)
-   *   3. musl libc (provides <stdio.h>, <string.h>, …)
+   *   1. libc++ (only for C++; defines C++ headers like <iostream>)
+   *   2. Clang resource dir (provides <stddef.h>, <stdint.h>, <stdarg.h>, ...)
+   *   3. musl libc (provides <stdio.h>, <string.h>, ...)
    *
-   * Order matters: libstdc++ first so its <stdio.h> wrapper (which does
+   * Order matters: libc++ first so its <stdio.h> wrapper (which does
    * #include_next <stdio.h>) properly chains down to musl's. */
   push(fwd, &n, "-nostdinc");
   if(cxx) {
     push(fwd, &n, "-isystem");
     push(fwd, &n, CXX_INC);
-    push(fwd, &n, "-isystem");
-    push(fwd, &n, CXX_INC_TARGET);
   }
   push(fwd, &n, "-isystem");
   push(fwd, &n, CLANG_RES_INC);
@@ -125,5 +121,6 @@ int main(int argc, char *argv[])
 
   execv(REAL_CLANG, fwd);
   (void)fprintf(stderr, "cc: cannot exec %s\n", REAL_CLANG);
+  free(fwd);
   return 127;
 }

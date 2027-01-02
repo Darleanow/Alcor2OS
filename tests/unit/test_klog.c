@@ -1,6 +1,6 @@
-/* Unit tests for src/drivers/console/klog.c — klogf() format parsing.
+/* Unit tests for src/drivers/console/klog.c - klogf() format parsing.
  *
- * outb() is static inline asm in io.h — we cannot stub it via the linker.
+ * outb() is static inline asm in io.h - we cannot stub it via the linker.
  * Instead we redefine it as a capturing macro before including klog.c
  * directly (test-by-inclusion), bypassing the io.h inline entirely. */
 
@@ -139,7 +139,6 @@ static void dangling_percent_stops_cleanly(void **state)
 {
   (void)state;
   klogf("ok%");
-  /* Must not crash; whatever output — just check it doesn't run off end. */
   assert_true(strncmp(captured(), "ok", 2) == 0);
 }
 

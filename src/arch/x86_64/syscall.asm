@@ -75,7 +75,7 @@ syscall_entry:
     ;; Store return value in frame's rax slot
     mov [rsp + 14*8], rax
 
-    ;; Check for pending signals — may redirect frame to a signal handler
+    ;; Check for pending signals - may redirect frame to a signal handler
     mov rdi, rsp
     call proc_check_signals
     

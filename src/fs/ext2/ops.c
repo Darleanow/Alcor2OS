@@ -14,11 +14,8 @@
 #include <fs/ext2/internal.h>
 
 /**
- * @brief @c fs_ops_t.open shim — routes O_CREAT to @ref ext2_create, else
+ * @brief @c fs_ops_t.open shim - routes O_CREAT to @ref ext2_create, else
  * to @ref ext2_open, then applies O_TRUNC.
- *
- * Keeping the create/open choice in the bridge rather than inside the ext2
- * core preserves the core's "open never creates" invariant.
  *
  * @param fs_data  Mounted @c ext2_volume_t* (typed through @c void* by VFS).
  * @param path     Absolute path inside the mount.
@@ -113,9 +110,8 @@ static i64 ext2_ops_rmdir(void *fs_data, const char *path)
 /**
  * @brief @c fs_ops_t.fstat shim — fills @p st from an open file's inode.
  *
- * The in-memory inode is authoritative because the open handle's copy is
- * fresher than a re-read would be (writes hit the handle first, flush
- * later); reading off the handle keeps stat consistent with the live file.
+ * Reads the handle's inode: it is newer than the one on disk until the next
+ * flush.
  *
  * @param fh  Open file handle.
  * @param st  Output VFS stat.
@@ -137,11 +133,10 @@ static i64 ext2_ops_fstat(fs_handle_t fh, vfs_stat_t *st)
 }
 
 /**
- * @brief @c fs_ops_t.stat shim — path-based stat.
+ * @brief @c fs_ops_t.stat shim - path-based stat.
  *
- * Mirrors @ref ext2_ops_fstat for the no-open-handle case. The
- * @c st->dev = 0 line is deliberate: ext2 doesn't expose a device-id, and
- * leaving it uninitialised would let callers fingerprint stack garbage.
+ * Mirrors @ref ext2_ops_fstat for the no-open-handle case. ext2 has no device
+ * id, @c st->dev is 0.
  *
  * @param fs_data  Mounted volume.
  * @param path     Absolute path.
@@ -162,16 +157,13 @@ static i64 ext2_ops_stat(const void *fs_data, const char *path, vfs_stat_t *st)
 }
 
 /**
- * @brief @c fs_ops_t.readdir shim — copies one entry's name + stat.
+ * @brief @c fs_ops_t.readdir shim - copies one entry's name + stat.
  *
- * VFS wants name and stat split; ext2_readdir returns them packed in one
- * @c ext2_entry_t, so the shim unpacks. @p st is optional so callers that
- * only need names (e.g. shell tab completion) can pass NULL and skip the
- * file-type / size assignment.
+ * @p st is optional, for callers that only need names.
  *
  * @param fh     Open directory handle.
  * @param index  Zero-based entry index.
- * @param name   Output name buffer (≥ VFS_NAME_MAX).
+ * @param name   Output name buffer (>= VFS_NAME_MAX).
  * @param st     Optional output VFS stat; NULL skips stat fill.
  * @return 1 on entry, 0 at end, negative errno on error.
  */
@@ -217,11 +209,9 @@ static i64
 }
 
 /**
- * @brief @c fs_type_t.mount shim — opens the default device.
+ * @brief @c fs_type_t.mount shim - opens the default device.
  *
- * @p source and @p flags are unused by this driver because the device is
- * already chosen at @ref ext2_init time and ext2 has no per-mount options
- * we honour yet; both are swallowed with @c (void) to avoid -Wunused.
+ * @p source and @p flags are unused: @ref ext2_init already chose the device.
  *
  * @param source  Ignored.
  * @param flags   Ignored.

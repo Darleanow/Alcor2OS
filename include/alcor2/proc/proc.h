@@ -14,7 +14,7 @@
 #include <alcor2/proc/signal.h>
 #include <alcor2/types.h>
 
-/* Forward declaration — callers that dereference syscall_frame_t fields must
+/* Forward declaration - callers that dereference syscall_frame_t fields must
  * include <alcor2/arch/cpu.h> directly. */
 typedef struct syscall_frame syscall_frame_t;
 typedef struct elf_image     elf_image_t;
@@ -22,7 +22,7 @@ typedef struct elf_image     elf_image_t;
 /** @brief Maximum number of processes. */
 #define PROC_MAX 64
 
-/** @brief Max argv entries for execve / ELF stack build (clang → cc1 needs
+/** @brief Max argv entries for execve / ELF stack build (clang -> cc1 needs
  * many). */
 #define PROC_MAX_ARGV 128
 
@@ -111,7 +111,6 @@ typedef struct proc
   u64 vfork_private_cr3;
   u64 waiting_for_pid;
   u64 program_break;
-  u64 heap_break;
   u64 mmap_base;
   /** Backing metadata for demand-paged executable segments. */
   elf_image_t *elf_image;
@@ -166,15 +165,6 @@ void proc_init(void);
 proc_t *proc_current(void);
 
 /**
- * @brief Index of @p in the kernel process table (0 .. PROC_MAX-1), or -1 if
- *        @p is NULL or not a current table slot.
- *
- * Used for per-slot counters (e.g. syscall preemption) — do not use PID as an
- * array index.
- */
-int proc_table_index(const proc_t *p);
-
-/**
  * @brief Create a process from an ELF image held in kernel memory.
  *
  * Loading from an open file descriptor is internal (exec path uses
@@ -206,13 +196,6 @@ void proc_exit_group(i64 code) __attribute__((noreturn));
 bool proc_handle_page_fault(u64 address, u64 error_code);
 
 /**
- * @brief Wait for a child process to exit.
- * @param pid Child PID to wait for.
- * @return Child's exit code.
- */
-i64 proc_wait(u64 pid);
-
-/**
  * @brief Wait for any child or specific child process.
  * @param pid -1 = any child, >0 = specific child.
  * @param status Pointer to store exit status (can be NULL).
@@ -235,8 +218,8 @@ i64 proc_fork(const void *syscall_frame);
  * `faccessat` helper); when zero, same as fork (parent RSP).
  */
 i64 proc_clone(
-    const syscall_frame_t *frame, u64 child_stack, u32 clone_flags,
-    u64 parent_tid, u64 child_tid, u64 tls
+    const syscall_frame_t *frame, u64 child_stack, u32 clone_flags, u64 ptid,
+    u64 ctid, u64 tls
 );
 
 /**
@@ -254,7 +237,7 @@ void proc_notify_exec(const proc_t *p);
  * caller is responsible for updating its in-flight syscall frame so the
  * sysret return path lands in the new image. On catastrophic failure the
  * old image has already been destroyed and the process can no longer
- * continue — the caller should @c proc_exit.
+ * continue - the caller should @c proc_exit.
  *
  * Does not @c vfs_close @p elf_fd; the syscall wrapper closes scratch fds after
  * success when appropriate (see @c sys_execve).

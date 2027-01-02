@@ -10,15 +10,14 @@
 #include <stdlib.h>
 #include <string.h>
 
-
 static void *mock_pmm_pages[8192];
-static int   mock_pmm_count     = 0;
-static bool  mock_pmm_fail      = false;
-static int   mock_pmm_fail_on   = -1; /* -1=never; N=fail on Nth call */
+static int   mock_pmm_count      = 0;
+static bool  mock_pmm_fail       = false;
+static int   mock_pmm_fail_on    = -1; /* -1=never; N=fail on Nth call */
 static int   mock_pmm_call_count = 0;
 static int   mock_pmm_free_count = 0;
 
-void *pmm_alloc(void)
+void        *pmm_alloc(void)
 {
   mock_pmm_call_count++;
   if(mock_pmm_fail)
@@ -46,28 +45,38 @@ void pmm_free(void *addr)
 }
 
 u64 fake_cr3 = 0;
-u64 cpu_read_cr3(void) { return fake_cr3; }
-void cpu_write_cr3(u64 pml4_phys) { fake_cr3 = pml4_phys; }
-void cpu_invlpg(u64 virt) { (void)virt; }
+u64 cpu_read_cr3(void)
+{
+  return fake_cr3;
+}
+void cpu_write_cr3(u64 pml4_phys)
+{
+  fake_cr3 = pml4_phys;
+}
+static int g_invlpg_count;
+void       cpu_invlpg(u64 virt)
+{
+  (void)virt;
+  g_invlpg_count++;
+}
 
 /* Include source for testing statics */
 #include "../../src/mm/vmm.c"
 
-
 static int setup(void **state)
 {
   (void)state;
-  mock_pmm_count       = 0;
-  mock_pmm_fail        = false;
-  mock_pmm_fail_on     = -1;
-  mock_pmm_call_count  = 0;
-  mock_pmm_free_count  = 0;
+  mock_pmm_count      = 0;
+  mock_pmm_fail       = false;
+  mock_pmm_fail_on    = -1;
+  mock_pmm_call_count = 0;
+  mock_pmm_free_count = 0;
   fake_cr3            = 0;
+  g_invlpg_count      = 0;
   kernel_pml4         = NULL;
   hhdm                = 0;
   return 0;
 }
-
 
 static void test_vmm_clear_user_mappings(void **state)
 {
@@ -91,7 +100,7 @@ static void test_vmm_clone_address_space(void **state)
   void *dummy_kernel = pmm_alloc();
   kernel_pml4        = (u64 *)dummy_kernel;
 
-  u64   src_pml4 = vmm_create_address_space();
+  u64   src_pml4  = vmm_create_address_space();
   void *phys_page = pmm_alloc();
   strcpy((char *)phys_page, "hello");
   vmm_map_in(src_pml4, 0x2000, (u64)phys_page, VMM_PRESENT | VMM_USER);
@@ -100,10 +109,10 @@ static void test_vmm_clone_address_space(void **state)
   assert_true(dst_pml4 != 0);
   assert_true(dst_pml4 != src_pml4);
 
-  fake_cr3          = dst_pml4;
-  u64 cloned_phys   = vmm_get_phys(0x2000);
+  fake_cr3        = dst_pml4;
+  u64 cloned_phys = vmm_get_phys(0x2000);
   assert_true(cloned_phys != 0);
-  assert_true(cloned_phys != (u64)phys_page); /* new physical page */
+  assert_true(cloned_phys != (u64)phys_page);        /* new physical page */
   assert_string_equal((char *)cloned_phys, "hello"); /* content copied */
 }
 
@@ -114,12 +123,12 @@ static void test_vmm_create_address_space(void **state)
   kernel_pml4        = (u64 *)dummy_kernel;
   kernel_pml4[256]   = 0x1234 | VMM_PRESENT;
 
-  u64  new_pml4 = vmm_create_address_space();
+  u64 new_pml4 = vmm_create_address_space();
   assert_true(new_pml4 != 0);
 
   u64 *pml4_ptr = (u64 *)new_pml4;
-  assert_int_equal(pml4_ptr[0], 0);                       /* user empty */
-  assert_int_equal(pml4_ptr[256], 0x1234 | VMM_PRESENT);  /* kernel linked */
+  assert_int_equal(pml4_ptr[0], 0);                      /* user empty */
+  assert_int_equal(pml4_ptr[256], 0x1234 | VMM_PRESENT); /* kernel linked */
 }
 
 static void test_vmm_destroy_user_mappings(void **state)
@@ -169,22 +178,24 @@ static void test_vmm_is_user_ptr(void **state)
 {
   (void)state;
   assert_true(vmm_is_user_ptr((void *)0x1000));
-  assert_true(vmm_is_user_ptr((void *)0x1005));              /* unaligned */
+  assert_true(vmm_is_user_ptr((void *)0x1005)); /* unaligned */
   assert_false(vmm_is_user_ptr((void *)USER_SPACE_END));
   assert_false(vmm_is_user_ptr((void *)0xFFFFFF8000000000)); /* kernel */
-  assert_true(vmm_is_user_ptr(NULL));                        /* NULL < USER_SPACE_END */
+  assert_true(vmm_is_user_ptr(NULL)); /* NULL < USER_SPACE_END */
 }
 
 static void test_vmm_is_user_range(void **state)
 {
   (void)state;
   assert_true(vmm_is_user_range((void *)0x1000, 0x1000));
-  assert_false(vmm_is_user_range(
-      (void *)(USER_SPACE_END - 0x1000), 0x2000
-  ));                                                     /* crosses boundary */
+  assert_false(
+      vmm_is_user_range((void *)(USER_SPACE_END - 0x1000), 0x2000)
+  ); /* crosses boundary */
   assert_false(vmm_is_user_range((void *)0xFFFFFF8000000000, 0x1000));
-  assert_false(vmm_is_user_range((void *)0x1000, 0xFFFFFFFFFFFFFFFF)); /* overflow */
-  assert_true(vmm_is_user_range((void *)0x0, 0));          /* zero-length always in */
+  assert_false(
+      vmm_is_user_range((void *)0x1000, 0xFFFFFFFFFFFFFFFF)
+  );                                              /* overflow */
+  assert_true(vmm_is_user_range((void *)0x0, 0)); /* zero-length always in */
 }
 
 static void test_vmm_map(void **state)
@@ -195,7 +206,7 @@ static void test_vmm_map(void **state)
   vmm_init(0);
   fake_cr3 = (u64)kernel_pml4;
 
-  void *phys_page   = pmm_alloc();
+  void *phys_page = pmm_alloc();
   vmm_map(0x1000, (u64)phys_page, VMM_PRESENT | VMM_WRITE);
 
   u64 resolved_phys = vmm_get_phys(0x1000);
@@ -260,10 +271,10 @@ static void test_vmm_map_pd_fail(void **state)
   void *pml4_raw = pmm_alloc();
   fake_cr3       = (u64)pml4_raw;
   vmm_init(0);
-  fake_cr3       = (u64)kernel_pml4;
+  fake_cr3 = (u64)kernel_pml4;
 
-  /* Fail on 2nd pmm_alloc (pd allocation) → vmm_map hits line 108 */
-  mock_pmm_fail_on = 2;
+  /* The PDPT is allocated, not the PD */
+  mock_pmm_fail_on    = 2;
   mock_pmm_call_count = 0;
   vmm_map(0x8000, 0x1234000, VMM_PRESENT);
   mock_pmm_fail_on = -1;
@@ -277,10 +288,10 @@ static void test_vmm_map_pt_fail(void **state)
   void *pml4_raw = pmm_alloc();
   fake_cr3       = (u64)pml4_raw;
   vmm_init(0);
-  fake_cr3       = (u64)kernel_pml4;
+  fake_cr3 = (u64)kernel_pml4;
 
-  /* Fail on 3rd pmm_alloc (pt allocation) → vmm_map hits line 112 */
-  mock_pmm_fail_on = 3;
+  /* The PDPT and the PD are allocated, not the PT */
+  mock_pmm_fail_on    = 3;
   mock_pmm_call_count = 0;
   vmm_map(0x9000, 0x1234000, VMM_PRESENT);
   mock_pmm_fail_on = -1;
@@ -294,10 +305,10 @@ static void test_vmm_unmap_partial_walk_pdpt_missing(void **state)
   void *pml4_raw = pmm_alloc();
   fake_cr3       = (u64)pml4_raw;
   vmm_init(0);
-  fake_cr3       = (u64)kernel_pml4;
+  fake_cr3 = (u64)kernel_pml4;
 
-  /* Unmap an address that was never mapped — walk hits missing pdpt → return (line 209) */
   vmm_unmap(0xABCD000);
+  assert_int_equal(g_invlpg_count, 0);
 }
 
 static void test_vmm_get_phys_pd_missing(void **state)
@@ -312,7 +323,8 @@ static void test_vmm_get_phys_pd_missing(void **state)
   vmm_map(0x1000, (u64)phys, VMM_PRESENT);
   fake_cr3 = (u64)kernel_pml4;
 
-  /* A different pd_idx → get_next_level(pdpt, pdpt_idx, false) = NULL → return 0 (line 250) */
+  /* A different pd_idx -> get_next_level(pdpt, pdpt_idx, false) = NULL ->
+   * return 0 */
   u64 r = vmm_get_phys(0x40000000); /* different pdpt entry */
   assert_int_equal(r, 0);
 }
@@ -321,7 +333,7 @@ static void test_vmm_create_address_space_oom(void **state)
 {
   (void)state;
   mock_pmm_fail = true;
-  u64 r = vmm_create_address_space();
+  u64 r         = vmm_create_address_space();
   assert_int_equal(r, 0);
   mock_pmm_fail = false;
 }
@@ -331,10 +343,10 @@ static void test_vmm_map_in_pd_fail(void **state)
   (void)state;
   u64 pml4_phys = (u64)pmm_alloc();
 
-  /* pdpt succeeds (call 1), pd fails (call 2) → vmm_map_in returns false (line 162) */
-  mock_pmm_fail_on = 2;
+  /* pdpt succeeds (call 1), pd fails (call 2) -> vmm_map_in returns false */
+  mock_pmm_fail_on    = 2;
   mock_pmm_call_count = 0;
-  bool ok = vmm_map_in(pml4_phys, 0xB000, 0x5678000, VMM_PRESENT);
+  bool ok             = vmm_map_in(pml4_phys, 0xB000, 0x5678000, VMM_PRESENT);
   assert_false(ok);
   mock_pmm_fail_on = -1;
 }
@@ -344,10 +356,10 @@ static void test_vmm_map_in_pt_fail(void **state)
   (void)state;
   u64 pml4_phys = (u64)pmm_alloc();
 
-  /* pdpt ok (1), pd ok (2), pt fails (3) → returns false (line 169) */
-  mock_pmm_fail_on = 3;
+  /* pdpt ok (1), pd ok (2), pt fails (3) -> returns false */
+  mock_pmm_fail_on    = 3;
   mock_pmm_call_count = 0;
-  bool ok = vmm_map_in(pml4_phys, 0xC000, 0x9ABC000, VMM_PRESENT);
+  bool ok             = vmm_map_in(pml4_phys, 0xC000, 0x9ABC000, VMM_PRESENT);
   assert_false(ok);
   mock_pmm_fail_on = -1;
 }
@@ -358,13 +370,14 @@ static void test_vmm_map_range_already_present_skip(void **state)
   void *pml4_raw = pmm_alloc();
   fake_cr3       = (u64)pml4_raw;
   vmm_init(0);
-  fake_cr3       = (u64)kernel_pml4;
+  fake_cr3 = (u64)kernel_pml4;
 
-  /* Map a page, then map_range over the same address — it should skip (line 175) */
+  /* Map a page, then map_range over the same address - it should skip */
   void *phys = pmm_alloc();
   vmm_map(0xD000, (u64)phys, VMM_PRESENT);
   bool ok = vmm_map_range_alloc(0xD000, 1, VMM_PRESENT | VMM_WRITE);
   assert_true(ok);
+  assert_int_equal(vmm_get_phys(0xD000), (u64)phys);
 }
 
 static void test_vmm_get_next_level_no_create_missing(void **state)
@@ -373,10 +386,10 @@ static void test_vmm_get_next_level_no_create_missing(void **state)
   void *pml4_raw = pmm_alloc();
   fake_cr3       = (u64)pml4_raw;
   vmm_init(0);
-  fake_cr3       = (u64)kernel_pml4;
+  fake_cr3 = (u64)kernel_pml4;
 
-  /* Look up an address that has never been mapped with create=false →
-   * get_next_level returns 0 (line 40) and vmm_get_phys returns 0 */
+  /* Look up an address that has never been mapped with create=false ->
+   * get_next_level returns 0 and vmm_get_phys returns 0 */
   u64 phys = vmm_get_phys(0xDEAD000);
   assert_int_equal(phys, 0);
 }
@@ -387,19 +400,18 @@ static void test_vmm_map_promotes_to_user(void **state)
   void *pml4_raw = pmm_alloc();
   fake_cr3       = (u64)pml4_raw;
   vmm_init(0);
-  fake_cr3       = (u64)kernel_pml4;
+  fake_cr3 = (u64)kernel_pml4;
 
   void *phys = pmm_alloc();
 
   /* First map without VMM_USER */
   vmm_map(0x5000, (u64)phys, VMM_PRESENT | VMM_WRITE);
 
-  /* Second map on same address with VMM_USER — get_next_level hits
-   * the existing entry and ORs in VMM_USER (line 34) */
+  assert_false(vmm_user_word_writable(0x5000));
   vmm_map(0x5000, (u64)phys, VMM_PRESENT | VMM_WRITE | VMM_USER);
 
-  u64 resolved = vmm_get_phys(0x5000);
-  assert_int_equal(resolved, (u64)phys);
+  assert_true(vmm_user_word_writable(0x5000));
+  assert_int_equal(vmm_get_phys(0x5000), (u64)phys);
 }
 
 static void test_vmm_map_pmm_fail_mid_walk(void **state)
@@ -408,10 +420,10 @@ static void test_vmm_map_pmm_fail_mid_walk(void **state)
   void *pml4_raw = pmm_alloc();
   fake_cr3       = (u64)pml4_raw;
   vmm_init(0);
-  fake_cr3       = (u64)kernel_pml4;
+  fake_cr3 = (u64)kernel_pml4;
 
-  /* Fail pmm_alloc on next call — vmm_map's get_next_level will return NULL
-   * and vmm_map early-returns (lines 104/108/112) */
+  /* Fail pmm_alloc on next call - vmm_map's get_next_level will return NULL
+   * and vmm_map early-returns */
   mock_pmm_fail = true;
   vmm_map(0x7000, 0x1234000, VMM_PRESENT);
   mock_pmm_fail = false;
@@ -420,7 +432,7 @@ static void test_vmm_map_pmm_fail_mid_walk(void **state)
   assert_int_equal(vmm_get_phys(0x7000), 0);
 }
 
-/* vmm_map_range_alloc: PDPT allocation fails → returns false (line 162) */
+/* vmm_map_range_alloc: PDPT allocation fails -> returns false */
 static void test_vmm_map_range_pdpt_fail(void **state)
 {
   (void)state;
@@ -438,7 +450,7 @@ static void test_vmm_map_range_pdpt_fail(void **state)
   mock_pmm_fail_on = -1;
 }
 
-/* vmm_map_range_alloc: PD allocation fails → returns false (line 169) */
+/* vmm_map_range_alloc: PD allocation fails -> returns false */
 static void test_vmm_map_range_pd_fail(void **state)
 {
   (void)state;
@@ -454,29 +466,19 @@ static void test_vmm_map_range_pd_fail(void **state)
   mock_pmm_fail_on = -1;
 }
 
-/* vmm_unmap: PDPT or PD missing → early return (lines 213, 217) */
-static void test_vmm_unmap_pdpt_missing(void **state)
-{
-  (void)state;
-  void *pml4_raw = pmm_alloc();
-  fake_cr3       = (u64)pml4_raw;
-  vmm_init(0);
-  fake_cr3 = (u64)kernel_pml4;
-  /* Unmap a VA that was never mapped — all get_next_level return NULL */
-  vmm_unmap(0x40000000ULL); /* must not crash */
-}
-
-/* vmm_clone_address_space: vmm_create_address_space returns 0 → returns 0 (line 381) */
+/* vmm_clone_address_space: vmm_create_address_space returns 0 -> returns 0 */
 static void test_vmm_clone_create_fail(void **state)
 {
   (void)state;
-  /* Make vmm_create_address_space fail by making the first pmm_alloc for it fail */
+  /* Make vmm_create_address_space fail by making the first pmm_alloc for it
+   * fail */
   void *pml4_raw = pmm_alloc();
   fake_cr3       = (u64)pml4_raw;
   vmm_init(0);
   fake_cr3 = (u64)kernel_pml4;
 
-  mock_pmm_fail    = true; /* all pmm_alloc fail → create_address_space returns 0 */
+  mock_pmm_fail =
+      true; /* all pmm_alloc fail -> create_address_space returns 0 */
   u64 dst = vmm_clone_address_space((u64)kernel_pml4);
   assert_int_equal(dst, 0);
   mock_pmm_fail = false;
@@ -494,18 +496,18 @@ static void test_vmm_clone_pmm_fail(void **state)
   vmm_map(0x1000, (u64)user_page, VMM_PRESENT | VMM_USER | VMM_WRITE);
 
   /* create_address_space: call 1=PML4. Clone: call 2=user page copy.
-   * Fail call 2 → line 422. */
+   * Fail call 2. */
   mock_pmm_call_count = 0;
   mock_pmm_fail_on    = 2;
-  u64 dst = vmm_clone_address_space(fake_cr3);
+  u64 dst             = vmm_clone_address_space(fake_cr3);
   assert_int_equal(dst, 0);
   mock_pmm_fail_on    = -1;
   mock_pmm_call_count = 0;
 
-  /* Fail call 3 (vmm_map_in PDPT alloc after page copy succeeds) → line 432 */
+  /* Fail call 3 (vmm_map_in PDPT alloc after page copy succeeds) */
   mock_pmm_call_count = 0;
   mock_pmm_fail_on    = 3;
-  dst = vmm_clone_address_space(fake_cr3);
+  dst                 = vmm_clone_address_space(fake_cr3);
   assert_int_equal(dst, 0);
   mock_pmm_fail_on    = -1;
   mock_pmm_call_count = 0;
@@ -519,15 +521,17 @@ static void test_vmm_unmap_pd_missing(void **state)
   vmm_init(0);
   fake_cr3 = (u64)kernel_pml4;
 
-  /* Map 0x1000 → creates pml4[0]→PDPT, pdpt[0]→PD */
+  /* Map 0x1000 -> creates pml4[0]->PDPT, pdpt[0]->PD */
   void *page = pmm_alloc();
   vmm_map(0x1000, (u64)page, VMM_PRESENT | VMM_WRITE);
 
-  /* Unmap 0x4000_0000 (pdpt_idx=1): pml4[0]=PDPT exists but pdpt[1] absent → line 213 */
+  /* Unmap 0x4000_0000 (pdpt_idx=1): pml4[0]=PDPT exists but pdpt[1] absent */
   vmm_unmap(0x40000000ULL);
 
-  /* Unmap 0x200000 (same pdpt[0] as 0x1000, pd_idx=1): PDPT+PD exist but pd[1] absent → line 217 */
+  /* Unmap 0x200000 (same pdpt[0] as 0x1000, pd_idx=1): PDPT+PD exist but pd[1]
+   * absent */
   vmm_unmap(0x200000ULL);
+  assert_int_equal(vmm_get_phys(0x1000), (u64)page);
 }
 
 static void test_vmm_map_range_pml4_fail(void **state)
@@ -538,7 +542,7 @@ static void test_vmm_map_range_pml4_fail(void **state)
   vmm_init(0);
   fake_cr3 = (u64)kernel_pml4;
 
-  /* Fail first pmm_alloc in map_range (PDPT for pml4_idx) → line 155 */
+  /* Fail first pmm_alloc in map_range (PDPT for pml4_idx) */
   mock_pmm_call_count = 0;
   mock_pmm_fail_on    = 1;
   bool ok = vmm_map_range_alloc(0x40000000ULL, 1, VMM_PRESENT | VMM_USER);
@@ -573,7 +577,6 @@ int main(void)
       cmocka_unit_test_setup(test_vmm_map_range_already_present_skip, setup),
       cmocka_unit_test_setup(test_vmm_map_range_pdpt_fail, setup),
       cmocka_unit_test_setup(test_vmm_map_range_pd_fail, setup),
-      cmocka_unit_test_setup(test_vmm_unmap_pdpt_missing, setup),
       cmocka_unit_test_setup(test_vmm_clone_create_fail, setup),
       cmocka_unit_test_setup(test_vmm_clone_pmm_fail, setup),
       cmocka_unit_test_setup(test_vmm_unmap_pd_missing, setup),

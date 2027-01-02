@@ -12,7 +12,7 @@
 
 #define FILE_CACHE_PAGE_COUNT 4096
 #define FILE_CACHE_BUCKETS    8192
-#define FILE_CACHE_READAHEAD  (16 * PAGE_SIZE)
+#define FILE_CACHE_READAHEAD  (16ULL * PAGE_SIZE)
 #define REVISION_BUCKETS      1024
 
 typedef struct cache_entry
@@ -91,7 +91,7 @@ static cache_entry_t *reserve_page(void)
 }
 
 static i64 file_cache_read_window(
-    vfs_file_ref_t *file, u64 offset, u64 length, u8 *buffer
+    const vfs_file_ref_t *file, u64 offset, u64 length, u8 *buffer
 )
 {
   u64 done = 0;
@@ -129,8 +129,8 @@ static cache_entry_t *
 }
 
 i64 file_cache_get_page(
-    vfs_file_ref_t *file, u64 mount_id, u64 ino, u64 file_offset, u64 file_size,
-    u64 *phys
+    const vfs_file_ref_t *file, u64 mount_id, u64 ino, u64 file_offset,
+    u64 file_size, u64 *phys
 )
 {
   if(!file || !phys || (file_offset & (PAGE_SIZE - 1)) != 0 ||
@@ -144,7 +144,7 @@ i64 file_cache_get_page(
     return 0;
   }
 
-  u64 start  = file_offset & ~((u64)FILE_CACHE_READAHEAD - 1);
+  u64 start  = file_offset & ~(FILE_CACHE_READAHEAD - 1);
   u64 length = file_size - start;
   if(length > FILE_CACHE_READAHEAD)
     length = FILE_CACHE_READAHEAD;

@@ -86,8 +86,10 @@ static void test_ls_fail_opendir(void **state)
   will_return(mock_opendir, NULL);
 
   expect_value(mock_fprintf, stream, stderr);
-  expect_string(mock_fprintf, format,
-                "ls: cannot access '%s': No such file or directory\n");
+  expect_string(
+      mock_fprintf, format,
+      "ls: cannot access '%s': No such file or directory\n"
+  );
 
   assert_int_equal(ls_main(2, argv), 1);
 }
@@ -178,14 +180,21 @@ static void test_ls_mixed_entries(void **state)
   will_return(mock_opendir, fake);
 
   static struct dirent dir_de, file_de, exec_de;
-  strcpy(dir_de.d_name, "adir");   dir_de.d_type  = DT_DIR;
-  strcpy(file_de.d_name, "bfile"); file_de.d_type = DT_REG;
-  strcpy(exec_de.d_name, "cexec"); exec_de.d_type = DT_REG;
+  strcpy(dir_de.d_name, "adir");
+  dir_de.d_type = DT_DIR;
+  strcpy(file_de.d_name, "bfile");
+  file_de.d_type = DT_REG;
+  strcpy(exec_de.d_name, "cexec");
+  exec_de.d_type = DT_REG;
 
-  expect_value(mock_readdir, dirp, fake); will_return(mock_readdir, &dir_de);
-  expect_value(mock_readdir, dirp, fake); will_return(mock_readdir, &file_de);
-  expect_value(mock_readdir, dirp, fake); will_return(mock_readdir, &exec_de);
-  expect_value(mock_readdir, dirp, fake); will_return(mock_readdir, NULL);
+  expect_value(mock_readdir, dirp, fake);
+  will_return(mock_readdir, &dir_de);
+  expect_value(mock_readdir, dirp, fake);
+  will_return(mock_readdir, &file_de);
+  expect_value(mock_readdir, dirp, fake);
+  will_return(mock_readdir, &exec_de);
+  expect_value(mock_readdir, dirp, fake);
+  will_return(mock_readdir, NULL);
 
   expect_value(mock_closedir, dirp, fake);
   will_return(mock_closedir, 0);
@@ -212,8 +221,10 @@ static void test_ls_hidden_files_hidden(void **state)
   strcpy(hidden_de.d_name, ".hidden");
   hidden_de.d_type = DT_REG;
 
-  expect_value(mock_readdir, dirp, fake); will_return(mock_readdir, &hidden_de);
-  expect_value(mock_readdir, dirp, fake); will_return(mock_readdir, NULL);
+  expect_value(mock_readdir, dirp, fake);
+  will_return(mock_readdir, &hidden_de);
+  expect_value(mock_readdir, dirp, fake);
+  will_return(mock_readdir, NULL);
 
   expect_value(mock_closedir, dirp, fake);
   will_return(mock_closedir, 0);
@@ -234,8 +245,10 @@ static void test_ls_show_all(void **state)
   strcpy(hidden_de.d_name, ".hidden");
   hidden_de.d_type = DT_REG;
 
-  expect_value(mock_readdir, dirp, fake); will_return(mock_readdir, &hidden_de);
-  expect_value(mock_readdir, dirp, fake); will_return(mock_readdir, NULL);
+  expect_value(mock_readdir, dirp, fake);
+  will_return(mock_readdir, &hidden_de);
+  expect_value(mock_readdir, dirp, fake);
+  will_return(mock_readdir, NULL);
 
   expect_value(mock_closedir, dirp, fake);
   will_return(mock_closedir, 0);
@@ -258,12 +271,17 @@ static void test_ls_one_col_flag(void **state)
   will_return(mock_opendir, fake);
 
   static struct dirent de1, de2;
-  strcpy(de1.d_name, "alpha"); de1.d_type = DT_REG;
-  strcpy(de2.d_name, "beta");  de2.d_type = DT_REG;
+  strcpy(de1.d_name, "alpha");
+  de1.d_type = DT_REG;
+  strcpy(de2.d_name, "beta");
+  de2.d_type = DT_REG;
 
-  expect_value(mock_readdir, dirp, fake); will_return(mock_readdir, &de1);
-  expect_value(mock_readdir, dirp, fake); will_return(mock_readdir, &de2);
-  expect_value(mock_readdir, dirp, fake); will_return(mock_readdir, NULL);
+  expect_value(mock_readdir, dirp, fake);
+  will_return(mock_readdir, &de1);
+  expect_value(mock_readdir, dirp, fake);
+  will_return(mock_readdir, &de2);
+  expect_value(mock_readdir, dirp, fake);
+  will_return(mock_readdir, NULL);
 
   expect_value(mock_closedir, dirp, fake);
   will_return(mock_closedir, 0);
@@ -327,7 +345,7 @@ static void test_ls_columns_from_env(void **state)
   expect_value(mock_closedir, dirp, fake);
   will_return(mock_closedir, 0);
 
-  /* ioctl fails → falls through to COLUMNS env var */
+  /* ioctl fails -> falls through to COLUMNS env var */
   expect_value(mock_ioctl, fd, STDOUT_FILENO);
   will_return(mock_ioctl, -1);
 
@@ -340,7 +358,7 @@ static void test_ls_columns_from_env(void **state)
 static void test_ls_name_wider_than_terminal(void **state)
 {
   (void)state;
-  /* entry name is wider than terminal → n_cols forced to 1 */
+  /* entry name is wider than terminal -> n_cols forced to 1 */
   char *argv[] = {"ls", "mydir"};
   DIR  *fake   = (DIR *)0x4444;
 
@@ -348,10 +366,10 @@ static void test_ls_name_wider_than_terminal(void **state)
   will_return(mock_opendir, fake);
 
   static struct dirent de;
-  /* 90-char name, terminal = 80 → col_w > cols_avail → n_cols = 1 */
+  /* 90-char name, terminal = 80 -> col_w > cols_avail -> n_cols = 1 */
   memset(de.d_name, 'a', 90);
   de.d_name[90] = '\0';
-  de.d_type = DT_REG;
+  de.d_type     = DT_REG;
 
   expect_value(mock_readdir, dirp, fake);
   will_return(mock_readdir, &de);
@@ -370,8 +388,9 @@ static void test_ls_name_wider_than_terminal(void **state)
   assert_int_equal(ls_main(2, argv), 0);
 }
 
-/* buf_add: string > 4096 chars → triggers nc *= 2 inner loop (line 64) */
-static void test_ls_very_long_name_triggers_realloc(void **state) {
+/* buf_add: string > 4096 chars -> triggers nc *= 2 inner loop */
+static void test_ls_very_long_name_triggers_realloc(void **state)
+{
   (void)state;
   char *argv[] = {"ls", "mydir"};
   DIR  *fake   = (DIR *)0x9999;
@@ -379,13 +398,14 @@ static void test_ls_very_long_name_triggers_realloc(void **state) {
   expect_string(mock_opendir, name, "mydir");
   will_return(mock_opendir, fake);
 
-  /* Create a dirent with a 250-char name to exercise buf_add with a large name */
+  /* Create a dirent with a 250-char name to exercise buf_add with a large name
+   */
   static struct dirent de;
   memset(de.d_name, 'z', 250);
   de.d_name[250] = '\0';
-  de.d_type = DT_REG;
+  de.d_type      = DT_REG;
 
-  /* Add 20 such entries to force total buffer > 4096 → nc *= 2 needed */
+  /* Add 20 such entries to force total buffer > 4096 -> nc *= 2 needed */
   for(int i = 0; i < 20; i++) {
     expect_value(mock_readdir, dirp, fake);
     will_return(mock_readdir, &de);
@@ -420,7 +440,6 @@ int main(void)
       cmocka_unit_test(test_ls_help),
       cmocka_unit_test(test_ls_columns_from_env),
       cmocka_unit_test(test_ls_name_wider_than_terminal),
-      /* new coverage */
       cmocka_unit_test(test_ls_very_long_name_triggers_realloc),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);

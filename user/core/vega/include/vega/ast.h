@@ -9,7 +9,7 @@
 /**
  * In-band marker the lexer prepends to a word string when the token came
  * from a single-quoted source. The runtime's expand_word checks for this
- * byte and emits the remainder verbatim — no $-interpolation or
+ * byte and emits the remainder verbatim - no $-interpolation or
  * {}-interpolation. Single quotes are guaranteed not to contain this byte
  * (raw input is text, not binary), so the prefix is a safe in-band signal.
  * Lives in ast.h because it travels on AST argv strings, which is the
@@ -25,20 +25,20 @@ typedef enum
   AST_SEQ,   /* left ; right, status is right's */
   AST_PIPE,  /* a | b | ... ; status is last stage's */
   AST_IF,    /* if cond { then } [else { else_branch }] */
-  AST_WHILE, /* while cond { body } — loops while cond exits 0 */
+  AST_WHILE, /* while cond { body } - loops while cond exits 0 */
   AST_FOR,   /* for var in words... { body } */
-  AST_FN,    /* fn name(args) { body } — registers a function on exec */
-  AST_LET,   /* let NAME VALUE — variable assignment (value expanded at exec) */
+  AST_FN,    /* fn name(args) { body } - registers a function on exec */
+  AST_LET,   /* let NAME VALUE - variable assignment (value expanded at exec) */
 } ast_kind_t;
 
 typedef enum
 {
-  REDIR_OUT,        /* >   file — truncate */
-  REDIR_APPEND,     /* >>  file — append */
+  REDIR_OUT,        /* >   file - truncate */
+  REDIR_APPEND,     /* >>  file - append */
   REDIR_IN,         /* <   file */
-  REDIR_HERESTRING, /* <<< text — feed text on stdin (target is the content,
+  REDIR_HERESTRING, /* <<< text - feed text on stdin (target is the content,
                                   not a path) */
-  REDIR_HEREDOC,    /* <<  DELIM ... DELIM — target is the collected body
+  REDIR_HEREDOC,    /* <<  DELIM ... DELIM - target is the collected body
                                   (without the closing delim line); already
                                   ends in '\n' if non-empty */
 } redir_kind_t;
@@ -57,8 +57,7 @@ typedef struct redir
 
 /**
  * @brief AST node. CMD nodes own a heap argv and an optional redir list;
- * binary nodes own their two children. The union is grown by later phases
- * (pipes, control flow).
+ * binary nodes own their two children.
  */
 typedef struct ast_node
 {

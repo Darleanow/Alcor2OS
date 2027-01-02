@@ -85,7 +85,7 @@ kern_err_t sys_getpid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
   proc_t *p = proc_current();
-  return p ? proc_leader(p)->pid : 1;
+  return (kern_err_t)(p ? proc_leader(p)->pid : 1);
 }
 
 /** @brief Return the calling thread's TID. */
@@ -98,7 +98,7 @@ kern_err_t sys_gettid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
   proc_t *p = proc_current();
-  return p ? p->pid : 1;
+  return (kern_err_t)(p ? p->pid : 1);
 }
 
 /** @brief Return the calling process's parent PID. */
@@ -111,7 +111,7 @@ kern_err_t sys_getppid(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
   proc_t *p = proc_current();
-  return p ? proc_leader(p)->parent_pid : 0;
+  return (kern_err_t)(p ? proc_leader(p)->parent_pid : 0);
 }
 
 /**
@@ -285,7 +285,7 @@ out:
   kfree(env_storage);
   kfree(new_envp);
   kfree(name_storage);
-  return rc_u;
+  return (kern_err_t)rc_u;
 }
 
 /** @brief Terminate the calling process with @p status. */
@@ -397,7 +397,7 @@ kern_err_t
   proc_t *p = proc_current();
   if(p)
     p->clear_child_tid = tidptr;
-  return p ? p->pid : 1;
+  return (kern_err_t)(p ? p->pid : 1);
 }
 
 #define ARCH_SET_GS 0x1001

@@ -1,9 +1,6 @@
 /**
  * @file user/lib/spazer/input.c
  * @brief Decode one ncurses key event into a high-level @ref spz_event_t.
- *
- * The translation table is the single source of truth so callers stop
- * sprinkling case @c KEY_LEFT/@c '\n'/etc. across their input loops.
  */
 
 #include "internal.h"

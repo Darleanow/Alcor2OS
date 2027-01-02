@@ -22,7 +22,7 @@ typedef struct ram_node
   struct ram_node           *parent;
   struct ram_node           *children;
   struct ram_node           *next;
-  const ramfs_chardev_ops_t *cops; /* non-NULL → character device */
+  const ramfs_chardev_ops_t *cops; /* non-NULL -> character device */
   void                      *cctx;
 } ram_node_t;
 

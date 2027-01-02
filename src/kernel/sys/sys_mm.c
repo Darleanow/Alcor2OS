@@ -2,7 +2,7 @@
  * @file src/kernel/sys/sys_mm.c
  * @brief Memory syscalls: `mmap`, `mprotect`, `munmap`, `brk`.
  *
- * Page alignment, prot → PTE flags, filling file-backed pages through the VFS,
+ * Page alignment, prot -> PTE flags, filling file-backed pages through the VFS,
  * and anonymous ranges via `vmm_map_range_alloc` where applicable.
  */
 
@@ -155,7 +155,7 @@ kern_err_t
   if(!(prot & PROT_WRITE))
     apply_final_prot(base, aligned_len, map_flags);
 
-  return base;
+  return (kern_err_t)base;
 }
 
 kern_err_t sys_mprotect(u64 addr, u64 len, u64 prot, u64 a4, u64 a5, u64 a6)
@@ -210,7 +210,7 @@ kern_err_t sys_brk(u64 addr, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
     return 0;
 
   if(addr == 0)
-    return p->program_break;
+    return (kern_err_t)p->program_break;
 
   if(addr > p->program_break) {
     u64 old_end = page_align_up(p->program_break);
@@ -219,11 +219,11 @@ kern_err_t sys_brk(u64 addr, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
     for(u64 page_addr = old_end; page_addr < new_end; page_addr += PAGE_SIZE) {
       u64 phys = (u64)pmm_alloc();
       if(!phys)
-        return p->program_break;
+        return (kern_err_t)p->program_break;
       vmm_map(page_addr, phys, VMM_PRESENT | VMM_WRITE | VMM_USER);
       kzero((u8 *)(phys + vmm_get_hhdm()), PAGE_SIZE);
     }
     p->program_break = addr;
   }
-  return p->program_break;
+  return (kern_err_t)p->program_break;
 }

@@ -156,12 +156,6 @@ static void coalesce(heap_block_t *block)
   }
 }
 
-/**
- * @brief Initialize the kernel heap allocator.
- *
- * Expands the heap by the initial page count and sets up
- * the first free block.
- */
 void heap_init(void)
 {
   if(heap_expand(HEAP_INITIAL_PAGES) != 0) {
@@ -170,21 +164,10 @@ void heap_init(void)
   }
 
   console_printf(
-      "[HEAP] %d KB at 0x%x\n", (int)(heap_size / 1024),
-      (u64)KERNEL_HEAP_BASE_DISPLAY
+      "[HEAP] %d KB at 0x%x\n", (int)(heap_size / 1024), (u64)KERNEL_HEAP_BASE
   );
 }
 
-/**
- * @brief Allocate memory from kernel heap.
- *
- * Uses first-fit algorithm to find a suitable free block. If no block is large
- * enough, expands the heap by allocating more physical pages. Blocks are
- * automatically split if significantly larger than needed.
- *
- * @param size Number of bytes to allocate (automatically aligned to 16 bytes).
- * @return Pointer to allocated memory, or NULL on failure.
- */
 void *kmalloc(u64 size)
 {
   if(size == 0) {
@@ -226,14 +209,6 @@ void *kmalloc(u64 size)
   return (void *)((u8 *)block + HEAP_HEADER_SIZE);
 }
 
-/**
- * @brief Allocate zeroed memory from kernel heap.
- *
- * Same as kmalloc() but clears the allocated memory to zero.
- *
- * @param size Number of bytes to allocate.
- * @return Pointer to zeroed memory, or NULL on failure.
- */
 void *kzalloc(u64 size)
 {
   void *ptr = kmalloc(size);
@@ -243,14 +218,6 @@ void *kzalloc(u64 size)
   return ptr;
 }
 
-/**
- * @brief Free previously allocated memory.
- *
- * Returns memory to the free list and attempts to coalesce with adjacent free
- * blocks. Performs validation checks for double-free and corruption.
- *
- * @param ptr Pointer previously returned by kmalloc/kzalloc, or NULL (ignored).
- */
 void kfree(void *ptr)
 {
   if(ptr == NULL) {
@@ -276,18 +243,6 @@ void kfree(void *ptr)
   coalesce(block);
 }
 
-/**
- * @brief Reallocate memory to a new size.
- *
- * If ptr is NULL, equivalent to kmalloc(new_size).
- * If new_size is 0, equivalent to kfree(ptr) and returns NULL.
- * If current block is large enough, returns the same pointer.
- * Otherwise, allocates new block, copies data, and frees old block.
- *
- * @param ptr Pointer to previously allocated memory, or NULL.
- * @param new_size New size in bytes.
- * @return Pointer to reallocated memory, or NULL on failure.
- */
 void *krealloc(void *ptr, u64 new_size)
 {
   if(ptr == NULL) {
@@ -317,8 +272,7 @@ void *krealloc(void *ptr, u64 new_size)
     return NULL;
   }
 
-  u64 copy_size = block->size < new_size ? block->size : new_size;
-  kmemcpy(new_ptr, ptr, copy_size);
+  kmemcpy(new_ptr, ptr, block->size);
 
   kfree(ptr);
   return new_ptr;
