@@ -9,6 +9,7 @@
 #ifndef ALCOR2_PROC_H
 #define ALCOR2_PROC_H
 
+#include <alcor2/arch/fpu.h>
 #include <alcor2/fs/limits.h>
 #include <alcor2/ktermios.h>
 #include <alcor2/proc/sched.h>
@@ -144,10 +145,9 @@ typedef struct proc
   /** @brief Per-fd close-on-exec flags. 1 = fd is closed on execve, 0 = not.
    * This is a per-descriptor attribute (not per open-file-description), so
    * dup/dup2 always clears it on the new fd. */
-  u8 fd_cloexec[VFS_MAX_FD];
+  u8          fd_cloexec[VFS_MAX_FD];
 
-  /** FXSAVE legacy area, XSAVE header and AVX upper halves. */
-  u8 fpu_state[512 + 64 + 256] __attribute__((aligned(64)));
+  fpu_state_t fpu;
 } proc_t;
 
 static inline proc_t *proc_leader(proc_t *p)
@@ -227,9 +227,6 @@ i64 proc_clone(
  * @return 0, or a negative errno: the old program is then still there.
  */
 i64 proc_exec(const char *path, i64 fd, char *const argv[], char *const envp[]);
-
-/** After XCR0 setup: snapshot a clean FPU/SSE state (see cpu_enable_sse). */
-void proc_capture_default_fpu(bool avx);
 
 /** @brief Switch to a process (called by scheduler or exec). */
 void proc_switch(proc_t *next);

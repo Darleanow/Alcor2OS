@@ -312,7 +312,7 @@ static int setup(void **state)
       (void *)USER_STACK_BASE, 8ULL * 1024 * 1024, PROT_READ | PROT_WRITE,
       MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0
   );
-  proc_capture_default_fpu(false);
+  fpu_init(false);
   proc_init();
   current_proc          = NULL;
   next_pid              = 1;

@@ -1,22 +1,6 @@
 /**
  * @file src/kernel/sys/signal.c
- * @brief POSIX signal system calls and delivery mechanism.
- *
- * Implements rt_sigaction, rt_sigprocmask, rt_sigreturn, kill, and the
- * signal delivery hook called from the syscall return path.
- *
- * Signal delivery flow:
- *   1. A signal is marked pending via proc_signal() (e.g. from kill or
- *      proc_exit SIGCHLD).
- *   2. On each syscall return, proc_check_signals() inspects pending &
- *      ~masked for the current process.
- *   3. If a deliverable signal exists and has a user handler, a
- *      sig_ucontext_t is pushed below the red zone on the user stack and
- *      the syscall frame is redirected to the handler.
- *   4. The handler runs, then calls sa_restorer which executes
- *      syscall(SYS_RT_SIGRETURN).
- *   5. sys_rt_sigreturn restores all registers from sig_ucontext_t and
- *      resumes the interrupted code.
+ * @brief Signals: the syscalls, and their delivery when a syscall returns.
  */
 
 #include <alcor2/drivers/console.h>
@@ -32,6 +16,9 @@
 /* Flags that a handler may change, the others stay under kernel control. */
 #define RFLAGS_USER 0xDD5u
 #define RFLAGS_IF   0x202u /* and the bit that is always set */
+
+/* A function can use this much below its stack pointer. */
+#define RED_ZONE 128
 
 /* A mask holds signal N in bit N - 1, as in the C library. */
 static u64 sig_bit(int signum)
@@ -144,59 +131,28 @@ kern_err_t
   return 0;
 }
 
-/**
- * @brief Return from a signal handler by restoring saved register context.
- *
- * Syscall 15: rt_sigreturn()
- *
- * On entry, frame->rsp is the user RSP at the time the sigreturn syscall
- * was issued, which points to the sig_ucontext_t pushed by
- * proc_check_signals when the signal was delivered.
- *
- * @return Original rax (syscall return value interrupted by signal).
- */
+/** @brief End a signal handler: the stack points to the sig_context_t. */
 kern_err_t sys_rt_sigreturn(u64, u64, u64, u64, u64, u64)
 {
+  proc_t          *p     = proc_current();
   syscall_frame_t *frame = syscall_get_current_frame();
   if(!frame)
     return -EINVAL;
 
-  /* frame->rsp is user RSP at sigreturn call time = &sig_ucontext_t */
-  const sig_ucontext_t *ctx = (const sig_ucontext_t *)frame->rsp;
-  if(!user_range_ok((u64)ctx, sizeof(sig_ucontext_t)))
+  const sig_context_t *ctx = (const sig_context_t *)frame->rsp;
+  if(!user_range_ok((u64)ctx, sizeof(*ctx)))
     return -EFAULT;
-
   /* SYSRET would fault in the kernel on a non-canonical address. */
-  if(ctx->rip >= USER_SPACE_END)
+  if(ctx->regs.rip >= USER_SPACE_END)
     return -EFAULT;
 
-  /* Restore all general-purpose registers */
-  frame->r15    = ctx->r15;
-  frame->r14    = ctx->r14;
-  frame->r13    = ctx->r13;
-  frame->r12    = ctx->r12;
-  frame->r11    = ctx->r11;
-  frame->r10    = ctx->r10;
-  frame->r9     = ctx->r9;
-  frame->r8     = ctx->r8;
-  frame->rbp    = ctx->rbp;
-  frame->rdi    = ctx->rdi;
-  frame->rsi    = ctx->rsi;
-  frame->rdx    = ctx->rdx;
-  frame->rcx    = ctx->rcx;
-  frame->rbx    = ctx->rbx;
-  frame->rax    = ctx->rax;
-  frame->rip    = ctx->rip;
-  frame->rflags = (ctx->rflags & RFLAGS_USER) | RFLAGS_IF;
-  frame->rsp    = ctx->rsp;
-
-  /* Restore signal mask */
-  proc_t *p = proc_current();
-  if(p)
-    p->sig_mask = ctx->sig_mask;
-
-  /* Return ctx->rax - syscall_dispatch stores it back into frame->rax */
-  return (kern_err_t)ctx->rax;
+  kmemcpy(&p->fpu, &ctx->fpu, sizeof(p->fpu));
+  fpu_state_sanitize(&p->fpu);
+  fpu_restore(&p->fpu);
+  p->sig_mask   = ctx->sig_mask;
+  *frame        = ctx->regs;
+  frame->rflags = (frame->rflags & RFLAGS_USER) | RFLAGS_IF;
+  return (kern_err_t)frame->rax; /* the dispatcher writes it to rax */
 }
 
 /**
@@ -305,21 +261,53 @@ static void run_syscall_again(const proc_t *p, syscall_frame_t *frame)
   frame->rax = p->syscall_number;
 }
 
-/* User stack given to the handler, from the new RSP up: the sa_restorer address
- * it returns to, then the sig_ucontext_t read by rt_sigreturn. */
-void proc_check_signals(void *frame)
+/**
+ * @brief Run a handler at the end of the syscall.
+ *
+ * It returns to sa_restorer, that calls rt_sigreturn.
+ */
+static void enter_handler(
+    proc_t *p, syscall_frame_t *frame, int signum, k_sigaction_t *act
+)
+{
+  u64 stack = frame->rsp - RED_ZONE - sizeof(sig_context_t);
+  stack &= ~(u64)(_Alignof(sig_context_t) - 1);
+  sig_context_t *ctx         = (sig_context_t *)stack;
+  u64           *return_slot = (u64 *)stack - 1;
+  if(!user_range_writable((u64)return_slot, sizeof(u64) + sizeof(*ctx)))
+    proc_exit_group(-SIGSEGV);
+
+  fpu_save(&p->fpu);
+  kmemcpy(&ctx->fpu, &p->fpu, sizeof(ctx->fpu));
+  ctx->regs     = *frame;
+  ctx->sig_mask = p->sig_mask;
+  *return_slot  = act->sa_restorer;
+
+  frame->rip    = act->sa_handler;
+  frame->rdi    = (u64)signum;
+  frame->rsi    = 0; /* no siginfo_t */
+  frame->rdx    = 0; /* no ucontext_t */
+  frame->rsp    = (u64)return_slot;
+  frame->rflags = RFLAGS_IF;
+
+  p->sig_mask |= act->sa_mask;
+  if(!(act->sa_flags & SA_NODEFER))
+    p->sig_mask |= sig_bit(signum);
+  if(act->sa_flags & SA_RESETHAND)
+    act->sa_handler = SIG_DFL;
+}
+
+void proc_check_signals(syscall_frame_t *frame)
 {
   proc_t *p = proc_current();
   if(!p)
     return;
 
-  syscall_frame_t *syscall_frame = (syscall_frame_t *)frame;
-  bool             restart       = syscall_frame->rax == (u64)-ERESTART;
-
-  int              signum = next_signal(p);
+  bool restart = frame->rax == (u64)-ERESTART;
+  int  signum  = next_signal(p);
   if(!signum) {
     if(restart)
-      run_syscall_again(p, syscall_frame);
+      run_syscall_again(p, frame);
     return;
   }
 
@@ -328,77 +316,9 @@ void proc_check_signals(void *frame)
   if(act->sa_handler == SIG_DFL)
     proc_exit_group(-(i64)signum);
 
-  /* SIGKILL / SIGSTOP cannot be caught */
-  if(signum == SIGKILL || signum == SIGSTOP)
-    proc_exit_group(-(i64)signum);
-
   if(restart && (act->sa_flags & SA_RESTART))
-    run_syscall_again(p, syscall_frame);
+    run_syscall_again(p, frame);
   else if(restart)
-    syscall_frame->rax = (u64)-EINTR;
-
-  /* Deliver to user handler: build signal frame on user stack. */
-
-  /*
-   * Stack layout we construct (addresses decrease downward):
-   *
-   *   syscall_frame->rsp (original user RSP)
-   *     - 128        red zone (ABI requirement)
-   *     - sizeof(sig_ucontext_t)  aligned down to 16
-   *     - 8          sa_restorer address  <- new RSP
-   */
-  u64 user_rsp = syscall_frame->rsp;
-  user_rsp -= 128; /* skip System V x86-64 red zone */
-  user_rsp -= sizeof(sig_ucontext_t);
-  user_rsp &= ~0xFULL; /* 16-byte align */
-
-  sig_ucontext_t *ctx = (sig_ucontext_t *)user_rsp;
-
-  /* Need space for the context plus the 8-byte return address below it */
-  if(!user_range_writable((user_rsp - 8), sizeof(sig_ucontext_t) + 8))
-    return;
-
-  /* Save all current registers into the user-space context */
-  ctx->r15      = syscall_frame->r15;
-  ctx->r14      = syscall_frame->r14;
-  ctx->r13      = syscall_frame->r13;
-  ctx->r12      = syscall_frame->r12;
-  ctx->r11      = syscall_frame->r11;
-  ctx->r10      = syscall_frame->r10;
-  ctx->r9       = syscall_frame->r9;
-  ctx->r8       = syscall_frame->r8;
-  ctx->rbp      = syscall_frame->rbp;
-  ctx->rdi      = syscall_frame->rdi;
-  ctx->rsi      = syscall_frame->rsi;
-  ctx->rdx      = syscall_frame->rdx;
-  ctx->rcx      = syscall_frame->rcx;
-  ctx->rbx      = syscall_frame->rbx;
-  ctx->rax      = syscall_frame->rax; /* already set to syscall return value */
-  ctx->rip      = syscall_frame->rip;
-  ctx->rflags   = syscall_frame->rflags;
-  ctx->rsp      = syscall_frame->rsp;
-  ctx->sig_mask = p->sig_mask;
-  ctx->signum   = (u32)signum;
-  ctx->_pad     = 0;
-
-  /* Push sa_restorer as return address beneath the context */
-  user_rsp -= 8;
-  *(u64 *)user_rsp = act->sa_restorer;
-
-  /* Update signal mask for handler execution */
-  if(!(act->sa_flags & SA_NODEFER))
-    p->sig_mask |= sig_bit(signum);
-  p->sig_mask |= act->sa_mask;
-
-  /* SA_RESETHAND: revert to SIG_DFL after one delivery */
-  if(act->sa_flags & SA_RESETHAND)
-    act->sa_handler = SIG_DFL;
-
-  /* Redirect the syscall return to the signal handler */
-  syscall_frame->rip    = act->sa_handler; /* jump to handler */
-  syscall_frame->rdi    = (u64)signum;     /* arg1: signal number */
-  syscall_frame->rsi    = 0;               /* arg2: siginfo_t* (NULL) */
-  syscall_frame->rdx    = (u64)ctx;        /* arg3: ucontext_t* */
-  syscall_frame->rsp    = user_rsp;        /* new user stack */
-  syscall_frame->rflags = 0x202;           /* IF=1, reserved bit */
+    frame->rax = (u64)-EINTR;
+  enter_handler(p, frame, signum, act);
 }

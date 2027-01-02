@@ -78,10 +78,6 @@ proc_t *proc_current(void)
   return current_proc;
 }
 
-static bool save_avx;
-static u8   g_default_fpu_state[sizeof(proc_table[0].fpu_state)]
-    __attribute__((aligned(64)));
-
 static void proc_release_image(proc_t *p)
 {
   elf_image_release(p->elf_image);
@@ -216,28 +212,6 @@ bool proc_handle_page_fault(u64 address, u64 error_code)
   return mapped;
 }
 
-static void save_fpu(u8 *state)
-{
-  if(save_avx)
-    __asm__ volatile("xsave64 (%0)" ::"r"(state), "a"(7), "d"(0) : "memory");
-  else
-    __asm__ volatile("fxsave64 (%0)" ::"r"(state) : "memory");
-}
-
-static void restore_fpu(const u8 *state)
-{
-  if(save_avx)
-    __asm__ volatile("xrstor64 (%0)" ::"r"(state), "a"(7), "d"(0) : "memory");
-  else
-    __asm__ volatile("fxrstor64 (%0)" ::"r"(state) : "memory");
-}
-
-void proc_capture_default_fpu(bool avx)
-{
-  save_avx = avx;
-  save_fpu(g_default_fpu_state);
-}
-
 proc_t *proc_get(u64 pid)
 {
   for(int i = 0; i < PROC_MAX; i++) {
@@ -272,7 +246,7 @@ static proc_t *proc_alloc(void)
 
     kzero(p, sizeof *p);
     p->thread_count = 1;
-    kmemcpy(p->fpu_state, g_default_fpu_state, sizeof p->fpu_state);
+    fpu_state_init(&p->fpu);
 
     /* Re-establish the few fields that are not zero-valued in their fresh
      * state. Everything else (signal actions / mask / pending, exit_code,
@@ -434,7 +408,8 @@ i64 proc_exec(const char *path, i64 fd, char *const argv[], char *const envp[])
   p->clear_child_tid = 0;
   p->fs_base         = 0;
   cpu_set_fs_base(0);
-  restore_fpu(g_default_fpu_state);
+  fpu_state_init(&p->fpu);
+  fpu_restore(&p->fpu);
   for(int i = 1; i < NSIG; i++)
     if(p->sig_actions[i].sa_handler != SIG_IGN)
       p->sig_actions[i] = (k_sigaction_t) {.sa_handler = SIG_DFL};
@@ -755,7 +730,7 @@ void proc_switch(proc_t *next)
 
   if(prev) {
     prev->fs_base = cpu_get_fs_base();
-    save_fpu(prev->fpu_state);
+    fpu_save(&prev->fpu);
   }
 
   if(prev && prev->state == PROC_STATE_RUNNING) {
@@ -769,7 +744,7 @@ void proc_switch(proc_t *next)
 
   if(!prev || prev->cr3 != next->cr3)
     vmm_switch(next->cr3);
-  restore_fpu(next->fpu_state);
+  fpu_restore(&next->fpu);
 
   /* Even when it is 0: the next process must not see the one of the last. */
   cpu_set_fs_base(next->fs_base);
@@ -925,7 +900,7 @@ i64 proc_clone(
 
   child->pid        = next_pid++;
   child->parent_pid = thread ? 0 : parent->pid;
-  save_fpu(child->fpu_state);
+  fpu_save(&child->fpu);
   kstrncpy(child->name, parent->name, PROC_NAME_MAX);
 
   child->fs_base = parent->fs_base;

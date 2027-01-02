@@ -3,6 +3,7 @@
 #include "user_mocks.h"
 
 #include <alcor2/arch/cpu.h>
+#include <alcor2/kstdlib.h>
 #include <alcor2/proc/proc.h>
 #include <alcor2/proc/signal.h>
 #include <alcor2/types.h>
@@ -17,14 +18,6 @@ void console_print(const char *s)
 void console_printf(const char *fmt, ...)
 {
   (void)fmt;
-}
-void *kmemcpy(void *d, const void *s, u64 n)
-{
-  return memcpy(d, s, n);
-}
-void kzero(void *d, u64 n)
-{
-  memset(d, 0, n);
 }
 static bool g_vmm_user_range_fail = false;
 bool        vmm_is_user_range(const void *p, u64 n)
@@ -53,10 +46,12 @@ proc_t *proc_get(u64 pid)
     return &g_proc;
   return NULL;
 }
-void proc_exit_group(i64 c)
+static jmp_buf g_exit;
+static i64     g_exit_code;
+void           proc_exit_group(i64 c)
 {
-  (void)c;
-  abort();
+  g_exit_code = c;
+  longjmp(g_exit, 1);
 }
 void proc_wake(proc_t *p)
 {
@@ -82,6 +77,7 @@ static int setup(void **state)
   g_no_proc             = false;
   g_vmm_user_range_fail = false;
   g_return_frame        = false;
+  fpu_init(false);
   return 0;
 }
 
@@ -385,10 +381,9 @@ static void proc_check_signals_delivers_pending(void **state)
   g_proc.sig_pending                      = 1ULL << (SIGUSR1 - 1);
   g_proc.sig_mask                         = 0;
 
-  u8 frame_buf[sizeof(sig_ucontext_t) + 64 + 128 + 8];
-  memset(frame_buf, 0, sizeof(frame_buf));
-  syscall_frame_t *frame = (syscall_frame_t *)frame_buf;
-  frame->rsp             = (u64)(frame_buf + sizeof(frame_buf));
+  static u8        stack[2048];
+  syscall_frame_t *frame = &g_frame;
+  frame->rsp             = (u64)(stack + sizeof(stack));
 
   proc_check_signals(frame);
 
@@ -405,7 +400,7 @@ static void proc_check_signals_ignores_sig_ign(void **state)
 
   u8 frame_buf[sizeof(syscall_frame_t)];
   memset(frame_buf, 0, sizeof(frame_buf));
-  proc_check_signals(frame_buf);
+  proc_check_signals((syscall_frame_t *)frame_buf);
 
   assert_false(g_proc.sig_pending & (1ULL << (SIGUSR1 - 1)));
 }
@@ -491,9 +486,6 @@ static void sigreturn_no_frame_returns_einval(void **state)
   assert_int_equal((i64)ret, -EINVAL);
 }
 
-/* sig_ucontext_t needs a matching struct layout - look at signal.h */
-#include <alcor2/proc/signal.h>
-
 /* proc_check_signals: no current proc -> early return */
 static void proc_check_signals_no_proc_noop(void **state)
 {
@@ -541,8 +533,8 @@ static void proc_check_signals_sa_resethand(void **state)
   g_proc.sig_actions[SIGUSR2].sa_restorer = 0x401000;
   g_return_frame                          = true;
   /* Set up user stack - frame->rsp points to writable memory */
-  static u8 fake_stack[256];
-  g_frame.rsp = (u64)(fake_stack + 128); /* mid-buffer */
+  static u8 fake_stack[2048];
+  g_frame.rsp = (u64)(fake_stack + sizeof(fake_stack));
 
   proc_check_signals(&g_frame);
   /* SA_RESETHAND -> handler reset to SIG_DFL */
@@ -560,28 +552,64 @@ static void sigreturn_bad_ctx_returns_efault(void **state)
   assert_int_equal((i64)ret, -EFAULT);
 }
 
-/* sigreturn: frame valid, ctx valid -> restores signal mask and returns
- * ctx->rax */
-static void sigreturn_restores_registers(void **state)
+static void handler_keeps_the_registers(void **state)
 {
   (void)state;
+  static u8 stack[4096];
   g_return_frame = true;
+  g_proc.sig_actions[SIGUSR1] =
+      (k_sigaction_t) {.sa_handler = 0x400000, .sa_restorer = 0x400100};
+  g_proc.sig_pending = sig_bit(SIGUSR1);
+  g_proc.sig_mask    = sig_bit(SIGUSR2);
+  g_frame            = (syscall_frame_t) {
+                 .rax = 42, .r12 = 12, .rip = 0x1234, .rflags = 0x246,
+                 .rsp = (u64)stack + sizeof(stack),
+  };
+  syscall_frame_t before = g_frame;
+  u64             in = 0x1122334455667788, out;
+  __asm__ volatile("movq %0, %%xmm15" ::"r"(in) : "xmm15");
 
-  static sig_ucontext_t ctx;
-  memset(&ctx, 0, sizeof(ctx));
-  ctx.sig_mask = 0xAB;
-  /* rax is at offset 14*8 = 112 bytes from start of ctx:
-   * r15,r14,r13,r12,r11,r10,r9,r8 (8x8=64), rbp,rdi,rsi,rdx,rcx,rbx (6x8=48),
-   * rax So index [14] in a u64 array gives rax */
-  ((u64 *)&ctx)[14] = 0x1111; /* ctx.rax = 0x1111 */
+  proc_check_signals(&g_frame);
+  assert_int_equal(g_frame.rip, 0x400000);
+  assert_int_equal(*(u64 *)g_frame.rsp, 0x400100);
+  assert_int_equal(g_frame.rsp % 16, 8);
+  assert_int_equal(g_proc.sig_mask, sig_bit(SIGUSR2) | sig_bit(SIGUSR1));
 
-  g_frame.rsp = (u64)&ctx; /* frame->rsp -> ctx */
+  __asm__ volatile("pxor %%xmm15, %%xmm15" ::: "xmm15");
+  g_frame.rsp += 8; /* the handler returned */
+  assert_int_equal(sys_rt_sigreturn(0, 0, 0, 0, 0, 0), 42);
+  __asm__ volatile("movq %%xmm15, %0" : "=r"(out));
+  assert_int_equal(out, in);
+  assert_memory_equal(&g_frame, &before, sizeof(before));
+  assert_int_equal(g_proc.sig_mask, sig_bit(SIGUSR2));
+}
 
-  u64 ret = sys_rt_sigreturn(0, 0, 0, 0, 0, 0);
-  /* sys_rt_sigreturn returns ctx->rax */
-  assert_int_equal(ret, 0x1111);
-  /* sig_mask restored */
-  assert_int_equal(g_proc.sig_mask, 0xAB);
+static void sigreturn_accepts_any_fpu_state(void **state)
+{
+  (void)state;
+  static sig_context_t ctx;
+  memset(&ctx, 0xFF, sizeof(ctx));
+  ctx.regs.rip   = 0x1000;
+  g_return_frame = true;
+  g_frame.rsp    = (u64)&ctx;
+  sys_rt_sigreturn(0, 0, 0, 0, 0, 0);
+  for(int i = 1; i < 8; i++)
+    assert_int_equal(((u64 *)&g_proc.fpu.bytes[512])[i], 0);
+  assert_int_equal(g_frame.rflags & 0x3000, 0);
+  u32 mxcsr = 0x1F80;
+  __asm__ volatile("ldmxcsr %0" ::"m"(mxcsr));
+  __asm__ volatile("fninit");
+}
+
+static void no_stack_for_the_handler_kills(void **state)
+{
+  (void)state;
+  g_proc.sig_actions[SIGUSR1].sa_handler = 0x400000;
+  g_proc.sig_pending                     = sig_bit(SIGUSR1);
+  g_vmm_user_range_fail                  = true;
+  if(setjmp(g_exit) == 0)
+    proc_check_signals(&g_frame);
+  assert_int_equal(g_exit_code, -SIGSEGV);
 }
 
 int main(void)
@@ -643,7 +671,9 @@ int main(void)
       cmocka_unit_test_setup(sigprocmask_bad_set_returns_efault, setup),
       cmocka_unit_test_setup(sigreturn_no_frame_returns_einval, setup),
       cmocka_unit_test_setup(sigreturn_bad_ctx_returns_efault, setup),
-      cmocka_unit_test_setup(sigreturn_restores_registers, setup),
+      cmocka_unit_test_setup(handler_keeps_the_registers, setup),
+      cmocka_unit_test_setup(sigreturn_accepts_any_fpu_state, setup),
+      cmocka_unit_test_setup(no_stack_for_the_handler_kills, setup),
       cmocka_unit_test_setup(proc_check_signals_no_proc_noop, setup),
       cmocka_unit_test_setup(proc_check_signals_sig_dfl_fatal_exits, setup),
       cmocka_unit_test_setup(proc_check_signals_sigkill_exits, setup),
