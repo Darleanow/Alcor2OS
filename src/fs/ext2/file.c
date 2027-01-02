@@ -303,7 +303,8 @@ i64 ext2_read(ext2_file_t *file, void *buf, u64 count, u64 offset)
   u8 *block_buf  = cache_get_block(block_size);
   if(!block_buf)
     return -ENOMEM;
-  u8 *run_buf = kmalloc((u64)EXT2_READ_RUN_MAX * block_size);
+  u8 *run_buf =
+      count > block_size ? kmalloc((u64)EXT2_READ_RUN_MAX * block_size) : NULL;
 
   i64 ret = read_with_buffers(file, buf, count, offset, block_buf, run_buf);
 

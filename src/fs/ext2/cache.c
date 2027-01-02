@@ -2,10 +2,10 @@
  * @file src/fs/ext2/cache.c
  * @brief Single-block scratch pool for one-off ext2 metadata reads.
  *
- * Not a block-content cache - the underlying blockdev (ATA driver) owns its
- * own sector cache. This pool just sidesteps @c kmalloc churn for the burst
- * of one-block metadata reads that every fs operation issues (superblock,
- * group descriptors, inode table, bitmap, indirect block).
+ * Not a block-content cache - the blocks are kept by @c block_cache.c. This
+ * pool just sidesteps @c kmalloc churn for the burst of one-block metadata
+ * reads that every fs operation issues (superblock, group descriptors, inode
+ * table, bitmap, indirect block).
  */
 
 #include <alcor2/kstdlib.h>

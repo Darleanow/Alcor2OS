@@ -283,7 +283,7 @@ static void ops_readdir_returns_entry(void **state) {
   vfs_stat_t st;
   assert_int_equal(ext2_ops_readdir(&g_file, 0, name, &st), 1);
   assert_string_equal(name, "foo");
-  assert_int_equal(st.size, 256);
+  assert_int_equal(st.size, 0); /* not read */
   assert_int_equal(st.ino, 10);
 }
 

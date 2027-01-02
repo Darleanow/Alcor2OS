@@ -249,6 +249,8 @@ typedef struct
   bool           is_dir;    /**< Is a directory */
   bool           in_use;    /**< Handle is in use */
   bool           dirty;     /**< Inode modified */
+  u64            dir_index; /**< Entry that the next ext2_readdir() wants */
+  u32            dir_pos;   /**< Where it is, in bytes */
 } ext2_file_t;
 
 /**
@@ -309,8 +311,9 @@ i64 ext2_read(ext2_file_t *file, void *buf, u64 count, u64 offset);
 i64 ext2_write(ext2_file_t *file, const void *buf, u64 count, u64 offset);
 
 /**
- * @brief Read next directory entry.
+ * @brief Read a directory entry, without its size.
  * @param dir Directory handle.
+ * @param index Entry to read. Fast for the one after the previous call.
  * @param entry Output entry.
  * @return 1 if entry read, 0 if end, negative on error.
  */

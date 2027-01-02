@@ -304,6 +304,8 @@ static void directories(void **state)
   while(ext2_readdir(dir, (u64)count, &entry) == 1)
     count++;
   assert_int_equal(count, 302);
+  assert_int_equal(ext2_readdir(dir, 0, &entry), 1); /* rewind */
+  assert_string_equal(entry.name, ".");
   ext2_close(dir);
 
   for(int i = 0; i < 300; i++) {
@@ -313,6 +315,28 @@ static void directories(void **state)
   }
   assert_int_equal(ext2_rmdir(g_vol, "/d"), 0);
   assert_int_equal(ext2_rmdir(g_vol, "/d"), -ENOENT);
+}
+
+/* rm -r removes the entries while it lists them, and misses none */
+static void removal_during_a_listing(void **state)
+{
+  (void)state;
+  char path[300];
+  ext2_mkdir(g_vol, "/d");
+  for(int i = 0; i < 200; i++) {
+    snprintf(path, sizeof(path), "/d/file-%d", i);
+    write_file(path, "a", 1);
+  }
+  ext2_file_t *dir = ext2_open(g_vol, "/d");
+  ext2_entry_t entry;
+  for(u64 i = 0; ext2_readdir(dir, i, &entry) == 1; i++) {
+    if(entry.name[0] == '.')
+      continue;
+    snprintf(path, sizeof(path), "/d/%s", entry.name);
+    assert_int_equal(ext2_unlink(g_vol, path), 0);
+  }
+  ext2_close(dir);
+  assert_int_equal(ext2_rmdir(g_vol, "/d"), 0);
 }
 
 static void longest_name(void **state)
@@ -488,6 +512,7 @@ int main(void)
       TEST(unlink_gives_the_space_back),
       TEST(unlinked_file_lives_until_closed),
       TEST(directories),
+      TEST(removal_during_a_listing),
       TEST(longest_name),
       TEST(symlinks),
       TEST(full_disk),
