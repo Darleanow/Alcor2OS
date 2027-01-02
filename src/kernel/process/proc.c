@@ -60,13 +60,7 @@ static volatile bool need_resched = false;
 /** @brief Current kernel stack for syscall entry. */
 u64 current_kernel_rsp = 0;
 /** @brief Current process CR3 for address space switching. */
-u64 current_proc_cr3 = 0;
 
-/**
- * @brief Initialize the process subsystem.
- *
- * Clears the process table and sets all process slots to FREE state.
- */
 void proc_init(void)
 {
   /* Clear process table */
@@ -76,10 +70,6 @@ void proc_init(void)
   }
 }
 
-/**
- * @brief Get the currently running process.
- * @return Pointer to current process, or NULL if none.
- */
 proc_t *proc_current(void)
 {
   return current_proc;
@@ -210,11 +200,6 @@ void proc_capture_default_fpu(bool avx)
   save_fpu(g_default_fpu_state);
 }
 
-/**
- * @brief Get process by PID.
- * @param pid Process ID to find.
- * @return Pointer to process, or NULL if not found.
- */
 proc_t *proc_get(u64 pid)
 {
   for(int i = 0; i < PROC_MAX; i++) {
@@ -382,7 +367,7 @@ static bool proc_initial_stack_pages(
  */
 /* Allocate a user stack and load an ELF into @p p's address space, then
  * build the System V AMD64 startup stack (argc / argv / envp / auxv) and
- * populate p->user_*, p->program_break, p->heap_break, p->mmap_base.
+ * populate p->user_*, p->program_break, p->mmap_base.
  *
  * Caller invariant: @p p->cr3 is allocated and (for execve) the user-space
  * portion has already been cleared.
@@ -488,7 +473,6 @@ static int proc_setup_image(
 
   u64 elf_end_aligned = (elf_info.end + 0xFFF) & ALIGN_16_MASK;
   p->program_break    = elf_end_aligned;
-  p->heap_break       = USER_HEAP_START;
   p->mmap_base        = USER_MMAP_BASE;
 
   p->user_rip    = elf_info.entry;
@@ -664,12 +648,6 @@ static void proc_vfork_wake_parent(const proc_t *child)
     parent->state = PROC_STATE_READY;
 }
 
-/**
- * @brief Called by sys_execve after exec succeeds and cloexec fds are closed.
- *
- * Wakes a parent that blocked in CLONE_VFORK. Must be called AFTER
- * vfs_proc_close_cloexec_fds() so the parent's errpipe read gets EOF.
- */
 void proc_notify_exec(const proc_t *p)
 {
   proc_vfork_wake_parent(p);
@@ -782,11 +760,6 @@ static void reap_child(proc_t *child)
   child->state = PROC_STATE_FREE;
 }
 
-/**
- * @brief Timer hook: request a reschedule at the next syscall boundary.
- *
- * Called from the PIT IRQ when preemptive scheduling is enabled.
- */
 void proc_tick(void)
 {
   need_resched = true;
@@ -809,11 +782,6 @@ void proc_wake(proc_t *p)
     p->state = PROC_STATE_READY;
 }
 
-/**
- * @brief If a timer tick requested preemption, run the process scheduler.
- *
- * Called from syscall_dispatch before returning to user mode.
- */
 void proc_check_resched(void)
 {
   if(need_resched) {
@@ -822,13 +790,6 @@ void proc_check_resched(void)
   }
 }
 
-/**
- * @brief Schedule the next ready process to run.
- *
- * Performs simple round-robin scheduling. Searches for the next
- * PROC_STATE_READY process starting from the current process. If no ready
- * process is found, halts the CPU.
- */
 void proc_schedule(void)
 {
   cpu_disable_interrupts();
@@ -893,14 +854,7 @@ void proc_schedule(void)
  */
 extern void context_switch(u64 *old_rsp, u64 new_rsp);
 
-/**
- * @brief Switch to a different process.
- *
- * Updates process states, switches address spaces (CR3), updates TSS kernel
- * stack, restores TLS (FS base), and performs the context switch.
- *
- * @param next Process to switch to.
- */
+/* Address space, kernel stack, TLS and FPU state, then the registers. */
 void proc_switch(proc_t *next)
 {
   if(next == current_proc) {
@@ -927,9 +881,6 @@ void proc_switch(proc_t *next)
   tss_set_rsp0((u64)next->kernel_stack_top);
   current_kernel_rsp = (u64)next->kernel_stack_top;
 
-  /* Set CR3 for proc_enter_first_time (used for new processes) */
-  current_proc_cr3 = next->cr3;
-
   /* Switch address space */
   if(!prev || prev->cr3 != next->cr3)
     vmm_switch(next->cr3);
@@ -950,16 +901,6 @@ void proc_switch(proc_t *next)
   cpu_enable_interrupts();
 }
 
-/**
- * @brief Start the first user process from kernel initialization.
- *
- * Creates a process from the given ELF data, switches to its address space,
- * and jumps to user mode. Never returns.
- *
- * @param elf_data Pointer to ELF file data in memory.
- * @param elf_size Size of the ELF file in bytes.
- * @param name Name for the process.
- */
 void proc_start_first(
     const void *elf_data, u64 elf_size, const char *name, const char *exe_path
 )
@@ -1144,7 +1085,6 @@ i64 proc_clone(
     elf_image_retain(child->elf_image);
     kmemcpy(child->sig_actions, leader->sig_actions, sizeof child->sig_actions);
     child->program_break = leader->program_break;
-    child->heap_break    = leader->heap_break;
     child->mmap_base     = leader->mmap_base;
     vfs_proc_inherit_fds(
         child->fds, child->fd_cloexec, leader->fds, leader->fd_cloexec
@@ -1177,19 +1117,6 @@ i64 proc_fork(const void *syscall_frame)
   return proc_clone(syscall_frame, 0, 0, 0, 0, 0);
 }
 
-/**
- * @brief Wait for child process(es) to change state.
- *
- * Implements waitpid syscall semantics. Can wait for a specific child (pid >
- * 0), any child (pid == -1), or return immediately if no child is ready
- * (WNOHANG).
- *
- * @param pid Process ID: -1 for any child, >0 for specific child.
- * @param status Pointer to store child's exit status (can be NULL).
- * @param options Wait options (e.g., WNOHANG for non-blocking).
- * @return Child PID on success, 0 if WNOHANG and no child ready, negative on
- * error.
- */
 i64 proc_waitpid(i64 pid, i32 *status, i32 options)
 {
   proc_t *parent = current_proc;

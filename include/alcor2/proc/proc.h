@@ -111,7 +111,6 @@ typedef struct proc
   u64 vfork_private_cr3;
   u64 waiting_for_pid;
   u64 program_break;
-  u64 heap_break;
   u64 mmap_base;
   /** Backing metadata for demand-paged executable segments. */
   elf_image_t *elf_image;
