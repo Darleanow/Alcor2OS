@@ -319,7 +319,10 @@ void console_printf(const char *fmt, ...)
 #include <alcor2/mm/memory_layout.h>
 #include <sys/mman.h>
 
+#include "../../src/kernel/process/exec.c"
+#include "../../src/kernel/process/group.c"
 #include "../../src/kernel/process/proc.c"
+#include "../../src/kernel/process/sched.c"
 
 static int setup(void **state)
 {
