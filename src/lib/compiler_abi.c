@@ -35,11 +35,17 @@ void *memmove(void *dst, const void *src, u64 n)
     return kmemcpy(dst, src, n);
   }
 
-  /* Backward copy for overlapping dst > src case */
+  /* Backward copy, words first */
   d += n;
   s += n;
-  while(n--) {
-    *--d = *--s;
+  for(; n >= sizeof(u64); n -= sizeof(u64)) {
+    d -= sizeof(u64);
+    s -= sizeof(u64);
+    u64 word;
+    __builtin_memcpy(&word, s, sizeof(word));
+    __builtin_memcpy(d, &word, sizeof(word));
   }
+  while(n--)
+    *--d = *--s;
   return dst;
 }
