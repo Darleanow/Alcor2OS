@@ -7,28 +7,24 @@
 #include <alcor2/arch/fpu.h>
 #include <alcor2/drivers/console.h>
 
-/** @brief MSR registers for FS/GS segment bases (thread-local storage). */
-#define MSR_FS_BASE 0xC0000100
-#define MSR_GS_BASE 0xC0000101
+u64 cpu_read_msr(u32 msr)
+{
+  u32 lo, hi;
+  __asm__ volatile("rdmsr" : "=a"(lo), "=d"(hi) : "c"(msr));
+  return ((u64)hi << 32) | lo;
+}
 
-#define MSR_PAT     0x00000277
-
-/** @brief Write a 64-bit value to model-specific register @p msr. */
-static void wrmsr_cpu(u32 msr, u64 value)
+void cpu_write_msr(u32 msr, u64 value)
 {
   __asm__ volatile(
       "wrmsr" ::"a"((u32)value), "d"((u32)(value >> 32)), "c"(msr)
   );
 }
 
-/* One memory type per byte: WB=6, WC=1, WP=5, UC-=7, UC=0. Only entry 4
- * differs from the reset values. */
+/* One memory type per byte. Only entry 4, that VMM_WC selects, differs from
+ * the reset values: Limine maps the memory through the first ones. */
 void cpu_init_pat(void)
 {
-  /* Entries 0-3 keep their x86 reset values; only entry 4 is repurposed to WC.
-   * Limine maps the HHDM (framebuffer included) through the low entries, so
-   * redefining those would change the FB's memory type and make console scroll
-   * reads uncached. Entry 4 is reached only by VMM_WC on a 4 KiB PTE. */
   u64 pat = 0;
   pat |= (u64)6 << (0 * 8); /* WB  */
   pat |= (u64)4 << (1 * 8); /* WT  */
@@ -38,7 +34,7 @@ void cpu_init_pat(void)
   pat |= (u64)6 << (5 * 8); /* WB  */
   pat |= (u64)7 << (6 * 8); /* UC- */
   pat |= (u64)0 << (7 * 8); /* UC  */
-  wrmsr_cpu(MSR_PAT, pat);
+  cpu_write_msr(MSR_PAT, pat);
 }
 
 NORETURN void cpu_halt(void)
@@ -65,51 +61,37 @@ void cpu_enable_interrupts(void)
 
 void cpu_set_fs_base(u64 addr)
 {
-  u32 lo = (u32)addr;
-  u32 hi = (u32)(addr >> 32);
-  __asm__ volatile("wrmsr" ::"a"(lo), "d"(hi), "c"(MSR_FS_BASE));
+  cpu_write_msr(MSR_FS_BASE, addr);
 }
 
 u64 cpu_get_fs_base(void)
 {
-  u32 lo, hi;
-  __asm__ volatile("rdmsr" : "=a"(lo), "=d"(hi) : "c"(MSR_FS_BASE));
-  return ((u64)hi << 32) | lo;
+  return cpu_read_msr(MSR_FS_BASE);
 }
 
 void cpu_set_gs_base(u64 addr)
 {
-  u32 lo = (u32)addr;
-  u32 hi = (u32)(addr >> 32);
-  __asm__ volatile("wrmsr" ::"a"(lo), "d"(hi), "c"(MSR_GS_BASE));
+  cpu_write_msr(MSR_GS_BASE, addr);
 }
 
 u64 cpu_get_gs_base(void)
 {
-  u32 lo, hi;
-  __asm__ volatile("rdmsr" : "=a"(lo), "=d"(hi) : "c"(MSR_GS_BASE));
-  return ((u64)hi << 32) | lo;
+  return cpu_read_msr(MSR_GS_BASE);
 }
 
 void cpu_enable_sse(void)
 {
   u64 cr0, cr4;
 
-  /* Read CR0 */
   __asm__ volatile("mov %%cr0, %0" : "=r"(cr0));
 
-  /* Clear EM (bit 2) - no x87 emulation */
-  /* Set MP (bit 1) - monitor coprocessor */
-  cr0 &= ~(1UL << 2); /* Clear EM */
-  cr0 |= (1UL << 1);  /* Set MP */
+  cr0 &= ~(1UL << 2); /* EM: no x87 emulation */
+  cr0 |= (1UL << 1);  /* MP: monitor coprocessor */
 
-  /* Write CR0 */
   __asm__ volatile("mov %0, %%cr0" ::"r"(cr0));
 
-  /* Read CR4 */
   __asm__ volatile("mov %%cr4, %0" : "=r"(cr4));
 
-  /* Check CPU features */
   u32 ecx1 = 0, ebx7 = 0, unused;
   __asm__ volatile("cpuid"
                    : "=a"(unused), "=b"(unused), "=c"(ecx1), "=d"(unused)
@@ -125,10 +107,8 @@ void cpu_enable_sse(void)
   if(ecx1 & (1UL << 26))
     cr4 |= (1UL << 18); /* OSXSAVE */
 
-  /* Write CR4 */
   __asm__ volatile("mov %0, %%cr4" ::"r"(cr4));
 
-  /* Initialize FPU */
   __asm__ volatile("fninit");
 
   if(ecx1 & (1UL << 26)) {
