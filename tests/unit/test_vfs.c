@@ -281,7 +281,7 @@ static void vfs_mount_root_open_rel_path_has_slash(void **state) {
   (void)state;
   assert_int_equal(vfs_mount("dev", "/", "dummy"), 0);
   i64 fd = vfs_open("/foo", 0);
-  assert_true(fd >= 3);
+  assert_true(fd >= 0);
   assert_string_equal(g_last_rel_path, "/foo");
 }
 
@@ -290,7 +290,7 @@ static void vfs_mount_subdir_open_rel_path_has_slash(void **state) {
   assert_int_equal(vfs_mount("dev", "/mnt", "dummy"), 0);
   
   i64 fd = vfs_open("/mnt/foo", 0);
-  assert_true(fd >= 3);
+  assert_true(fd >= 0);
   assert_string_equal(g_last_rel_path, "/foo");
 }
 
@@ -298,7 +298,7 @@ static void vfs_getdents_returns_error_on_first_failure(void **state) {
   (void)state;
   assert_int_equal(vfs_mount("dev", "/mnt", "dummy"), 0);
   i64 fd = vfs_open("/mnt/dir", 0);
-  assert_true(fd >= 3);
+  assert_true(fd >= 0);
   
   g_readdir_ret = -EIO;
   u8 buf[1024];
@@ -316,7 +316,7 @@ static void vfs_close_clears_fd(void **state) {
   (void)state;
   vfs_mount("dev", "/", "dummy");
   i64 fd = vfs_open("/foo", 0);
-  assert_true(fd >= 3);
+  assert_true(fd >= 0);
   assert_int_equal(vfs_close(fd), 0);
   assert_int_equal(g_proc.fds[fd], -1);
 }
@@ -349,9 +349,19 @@ static void vfs_dup_allocates_lowest_fd(void **state) {
   (void)state;
   vfs_mount("dev", "/", "dummy");
   i64 fd1 = vfs_open("/foo", 0);
-  i64 fd2 = vfs_dup(fd1);
+  i64 fd2 = vfs_dup(fd1, 0);
   assert_true(fd2 > fd1);
   assert_int_equal(g_proc.fds[fd1], g_proc.fds[fd2]);
+}
+
+static void vfs_dup_from_a_minimum(void **state) {
+  (void)state;
+  vfs_mount("dev", "/", "dummy");
+  i64 fd = vfs_open("/foo", 0);
+  assert_int_equal(vfs_dup(fd, 20), 20);
+  assert_int_equal(vfs_dup(fd, 20), 21);
+  assert_int_equal(vfs_dup(fd, -1), -EINVAL);
+  assert_int_equal(vfs_dup(fd, VFS_MAX_FD), -EINVAL);
 }
 
 static void vfs_dup_retains_oft(void **state) {
@@ -360,7 +370,7 @@ static void vfs_dup_retains_oft(void **state) {
   i64 fd1 = vfs_open("/foo", 0);
   i32 oft_idx = g_proc.fds[fd1];
   i32 initial_refcount = oft[oft_idx].refcount;
-  i64 fd2 = vfs_dup(fd1);
+  i64 fd2 = vfs_dup(fd1, 0);
   assert_int_equal(oft[oft_idx].refcount, initial_refcount + 1);
   vfs_close(fd2);
 }
@@ -385,7 +395,7 @@ static void vfs_open_allocates_fd(void **state) {
   (void)state;
   vfs_mount("dev", "/", "dummy");
   i64 fd = vfs_open("/foo", 0);
-  assert_true(fd >= 3);
+  assert_true(fd >= 0);
   assert_true(g_proc.fds[fd] >= 0);
 }
 
@@ -408,7 +418,7 @@ static void vfs_file_ref_survives_fd_close(void **state) {
   (void)state;
   g_stat_type = VFS_FILE;
   i64 fd = vfs_open("/executable", O_RDONLY);
-  assert_true(fd >= 3);
+  assert_true(fd >= 0);
   i32 oft_idx = g_proc.fds[fd];
   vfs_file_ref_t *ref = vfs_file_ref_create(fd);
   assert_non_null(ref);
@@ -432,7 +442,7 @@ static void vfs_file_writes_and_truncates_invalidate_cache(void **state) {
   g_stat_type = VFS_FILE;
   vfs_set_file_cache_invalidator(test_cache_invalidator);
   i64 fd = vfs_open("/executable", O_WRONLY | O_TRUNC);
-  assert_true(fd >= 3);
+  assert_true(fd >= 0);
   assert_int_equal(g_invalidate_calls, 1);
   assert_true(g_invalidated_mount != 0);
   assert_int_equal(g_invalidated_ino, 42);
@@ -530,11 +540,11 @@ static void vfs_fd_is_valid_true_for_open(void **state) {
 
 static void vfs_install_fd_finds_lowest_available(void **state) {
   (void)state;
-  g_proc.fds[3] = 100;
-  g_proc.fds[4] = -1;
-  i64 fd = vfs_install_fd(200);
-  assert_int_equal(fd, 4);
-  assert_int_equal(g_proc.fds[4], 200);
+  g_proc.fds[0]        = 100;
+  g_proc.fd_cloexec[1] = 1;
+  assert_int_equal(vfs_install_fd(200), 1);
+  assert_int_equal(g_proc.fds[1], 200);
+  assert_int_equal(g_proc.fd_cloexec[1], 0);
 }
 
 static void vfs_oft_alloc_pipe_sets_kind_and_pipe(void **state) {
@@ -711,8 +721,8 @@ static void vfs_get_flags_returns_open_flags(void **state) {
 static void vfs_set_flags_updates_flags(void **state) {
   (void)state;
   i64 fd = vfs_open("/f.txt", O_RDONLY);
-  assert_int_equal(vfs_set_flags(fd, O_RDWR), 0);
-  assert_int_equal(vfs_get_flags(fd), O_RDWR);
+  assert_int_equal(vfs_set_flags(fd, O_RDWR | O_APPEND), 0);
+  assert_int_equal(vfs_get_flags(fd), O_RDONLY | O_APPEND);
 }
 
 static void vfs_get_flags_bad_fd_returns_ebadf(void **state) {
@@ -841,7 +851,7 @@ static void vfs_getdents_returns_entries(void **state) {
 /* vfs_dup: bad fd returns -EBADF */
 static void vfs_dup_bad_fd_returns_ebadf(void **state) {
   (void)state;
-  assert_int_equal((i64)vfs_dup(-1), -EBADF);
+  assert_int_equal((i64)vfs_dup(-1, 0), -EBADF);
 }
 
 /* vfs_dup2: bad oldfd returns -EBADF */
@@ -1357,6 +1367,7 @@ int main(void) {
       cmocka_unit_test_setup(vfs_dup2_copies_fd, setup_vfs),
       cmocka_unit_test_setup(vfs_dup2_same_fd_noop, setup_vfs),
       cmocka_unit_test_setup(vfs_dup_allocates_lowest_fd, setup_vfs),
+      cmocka_unit_test_setup(vfs_dup_from_a_minimum, setup_vfs),
       cmocka_unit_test_setup(vfs_dup_retains_oft, setup_vfs),
       cmocka_unit_test_setup(vfs_fd_is_valid_false_for_closed, setup_vfs),
       cmocka_unit_test_setup(vfs_fd_is_valid_true_for_open, setup_vfs),

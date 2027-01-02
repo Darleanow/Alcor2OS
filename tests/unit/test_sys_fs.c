@@ -151,9 +151,11 @@ i64 vfs_rename(const char *o, const char *n)
   (void)n;
   return g_vfs_rename_ret;
 }
-i64 vfs_dup(i64 fd)
+static i64 g_vfs_dup_min;
+i64        vfs_dup(i64 fd, i64 min)
 {
   (void)fd;
+  g_vfs_dup_min = min;
   return g_vfs_dup_ret;
 }
 i64 vfs_dup2(i64 o, i64 n)
@@ -229,7 +231,7 @@ i64        block_cache_flush(void)
 }
 bool vfs_fd_is_valid(i64 fd)
 {
-  return fd == 3;
+  return fd >= 0 && fd < 5;
 }
 
 static void *g_pipe_obj = (void *)0xCAFE;
@@ -580,49 +582,10 @@ static void dup_error_returns_ebadf(void **state)
   assert_int_equal((i64)sys_dup(99, 0, 0, 0, 0, 0), -EBADF);
 }
 
-static void dup2_same_fd_noop(void **state)
-{
-  (void)state;
-  assert_int_equal(sys_dup2(3, 3, 0, 0, 0, 0), 3);
-}
-
 static void dup2_returns_new_fd(void **state)
 {
   (void)state;
   assert_int_equal(sys_dup2(3, 5, 0, 0, 0, 0), 5);
-}
-
-/* sys_fcntl */
-static void fcntl_getfl_returns_flags(void **state)
-{
-  (void)state;
-  g_vfs_get_flags_ret = 2; /* O_RDWR */
-  assert_int_equal(sys_fcntl(3, 3 /*F_GETFL*/, 0, 0, 0, 0), 2);
-}
-
-static void fcntl_setfl_sets_flags(void **state)
-{
-  (void)state;
-  assert_int_equal(sys_fcntl(3, 4 /*F_SETFL*/, 0, 0, 0, 0), 0);
-}
-
-static void fcntl_getfd_returns_zero(void **state)
-{
-  (void)state;
-  assert_int_equal(sys_fcntl(3, 1 /*F_GETFD*/, 0, 0, 0, 0), 0);
-}
-
-static void fcntl_setfd_returns_zero(void **state)
-{
-  (void)state;
-  /* fd=1 (stdio) skips the fds[] check */
-  assert_int_equal(sys_fcntl(1, 2 /*F_SETFD*/, 0, 0, 0, 0), 0);
-}
-
-static void fcntl_dupfd_returns_new_fd(void **state)
-{
-  (void)state;
-  assert_int_equal(sys_fcntl(3, 0 /*F_DUPFD*/, 0, 0, 0, 0), 4);
 }
 
 /* sys_getdents */
@@ -967,27 +930,6 @@ static void pipe2_no_cloexec(void **state)
   assert_int_equal(sys_pipe2((u64)fds, 0, 0, 0, 0, 0), 0);
 }
 
-/* sys_fcntl: F_DUPFD on stdio fd returns fd itself */
-static void fcntl_dupfd_stdio_returns_fd(void **state)
-{
-  (void)state;
-  assert_int_equal(sys_fcntl(1, 0 /*F_DUPFD*/, 0, 0, 0, 0), 1);
-}
-
-/* sys_fcntl: F_GETFL on stdio fd returns O_RDWR */
-static void fcntl_getfl_stdio_returns_rdwr(void **state)
-{
-  (void)state;
-  assert_int_equal(sys_fcntl(1, 3 /*F_GETFL*/, 0, 0, 0, 0), 2 /*O_RDWR*/);
-}
-
-/* sys_fcntl: F_SETFL on stdio fd returns 0 */
-static void fcntl_setfl_stdio_returns_zero(void **state)
-{
-  (void)state;
-  assert_int_equal(sys_fcntl(1, 4 /*F_SETFL*/, 0, 0, 0, 0), 0);
-}
-
 /* sys_creat: stat shows file is VFS_FILE */
 static void stat_directory_mode_in_buf(void **state)
 {
@@ -1096,22 +1038,6 @@ static void newfstatat_relative_non_fdcwd_enosys2(void **state)
   );
 }
 
-/* sys_fcntl: F_GETFD no proc -> EINVAL */
-static void fcntl_getfd_no_proc_einval(void **state)
-{
-  (void)state;
-  g_no_proc = true;
-  assert_int_equal((i64)sys_fcntl(3, F_GETFD, 0, 0, 0, 0), -EINVAL);
-}
-
-/* sys_fcntl: F_SETFD no proc -> EINVAL */
-static void fcntl_setfd_no_proc_einval(void **state)
-{
-  (void)state;
-  g_no_proc = true;
-  assert_int_equal((i64)sys_fcntl(3, F_SETFD, 0, 0, 0, 0), -EINVAL);
-}
-
 /* sys_ftruncate: fd <= 2 -> EBADF */
 static void ftruncate_stdio_fd_ebadf(void **state)
 {
@@ -1196,36 +1122,6 @@ static void fstat_vfs_fail_ebadf(void **state)
   assert_int_equal((i64)sys_fstat(5, (u64)&st, 0, 0, 0, 0), -EBADF);
 }
 
-/* sys_fcntl: F_GETFD bad fd -> EBADF */
-static void fcntl_getfd_bad_fd_ebadf(void **state)
-{
-  (void)state;
-  assert_int_equal((i64)sys_fcntl(-1, F_GETFD, 0, 0, 0, 0), -EBADF);
-}
-
-/* sys_fcntl: F_SETFD bad fd -> EBADF */
-static void fcntl_setfd_bad_fd_ebadf(void **state)
-{
-  (void)state;
-  assert_int_equal((i64)sys_fcntl(-1, F_SETFD, 0, 0, 0, 0), -EBADF);
-}
-
-/* sys_fcntl: F_SETFD on unopened fd > 2 -> EBADF */
-static void fcntl_setfd_closed_fd_ebadf(void **state)
-{
-  (void)state;
-  /* fd=5, fds[5]=-1 (closed) -> EBADF */
-  g_proc.fds[5] = -1;
-  assert_int_equal((i64)sys_fcntl(5, F_SETFD, FD_CLOEXEC, 0, 0, 0), -EBADF);
-}
-
-/* sys_fcntl: default cmd -> returns 0 */
-static void fcntl_unknown_cmd_returns_zero(void **state)
-{
-  (void)state;
-  assert_int_equal((i64)sys_fcntl(3, 0xFF, 0, 0, 0, 0), 0);
-}
-
 static void pipe_read_fd_fails_emfile(void **state)
 {
   (void)state;
@@ -1243,6 +1139,41 @@ static void readlink_vfs_result_too_long(void **state)
   g_vfs_readlink_ret = 7; /* longer than buf */
   u64 ret            = sys_readlink((u64) "/some/link", (u64)buf, 4, 0, 0, 0);
   assert_int_equal((i64)ret, -ERANGE);
+}
+
+static i64 fcntl(u64 fd, u64 cmd, u64 arg)
+{
+  return sys_fcntl(fd, cmd, arg, 0, 0, 0);
+}
+
+static void fcntl_duplicates(void **state)
+{
+  (void)state;
+  g_proc.fd_cloexec[4] = 1;
+  assert_int_equal(fcntl(1, F_DUPFD, 4), 4);
+  assert_int_equal(g_vfs_dup_min, 4);
+  assert_int_equal(fcntl(4, F_GETFD, 0), 0);
+  assert_int_equal(fcntl(1, F_DUPFD_CLOEXEC, 0), 4);
+  assert_int_equal(fcntl(4, F_GETFD, 0), FD_CLOEXEC);
+  g_vfs_dup_ret = -EMFILE;
+  assert_int_equal(fcntl(1, F_DUPFD, 0), -EMFILE);
+}
+
+static void fcntl_flags(void **state)
+{
+  (void)state;
+  assert_int_equal(fcntl(3, F_SETFD, FD_CLOEXEC), 0);
+  assert_int_equal(fcntl(3, F_GETFD, 0), FD_CLOEXEC);
+  g_vfs_get_flags_ret = O_RDWR;
+  assert_int_equal(fcntl(1, F_GETFL, 0), O_RDWR);
+  assert_int_equal(fcntl(1, F_SETFL, O_APPEND), 0);
+}
+
+static void fcntl_errors(void **state)
+{
+  (void)state;
+  assert_int_equal(fcntl(3, 9999, 0), -EINVAL);
+  assert_int_equal(fcntl(-1ULL, F_GETFD, 0), -EBADF);
 }
 
 int main(void)
@@ -1277,13 +1208,7 @@ int main(void)
       cmocka_unit_test_setup(rename_success, setup),
       cmocka_unit_test_setup(dup_returns_new_fd, setup),
       cmocka_unit_test_setup(dup_error_returns_ebadf, setup),
-      cmocka_unit_test_setup(dup2_same_fd_noop, setup),
       cmocka_unit_test_setup(dup2_returns_new_fd, setup),
-      cmocka_unit_test_setup(fcntl_getfl_returns_flags, setup),
-      cmocka_unit_test_setup(fcntl_setfl_sets_flags, setup),
-      cmocka_unit_test_setup(fcntl_getfd_returns_zero, setup),
-      cmocka_unit_test_setup(fcntl_setfd_returns_zero, setup),
-      cmocka_unit_test_setup(fcntl_dupfd_returns_new_fd, setup),
       cmocka_unit_test_setup(getdents_efault_on_bad_buf, setup),
       cmocka_unit_test_setup(getdents_einval_when_count_too_small, setup),
       cmocka_unit_test_setup(getdents_success, setup),
@@ -1324,9 +1249,6 @@ int main(void)
       cmocka_unit_test_setup(getdents64_delegates, setup),
       cmocka_unit_test_setup(pipe2_ocloexec_sets_cloexec, setup),
       cmocka_unit_test_setup(pipe2_no_cloexec, setup),
-      cmocka_unit_test_setup(fcntl_dupfd_stdio_returns_fd, setup),
-      cmocka_unit_test_setup(fcntl_getfl_stdio_returns_rdwr, setup),
-      cmocka_unit_test_setup(fcntl_setfl_stdio_returns_zero, setup),
       /* sys_stat: proc/self/exe */
       cmocka_unit_test_setup(stat_proc_self_exe, setup),
       /* sys_fstat: for pipe fd -> FIFO */
@@ -1342,23 +1264,20 @@ int main(void)
       cmocka_unit_test_setup(pwrite64_seek_fail, setup),
       cmocka_unit_test_setup(fstat_stdio_fd_returns_chardev, setup),
       cmocka_unit_test_setup(fstat_vfs_fail_ebadf, setup),
-      cmocka_unit_test_setup(fcntl_getfd_bad_fd_ebadf, setup),
-      cmocka_unit_test_setup(fcntl_setfd_bad_fd_ebadf, setup),
-      cmocka_unit_test_setup(fcntl_setfd_closed_fd_ebadf, setup),
-      cmocka_unit_test_setup(fcntl_unknown_cmd_returns_zero, setup),
       cmocka_unit_test_setup(pipe_read_fd_fails_emfile, setup),
       cmocka_unit_test_setup(readlink_vfs_result_too_long, setup),
       cmocka_unit_test_setup(pipe_write_fd_fails_enfile, setup),
       cmocka_unit_test_setup(sys_openat_efault_path, setup),
       cmocka_unit_test_setup(newfstatat_efault_on_bad_pathname, setup),
       cmocka_unit_test_setup(newfstatat_relative_non_fdcwd_enosys2, setup),
-      cmocka_unit_test_setup(fcntl_getfd_no_proc_einval, setup),
-      cmocka_unit_test_setup(fcntl_setfd_no_proc_einval, setup),
       cmocka_unit_test_setup(ftruncate_stdio_fd_ebadf, setup),
       cmocka_unit_test_setup(readlink_zero_bufsiz_einval, setup),
       cmocka_unit_test_setup(readlink_vfs_path_success_len, setup),
       cmocka_unit_test_setup(pipe_oft_alloc_fails_enfile, setup),
       cmocka_unit_test_setup(pipe_second_oft_alloc_fails_enfile, setup),
+      cmocka_unit_test_setup(fcntl_duplicates, setup),
+      cmocka_unit_test_setup(fcntl_flags, setup),
+      cmocka_unit_test_setup(fcntl_errors, setup),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

@@ -269,16 +269,23 @@ void vfs_oft_release(i32 idx)
   oft[idx].in_use = false;
 }
 
-i64 vfs_install_fd(i32 oft_idx)
+/** @brief Put an open file in the first free descriptor from @p min on. */
+static i64 install_fd_from(i32 oft_idx, i64 min)
 {
   proc_t *p = proc_leader(proc_current());
-  for(i64 i = 3; i < VFS_MAX_FD; i++) {
-    if(p->fds[i] < 0) {
-      p->fds[i] = oft_idx;
-      return i;
+  for(i64 fd = min; fd < VFS_MAX_FD; fd++) {
+    if(p->fds[fd] < 0) {
+      p->fds[fd]        = oft_idx;
+      p->fd_cloexec[fd] = 0;
+      return fd;
     }
   }
   return -EMFILE;
+}
+
+i64 vfs_install_fd(i32 oft_idx)
+{
+  return install_fd_from(oft_idx, 0);
 }
 
 void vfs_init(void)
@@ -792,16 +799,19 @@ i64 vfs_set_flags(i64 fd, u32 flags)
   i32 idx = fd_to_oft(fd);
   if(idx < 0)
     return -EBADF;
-  oft[idx].flags = flags;
+  const u32 changeable = O_APPEND | O_NONBLOCK;
+  oft[idx].flags       = (oft[idx].flags & ~changeable) | (flags & changeable);
   return 0;
 }
 
-i64 vfs_dup(i64 oldfd)
+i64 vfs_dup(i64 oldfd, i64 min)
 {
   i32 idx = fd_to_oft(oldfd);
   if(idx < 0)
     return -EBADF;
-  i64 newfd = vfs_install_fd(idx);
+  if(min < 0 || min >= VFS_MAX_FD)
+    return -EINVAL;
+  i64 newfd = install_fd_from(idx, min);
   if(newfd >= 0)
     vfs_oft_retain(idx);
   return newfd;
@@ -809,17 +819,16 @@ i64 vfs_dup(i64 oldfd)
 
 i64 vfs_dup2(i64 oldfd, i64 newfd)
 {
+  i32 idx = fd_to_oft(oldfd);
+  if(idx < 0 || newfd < 0 || newfd >= VFS_MAX_FD)
+    return -EBADF;
   if(oldfd == newfd)
     return newfd;
-  i32 idx = fd_to_oft(oldfd);
-  if(idx < 0)
-    return -EBADF;
   proc_t *p = proc_leader(proc_current());
-  if(newfd < 0 || newfd >= VFS_MAX_FD)
-    return -EBADF;
   if(p->fds[newfd] >= 0)
     vfs_close(newfd);
-  p->fds[newfd] = idx;
+  p->fds[newfd]        = idx;
+  p->fd_cloexec[newfd] = 0;
   vfs_oft_retain(idx);
   return newfd;
 }
