@@ -15,105 +15,96 @@
 #include <alcor2/proc/proc.h>
 #include <alcor2/sys/internal.h>
 
-#define MAP_SHARED      0x01
-#define MAP_PRIVATE     0x02
-#define MAP_FIXED       0x10
-#define MAP_ANONYMOUS   0x20
+#define MAP_SHARED    0x01
+#define MAP_PRIVATE   0x02
+#define MAP_FIXED     0x10
+#define MAP_ANONYMOUS 0x20
 
-#define PROT_NONE       0x00
-#define PROT_READ       0x01
-#define PROT_WRITE      0x02
-#define PROT_EXEC       0x04
-
-#define PAGE_MASK_LOCAL (PAGE_SIZE - 1)
-
-static inline u64 page_align_down(u64 value)
-{
-  return value & ~PAGE_MASK_LOCAL;
-}
-
-static inline u64 page_align_up(u64 value)
-{
-  return (value + PAGE_MASK_LOCAL) & ~PAGE_MASK_LOCAL;
-}
+#define PROT_NONE     0x00
+#define PROT_READ     0x01
+#define PROT_WRITE    0x02
+#define PROT_EXEC     0x04
 
 static u64 build_vmm_flags(u64 prot)
 {
   return prot & PROT_WRITE ? VMM_USER | VMM_WRITE : VMM_USER;
 }
 
-static void fill_file_backed_pages(u64 base, u64 length, i64 fd, u64 offset)
+/** @brief Whether the file @p fd can be copied in a new mapping. */
+static i64 check_file(i64 fd, u64 prot, u64 flags, u64 offset)
 {
-  i64 saved_pos = vfs_seek(fd, 0, SEEK_CUR);
-  vfs_seek(fd, (i64)offset, SEEK_SET);
+  i64 open_flags = vfs_get_flags(fd);
+  if(open_flags < 0)
+    return open_flags;
+  if((open_flags & O_ACCMODE) == O_WRONLY)
+    return -EACCES;
+  vfs_stat_t st;
+  i64        ret = vfs_fstat(fd, &st);
+  if(ret < 0)
+    return ret;
+  /* What a program writes in the memory never goes to the file. */
+  if(st.type != VFS_FILE || ((flags & MAP_SHARED) && (prot & PROT_WRITE)))
+    return -ENODEV;
+  return offset % PAGE_SIZE ? -EINVAL : 0;
+}
 
-  for(u64 map_off = 0; map_off < length;) {
-    u64 page_virt = base + map_off;
-    u64 phys      = vmm_get_phys(page_virt);
-    if(!phys)
-      break;
-    u8 *dst        = phys_to_virt(phys);
-    u64 page_local = map_off & PAGE_MASK_LOCAL;
-    u64 chunk      = PAGE_SIZE - page_local;
-    if(chunk > length - map_off)
-      chunk = length - map_off;
-
-    i64 n = vfs_read(fd, dst + page_local, chunk);
+/** @brief Read a file in mapped pages. They stay zeroed after its end. */
+static i64 read_file_pages(u64 base, u64 length, i64 fd, u64 offset)
+{
+  u64 done = 0;
+  while(done < length) {
+    u64 in_page = done % PAGE_SIZE;
+    u64 chunk   = PAGE_SIZE - in_page;
+    if(chunk > length - done)
+      chunk = length - done;
+    u8 *page = phys_to_virt(vmm_get_phys(base + done - in_page));
+    i64 n    = vfs_pread(fd, page + in_page, chunk, (i64)(offset + done));
     if(n <= 0)
-      break;
-    map_off += (u64)n;
+      return n;
+    done += (u64)n;
   }
-
-  vfs_seek(fd, saved_pos, SEEK_SET);
+  return 0;
 }
 
 kern_err_t
     sys_mmap(u64 addr, u64 length, u64 prot, u64 flags, u64 fd, u64 offset)
 {
-  if(length == 0)
-    return -EINVAL;
-
   proc_t *p = proc_leader(proc_current());
   if(!p)
     return -ENOMEM;
 
-  const bool fixed = (flags & MAP_FIXED) != 0;
-  if(fixed && addr == 0)
+  const bool fixed   = (flags & MAP_FIXED) != 0;
+  const bool is_file = (flags & MAP_ANONYMOUS) == 0;
+  if(length == 0 || (fixed && addr < PAGE_SIZE))
     return -EINVAL;
+  i64 ret = is_file ? check_file((i64)fd, prot, flags, offset) : 0;
+  if(ret < 0)
+    return ret;
 
-  u64 aligned_len = page_align_up(length);
-  if(aligned_len < length)
+  u64 size = page_align_up(length);
+  u64 base = page_align_down(fixed ? addr : p->mmap_base);
+  if(size < length || base > USER_STACK_BASE || size > USER_STACK_BASE - base)
     return -ENOMEM;
-
-  u64 base = (fixed && addr != 0) ? page_align_down(addr)
-                                  : page_align_down(p->mmap_base);
-  u64 end  = base + aligned_len;
-  if(end < base || end > USER_SPACE_END)
-    return -ENOMEM;
-
-  bool is_anon = (flags & MAP_ANONYMOUS) != 0 || fd == (u64)-1;
-  if(!is_anon && (offset & PAGE_MASK_LOCAL))
-    return -EINVAL;
 
   u64 map_flags = build_vmm_flags(prot);
-  u64 count     = aligned_len / PAGE_SIZE;
+  u64 count     = size / PAGE_SIZE;
 
   /* MAP_FIXED replaces what is there with zeroed pages. */
   if(fixed)
     vmm_unmap_range(base, count);
 
-  bool mapped = is_anon ? vmm_map_range_lazy(base, count, map_flags)
-                        : vmm_map_range_alloc(base, count, map_flags);
-  if(!mapped) {
+  bool mapped = is_file ? vmm_map_range_alloc(base, count, map_flags)
+                        : vmm_map_range_lazy(base, count, map_flags);
+  ret         = mapped ? 0 : -ENOMEM;
+  if(mapped && is_file)
+    ret = read_file_pages(base, length, (i64)fd, offset);
+  if(ret < 0) {
     vmm_unmap_range(base, count);
-    return -ENOMEM;
+    return ret;
   }
 
   if(!fixed)
-    p->mmap_base = end;
-  if(!is_anon)
-    fill_file_backed_pages(base, length, (i64)fd, offset);
-
+    p->mmap_base = base + size;
   return (kern_err_t)base;
 }
 

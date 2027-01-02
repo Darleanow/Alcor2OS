@@ -65,7 +65,7 @@ static int heap_expand(u64 pages)
   u64 size = pages * PAGE_SIZE;
 
   /* After a failure, the pages already mapped serve the next call. */
-  if(heap_next_va + size > KERNEL_MMIO_BASE ||
+  if(heap_next_va + size > KERNEL_HEAP_END ||
      !vmm_map_range_alloc(heap_next_va, pages, VMM_WRITE))
     return -1;
 

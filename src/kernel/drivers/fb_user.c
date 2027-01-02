@@ -5,9 +5,8 @@
 
 #include <alcor2/drivers/fb_user.h>
 #include <alcor2/kstdlib.h>
+#include <alcor2/mm/memory_layout.h>
 #include <alcor2/mm/pmm.h>
-
-#define PAGE_MASK_LOCAL (PAGE_SIZE - 1ULL)
 
 static struct
 {
@@ -20,11 +19,6 @@ static struct
   u64 pitch;
   u16 bpp;
 } g_fb;
-
-static u64 page_align_up_u64(u64 x)
-{
-  return (x + PAGE_MASK_LOCAL) & ~PAGE_MASK_LOCAL;
-}
 
 void fb_user_boot_init(
     struct limine_framebuffer *fb, struct limine_memmap_response *memmap,
@@ -62,9 +56,9 @@ void fb_user_boot_init(
   if(active == 0)
     return;
 
-  u64 map_lo = fb_phys & ~(u64)PAGE_MASK_LOCAL;
+  u64 map_lo = page_align_down(fb_phys);
   u64 rel0   = fb_phys - map_lo;
-  u64 map_sz = page_align_up_u64(rel0 + active);
+  u64 map_sz = page_align_up(rel0 + active);
 
   g_fb.phys_base    = map_lo;
   g_fb.map_size     = map_sz;

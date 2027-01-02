@@ -306,7 +306,7 @@ static i64  cache_write(void *, u64 lba, u32 count, const void *buf)
 {
   if(!valid_range(lba, count))
     return -EINVAL;
-  static bool writer_started; /* not at boot: the shell must be process 1 */
+  static bool writer_started; /* not at boot: init must be process 1 */
   if(!writer_started && proc_current())
     writer_started = proc_kernel_thread("disk writer", writer);
 

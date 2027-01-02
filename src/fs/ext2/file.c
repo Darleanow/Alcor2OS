@@ -359,85 +359,32 @@ i64 ext2_write(ext2_file_t *file, const void *buf, u64 count, u64 offset)
   return ret;
 }
 
-/**
- * @brief Allocate a fresh inode, link it into @p parent_inode under
- *        @p filename, and persist the metadata.
- *
- * Rolls back the inode alloc on any downstream failure so a half-created file
- * doesn't leak.
- */
-static u32 create_file_inode_and_link(
-    ext2_volume_t *vol, u32 parent_ino, ext2_inode_t *parent_inode,
-    const char *filename, ext2_inode_t *out_inode
-)
-{
-  u32 preferred_grp = (parent_ino - 1) / vol->inodes_per_group;
-  u32 new_ino       = alloc_inode(vol, preferred_grp, false);
-  if(new_ino == 0)
-    return 0;
-
-  kzero(out_inode, sizeof(ext2_inode_t));
-  out_inode->i_mode        = EXT2_S_IFREG | 0644;
-  out_inode->i_links_count = 1;
-
-  if(write_inode(vol, new_ino, out_inode) < 0 ||
-     dir_add_entry(
-         vol, parent_ino, parent_inode, filename, new_ino, EXT2_FT_REG_FILE
-     ) < 0) {
-    free_inode(vol, new_ino, false);
-    return 0;
-  }
-  flush_metadata(vol);
-  return new_ino;
-}
-
-/** @brief Resolve and validate the parent directory for a creation op. */
-static bool validate_parent_for_create(
-    const ext2_volume_t *vol, const char *parent_path, u32 *out_ino,
-    ext2_inode_t *out_inode
-)
-{
-  if(resolve_path(vol, parent_path, out_ino, out_inode) < 0)
-    return false;
-  return (out_inode->i_mode & EXT2_S_IFMT) == EXT2_S_IFDIR;
-}
-
-ext2_file_t *ext2_create(ext2_volume_t *vol, const char *path)
+i64 ext2_create(ext2_volume_t *vol, const char *path)
 {
   if(!vol || !vol->mounted || !path)
-    return NULL;
-  u32          existing_ino;
-  ext2_inode_t existing_inode;
-  i64          ret = resolve_path(vol, path, &existing_ino, &existing_inode);
-  if(ret == 0)
-    return ext2_open(vol, path);
-  if(ret != -ENOENT)
-    return NULL;
-
-  ext2_file_t *file = claim_free_file_slot();
-  if(!file)
-    return NULL;
-
-  char parent_path[VFS_PATH_MAX];
-  char filename[EXT2_NAME_MAX + 1];
-  path_split(path, parent_path, filename);
-  if(filename[0] == '\0')
-    return NULL;
-
+    return -EINVAL;
   u32          parent_ino;
-  ext2_inode_t parent_inode;
-  if(!validate_parent_for_create(vol, parent_path, &parent_ino, &parent_inode))
-    return NULL;
+  ext2_inode_t parent;
+  char         name[EXT2_NAME_MAX + 1];
+  i64          ret = resolve_new_entry(vol, path, &parent_ino, &parent, name);
+  if(ret < 0)
+    return ret;
 
-  ext2_inode_t new_inode;
-  u32          new_ino = create_file_inode_and_link(
-      vol, parent_ino, &parent_inode, filename, &new_inode
-  );
-  if(new_ino == 0)
-    return NULL;
-
-  fill_file_handle(file, vol, new_ino, &new_inode);
-  return file;
+  u32 ino = alloc_inode(vol, (parent_ino - 1) / vol->inodes_per_group, false);
+  if(ino == 0)
+    return -ENOSPC;
+  const ext2_inode_t inode = {
+      .i_mode        = EXT2_S_IFREG | 0644,
+      .i_links_count = 1
+  };
+  ret = write_inode(vol, ino, &inode);
+  if(ret == 0)
+    ret = dir_add_entry(vol, parent_ino, &parent, name, ino, EXT2_FT_REG_FILE);
+  if(ret < 0) {
+    free_inode(vol, ino, false);
+    return ret;
+  }
+  return flush_metadata(vol);
 }
 
 /** @brief Clear the block that holds byte @p size, from there to its end. */

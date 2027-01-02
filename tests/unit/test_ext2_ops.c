@@ -25,7 +25,7 @@ void console_print(const char *s)    { (void)s; }
 /* Stub ext2_* functions */
 static ext2_file_t g_file;
 static i64 g_open_ret  = (i64)&g_file;  /* returned as file handle */
-static i64 g_create_ret= (i64)&g_file;
+static i64 g_create_ret= 0;
 static i64 g_read_ret  = 8;
 static i64 g_write_ret = 8;
 static i64 g_mkdir_ret = 0;
@@ -41,7 +41,7 @@ static i64 g_readlink_ret = 5;
 static i64 g_mount_ret = 0;
 
 ext2_file_t *ext2_open(ext2_volume_t *v, const char *p)   { (void)v; (void)p; return (ext2_file_t *)g_open_ret; }
-ext2_file_t *ext2_create(ext2_volume_t *v, const char *p) { (void)v; (void)p; return (ext2_file_t *)g_create_ret; }
+i64          ext2_create(ext2_volume_t *v, const char *p) { (void)v; (void)p; return g_create_ret; }
 void         ext2_close(ext2_file_t *f)                   { (void)f; g_close_calls++; }
 i64          ext2_read(ext2_file_t *f, void *b, u64 n, u64 o) { (void)f;(void)b;(void)n;(void)o; return g_read_ret; }
 i64          ext2_write(ext2_file_t *f, const void *b, u64 n, u64 o) { (void)f;(void)b;(void)n;(void)o; return g_write_ret; }
@@ -102,7 +102,7 @@ static int setup(void **state)
   g_stat_entry.inode     = 5;
 
   g_open_ret    = (i64)&g_file;
-  g_create_ret  = (i64)&g_file;
+  g_create_ret  = 0;
   g_read_ret    = 8;
   g_write_ret   = 8;
   g_mkdir_ret   = 0;

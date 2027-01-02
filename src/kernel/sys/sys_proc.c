@@ -28,41 +28,28 @@
 #define MAX_EXEC_ARGS PROC_MAX_ARGV
 #define MAX_ARG_LEN   PROC_MAX_ARG_STRLEN
 
-/**
- * @brief Copy a null-terminated user-space string vector into kernel storage.
- *
- * Reads up to @c MAX_EXEC_ARGS pointers from @p user_vec, validates each with
- * VMM, and copies the string contents into @p store.  Pointer entries are
- * written to @p ptrs (null-terminated).  @p *out_count receives the count.
+/** @brief Copy a NULL-terminated vector of user strings, NULL is an empty one.
  */
-static i64 copy_user_strvec(
-    char **user_vec, char store[][MAX_ARG_LEN], char *ptrs[], int *out_count
-)
+static i64
+    copy_user_strvec(char **user_vec, char text[][MAX_ARG_LEN], char *copy[])
 {
   int n = 0;
-  if(user_vec) {
-    for(; n < MAX_EXEC_ARGS; n++) {
-      /* Validate the pointer slot BEFORE dereferencing it. Without this the
-       * loop happily reads @c user_vec[n] from kernel memory once @c user_vec
-       * crosses USER_SPACE_END mid-array, leaking those bytes into the new
-       * process via @c store[n]. */
-      if(!user_range_ok((u64)&user_vec[n], sizeof(char *)))
-        return -EFAULT;
-      char *p = user_vec[n];
-      if(!p)
-        break;
-      if(!user_string_ok((u64)p))
-        return -EFAULT;
-      if(kstrlen(p) >= MAX_ARG_LEN)
-        return -E2BIG;
-      kstrncpy(store[n], p, MAX_ARG_LEN);
-      ptrs[n] = store[n];
-    }
+  for(; user_vec; n++) {
+    if(!user_range_ok((u64)&user_vec[n], sizeof(char *)))
+      return -EFAULT;
+    const char *string = user_vec[n];
+    if(!string)
+      break;
     if(n == MAX_EXEC_ARGS)
       return -E2BIG;
+    if(!user_string_ok((u64)string))
+      return -EFAULT;
+    if(kstrlen(string) >= MAX_ARG_LEN)
+      return -E2BIG;
+    kstrncpy(text[n], string, MAX_ARG_LEN);
+    copy[n] = text[n];
   }
-  ptrs[n]    = NULL;
-  *out_count = n;
+  copy[n] = NULL;
   return 0;
 }
 
@@ -137,115 +124,60 @@ kern_err_t sys_fork(u64, u64, u64, u64, u64, u64)
   return proc_fork(frame);
 }
 
-/**
- * @brief Replace the calling process image with a new ELF at @p pathname.
- *
- * Copies argv and envp into kernel heap buffers, opens the target file via
- * the VFS, loads it into the current process, closes O_CLOEXEC fds, wakes
- * any vfork-blocked parent, and redirects the in-flight syscall return frame
- * to the new entry point.
- */
+typedef struct
+{
+  char  path[VFS_PATH_MAX];
+  char *argv[MAX_EXEC_ARGS + 1];
+  char *envp[MAX_EXEC_ARGS + 1];
+  char  argv_text[MAX_EXEC_ARGS][MAX_ARG_LEN];
+  char  envp_text[MAX_EXEC_ARGS][MAX_ARG_LEN];
+} exec_args_t;
+
+static i64
+    copy_exec_args(exec_args_t *args, const char *path, u64 argv, u64 envp)
+{
+  if(kstrlen(path) >= sizeof(args->path))
+    return -ENAMETOOLONG;
+  kstrncpy(args->path, path, sizeof(args->path));
+  i64 ret = copy_user_strvec((char **)argv, args->argv_text, args->argv);
+  if(ret == 0)
+    ret = copy_user_strvec((char **)envp, args->envp_text, args->envp);
+  if(ret == 0 && !args->argv[0]) {
+    args->argv[0] = args->path;
+    args->argv[1] = NULL;
+  }
+  return ret;
+}
+
+/** @brief Run the program at @p pathname in place of the current one. */
 kern_err_t sys_execve(u64 pathname, u64 argv, u64 envp, u64, u64, u64)
 {
   if(!user_string_ok(pathname))
     return -EFAULT;
-  const char *path = (const char *)pathname;
+  exec_args_t *args = kmalloc(sizeof(*args));
+  if(!args)
+    return -ENOMEM;
 
-  if(argv && !user_range_ok(argv, sizeof(char *)))
-    return -EFAULT;
-  if(envp && !user_range_ok(envp, sizeof(char *)))
-    return -EFAULT;
-
-  vfs_stat_t st;
-  if(vfs_stat(path, &st) < 0)
-    return -ENOENT;
-  if(st.type != VFS_FILE)
-    return -EACCES;
-
-  /* All five scratch buffers are freed at the single @c out: label so the
-   * function has one cleanup path instead of five copies of five kfrees. */
-  char (*arg_storage)[MAX_ARG_LEN] = kmalloc((u64)MAX_EXEC_ARGS * MAX_ARG_LEN);
-  char **new_argv = kmalloc((u64)(MAX_EXEC_ARGS + 1) * sizeof(char *));
-  char (*env_storage)[MAX_ARG_LEN] = kmalloc((u64)MAX_EXEC_ARGS * MAX_ARG_LEN);
-  char **new_envp     = kmalloc((u64)(MAX_EXEC_ARGS + 1) * sizeof(char *));
-  char  *name_storage = kmalloc(MAX_ARG_LEN);
-
-  u64    rc_u = 0;
-  i64    fd   = -1;
-
-  if(!arg_storage || !new_argv || !env_storage || !new_envp || !name_storage) {
-    rc_u = -ENOMEM;
-    goto out;
-  }
-
-  int argc = 0, envc = 0;
-
-  i64 rc_argv = copy_user_strvec((char **)argv, arg_storage, new_argv, &argc);
-  if(rc_argv < 0) {
-    rc_u = (u64)rc_argv;
-    goto out;
-  }
-  if(argc == 0) {
-    kstrncpy(arg_storage[0], path, MAX_ARG_LEN);
-    arg_storage[0][MAX_ARG_LEN - 1] = '\0';
-    new_argv[0]                     = arg_storage[0];
-    new_argv[1]                     = NULL;
-    argc                            = 1;
-  }
-
-  i64 rc_envp = copy_user_strvec((char **)envp, env_storage, new_envp, &envc);
-  if(rc_envp < 0) {
-    rc_u = (u64)rc_envp;
-    goto out;
-  }
-
-  kstrncpy(name_storage, path, MAX_ARG_LEN);
-  name_storage[MAX_ARG_LEN - 1] = '\0';
-
-  fd = vfs_open(path, 0);
-  if(fd < 0) {
-    rc_u = -ENOENT;
-    goto out;
-  }
-
-  proc_t *p = proc_current();
-  if(!p) {
-    rc_u = -EINVAL;
-    goto out;
-  }
-
-  if(p->leader || p->thread_count > 1) {
-    rc_u = -EBUSY;
-    goto out;
-  }
-
-  i64 rc = proc_exec_replace_image(p, name_storage, fd, new_argv, new_envp);
-  vfs_close(fd);
-  fd = -1;
-  if(rc < 0)
-    proc_exit(127);
-
-  /* Close O_CLOEXEC fds, then wake any vfork-blocked parent. */
-  vfs_proc_close_cloexec_fds();
-  proc_notify_exec(p);
-
-  /* Redirect the in-flight sysret to the new image entry. */
-  syscall_frame_t *frame = syscall_get_current_frame();
-  if(frame) {
-    frame->rip    = p->user_rip;
-    frame->rsp    = p->user_rsp;
-    frame->rflags = p->user_rflags;
-  }
-
-out:
-  if(fd >= 0)
+  i64 ret = copy_exec_args(args, (const char *)pathname, argv, envp);
+  i64 fd  = ret < 0 ? ret : vfs_open(args->path, O_RDONLY);
+  if(fd >= 0) {
+    ret = proc_exec(args->path, fd, args->argv, args->envp);
     vfs_close(fd);
-  kfree(arg_storage);
-  kfree(new_argv);
-  kfree(env_storage);
-  kfree(new_envp);
-  kfree(name_storage);
-  return (kern_err_t)rc_u;
+  } else {
+    ret = fd;
+  }
+  kfree(args);
+  if(ret < 0)
+    return ret;
+
+  const proc_t    *p     = proc_current();
+  syscall_frame_t *frame = syscall_get_current_frame();
+  *frame                 = (syscall_frame_t) {
+                      .rip    = p->user_rip,
+                      .rsp    = p->user_rsp,
+                      .rflags = p->user_rflags,
+  };
+  return 0;
 }
 
 /** @brief Terminate the calling process with @p status. */

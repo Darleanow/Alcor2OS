@@ -42,6 +42,7 @@
 #define VFS_FILE      1 /**< Regular file. */
 #define VFS_DIRECTORY 2 /**< Directory. */
 #define VFS_FIFO      3 /**< Pipe / FIFO - returned by ::vfs_fstat on pipe fds. */
+#define VFS_CHARDEV   4 /**< Character device. */
 /** @} */
 
 /**
@@ -67,7 +68,7 @@ typedef struct vfs_file_ref vfs_file_ref_t;
 typedef struct
 {
   u64 size;     /**< File size in bytes; 0 for directories. */
-  u8  type;     /**< Node type: ::VFS_FILE, ::VFS_DIRECTORY, or ::VFS_FIFO. */
+  u8  type;     /**< Node type: ::VFS_FILE, ::VFS_DIRECTORY, ... */
   u64 created;  /**< Creation timestamp (driver-defined units). */
   u64 modified; /**< Last-modified timestamp (driver-defined units). */
   u64 dev;      /**< Device ID - mount index or a per-driver magic value. */
@@ -98,6 +99,12 @@ typedef struct
    * @param fh  Handle returned by @c open; never @c NULL.
    */
   void (*close)(fs_handle_t fh);
+
+  /**
+   * @brief Create an empty file. @c NULL for a read-only filesystem.
+   * @return 0, @c -EEXIST, or another negative @c -errno.
+   */
+  i64 (*create)(void *fs_data, const char *path);
 
   /**
    * @brief Read up to @p count bytes from @p fh starting at @p offset.
@@ -223,12 +230,15 @@ typedef struct
 
 /** @name Open flags (POSIX-compatible subset)
  * @{ */
-#define O_RDONLY 0x0000 /**< Open for reading only. */
-#define O_WRONLY 0x0001 /**< Open for writing only. */
-#define O_RDWR   0x0002 /**< Open for reading and writing. */
-#define O_CREAT  0x0040 /**< Create the file if it does not exist. */
-#define O_TRUNC  0x0200 /**< Truncate to zero length on open. */
-#define O_APPEND 0x0400 /**< All writes advance to end-of-file first. */
+#define O_RDONLY   0x0000 /**< Open for reading only. */
+#define O_WRONLY   0x0001 /**< Open for writing only. */
+#define O_RDWR     0x0002 /**< Open for reading and writing. */
+#define O_ACCMODE  0x0003 /**< The three above. */
+#define O_CREAT    0x0040 /**< Create the file if it does not exist. */
+#define O_EXCL     0x0080 /**< With O_CREAT, fail if it exists. */
+#define O_TRUNC    0x0200 /**< Truncate to zero length on open. */
+#define O_APPEND   0x0400 /**< All writes advance to end-of-file first. */
+#define O_NONBLOCK 0x0800 /**< Only kept for fcntl. */
 #define O_DIRECTORY                                                            \
   0x10000                 /**< Fail if path does not resolve to a directory. */
 #define O_CLOEXEC 0x80000 /**< Close this fd automatically on @c execve. */
@@ -244,6 +254,7 @@ typedef struct
 /** @name Directory entry type codes (@c d_type field)
  * @{ */
 #define DT_UNKNOWN 0 /**< File type could not be determined. */
+#define DT_CHR     2 /**< Character device. */
 #define DT_DIR     4 /**< Directory. */
 #define DT_REG     8 /**< Regular file. */
 /** @} */
@@ -328,15 +339,8 @@ i64 vfs_register_fs(const fs_type_t *fstype);
 i64 vfs_mount(const char *source, const char *target, const char *fstype);
 
 /**
- * @brief Open or create a file and install a file descriptor.
- *
- * Resolves @p path (relative paths are anchored to the calling process's CWD),
- * finds the responsible mount via longest-prefix matching, and calls the
- * driver's @c open.  The resulting fd is the lowest available slot >= 3.
- *
- * @param path   Absolute or CWD-relative path.
- * @param flags  Open flags: @c O_RDONLY, @c O_WRONLY, @c O_CREAT, etc.
- * @return New file descriptor (>= 3) on success, or negative @c -errno.
+ * @brief Open or create a file.
+ * @return The lowest free descriptor, or negative @c -errno.
  */
 i64 vfs_open(const char *path, u32 flags);
 
@@ -394,6 +398,14 @@ i64 vfs_read(i64 fd, void *buf, u64 count);
  *         end is closed returns @c -EPIPE.
  */
 i64 vfs_write(i64 fd, const void *buf, u64 count);
+
+/** @name Access at an offset
+ *
+ * The position of the file does not move. @c -ESPIPE on a pipe.
+ * @{ */
+i64 vfs_pread(i64 fd, void *buf, u64 count, i64 offset);
+i64 vfs_pwrite(i64 fd, const void *buf, u64 count, i64 offset);
+/** @} */
 
 /**
  * @brief Reposition the file offset of @p fd.
@@ -501,7 +513,7 @@ i64 vfs_ioctl(i64 fd, u64 request, u64 arg);
 i64 vfs_get_flags(i64 fd);
 
 /**
- * @brief Overwrite the open flags for @p fd (used by @c fcntl @c F_SETFL).
+ * @brief Change @c O_APPEND and @c O_NONBLOCK of @p fd, the others stay.
  * @return 0 on success, @c -EBADF if @p fd is not open.
  */
 i64 vfs_set_flags(i64 fd, u32 flags);
@@ -517,7 +529,7 @@ const char *vfs_getcwd(void);
 
 /**
  * @brief Change the calling process's current working directory to @p path.
- * @return 0 on success, @c -ENOTDIR if @p path does not name a directory.
+ * @return 0 on success, or negative @c -errno.
  */
 i64 vfs_chdir(const char *path);
 
@@ -560,10 +572,10 @@ void vfs_proc_release_fds(i32 *fds);
 void vfs_proc_close_cloexec_fds(void);
 
 /**
- * @brief Duplicate @p oldfd, placing the clone at the lowest free fd >= 3.
- * @return New file descriptor on success, @c -EBADF if @p oldfd is invalid.
+ * @brief Duplicate @p oldfd to the lowest free descriptor from @p min on.
+ * @return New file descriptor, @c -EBADF, @c -EINVAL or @c -EMFILE.
  */
-i64 vfs_dup(i64 oldfd);
+i64 vfs_dup(i64 oldfd, i64 min);
 
 /**
  * @brief Duplicate @p oldfd into the specific slot @p newfd.
@@ -593,7 +605,7 @@ bool vfs_fd_is_valid(i64 fd);
 /**
  * @brief Install a new fd pointing to an existing OFT slot.
  *
- * Searches for the lowest free fd >= 3 in the calling process.  Does NOT
+ * Searches for the lowest free fd in the calling process.  Does NOT
  * increment the OFT refcount - the caller is responsible.
  *
  * @param oft_idx  Index of the target OFT slot.

@@ -269,16 +269,23 @@ void vfs_oft_release(i32 idx)
   oft[idx].in_use = false;
 }
 
-i64 vfs_install_fd(i32 oft_idx)
+/** @brief Put an open file in the first free descriptor from @p min on. */
+static i64 install_fd_from(i32 oft_idx, i64 min)
 {
   proc_t *p = proc_leader(proc_current());
-  for(i64 i = 3; i < VFS_MAX_FD; i++) {
-    if(p->fds[i] < 0) {
-      p->fds[i] = oft_idx;
-      return i;
+  for(i64 fd = min; fd < VFS_MAX_FD; fd++) {
+    if(p->fds[fd] < 0) {
+      p->fds[fd]        = oft_idx;
+      p->fd_cloexec[fd] = 0;
+      return fd;
     }
   }
   return -EMFILE;
+}
+
+i64 vfs_install_fd(i32 oft_idx)
+{
+  return install_fd_from(oft_idx, 0);
 }
 
 void vfs_init(void)
@@ -340,6 +347,65 @@ i64 vfs_mount(const char *source, const char *target, const char *fstype)
   return 0;
 }
 
+static bool can_read(u32 flags)
+{
+  return (flags & O_ACCMODE) != O_WRONLY;
+}
+
+static bool can_write(u32 flags)
+{
+  return (flags & O_ACCMODE) != O_RDONLY;
+}
+
+static i64 create_file(
+    const vfs_mount_t *mount, const char *rel, u32 flags, vfs_stat_t *st
+)
+{
+  if(!mount->ops->create)
+    return -EROFS;
+  i64 ret = mount->ops->create(mount->fs_data, rel);
+  if(ret < 0 && (ret != -EEXIST || (flags & O_EXCL)))
+    return ret;
+  return mount->ops->stat(mount->fs_data, rel, st);
+}
+
+/** @brief Whether a file that exists can be opened with @p flags. */
+static i64 check_open(const fs_ops_t *ops, u8 type, u32 flags)
+{
+  if((flags & O_CREAT) && (flags & O_EXCL))
+    return -EEXIST;
+  if((flags & O_DIRECTORY) && type != VFS_DIRECTORY)
+    return -ENOTDIR;
+  if(type == VFS_DIRECTORY && (can_write(flags) || (flags & O_CREAT)))
+    return -EISDIR;
+  return can_write(flags) && !ops->create ? -EROFS : 0;
+}
+
+/** @brief Give a descriptor to a file that the driver opened. */
+static i64 install_file(
+    const vfs_mount_t *mount, fs_handle_t fh, const vfs_stat_t *st, u32 flags
+)
+{
+  i32 idx = oft_alloc();
+  if(idx < 0) {
+    mount->ops->close(fh);
+    return idx;
+  }
+  oft[idx].handle   = fh;
+  oft[idx].ops      = mount->ops;
+  oft[idx].flags    = flags & ~(O_CREAT | O_EXCL | O_TRUNC | O_CLOEXEC);
+  oft[idx].mount_id = mount->mount_id;
+  oft[idx].st_dev   = st->dev;
+  oft[idx].ino      = st->ino;
+
+  i64 fd = vfs_install_fd(idx);
+  if(fd < 0)
+    vfs_oft_release(idx);
+  else if(flags & O_CLOEXEC)
+    proc_leader(proc_current())->fd_cloexec[fd] = 1;
+  return fd;
+}
+
 i64 vfs_open(const char *path, u32 flags)
 {
   char         abs[VFS_PATH_MAX];
@@ -349,42 +415,28 @@ i64 vfs_open(const char *path, u32 flags)
   if(ret < 0)
     return ret;
 
-  fs_handle_t fh = mount->ops->open(mount->fs_data, rel, flags);
-  if(!fh)
-    return -ENOENT;
-
-  i32 oft_idx = oft_alloc();
-  if(oft_idx < 0) {
-    mount->ops->close(fh);
-    return oft_idx;
-  }
-
-  oft[oft_idx].handle   = fh;
-  oft[oft_idx].ops      = mount->ops;
-  oft[oft_idx].flags    = flags;
-  oft[oft_idx].kind     = VFS_KIND_FILE;
-  oft[oft_idx].offset   = 0;
-  oft[oft_idx].mount_id = mount->mount_id;
-
   vfs_stat_t st;
-  if(mount->ops->fstat && mount->ops->fstat(fh, &st) == 0) {
-    oft[oft_idx].st_dev = st.dev;
-    oft[oft_idx].ino    = st.ino;
-    if((flags & O_TRUNC) && file_cache_invalidator)
+  ret = mount->ops->stat(mount->fs_data, rel, &st);
+  if(ret == -ENOENT && (flags & O_CREAT))
+    ret = create_file(mount, rel, flags, &st);
+  else if(ret == 0)
+    ret = check_open(mount->ops, st.type, flags);
+  if(ret < 0)
+    return ret;
+
+  fs_handle_t fh = mount->ops->open(mount->fs_data, rel, O_RDONLY);
+  if(!fh)
+    return -ENFILE;
+  if((flags & O_TRUNC) && can_write(flags) && st.type == VFS_FILE) {
+    ret = mount->ops->truncate(fh, 0);
+    if(file_cache_invalidator)
       file_cache_invalidator(mount->mount_id, st.ino);
+    if(ret < 0) {
+      mount->ops->close(fh);
+      return ret;
+    }
   }
-
-  i64 fd = vfs_install_fd(oft_idx);
-  if(fd < 0) {
-    vfs_oft_release(oft_idx);
-    return fd;
-  }
-
-  proc_t *p = proc_leader(proc_current());
-  if(p)
-    p->fd_cloexec[fd] = (flags & O_CLOEXEC) ? 1 : 0;
-
-  return fd;
+  return install_file(mount, fh, &st, flags);
 }
 
 i64 vfs_read(i64 fd, void *buf, u64 count)
@@ -396,12 +448,21 @@ i64 vfs_read(i64 fd, void *buf, u64 count)
   vfs_oft_entry_t *e = &oft[oft_idx];
   if(e->kind == VFS_KIND_PIPE_RD)
     return pipe_read_obj(e->pipe, buf, count);
-  if(e->kind == VFS_KIND_PIPE_WR)
+  if(!can_read(e->flags))
     return -EBADF;
 
   i64 bytes = e->ops->read(e->handle, buf, count, e->offset);
   if(bytes > 0)
     e->offset += (u64)bytes;
+  return bytes;
+}
+
+static i64
+    write_file(vfs_oft_entry_t *e, const void *buf, u64 count, u64 offset)
+{
+  i64 bytes = e->ops->write(e->handle, buf, count, offset);
+  if(bytes > 0 && file_cache_invalidator)
+    file_cache_invalidator(e->mount_id, e->ino);
   return bytes;
 }
 
@@ -414,7 +475,7 @@ i64 vfs_write(i64 fd, const void *buf, u64 count)
   vfs_oft_entry_t *e = &oft[oft_idx];
   if(e->kind == VFS_KIND_PIPE_WR)
     return pipe_write_obj(e->pipe, buf, count);
-  if(e->kind == VFS_KIND_PIPE_RD)
+  if(!can_write(e->flags))
     return -EBADF;
 
   if(e->flags & O_APPEND) {
@@ -423,13 +484,40 @@ i64 vfs_write(i64 fd, const void *buf, u64 count)
       e->offset = st.size;
   }
 
-  i64 bytes = e->ops->write(e->handle, buf, count, e->offset);
-  if(bytes > 0) {
+  i64 bytes = write_file(e, buf, count, e->offset);
+  if(bytes > 0)
     e->offset += (u64)bytes;
-    if(file_cache_invalidator)
-      file_cache_invalidator(e->mount_id, e->ino);
-  }
   return bytes;
+}
+
+/** @brief Get the file of @p fd for an access at @p offset. */
+static i64 seekable_file(i64 fd, i64 offset, vfs_oft_entry_t **entry)
+{
+  i32 idx = fd_to_oft(fd);
+  if(idx < 0)
+    return -EBADF;
+  if(oft[idx].kind != VFS_KIND_FILE)
+    return -ESPIPE;
+  *entry = &oft[idx];
+  return offset < 0 ? -EINVAL : 0;
+}
+
+i64 vfs_pread(i64 fd, void *buf, u64 count, i64 offset)
+{
+  vfs_oft_entry_t *e;
+  i64              ret = seekable_file(fd, offset, &e);
+  if(ret == 0 && !can_read(e->flags))
+    ret = -EBADF;
+  return ret < 0 ? ret : e->ops->read(e->handle, buf, count, (u64)offset);
+}
+
+i64 vfs_pwrite(i64 fd, const void *buf, u64 count, i64 offset)
+{
+  vfs_oft_entry_t *e;
+  i64              ret = seekable_file(fd, offset, &e);
+  if(ret == 0 && !can_write(e->flags))
+    ret = -EBADF;
+  return ret < 0 ? ret : write_file(e, buf, count, (u64)offset);
 }
 
 i64 vfs_close(i64 fd)
@@ -641,7 +729,9 @@ i64 vfs_getdents(i64 fd, void *buf, u64 count)
     d->d_ino    = st.ino;
     d->d_off    = (i64)(e->offset + 1);
     d->d_reclen = (u16)reclen;
-    d->d_type   = (st.type == VFS_DIRECTORY) ? DT_DIR : DT_REG;
+    d->d_type   = st.type == VFS_DIRECTORY ? DT_DIR
+                  : st.type == VFS_CHARDEV ? DT_CHR
+                                           : DT_REG;
     kstrncpy(d->d_name, name, namelen + 1);
 
     written += reclen;
@@ -657,7 +747,10 @@ i64 vfs_chdir(const char *path)
   if(!vfs_make_absolute(path, abs))
     return -ENAMETOOLONG;
   vfs_stat_t st;
-  if(vfs_stat(abs, &st) < 0 || st.type != VFS_DIRECTORY)
+  i64        ret = vfs_stat(abs, &st);
+  if(ret < 0)
+    return ret;
+  if(st.type != VFS_DIRECTORY)
     return -ENOTDIR;
   proc_t *p = proc_leader(proc_current());
   if(p)
@@ -759,7 +852,7 @@ i64 vfs_ftruncate(i64 fd, u64 length)
   i32 idx = fd_to_oft(fd);
   if(idx < 0)
     return -EBADF;
-  if(!oft[idx].ops || !oft[idx].ops->truncate)
+  if(!oft[idx].ops || !oft[idx].ops->truncate || !can_write(oft[idx].flags))
     return -EINVAL;
   i64 rc = oft[idx].ops->truncate(oft[idx].handle, length);
   if(rc == 0 && file_cache_invalidator)
@@ -792,16 +885,19 @@ i64 vfs_set_flags(i64 fd, u32 flags)
   i32 idx = fd_to_oft(fd);
   if(idx < 0)
     return -EBADF;
-  oft[idx].flags = flags;
+  const u32 changeable = O_APPEND | O_NONBLOCK;
+  oft[idx].flags       = (oft[idx].flags & ~changeable) | (flags & changeable);
   return 0;
 }
 
-i64 vfs_dup(i64 oldfd)
+i64 vfs_dup(i64 oldfd, i64 min)
 {
   i32 idx = fd_to_oft(oldfd);
   if(idx < 0)
     return -EBADF;
-  i64 newfd = vfs_install_fd(idx);
+  if(min < 0 || min >= VFS_MAX_FD)
+    return -EINVAL;
+  i64 newfd = install_fd_from(idx, min);
   if(newfd >= 0)
     vfs_oft_retain(idx);
   return newfd;
@@ -809,17 +905,16 @@ i64 vfs_dup(i64 oldfd)
 
 i64 vfs_dup2(i64 oldfd, i64 newfd)
 {
+  i32 idx = fd_to_oft(oldfd);
+  if(idx < 0 || newfd < 0 || newfd >= VFS_MAX_FD)
+    return -EBADF;
   if(oldfd == newfd)
     return newfd;
-  i32 idx = fd_to_oft(oldfd);
-  if(idx < 0)
-    return -EBADF;
   proc_t *p = proc_leader(proc_current());
-  if(newfd < 0 || newfd >= VFS_MAX_FD)
-    return -EBADF;
   if(p->fds[newfd] >= 0)
     vfs_close(newfd);
-  p->fds[newfd] = idx;
+  p->fds[newfd]        = idx;
+  p->fd_cloexec[newfd] = 0;
   vfs_oft_retain(idx);
   return newfd;
 }
@@ -862,8 +957,9 @@ i32 vfs_oft_alloc_pipe(i32 kind, void *pipe)
   i32 idx = oft_alloc();
   if(idx < 0)
     return idx;
-  oft[idx].kind = kind;
-  oft[idx].pipe = pipe;
+  oft[idx].kind  = kind;
+  oft[idx].pipe  = pipe;
+  oft[idx].flags = kind == VFS_KIND_PIPE_WR ? O_WRONLY : O_RDONLY;
   return idx;
 }
 

@@ -2,6 +2,7 @@
 #include <alcor2/drivers/console.h>
 #include "user_mocks.h"
 
+#include <alcor2/fs/vfs.h>
 #include <alcor2/mm/memory_layout.h>
 #include <alcor2/mm/vmm.h>
 #include <alcor2/proc/proc.h>
@@ -96,23 +97,33 @@ struct proc  *proc_current(void)
 }
 void proc_schedule(void) {}
 
-i64  vfs_seek(i64 fd, i64 off, int w)
+static i64        g_file_flags;
+static u8  g_file_type;
+static i64        g_file_size;
+static i64        g_file_error;
+static int        g_file_reads;
+i64               vfs_get_flags(i64 fd)
+{
+  return fd == 3 ? g_file_flags : -EBADF;
+}
+i64 vfs_fstat(i64 fd, vfs_stat_t *st)
 {
   (void)fd;
-  (void)off;
-  (void)w;
+  st->type = g_file_type;
   return 0;
 }
-static bool g_vfs_read_ok = false;
-static int  g_vfs_reads   = 0;
-i64         vfs_read(i64 fd, void *b, u64 n)
+i64 vfs_pread(i64 fd, void *buf, u64 count, i64 offset)
 {
   (void)fd;
-  (void)b;
-  g_vfs_reads++;
-  if(!g_vfs_read_ok || n == 0)
+  g_file_reads++;
+  if(g_file_error)
+    return g_file_error;
+  if(offset >= g_file_size)
     return 0;
-  return (i64)n; /* pretend we read n bytes */
+  i64 left = g_file_size - offset;
+  i64 n    = left < (i64)count ? left : (i64)count;
+  memset(buf, 'f', (size_t)n);
+  return n;
 }
 
 #include "../../src/kernel/sys/sys_mm.c"
@@ -127,8 +138,11 @@ static int setup(void **state)
   g_phys               = 0;
   g_no_proc            = false;
   g_unmapped_pages     = 0;
-  g_vfs_reads          = 0;
-  g_vfs_read_ok        = false;
+  g_file_flags         = O_RDONLY;
+  g_file_type          = VFS_FILE;
+  g_file_size          = 0;
+  g_file_error         = 0;
+  g_file_reads         = 0;
   return 0;
 }
 
@@ -209,14 +223,6 @@ static void mmap_fixed_addr_zero_einval(void **state)
   /* MAP_FIXED with addr=0 is rejected */
   u64 ret =
       sys_mmap(0, 0x1000, PROT_READ, MAP_FIXED | MAP_ANONYMOUS, (u64)-1, 0);
-  assert_int_equal((i64)ret, -EINVAL);
-}
-
-static void mmap_file_unaligned_offset_einval(void **state)
-{
-  (void)state;
-  /* non-anonymous with non-page-aligned offset */
-  u64 ret = sys_mmap(0, 0x1000, PROT_READ, MAP_PRIVATE, 3, 0x42);
   assert_int_equal((i64)ret, -EINVAL);
 }
 
@@ -318,27 +324,6 @@ static void mmap_read_only_has_no_write_flag(void **state)
   assert_int_equal(g_mapped_flags, VMM_USER);
 }
 
-/* sys_mmap file-backed: fill_file_backed_pages called */
-static void mmap_file_backed_reads_data(void **state)
-{
-  (void)state;
-  g_phys        = 0x5000; /* backing page for reads */
-  g_vfs_read_ok = true;
-  /* fd=3, page-aligned offset, non-anonymous */
-  u64 ret = sys_mmap(0, 0x1000, PROT_READ | PROT_WRITE, MAP_PRIVATE, 3, 0x0000);
-  assert_true((i64)ret >= 0);
-}
-
-
-/* sys_mmap fd=-1 forces anonymous regardless of MAP_PRIVATE */
-static void mmap_fd_minus1_is_anonymous(void **state)
-{
-  (void)state;
-  u64 ret =
-      sys_mmap(0, 0x1000, PROT_READ | PROT_WRITE, MAP_PRIVATE, (u64)-1, 0);
-  assert_true((i64)ret >= 0);
-}
-
 /* The range covers every page that it touches */
 static void mprotect_rounds_to_pages(void **state)
 {
@@ -411,24 +396,69 @@ static void mmap_end_overflow_enomem(void **state)
   assert_int_equal((i64)ret, -ENOMEM);
 }
 
-/* sys_mmap: file-backed with non-page-aligned offset -> -EINVAL */
-static void mmap_file_unaligned_offset_einval2(void **state)
+static i64 map_file(u64 length, u64 prot, u64 flags, u64 fd, u64 offset)
 {
-  (void)state;
-  /* fd=3 (not -1), offset=1 (not page-aligned) -> EINVAL */
-  u64 ret = sys_mmap(0, 0x1000, PROT_READ, MAP_PRIVATE, 3, 1);
-  assert_int_equal((i64)ret, -EINVAL);
+  return sys_mmap(0, length, prot, flags, fd, offset);
 }
 
-/* A file shorter than its mapping: the read stops at its end */
-static void fill_file_backed_vfs_read_zero_breaks(void **state)
+static void mmap_checks_the_file(void **state)
 {
   (void)state;
-  g_phys        = 0x1000;
-  g_vfs_read_ok = false;
-  u64 ret = sys_mmap(0, 0x2000, PROT_READ | PROT_WRITE, MAP_PRIVATE, 3, 0);
-  assert_int_equal(ret, 0x100000);
-  assert_int_equal(g_vfs_reads, 1);
+  assert_int_equal(map_file(1, PROT_READ, MAP_PRIVATE, 9, 0), -EBADF);
+  assert_int_equal(map_file(1, PROT_READ, MAP_PRIVATE, (u64)-1, 0), -EBADF);
+  assert_int_equal(map_file(1, PROT_READ, MAP_PRIVATE, 3, 0x42), -EINVAL);
+  g_file_flags = O_WRONLY;
+  assert_int_equal(map_file(1, PROT_READ, MAP_PRIVATE, 3, 0), -EACCES);
+  g_file_flags = O_RDWR;
+  g_file_type  = VFS_DIRECTORY;
+  assert_int_equal(map_file(1, PROT_READ, MAP_PRIVATE, 3, 0), -ENODEV);
+  assert_int_equal(g_proc.mmap_base, 0x100000);
+}
+
+/* The writes would never reach the file */
+static void mmap_refuses_a_shared_writable_file(void **state)
+{
+  (void)state;
+  static u8 page[PAGE_SIZE];
+  g_phys       = (u64)page;
+  g_file_flags = O_RDWR;
+  u64 rw       = PROT_READ | PROT_WRITE;
+  assert_int_equal(map_file(1, rw, MAP_SHARED, 3, 0), -ENODEV);
+  assert_int_equal(map_file(1, PROT_READ, MAP_SHARED, 3, 0), 0x100000);
+}
+
+static void mmap_reads_the_file_up_to_its_end(void **state)
+{
+  (void)state;
+  static u8 page[PAGE_SIZE];
+  g_phys      = (u64)page;
+  g_file_size = 10;
+  assert_int_equal(map_file(0x2000, PROT_READ, MAP_PRIVATE, 3, 0), 0x100000);
+  assert_false(g_lazy);
+  assert_int_equal(page[9], 'f');
+  assert_int_equal(page[10], 0);
+  assert_int_equal(g_file_reads, 2);
+}
+
+static void mmap_undoes_a_failed_read(void **state)
+{
+  (void)state;
+  static u8 page[PAGE_SIZE];
+  g_phys       = (u64)page;
+  g_file_error = -EIO;
+  assert_int_equal(map_file(0x2000, PROT_READ, MAP_PRIVATE, 3, 0), -EIO);
+  assert_int_equal(g_unmapped_start, 0x100000);
+  assert_int_equal(g_unmapped_pages, 2);
+  assert_int_equal(g_proc.mmap_base, 0x100000);
+}
+
+static void mmap_stays_below_the_stack(void **state)
+{
+  (void)state;
+  u64 flags = MAP_FIXED | MAP_ANONYMOUS | MAP_PRIVATE;
+  u64 last  = USER_STACK_BASE - PAGE_SIZE;
+  assert_int_equal(sys_mmap(last, 0x1000, PROT_READ, flags, 0, 0), last);
+  assert_int_equal(sys_mmap(last, 0x1001, PROT_READ, flags, 0, 0), -ENOMEM);
 }
 
 int main(void)
@@ -449,7 +479,6 @@ int main(void)
       /* sys_mmap */
       cmocka_unit_test_setup(mmap_zero_length_einval, setup),
       cmocka_unit_test_setup(mmap_fixed_addr_zero_einval, setup),
-      cmocka_unit_test_setup(mmap_file_unaligned_offset_einval, setup),
       cmocka_unit_test_setup(mmap_anon_succeeds_and_advances_base, setup),
       cmocka_unit_test_setup(mmap_alloc_fail_returns_enomem, setup),
       /* sys_mprotect */
@@ -465,8 +494,6 @@ int main(void)
           mmap_fixed_unmaps_first, setup
       ),
       cmocka_unit_test_setup(mmap_read_only_has_no_write_flag, setup),
-      cmocka_unit_test_setup(mmap_file_backed_reads_data, setup),
-      cmocka_unit_test_setup(mmap_fd_minus1_is_anonymous, setup),
       /* sys_mprotect extra */
       cmocka_unit_test_setup(mprotect_rounds_to_pages, setup),
       /* sys_munmap extra */
@@ -479,8 +506,11 @@ int main(void)
       cmocka_unit_test_setup(brk_grow_succeeds, setup),
       cmocka_unit_test_setup(mmap_aligned_len_overflow_enomem, setup),
       cmocka_unit_test_setup(mmap_end_overflow_enomem, setup),
-      cmocka_unit_test_setup(mmap_file_unaligned_offset_einval2, setup),
-      cmocka_unit_test_setup(fill_file_backed_vfs_read_zero_breaks, setup),
+      cmocka_unit_test_setup(mmap_checks_the_file, setup),
+      cmocka_unit_test_setup(mmap_refuses_a_shared_writable_file, setup),
+      cmocka_unit_test_setup(mmap_reads_the_file_up_to_its_end, setup),
+      cmocka_unit_test_setup(mmap_undoes_a_failed_read, setup),
+      cmocka_unit_test_setup(mmap_stays_below_the_stack, setup),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

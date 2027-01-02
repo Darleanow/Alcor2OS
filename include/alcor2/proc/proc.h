@@ -9,6 +9,7 @@
 #ifndef ALCOR2_PROC_H
 #define ALCOR2_PROC_H
 
+#include <alcor2/arch/fpu.h>
 #include <alcor2/fs/limits.h>
 #include <alcor2/ktermios.h>
 #include <alcor2/proc/sched.h>
@@ -39,11 +40,11 @@ typedef struct elf_image     elf_image_t;
 /** @brief Stored path for @c /proc/self/exe (LLVM, musl @c realpath). */
 #define PROC_EXE_PATH_MAX 256
 
+/** @brief First process. It gets the processes that lose their parent. */
+#define INIT_PID 1
+
 /** @brief Kernel stack size per process. */
 #define PROC_KERNEL_STACK (8ULL * 1024)
-
-/** @brief User stack size per process. */
-#define PROC_USER_STACK (8ULL * 1024 * 1024)
 
 /** Linux clone flags used by musl. */
 #define ALCOR_CLONE_VM             0x00000100u
@@ -96,8 +97,6 @@ typedef struct proc
   struct proc *leader;
   void        *kernel_stack;
   void        *kernel_stack_top;
-  void        *user_stack;
-  void        *user_stack_top;
   u64          saved_rsp;
   u64          user_rip;
   u64          user_rsp;
@@ -146,10 +145,9 @@ typedef struct proc
   /** @brief Per-fd close-on-exec flags. 1 = fd is closed on execve, 0 = not.
    * This is a per-descriptor attribute (not per open-file-description), so
    * dup/dup2 always clears it on the new fd. */
-  u8 fd_cloexec[VFS_MAX_FD];
+  u8          fd_cloexec[VFS_MAX_FD];
 
-  /** FXSAVE legacy area, XSAVE header and AVX upper halves. */
-  u8 fpu_state[512 + 64 + 256] __attribute__((aligned(64)));
+  fpu_state_t fpu;
 } proc_t;
 
 static inline proc_t *proc_leader(proc_t *p)
@@ -167,17 +165,6 @@ void proc_init(void);
  * @return Pointer to current process or NULL.
  */
 proc_t *proc_current(void);
-
-/**
- * @brief Create a process from an ELF image held in kernel memory.
- *
- * Loading from an open file descriptor is internal (exec path uses
- * @c proc_exec_replace_image).
- */
-u64 proc_create_mem(
-    const char *name, const void *elf_data, u64 elf_size, char *const argv[],
-    char *const envp[]
-);
 
 /**
  * @brief Timer IRQ hook: request reschedule at next syscall return.
@@ -232,34 +219,14 @@ i64 proc_clone(
 );
 
 /**
- * @brief Wake a vfork-blocked parent after exec succeeds and cloexec fds are
- *        closed. Call from sys_execve AFTER vfs_proc_close_cloexec_fds().
+ * @brief Replace the program of the current process.
+ *
+ * The new one starts at @c user_rip with the stack @c user_rsp: the caller puts
+ * them in the frame of its syscall. @p fd stays open.
+ *
+ * @return 0, or a negative errno: the old program is then still there.
  */
-void proc_notify_exec(const proc_t *p);
-
-/**
- * @brief POSIX-style exec: replace @p p's user image with the ELF read from
- * @p elf_fd. Tears down the current user mappings, loads the new ELF, and
- * builds a fresh user stack with @p argv.
- *
- * On success @p p->user_rip / @p p->user_rsp point at the new entry; the
- * caller is responsible for updating its in-flight syscall frame so the
- * sysret return path lands in the new image. On catastrophic failure the
- * old image has already been destroyed and the process can no longer
- * continue - the caller should @c proc_exit.
- *
- * Does not @c vfs_close @p elf_fd; the syscall wrapper closes scratch fds after
- * success when appropriate (see @c sys_execve).
- *
- * @return 0 on success, negative -errno on failure.
- */
-i64 proc_exec_replace_image(
-    proc_t *p, const char *name, i64 elf_fd, char *const argv[],
-    char *const envp[]
-);
-
-/** After XCR0 setup: snapshot a clean FPU/SSE state (see cpu_enable_sse). */
-void proc_capture_default_fpu(bool avx);
+i64 proc_exec(const char *path, i64 fd, char *const argv[], char *const envp[]);
 
 /** @brief Switch to a process (called by scheduler or exec). */
 void proc_switch(proc_t *next);
@@ -289,14 +256,7 @@ void proc_irq_return(void);
  */
 proc_t *proc_get(u64 pid);
 
-/** @brief Start the first user process (from kernel main). */
-void proc_start_first(
-    const void *elf_data, u64 elf_size, const char *name, const char *exe_path
-);
-
-/**
- * @brief Entry point for newly created processes (defined in proc.asm).
- */
-extern void proc_enter_first_time(void);
+/** @brief Start the process 1. @return Only on error, a negative errno. */
+i64 proc_start_first(const char *path);
 
 #endif

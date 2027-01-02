@@ -48,6 +48,7 @@ struct stat_buf
 #define AT_FDCWD (-100)
 
 #define S_IFIFO  0010000
+#define S_IFCHR  0020000
 #define S_IFDIR  0040000
 #define S_IFREG  0100000
 #define S_IFLNK  0120000
@@ -89,6 +90,7 @@ static void fill_stat_buf(struct stat_buf *st, const vfs_stat_t *vst)
   st->st_nlink   = 1;
   st->st_mode    = (vst->type == VFS_DIRECTORY) ? (S_IFDIR | 0755)
                    : (vst->type == VFS_FIFO)    ? (S_IFIFO | 0666)
+                   : (vst->type == VFS_CHARDEV) ? (S_IFCHR | 0666)
                                                 : (S_IFREG | 0755);
   st->st_size    = (i64)vst->size;
   st->st_blksize = 4096;
@@ -147,12 +149,7 @@ kern_err_t sys_stat(u64 path, u64 statbuf, u64 a3, u64 a4, u64 a5, u64 a6)
   return 0;
 }
 
-/**
- * @brief Stat the open file descriptor @p fd into a POSIX @c stat buffer.
- *
- * FDs 0-2 (stdio) return synthetic character-device metadata since they have
- * no OFT entry in the default configuration.
- */
+/** @brief Stat the open file descriptor @p fd into a POSIX @c stat buffer. */
 kern_err_t sys_fstat(u64 fd, u64 statbuf, u64 a3, u64 a4, u64 a5, u64 a6)
 {
   (void)a3;
@@ -163,23 +160,12 @@ kern_err_t sys_fstat(u64 fd, u64 statbuf, u64 a3, u64 a4, u64 a5, u64 a6)
   if(!user_range_writable(statbuf, sizeof(struct stat_buf)))
     return -EFAULT;
 
-  struct stat_buf *st = (struct stat_buf *)statbuf;
-  if(fd <= 2) {
-    kzero(st, sizeof(*st));
-    st->st_dev     = 0x1000000000000000ULL | (u64)fd;
-    st->st_ino     = (u64)fd;
-    st->st_mode    = 0020000 | 0666;
-    st->st_blksize = 4096;
-    st->st_nlink   = 1;
-    return 0;
-  }
-
   vfs_stat_t vst;
   kern_err_t rc = vfs_fstat((i64)fd, &vst);
   if(rc < 0)
     return rc;
 
-  fill_stat_buf(st, &vst);
+  fill_stat_buf((struct stat_buf *)statbuf, &vst);
   return 0;
 }
 
@@ -275,7 +261,7 @@ kern_err_t sys_newfstatat(
   return sys_stat(pathname, statbuf, 0, 0, 0, 0);
 }
 
-/** @brief Duplicate @p oldfd to the lowest free fd >= 3. */
+/** @brief Duplicate @p oldfd to the lowest free descriptor. */
 kern_err_t sys_dup(u64 oldfd, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
 {
   (void)a2;
@@ -284,7 +270,7 @@ kern_err_t sys_dup(u64 oldfd, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  return vfs_dup((i64)oldfd);
+  return vfs_dup((i64)oldfd, 0);
 }
 
 /** @brief Duplicate @p oldfd into the specific slot @p newfd. */
@@ -295,71 +281,47 @@ kern_err_t sys_dup2(u64 oldfd, u64 newfd, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(oldfd == newfd)
-    return (kern_err_t)newfd;
-
   return vfs_dup2((i64)oldfd, (i64)newfd);
 }
 
-#define F_DUPFD    0
-#define F_GETFD    1
-#define F_SETFD    2
-#define F_GETFL    3
-#define F_SETFL    4
-#define FD_CLOEXEC 1
+#define F_DUPFD         0
+#define F_GETFD         1
+#define F_SETFD         2
+#define F_GETFL         3
+#define F_SETFL         4
+#define F_DUPFD_CLOEXEC 1030
+#define FD_CLOEXEC      1
 
-/**
- * @brief Perform a file-control operation on @p fd.
- *
- * Supported commands: @c F_DUPFD, @c F_GETFD, @c F_SETFD, @c F_GETFL,
- * @c F_SETFL.  Unknown commands return 0 to avoid breaking musl probes.
- */
+/** @brief Read or change what is attached to the descriptor @p fd. */
 kern_err_t sys_fcntl(u64 fd, u64 cmd, u64 arg, u64 a4, u64 a5, u64 a6)
 {
   (void)a4;
   (void)a5;
   (void)a6;
 
-  switch((int)cmd) {
+  proc_t *p = proc_leader(proc_current());
+  if(!p || !vfs_fd_is_valid((i64)fd))
+    return -EBADF;
+
+  switch(cmd) {
   case F_DUPFD:
-    if(fd <= 2)
-      return (kern_err_t)fd;
-    {
-      i64 result = vfs_dup((i64)fd);
-      return (result < 0) ? -EBADF : result;
-    }
-  case F_GETFD: {
-    if((i64)fd < 0 || (i64)fd >= VFS_MAX_FD)
-      return -EBADF;
-    proc_t *p = proc_leader(proc_current());
-    if(!p)
-      return -EINVAL;
+  case F_DUPFD_CLOEXEC: {
+    i64 copy = vfs_dup((i64)fd, (i64)arg);
+    if(copy >= 0)
+      p->fd_cloexec[copy] = cmd == F_DUPFD_CLOEXEC;
+    return copy;
+  }
+  case F_GETFD:
     return p->fd_cloexec[fd] ? FD_CLOEXEC : 0;
-  }
-  case F_SETFD: {
-    if((i64)fd < 0 || (i64)fd >= VFS_MAX_FD)
-      return -EBADF;
-    proc_t *p = proc_leader(proc_current());
-    if(!p)
-      return -EINVAL;
-    if(fd > 2 && fd < 256 && p->fds[fd] < 0)
-      return -EBADF;
-    p->fd_cloexec[fd] = (arg & FD_CLOEXEC) ? 1 : 0;
+  case F_SETFD:
+    p->fd_cloexec[fd] = (arg & FD_CLOEXEC) != 0;
     return 0;
-  }
   case F_GETFL:
-    if(fd <= 2)
-      return O_RDWR;
-    {
-      i64 flags = vfs_get_flags((i64)fd);
-      return (flags < 0) ? -EBADF : flags;
-    }
+    return vfs_get_flags((i64)fd);
   case F_SETFL:
-    if(fd <= 2)
-      return 0;
-    return vfs_set_flags((i64)fd, (u32)arg) < 0 ? -EBADF : 0;
+    return vfs_set_flags((i64)fd, (u32)arg);
   default:
-    return 0;
+    return -EINVAL;
   }
 }
 
@@ -519,20 +481,12 @@ kern_err_t sys_ftruncate(u64 fd, u64 length, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(fd <= 2)
-    return -EBADF;
-
-  i64 result = vfs_ftruncate((i64)fd, (i64)length);
-  return (result < 0) ? result : 0;
+  if((i64)length < 0)
+    return -EINVAL;
+  return vfs_ftruncate((i64)fd, length);
 }
 
-/**
- * @brief Read @p count bytes from @p fd at absolute @p offset without moving
- * the seek position.
- *
- * Saves and restores the OFT offset around the read; returns @c -ESPIPE if
- * the offset cannot be saved (e.g. pipe).
- */
+/** @brief Read at @p offset, the position of @p fd does not move. */
 kern_err_t sys_pread64(u64 fd, u64 buf, u64 count, u64 offset, u64 a5, u64 a6)
 {
   (void)a5;
@@ -540,22 +494,10 @@ kern_err_t sys_pread64(u64 fd, u64 buf, u64 count, u64 offset, u64 a5, u64 a6)
 
   if(!user_range_writable(buf, count))
     return -EFAULT;
-  i64 saved = vfs_seek((i64)fd, 0, SEEK_CUR);
-  if(saved < 0)
-    return saved;
-  vfs_seek((i64)fd, (i64)offset, SEEK_SET);
-  i64 result = vfs_read((i64)fd, (void *)buf, count);
-  vfs_seek((i64)fd, saved, SEEK_SET);
-  return result;
+  return vfs_pread((i64)fd, (void *)buf, count, (i64)offset);
 }
 
-/**
- * @brief Write @p count bytes to @p fd at absolute @p offset without moving the
- * seek position.
- *
- * Stdio fds (0-2) delegate to ::sys_write since they have no seekable OFT
- * entry.  For regular files, the OFT offset is saved and restored.
- */
+/** @brief Write at @p offset, the position of @p fd does not move. */
 kern_err_t sys_pwrite64(u64 fd, u64 buf, u64 count, u64 offset, u64 a5, u64 a6)
 {
   (void)a5;
@@ -563,16 +505,7 @@ kern_err_t sys_pwrite64(u64 fd, u64 buf, u64 count, u64 offset, u64 a5, u64 a6)
 
   if(!user_range_ok(buf, count))
     return -EFAULT;
-  if(fd <= 2)
-    return sys_write(fd, buf, count, 0, 0, 0);
-
-  i64 saved = vfs_seek((i64)fd, 0, SEEK_CUR);
-  if(saved < 0)
-    return saved;
-  vfs_seek((i64)fd, (i64)offset, SEEK_SET);
-  i64 result = vfs_write((i64)fd, (const void *)buf, count);
-  vfs_seek((i64)fd, saved, SEEK_SET);
-  return result;
+  return vfs_pwrite((i64)fd, (const void *)buf, count, (i64)offset);
 }
 
 /** @brief @c symlink - not implemented; returns @c -ENOSYS. */

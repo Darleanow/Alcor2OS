@@ -137,9 +137,16 @@ static int check_disk(void **state)
   return disk_command("e2fsck -fn >/tmp/alcor2-e2fsck.log 2>&1");
 }
 
+/* Like open() with O_CREAT. */
+static ext2_file_t *create_file(const char *path)
+{
+  i64 ret = ext2_create(g_vol, path);
+  return ret == 0 || ret == -EEXIST ? ext2_open(g_vol, path) : NULL;
+}
+
 static void write_file(const char *path, const void *data, u64 size)
 {
-  ext2_file_t *f = ext2_create(g_vol, path);
+  ext2_file_t *f = create_file(path);
   assert_non_null(f);
   assert_int_equal(ext2_truncate(f, 0), 0);
   assert_int_equal(ext2_write(f, data, size, 0), size);
@@ -162,7 +169,7 @@ static void expect_file(const char *path, const void *data, u64 size)
 static void make_symlink(const char *path, const char *target)
 {
   size_t       len = strlen(target);
-  ext2_file_t *f   = ext2_create(g_vol, path);
+  ext2_file_t *f   = create_file(path);
   assert_non_null(f);
   if(len >= 60)
     assert_int_equal(ext2_write(f, target, len, 0), len);
@@ -199,7 +206,7 @@ static void small_and_large_files(void **state)
 static void unaligned_access(void **state)
 {
   (void)state;
-  ext2_file_t *f    = ext2_create(g_vol, "/f");
+  ext2_file_t *f    = create_file("/f");
   u64          size = 700 * 1024;
   for(u64 off = 0; off < size;) {
     u64 n = 1 + (off * 7) % 5003;
@@ -223,7 +230,7 @@ static void unaligned_access(void **state)
 static void holes_read_as_zeros(void **state)
 {
   (void)state;
-  ext2_file_t *f = ext2_create(g_vol, "/sparse");
+  ext2_file_t *f = create_file("/sparse");
   assert_int_equal(ext2_write(f, "end", 3, 2000000), 3);
   u8 buf[64] = {1};
   assert_int_equal(ext2_read(f, buf, 64, 1000000), 64);
@@ -353,7 +360,7 @@ static void longest_name(void **state)
   ext2_close(dir);
   assert_string_equal(entry_name, path + 1);
   path[255] = 'm';
-  assert_null(ext2_create(g_vol, path)); /* longer than VFS_PATH_MAX */
+  assert_int_equal(ext2_create(g_vol, path), -ENAMETOOLONG); /* longer than VFS_PATH_MAX */
 }
 
 static void symlinks(void **state)
@@ -404,6 +411,17 @@ static void symlinks(void **state)
   expect_file("/dir/file", "data", 4);
 }
 
+static void create_errors(void **state)
+{
+  (void)state;
+  write_file("/f", "x", 1);
+  make_symlink("/dangling", "/missing");
+  assert_int_equal(ext2_create(g_vol, "/f"), -EEXIST);
+  assert_int_equal(ext2_create(g_vol, "/dangling"), -EEXIST);
+  assert_int_equal(ext2_create(g_vol, "/f/x"), -ENOTDIR);
+  assert_int_equal(ext2_create(g_vol, "/missing/x"), -ENOENT);
+}
+
 static void full_disk(void **state)
 {
   (void)state;
@@ -411,7 +429,7 @@ static void full_disk(void **state)
   i64  ret = 0;
   for(int i = 0; i < 4 && ret >= 0; i++) {
     snprintf(path, sizeof(path), "/f%d", i);
-    ext2_file_t *f = ext2_create(g_vol, path);
+    ext2_file_t *f = create_file(path);
     assert_non_null(f);
     for(u64 off = 0; off < BIG_SIZE && ret >= 0; off += 65536)
       ret = ext2_write(f, g_data + off, 65536, off);
@@ -437,7 +455,7 @@ static void errors_are_reported(void **state)
     bool ok     = true;
     g_fail_in   = n;
     ok          = ext2_mkdir(g_vol, "/d") == 0 && ok;
-    ext2_file_t *f = ext2_create(g_vol, "/d/f");
+    ext2_file_t *f = create_file("/d/f");
     ok             = f && ok;
     if(f) {
       u8 buf[3000];
@@ -516,6 +534,7 @@ int main(void)
       TEST(removal_during_a_listing),
       TEST(longest_name),
       TEST(symlinks),
+      TEST(create_errors),
       TEST(full_disk),
       TEST(errors_are_reported),
       cmocka_unit_test_setup(broken_directory_entries, setup),

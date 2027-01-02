@@ -62,9 +62,10 @@ void vmm_destroy_user_mappings(u64 cr3)
 {
   (void)cr3;
 }
-void vmm_clear_user_mappings(u64 cr3)
+static u64 g_cleared;
+void       vmm_clear_user_mappings(u64 cr3)
 {
-  (void)cr3;
+  g_cleared = cr3;
 }
 void vmm_switch(u64 cr3)
 {
@@ -137,40 +138,35 @@ i64 vfs_file_ref_read_at(
   return -EIO;
 }
 static bool g_vmm_clone_fail = false;
-static u64  g_last_pmm_page_count;
 u64         vmm_clone_address_space(u64 cr3)
 {
   (void)cr3;
   return g_vmm_clone_fail ? 0 : 0x2000;
 }
 
-static bool g_pmm_fail = false;
-bool        vmm_map_range_alloc(u64 virt, u64 count, u64 flags)
+static u64 g_stack_pages;
+bool       vmm_map_range_alloc(u64 virt, u64 count, u64 flags)
 {
   (void)virt;
   (void)flags;
-  g_last_pmm_page_count = count;
-  return !g_pmm_fail;
+  g_stack_pages = count;
+  return true;
 }
 
-static int g_elf_load_ret  = 0;
-static u64 g_elf_load_phdr = 0;
-int        elf_load(const void *data, u64 size, elf_info_t *info)
-{
-  (void)data;
-  (void)size;
-  info->entry = 0x400000;
-  info->phdr  = g_elf_load_phdr;
-  return g_elf_load_ret;
-}
-static int g_elf_load_fd_ret = 0;
-int        elf_load_fd(i64 fd, elf_info_t *info, elf_image_t **image_out)
+static i64 g_elf_load_ret;
+i64        elf_load(i64 fd, elf_info_t *info, elf_image_t **image_out)
 {
   (void)fd;
-  info->entry = 0x400000;
-  info->phdr  = g_elf_load_phdr;
-  *image_out  = NULL;
-  return g_elf_load_fd_ret;
+  *info = (elf_info_t) {
+      .entry = 0x400010, .end = 0x402345, .phdr = 0x400040, .phnum = 3
+  };
+  *image_out = NULL;
+  return g_elf_load_ret;
+}
+static u64 g_free_memory;
+u64        pmm_get_free(void)
+{
+  return g_free_memory;
 }
 void elf_image_retain(elf_image_t *image)
 {
@@ -200,9 +196,10 @@ void vfs_proc_inherit_fds(
   (void)parent_clox;
 }
 
-i64 vfs_open(const char *path, u32 flags)
+static const char *g_opened;
+i64                vfs_open(const char *path, u32 flags)
 {
-  (void)path;
+  g_opened = path;
   (void)flags;
   return 0;
 }
@@ -255,7 +252,6 @@ void    cpu_halt(void)
 void        cpu_disable_interrupts(void) {}
 void        cpu_enable_interrupts(void) {}
 
-void        proc_enter_first_time(void) {}
 void        proc_fork_child_entry(void) {}
 static void (*g_context_switch_cb)(void) = NULL;
 void        context_switch(u64 *old_rsp, u64 new_rsp)
@@ -316,7 +312,7 @@ static int setup(void **state)
       (void *)USER_STACK_BASE, 8ULL * 1024 * 1024, PROT_READ | PROT_WRITE,
       MAP_PRIVATE | MAP_ANONYMOUS | MAP_FIXED, -1, 0
   );
-  proc_capture_default_fpu(false);
+  fpu_init(false);
   proc_init();
   current_proc          = NULL;
   next_pid              = 1;
@@ -325,16 +321,27 @@ static int setup(void **state)
   g_signal_count        = 0;
   g_vmm_clone_fail      = false;
   g_vmm_create_fail     = false;
-  g_pmm_fail            = false;
-  g_last_pmm_page_count = 0;
+  g_free_memory = 1024 * 1024;
+  g_cleared = 0;
+  g_opened = NULL;
   g_mapped_virt         = 0;
   g_mapped_page         = NULL;
   g_file_cache_result   = -EIO;
   g_cached_page_phys    = 0;
   g_elf_load_ret        = 0;
-  g_elf_load_fd_ret     = 0;
-  g_elf_load_phdr       = 0;
   return 0;
+}
+
+static u64 new_process(const char *name)
+{
+  proc_t *p           = proc_alloc();
+  p->cr3              = 0x1000;
+  p->kernel_stack     = kmalloc(PROC_KERNEL_STACK);
+  p->kernel_stack_top = (u8 *)p->kernel_stack + PROC_KERNEL_STACK;
+  p->pid              = next_pid++;
+  p->state            = PROC_STATE_READY;
+  kstrncpy(p->name, name, PROC_NAME_MAX);
+  return p->pid;
 }
 
 static int teardown(void **state)
@@ -353,8 +360,7 @@ static void test_pid_exhaustion(void **state)
 {
   (void)state;
   syscall_frame_t frame  = {0};
-  char           *argv[] = {NULL};
-  proc_create_mem("init", NULL, 0, argv, argv);
+  new_process("init");
   current_proc = &proc_table[0];
 
   int success_count = 0;
@@ -372,10 +378,9 @@ static void test_pid_exhaustion(void **state)
 static void test_preemption_stress(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p1", NULL, 0, argv, argv);
-  proc_create_mem("p2", NULL, 0, argv, argv);
-  proc_create_mem("p3", NULL, 0, argv, argv);
+  new_process("p1");
+  new_process("p2");
+  new_process("p3");
   proc_schedule();
   assert_ptr_equal(current_proc, &proc_table[0]);
   proc_tick();
@@ -409,9 +414,9 @@ static void test_wakeup_only_its_channel(void **state)
 {
   (void)state;
   char *argv[] = {NULL};
-  proc_create_mem("p1", NULL, 0, argv, argv);
-  proc_create_mem("p2", NULL, 0, argv, argv);
-  proc_create_mem("p3", NULL, 0, argv, argv);
+  new_process("p1");
+  new_process("p2");
+  new_process("p3");
   proc_t *p = proc_table;
   for(int i = 0; i < 3; i++) {
     p[i].state        = PROC_STATE_BLOCKED;
@@ -430,8 +435,7 @@ static void test_wakeup_only_its_channel(void **state)
 static void test_tick_ends_timed_waits(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p1", NULL, 0, argv, argv);
+  new_process("p1");
   proc_t *p = proc_table;
   p->state  = PROC_STATE_BLOCKED;
   proc_tick();
@@ -449,9 +453,8 @@ static void test_tick_ends_timed_waits(void **state)
 static void test_interrupt_keys(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("shell", NULL, 0, argv, argv);
-  proc_create_mem("child", NULL, 0, argv, argv);
+  new_process("shell");
+  new_process("child");
   for(int i = 0; i < 2; i++) {
     proc_table[i].termios.c_lflag            = KTERM_ISIG;
     proc_table[i].termios.c_cc[KTERM_VINTR]  = 3;
@@ -474,8 +477,7 @@ static void test_interrupt_keys(void **state)
 static void test_waitpid_edge_cases(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   current_proc        = &proc_table[0];
   current_proc->state = PROC_STATE_RUNNING;
 
@@ -515,8 +517,7 @@ static void test_proc_init_clears_table(void **state)
 static void test_proc_current_returns_current_proc(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p", NULL, 0, argv, argv);
+  new_process("p");
   current_proc = &proc_table[0];
   assert_ptr_equal(proc_current(), &proc_table[0]);
   current_proc = NULL;
@@ -541,7 +542,7 @@ static void test_proc_page_fault_loads_segment_page(void **state)
         .memsz       = PAGE_SIZE,
         .filesz      = 3,
         .file_offset = 5,
-        .flags       = PF_R | PF_W,
+        .flags       = PF_W,
   };
 
   proc_t process      = {0};
@@ -578,7 +579,7 @@ static void test_proc_page_fault_loads_segment_page(void **state)
       .vaddr  = 0x400000,
       .memsz  = PAGE_SIZE,
       .filesz = PAGE_SIZE,
-      .flags  = PF_R | PF_X,
+      .flags  = 0,
   };
   assert_true(proc_handle_page_fault(0x400010, 4));
   assert_ptr_equal(g_mapped_page, cached_page);
@@ -620,28 +621,25 @@ static void test_proc_page_fault_allocates_stack_page(void **state)
 static void test_proc_alloc_sets_cwd_to_root(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p", NULL, 0, argv, argv);
+  new_process("p");
   assert_string_equal(proc_table[0].cwd, "/");
 }
 
 static void test_proc_alloc_reuses_freed_slot(void **state)
 {
   (void)state;
-  char   *argv[] = {NULL};
-  u64     pid1   = proc_create_mem("p1", NULL, 0, argv, argv);
+  u64     pid1   = new_process("p1");
   proc_t *p      = proc_get(pid1);
   p->state       = PROC_STATE_FREE;
-  u64 pid2       = proc_create_mem("p2", NULL, 0, argv, argv);
+  u64 pid2       = new_process("p2");
   assert_ptr_equal(proc_get(pid2), &proc_table[0]);
 }
 
 static void test_schedule_wraps_around_table(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p0", NULL, 0, argv, argv);
-  proc_create_mem("p1", NULL, 0, argv, argv);
+  new_process("p0");
+  new_process("p1");
   proc_table[0].state = PROC_STATE_READY;
   proc_table[1].state = PROC_STATE_RUNNING;
   current_proc        = &proc_table[1];
@@ -652,8 +650,7 @@ static void test_schedule_wraps_around_table(void **state)
 static void test_schedule_running_yields_to_self(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p", NULL, 0, argv, argv);
+  new_process("p");
   proc_table[0].state = PROC_STATE_RUNNING;
   current_proc        = &proc_table[0];
   proc_schedule();
@@ -663,10 +660,9 @@ static void test_schedule_running_yields_to_self(void **state)
 static void test_schedule_skips_non_ready(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p0", NULL, 0, argv, argv);
-  proc_create_mem("p1", NULL, 0, argv, argv);
-  proc_create_mem("p2", NULL, 0, argv, argv);
+  new_process("p0");
+  new_process("p1");
+  new_process("p2");
   proc_table[0].state = PROC_STATE_BLOCKED;
   proc_table[1].state = PROC_STATE_ZOMBIE;
   proc_table[2].state = PROC_STATE_READY;
@@ -678,10 +674,9 @@ static void test_schedule_skips_non_ready(void **state)
 static void test_schedule_prefers_next_in_ring(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p0", NULL, 0, argv, argv);
-  proc_create_mem("p1", NULL, 0, argv, argv);
-  proc_create_mem("p2", NULL, 0, argv, argv);
+  new_process("p0");
+  new_process("p1");
+  new_process("p2");
   proc_table[0].state = PROC_STATE_READY;
   proc_table[1].state = PROC_STATE_READY;
   proc_table[2].state = PROC_STATE_READY;
@@ -694,8 +689,7 @@ static void test_schedule_prefers_next_in_ring(void **state)
 static void test_proc_switch_noop_when_same(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p", NULL, 0, argv, argv);
+  new_process("p");
   proc_table[0].state = PROC_STATE_RUNNING;
   current_proc        = &proc_table[0];
   proc_switch(&proc_table[0]);
@@ -705,8 +699,7 @@ static void test_proc_switch_noop_when_same(void **state)
 static void test_waitpid_any_child_finds_zombie(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   current_proc              = &proc_table[0];
   current_proc->state       = PROC_STATE_RUNNING;
   syscall_frame_t frame     = {0};
@@ -723,8 +716,7 @@ static void test_waitpid_any_child_finds_zombie(void **state)
 static void test_waitpid_any_child_wnohang_no_zombie(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   current_proc          = &proc_table[0];
   current_proc->state   = PROC_STATE_RUNNING;
   syscall_frame_t frame = {0};
@@ -736,8 +728,7 @@ static void test_waitpid_any_child_wnohang_no_zombie(void **state)
 static void test_waitpid_no_children_returns_echild(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("lonely", NULL, 0, argv, argv);
+  new_process("lonely");
   current_proc        = &proc_table[0];
   current_proc->state = PROC_STATE_RUNNING;
   i32 status          = 0;
@@ -747,8 +738,7 @@ static void test_waitpid_no_children_returns_echild(void **state)
 static void test_waitpid_pid_zero_returns_einval(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p", NULL, 0, argv, argv);
+  new_process("p");
   current_proc        = &proc_table[0];
   current_proc->state = PROC_STATE_RUNNING;
   i32 status          = 0;
@@ -758,9 +748,8 @@ static void test_waitpid_pid_zero_returns_einval(void **state)
 static void test_waitpid_non_child_returns_echild(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p1", NULL, 0, argv, argv);
-  u64 other           = proc_create_mem("p2", NULL, 0, argv, argv);
+  new_process("p1");
+  u64 other           = new_process("p2");
   current_proc        = &proc_table[0];
   current_proc->state = PROC_STATE_RUNNING;
   i32 status          = 0;
@@ -770,9 +759,8 @@ static void test_waitpid_non_child_returns_echild(void **state)
 static void test_proc_exit_wakes_waiting_parent(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("init", NULL, 0, argv, argv);
-  u64 parent_pid            = proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("init");
+  u64 parent_pid            = new_process("parent");
   current_proc              = proc_get(parent_pid);
   syscall_frame_t frame     = {0};
   i64             child_pid = proc_fork(&frame);
@@ -792,8 +780,8 @@ static void test_proc_exit_does_not_wake_unrelated_parent(void **state)
 {
   (void)state;
   char *argv[] = {NULL};
-  proc_create_mem("init", NULL, 0, argv, argv);
-  u64 parent_pid            = proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("init");
+  u64 parent_pid            = new_process("parent");
   current_proc              = proc_get(parent_pid);
   syscall_frame_t frame     = {0};
   i64             child_pid = proc_fork(&frame);
@@ -806,36 +794,10 @@ static void test_proc_exit_does_not_wake_unrelated_parent(void **state)
   assert_int_equal(parent->state, PROC_STATE_BLOCKED);
 }
 
-static void test_proc_notify_exec_wakes_vfork_parent(void **state)
-{
-  (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("init", NULL, 0, argv, argv);
-  u64 parent_pid            = proc_create_mem("parent", NULL, 0, argv, argv);
-  current_proc              = proc_get(parent_pid);
-  syscall_frame_t frame     = {0};
-  i64             child_pid = proc_fork(&frame);
-  proc_t         *parent    = proc_get(parent_pid);
-  proc_t         *child     = proc_get(child_pid);
-  parent->state             = PROC_STATE_BLOCKED;
-  parent->vfork_waiting_for = (u64)child_pid;
-  parent->wait_channel = &parent->vfork_waiting_for;
-  proc_notify_exec(child);
-  assert_int_equal(parent->state, PROC_STATE_READY);
-  assert_int_equal(parent->vfork_waiting_for, 0);
-}
-
-static void test_proc_notify_exec_null_is_noop(void **state)
-{
-  (void)state;
-  proc_notify_exec(NULL);
-}
-
 static void test_fork_child_inherits_cwd(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   current_proc        = &proc_table[0];
   current_proc->state = PROC_STATE_RUNNING;
   kstrncpy(current_proc->cwd, "/usr/bin", VFS_PATH_MAX);
@@ -847,8 +809,7 @@ static void test_fork_child_inherits_cwd(void **state)
 static void test_fork_child_pid_is_monotonic(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   current_proc          = &proc_table[0];
   current_proc->state   = PROC_STATE_RUNNING;
   syscall_frame_t frame = {0};
@@ -860,8 +821,7 @@ static void test_fork_child_pid_is_monotonic(void **state)
 static void test_fork_child_parent_pid_set(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   current_proc               = &proc_table[0];
   current_proc->state        = PROC_STATE_RUNNING;
   u64             parent_pid = current_proc->pid;
@@ -880,8 +840,7 @@ static void test_proc_get_null_on_missing(void **state)
 static void test_proc_get_finds_existing(void **state)
 {
   (void)state;
-  char   *argv[] = {NULL};
-  u64     pid    = proc_create_mem("p", NULL, 0, argv, argv);
+  u64     pid    = new_process("p");
   proc_t *p      = proc_get(pid);
   assert_non_null(p);
   assert_int_equal(p->pid, pid);
@@ -899,17 +858,15 @@ static void test_proc_name(void **state)
 {
   (void)state;
   assert_string_equal(proc_name(NULL), "(none)");
-  char *argv[] = {NULL};
-  proc_create_mem("hello", NULL, 0, argv, argv);
+  new_process("hello");
   assert_string_equal(proc_name(&proc_table[0]), "hello");
 }
 
 static void test_proc_schedule_picks_first_ready(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p0", NULL, 0, argv, argv);
-  proc_create_mem("p1", NULL, 0, argv, argv);
+  new_process("p0");
+  new_process("p1");
   proc_table[0].state = PROC_STATE_BLOCKED;
   proc_table[1].state = PROC_STATE_READY;
   proc_schedule();
@@ -919,8 +876,7 @@ static void test_proc_schedule_picks_first_ready(void **state)
 static void test_proc_check_resched_clears_flag(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p", NULL, 0, argv, argv);
+  new_process("p");
   proc_table[0].state = PROC_STATE_READY;
   need_resched        = true;
   proc_check_resched();
@@ -938,9 +894,8 @@ static void test_proc_tick_sets_resched(void **state)
 static void test_proc_signal_broadcast_skips_free_zombie(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("p0", NULL, 0, argv, argv);
-  proc_create_mem("p1", NULL, 0, argv, argv);
+  new_process("p0");
+  new_process("p1");
   proc_table[0].state = PROC_STATE_FREE;
   proc_table[1].state = PROC_STATE_ZOMBIE;
   proc_signal_broadcast(9);
@@ -950,8 +905,7 @@ static void test_proc_signal_broadcast_skips_free_zombie(void **state)
 static void test_waitpid_wnohang_no_zombie(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   current_proc               = &proc_table[0];
   current_proc->state        = PROC_STATE_RUNNING;
   syscall_frame_t frame      = {0};
@@ -961,28 +915,44 @@ static void test_waitpid_wnohang_no_zombie(void **state)
   assert_int_equal(proc_waitpid(child_pid, &status, WNOHANG), 0);
 }
 
-static void test_reparenting_on_exit(void **state)
+static void test_init_reaps_the_orphans(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("init", NULL, 0, argv, argv);
-  u64 parent_pid            = proc_create_mem("parent", NULL, 0, argv, argv);
-  current_proc              = proc_get(parent_pid);
-  syscall_frame_t frame     = {0};
-  i64             child_pid = proc_fork(&frame);
-  proc_t         *child     = proc_get(child_pid);
+  new_process("init");
+  proc_t *parent        = proc_get(new_process("parent"));
+  current_proc          = parent;
+  syscall_frame_t frame = {0};
+  proc_t         *child = proc_get(proc_fork(&frame));
+  child->state          = PROC_STATE_ZOMBIE;
+  parent->parent_pid    = 99;
+
+  proc_t *init       = &proc_table[0];
+  init->state        = PROC_STATE_BLOCKED;
+  init->wait_channel = init;
   if(setjmp(halt_jmp) == 0)
     proc_exit(0);
-  assert_int_equal(child->parent_pid, 1);
+  assert_int_equal(child->parent_pid, INIT_PID);
+  assert_ptr_equal(current_proc, init);
+  assert_int_equal(proc_waitpid(-1, NULL, 0), child->pid);
+}
+
+static void test_system_stops_without_init(void **state)
+{
+  (void)state;
+  new_process("init");
+  new_process("other");
+  current_proc = &proc_table[0];
+  if(setjmp(halt_jmp) == 0)
+    proc_exit(0);
+  assert_ptr_equal(current_proc, &proc_table[0]);
 }
 
 static void test_proc_signal_broadcast_signals_running(void **state)
 {
   (void)state;
-  char *argv[]          = {NULL};
-  u64   p0              = proc_create_mem("p0", NULL, 0, argv, argv);
-  u64   p1              = proc_create_mem("p1", NULL, 0, argv, argv);
-  u64   dead            = proc_create_mem("dead", NULL, 0, argv, argv);
+  u64   p0              = new_process("p0");
+  u64   p1              = new_process("p1");
+  u64   dead            = new_process("dead");
   proc_get(dead)->state = PROC_STATE_ZOMBIE;
   proc_signal_broadcast(SIGUSR1);
   assert_int_equal(g_signal_count, 2);
@@ -994,8 +964,7 @@ static void test_proc_signal_broadcast_signals_running(void **state)
 static void test_waitpid_fills_status(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   current_proc              = &proc_table[0];
   current_proc->state       = PROC_STATE_RUNNING;
   syscall_frame_t frame     = {0};
@@ -1014,8 +983,7 @@ static void test_waitpid_fills_status(void **state)
 static void test_waitpid_specific_not_zombie_wnohang_null_status(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   current_proc               = &proc_table[0];
   current_proc->state        = PROC_STATE_RUNNING;
   syscall_frame_t frame      = {0};
@@ -1028,8 +996,7 @@ static void test_waitpid_specific_not_zombie_wnohang_null_status(void **state)
 static void test_waitpid_zombie_null_status(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   current_proc          = &proc_table[0];
   current_proc->state   = PROC_STATE_RUNNING;
   syscall_frame_t frame = {0};
@@ -1041,8 +1008,7 @@ static void test_waitpid_zombie_null_status(void **state)
 static void test_leader_exits_first(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("init", NULL, 0, argv, argv);
+  new_process("init");
   current_proc           = &proc_table[0];
   syscall_frame_t frame  = {0};
   proc_t         *leader = proc_get(proc_fork(&frame));
@@ -1068,8 +1034,7 @@ static void test_leader_exits_first(void **state)
 static void test_thread_join(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   proc_t *leader = current_proc = &proc_table[0];
   leader->state                 = PROC_STATE_RUNNING;
   syscall_frame_t frame         = {0};
@@ -1104,8 +1069,7 @@ static void test_thread_join(void **state)
 static void test_proc_clone_delegates(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   current_proc              = &proc_table[0];
   current_proc->state       = PROC_STATE_RUNNING;
   syscall_frame_t frame     = {0};
@@ -1132,8 +1096,7 @@ static void free_child(void)
 static void test_waitpid_any_child_enters_blocking_loop(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   current_proc              = &proc_table[0];
   current_proc->state       = PROC_STATE_RUNNING;
   syscall_frame_t frame     = {0};
@@ -1156,8 +1119,7 @@ static void test_waitpid_any_child_enters_blocking_loop(void **state)
 static void test_waitpid_specific_blocking_loop(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   current_proc              = &proc_table[0];
   current_proc->state       = PROC_STATE_RUNNING;
   syscall_frame_t frame     = {0};
@@ -1174,27 +1136,11 @@ static void test_waitpid_specific_blocking_loop(void **state)
   assert_int_equal(ret, child_pid);
 }
 
-/* proc_alloc exhaustion: filling all slots returns 0 from proc_create_mem */
-static void test_proc_alloc_exhaustion_returns_zero(void **state)
-{
-  (void)state;
-  char *argv[] = {NULL};
-  /* Fill all slots */
-  for(int i = 0; i < PROC_MAX; i++)
-    proc_table[i].state = PROC_STATE_RUNNING; /* mark as non-free */
-  u64 pid = proc_create_mem("extra", NULL, 0, argv, argv);
-  assert_int_equal(pid, 0);
-  /* Restore */
-  for(int i = 0; i < PROC_MAX; i++)
-    proc_table[i].state = PROC_STATE_FREE;
-}
-
 /* proc_waitpid: the child is reaped by someone else while we sleep */
 static void test_waitpid_specific_child_disappears_after_schedule(void **state)
 {
   (void)state;
-  char *argv[] = {NULL};
-  proc_create_mem("parent", NULL, 0, argv, argv);
+  new_process("parent");
   current_proc          = &proc_table[0];
   current_proc->state   = PROC_STATE_RUNNING;
   syscall_frame_t frame = {0};
@@ -1202,31 +1148,6 @@ static void test_waitpid_specific_child_disappears_after_schedule(void **state)
   g_blocking_child      = proc_get(pid);
   g_context_switch_cb   = free_child;
   assert_int_equal(proc_waitpid(pid, NULL, 0), -ECHILD);
-}
-
-/* proc_exec_replace_image: replaces image on current proc */
-static void test_proc_exec_replace_image(void **state)
-{
-  (void)state;
-  char *argv[] = {(char *)"shell", NULL};
-  char *envp[] = {(char *)"PATH=/bin", NULL};
-  proc_create_mem("init", NULL, 0, argv, envp);
-  current_proc = &proc_table[0];
-  /* elf_load_fd stub always succeeds */
-  i64 ret = proc_exec_replace_image(current_proc, "newprog", 3, argv, envp);
-  assert_int_equal(ret, 0);
-  assert_string_equal(current_proc->name, "newprog");
-}
-
-/* proc_setup_image: with real argv and envp -> pushes strings onto stack */
-static void test_proc_setup_image_with_argv(void **state)
-{
-  (void)state;
-  char *argv[] = {(char *)"prog", (char *)"arg1", NULL};
-  char *envp[] = {(char *)"HOME=/", NULL};
-  u64   ret    = proc_create_mem("prog", NULL, 0, argv, envp);
-  assert_true(ret > 0); /* returns pid */
-  assert_int_equal(g_last_pmm_page_count, 2);
 }
 
 /* proc_clone: no current_proc -> -ESRCH */
@@ -1243,8 +1164,7 @@ static void test_proc_fork_no_current_esrch(void **state)
 static void test_proc_fork_clone_fail_enomem(void **state)
 {
   (void)state;
-  char *argv[] = {(char *)"init", NULL};
-  proc_create_mem("init", NULL, 0, argv, argv);
+  new_process("init");
   current_proc          = &proc_table[0];
   g_vmm_clone_fail      = true;
   syscall_frame_t frame = {0};
@@ -1266,84 +1186,98 @@ static void test_proc_waitpid_no_current(void **state)
 static void test_proc_waitpid_specific_no_child_echild(void **state)
 {
   (void)state;
-  char *argv[] = {(char *)"init", NULL};
-  proc_create_mem("init", NULL, 0, argv, argv);
+  new_process("init");
   current_proc = &proc_table[0];
   /* pid 99 doesn't exist */
   i64 ret = proc_waitpid(99, NULL, WNOHANG);
   assert_int_equal(ret, -ECHILD);
 }
 
-/* proc_create_mem: with real argv and envp to exercise push_string paths */
-static void test_proc_create_mem_with_argv_envp(void **state)
+static void test_exec_builds_the_stack(void **state)
 {
   (void)state;
-  char *argv[] = {(char *)"myapp", (char *)"--flag", NULL};
-  char *envp[] = {(char *)"VAR=val", (char *)"X=1", NULL};
-  u64   pid    = proc_create_mem("myapp", NULL, 0, argv, envp);
-  assert_true(pid > 0);
-  proc_t *p = proc_get(pid);
-  assert_non_null(p);
-  assert_string_equal(p->name, "myapp");
+  new_process("old");
+  proc_t *p                       = &proc_table[0];
+  current_proc                    = p;
+  p->sig_actions[SIGUSR1].sa_handler = 0x1234;
+  p->sig_actions[SIGUSR2].sa_handler = SIG_IGN;
+  char *argv[]                    = {"prog", "arg", NULL};
+  char *envp[]                    = {"HOME=/", NULL};
+  assert_int_equal(proc_exec("/bin/prog", 3, argv, envp), 0);
+
+  const u64 *sp = (const u64 *)p->user_rsp;
+  assert_int_equal(p->user_rsp % 16, 0);
+  assert_int_equal(sp[0], 2);
+  assert_string_equal((const char *)sp[1], "prog");
+  assert_string_equal((const char *)sp[2], "arg");
+  assert_int_equal(sp[3], 0);
+  assert_string_equal((const char *)sp[4], "HOME=/");
+  assert_int_equal(sp[5], 0);
+  assert_int_equal(sp[6], AT_PHDR);
+  assert_int_equal(sp[7], 0x400040);
+
+  assert_int_equal(g_cleared, 0x1000);
+  assert_int_equal(g_stack_pages, 1);
+  assert_int_equal(p->user_rip, 0x400010);
+  assert_int_equal(p->program_break, 0x403000);
+  assert_string_equal(p->name, "/bin/prog");
+  assert_int_equal(p->sig_actions[SIGUSR1].sa_handler, SIG_DFL);
+  assert_int_equal(p->sig_actions[SIGUSR2].sa_handler, SIG_IGN);
 }
 
-/* proc_create_inner: vmm_create_address_space fails -> returns 0 */
-static void test_proc_create_vmm_fail(void **state)
+static void test_exec_error_keeps_the_program(void **state)
 {
   (void)state;
-  g_vmm_create_fail = true;
-  char *argv[]      = {(char *)"init", NULL};
-  u64   pid         = proc_create_mem("init", NULL, 0, argv, argv);
-  assert_int_equal(pid, 0); /* failed */
-  g_vmm_create_fail = false;
-}
+  new_process("old");
+  current_proc = &proc_table[0];
+  char *none[] = {NULL};
 
-/* proc_create_inner: pmm_alloc_pages (kernel stack) fails -> returns 0 */
-static void test_proc_create_stack_fail(void **state)
-{
-  (void)state;
-  g_pmm_fail   = true;
-  char *argv[] = {(char *)"init", NULL};
-  u64   pid    = proc_create_mem("init", NULL, 0, argv, argv);
-  assert_int_equal(pid, 0);
-  g_pmm_fail = false;
-}
-
-/* proc_create_inner: elf_load fails -> returns 0 */
-static void test_proc_create_elf_fail_enoexec(void **state)
-{
-  (void)state;
-  /* proc_create_mem passes elf_fd=-1 so elf_load() (not elf_load_fd) is called
-   */
-  g_elf_load_ret = -1;
-  char *argv[]   = {(char *)"init", NULL};
-  u64   pid      = proc_create_mem("init", NULL, 0, argv, argv);
-  assert_int_equal(pid, 0);
+  g_elf_load_ret = -ENOEXEC;
+  assert_int_equal(proc_exec("/bin/text", 3, none, none), -ENOEXEC);
   g_elf_load_ret = 0;
+  g_free_memory  = PAGE_SIZE;
+  assert_int_equal(proc_exec("/bin/prog", 3, none, none), -ENOMEM);
+
+  assert_int_equal(g_cleared, 0);
+  assert_string_equal(current_proc->name, "old");
 }
 
-/* proc_setup_image: elf_info.phdr != 0 -> pushes AT_PHDR auxv */
-static void test_proc_setup_image_with_phdr(void **state)
+static void test_exec_wakes_the_vfork_parent(void **state)
 {
   (void)state;
-  g_elf_load_phdr = 0x401000;
-  char *argv[]    = {(char *)"prog", NULL};
-  u64   pid       = proc_create_mem("prog", NULL, 0, argv, argv);
-  assert_true(pid > 0);
-  g_elf_load_phdr = 0;
+  new_process("parent");
+  proc_t *parent            = &proc_table[0];
+  current_proc              = parent;
+  syscall_frame_t frame     = {0};
+  proc_t         *child     = proc_get(proc_fork(&frame));
+  parent->state             = PROC_STATE_BLOCKED;
+  parent->vfork_waiting_for = child->pid;
+  parent->wait_channel      = &parent->vfork_waiting_for;
+
+  current_proc             = child;
+  child->vfork_private_cr3 = 0x3000;
+  char *none[]             = {NULL};
+  assert_int_equal(proc_exec("/bin/prog", 3, none, none), 0);
+  assert_int_equal(child->cr3, 0x3000);
+  assert_int_equal(g_cleared, 0); /* still the memory of the parent */
+  assert_int_equal(parent->state, PROC_STATE_READY);
+  assert_int_equal(parent->vfork_waiting_for, 0);
 }
 
-/* proc_setup_image: user stack pmm_alloc_pages fails -> -ENOMEM */
-static void test_proc_setup_image_elf_enomem(void **state)
+static void test_start_first(void **state)
 {
   (void)state;
-  /* pmm_alloc_pages returns NULL -> proc_setup_image returns -ENOMEM
-   * -> proc_create_inner returns 0 */
-  g_pmm_fail   = true;
-  char *argv[] = {(char *)"prog", NULL};
-  u64   pid    = proc_create_mem("prog", NULL, 0, argv, argv);
-  assert_int_equal(pid, 0);
-  g_pmm_fail = false;
+  g_elf_load_ret = -ENOEXEC;
+  assert_int_equal(proc_start_first("/init/bad"), -ENOEXEC);
+
+  setup(NULL);
+  assert_int_equal(proc_start_first("/init/shell"), 0);
+  assert_string_equal(g_opened, "/init/shell");
+  assert_int_equal(current_proc->pid, 1);
+  assert_int_equal(current_proc->state, PROC_STATE_RUNNING);
+  const syscall_frame_t *frame = current_proc->kernel_stack_top;
+  assert_int_equal(frame[-1].rip, 0x400010);
+  assert_int_equal(frame[-1].rsp, current_proc->user_rsp);
 }
 
 int main(void)
@@ -1411,12 +1345,6 @@ int main(void)
           test_proc_exit_does_not_wake_unrelated_parent, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
-          test_proc_notify_exec_wakes_vfork_parent, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_notify_exec_null_is_noop, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
           test_fork_child_inherits_cwd, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
@@ -1450,9 +1378,8 @@ int main(void)
       cmocka_unit_test_setup_teardown(
           test_waitpid_wnohang_no_zombie, setup, teardown
       ),
-      cmocka_unit_test_setup_teardown(
-          test_reparenting_on_exit, setup, teardown
-      ),
+      cmocka_unit_test_setup_teardown(test_init_reaps_the_orphans, setup, teardown),
+      cmocka_unit_test_setup_teardown(test_system_stops_without_init, setup, teardown),
       cmocka_unit_test_setup_teardown(
           test_proc_signal_broadcast_signals_running, setup, teardown
       ),
@@ -1477,16 +1404,7 @@ int main(void)
           test_waitpid_specific_blocking_loop, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
-          test_proc_alloc_exhaustion_returns_zero, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
           test_waitpid_specific_child_disappears_after_schedule, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_exec_replace_image, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_setup_image_with_argv, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
           test_proc_fork_no_current_esrch, setup, teardown
@@ -1500,24 +1418,10 @@ int main(void)
       cmocka_unit_test_setup_teardown(
           test_proc_waitpid_specific_no_child_echild, setup, teardown
       ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_create_mem_with_argv_envp, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_create_vmm_fail, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_create_stack_fail, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_create_elf_fail_enoexec, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_setup_image_with_phdr, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
-          test_proc_setup_image_elf_enomem, setup, teardown
-      ),
+      cmocka_unit_test_setup_teardown(test_exec_builds_the_stack, setup, teardown),
+      cmocka_unit_test_setup_teardown(test_exec_error_keeps_the_program, setup, teardown),
+      cmocka_unit_test_setup_teardown(test_exec_wakes_the_vfork_parent, setup, teardown),
+      cmocka_unit_test_setup_teardown(test_start_first, setup, teardown),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

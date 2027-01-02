@@ -172,24 +172,18 @@ i64 vfs_stat(const char *p, vfs_stat_t *s)
     *s = g_vfs_stat_out;
   return g_vfs_stat_ret;
 }
-void        vfs_proc_close_cloexec_fds(void) {}
-static bool g_exec_replace_ok = false;
+static bool g_exec_ok = false;
 static char g_exec_arg[2][16];
-i64         proc_exec_replace_image(
-            proc_t *p, const char *n, i64 fd, char *const argv[], char *const envp[]
+i64         proc_exec(
+            const char *path, i64 fd, char *const argv[], char *const envp[]
         )
 {
-  (void)p;
-  (void)n;
+  (void)path;
   (void)fd;
   (void)envp;
   for(int i = 0; i < 2 && argv[i]; i++)
     strncpy(g_exec_arg[i], argv[i], sizeof(g_exec_arg[i]) - 1);
-  return g_exec_replace_ok ? 0 : -ENOSYS;
-}
-void proc_notify_exec(const proc_t *p)
-{
-  (void)p;
+  return g_exec_ok ? 0 : -ENOEXEC;
 }
 
 #include "../../src/kernel/sys/sys_proc.c"
@@ -203,7 +197,7 @@ static int setup(void **state)
   g_proc.fs_base    = 0;
   g_no_proc         = false;
   g_no_frame        = false;
-  g_exec_replace_ok = false;
+  g_exec_ok = false;
   g_user_ptr_ok     = true;
   g_bad_ptr         = NULL;
   memset(g_exec_arg, 0, sizeof(g_exec_arg));
@@ -456,22 +450,6 @@ static void execve_efault_on_bad_path(void **state)
   assert_int_equal((i64)sys_execve(0x1000, 0, 0, 0, 0, 0), -EFAULT);
 }
 
-static void execve_enoent_when_stat_fails(void **state)
-{
-  (void)state;
-  char path[]    = "/nope";
-  g_vfs_stat_ret = -ENOENT;
-  assert_int_equal((i64)sys_execve((u64)path, 0, 0, 0, 0, 0), -ENOENT);
-}
-
-static void execve_eacces_when_not_file(void **state)
-{
-  (void)state;
-  char path[]         = "/dir";
-  g_vfs_stat_out.type = VFS_DIRECTORY;
-  assert_int_equal((i64)sys_execve((u64)path, 0, 0, 0, 0, 0), -EACCES);
-}
-
 static void execve_enomem_when_alloc_fails(void **state)
 {
   (void)state;
@@ -507,7 +485,7 @@ static void execve_with_valid_argv(void **state)
 {
   (void)state;
   char *argv[]      = {"sh", "arg1", NULL};
-  g_exec_replace_ok = true;
+  g_exec_ok = true;
   assert_int_equal(sys_execve((u64) "/bin/sh", (u64)argv, 0, 0, 0, 0), 0);
   assert_string_equal(g_exec_arg[0], "sh");
   assert_string_equal(g_exec_arg[1], "arg1");
@@ -564,32 +542,20 @@ static void execve_envp_bad_individual_ptr(void **state)
   );
 }
 
-/* sys_execve: no current proc -> -EINVAL */
-static void execve_no_proc_einval(void **state)
+static void execve_error_returns_to_the_caller(void **state)
 {
   (void)state;
-  g_no_proc   = true;
-  char path[] = "/bin/prog";
-  u64  ret    = sys_execve((u64)path, 0, 0, 0, 0, 0);
-  assert_int_equal((i64)ret, -EINVAL);
+  g_frame.rip = 0x1234;
+  assert_int_equal(
+      (i64)sys_execve((u64) "/bin/text", 0, 0, 0, 0, 0), -ENOEXEC
+  );
+  assert_int_equal(g_frame.rip, 0x1234);
 }
 
-/* The old image is gone when the new one fails to load */
-static void execve_load_failure_exits_127(void **state)
+static void execve_starts_the_new_program(void **state)
 {
   (void)state;
-  if(setjmp(g_exit_jmp) == 0) {
-    sys_execve((u64) "/bin/prog", 0, 0, 0, 0, 0);
-    fail_msg("sys_execve returned");
-  }
-  assert_int_equal(g_exit_code, 127);
-}
-
-/* sys_execve: exec_replace_image succeeds -> cloexec + notify + frame update */
-static void execve_success_closes_cloexec_and_updates_frame(void **state)
-{
-  (void)state;
-  g_exec_replace_ok  = true;
+  g_exec_ok  = true;
   g_no_frame         = false; /* frame is available */
   g_proc.user_rip    = 0x400000;
   g_proc.user_rsp    = 0x7FFF0000;
@@ -599,7 +565,7 @@ static void execve_success_closes_cloexec_and_updates_frame(void **state)
   assert_int_equal(ret, 0);
   assert_int_equal(g_frame.rip, 0x400000);
   assert_int_equal(g_frame.rsp, 0x7FFF0000ULL);
-  g_exec_replace_ok = false;
+  g_exec_ok = false;
 }
 
 int main(void)
@@ -636,8 +602,6 @@ int main(void)
       cmocka_unit_test_setup(arch_prctl_unknown_returns_einval, setup),
       /* sys_execve */
       cmocka_unit_test_setup(execve_efault_on_bad_path, setup),
-      cmocka_unit_test_setup(execve_enoent_when_stat_fails, setup),
-      cmocka_unit_test_setup(execve_eacces_when_not_file, setup),
       cmocka_unit_test_setup(execve_enomem_when_alloc_fails, setup),
       cmocka_unit_test_setup(execve_enoent_when_open_fails, setup),
       cmocka_unit_test_setup(execve_efault_on_bad_argv, setup),
@@ -646,11 +610,10 @@ int main(void)
       cmocka_unit_test_setup(clone_extra_flags_einval, setup),
       cmocka_unit_test_setup(execve_envp_bad_ptr_efault, setup),
       cmocka_unit_test_setup(execve_bad_path_efault, setup),
-      cmocka_unit_test_setup(execve_no_proc_einval, setup),
-      cmocka_unit_test_setup(execve_load_failure_exits_127, setup),
+      cmocka_unit_test_setup(execve_error_returns_to_the_caller, setup),
       cmocka_unit_test_setup(execve_envp_bad_individual_ptr, setup),
       cmocka_unit_test_setup(
-          execve_success_closes_cloexec_and_updates_frame, setup
+          execve_starts_the_new_program, setup
       ),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);

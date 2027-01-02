@@ -13,6 +13,7 @@
 #include <alcor2/arch/idt.h>
 #include <alcor2/arch/pic.h>
 #include <alcor2/arch/pit.h>
+#include <alcor2/arch/rtc.h>
 #include <alcor2/drivers/ata.h>
 #include <alcor2/drivers/console.h>
 #include <alcor2/drivers/dev_nodes.h>
@@ -131,114 +132,26 @@ static void init_early(
     console_print("[fb_console] init failed; staying on boot logger.\n");
 }
 
-/** @brief Shell module pointer set by ::init_bin_overlay, consumed by
- * ::launch_init when starting PID 1. */
-static struct limine_file *g_shell_module = NULL;
-
-/** @brief Return @c true when @p path starts with @p prefix. */
-static bool path_has_prefix(const char *path, const char *prefix)
+/** @brief Put the programs that Limine loaded from /boot/bin on /init. */
+static void init_programs(void)
 {
-  while(*prefix) {
-    if(*path++ != *prefix++)
-      return false;
-  }
-  return true;
-}
+  static const char dir[] = "/boot/bin/";
+  static const char ext[] = ".elf";
+  const u64         fixed = sizeof(dir) - 1 + sizeof(ext) - 1;
 
-/** @brief Return @c true when @p path ends with @p suffix (case-sensitive). */
-static bool path_has_suffix(const char *path, const char *suffix)
-{
-  u64 lp = kstrlen(path);
-  u64 ls = kstrlen(suffix);
-  if(ls > lp)
-    return false;
-  return kstreq(path + (lp - ls), suffix);
-}
-
-/**
- * @brief Strip a trailing @c .elf extension in-place.
- *
- * @c "ls.elf" becomes @c "ls" so initfs lookups can use unsuffixed names.
- */
-static void strip_elf_suffix(char *name)
-{
-  u64 n = kstrlen(name);
-  if(n > 4 && kstreq(name + n - 4, ".elf"))
-    name[n - 4] = '\0';
-}
-
-/**
- * @brief Classify boot modules into initfs entries (the /init overlay) and
- * the shell module (PID 1). After this phase, /init is a mounted initfs
- * backed by Limine-loaded buffers (vega searches it before /bin and
- * /usr/bin), and @c g_shell_module is ready for launch_init.
- */
-static void init_bin_overlay(void)
-{
-  static const char bin_prefix[] = "/boot/bin/";
-  static const char shell_path[] = "/boot/shell.elf";
-  const u64         bin_prefix_n = sizeof(bin_prefix) - 1;
-
-  if(!module_request.response || module_request.response->module_count == 0) {
-    console_print("[INIT] No boot modules - /init overlay disabled.\n");
-    return;
-  }
-
-  u64 bin_count = 0;
-  for(u64 i = 0; i < module_request.response->module_count; i++) {
-    struct limine_file *mod = module_request.response->modules[i];
-    if(!mod->path || mod->path[0] != '/')
+  const struct limine_module_response *modules = module_request.response;
+  for(u64 i = 0; modules && i < modules->module_count; i++) {
+    const struct limine_file *file   = modules->modules[i];
+    u64                       length = kstrlen(file->path);
+    if(length <= fixed || length - fixed >= VFS_NAME_MAX)
       continue;
-
-    if(kstreq(mod->path, shell_path)) {
-      g_shell_module = mod;
-      continue;
-    }
-
-    if(path_has_prefix(mod->path, bin_prefix) &&
-       path_has_suffix(mod->path, ".elf")) {
-      char name[VFS_NAME_MAX];
-      kstrncpy(name, mod->path + bin_prefix_n, VFS_NAME_MAX);
-      strip_elf_suffix(name);
-      if(initfs_register(name, mod->address, mod->size) == 0) {
-        bin_count++;
-      } else {
-        console_printf("[INIT] /init overlay: failed to add %s\n", name);
-      }
-    }
+    char name[VFS_NAME_MAX];
+    kstrncpy(name, file->path + sizeof(dir) - 1, length - fixed + 1);
+    if(initfs_register(name, file->address, file->size) < 0)
+      console_printf("[INIT] Cannot add %s to /init\n", name);
   }
-
-  if(bin_count > 0) {
-    if(vfs_mount(NULL, "/init", "initfs") == 0)
-      console_printf(
-          "[INIT] /init overlay: %d files mounted.\n", (int)bin_count
-      );
-    else
-      console_print("[INIT] /init overlay: mount failed.\n");
-  }
-}
-
-/**
- * @brief Launch first user process from the shell module identified by
- * init_bin_overlay.
- */
-static void launch_init(void)
-{
-  if(!g_shell_module) {
-    console_print("[KERNEL] No shell module (/boot/shell.elf) - halting.\n");
-    return;
-  }
-
-  console_printf(
-      "[KERNEL] Loading: %s (%lu bytes)\n", g_shell_module->path,
-      (u64)g_shell_module->size
-  );
-
-  /* proc_start_first jumps to ring 3 and never comes back. */
-  proc_start_first(
-      g_shell_module->address, g_shell_module->size, "shell",
-      g_shell_module->path
-  );
+  if(vfs_mount(NULL, "/init", "initfs") < 0)
+    console_print("[INIT] Cannot mount /init\n");
 }
 
 /** @brief Represents a single phase of the kernel boot process. */
@@ -255,6 +168,7 @@ static void init_interrupts(void)
 {
   pic_init();
   pit_init(PIT_TICK_HZ);
+  rtc_init();
   pit_enable_sched();
   console_print("PIC/PIT initialized.\n");
 
@@ -286,11 +200,9 @@ static i64 ata0_bd_write(void *ctx, u64 lba, u32 count, const void *buf)
   return ata_write((u8)(u64)ctx, lba, count, buf);
 }
 
-static void init_storage(void)
+/** @brief Mount the disk on `/`, or the programs of the ISO without one. */
+static void mount_root(void)
 {
-  ata_init();
-
-  /* Mount root filesystem */
   static blockdev_t  ata0_dev = {.read = ata0_bd_read, .write = ata0_bd_write};
   const ata_drive_t *hda      = ata_get_drive(0);
   if(hda && hda->present) {
@@ -298,14 +210,21 @@ static void init_storage(void)
     ext2_init(block_cache_init(&ata0_dev));
     if(vfs_mount("/dev/hda", "/", "ext2") == 0) {
       console_print("[INIT] Mounted /dev/hda (ext2) on /\n");
-      vfs_mount(NULL, "/dev", "ramfs");
-      dev_nodes_init();
-    } else {
-      console_print("[INIT] Failed to mount ext2 - falling back to ramfs\n");
+      return;
     }
+    console_print("[INIT] /dev/hda is not ext2, / is read-only\n");
   } else {
-    console_print("[INIT] No disk found - using ramfs only\n");
+    console_print("[INIT] No disk, / is read-only\n");
   }
+  vfs_mount(NULL, "/", "initfs");
+}
+
+static void init_storage(void)
+{
+  ata_init();
+  mount_root();
+  vfs_mount(NULL, "/dev", "ramfs");
+  dev_nodes_init();
 }
 
 static const char *idt_hook_proc_name(void)
@@ -353,7 +272,7 @@ static const boot_phase_t boot_sequence[] = {
     {"VFS Orchestrator",     vfs_init            },
     {NULL,                   init_file_cache_hook},
     {"Storage & VFS",        init_storage        },
-    {"/init Overlay",        init_bin_overlay    },
+    {"Programs of /init",    init_programs       },
     {"PS/2 Mouse",           init_input          },
     {"Process Table",        proc_init           },
     {NULL,                   init_idt_proc_hooks },
@@ -386,12 +305,10 @@ void kmain(void)
       console_printf("[INIT] %s initialized.\n", p->name);
   }
 
-  /* The first process is the shell. */
-  launch_init();
-
-  /* Idle loop (fallback if no init) */
-  for(;;) {
-    cpu_enable_interrupts();
-    __asm__ volatile("hlt");
-  }
+  static const char first[] = "/init/init";
+  console_printf("[INIT] Starting %s\n", first);
+  console_printf(
+      "[INIT] Cannot start it: error %d\n", (int)proc_start_first(first)
+  );
+  cpu_halt();
 }

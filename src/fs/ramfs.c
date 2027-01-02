@@ -118,45 +118,49 @@ static ram_node_t *ram__resolve(const char *path)
   return node;
 }
 
-static fs_handle_t ram_open(void *fs_data, const char *path, u32 flags)
+/** @brief Add a node at @p path, whose parent has to exist. */
+static i64 ram__add(const char *path, u8 type, ram_node_t **node)
+{
+  if(ram__resolve(path))
+    return -EEXIST;
+  const char *name = kstrrchr(path, '/');
+  if(!name)
+    return -EINVAL;
+  name++;
+  if(kstrlen(name) >= VFS_NAME_MAX)
+    return -ENAMETOOLONG;
+
+  char parent_path[VFS_PATH_MAX];
+  kstrncpy(parent_path, path, (u64)(name - path) + 1); /* with the slash */
+  ram_node_t *parent = ram__resolve(parent_path);
+  if(!parent)
+    return -ENOENT;
+  if(parent->type != VFS_DIRECTORY)
+    return -ENOTDIR;
+
+  *node = ram__create_node(name, type);
+  if(!*node)
+    return -ENOMEM;
+  ram__add_child(parent, *node);
+  return 0;
+}
+
+static i64 ram_create(void *fs_data, const char *path)
 {
   (void)fs_data;
+  ram_node_t *node;
+  return ram__add(path, VFS_FILE, &node);
+}
+
+static fs_handle_t ram_open(void *fs_data, const char *path, u32 flags)
+{
+  if(flags & O_CREAT)
+    ram_create(fs_data, path);
   ram_node_t *node = ram__resolve(path);
-
-  if(!node) {
-    if(flags & O_CREAT) {
-      /* Need to find parent */
-      char        parent_path[VFS_PATH_MAX];
-      char        name[VFS_NAME_MAX];
-      const char *last_slash = kstrrchr(path, '/');
-      if(!last_slash)
-        return NULL;
-
-      if(last_slash == path) {
-        kstrncpy(parent_path, "/", 2);
-      } else {
-        u64 len = (u64)(last_slash - path);
-        kmemcpy(parent_path, path, len);
-        parent_path[len] = '\0';
-      }
-      kstrncpy(name, last_slash + 1, VFS_NAME_MAX);
-
-      ram_node_t *parent = ram__resolve(parent_path);
-      if(!parent || parent->type != VFS_DIRECTORY)
-        return NULL;
-
-      node = ram__create_node(name, VFS_FILE);
-      if(!node)
-        return NULL;
-      ram__add_child(parent, node);
-    } else {
-      return NULL;
-    }
-  }
-
+  if(!node)
+    return NULL;
   if((flags & O_TRUNC) && node->type == VFS_FILE)
     node->size = 0;
-
   node->open_count++;
   return node;
 }
@@ -252,35 +256,8 @@ static i64 ram_fstat(fs_handle_t fh, vfs_stat_t *st)
 static i64 ram_mkdir(void *fs_data, const char *path)
 {
   (void)fs_data;
-  if(ram__resolve(path))
-    return -EEXIST;
-
-  char        parent_path[VFS_PATH_MAX];
-  char        name[VFS_NAME_MAX];
-  const char *last_slash = kstrrchr(path, '/');
-  if(!last_slash)
-    return -EINVAL;
-
-  if(last_slash == path) {
-    kstrncpy(parent_path, "/", 2);
-  } else {
-    u64 len = (u64)(last_slash - path);
-    kmemcpy(parent_path, path, len);
-    parent_path[len] = '\0';
-  }
-  kstrncpy(name, last_slash + 1, VFS_NAME_MAX);
-
-  ram_node_t *parent = ram__resolve(parent_path);
-  if(!parent)
-    return -ENOENT;
-  if(parent->type != VFS_DIRECTORY)
-    return -ENOTDIR;
-
-  ram_node_t *node = ram__create_node(name, VFS_DIRECTORY);
-  if(!node)
-    return -ENOMEM;
-  ram__add_child(parent, node);
-  return 0;
+  ram_node_t *node;
+  return ram__add(path, VFS_DIRECTORY, &node);
 }
 
 static i64 ram_readdir(fs_handle_t fh, u64 index, char *name, vfs_stat_t *st)
@@ -337,7 +314,7 @@ static i64 ram_unlink(void *fs_data, const char *path)
   ram_node_t *node = ram__resolve(path);
   if(!node)
     return -ENOENT;
-  if(node->open_count && node->type == VFS_FILE && !node->cops) {
+  if(node->open_count && node->type == VFS_FILE) {
     ram__detach(node);
     node->removed = true;
     return 0;
@@ -385,7 +362,7 @@ static i64 ram_truncate(fs_handle_t fh, u64 length)
 {
   ram_node_t *node = (ram_node_t *)fh;
   if(node->type != VFS_FILE)
-    return -EISDIR;
+    return node->cops ? -EINVAL : -EISDIR;
 
   if(length == 0) {
     if(node->data)
@@ -407,6 +384,7 @@ static i64 ram_truncate(fs_handle_t fh, u64 length)
 static const fs_ops_t ram_ops = {
     .open     = ram_open,
     .close    = ram_close,
+    .create   = ram_create,
     .read     = ram_read,
     .write    = ram_write,
     .mkdir    = ram_mkdir,
@@ -454,33 +432,11 @@ i64 ramfs_chardev_register(
 {
   if(!root || !path || path[0] != '/' || !ops)
     return -EINVAL;
-  if(ram__resolve(path))
-    return -EEXIST;
-
-  char        parent_path[VFS_PATH_MAX];
-  char        name[VFS_NAME_MAX];
-  const char *last_slash = kstrrchr(path, '/');
-
-  if(last_slash == path) {
-    kstrncpy(parent_path, "/", 2);
-  } else {
-    u64 len = (u64)(last_slash - path);
-    kmemcpy(parent_path, path, len);
-    parent_path[len] = '\0';
-  }
-  kstrncpy(name, last_slash + 1, VFS_NAME_MAX);
-
-  ram_node_t *parent = ram__resolve(parent_path);
-  if(!parent)
-    return -ENOENT;
-  if(parent->type != VFS_DIRECTORY)
-    return -ENOTDIR;
-
-  ram_node_t *node = ram__create_node(name, VFS_FILE);
-  if(!node)
-    return -ENOMEM;
+  ram_node_t *node;
+  i64         ret = ram__add(path, VFS_CHARDEV, &node);
+  if(ret < 0)
+    return ret;
   node->cops = ops;
   node->cctx = ctx;
-  ram__add_child(parent, node);
   return 0;
 }

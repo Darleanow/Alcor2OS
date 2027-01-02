@@ -9,6 +9,8 @@
 #ifndef ALCOR2_SIGNAL_H
 #define ALCOR2_SIGNAL_H
 
+#include <alcor2/arch/cpu.h>
+#include <alcor2/arch/fpu.h>
 #include <alcor2/types.h>
 
 /** @name Signal numbers (Linux x86_64 compatible)
@@ -90,23 +92,13 @@ typedef struct
   u64 sa_mask;     /**< Additional signals to block during handler */
 } k_sigaction_t;
 
-/**
- * @brief User-space register context saved on the user stack during delivery.
- *
- * proc_check_signals pushes this below the red zone before redirecting
- * execution to the handler. rt_sigreturn reads it back to resume execution.
- */
+/** @brief What the program was doing, on its stack while the handler runs. */
 typedef struct
 {
-  u64 r15, r14, r13, r12, r11, r10, r9, r8;
-  u64 rbp, rdi, rsi, rdx, rcx, rbx, rax;
-  u64 rip;
-  u64 rflags;
-  u64 rsp;
-  u64 sig_mask; /**< Saved signal mask, restored by rt_sigreturn */
-  u32 signum;
-  u32 _pad;
-} sig_ucontext_t;
+  fpu_state_t     fpu;
+  syscall_frame_t regs;
+  u64             sig_mask;
+} sig_context_t;
 
 /**
  * @brief Check for deliverable signals and set up signal frame if needed.
@@ -117,7 +109,7 @@ typedef struct
  *
  * @param frame Pointer to the syscall_frame_t on the kernel stack.
  */
-void proc_check_signals(void *frame);
+void proc_check_signals(syscall_frame_t *frame);
 
 /**
  * @brief Asynchronously deliver a signal to a process.
