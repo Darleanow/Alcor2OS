@@ -14,6 +14,7 @@
 #include <curses.h>
 #include <shell/atlas.h>
 #include <shell/shell.h>
+#include <signal.h>
 #include <stddef.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -24,6 +25,14 @@
 #include <unistd.h>
 #include <vega/host.h>
 #include <vega/vega.h>
+
+static void on_interrupt(int signum)
+{
+  (void)signum;
+  /* It only sets a flag.
+   * NOLINTNEXTLINE(bugprone-signal-handler,cert-msc54-cpp,cert-sig30-c) */
+  vega_interrupt();
+}
 
 static const vega_host_ops_t shell_host = {
     .is_builtin  = sh_is_builtin,
@@ -49,6 +58,7 @@ int                   main(int argc, char *argv[])
   (void)argv;
 
   vega_init(&shell_host);
+  (void)signal(SIGINT, on_interrupt);
   setenv("PATH", "/bin:/usr/bin", 0);
 
   const char *font = getenv("ALCOR2_FONT");

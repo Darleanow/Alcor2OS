@@ -258,9 +258,8 @@ while cmd { body }
 
 Loops while `cmd` returns 0. There is no `break` or `continue`.
 
-There is no Ctrl-C handler in vega; an infinite loop wedges the QEMU
-console. Design test cases to terminate (e.g. `while ls /m { rm /m; ... }`
-removes the marker the condition tests for).
+Ctrl-C ends the running command and the loops around it. The status is then
+130. A host that handles `SIGINT` itself calls `vega_interrupt()` for that.
 
 ### Control flow: `for`
 
@@ -601,7 +600,6 @@ itself reading a pipe).
 - **Heredoc delimiter cap** `MAX_HEREDOC_DELIM = 64` chars.
 - **`fail-fast (cmd!)` does not propagate through pipelines** - only
   triggers in simple-command position.
-- **No Ctrl-C handler** - runaway loops wedge the console; reset QEMU.
 - **No history / line editing** beyond Backspace and Ctrl-L (clear).
 - **Stdio uses a kernel fallback path** when the shell hasn't explicitly
   opened fds 0/1/2; some interactions with redir-save/restore depend on

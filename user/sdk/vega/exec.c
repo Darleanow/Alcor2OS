@@ -11,6 +11,7 @@
  */
 
 #include <fcntl.h>
+#include <signal.h>
 #include <stdlib.h>
 #include <string.h>
 #include <sys/stat.h>
@@ -46,22 +47,38 @@ static int child_argv0_to_resolved_path(char **argv, const char *path)
   return 0;
 }
 
-/* Set up a here-string / heredoc: pipe, write @p text into it, close the
- * write end, dup2 the read end onto fd 0. Caps at the pipe buffer size
- * (~4KB on this kernel); larger payloads would need a temp-file path.
- * For here-strings (`<<<`) bash adds an implicit trailing newline; heredocs
- * already include the newline of their last body line. */
+/* Status of a finished child as $? shows it: 128 + N when signal N ended it. */
+static int child_status(int status)
+{
+  if(!WIFSIGNALED(status))
+    return WEXITSTATUS(status);
+  if(WTERMSIG(status) == SIGINT)
+    (void)write(STDOUT_FILENO, "\n", 1); /* leave the line of the ^C */
+  return 128 + WTERMSIG(status);
+}
+
+/* What a pipe holds without a reader. */
+#define PIPE_CAPACITY 65536
+
+/* Put a here-string or a heredoc on fd 0, through a pipe. A text that does not
+ * fit is written by a child while the command reads it. A newline is added to
+ * here-strings, like in bash. */
 static int apply_pipe_input(const char *text, int append_newline)
 {
   int pipefd[2];
   if(pipe(pipefd) < 0)
     return -1;
 
-  size_t len = strlen(text);
-  if(len > 0)
-    write(pipefd[1], text, len);
-  if(append_newline)
-    write(pipefd[1], "\n", 1);
+  size_t len   = strlen(text);
+  int    child = len + 1 > PIPE_CAPACITY ? fork() : -1;
+  if(child <= 0) {
+    if(len > 0)
+      write(pipefd[1], text, len);
+    if(append_newline)
+      write(pipefd[1], "\n", 1);
+  }
+  if(child == 0)
+    _exit(0);
   close(pipefd[1]);
 
   if(dup2(pipefd[0], 0) < 0) {
@@ -239,7 +256,7 @@ static int run_external(char **argv, const redir_t *redirs)
   int status = 0;
   if(waitpid(pid, &status, 0) < 0)
     return -1;
-  return (status >> 8) & 0xff;
+  return child_status(status);
 }
 
 /* Run an in-process callee (language builtin or host builtin) under @p redirs.
@@ -512,15 +529,29 @@ static int exec_pipeline(ast_t *n)
     int status = 0;
     waitpid(pids[i], &status, 0);
     if(i == N - 1)
-      last_status = (status >> 8) & 0xff;
+      last_status = child_status(status);
   }
   return last_status;
+}
+
+static volatile sig_atomic_t interrupted;
+
+void                         vega_interrupt(void)
+{
+  interrupted = 1;
+}
+
+void exec_clear_interrupt(void)
+{
+  interrupted = 0;
 }
 
 int vega_exec(ast_t *node)
 {
   if(!node)
     return 0;
+  if(interrupted)
+    return 128 + SIGINT;
 
   int status;
   switch(node->kind) {
@@ -557,13 +588,13 @@ int vega_exec(ast_t *node)
   }
   case AST_WHILE: {
     status = 0;
-    while(vega_exec(node->u.while_.cond) == 0)
+    while(vega_exec(node->u.while_.cond) == 0 && !interrupted)
       status = vega_exec(node->u.while_.body);
     break;
   }
   case AST_FOR: {
     status = 0;
-    for(int i = 0; i < node->u.for_.nwords; i++) {
+    for(int i = 0; i < node->u.for_.nwords && !interrupted; i++) {
       char *expanded = expand_word(node->u.for_.words[i]);
       if(!expanded) {
         status = 1;

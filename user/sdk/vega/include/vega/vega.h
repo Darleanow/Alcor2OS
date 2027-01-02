@@ -32,4 +32,8 @@ int vega_run(const char *line);
  */
 int vega_setvar(const char *name, const char *value);
 
+/** @brief Stop the script that runs, as soon as its current command ends. Can
+ * be called from a signal handler. */
+void vega_interrupt(void);
+
 #endif /* VEGA_H */

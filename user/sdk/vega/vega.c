@@ -22,6 +22,7 @@ int vega_run(const char *line)
   ast_t *ast = vega_parse(line);
   if(!ast)
     return 0;
+  exec_clear_interrupt();
   int status = vega_exec(ast);
   ast_free(ast);
   return status;
