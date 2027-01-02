@@ -34,11 +34,15 @@ void *pmm_alloc(void);
  */
 void *pmm_alloc_pages(usize count);
 
-/**
- * @brief Free a single page.
- * @param addr Physical address of the page.
- */
+/** @brief Give up a page. It is free once its last owner gives it up. */
 void pmm_free(void *addr);
+
+/** @brief Add an owner to a page, for instance a second address space. There
+ * can be 255: one per process, and the file cache. */
+void pmm_share(void *addr);
+
+/** @brief Whether a page has several owners. */
+bool pmm_is_shared(const void *addr);
 
 /**
  * @brief Free multiple contiguous pages.

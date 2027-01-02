@@ -11,6 +11,15 @@
 
 #define ALL_BITS_SET 0xFFFFFFFFFFFFFFFFULL
 
+void *kmemset(void *dst, int value, u64 n)
+{
+  return memset(dst, value, n);
+}
+void kzero(void *dst, u64 n)
+{
+  memset(dst, 0, n);
+}
+
 #include "../../src/mm/pmm.c"
 
 /* Helper to setup a basic environment */
@@ -53,16 +62,15 @@ static void test_pmm_init_success(void **state)
 
   pmm_init(&memmap, hhdm_offset);
 
-  assert_int_equal(
-      total_pages, 0x400000 / PAGE_SIZE
-  ); // highest addr is 0x400000
+  /* The reserved region does not count */
+  assert_int_equal(total_pages, 0x300000 / PAGE_SIZE);
 
   /* One bit per page, at the start of the first usable region */
-  assert_int_equal(bitmap_size, 128);
+  assert_int_equal(bitmap_size, 96);
   assert_non_null(bitmap);
   assert_true((u64)bitmap == (u64)fake_hhdm);
 
-  /* 512 usable pages, minus the one holding the bitmap */
+  /* 512 usable pages, minus the one holding the tables */
   assert_int_equal(free_pages, 511);
   assert_int_equal(pmm_get_free(), 511 * PAGE_SIZE);
 }
@@ -185,26 +193,46 @@ static void test_pmm_alloc_exhausts_then_fails(void **state)
   assert_null(pmm_alloc());
 }
 
-static void test_pmm_alloc_bitmap_full_no_free_bit(void **state)
+/* The search starts at the lowest free page, wherever it was freed */
+static void test_pmm_alloc_reuses_low_pages(void **state)
 {
   (void)state;
-  /* Init, then manually mark all pages as used so bitmap scan returns 0 */
+  struct limine_memmap_entry e1 = {
+      .base   = 0x100000,
+      .length = PAGE_SIZE * 400,
+      .type   = LIMINE_MEMMAP_USABLE
+  };
+  struct limine_memmap_entry   *entries[] = {&e1};
+  struct limine_memmap_response memmap = {.entry_count = 1, .entries = entries};
+  pmm_init(&memmap, (u64)fake_hhdm - 0x100000);
+
+  void *first = pmm_alloc();
+  for(int i = 0; i < 300; i++)
+    assert_non_null(pmm_alloc());
+  pmm_free(first);
+  assert_ptr_equal(pmm_alloc(), first);
+  assert_ptr_equal(pmm_alloc(), (u8 *)first + 301 * PAGE_SIZE);
+}
+
+static void test_pmm_shared_page_waits_for_its_last_owner(void **state)
+{
+  (void)state;
   struct limine_memmap_entry e1 =
       {.base = 0x100000, .length = PAGE_SIZE * 4, .type = LIMINE_MEMMAP_USABLE};
   struct limine_memmap_entry   *entries[] = {&e1};
   struct limine_memmap_response memmap = {.entry_count = 1, .entries = entries};
-  u64                           hhdm_offset = (u64)fake_hhdm - 0x100000;
-  pmm_init(&memmap, hhdm_offset);
+  pmm_init(&memmap, (u64)fake_hhdm - 0x100000);
 
-  /* Force all bitmap words to ALL_BITS_SET so the inner scan finds no free bit,
-     but free_pages > 0 - exercises the final `return 0` in pmm_alloc */
-  u64 words = bitmap_size / sizeof(u64);
-  for(u64 i = 0; i < words; i++)
-    bitmap[i] = ALL_BITS_SET;
-  /* free_pages still says > 0, so we skip the early-return */
-  assert_true(free_pages > 0);
-  void *result = pmm_alloc();
-  assert_null(result);
+  void *page   = pmm_alloc();
+  u64   before = free_pages;
+  assert_false(pmm_is_shared(page));
+  pmm_share(page);
+  assert_true(pmm_is_shared(page));
+  pmm_free(page);
+  assert_false(pmm_is_shared(page));
+  assert_int_equal(free_pages, before);
+  pmm_free(page);
+  assert_int_equal(free_pages, before + 1);
 }
 
 /* pmm_alloc_pages: not enough consecutive pages -> returns 0 */
@@ -249,9 +277,8 @@ int main(void)
       cmocka_unit_test_setup_teardown(
           test_pmm_alloc_exhausts_then_fails, setup_empty, teardown
       ),
-      cmocka_unit_test_setup_teardown(
-          test_pmm_alloc_bitmap_full_no_free_bit, setup_empty, teardown
-      ),
+      cmocka_unit_test_setup_teardown(test_pmm_alloc_reuses_low_pages, setup_empty, teardown),
+      cmocka_unit_test_setup_teardown(test_pmm_shared_page_waits_for_its_last_owner, setup_empty, teardown),
       cmocka_unit_test_setup_teardown(
           test_pmm_alloc_pages_not_enough_consecutive, setup_empty, teardown
       ),
