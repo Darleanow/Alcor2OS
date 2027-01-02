@@ -1,104 +1,84 @@
 /**
  * @file src/drivers/console/klog.c
- * @brief Debugcon-only kernel log. See @c include/alcor2/drivers/klog.h.
+ * @brief Formatted messages, and the log on the debug port.
  */
 
 #include <alcor2/arch/io.h>
 #include <alcor2/drivers/klog.h>
 #include <alcor2/types.h>
-#include <stdarg.h>
 
-/** @brief Sideband debug-console port - sinks bytes to the host backend
- * when one is attached, discards them otherwise. */
 #define DEBUGCON_PORT 0xE9
 
-/** @brief Emit a single byte to debugcon. */
-static inline void klog_putc(char c)
+void klog_putc(char c)
 {
   outb(DEBUGCON_PORT, (u8)c);
 }
 
-/** @brief Emit a NUL-terminated string to debugcon. */
-static void klog_puts(const char *s)
+static void put_string(void (*put)(char c), const char *s)
 {
-  if(!s)
-    s = "(null)";
-  while(*s)
-    klog_putc(*s++);
+  for(s = s ? s : "(null)"; *s; s++)
+    put(*s);
 }
 
-/** @brief Emit an unsigned integer in base @p base. */
-static void klog_putuint(u64 v, u32 base)
+static void put_number(void (*put)(char c), u64 value, u32 base)
 {
-  static const char digits[] = "0123456789abcdef";
-  char              buf[32];
-  u32               n = 0;
-
-  if(v == 0) {
-    klog_putc('0');
-    return;
-  }
-  while(v && n < sizeof(buf)) {
-    buf[n++] = digits[v % base];
-    v /= base;
-  }
-  while(n)
-    klog_putc(buf[--n]);
+  char digits[20]; /* of the largest u64 in base 10 */
+  int  count = 0;
+  do {
+    digits[count++] = "0123456789abcdef"[value % base];
+    value /= base;
+  } while(value > 0);
+  while(count > 0)
+    put(digits[--count]);
 }
 
-/** @brief Emit a signed integer in base 10. */
-static void klog_putint(i64 v)
+void kvprintf(void (*put)(char c), const char *fmt, va_list args)
 {
-  if(v < 0) {
-    klog_putc('-');
-    v = -v;
+  for(; *fmt; fmt++) {
+    if(*fmt != '%' || !fmt[1]) {
+      put(*fmt);
+      continue;
+    }
+    fmt++;
+    bool is_long = *fmt == 'l' && fmt[1];
+    if(is_long)
+      fmt++;
+    switch(*fmt) {
+    case 's':
+      put_string(put, va_arg(args, const char *));
+      break;
+    case 'c':
+      put((char)va_arg(args, int));
+      break;
+    case 'd': {
+      i64 value = is_long ? va_arg(args, i64) : va_arg(args, int);
+      if(value < 0)
+        put('-');
+      put_number(put, value < 0 ? -(u64)value : (u64)value, 10);
+      break;
+    }
+    case 'u':
+    case 'x':
+      put_number(
+          put, is_long ? va_arg(args, u64) : va_arg(args, u32),
+          *fmt == 'u' ? 10 : 16
+      );
+      break;
+    case '%':
+      put('%');
+      break;
+    default: /* shows the mistake */
+      put('%');
+      put(*fmt);
+      break;
+    }
   }
-  klog_putuint((u64)v, 10);
 }
 
 void klogf(const char *fmt, ...)
 {
-  va_list ap;
-  va_start(ap, fmt);
-  for(; *fmt; fmt++) {
-    if(*fmt != '%') {
-      klog_putc(*fmt);
-      continue;
-    }
-    fmt++;
-    /* Skip the 'l' length modifier - every integer arg is promoted to
-     * 64-bit through va_arg anyway. */
-    if(*fmt == 'l')
-      fmt++;
-    switch(*fmt) {
-    case 's':
-      klog_puts(va_arg(ap, const char *));
-      break;
-    case 'c':
-      klog_putc((char)va_arg(ap, int));
-      break;
-    case 'd':
-      klog_putint(va_arg(ap, i64));
-      break;
-    case 'u':
-      klog_putuint(va_arg(ap, u64), 10);
-      break;
-    case 'x':
-      klog_putuint(va_arg(ap, u64), 16);
-      break;
-    case '%':
-      klog_putc('%');
-      break;
-    case '\0':
-      /* dangling '%' at end of format - stop cleanly */
-      va_end(ap);
-      return;
-    default:
-      /* Unknown specifier - echo verbatim so callers see the typo. */
-      klog_putc('%');
-      klog_putc(*fmt);
-      break;
-    }
-  }
-  va_end(ap);
+  va_list args;
+  va_start(args, fmt);
+  kvprintf(klog_putc, fmt, args);
+  va_end(args);
 }

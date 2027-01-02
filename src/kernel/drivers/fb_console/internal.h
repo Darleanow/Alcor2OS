@@ -203,9 +203,6 @@ static inline void blend_glyph_row(
     dst[i] = BGRA_OPAQUE_ALPHA | blend_rgb(fg, bg, *src);
 }
 
-/** @brief Unknown depths count as 32 bpp. */
-u8 bytes_pp_from_bpp(u16 bpp);
-
 /** @brief Write a pixel. Nothing happens outside of the screen. */
 void fb_put_pixel(u32 x, u32 y, u32 color);
 

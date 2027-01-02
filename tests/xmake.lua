@@ -27,7 +27,6 @@ local sources = {
     test_idt         = {"arch/x86_64/idt.c"},
     test_kstdlib     = {"lib/kstdlib.c"},
     test_ktermios    = {"kernel/ktermios.c", "lib/kstdlib.c"},
-    test_pixel_bpp   = {"kernel/drivers/fb_console/pixel.c"},
     test_proc        = {"lib/kstdlib.c"},
     test_tty         = {"kernel/ktermios.c", "lib/kstdlib.c"},
     test_vega        = {"../user/core/vega/*.c", "../user/sdk/vega/*.c"},

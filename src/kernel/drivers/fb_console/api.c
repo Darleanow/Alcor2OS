@@ -10,6 +10,7 @@
 
 #include <alcor2/arch/pit.h>
 #include <alcor2/drivers/fb_console.h>
+#include <alcor2/drivers/pixel.h>
 #include <alcor2/types.h>
 #include <kernel/drivers/fb_console/internal.h>
 
@@ -29,7 +30,7 @@ bool fb_console_init(void *fb, u64 width, u64 height, u64 pitch, u16 bpp)
   fb_ctx.width          = width;
   fb_ctx.height         = height;
   fb_ctx.pitch          = pitch;
-  fb_ctx.bytes_pp       = bytes_pp_from_bpp(bpp);
+  fb_ctx.bytes_pp       = pixel_bytes(bpp);
   fb_ctx.cell_w         = FONT_W;
   fb_ctx.cell_h         = FONT_H;
   fb_ctx.default_fg     = CATPPUCCIN_MOCHA_TEXT;

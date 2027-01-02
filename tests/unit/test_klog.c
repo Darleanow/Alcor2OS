@@ -6,9 +6,13 @@
 
 #include "test_common.h"
 
+/* Wrong formats are tested too. */
+#pragma clang diagnostic ignored "-Wformat"
+
 #include <alcor2/types.h>
 
 #include <stdarg.h>
+#include <stdint.h>
 #include <string.h>
 
 #define DEBUGCON_PORT 0xE9
@@ -68,42 +72,42 @@ static void percent_s_null(void **state)
 static void percent_d_positive(void **state)
 {
   (void)state;
-  klogf("%d", (i64)42);
+  klogf("%d", 42);
   assert_string_equal(captured(), "42");
 }
 
 static void percent_d_negative(void **state)
 {
   (void)state;
-  klogf("%d", (i64)-7);
+  klogf("%d", -7);
   assert_string_equal(captured(), "-7");
 }
 
 static void percent_d_zero(void **state)
 {
   (void)state;
-  klogf("%d", (i64)0);
+  klogf("%d", 0);
   assert_string_equal(captured(), "0");
 }
 
 static void percent_u(void **state)
 {
   (void)state;
-  klogf("%u", (u64)255);
+  klogf("%u", 255u);
   assert_string_equal(captured(), "255");
 }
 
 static void percent_x(void **state)
 {
   (void)state;
-  klogf("%x", (u64)0xDEAD);
+  klogf("%x", 0xDEADu);
   assert_string_equal(captured(), "dead");
 }
 
 static void percent_x_zero(void **state)
 {
   (void)state;
-  klogf("%x", (u64)0);
+  klogf("%x", 0u);
   assert_string_equal(captured(), "0");
 }
 
@@ -121,11 +125,20 @@ static void percent_percent(void **state)
   assert_string_equal(captured(), "100%");
 }
 
-static void long_modifier_skipped(void **state)
+static void long_numbers(void **state)
 {
   (void)state;
-  klogf("%ld", (i64)99);
-  assert_string_equal(captured(), "99");
+  klogf("%ld %lu %lx", INT64_MIN, UINT64_MAX, UINT64_MAX);
+  assert_string_equal(
+      captured(), "-9223372036854775808 18446744073709551615 ffffffffffffffff"
+  );
+}
+
+static void short_numbers(void **state)
+{
+  (void)state;
+  klogf("%d %u %x", INT32_MIN, UINT32_MAX, UINT32_MAX);
+  assert_string_equal(captured(), "-2147483648 4294967295 ffffffff");
 }
 
 static void unknown_specifier_echoes_verbatim(void **state)
@@ -145,7 +158,7 @@ static void dangling_percent_stops_cleanly(void **state)
 static void mixed_format(void **state)
 {
   (void)state;
-  klogf("[%s] n=%d x=%x", "tag", (i64)10, (u64)0xFF);
+  klogf("[%s] n=%d x=%x", "tag", 10, 0xFFu);
   assert_string_equal(captured(), "[tag] n=10 x=ff");
 }
 
@@ -163,7 +176,8 @@ int main(void)
       cmocka_unit_test_setup(percent_x_zero, reset),
       cmocka_unit_test_setup(percent_c, reset),
       cmocka_unit_test_setup(percent_percent, reset),
-      cmocka_unit_test_setup(long_modifier_skipped, reset),
+      cmocka_unit_test_setup(long_numbers, reset),
+      cmocka_unit_test_setup(short_numbers, reset),
       cmocka_unit_test_setup(unknown_specifier_echoes_verbatim, reset),
       cmocka_unit_test_setup(dangling_percent_stops_cleanly, reset),
       cmocka_unit_test_setup(mixed_format, reset),
