@@ -18,13 +18,19 @@ JOBS=$(nproc)
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
-# download <file> <sha256> <url> [mirror]
+# download <file> <sha256> <url>...: keep the first copy with the right content
 download()
 {
   echo "$1"
-  curl -fsSL --retry 3 -o "$WORK/$1" "$3" ||
-    curl -fsSL --retry 3 -o "$WORK/$1" "${4:-$3}"
-  echo "$2  $WORK/$1" | sha256sum --check --quiet
+  file=$WORK/$1
+  sum=$2
+  shift 2
+  for url; do
+    curl -fsSL --retry 3 -o "$file" "$url" &&
+      echo "$sum  $file" | sha256sum --check --status && return
+    echo "bad download: $url" >&2
+  done
+  return 1
 }
 
 # extract <file> <directory>
