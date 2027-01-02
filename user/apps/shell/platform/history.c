@@ -7,29 +7,30 @@
  */
 
 #include <shell/shell.h>
+#include <stdlib.h>
 #include <string.h>
 
-#define HIST_MAX     128
-#define LINE_MAX_LEN MAX_CMD_LEN
+#define HIST_MAX 128
 
-static char history[HIST_MAX][LINE_MAX_LEN];
-static int  hist_count = 0;
+static char *history[HIST_MAX];
+static int   hist_count = 0;
 
 /* The oldest entry goes once the list is full. */
 void sh_hist_push(const char *line)
 {
   if(!line || !line[0])
     return;
-  /* Skip if identical to the most recent entry. */
   if(hist_count > 0 && strcmp(history[hist_count - 1], line) == 0)
     return;
+  char *copy = strdup(line);
+  if(!copy)
+    return;
   if(hist_count == HIST_MAX) {
-    (void)memmove(history[0], history[1], sizeof(history[0]) * (HIST_MAX - 1));
+    free(history[0]);
+    memmove(history, history + 1, sizeof(history[0]) * (HIST_MAX - 1));
     hist_count--;
   }
-  strncpy(history[hist_count], line, LINE_MAX_LEN - 1);
-  history[hist_count][LINE_MAX_LEN - 1] = '\0';
-  hist_count++;
+  history[hist_count++] = copy;
 }
 
 int sh_hist_count(void)
