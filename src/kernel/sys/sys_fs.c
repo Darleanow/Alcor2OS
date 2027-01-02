@@ -8,6 +8,7 @@
  */
 
 #include <alcor2/errno.h>
+#include <alcor2/fs/block_cache.h>
 #include <alcor2/fs/pipe.h>
 #include <alcor2/fs/vfs.h>
 #include <alcor2/kstdlib.h>
@@ -490,6 +491,24 @@ kern_err_t sys_rename(u64 oldpath, u64 newpath, u64 a3, u64 a4, u64 a5, u64 a6)
 
   i64 result = vfs_rename((const char *)oldpath, (const char *)newpath);
   return (result < 0) ? result : 0;
+}
+
+/** @brief Write the delayed disk blocks now. */
+kern_err_t sys_sync(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+{
+  (void)a1;
+  (void)a2;
+  (void)a3;
+  (void)a4;
+  (void)a5;
+  (void)a6;
+  return block_cache_flush();
+}
+
+/* The blocks are not tracked by file: this is sync() with a check. */
+kern_err_t sys_fsync(u64 fd, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
+{
+  return vfs_fd_is_valid((i64)fd) ? sys_sync(0, a2, a3, a4, a5, a6) : -EBADF;
 }
 
 /** @brief Truncate the file open as @p fd to exactly @p length bytes. */

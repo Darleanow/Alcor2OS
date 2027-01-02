@@ -63,6 +63,8 @@ SYSCALL_DECL(sys_rmdir);
 SYSCALL_DECL(sys_creat);
 SYSCALL_DECL(sys_unlink);
 SYSCALL_DECL(sys_rename);
+SYSCALL_DECL(sys_sync);
+SYSCALL_DECL(sys_fsync);
 SYSCALL_DECL(sys_ftruncate);
 SYSCALL_DECL(sys_pread64);
 SYSCALL_DECL(sys_pwrite64);

@@ -52,6 +52,8 @@
 #define SYS_KILL              62
 #define SYS_UNAME             63
 #define SYS_FCNTL             72
+#define SYS_FSYNC             74
+#define SYS_FDATASYNC         75
 #define SYS_FTRUNCATE         77
 #define SYS_GETDENTS          78
 #define SYS_GETCWD            79
@@ -72,6 +74,7 @@
 #define SYS_GETPPID           110
 #define SYS_SIGALTSTACK       131
 #define SYS_ARCH_PRCTL        158
+#define SYS_SYNC              162
 #define SYS_MOUNT             165
 #define SYS_UMOUNT2           166
 #define SYS_GETTID            186
