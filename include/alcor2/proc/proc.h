@@ -189,10 +189,7 @@ void proc_tick(void);
  */
 void proc_check_resched(void);
 
-/**
- * @brief Exit the current process with the given exit code.
- * @param code Exit code.
- */
+/** @brief Exit the current process with the given exit code. */
 void proc_exit(i64 code) __attribute__((noreturn));
 void proc_exit_group(i64 code) __attribute__((noreturn));
 
@@ -220,7 +217,6 @@ i64 proc_waitpid(i64 pid, i32 *status, i32 options);
 
 /**
  * @brief Fork the current process.
- * @param syscall_frame Saved syscall frame.
  * @return Child PID in parent, 0 in child, negative on error.
  */
 i64 proc_fork(const void *syscall_frame);
@@ -265,10 +261,7 @@ i64 proc_exec_replace_image(
 /** After XCR0 setup: snapshot a clean FPU/SSE state (see cpu_enable_sse). */
 void proc_capture_default_fpu(bool avx);
 
-/**
- * @brief Switch to a process (called by scheduler or exec).
- * @param next Process to switch to.
- */
+/** @brief Switch to a process (called by scheduler or exec). */
 void proc_switch(proc_t *next);
 
 /**
@@ -292,17 +285,11 @@ void proc_irq_return(void);
 
 /**
  * @brief Get process by PID.
- * @param pid Process ID.
  * @return Pointer to process or NULL.
  */
 proc_t *proc_get(u64 pid);
 
-/**
- * @brief Start the first user process (from kernel main).
- * @param elf_data Pointer to ELF data.
- * @param elf_size Size of ELF data.
- * @param name Process name.
- */
+/** @brief Start the first user process (from kernel main). */
 void proc_start_first(
     const void *elf_data, u64 elf_size, const char *name, const char *exe_path
 );

@@ -52,12 +52,7 @@ static struct
 static gdt_ptr_t gdtr;
 static tss_t     tss;
 
-/**
- * @brief Set a standard GDT entry.
- * @param entry Entry to configure.
- * @param access Access byte.
- * @param flags Flags nibble.
- */
+/** @brief Set a standard GDT entry. */
 void gdt_set_entry(gdt_entry_t *entry, u8 access, u8 flags)
 {
   entry->limit_low   = 0xFFFF;
@@ -68,11 +63,7 @@ void gdt_set_entry(gdt_entry_t *entry, u8 access, u8 flags)
   entry->base_high   = 0;
 }
 
-/**
- * @brief Set TSS descriptor.
- * @param entry TSS entry to configure.
- * @param base TSS base address.
- */
+/** @brief Set TSS descriptor. */
 void gdt_set_tss(gdt_tss_entry_t *entry, u64 base)
 {
   entry->limit_low   = sizeof(tss_t) - 1;

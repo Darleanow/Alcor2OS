@@ -65,58 +65,30 @@ typedef struct pci_device
 
 /**
  * @brief Read 8-bit value from PCI configuration space.
- * @param bus    Bus number.
- * @param slot   Device slot.
- * @param func   Function number.
- * @param offset Register offset.
  * @return 8-bit config value.
  */
 u8 pci_read8(u8 bus, u8 slot, u8 func, u8 offset);
 
 /**
  * @brief Read 16-bit value from PCI configuration space.
- * @param bus    Bus number.
- * @param slot   Device slot.
- * @param func   Function number.
- * @param offset Register offset.
  * @return 16-bit config value.
  */
 u16 pci_read16(u8 bus, u8 slot, u8 func, u8 offset);
 
 /**
  * @brief Read 32-bit value from PCI configuration space.
- * @param bus    Bus number.
- * @param slot   Device slot.
- * @param func   Function number.
- * @param offset Register offset.
  * @return 32-bit config value.
  */
 u32 pci_read32(u8 bus, u8 slot, u8 func, u8 offset);
 
-/**
- * @brief Write 16-bit value to PCI configuration space.
- * @param bus    Bus number.
- * @param slot   Device slot.
- * @param func   Function number.
- * @param offset Register offset.
- * @param val    Value to write.
- */
+/** @brief Write 16-bit value to PCI configuration space. */
 void pci_write16(u8 bus, u8 slot, u8 func, u8 offset, u16 val);
 
-/**
- * @brief Write 32-bit value to PCI configuration space.
- * @param bus    Bus number.
- * @param slot   Device slot.
- * @param func   Function number.
- * @param offset Register offset.
- * @param val    Value to write.
- */
+/** @brief Write 32-bit value to PCI configuration space. */
 void pci_write32(u8 bus, u8 slot, u8 func, u8 offset, u32 val);
 
 /**
  * @brief Find PCI device by class and subclass.
- * @param class_code PCI class code.
- * @param subclass   PCI subclass code.
  * @param dev        Output device descriptor (filled if found).
  * @return true if found.
  */
@@ -125,7 +97,6 @@ bool pci_find_device(u8 class_code, u8 subclass, pci_device_t *dev);
 /**
  * @brief Iterate all PCI devices and invoke @p cb until it returns true.
  * @param cb  Callback; return @c true to stop and report the device via @p out.
- * @param ctx Opaque callback context.
  * @param out Optional output of the matched device.
  * @return @c true if a callback returned true (stopping iteration).
  */
@@ -133,10 +104,7 @@ bool pci_for_each(
     bool (*cb)(const pci_device_t *, void *), void *ctx, pci_device_t *out
 );
 
-/**
- * @brief Enable bus mastering for a PCI device.
- * @param dev Device to configure.
- */
+/** @brief Enable bus mastering for a PCI device. */
 void pci_enable_bus_master(const pci_device_t *dev);
 
 #endif

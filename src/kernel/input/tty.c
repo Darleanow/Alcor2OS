@@ -74,10 +74,7 @@ static void finish_line(proc_t *p)
   p->kbd_edit_len  = 0;
 }
 
-/**
- * @brief Edit the line with the bytes received so far.
- * @return @c true once a line, or the end of the input, can be read.
- */
+/** @brief Edit the line with the bytes received so far. */
 static bool edit_line(proc_t *p)
 {
   const u8 *cc = p->termios.c_cc;

@@ -7,14 +7,7 @@
 
 #include <wchar.h>
 
-/**
- * @brief Convert a raw @c wget_wch result into an event.
- *
- * @param kind  @c wget_wch return code (@c OK or @c KEY_CODE_YES).
- * @param ch    Decoded codepoint (printable / control) or @c KEY_* code.
- * @param out   Out: filled event.
- * @return      1 on event filled, 0 if nothing actionable.
- */
+/** @brief Convert a raw @c wget_wch result into an event. */
 static int decode(int kind, wint_t ch, spz_event_t *out)
 {
   out->kind     = SPZ_EV_KEY;

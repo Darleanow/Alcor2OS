@@ -18,11 +18,6 @@
 /**
  * @brief Add a candidate to @p out if it matches @p prefix and isn't a
  * duplicate.
- *
- * @param out    Result accumulator.
- * @param name   Candidate name.
- * @param prefix Prefix to match against.
- * @param plen   Length of @p prefix.
  */
 static void try_add(
     comp_result_t *out, const char *name, const char *prefix, size_t plen
@@ -45,11 +40,6 @@ static void try_add(
  * @brief Scan a directory for command-name entries matching @p prefix.
  *
  * Used for command completion - entries are bare filenames (no path prefix).
- *
- * @param out    Result accumulator.
- * @param dir    Directory path to scan.
- * @param prefix Filename prefix to match.
- * @param plen   Length of @p prefix.
  */
 static void scan_cmd_dir(
     comp_result_t *out, const char *dir, const char *prefix, size_t plen
@@ -73,14 +63,6 @@ static void scan_cmd_dir(
  * Each matching entry is stored as @c entry_prefix + filename (with trailing
  * @c / for directories) so the common-prefix math in the caller includes the
  * directory portion.
- *
- * @param out           Result accumulator.
- * @param dir           Absolute or relative directory to scan.
- * @param entry_prefix  String prepended to each entry name (e.g. @c "bin/").
- * @param name_prefix   Filename prefix to match inside @p dir.
- * @param nplen         Length of @p name_prefix.
- * @param full_prefix   The original user-typed prefix (for try_add matching).
- * @param fplen         Length of @p full_prefix.
  */
 static void scan_path_dir(
     comp_result_t *out, const char *dir, const char *entry_prefix,
@@ -114,11 +96,7 @@ static void scan_path_dir(
   closedir(d);
 }
 
-/**
- * @brief Compute the longest common prefix across all entries in @p out.
- *
- * @param out  Result set; out->common is filled on return.
- */
+/** @brief Compute the longest common prefix across all entries in @p out. */
 static void compute_common(comp_result_t *out)
 {
   out->common[0] = '\0';

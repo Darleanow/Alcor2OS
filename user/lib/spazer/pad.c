@@ -48,13 +48,7 @@ static int max_off_col(const spz_pad_t *p)
   return m < 0 ? 0 : m;
 }
 
-/**
- * @brief Slide the viewport so the cursor is visible, then clamp to bounds.
- *
- * @param p  Pad.
- * @return @c true if the viewport offset changed and the body must be
- *         re-projected, @c false if the cursor moved within the visible slice.
- */
+/** @brief Slide the viewport so the cursor is visible, then clamp to bounds. */
 static bool follow_cursor(spz_pad_t *p)
 {
   const int view_h  = p->inner.rows;

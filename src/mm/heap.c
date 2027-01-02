@@ -59,10 +59,7 @@ static void remove_free(heap_block_t *block)
   block->free = 0;
 }
 
-/**
- * @brief Add @p pages pages to the heap, as one free block.
- * @return 0 on success, negative on failure.
- */
+/** @brief Add @p pages pages to the heap, as one free block. */
 static int heap_expand(u64 pages)
 {
   u64 size = pages * PAGE_SIZE;
@@ -97,11 +94,7 @@ static heap_block_t *find_free_block(u64 size)
   return b;
 }
 
-/**
- * @brief Split block if remaining space is sufficient.
- * @param block Block to split.
- * @param size Size for first part.
- */
+/** @brief Split block if remaining space is sufficient. */
 static void split_block(heap_block_t *block, u64 size)
 {
   u64 remaining = block->size - size;

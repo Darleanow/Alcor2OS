@@ -1,8 +1,6 @@
 /**
  * @file src/kernel/drivers/fb_console/pixel.c
- * @brief Raw framebuffer pixel primitives for the fb_console module.
- *
- * Every higher layer (cell, flush, mouse cursor) goes through these.
+ * @brief Pixels of the framebuffer, at any depth.
  */
 
 #include <alcor2/types.h>

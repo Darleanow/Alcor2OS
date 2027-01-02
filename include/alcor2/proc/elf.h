@@ -166,9 +166,6 @@ typedef struct
 
 /**
  * @brief Load an ELF64 executable into user memory.
- * @param data Pointer to ELF file data.
- * @param size Size of ELF file.
- * @param info Output: loaded ELF information.
  * @return 0 on success, negative on error.
  */
 int elf_load(const void *data, u64 size, elf_info_t *info);
@@ -179,9 +176,7 @@ int elf_load(const void *data, u64 size, elf_info_t *info);
  * Reads and validates the ELF header and program headers, then retains the
  * executable file and its PT_LOAD metadata for demand paging.
  *
- * @param fd        Open file descriptor.
  * @param info      Output: entry point and loaded memory range.
- * @param image_out Receives the retained lazy-image metadata.
  * @return 0 on success, -1 on error.
  */
 int elf_load_fd(i64 fd, elf_info_t *info, elf_image_t **image_out);
@@ -192,7 +187,6 @@ void elf_image_release(elf_image_t *image);
 
 /**
  * @brief Validate an ELF64 header.
- * @param ehdr Pointer to ELF header.
  * @return true if valid ELF64 executable.
  */
 bool elf_validate(const Elf64_Ehdr *ehdr);

@@ -44,10 +44,6 @@ static u32 bitmap_find_clear(const u8 *bitmap, u32 size)
  * Read-modify-write on the group's block bitmap. The per-group descriptor's
  * @c bg_free_blocks_count short-circuits the bitmap read when the group is
  * known full; on success it's decremented along with the superblock counter.
- *
- * @param vol    Target volume.
- * @param group  Group index to try.
- * @return Block number on success, 0 on miss / I/O failure.
  */
 static u32 alloc_block_in_group(ext2_volume_t *vol, u32 group)
 {
@@ -142,11 +138,6 @@ i64 free_block(ext2_volume_t *vol, u32 block)
  * Mirror of @ref alloc_block_in_group on the inode bitmap. When @p is_dir is
  * set, the group's @c bg_used_dirs_count is also bumped - the allocator uses
  * that hint to spread directories across groups.
- *
- * @param vol     Target volume.
- * @param group   Group index to try.
- * @param is_dir  When true, bumps the per-group dir count.
- * @return Inode number on success, 0 on miss / I/O failure.
  */
 static u32 alloc_inode_in_group(ext2_volume_t *vol, u32 group, bool is_dir)
 {

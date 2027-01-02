@@ -1,26 +1,14 @@
 /**
  * @file src/kernel/drivers/fb_console/mouse.c
- * @brief Software mouse cursor overlay for the framebuffer console.
- *
- * 12x19 white arrow with a one-pixel black halo so the pointer stays
- * legible on any background. It is above the cells: where it was, they are
- * drawn again.
+ * @brief Arrow of the mouse: white, with a black border to be visible on any
+ * background. Where it was, the cells are drawn again.
  */
 
 #include <alcor2/drivers/mouse.h>
 #include <alcor2/types.h>
 #include <kernel/drivers/fb_console/internal.h>
 
-/**
- * @brief Opaque arrow cursor bitmap, @ref MOUSE_CURSOR_W wide x
- * @ref MOUSE_CURSOR_H tall.
- *
- * Each @c u16 is one row of the cursor; bit @c (BIT_MSB_16 @c >> @c col) is
- * set when that pixel is part of the white body. The halo pass in
- * @ref arrow_draw walks one cell past every edge so an unset cell with
- * a set neighbour gets painted black first, then the body pass overpaints the
- * set cells white.
- */
+/** @brief One row per entry, the most significant bit on the left. */
 static const u16 cursor_bitmap[19] = {
     0x8000, /* 1............... */
     0xC000, /* 11.............. */
@@ -43,20 +31,12 @@ static const u16 cursor_bitmap[19] = {
     0x0100, /* .......1........ */
 };
 
-/** @brief Width of the @ref cursor_bitmap in pixels. */
-#define MOUSE_CURSOR_W 12
+#define MOUSE_CURSOR_W    12
+#define MOUSE_CURSOR_H    19
 
-/** @brief Height of the @ref cursor_bitmap in pixels. */
-#define MOUSE_CURSOR_H 19
-
-/** @brief Fill (white) colour for the cursor body. */
 #define MOUSE_CURSOR_FILL 0xFFFFFFu
-
-/** @brief Halo (black) colour painted around the body for contrast. */
 #define MOUSE_CURSOR_HALO 0x000000u
-
-/** @brief Leftmost pixel of a @ref cursor_bitmap row. */
-#define BIT_MSB_16 0x8000u
+#define BIT_MSB_16        0x8000u
 
 /** @brief Where the arrow is on the screen. */
 static struct
@@ -66,16 +46,8 @@ static struct
   i32  y;
 } arrow;
 
-/**
- * @brief Test whether the (row, col) of the arrow bitmap is set.
- *
- * Out-of-range coordinates return false so the halo loop can probe one cell
- * past every edge without bounds-checking the bitmap itself.
- *
- * @param row  Row index (may be negative for halo probing).
- * @param col  Column index (may be negative for halo probing).
- * @return @c true when the bitmap bit is set, @c false otherwise.
- */
+/** @brief Whether the arrow has this pixel. It has none outside of its rows
+ * and columns. */
 static inline bool cursor_bit(int row, int col)
 {
   if(row < 0 || row >= MOUSE_CURSOR_H || col < 0 || col >= MOUSE_CURSOR_W)

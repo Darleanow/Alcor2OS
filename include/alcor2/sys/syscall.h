@@ -103,7 +103,6 @@ void syscall_init(void);
 
 /**
  * @brief Syscall dispatcher (called from ASM entry).
- * @param frame Saved syscall frame.
  * @return Syscall return value.
  */
 u64 syscall_dispatch(syscall_frame_t *frame);

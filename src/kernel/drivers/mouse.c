@@ -115,10 +115,6 @@ static i64 mouse_dev_ioctl(void *ctx, u64 request, u64 arg)
  *
  * POLL_IN is set when the event ring has at least one pending event. Writes
  * always fail with @c -EROFS, so POLL_OUT is reported as unavailable.
- *
- * @param ctx     Unused.
- * @param events  Requested events.
- * @return Subset of @p events that are actionable now.
  */
 static u32 mouse_dev_poll(void *ctx, u32 events)
 {

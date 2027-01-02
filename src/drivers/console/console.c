@@ -28,11 +28,7 @@
  * the writes. */
 #define DEBUGCON_PORT 0xE9
 
-/**
- * @brief Mirror a byte to the debug-console port.
- *
- * @param c  Byte to emit; written verbatim to the @c outb port.
- */
+/** @brief Mirror a byte to the debug-console port. */
 static inline void debugcon_putc(char c)
 {
   outb(DEBUGCON_PORT, (u8)c);

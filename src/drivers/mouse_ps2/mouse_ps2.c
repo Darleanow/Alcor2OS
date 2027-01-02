@@ -110,11 +110,7 @@ static u8 ps2_read_data(void)
   return inb(PS2_DATA);
 }
 
-/**
- * @brief Send a command to the mouse via the AUX port.
- * @param cmd Mouse command byte.
- * @return The mouse's response (0xFA = ACK).
- */
+/** @brief Send a command to the mouse via the AUX port. */
 static u8 mouse_cmd(u8 cmd)
 {
   ps2_cmd(PS2_CMD_WRITE_AUX);

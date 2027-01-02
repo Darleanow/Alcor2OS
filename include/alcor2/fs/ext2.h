@@ -272,30 +272,20 @@ typedef struct
  */
 ext2_volume_t *ext2_mount(const blockdev_t *dev, u32 partition_lba);
 
-/**
- * @brief Unmount an ext2 volume.
- * @param vol Volume to unmount.
- */
+/** @brief Unmount an ext2 volume. */
 void ext2_unmount(ext2_volume_t *vol);
 
 /**
  * @brief Open a file or directory.
- * @param vol Volume to search.
- * @param path Path relative to root.
  * @return File handle, or NULL on error.
  */
 ext2_file_t *ext2_open(ext2_volume_t *vol, const char *path);
 
-/**
- * @brief Close a file handle.
- * @param file File handle to close.
- */
+/** @brief Close a file handle. */
 void ext2_close(ext2_file_t *file);
 
 /**
  * @brief Read from file.
- * @param file File handle.
- * @param buf Destination buffer.
  * @param count Bytes to read.
  * @return Bytes read, or negative on error.
  */
@@ -303,8 +293,6 @@ i64 ext2_read(ext2_file_t *file, void *buf, u64 count, u64 offset);
 
 /**
  * @brief Write data to a file.
- * @param file File handle.
- * @param buf Source buffer.
  * @param count Number of bytes to write.
  * @return Bytes written, or negative on error.
  */
@@ -312,18 +300,13 @@ i64 ext2_write(ext2_file_t *file, const void *buf, u64 count, u64 offset);
 
 /**
  * @brief Read a directory entry, without its size.
- * @param dir Directory handle.
  * @param index Entry to read. Fast for the one after the previous call.
- * @param entry Output entry.
  * @return 1 if entry read, 0 if end, negative on error.
  */
 i64 ext2_readdir(ext2_file_t *dir, u64 index, ext2_entry_t *entry);
 
 /**
  * @brief Get file/directory info.
- * @param vol Volume to search.
- * @param path Path to file/directory.
- * @param entry Output entry.
  * @return 0 on success, negative on error.
  */
 i64 ext2_stat(const ext2_volume_t *vol, const char *path, ext2_entry_t *entry);
@@ -339,30 +322,24 @@ i64 ext2_readlink(
 
 /**
  * @brief Create a file, or open it if it exists.
- * @param vol Volume to create file on.
- * @param path Path to the new file.
  * @return File handle, or NULL on error.
  */
 ext2_file_t *ext2_create(ext2_volume_t *vol, const char *path);
 
 /**
  * @brief Create a new directory.
- * @param vol Volume to create directory on.
- * @param path Path to the new directory.
  * @return 0 on success, negative on error.
  */
 i64 ext2_mkdir(ext2_volume_t *vol, const char *path);
 
 /**
  * @brief Cut or extend a file to @p length bytes.
- * @param file File handle.
  * @return 0 on success, negative on error.
  */
 i64 ext2_truncate(ext2_file_t *file, u64 length);
 
 /**
  * @brief Delete a file from the filesystem.
- * @param vol Volume containing the file.
  * @param path Path to the file to delete.
  * @return 0 on success, negative on error.
  */
@@ -370,7 +347,6 @@ i64 ext2_unlink(ext2_volume_t *vol, const char *path);
 
 /**
  * @brief Remove an empty directory.
- * @param vol Volume containing the directory.
  * @param path Path to the directory to remove.
  * @return 0 on success, negative on error.
  */

@@ -22,11 +22,7 @@
 /** @brief Open-file pool. */
 ext2_file_t g_files[EXT2_MAX_FILES];
 
-/**
- * @brief Claim the first free slot in @ref g_files.
- *
- * @return Slot pointer, or NULL when the pool is exhausted.
- */
+/** @brief Claim the first free slot in @ref g_files. */
 static ext2_file_t *claim_free_file_slot(void)
 {
   for(int i = 0; i < EXT2_MAX_FILES; i++) {
@@ -36,14 +32,7 @@ static ext2_file_t *claim_free_file_slot(void)
   return NULL;
 }
 
-/**
- * @brief Populate a file handle from a resolved inode.
- *
- * @param file   Slot to fill (already claimed via @ref claim_free_file_slot).
- * @param vol    Owning volume.
- * @param ino    Inode number.
- * @param inode  Inode data to copy into the handle.
- */
+/** @brief Populate a file handle from a resolved inode. */
 static void fill_file_handle(
     ext2_file_t *file, ext2_volume_t *vol, u32 ino, const ext2_inode_t *inode
 )
@@ -106,12 +95,6 @@ void ext2_close(ext2_file_t *file)
  *
  * Sparse blocks aren't on disk, but POSIX read must still return zeros for
  * them.
- *
- * @param dst           Destination buffer.
- * @param block_offset  Starting byte inside the missing block.
- * @param block_size    Volume block size.
- * @param remaining     Bytes still wanted by the caller.
- * @return Bytes filled (capped at the block remainder).
  */
 static u64
     read_sparse_chunk(u8 *dst, u32 block_offset, u32 block_size, u64 remaining)
@@ -128,13 +111,6 @@ static u64
  *        contiguous to it for this inode.
  *
  * Never more than @p max_run.
- *
- * @param vol             Volume.
- * @param inode           Inode owning the file.
- * @param file_block      File-relative index of the first block in the run.
- * @param base_block_num  On-disk block number of the first block in the run.
- * @param max_run         Cap on the returned run length.
- * @return Number of contiguous blocks (always >= 1).
  */
 static u32 detect_run_length(
     const ext2_volume_t *vol, const ext2_inode_t *inode, u32 file_block,
@@ -156,15 +132,6 @@ static u32 detect_run_length(
  *
  * Single-block path used both when no run buffer is available and when the run
  * detector returns 1.
- *
- * @param vol           Volume.
- * @param block_num     Block to read.
- * @param block_buf     Scratch buffer of @c vol->block_size bytes.
- * @param block_offset  Starting byte inside the block.
- * @param dst           Destination.
- * @param remaining     Bytes still wanted by the caller.
- * @param block_size    Volume block size.
- * @return Bytes copied, or -EIO on read failure.
  */
 static i64 read_single_block_chunk(
     const ext2_volume_t *vol, u32 block_num, u8 *block_buf, u32 block_offset,
@@ -185,16 +152,6 @@ static i64 read_single_block_chunk(
  *        into @p dst.
  *
  * Saves N-1 device round trips when blocks are contiguous on disk.
- *
- * @param vol           Volume.
- * @param base_block    First block in the run.
- * @param run           Run length (>= 2 in practice).
- * @param run_buf       Caller-provided buffer >= @c run @c * @c block_size.
- * @param block_offset  Starting byte inside @p base_block.
- * @param dst           Destination.
- * @param remaining     Bytes still wanted by the caller.
- * @param block_size    Volume block size.
- * @return Bytes copied, or -EIO on read failure.
  */
 static i64 read_run_chunk(
     const ext2_volume_t *vol, u32 base_block, u32 run, u8 *run_buf,
@@ -221,16 +178,6 @@ static i64 read_run_chunk(
  *        block and copy as much as fits.
  *
  * A sparse hole, a run of blocks, or a single block.
- *
- * @param vol           Volume.
- * @param inode         Inode owning the file.
- * @param current_pos   Byte offset inside the file.
- * @param remaining     Bytes still wanted by the caller.
- * @param dst           Destination for this iteration only.
- * @param block_buf     Scratch single-block buffer.
- * @param run_buf       Optional multi-block buffer (NULL falls back).
- * @param block_size    Volume block size.
- * @return Bytes copied, or negative errno on failure.
  */
 static i64 read_one_iteration(
     const ext2_volume_t *vol, const ext2_inode_t *inode, u64 current_pos,
@@ -262,14 +209,6 @@ static i64 read_one_iteration(
  * @brief Drive the read loop with pre-allocated buffers.
  *
  * An error after some data was read returns that data, as POSIX wants.
- *
- * @param file        Open file handle.
- * @param buf         Destination buffer.
- * @param count       Bytes to read (already clipped to EOF by caller).
- * @param offset      Byte offset within the file.
- * @param block_buf   Scratch single-block buffer.
- * @param run_buf     Optional run buffer (NULL skips the fast path).
- * @return Bytes read, or negative errno when nothing was read.
  */
 static i64 read_with_buffers(
     ext2_file_t *file, void *buf, u64 count, u64 offset, u8 *block_buf,
@@ -318,11 +257,6 @@ i64 ext2_read(ext2_file_t *file, void *buf, u64 count, u64 offset)
  * @brief Resolve @p file_block to an on-disk block, allocating on hole.
  *
  * Sets @c file->dirty when it allocates.
- *
- * @param file           File being written (mutated: dirty flag).
- * @param file_block     File-relative block index.
- * @param preferred_grp  Locality hint for new blocks.
- * @return Block number, or 0 if @ref alloc_file_block fails.
  */
 static u32
     ensure_data_block(ext2_file_t *file, u32 file_block, u32 preferred_grp)
@@ -344,14 +278,6 @@ static u32
  * Read-modify-write only when the chunk doesn't cover the whole block
  * (offset != 0 or short tail); whole-block writes skip the read. Bumps
  * @c i_size + dirty flag when the write extends EOF.
- *
- * @param file           Open file handle (mutated: i_size, dirty).
- * @param current_pos    Byte offset inside the file.
- * @param src            Source for this iteration only.
- * @param remaining      Bytes still pending in the caller's write.
- * @param block_buf      Scratch single-block buffer.
- * @param preferred_grp  Locality hint for new blocks.
- * @return Bytes written, or negative errno on failure.
  */
 static i64 write_one_chunk(
     ext2_file_t *file, u64 current_pos, const u8 *src, u64 remaining,
@@ -389,14 +315,6 @@ static i64 write_one_chunk(
  * @brief Drive the write loop with a pre-allocated block buffer.
  *
  * Companion to @ref read_with_buffers; same partial-write-on-error rule.
- *
- * @param file           File being written.
- * @param buf            Source.
- * @param count          Bytes to write.
- * @param offset         Byte offset within the file.
- * @param block_buf      Scratch single-block buffer.
- * @param preferred_grp  Locality hint for new blocks.
- * @return Bytes written, or negative errno when nothing was written.
  */
 static i64 write_with_buffer(
     ext2_file_t *file, const void *buf, u64 count, u64 offset, u8 *block_buf,
@@ -447,13 +365,6 @@ i64 ext2_write(ext2_file_t *file, const void *buf, u64 count, u64 offset)
  *
  * Rolls back the inode alloc on any downstream failure so a half-created file
  * doesn't leak.
- *
- * @param vol           Volume.
- * @param parent_ino    Parent directory inode number.
- * @param parent_inode  Parent directory inode (mutated by @ref dir_add_entry).
- * @param filename      Name of the new entry under @p parent_inode.
- * @param out_inode     Output buffer for the new inode contents.
- * @return New inode number, or 0 on failure.
  */
 static u32 create_file_inode_and_link(
     ext2_volume_t *vol, u32 parent_ino, ext2_inode_t *parent_inode,
@@ -480,15 +391,7 @@ static u32 create_file_inode_and_link(
   return new_ino;
 }
 
-/**
- * @brief Resolve and validate the parent directory for a creation op.
- *
- * @param vol         Volume.
- * @param parent_path Absolute path of the directory.
- * @param out_ino     Output inode number.
- * @param out_inode   Output inode struct.
- * @return @c true if the parent exists and is a directory.
- */
+/** @brief Resolve and validate the parent directory for a creation op. */
 static bool validate_parent_for_create(
     const ext2_volume_t *vol, const char *parent_path, u32 *out_ino,
     ext2_inode_t *out_inode

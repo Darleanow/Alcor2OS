@@ -56,9 +56,6 @@ i64 vol_write_block(const ext2_volume_t *vol, u32 block, const void *buf)
  *
  * Read-modify-write because the superblock lives inside a 1 KiB block that
  * may have other bytes we don't model; reading first preserves those.
- *
- * @param vol  Volume with the mutated @c vol->sb.
- * @return 0 on success, negative errno on I/O failure.
  */
 static i64 write_superblock(ext2_volume_t *vol)
 {
@@ -77,9 +74,6 @@ static i64 write_superblock(ext2_volume_t *vol)
  * @brief Persist the group descriptor table back to disk.
  *
  * Walks block-by-block to only need one block of scratch memory.
- *
- * @param vol  Volume with the mutated @c vol->groups.
- * @return 0 on success, negative errno on I/O failure or OOM.
  */
 static i64 write_group_descriptors(ext2_volume_t *vol)
 {
@@ -128,11 +122,7 @@ void ext2_init(const blockdev_t *dev)
   vfs_register_fs(&g_ext2_fstype);
 }
 
-/**
- * @brief Claim the first free slot in @ref g_volumes.
- *
- * @return Slot pointer, or NULL when the pool is full.
- */
+/** @brief Claim the first free slot in @ref g_volumes. */
 static ext2_volume_t *claim_free_volume_slot(void)
 {
   for(int i = 0; i < EXT2_MAX_VOLUMES; i++) {
@@ -147,11 +137,6 @@ static ext2_volume_t *claim_free_volume_slot(void)
  *
  * Goes via the raw @c dev->read because the volume isn't bootstrapped yet
  * - @ref vol_read_sectors needs a populated @c vol.
- *
- * @param dev            Block device.
- * @param partition_lba  Sector offset of the partition start.
- * @param sb_buf         Output buffer (@c EXT2_MIN_BLOCK_SIZE bytes).
- * @return 0 on success, -EIO on read failure, -EINVAL on bad magic.
  */
 static i64 read_partition_superblock(
     const blockdev_t *dev, u32 partition_lba, u8 *sb_buf
@@ -192,11 +177,6 @@ static bool superblock_supported(const ext2_superblock_t *sb)
  * @brief Populate @p vol's cached fields from the on-disk superblock.
  *
  * Caches the derived counts (block size, inode size, group count).
- *
- * @param vol            Volume to populate.
- * @param dev            Underlying block device.
- * @param partition_lba  Partition start.
- * @param sb             Source superblock.
  */
 static void populate_volume_from_sb(
     ext2_volume_t *vol, const blockdev_t *dev, u32 partition_lba,
@@ -222,10 +202,6 @@ static void populate_volume_from_sb(
  *
  * Uses a temporary contiguous buffer to absorb the multi-block read, then
  * copies into the typed @c groups array.
- *
- * @param vol  Volume (already populated by @ref populate_volume_from_sb).
- * @return 0 on success, -ENOMEM / -EIO otherwise; on failure @c vol->groups
- *         is freed and left NULL.
  */
 static i64 load_group_descriptors(ext2_volume_t *vol)
 {

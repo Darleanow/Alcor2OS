@@ -1,9 +1,6 @@
 /**
  * @file src/kernel/drivers/fb_console/sgr.c
- * @brief Select Graphic Rendition (SGR) handling - @c CSI @c m parsing.
- *
- * SGR is the largest @c CSI subset by parameter count: bold/italic/underline
- * attrs, 8/16/256/truecolour fg+bg, and their resets.
+ * @brief CSI m: colours and attributes of the text.
  */
 
 #include <alcor2/types.h>
@@ -40,12 +37,6 @@ enum
   SGR_EXT_FORM_256       = 5
 };
 
-/**
- * @brief Reset @c cur_fg / @c cur_bg / @c cur_attr to the boot defaults.
- *
- * Used by both the @c CSI @c 0 @c m code and the empty-param shortcut in
- * @ref csi_sgr (xterm treats an empty list as a full reset).
- */
 static void sgr_reset(void)
 {
   fb_ctx.cur_fg   = fb_ctx.default_fg;
@@ -53,14 +44,7 @@ static void sgr_reset(void)
   fb_ctx.cur_attr = 0;
 }
 
-/**
- * @brief Update @c cur_attr from a single-param attribute code (bold,
- *        italic, ..., or the corresponding @c 21/22/23/... reset).
- *
- * @param p  SGR code already known to be in the attribute range.
- * @return @c true if @p p matched an attribute code; @c false if the caller
- *         should fall through to colour handling.
- */
+/** @return false if @p p is not an attribute. */
 static bool sgr_apply_attr(int p)
 {
   switch(p) {
@@ -99,13 +83,7 @@ static bool sgr_apply_attr(int p)
   }
 }
 
-/**
- * @brief Update @c cur_fg / @c cur_bg from a single-param colour code
- *        (default, 30..37, 40..47, 90..97, 100..107).
- *
- * @param p  SGR code.
- * @return @c true if @p p matched a basic colour code; @c false otherwise.
- */
+/** @return false if @p p is not one of the 16 colours or a default. */
 static bool sgr_apply_basic_color(int p)
 {
   if(p == SGR_FG_DEFAULT) {
@@ -136,17 +114,9 @@ static bool sgr_apply_basic_color(int p)
 }
 
 /**
- * @brief Handle the multi-param extended colour forms @c 38;5;N, @c 38;2;R;G;B,
- *        @c 48;5;N, @c 48;2;R;G;B.
+ * @brief 38;5;N and 38;2;R;G;B, or 48 for the background.
  *
- * Advances the parameter cursor past the consumed subform so the caller can
- * resume its loop without double-counting.
- *
- * @param pv  Parameter vector.
- * @param np  Number of valid entries in @p pv.
- * @param pi  Pointer to the cursor; updated to the last consumed index.
- * @return @c true if an extended form was consumed; @c false if the params
- *         at @p pi don't form a complete subform (caller drops the code).
+ * @param pi  Index of the 38 or 48, moved to the last parameter of the colour.
  */
 static bool sgr_apply_extended_color(const int *pv, int np, int *pi)
 {
@@ -174,8 +144,6 @@ static bool sgr_apply_extended_color(const int *pv, int np, int *pi)
   return true;
 }
 
-/** @brief Maximum SGR params consumed in one @c CSI @c m sequence. xterm caps
- * at 16. */
 #define SGR_MAX_PARAMS 32
 
 void csi_sgr(void)

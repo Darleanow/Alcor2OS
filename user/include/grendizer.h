@@ -275,10 +275,8 @@ extern "C"
    * @c "..." when it exceeds the buffer capacity.
    *
    * @param spec     Parsing specification (non-NULL).
-   * @param argc     @c main @c argc .
    * @param argv     @c main @c argv ; reordered in place on return.
    * @param rest     Filled with the positional slice (non-NULL).
-   * @param errbuf   Optional buffer for error messages.
    * @param errcap   Capacity of @p errbuf in bytes, including the NUL
    * terminator.
    *
@@ -303,10 +301,8 @@ extern "C"
   /**
    * @brief Leaf handler called after the subcommand path is resolved.
    *
-   * @param userdata  Arbitrary pointer forwarded from ::gr_app.
    * @param argc      Remaining argument count (not including the subcommand
    * token).
-   * @param argv      Remaining argument vector.
    *
    * @return Conventional process exit code; 0 means success.
    */
@@ -376,8 +372,6 @@ extern "C"
    * matching leaf handler.
    *
    * @param app   Application descriptor (non-NULL).
-   * @param argc  @c main @c argc .
-   * @param argv  @c main @c argv .
    *
    * @return The leaf handler's return value, @c 0 after help output, or
    *         @c 2 on usage errors.

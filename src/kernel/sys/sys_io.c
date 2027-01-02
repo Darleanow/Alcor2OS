@@ -19,16 +19,7 @@
 #include <alcor2/sys/internal.h>
 #include <alcor2/sys/user.h>
 
-/**
- * @brief Read up to @p count bytes from @p fd into @p buf.
- *
- * @param fd     File descriptor to read from.
- * @param buf    User-space destination buffer (must be writable for @p count
- *               bytes).
- * @param count  Maximum bytes to read.
- * @return Bytes read on success (0 on EOF), negative @c -errno on failure
- *         (@c -EFAULT, @c -EBADF, etc.).
- */
+/** @brief Read up to @p count bytes from @p fd into @p buf. */
 kern_err_t sys_read(u64 fd, u64 buf, u64 count, u64 a4, u64 a5, u64 a6)
 {
   (void)a4;
@@ -43,15 +34,7 @@ kern_err_t sys_read(u64 fd, u64 buf, u64 count, u64 a4, u64 a5, u64 a6)
   return vfs_read((i64)fd, (void *)buf, count);
 }
 
-/**
- * @brief Write @p count bytes from @p buf to @p fd.
- *
- * @param fd     File descriptor to write to.
- * @param buf    User-space source buffer (must be readable for @p count
- *               bytes).
- * @param count  Bytes to write.
- * @return Bytes written on success, negative @c -errno on failure.
- */
+/** @brief Write @p count bytes from @p buf to @p fd. */
 kern_err_t sys_write(u64 fd, u64 buf, u64 count, u64 a4, u64 a5, u64 a6)
 {
   (void)a4;
@@ -162,11 +145,6 @@ kern_err_t sys_readv(u64 fd, u64 iov_ptr, u64 iovcnt, u64 a4, u64 a5, u64 a6)
  * @brief Gathered-write across @p iovcnt iovecs into @p fd.
  *
  * Each iovec is a separate ::sys_write.
- *
- * @param fd      File descriptor to write to.
- * @param iov     User-space pointer to @c struct @c iovec array.
- * @param iovcnt  Number of iovecs in the array.
- * @return Total bytes written on success, negative @c -errno on failure.
  */
 kern_err_t sys_writev(u64 fd, u64 iov, u64 iovcnt, u64 a4, u64 a5, u64 a6)
 {

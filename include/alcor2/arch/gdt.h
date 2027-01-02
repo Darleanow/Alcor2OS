@@ -90,10 +90,7 @@ typedef struct PACKED
  */
 void gdt_init(void);
 
-/**
- * @brief Update the TSS ring-0 stack pointer.
- * @param rsp0 New kernel stack pointer.
- */
+/** @brief Update the TSS ring-0 stack pointer. */
 void tss_set_rsp0(u64 rsp0);
 
 #endif

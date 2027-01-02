@@ -11,14 +11,7 @@
 #include <string.h>
 #include <unistd.h>
 
-/**
- * @brief Remove a single empty directory, printing a diagnostic on failure.
- *
- * @param path     Directory path to remove.
- * @param verbose  Non-zero to print a message before attempting removal.
- * @param simulate Non-zero to print the action without executing it.
- * @return 0 on success, -1 on failure.
- */
+/** @brief Remove a single empty directory, printing a diagnostic on failure. */
 static int remove_dir(const char *path, int verbose, int simulate)
 {
   if(verbose || simulate)
@@ -45,11 +38,6 @@ static int remove_dir(const char *path, int verbose, int simulate)
  *
  * Uses @c d_type to distinguish files from subdirectories without a @c stat
  * call, consistent with the rest of the userland tools.
- *
- * @param path     Directory path to clear and remove.
- * @param verbose  Non-zero to print a message before each removal.
- * @param simulate Non-zero to print actions without executing them.
- * @return 0 on success, -1 on the first failure.
  */
 static int remove_recursive(const char *path, int verbose, int simulate)
 {
@@ -108,13 +96,6 @@ static int remove_recursive(const char *path, int verbose, int simulate)
  * When @p parents is set, ancestor directories are removed after the leaf;
  * a non-empty ancestor (ENOTEMPTY / EEXIST) stops the walk without error.
  * When @p content is set, the directory tree is removed recursively.
- *
- * @param path     Directory path to remove.
- * @param parents  Non-zero to also remove ancestor directories.
- * @param content  Non-zero to recursively remove directory content first.
- * @param verbose  Non-zero to print a message before each removal attempt.
- * @param simulate Non-zero to print actions without executing them.
- * @return 0 on success, -1 on the first fatal failure.
  */
 static int remove_with_parents(
     const char *path, int parents, int content, int verbose, int simulate
@@ -189,10 +170,6 @@ static int remove_with_parents(
  * directory tree is removed recursively.  With @c -n, a preview of all
  * actions is shown and the user is asked to confirm before any deletion
  * is performed.  Exits with status 0 only if every leaf removal succeeded.
- *
- * @param argc Argument count from the shell.
- * @param argv Argument vector from the shell.
- * @return 0 on success, 1 if any directory could not be removed.
  */
 int main(int argc, char *argv[])
 {

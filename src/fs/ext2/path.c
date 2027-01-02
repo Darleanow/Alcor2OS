@@ -31,12 +31,6 @@
  * Handles both fast symlinks (target <= @ref EXT2_FAST_SYMLINK_MAX bytes,
  * stored inline in @c i_block[]) and slow symlinks (target stored in the
  * first data block).
- *
- * @param vol    Volume.
- * @param inode  Symlink inode.
- * @param buf    Output buffer.
- * @param bufsz  Buffer size.
- * @return 0 on success, negative errno on error.
  */
 static i64 read_symlink_target(
     const ext2_volume_t *vol, const ext2_inode_t *inode, char *buf, u32 bufsz
@@ -97,8 +91,6 @@ static i64 next_component(const char **p, char *name)
  *
  * A link replaces the walked part of the path with its target, and the walk
  * goes on from the directory that holds the link.
- *
- * @param follow_last  Whether a link at the end of the path is followed.
  */
 static i64 walk_path(
     const ext2_volume_t *vol, const char *path, bool follow_last,
@@ -213,9 +205,6 @@ void path_split(const char *path, char *parent, char *name)
  *
  * @c i_mode encodes the kind of inode in its high bits; @c file_type is the
  * user-facing summary stat reports.
- *
- * @param mode  Raw @c i_mode value.
- * @return Matching @c EXT2_FT_* code (or @c EXT2_FT_UNKNOWN).
  */
 static u8 mode_to_file_type(u16 mode)
 {

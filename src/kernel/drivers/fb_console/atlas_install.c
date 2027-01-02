@@ -1,10 +1,6 @@
 /**
  * @file src/kernel/drivers/fb_console/atlas_install.c
- * @brief Userspace atlas submission pipeline for the framebuffer console.
- *
- * Implements @ref fb_console_set_atlas and its phases: validate descriptor ->
- * mirror user buffers into kernel copies -> reflow the cell grid when cell
- * geometry changes -> repaint + broadcast @c SIGWINCH.
+ * @brief Installs the glyph atlas that the shell gives.
  */
 
 #include <alcor2/drivers/fb_console.h>
@@ -16,17 +12,7 @@
 #include <alcor2/types.h>
 #include <kernel/drivers/fb_console/internal.h>
 
-/**
- * @brief Validate @p meta and the user buffers it points at.
- *
- * Nothing is allocated before both the sizes and the user addresses are
- * checked.
- *
- * @param meta      Atlas descriptor copied from userspace.
- * @param cp_bytes  Out: size of the codepoint map in bytes, for the install
- *                  step to reuse.
- * @return @c true if the descriptor is safe to copy; @c false otherwise.
- */
+/** @brief Check the sizes and the addresses, before anything is allocated. */
 static bool validate_atlas_meta(const fb_console_atlas_t *meta, u64 *cp_bytes)
 {
   if(!meta || !atlas_meta_is_sane(meta))
@@ -39,18 +25,7 @@ static bool validate_atlas_meta(const fb_console_atlas_t *meta, u64 *cp_bytes)
   return true;
 }
 
-/**
- * @brief Mirror the user-side atlas into kernel-owned buffers and publish
- *        every field of @p meta into @c fb_ctx.atlas_*.
- *
- * The copy is what lets the kernel keep rendering after the submitting process
- * @c munmap's its source. The previous atlas is freed.
- *
- * @param meta      Validated descriptor.
- * @param cp_bytes  Size of the codepoint map (from @ref validate_atlas_meta).
- * @return 0 on success, -1 if either copy buffer kmalloc failed (state
- *         unchanged in that case).
- */
+/** @brief Copy the atlas: the program that gave it can end. */
 static int install_atlas_payload(const fb_console_atlas_t *meta, u64 cp_bytes)
 {
   u8  *new_pixels = kmalloc(meta->pixels_size);
@@ -62,7 +37,6 @@ static int install_atlas_payload(const fb_console_atlas_t *meta, u64 cp_bytes)
       kfree(new_cp_map);
     return -1;
   }
-  /* Current proc's CR3 is active during the syscall: user VAs are mapped. */
   kmemcpy(new_pixels, (const void *)(u64)meta->pixels_user, meta->pixels_size);
   kmemcpy(new_cp_map, (const void *)(u64)meta->cp_map_user, cp_bytes);
 
@@ -86,17 +60,6 @@ static int install_atlas_payload(const fb_console_atlas_t *meta, u64 cp_bytes)
   return 0;
 }
 
-/**
- * @brief Compute the new column/row counts that fit @p new_cell_w/h pixels
- * inside the framebuffer with @ref FB_CONSOLE_MARGIN on each side.
- *
- * At least 1x1.
- *
- * @param new_cell_w  Cell width in pixels.
- * @param new_cell_h  Cell height in pixels.
- * @param new_cols    Out: column count.
- * @param new_rows    Out: row count.
- */
 static void compute_grid_dims(
     int new_cell_w, int new_cell_h, int *new_cols, int *new_rows
 )

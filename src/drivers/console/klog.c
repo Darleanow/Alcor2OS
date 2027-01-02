@@ -12,21 +12,13 @@
  * when one is attached, discards them otherwise. */
 #define DEBUGCON_PORT 0xE9
 
-/**
- * @brief Emit a single byte to debugcon.
- *
- * @param c  Byte to write.
- */
+/** @brief Emit a single byte to debugcon. */
 static inline void klog_putc(char c)
 {
   outb(DEBUGCON_PORT, (u8)c);
 }
 
-/**
- * @brief Emit a NUL-terminated string to debugcon.
- *
- * @param s  String to write; @c NULL prints "(null)".
- */
+/** @brief Emit a NUL-terminated string to debugcon. */
 static void klog_puts(const char *s)
 {
   if(!s)
@@ -35,12 +27,7 @@ static void klog_puts(const char *s)
     klog_putc(*s++);
 }
 
-/**
- * @brief Emit an unsigned integer in base @p base.
- *
- * @param v     Value to print.
- * @param base  Radix (10 or 16 supported).
- */
+/** @brief Emit an unsigned integer in base @p base. */
 static void klog_putuint(u64 v, u32 base)
 {
   static const char digits[] = "0123456789abcdef";
@@ -59,11 +46,7 @@ static void klog_putuint(u64 v, u32 base)
     klog_putc(buf[--n]);
 }
 
-/**
- * @brief Emit a signed integer in base 10.
- *
- * @param v  Value to print.
- */
+/** @brief Emit a signed integer in base 10. */
 static void klog_putint(i64 v)
 {
   if(v < 0) {

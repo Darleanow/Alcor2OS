@@ -25,9 +25,6 @@
  * logger has been writing to. Allocates the cell grid via kmalloc, so call
  * after heap init.
  *
- * @param fb         Linear framebuffer base.
- * @param width      Pixels per row.
- * @param height     Pixels per column.
  * @param pitch      Bytes per scanline.
  * @param bpp        Bits per pixel (16/24/32).
  * @return true on success, false if allocation fails.

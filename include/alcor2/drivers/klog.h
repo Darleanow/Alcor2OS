@@ -16,11 +16,7 @@
 #ifndef ALCOR2_DRIVERS_KLOG_H
 #define ALCOR2_DRIVERS_KLOG_H
 
-/**
- * @brief Format a message to the kernel debug log (debugcon).
- *
- * @param fmt  printf-style format string.
- */
+/** @brief Format a message to the kernel debug log (debugcon). */
 void klogf(const char *fmt, ...);
 
 #endif

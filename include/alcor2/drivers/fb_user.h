@@ -12,7 +12,6 @@
 
 /**
  * @brief Capture framebuffer geometry and physical span from Limine.
- * @param fb Bootloader framebuffer descriptor.
  * @param memmap Limine memory map (for @ref LIMINE_MEMMAP_FRAMEBUFFER).
  * @param hhdm_off HHDM offset; used if the memmap has no framebuffer entry.
  */

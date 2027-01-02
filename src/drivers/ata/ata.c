@@ -60,12 +60,7 @@ static inline void delay_400ns(const ata_channel_t *ch)
   alt_status(ch);
 }
 
-/**
- * @brief Poll until BSY clears.
- * @param ch    Channel to poll.
- * @param iters Maximum iterations.
- * @return Last status byte.
- */
+/** @brief Poll until BSY clears. */
 static u8 poll_bsy(const ata_channel_t *ch, u32 iters)
 {
   u8 s = 0xFF;
@@ -78,12 +73,7 @@ static u8 poll_bsy(const ata_channel_t *ch, u32 iters)
   return s;
 }
 
-/**
- * @brief Poll until DRQ asserted (BSY clear).
- * @param ch    Channel to poll.
- * @param iters Maximum iterations.
- * @return true if DRQ set, false on error/timeout.
- */
+/** @brief Poll until DRQ asserted (BSY clear). */
 static bool poll_drq(const ata_channel_t *ch, u32 iters)
 {
   for(u32 i = 0; i < iters; i++) {
@@ -97,21 +87,14 @@ static bool poll_drq(const ata_channel_t *ch, u32 iters)
   return false;
 }
 
-/**
- * @brief Select a drive on its channel (master or slave).
- * @param d Drive to select.
- */
+/** @brief Select a drive on its channel (master or slave). */
 static void select_drive(const ata_drive_t *d)
 {
   reg_write(d->channel, ATA_REG_HDDEVSEL, 0xA0 | (d->slave << 4));
   delay_400ns(d->channel);
 }
 
-/**
- * @brief Right-trim spaces and NULs from an ATA identify string.
- * @param s   String buffer (modified in place).
- * @param len Maximum length.
- */
+/** @brief Right-trim spaces and NULs from an ATA identify string. */
 static void trim_string(char *s, size_t len)
 {
   char *end = s + len;
@@ -120,20 +103,13 @@ static void trim_string(char *s, size_t len)
   *end = '\0';
 }
 
-/**
- * @brief Check whether a device is present (0xFF = floating bus).
- * @param ch Channel to probe.
- * @return true if device present.
- */
+/** @brief Check whether a device is present (0xFF = floating bus). */
 static bool channel_exists(const ata_channel_t *ch)
 {
   return reg_read(ch, ATA_REG_STATUS) != 0xFF;
 }
 
-/**
- * @brief Run IDENTIFY and populate drive descriptor.
- * @param d Drive descriptor to fill.
- */
+/** @brief Run IDENTIFY and populate drive descriptor. */
 static void identify(ata_drive_t *d)
 {
   const ata_channel_t *ch = d->channel;
@@ -237,9 +213,6 @@ static void channel_reset(ata_channel_t *ch)
  * @brief Wait for ATA command completion.
  *
  * Sleeps until the interrupt, or polls during the boot.
- *
- * @param ch Channel with a pending command.
- * @return 0 on success, -EIO on error, -ETIMEDOUT on timeout.
  */
 static i64 wait_irq(ata_channel_t *ch)
 {
@@ -276,12 +249,7 @@ static void prepare_irq_wait(ata_channel_t *ch)
   ch->state = ATA_STATE_PENDING;
 }
 
-/**
- * @brief Program task-file registers for LBA28.
- * @param d     Target drive.
- * @param lba   Starting LBA.
- * @param count Sector count (0 = 256).
- */
+/** @brief Program task-file registers for LBA28. */
 static void setup_lba28(ata_drive_t *d, u64 lba, u8 count)
 {
   const ata_channel_t *ch = d->channel;
@@ -295,12 +263,7 @@ static void setup_lba28(ata_drive_t *d, u64 lba, u8 count)
   reg_write(ch, ATA_REG_LBA2, (u8)(lba >> 16));
 }
 
-/**
- * @brief Program task-file registers for LBA48 (HOB first).
- * @param d     Target drive.
- * @param lba   Starting LBA.
- * @param count Sector count (0 = 65536).
- */
+/** @brief Program task-file registers for LBA48 (HOB first). */
 static void setup_lba48(ata_drive_t *d, u64 lba, u16 count)
 {
   const ata_channel_t *ch = d->channel;
@@ -316,12 +279,7 @@ static void setup_lba48(ata_drive_t *d, u64 lba, u16 count)
   reg_write(ch, ATA_REG_LBA2, (u8)(lba >> 16));
 }
 
-/**
- * @brief Describe the bounce buffer without crossing a 64 KiB PRD boundary.
- * @param ch    Channel whose PRDT to program.
- * @param phys  Physical address of data buffer.
- * @param bytes Transfer size in bytes.
- */
+/** @brief Describe the bounce buffer without crossing a 64 KiB PRD boundary. */
 static void setup_prdt(ata_channel_t *ch, u64 phys, u32 bytes)
 {
   /* At most two entries for the 64 KiB bounce buffer. A zero length
@@ -340,15 +298,7 @@ static void setup_prdt(ata_channel_t *ch, u64 phys, u32 bytes)
   outl(ch->bmi + BMI_PRDT, (u32)ch->prdt_phys);
 }
 
-/**
- * @brief DMA read/write through bounce buffer with retries.
- * @param d     Target drive.
- * @param lba   Starting sector.
- * @param count Sector count (must fit in the bounce buffer).
- * @param buf   Caller's buffer.
- * @param write true = write, false = read.
- * @return 0 on success, negative errno on failure.
- */
+/** @brief DMA read/write through bounce buffer with retries. */
 static i64
     dma_transfer(ata_drive_t *d, u64 lba, u32 count, void *buf, bool write)
 {
@@ -402,14 +352,7 @@ static i64
   return -EIO;
 }
 
-/**
- * @brief Read sectors using PIO.
- * @param d     Target drive.
- * @param lba   Starting sector.
- * @param count Number of sectors.
- * @param buf   Output buffer.
- * @return 0 on success, negative errno on failure.
- */
+/** @brief Read sectors using PIO. */
 static i64 pio_read(ata_drive_t *d, u64 lba, u32 count, void *buf)
 {
   ata_channel_t *ch  = d->channel;
@@ -442,14 +385,7 @@ static i64 pio_read(ata_drive_t *d, u64 lba, u32 count, void *buf)
   return 0;
 }
 
-/**
- * @brief Write sectors using PIO with cache flush.
- * @param d     Target drive.
- * @param lba   Starting sector.
- * @param count Number of sectors.
- * @param buf   Input buffer.
- * @return 0 on success, negative errno on failure.
- */
+/** @brief Write sectors using PIO with cache flush. */
 static i64 pio_write(ata_drive_t *d, u64 lba, u32 count, const void *buf)
 {
   ata_channel_t *ch  = d->channel;

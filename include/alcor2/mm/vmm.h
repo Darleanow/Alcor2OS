@@ -30,10 +30,7 @@
 /** @brief Kernel higher-half base address. */
 #define KERNEL_BASE 0xFFFFFFFF80000000ULL
 
-/**
- * @brief Initialize the virtual memory manager.
- * @param hhdm_offset Higher-half direct map offset.
- */
+/** @brief Initialize the virtual memory manager. */
 void vmm_init(u64 hhdm_offset);
 
 /**
@@ -43,7 +40,6 @@ void vmm_init(u64 hhdm_offset);
  *
  * @param virt_start First virtual address (page-aligned).
  * @param count      Number of 4 KiB pages.
- * @param flags      ::VMM_WRITE, ::VMM_USER...
  * @return false if there is not enough memory. Some pages can be mapped.
  */
 bool vmm_map_range_alloc(u64 virt_start, u64 count, u64 flags);
@@ -60,7 +56,6 @@ void vmm_protect_range(u64 virt_start, u64 count, bool writable);
 
 /**
  * @brief Get physical address for virtual address.
- * @param virt Virtual address.
  * @return Physical address or 0 if not mapped.
  */
 u64 vmm_get_phys(u64 virt);
@@ -95,9 +90,6 @@ u64 vmm_create_address_space(void);
 /**
  * @brief Map a page in a specific address space.
  * @param pml4_phys Physical address of PML4.
- * @param virt Virtual address.
- * @param phys Physical address.
- * @param flags Page flags.
  */
 bool vmm_map_in(u64 pml4_phys, u64 virt, u64 phys, u64 flags);
 
@@ -125,7 +117,6 @@ u64 vmm_get_current_pml4(void);
 
 /**
  * @brief Convert physical address to virtual (HHDM).
- * @param phys Physical address.
  * @return Virtual address in HHDM region.
  */
 static inline void *phys_to_virt(u64 phys)
@@ -135,14 +126,12 @@ static inline void *phys_to_virt(u64 phys)
 
 /**
  * @brief Check if pointer is in user space.
- * @param ptr Pointer to check.
  * @return true if in user address range.
  */
 bool vmm_is_user_ptr(const void *ptr);
 
 /**
  * @brief Check if range is in user space.
- * @param ptr  Start of range.
  * @param size Size in bytes.
  * @return true if entire range is in user address space.
  */

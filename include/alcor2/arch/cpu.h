@@ -119,10 +119,7 @@ u64 cpu_read_cr3(void);
  */
 void cpu_write_cr3(u64 pml4_phys);
 
-/**
- * @brief Invalidate a single page in the TLB.
- * @param virt Virtual address to invalidate.
- */
+/** @brief Invalidate a single page in the TLB. */
 void cpu_invlpg(u64 virt);
 
 #endif

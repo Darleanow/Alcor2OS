@@ -258,8 +258,6 @@ void proc_signal_broadcast(int signum)
  * @brief Allocate a free process slot from the process table.
  *
  * The slot is zeroed, so nothing of its previous owner survives.
- *
- * @return Pointer to free process slot, or NULL if table is full.
  */
 static proc_t *proc_alloc(void)
 {
@@ -290,10 +288,6 @@ static proc_t *proc_alloc(void)
  * Must be called while in the process's address space.
  * The string is copied with null terminator and the stack pointer is aligned to
  * 8 bytes.
- *
- * @param sp Current stack pointer.
- * @param str String to push (null-terminated).
- * @return New stack pointer after pushing the string.
  */
 static u64 push_string(u64 sp, const char *str)
 {
@@ -392,12 +386,6 @@ static bool proc_initial_stack_pages(
  *
  * Allocates a process slot, sets up the address space, loads the ELF,
  * and prepares it for scheduling.
- *
- * @param name     Process name.
- * @param elf_data Pointer to ELF file data.
- * @param elf_size Size of the ELF data in bytes.
- * @param argv     Null-terminated argument array.
- * @return PID of the new process, or 0 on failure.
  */
 /* Allocate a user stack and load an ELF into @p p's address space, then
  * build the System V AMD64 startup stack (argc / argv / envp / auxv) and
@@ -993,9 +981,6 @@ void proc_schedule(void)
  *
  * Defined in context.asm. Saves the current stack pointer to *old_rsp,
  * loads new_rsp into RSP, and performs the context switch.
- *
- * @param old_rsp Pointer to save current RSP (can be NULL for initial switch).
- * @param new_rsp New stack pointer to load.
  */
 extern void context_switch(u64 *old_rsp, u64 new_rsp);
 

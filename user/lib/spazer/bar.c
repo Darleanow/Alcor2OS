@@ -10,10 +10,6 @@
 /**
  * @brief Paint one slot of text in @p win at @p (0, x), respecting the
  *        background attribute already set on @p win.
- *
- * @param win   Target bar window.
- * @param x     Left column of the slot.
- * @param text  UTF-8 text. NULL is a no-op.
  */
 static void put_slot(WINDOW *win, int x, const char *text)
 {
@@ -29,10 +25,6 @@ static void put_slot(WINDOW *win, int x, const char *text)
  * slots in the resolved style, and refreshes immediately. The transient
  * window pattern matches the original spazer behaviour and avoids growing
  * stdscr's state for a bar that lives one frame.
- *
- * @param row    Screen row to paint on. @c -1 for "bottom".
- * @param bar    Bar spec.
- * @param fb_st  Style to use when @c bar->style is @c SPZ_STYLE_NORMAL.
  */
 static void render_bar(int row, const spz_bar_t *bar, spz_style_t fb_st)
 {

@@ -61,12 +61,6 @@ static int sig_default_ignore(int signum)
  * @brief Register or query a signal action.
  *
  * Syscall 13: rt_sigaction(signum, act, oldact, sigsetsize)
- *
- * @param signum     Signal number.
- * @param act        New action (user pointer to k_sigaction_t, may be NULL).
- * @param oldact     Old action output (user pointer, may be NULL).
- * @param sigsetsize Size of signal set (must be 8).
- * @return 0 on success, negative errno on error.
  */
 kern_err_t sys_rt_sigaction(
     u64 signum, u64 act, u64 oldact, u64 sigsetsize, u64 a5, u64 a6
@@ -111,12 +105,6 @@ kern_err_t sys_rt_sigaction(
  * @brief Examine and change the blocked signal mask.
  *
  * Syscall 14: rt_sigprocmask(how, set, oldset, sigsetsize)
- *
- * @param how        SIG_BLOCK, SIG_UNBLOCK, or SIG_SETMASK.
- * @param set        New mask (user pointer to u64, may be NULL).
- * @param oldset     Old mask output (user pointer, may be NULL).
- * @param sigsetsize Size of signal set (must be 8).
- * @return 0 on success, negative errno on error.
  */
 kern_err_t sys_rt_sigprocmask(
     u64 how, u64 set, u64 oldset, u64 sigsetsize, u64 a5, u64 a6
@@ -230,10 +218,6 @@ kern_err_t sys_rt_sigreturn(u64 a1, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
  * @brief Send a signal to a process.
  *
  * Syscall 62: kill(pid, sig)
- *
- * @param pid Target PID (-1 = all processes, not fully implemented).
- * @param sig Signal number (0 = existence check only).
- * @return 0 on success, negative errno on error.
  */
 kern_err_t sys_kill(u64 pid, u64 sig, u64 a3, u64 a4, u64 a5, u64 a6)
 {

@@ -34,9 +34,6 @@
  * Reads up to @c MAX_EXEC_ARGS pointers from @p user_vec, validates each with
  * VMM, and copies the string contents into @p store.  Pointer entries are
  * written to @p ptrs (null-terminated).  @p *out_count receives the count.
- *
- * @return 0 on success, @c -EFAULT if a pointer is invalid, @c -E2BIG if a
- *         string or the vector is too long.
  */
 static i64 copy_user_strvec(
     char **user_vec, char store[][MAX_ARG_LEN], char *ptrs[], int *out_count
