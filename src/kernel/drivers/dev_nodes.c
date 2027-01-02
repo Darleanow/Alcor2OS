@@ -12,6 +12,7 @@
 #include <alcor2/alcor_fb.h>
 #include <alcor2/arch/pit.h>
 #include <alcor2/drivers/console.h>
+#include <alcor2/drivers/dev_nodes.h>
 #include <alcor2/drivers/fb_console.h>
 #include <alcor2/drivers/fb_user.h>
 #include <alcor2/errno.h>
@@ -28,46 +29,33 @@
 #include <alcor2/types.h>
 
 /** @brief Read from /dev/null - always returns 0 (EOF). */
-static i64 null_read(void *ctx, void *buf, u64 count, u64 offset)
+static i64 null_read(void *, void *, u64, u64)
 {
-  (void)ctx;
-  (void)buf;
-  (void)count;
-  (void)offset;
   return 0;
 }
 
 /** @brief Write to /dev/null - silently discards all data. */
-static i64 null_write(void *ctx, const void *buf, u64 count, u64 offset)
+static i64 null_write(void *, const void *, u64 count, u64)
 {
-  (void)ctx;
-  (void)buf;
-  (void)offset;
   return (i64)count;
 }
 
 /** @brief Read from /dev/zero - fills the buffer with zero bytes. */
-static i64 zero_read(void *ctx, void *buf, u64 count, u64 offset)
+static i64 zero_read(void *, void *buf, u64 count, u64)
 {
-  (void)ctx;
-  (void)offset;
   kzero(buf, count);
   return (i64)count;
 }
 
 /** @brief Read from /dev/tty - delegates to the keyboard line discipline. */
-static i64 tty_dev_read(void *ctx, void *buf, u64 count, u64 offset)
+static i64 tty_dev_read(void *, void *buf, u64 count, u64)
 {
-  (void)ctx;
-  (void)offset;
   return tty_read(proc_current(), buf, count);
 }
 
 /** @brief Write to /dev/tty - delegates to fb_console. */
-static i64 tty_write(void *ctx, const void *buf, u64 count, u64 offset)
+static i64 tty_write(void *, const void *buf, u64 count, u64)
 {
-  (void)ctx;
-  (void)offset;
   fb_console_write(buf, (size_t)count);
   return (i64)count;
 }
@@ -101,9 +89,8 @@ static i64 fb_console_ioctl_forward(u64 request, u64 arg)
  * @brief ioctl on /dev/tty - handles termios, winsize, keyboard layout, and
  * fb_console controls.
  */
-static i64 tty_ioctl(void *ctx, u64 request, u64 arg)
+static i64 tty_ioctl(void *, u64 request, u64 arg)
 {
-  (void)ctx;
   proc_t *p = proc_current();
   if(!p)
     return -EINVAL;
@@ -170,9 +157,8 @@ static i64 tty_ioctl(void *ctx, u64 request, u64 arg)
  * The first @c sizeof(alcor_fb_info_t) bytes yield the geometry struct.
  * Reads beyond that return 0 (EOF).
  */
-static i64 fb_read(void *ctx, void *buf, u64 count, u64 offset)
+static i64 fb_read(void *, void *buf, u64 count, u64 offset)
 {
-  (void)ctx;
   alcor_fb_info_t info;
   fb_user_fill_info(&info);
   u64 total = sizeof(info);
@@ -189,9 +175,8 @@ static i64 fb_read(void *ctx, void *buf, u64 count, u64 offset)
  * @brief ioctl on /dev/fb - forwards FB_CONSOLE_YIELD, FB_CONSOLE_RECLAIM,
  * and FB_CONSOLE_SET_ATLAS.
  */
-static i64 fb_ioctl(void *ctx, u64 request, u64 arg)
+static i64 fb_ioctl(void *, u64 request, u64 arg)
 {
-  (void)ctx;
   return fb_console_ioctl_forward(request, arg);
 }
 
@@ -212,9 +197,8 @@ static const ramfs_chardev_ops_t zero_ops = {
  * termios (canonical mode reports ready only once a full line is buffered).
  * POLL_OUT is always available - fb_console writes never block.
  */
-static u32 tty_poll(void *ctx, u32 events)
+static u32 tty_poll(void *, u32 events)
 {
-  (void)ctx;
   u32 ready = 0;
   if(events & POLL_IN) {
     if(tty_readable(proc_current()))
@@ -237,10 +221,6 @@ static const ramfs_chardev_ops_t fb_ops = {
     .ioctl = fb_ioctl,
 };
 
-/**
- * @brief Register /dev/null, /dev/zero, /dev/tty, and /dev/fb on the ramfs
- * mounted at /dev.
- */
 void dev_nodes_init(void)
 {
   static const struct

@@ -48,10 +48,8 @@ static inline bool ring_full(void)
   return ring_count() == RING_CAP - 1;
 }
 
-static i64 mouse_dev_read(void *ctx, void *buf, u64 count, u64 offset)
+static i64 mouse_dev_read(void *, void *buf, u64 count, u64)
 {
-  (void)ctx;
-  (void)offset;
   if(count < sizeof(alcor2_mouse_event_t))
     return -EINVAL;
 
@@ -70,12 +68,8 @@ static i64 mouse_dev_read(void *ctx, void *buf, u64 count, u64 offset)
   return (i64)sizeof(ev);
 }
 
-static i64 mouse_dev_write(void *ctx, const void *buf, u64 count, u64 offset)
+static i64 mouse_dev_write(void *, const void *, u64, u64)
 {
-  (void)ctx;
-  (void)buf;
-  (void)count;
-  (void)offset;
   return -EROFS;
 }
 
@@ -85,9 +79,8 @@ typedef struct
   i32 y;
 } mouse_pos_t;
 
-static i64 mouse_dev_ioctl(void *ctx, u64 request, u64 arg)
+static i64 mouse_dev_ioctl(void *, u64 request, u64 arg)
 {
-  (void)ctx;
   switch(request) {
   case ALCOR2_IOC_MOUSE_SET_RELATIVE: {
     u32 v;
@@ -116,9 +109,8 @@ static i64 mouse_dev_ioctl(void *ctx, u64 request, u64 arg)
  * POLL_IN is set when the event ring has at least one pending event. Writes
  * always fail with @c -EROFS, so POLL_OUT is reported as unavailable.
  */
-static u32 mouse_dev_poll(void *ctx, u32 events)
+static u32 mouse_dev_poll(void *, u32 events)
 {
-  (void)ctx;
   u32 ready = 0;
   if((events & POLL_IN) && !ring_empty())
     ready |= POLL_IN;

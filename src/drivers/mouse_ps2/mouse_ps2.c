@@ -126,10 +126,8 @@ static u8 mouse_cmd(u8 cmd)
  * stick keys). The i8042 raises one IRQ per byte, so one read per call is
  * right.
  */
-static void mouse_ps2_irq(u8 irq)
+static void mouse_ps2_irq(u8)
 {
-  (void)irq;
-
   u8 status = inb(PS2_STATUS);
   if(!(status & PS2_ST_OUTPUT_FULL) || !(status & PS2_ST_AUX_DATA))
     return;

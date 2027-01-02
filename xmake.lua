@@ -5,7 +5,7 @@ set_config("builddir", "out")
 add_rules("mode.debug") -- "xmake f -m debug" adds the debug symbols
 add_rules("plugin.compile_commands.autoupdate", {outputdir = ".", lsp = "clangd"}) -- for clangd
 set_toolchains("clang", "nasm")
-set_languages("gnu11", "gnuxx17")
+set_languages("gnu23", "gnuxx17")
 set_warnings("all", "extra", "error")
 set_optimize("faster")
 set_policy("run.autobuild", true)            -- "xmake run" builds first

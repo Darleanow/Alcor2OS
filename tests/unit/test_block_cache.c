@@ -1,6 +1,7 @@
 /* Block cache over a disk in memory, compared with a plain copy of the data. */
 
 #include "test_common.h"
+#include <alcor2/drivers/console.h>
 
 #include <alcor2/errno.h>
 #include <alcor2/fs/block_cache.h>

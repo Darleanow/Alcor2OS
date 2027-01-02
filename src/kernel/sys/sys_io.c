@@ -20,12 +20,8 @@
 #include <alcor2/sys/user.h>
 
 /** @brief Read up to @p count bytes from @p fd into @p buf. */
-kern_err_t sys_read(u64 fd, u64 buf, u64 count, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_read(u64 fd, u64 buf, u64 count, u64, u64, u64)
 {
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   if(!user_range_writable(buf, count))
     return -EFAULT;
   if(count == 0)
@@ -35,12 +31,8 @@ kern_err_t sys_read(u64 fd, u64 buf, u64 count, u64 a4, u64 a5, u64 a6)
 }
 
 /** @brief Write @p count bytes from @p buf to @p fd. */
-kern_err_t sys_write(u64 fd, u64 buf, u64 count, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_write(u64 fd, u64 buf, u64 count, u64, u64, u64)
 {
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   if(!user_range_ok(buf, count))
     return -EFAULT;
   if(count == 0)
@@ -50,11 +42,8 @@ kern_err_t sys_write(u64 fd, u64 buf, u64 count, u64 a4, u64 a5, u64 a6)
 }
 
 /** @brief Reposition the file offset of @p fd (@c lseek). */
-kern_err_t sys_lseek(u64 fd, u64 offset, u64 whence, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_lseek(u64 fd, u64 offset, u64 whence, u64, u64, u64)
 {
-  (void)a4;
-  (void)a5;
-  (void)a6;
   return vfs_seek((i64)fd, (i64)offset, (i32)whence);
 }
 
@@ -65,23 +54,15 @@ kern_err_t sys_lseek(u64 fd, u64 offset, u64 whence, u64 a4, u64 a5, u64 a6)
  * the stdio termios + ALCOR2/FB_CONSOLE ioctls, mouse_ops handles
  * @c /dev/mouse, and pipes / regular files return @c -ENOTTY.
  */
-kern_err_t sys_ioctl(u64 fd, u64 request, u64 arg, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_ioctl(u64 fd, u64 request, u64 arg, u64, u64, u64)
 {
-  (void)a4;
-  (void)a5;
-  (void)a6;
   return vfs_ioctl((i64)fd, request, arg);
 }
 
 /** @brief Sleep for @p req, a @c struct @c timespec. @p rem gets what is left
  * when a signal ends the sleep. */
-kern_err_t sys_nanosleep(u64 req, u64 rem, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_nanosleep(u64 req, u64 rem, u64, u64, u64, u64)
 {
-  (void)a3;
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   i64 ts[2]; /* seconds, nanoseconds */
   if(copy_from_user(ts, req, sizeof(ts)) < 0)
     return -EFAULT;
@@ -113,12 +94,8 @@ struct iovec
 
 #define IOV_MAX 1024
 
-kern_err_t sys_readv(u64 fd, u64 iov_ptr, u64 iovcnt, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_readv(u64 fd, u64 iov_ptr, u64 iovcnt, u64, u64, u64)
 {
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   if(iovcnt == 0 || iovcnt > IOV_MAX)
     return -EINVAL;
   if(!user_range_ok(iov_ptr, iovcnt * sizeof(struct iovec)))
@@ -146,12 +123,8 @@ kern_err_t sys_readv(u64 fd, u64 iov_ptr, u64 iovcnt, u64 a4, u64 a5, u64 a6)
  *
  * Each iovec is a separate ::sys_write.
  */
-kern_err_t sys_writev(u64 fd, u64 iov, u64 iovcnt, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_writev(u64 fd, u64 iov, u64 iovcnt, u64, u64, u64)
 {
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   if(iovcnt > IOV_MAX)
     return -EINVAL;
   if(iovcnt && !user_range_ok(iov, iovcnt * sizeof(struct iovec)))
@@ -339,11 +312,9 @@ static i32 select_time_limit(u64 timeout, time_limit_t *limit)
  * The sets are replaced with the files that are ready, none after @p timeout.
  */
 kern_err_t sys_select(
-    u64 nfds_u, u64 readfds, u64 writefds, u64 exceptfds, u64 timeout, u64 a6
+    u64 nfds_u, u64 readfds, u64 writefds, u64 exceptfds, u64 timeout, u64
 )
 {
-  (void)a6;
-
   if(nfds_u > SEL_FDSET_SZ * 8)
     return -EINVAL;
   u32           nfds                = (u32)nfds_u;
@@ -383,12 +354,8 @@ kern_err_t sys_select(
 }
 
 /** @brief Wait until one of @p nfds_u files is ready (@c poll). */
-kern_err_t sys_poll(u64 fds, u64 nfds_u, u64 timeout_u, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_poll(u64 fds, u64 nfds_u, u64 timeout_u, u64, u64, u64)
 {
-  (void)a4;
-  (void)a5;
-  (void)a6;
-
   if(nfds_u > POLL__MAX_NFDS)
     return -EINVAL;
   poll__fd_abi_t local[POLL__MAX_NFDS];

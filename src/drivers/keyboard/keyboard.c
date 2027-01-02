@@ -12,9 +12,8 @@
 #define KB_DATA_PORT   0x60
 #define KB_STATUS_PORT 0x64
 
-static void keyboard_irq(u8 irq)
+static void keyboard_irq(u8)
 {
-  (void)irq;
   kbd_scancode(inb(KB_DATA_PORT));
 }
 

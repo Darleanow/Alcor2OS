@@ -1,4 +1,5 @@
 #include "test_common.h"
+#include <alcor2/drivers/console.h>
 #include <alcor2/errno.h>
 #include <alcor2/fs/ext2.h>
 #include <alcor2/types.h>

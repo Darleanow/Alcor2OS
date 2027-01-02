@@ -1,6 +1,7 @@
 /* The whole ext2 driver on a real volume: made by mke2fs, checked by e2fsck. */
 
 #include "test_common.h"
+#include <alcor2/drivers/console.h>
 
 #include <alcor2/errno.h>
 #include <alcor2/fs/ext2.h>

@@ -275,9 +275,8 @@ static bool valid_range(u64 lba, u32 count)
   return lba < disk->sectors && count <= disk->sectors - lba;
 }
 
-static i64 cache_read(void *ctx, u64 lba, u32 count, void *buf)
+static i64 cache_read(void *, u64 lba, u32 count, void *buf)
 {
-  (void)ctx;
   if(!valid_range(lba, count))
     return -EINVAL;
   u8 *dst = buf;
@@ -303,9 +302,8 @@ static i64 cache_read(void *ctx, u64 lba, u32 count, void *buf)
 
 static void writer(void);
 
-static i64  cache_write(void *ctx, u64 lba, u32 count, const void *buf)
+static i64  cache_write(void *, u64 lba, u32 count, const void *buf)
 {
-  (void)ctx;
   if(!valid_range(lba, count))
     return -EINVAL;
   static bool writer_started; /* not at boot: the shell must be process 1 */

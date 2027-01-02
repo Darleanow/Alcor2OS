@@ -4,6 +4,7 @@
  * (cpu_halt + cr2). Those go to the QEMU runner. */
 
 #include "test_common.h"
+#include <alcor2/drivers/console.h>
 
 #include <alcor2/arch/gdt.h>
 #include <alcor2/arch/idt.h>
