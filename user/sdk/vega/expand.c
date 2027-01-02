@@ -3,8 +3,7 @@
  * @brief vega expansion: $-syntax in words, special vars, user vars.
  *
  * The expander writes into a growing heap buffer to keep the implementation
- * straightforward. User variable storage is a tiny static table - fine for
- * MVP; will be revisited if/when scoping gets richer.
+ * straightforward. User variables are in a small static table.
  */
 
 #include <stdlib.h>
@@ -113,10 +112,6 @@ static int buf_append(
     *buf = new_buf;
     *cap = new_cap;
   }
-  /* Guarantee *buf is non-null before the copy loop (realloc above ensures
-   * this; the explicit check gives the static analyser a definitive proof). */
-  if(!*buf)
-    return -1;
   char  *dst = *buf;
   size_t pos = *len_out;
   if(n > 0 && src)

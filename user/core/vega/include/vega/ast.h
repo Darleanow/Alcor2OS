@@ -57,8 +57,7 @@ typedef struct redir
 
 /**
  * @brief AST node. CMD nodes own a heap argv and an optional redir list;
- * binary nodes own their two children. The union is grown by later phases
- * (pipes, control flow).
+ * binary nodes own their two children.
  */
 typedef struct ast_node
 {

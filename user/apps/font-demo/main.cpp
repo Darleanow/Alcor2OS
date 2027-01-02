@@ -203,7 +203,7 @@ int main(int argc, char **argv)
   const int      y0  = (int)(inf.height / 5);
 
   /* Ligatures: => -> != are shaped as one glyph when the font provides them. */
-  const char *line1 = "Fira Code + HarfBuzz + FreeType — =>  ->  !=  **  flamb"
+  const char *line1 = "Fira Code + HarfBuzz + FreeType - =>  ->  !=  **  flamb"
                       "\xc3\xa9"
                       "";
 

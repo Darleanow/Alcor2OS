@@ -11,8 +11,7 @@
 #include FT_FREETYPE_H
 #include FT_SYNTHESIS_H
 
-/* Cell pixel size + Fira pixel height. Matches the old userspace fb_tty's
- * look: a 12-px-wide, 22-px-tall cell with Fira rasterised at 20 px. */
+/* Cell and font sizes, in pixels. */
 #define CELL_W  16
 #define CELL_H  30
 #define FIRA_PX 26
@@ -199,18 +198,14 @@ static int box_edges_for(uint32_t cp)
 /** Paint a procedural box-drawing glyph: 2-px strokes from each connecting
  *  edge to the cell centre.
  *
- *  Stroke layout for CELL_W=12, CELL_H=22  (cx=6, cy=11):
- *    horizontal: rows cy-1..cy  (10,11) - centred on cy
- *    vertical:   cols cx-1..cx  ( 5, 6) - centred on cx
- *
- *  Every box-drawing character in this file uses the same row/col set, so
- *  adjacent cells join without a gap. */
+ *  Every character drawn here uses the same rows and columns, so adjacent
+ *  cells join without a gap. */
 static void rasterise_box(uint32_t idx, int edges, uint8_t *pixels)
 {
-  int cx  = CELL_W / 2; /* 6  */
-  int cy  = CELL_H / 2; /* 11 */
-  int cx1 = cx - 1;     /* 5  - second vertical column   */
-  int cy1 = cy - 1;     /* 10 - second horizontal row    */
+  int cx  = CELL_W / 2;
+  int cy  = CELL_H / 2;
+  int cx1 = cx - 1;
+  int cy1 = cy - 1;
 
   if(edges & BX_W)
     for(int x = 0; x <= cx; x++) {
@@ -339,7 +334,7 @@ int atlas_submit(const char *font_path)
     free(font_data);
     return -1;
   }
-  /* 0xFFFFFFFF = no glyph -> kernel falls back to CP437 bitmap. */
+  /* 0xFFFFFFFF = no glyph -> kernel falls back to Latin-1 bitmap. */
   for(uint32_t i = 0; i < CP_MAP_SIZE; i++)
     cp_map[i] = 0xFFFFFFFFu;
 
@@ -347,9 +342,7 @@ int atlas_submit(const char *font_path)
   uint32_t fallback_idx = 0;
   uint32_t next_idx     = 1;
 
-  /* Baseline at ~13/16 of the cell height leaves room for descenders below
-   * (Fira's descender at FIRA_PX ~ 4-5 px). With CELL_H=22 -> baseline=17,
-   * which matches Fira's ascender at 20 px almost exactly. */
+  /* The rest of the cell is for the descenders. */
   const int baseline = (int)(CELL_H * 13 / 16);
 
   /* Slot 0: fallback glyph ('?'), used when a cell's codepoint isn't mapped. */
@@ -357,7 +350,7 @@ int atlas_submit(const char *font_path)
     rasterise_into_slot(face->glyph, fallback_idx, baseline, pixels);
 
   /* All requested ranges. Codepoints FreeType can't load are skipped: their
-   * cp_map entries stay 0xFFFFFFFF and the kernel falls back to CP437.
+   * cp_map entries stay 0xFFFFFFFF and the kernel falls back to Latin-1.
    *
    * Light box-drawing chars (U+2500..U+253F subset) are drawn procedurally:
    * Fira's box glyphs don't span the full cell width, so adjacent cells
