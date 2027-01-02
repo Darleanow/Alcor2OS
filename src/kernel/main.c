@@ -366,7 +366,6 @@ static const boot_phase_t boot_sequence[] = {
     {"SSE/FPU Support",      cpu_enable_sse      },
     {"PAT (WC memory type)", cpu_init_pat        },
     {"Syscall Interface",    syscall_init        },
-    {"PIC/PIT Timers",       pic_init            },
     {"Hardware Interrupts",  init_interrupts     },
     {"VFS Orchestrator",     vfs_init            },
     {NULL,                   init_file_cache_hook},

@@ -150,12 +150,6 @@ static void mouse_ps2_irq(u8 irq)
 
   u8 flags = s_packet[0];
 
-  /* Byte 0 bit 3 is always 1 in a valid packet. If it isn't, the stream has
-   * slipped a byte (dx/dy would be misread as flags, swapping axes) - drop the
-   * packet and resync rather than warp the cursor sideways/up. */
-  if(!(flags & 0x08))
-    return;
-
   if(flags & (PKT_X_OVERFLOW | PKT_Y_OVERFLOW))
     return; /* drop overflowed packets rather than warp the cursor */
 

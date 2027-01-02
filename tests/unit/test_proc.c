@@ -125,10 +125,12 @@ u64         vmm_clone_address_space(u64 cr3)
 }
 
 static bool g_pmm_fail = false;
-void       *pmm_alloc_pages(u64 count)
+bool        vmm_map_range_alloc(u64 virt, u64 count, u64 flags)
 {
+  (void)virt;
+  (void)flags;
   g_last_pmm_page_count = count;
-  return g_pmm_fail ? NULL : malloc(count * PAGE_SIZE);
+  return !g_pmm_fail;
 }
 
 static int g_elf_load_ret  = 0;

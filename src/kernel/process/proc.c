@@ -405,17 +405,11 @@ static int proc_setup_image(
      ))
     goto setup_failed;
 
-  void *user_stack_phys = pmm_alloc_pages(stack_pages);
-  if(!user_stack_phys) {
+  if(!vmm_map_range_alloc(
+         stack_top - stack_pages * PAGE_SIZE, stack_pages, VMM_WRITE | VMM_USER
+     )) {
     setup_error = -ENOMEM;
     goto setup_failed;
-  }
-  u64 stack_map_base = stack_top - stack_pages * PAGE_SIZE;
-  for(u64 off = 0; off < stack_pages * PAGE_SIZE; off += PAGE_SIZE) {
-    vmm_map_in(
-        p->cr3, stack_map_base + off, (u64)user_stack_phys + off,
-        VMM_PRESENT | VMM_WRITE | VMM_USER
-    );
   }
 
   u64 sp = stack_top;
@@ -431,12 +425,10 @@ static int proc_setup_image(
     arg_ptrs[0] = sp;
   }
 
-  u64 env_ptrs[PROC_MAX_ARGV];
-  if(envp) {
-    for(int i = 0; i < envc; i++) {
-      sp          = push_string(sp, envp[i]);
-      env_ptrs[i] = sp;
-    }
+  u64 env_ptrs[PROC_MAX_ARGV] = {0};
+  for(int i = 0; i < envc; i++) {
+    sp          = push_string(sp, envp[i]);
+    env_ptrs[i] = sp;
   }
 
   sp &= ALIGN_16_MASK;
