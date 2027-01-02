@@ -200,11 +200,9 @@ static i64 ata0_bd_write(void *ctx, u64 lba, u32 count, const void *buf)
   return ata_write((u8)(u64)ctx, lba, count, buf);
 }
 
-static void init_storage(void)
+/** @brief Mount the disk on `/`, or the programs of the ISO without one. */
+static void mount_root(void)
 {
-  ata_init();
-
-  /* Mount root filesystem */
   static blockdev_t  ata0_dev = {.read = ata0_bd_read, .write = ata0_bd_write};
   const ata_drive_t *hda      = ata_get_drive(0);
   if(hda && hda->present) {
@@ -212,14 +210,21 @@ static void init_storage(void)
     ext2_init(block_cache_init(&ata0_dev));
     if(vfs_mount("/dev/hda", "/", "ext2") == 0) {
       console_print("[INIT] Mounted /dev/hda (ext2) on /\n");
-      vfs_mount(NULL, "/dev", "ramfs");
-      dev_nodes_init();
-    } else {
-      console_print("[INIT] Failed to mount ext2 - falling back to ramfs\n");
+      return;
     }
+    console_print("[INIT] /dev/hda is not ext2, / is read-only\n");
   } else {
-    console_print("[INIT] No disk found - using ramfs only\n");
+    console_print("[INIT] No disk, / is read-only\n");
   }
+  vfs_mount(NULL, "/", "initfs");
+}
+
+static void init_storage(void)
+{
+  ata_init();
+  mount_root();
+  vfs_mount(NULL, "/dev", "ramfs");
+  dev_nodes_init();
 }
 
 static const char *idt_hook_proc_name(void)
