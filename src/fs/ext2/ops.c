@@ -13,29 +13,24 @@
 #include <alcor2/types.h>
 #include <fs/ext2/internal.h>
 
-/**
- * @brief @c fs_ops_t.open shim - routes O_CREAT to @ref ext2_create, else
- * to @ref ext2_open, then applies O_TRUNC.
- *
- * @param fs_data  Mounted @c ext2_volume_t* (typed through @c void* by VFS).
- * @param path     Absolute path inside the mount.
- * @param flags    VFS open flags.
- * @return Opaque handle to an ext2_file_t, or NULL on failure.
- */
+static i64 ext2_ops_create(void *fs_data, const char *path)
+{
+  return ext2_create(fs_data, path);
+}
+
 static fs_handle_t ext2_ops_open(void *fs_data, const char *path, u32 flags)
 {
-  ext2_volume_t *v = fs_data;
-  ext2_file_t   *f =
-      (flags & O_CREAT) ? ext2_create(v, path) : ext2_open(v, path);
-  if(!f)
-    return NULL;
-
-  if((flags & O_TRUNC) && !f->is_dir && ext2_truncate(f, 0) < 0) {
+  if(flags & O_CREAT) {
+    i64 ret = ext2_create(fs_data, path);
+    if(ret < 0 && ret != -EEXIST)
+      return NULL;
+  }
+  ext2_file_t *f = ext2_open(fs_data, path);
+  if(f && (flags & O_TRUNC) && !f->is_dir && ext2_truncate(f, 0) < 0) {
     ext2_close(f);
     return NULL;
   }
-
-  return (fs_handle_t)f;
+  return f;
 }
 
 /**
@@ -227,6 +222,7 @@ static void *ext2_ops_mount(const char *source, u32 flags)
 static const fs_ops_t g_ext2_fs_ops = {
     .open     = ext2_ops_open,
     .close    = ext2_ops_close,
+    .create   = ext2_ops_create,
     .read     = ext2_ops_read,
     .write    = ext2_ops_write,
     .mkdir    = ext2_ops_mkdir,

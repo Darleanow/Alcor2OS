@@ -183,6 +183,17 @@ void drop_inode_link(ext2_volume_t *vol, u32 ino, ext2_inode_t *inode);
 void path_split(const char *path, char *parent, char *name);
 
 /**
+ * @brief Find where to create @p path, that must not exist.
+ *
+ * @param out_name  Its last component, @c EXT2_NAME_MAX + 1 bytes.
+ * @return 0 on success, @c -EEXIST, or another negative errno.
+ */
+i64 resolve_new_entry(
+    const ext2_volume_t *vol, const char *path, u32 *out_parent_ino,
+    ext2_inode_t *out_parent_inode, char *out_name
+);
+
+/**
  * @brief Look up an entry by @p name inside directory @p dir_inode.
  *
  * @param name       Entry name (NUL-terminated).

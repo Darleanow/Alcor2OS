@@ -166,19 +166,7 @@ static i64 mkdir_seed_first_block(
   return 0;
 }
 
-/**
- * @brief Validate the path-target / split-name / resolve-parent triple.
- *
- * Also checks that the entry does not exist yet.
- *
- * @param vol           Volume.
- * @param path          Path to create.
- * @param out_parent_ino    Output parent inode number.
- * @param out_parent_inode  Output parent inode struct.
- * @param out_name      Output basename (>= @c EXT2_NAME_MAX+1 bytes).
- * @return 0 on success, negative errno on validation failure.
- */
-static i64 mkdir_validate_target(
+i64 resolve_new_entry(
     const ext2_volume_t *vol, const char *path, u32 *out_parent_ino,
     ext2_inode_t *out_parent_inode, char *out_name
 )
@@ -194,8 +182,9 @@ static i64 mkdir_validate_target(
   if(out_name[0] == '\0')
     return -EINVAL;
 
-  if(resolve_path(vol, parent_path, out_parent_ino, out_parent_inode) < 0)
-    return -ENOENT;
+  ret = resolve_path(vol, parent_path, out_parent_ino, out_parent_inode);
+  if(ret < 0)
+    return ret;
   if((out_parent_inode->i_mode & EXT2_S_IFMT) != EXT2_S_IFDIR)
     return -ENOTDIR;
   return 0;
@@ -242,8 +231,7 @@ i64 ext2_mkdir(ext2_volume_t *vol, const char *path)
   u32          parent_ino;
   ext2_inode_t parent_inode;
   char         dirname[EXT2_NAME_MAX + 1];
-  i64          ret =
-      mkdir_validate_target(vol, path, &parent_ino, &parent_inode, dirname);
+  i64 ret = resolve_new_entry(vol, path, &parent_ino, &parent_inode, dirname);
   if(ret < 0)
     return ret;
 

@@ -62,9 +62,20 @@ static fs_handle_t dummy_open(void *fs_data, const char *path, u32 flags) {
 
 static u8  g_stat_type = VFS_DIRECTORY;
 static u64 g_stat_size = 0;
+static bool g_missing; /* until it is created */
+static i64  g_create_ret;
+static i64 dummy_create(void *fs_data, const char *path) {
+  (void)fs_data; (void)path;
+  if(g_create_ret == 0 || g_create_ret == -EEXIST) g_missing = false;
+  return g_create_ret;
+}
+
 static i64 dummy_stat(const void *fs_data, const char *path, vfs_stat_t *st) {
   (void)fs_data; (void)path;
+  if(g_missing) return -ENOENT;
   kzero(st, sizeof(*st));
+  st->dev = 3;
+  st->ino = 42;
   st->type = g_stat_type;
   st->size = g_stat_size;
   return 0;
@@ -174,6 +185,7 @@ static u32 dummy_poll(fs_handle_t fh, u32 events) {
 
 static const fs_ops_t dummy_ops = {
   .open = dummy_open,
+  .create = dummy_create,
   .read = dummy_read,
   .write = dummy_write,
   .stat = dummy_stat,
@@ -190,6 +202,7 @@ static const fs_ops_t dummy_ops = {
 
 static const fs_ops_t dummy_ops_with_readlink = {
   .open = dummy_open,
+  .create = dummy_create,
   .read = dummy_read,
   .write = dummy_write,
   .stat = dummy_stat,
@@ -234,6 +247,8 @@ static int setup_vfs(void **state) {
   strcpy(g_proc.cwd, "/");
   g_stat_type = VFS_DIRECTORY;
   g_stat_size = 0;
+  g_missing    = false;
+  g_create_ret = 0;
   vfs_init();
   fs_registry_count = 0;
   vfs_register_fs(&dummy_fstype);
@@ -356,6 +371,7 @@ static void vfs_dup_allocates_lowest_fd(void **state) {
 
 static void vfs_pread_keeps_the_position(void **state) {
   (void)state;
+  g_stat_type = VFS_FILE;
   i64 fd = vfs_open("/f.txt", O_RDWR);
   char buf[4] = "abc";
   vfs_seek(fd, 7, SEEK_SET);
@@ -367,6 +383,60 @@ static void vfs_pread_keeps_the_position(void **state) {
 
   i64 pipe = vfs_install_fd(vfs_oft_alloc_pipe(VFS_KIND_PIPE_RD, (void *)1));
   assert_int_equal(vfs_pread(pipe, buf, 4, 0), -ESPIPE);
+}
+
+static void vfs_open_checks_the_file(void **state) {
+  (void)state;
+  assert_int_equal(vfs_open("/d", O_WRONLY), -EISDIR);
+  assert_int_equal(vfs_open("/d", O_CREAT), -EISDIR);
+  assert_true(vfs_open("/d", O_DIRECTORY) >= 0);
+
+  g_stat_type = VFS_FILE;
+  assert_int_equal(vfs_open("/f", O_DIRECTORY), -ENOTDIR);
+  assert_int_equal(vfs_open("/f", O_CREAT | O_EXCL), -EEXIST);
+  g_truncate_len = 1;
+  i64 fd = vfs_open("/f", O_CREAT | O_TRUNC | O_WRONLY);
+  assert_int_equal(g_truncate_len, 0);
+  assert_int_equal(vfs_get_flags(fd), O_WRONLY);
+}
+
+static void vfs_open_creates(void **state) {
+  (void)state;
+  g_stat_type = VFS_FILE;
+  g_missing   = true;
+  assert_int_equal(vfs_open("/f", O_RDWR), -ENOENT);
+  g_create_ret = -ENOSPC;
+  assert_int_equal(vfs_open("/f", O_RDWR | O_CREAT), -ENOSPC);
+  g_create_ret = 0;
+  assert_true(vfs_open("/f", O_RDWR | O_CREAT | O_EXCL) >= 0);
+
+  /* Another process creates it at the same time. */
+  g_missing    = true;
+  g_create_ret = -EEXIST;
+  assert_true(vfs_open("/f", O_RDWR | O_CREAT) >= 0);
+  g_missing = true;
+  assert_int_equal(vfs_open("/f", O_RDWR | O_CREAT | O_EXCL), -EEXIST);
+}
+
+static void vfs_checks_the_access_mode(void **state) {
+  (void)state;
+  char buf[4] = "";
+  g_stat_type = VFS_FILE;
+  i64 rd = vfs_open("/f", O_RDONLY);
+  i64 wr = vfs_open("/f", O_WRONLY);
+  assert_int_equal(vfs_write(rd, buf, 4), -EBADF);
+  assert_int_equal(vfs_pwrite(rd, buf, 4, 0), -EBADF);
+  assert_int_equal(vfs_ftruncate(rd, 0), -EINVAL);
+  assert_int_equal(vfs_read(wr, buf, 4), -EBADF);
+  assert_int_equal(vfs_pread(wr, buf, 4, 0), -EBADF);
+}
+
+static void vfs_chdir_reports_errors(void **state) {
+  (void)state;
+  g_stat_type = VFS_FILE;
+  assert_int_equal(vfs_chdir("/f"), -ENOTDIR);
+  g_missing = true;
+  assert_int_equal(vfs_chdir("/f"), -ENOENT);
 }
 
 static void vfs_dup_from_a_minimum(void **state) {
@@ -455,6 +525,7 @@ static void vfs_file_ref_survives_fd_close(void **state) {
 static void vfs_file_writes_and_truncates_invalidate_cache(void **state) {
   (void)state;
   g_stat_type = VFS_FILE;
+  g_stat_type = VFS_FILE;
   vfs_set_file_cache_invalidator(test_cache_invalidator);
   i64 fd = vfs_open("/executable", O_WRONLY | O_TRUNC);
   assert_true(fd >= 0);
@@ -523,8 +594,9 @@ static void vfs_unlink_dispatches_to_driver(void **state) {
 
 static void vfs_write_advances_offset(void **state) {
   (void)state;
+  g_stat_type = VFS_FILE;
   vfs_mount("dev", "/", "dummy");
-  i64 fd = vfs_open("/foo", 0);
+  i64 fd = vfs_open("/foo", O_WRONLY);
   char buf[10] = {0};
   assert_int_equal(vfs_write(fd, buf, 10), 10);
   i32 oft_idx = g_proc.fds[fd];
@@ -533,8 +605,9 @@ static void vfs_write_advances_offset(void **state) {
 
 static void vfs_write_append_updates_offset(void **state) {
   (void)state;
+  g_stat_type = VFS_FILE;
   vfs_mount("dev", "/", "dummy");
-  i64 fd = vfs_open("/foo", O_APPEND);
+  i64 fd = vfs_open("/foo", O_WRONLY | O_APPEND);
   char buf[10] = {0};
   assert_int_equal(vfs_write(fd, buf, 10), 10);
   i32 oft_idx = g_proc.fds[fd];
@@ -708,6 +781,7 @@ static void vfs_fstat_bad_fd_returns_ebadf(void **state) {
 /* vfs_ftruncate */
 static void vfs_ftruncate_dispatches_to_driver(void **state) {
   (void)state;
+  g_stat_type = VFS_FILE;
   i64 fd = vfs_open("/f.txt", O_WRONLY);
   assert_int_equal(vfs_ftruncate(fd, 100), 0);
   assert_int_equal(g_truncate_len, 100);
@@ -1091,6 +1165,7 @@ static void vfs_read_offset_tracked(void **state) {
 /* vfs_write with O_APPEND: fstat gives size, offset moves to end */
 static void vfs_write_append_updates_offset_after(void **state) {
   (void)state;
+  g_stat_type = VFS_FILE;
   g_stat_size = 50;
   /* open with fstat returning size=50 (from dummy_fstat) */
   i64 fd = vfs_open("/f.txt", O_WRONLY | O_APPEND);
@@ -1239,11 +1314,11 @@ static void vfs_select_read_ready_bad_fd_ebadf(void **state) {
 }
 
 /* vfs_open: driver returns NULL -> -ENOENT */
-static void vfs_open_driver_returns_null_enoent(void **state) {
+static void vfs_open_driver_out_of_handles(void **state) {
   (void)state;
   g_open_fail = true;
   i64 fd = vfs_open("/file.txt", O_RDONLY);
-  assert_int_equal(fd, -ENOENT);
+  assert_int_equal(fd, -ENFILE);
   g_open_fail = false;
 }
 
@@ -1336,9 +1411,10 @@ static void vfs_ioctl_no_ioctl_op_enotty(void **state) {
 
 static void vfs_select_write_no_poll_returns_one(void **state) {
   (void)state;
+  g_stat_type = VFS_FILE;
   vfs_register_fs(&noioctl_fstype);
   vfs_mount("dev2", "/ni3", "noioctlfs");
-  i64 fd = vfs_open("/ni3/f.txt", O_WRONLY);
+  i64 fd = vfs_open("/ni3/f.txt", O_RDONLY);
   assert_true(fd >= 0);
   assert_int_equal(vfs_select_write_ready(fd), 1);
 }
@@ -1383,6 +1459,10 @@ int main(void) {
       cmocka_unit_test_setup(vfs_dup2_same_fd_noop, setup_vfs),
       cmocka_unit_test_setup(vfs_dup_allocates_lowest_fd, setup_vfs),
       cmocka_unit_test_setup(vfs_dup_from_a_minimum, setup_vfs),
+      cmocka_unit_test_setup(vfs_open_checks_the_file, setup_vfs),
+      cmocka_unit_test_setup(vfs_open_creates, setup_vfs),
+      cmocka_unit_test_setup(vfs_checks_the_access_mode, setup_vfs),
+      cmocka_unit_test_setup(vfs_chdir_reports_errors, setup_vfs),
       cmocka_unit_test_setup(vfs_pread_keeps_the_position, setup_vfs),
       cmocka_unit_test_setup(vfs_dup_retains_oft, setup_vfs),
       cmocka_unit_test_setup(vfs_fd_is_valid_false_for_closed, setup_vfs),
@@ -1506,7 +1586,7 @@ int main(void) {
       cmocka_unit_test_setup(vfs_dup2_bad_newfd_ebadf, setup_vfs),
       cmocka_unit_test_setup(vfs_select_write_ready_bad_fd_ebadf, setup_vfs),
       cmocka_unit_test_setup(vfs_select_read_ready_bad_fd_ebadf, setup_vfs),
-      cmocka_unit_test_setup(vfs_open_driver_returns_null_enoent, setup_vfs),
+      cmocka_unit_test_setup(vfs_open_driver_out_of_handles, setup_vfs),
       cmocka_unit_test_setup(vfs_open_oft_full_closes_fh, setup_vfs),
       cmocka_unit_test_setup(vfs_open_no_mount_enoent, setup_vfs),
       cmocka_unit_test_setup(vfs_rmdir_no_mount_enoent, setup_vfs),

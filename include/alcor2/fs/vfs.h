@@ -101,6 +101,12 @@ typedef struct
   void (*close)(fs_handle_t fh);
 
   /**
+   * @brief Create an empty file. @c NULL for a read-only filesystem.
+   * @return 0, @c -EEXIST, or another negative @c -errno.
+   */
+  i64 (*create)(void *fs_data, const char *path);
+
+  /**
    * @brief Read up to @p count bytes from @p fh starting at @p offset.
    * @return Bytes read (0 = EOF), or negative @c -errno.
    */
@@ -227,7 +233,9 @@ typedef struct
 #define O_RDONLY   0x0000 /**< Open for reading only. */
 #define O_WRONLY   0x0001 /**< Open for writing only. */
 #define O_RDWR     0x0002 /**< Open for reading and writing. */
+#define O_ACCMODE  0x0003 /**< The three above. */
 #define O_CREAT    0x0040 /**< Create the file if it does not exist. */
+#define O_EXCL     0x0080 /**< With O_CREAT, fail if it exists. */
 #define O_TRUNC    0x0200 /**< Truncate to zero length on open. */
 #define O_APPEND   0x0400 /**< All writes advance to end-of-file first. */
 #define O_NONBLOCK 0x0800 /**< Only kept for fcntl. */
@@ -331,15 +339,8 @@ i64 vfs_register_fs(const fs_type_t *fstype);
 i64 vfs_mount(const char *source, const char *target, const char *fstype);
 
 /**
- * @brief Open or create a file and install a file descriptor.
- *
- * Resolves @p path (relative paths are anchored to the calling process's CWD),
- * finds the responsible mount via longest-prefix matching, and calls the
- * driver's @c open.  The resulting fd is the lowest available slot.
- *
- * @param path   Absolute or CWD-relative path.
- * @param flags  Open flags: @c O_RDONLY, @c O_WRONLY, @c O_CREAT, etc.
- * @return New file descriptor on success, or negative @c -errno.
+ * @brief Open or create a file.
+ * @return The lowest free descriptor, or negative @c -errno.
  */
 i64 vfs_open(const char *path, u32 flags);
 
@@ -528,7 +529,7 @@ const char *vfs_getcwd(void);
 
 /**
  * @brief Change the calling process's current working directory to @p path.
- * @return 0 on success, @c -ENOTDIR if @p path does not name a directory.
+ * @return 0 on success, or negative @c -errno.
  */
 i64 vfs_chdir(const char *path);
 

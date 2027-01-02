@@ -321,10 +321,10 @@ i64 ext2_readlink(
 );
 
 /**
- * @brief Create a file, or open it if it exists.
- * @return File handle, or NULL on error.
+ * @brief Create an empty file.
+ * @return 0 on success, @c -EEXIST, or another negative -errno.
  */
-ext2_file_t *ext2_create(ext2_volume_t *vol, const char *path);
+i64 ext2_create(ext2_volume_t *vol, const char *path);
 
 /**
  * @brief Create a new directory.
