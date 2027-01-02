@@ -99,8 +99,7 @@ kern_err_t sys_ioctl(u64 fd, u64 request, u64 arg, u64 a4, u64 a5, u64 a6)
 /**
  * @brief Sleep for the duration described by @p req (@c struct @c timespec).
  *
- * Implemented as a sequence of STI/HLT pairs, each ~10 ms.  @p rem is not
- * filled because preemption is cooperative and we don't track elapsed time.
+ * @p rem is not filled, a sleep is never interrupted.
  */
 kern_err_t sys_nanosleep(u64 req, u64 rem, u64 a3, u64 a4, u64 a5, u64 a6)
 {
@@ -179,9 +178,7 @@ kern_err_t sys_readv(u64 fd, u64 iov_ptr, u64 iovcnt, u64 a4, u64 a5, u64 a6)
 /**
  * @brief Gathered-write across @p iovcnt iovecs into @p fd.
  *
- * Each iov is dispatched as a separate ::sys_write - the VFS driver decides
- * how to coalesce. @c tty_write goes through @c fb_console_write whose
- * begin/end pair is idempotent enough that a multi-iov refresh stays cheap.
+ * Each iovec is a separate ::sys_write.
  *
  * @param fd      File descriptor to write to.
  * @param iov     User-space pointer to @c struct @c iovec array.
@@ -421,7 +418,7 @@ static i32 parse_timeval(u64 timeout_ptr, bool *poll_immediate, u64 *wait_ticks)
   return 0;
 }
 
-/** @brief Yield the CPU for one ~10 ms timer tick, then yield to any other
+/** @brief Yield the CPU for one timer tick, then yield to any other
  *         READY user proc.
  *
  * Syscall context runs with interrupts masked, so the timer alone doesn't

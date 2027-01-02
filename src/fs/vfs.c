@@ -220,19 +220,12 @@ static i32 fd_to_oft(i64 fd)
   return idx;
 }
 
-/** @brief Increment the OFT refcount for slot @p idx. */
 void vfs_oft_retain(i32 idx)
 {
   if(idx >= 0 && idx < VFS_MAX_OFT && oft[idx].in_use)
     oft[idx].refcount++;
 }
 
-/**
- * @brief Decrement the OFT refcount for slot @p idx.
- *
- * When the count reaches zero the entry is torn down: ::pipe_oft_release is
- * called for pipe entries; the driver's @c close is called for file entries.
- */
 void vfs_oft_release(i32 idx)
 {
   if(idx < 0 || idx >= VFS_MAX_OFT || !oft[idx].in_use)
@@ -254,15 +247,6 @@ void vfs_oft_release(i32 idx)
   oft[idx].in_use = false;
 }
 
-/**
- * @brief Install a new fd in the calling process pointing at OFT slot @p
- * oft_idx.
- *
- * Searches for the lowest free fd >= 3 (slots 0-2 are reserved for stdio).
- * Does not increment the OFT refcount - the caller owns that responsibility.
- *
- * @return New fd on success, @c -EMFILE if the process fd table is full.
- */
 i64 vfs_install_fd(i32 oft_idx)
 {
   proc_t *p = proc_leader(proc_current());
@@ -275,7 +259,6 @@ i64 vfs_install_fd(i32 oft_idx)
   return -EMFILE;
 }
 
-/** @brief Zero the mount table and OFT. */
 void vfs_init(void)
 {
   kzero(mounts, sizeof(mounts));
@@ -284,7 +267,6 @@ void vfs_init(void)
   file_cache_invalidator = NULL;
 }
 
-/** @brief Register a filesystem driver in the type registry. */
 i64 vfs_register_fs(const fs_type_t *fstype)
 {
   if(fs_registry_count >= 8)
@@ -297,13 +279,6 @@ i64 vfs_register_fs(const fs_type_t *fstype)
   return 0;
 }
 
-/**
- * @brief Mount @p source at @p target using the named filesystem driver.
- *
- * Looks up @p fstype in the driver registry, invokes its @c mount callback to
- * obtain the volume-private pointer, and records the mount in the first free
- * slot.  The mount-point path is normalised before storage.
- */
 i64 vfs_mount(const char *source, const char *target, const char *fstype)
 {
   const fs_type_t *type = NULL;
@@ -343,12 +318,6 @@ i64 vfs_mount(const char *source, const char *target, const char *fstype)
   return 0;
 }
 
-/**
- * @brief Open or create a file and install a file descriptor.
- *
- * Resolves @p path to an absolute form, dispatches to the responsible driver,
- * allocates an OFT entry, and returns the lowest available fd >= 3.
- */
 i64 vfs_open(const char *path, u32 flags)
 {
   char abs[VFS_PATH_MAX];
@@ -397,12 +366,6 @@ i64 vfs_open(const char *path, u32 flags)
   return fd;
 }
 
-/**
- * @brief Read up to @p count bytes from @p fd into @p buf.
- *
- * Pipe read-ends block until data is available or the write end closes.
- * The OFT file offset is advanced by the number of bytes actually read.
- */
 i64 vfs_read(i64 fd, void *buf, u64 count)
 {
   i32 oft_idx = fd_to_oft(fd);
@@ -421,12 +384,6 @@ i64 vfs_read(i64 fd, void *buf, u64 count)
   return bytes;
 }
 
-/**
- * @brief Write @p count bytes from @p buf to @p fd.
- *
- * If @c O_APPEND is set the offset is moved to end-of-file before writing.
- * Pipe write-ends block when the ring buffer is full.
- */
 i64 vfs_write(i64 fd, const void *buf, u64 count)
 {
   i32 oft_idx = fd_to_oft(fd);
@@ -454,12 +411,6 @@ i64 vfs_write(i64 fd, const void *buf, u64 count)
   return bytes;
 }
 
-/**
- * @brief Release a file descriptor and decrement the OFT refcount.
- *
- * The fd slot is cleared in the calling process's table.  The underlying OFT
- * entry is destroyed only when its refcount reaches zero.
- */
 i64 vfs_close(i64 fd)
 {
   proc_t *p = proc_leader(proc_current());
@@ -475,7 +426,6 @@ i64 vfs_close(i64 fd)
   return 0;
 }
 
-/** @brief Stat the node at @p path via the responsible driver. */
 i64 vfs_stat(const char *path, vfs_stat_t *st)
 {
   char abs[VFS_PATH_MAX];
@@ -487,8 +437,6 @@ i64 vfs_stat(const char *path, vfs_stat_t *st)
   return mount->ops->stat(mount->fs_data, rel, st);
 }
 
-/** @brief Stat an open file descriptor, returning synthetic metadata for pipes.
- */
 i64 vfs_fstat(i64 fd, vfs_stat_t *st)
 {
   i32 idx = fd_to_oft(fd);
@@ -567,7 +515,6 @@ void vfs_set_file_cache_invalidator(vfs_file_cache_invalidate_fn invalidate)
   file_cache_invalidator = invalidate;
 }
 
-/** @brief Create a directory at @p path via the responsible driver. */
 i64 vfs_mkdir(const char *path)
 {
   char abs[VFS_PATH_MAX];
@@ -579,7 +526,6 @@ i64 vfs_mkdir(const char *path)
   return mount->ops->mkdir(mount->fs_data, rel);
 }
 
-/** @brief Delete the file at @p path; fails if it is a directory. */
 i64 vfs_unlink(const char *path)
 {
   char abs[VFS_PATH_MAX];
@@ -591,7 +537,6 @@ i64 vfs_unlink(const char *path)
   return mount->ops->unlink(mount->fs_data, rel);
 }
 
-/** @brief Remove the empty directory at @p path. */
 i64 vfs_rmdir(const char *path)
 {
   char abs[VFS_PATH_MAX];
@@ -603,12 +548,6 @@ i64 vfs_rmdir(const char *path)
   return mount->ops->rmdir(mount->fs_data, rel);
 }
 
-/**
- * @brief Reposition the file offset of @p fd.
- *
- * @p whence must be ::SEEK_SET, ::SEEK_CUR, or ::SEEK_END.  Seeking on a
- * pipe returns @c -ESPIPE.  A resulting negative offset returns @c -EINVAL.
- */
 i64 vfs_seek(i64 fd, i64 offset, i32 whence)
 {
   i32 idx = fd_to_oft(fd);
@@ -645,13 +584,6 @@ i64 vfs_seek(i64 fd, i64 offset, i32 whence)
   return target;
 }
 
-/**
- * @brief Fill @p buf with @c dirent64 entries from an open directory fd.
- *
- * Reads as many complete entries as fit within @p count bytes, advancing the
- * OFT directory position on each successful entry.  Returns 0 when exhausted
- * and @c -EINVAL when not even one entry fits.
- */
 i64 vfs_getdents(i64 fd, void *buf, u64 count)
 {
   i32 idx = fd_to_oft(fd);
@@ -695,13 +627,6 @@ i64 vfs_getdents(i64 fd, void *buf, u64 count)
   return (i64)written;
 }
 
-/**
- * @brief Change the calling process's working directory to @p path.
- *
- * The path is validated as an existing directory before updating
- * @c proc_t::cwd.  Returns @c -ENOTDIR if the target does not exist or is
- * not a directory.
- */
 i64 vfs_chdir(const char *path)
 {
   char abs[VFS_PATH_MAX];
@@ -715,12 +640,6 @@ i64 vfs_chdir(const char *path)
   return 0;
 }
 
-/**
- * @brief Return a pointer to the calling process's current working directory.
- *
- * The pointer addresses storage inside the current @c proc_t.  Returns
- * @c "/" when no process is running (early-boot context).
- */
 const char *vfs_getcwd(void)
 {
   proc_t *p = proc_leader(proc_current());
@@ -797,7 +716,6 @@ i64 vfs_rename(const char *oldpath, const char *newpath)
   return 0;
 }
 
-/** @brief Read the target of the symbolic link at @p path into @p buf. */
 i64 vfs_readlink(const char *path, char *buf, u64 cap)
 {
   char abs[VFS_PATH_MAX];
@@ -809,7 +727,6 @@ i64 vfs_readlink(const char *path, char *buf, u64 cap)
   return m->ops->readlink(m->fs_data, rel, buf, cap);
 }
 
-/** @brief Truncate @p fd to exactly @p length bytes via the driver. */
 i64 vfs_ftruncate(i64 fd, u64 length)
 {
   i32 idx = fd_to_oft(fd);
@@ -823,7 +740,6 @@ i64 vfs_ftruncate(i64 fd, u64 length)
   return rc;
 }
 
-/** @brief Dispatch ioctl through the filesystem driver behind @p fd. */
 i64 vfs_ioctl(i64 fd, u64 request, u64 arg)
 {
   i32 idx = fd_to_oft(fd);
@@ -836,7 +752,6 @@ i64 vfs_ioctl(i64 fd, u64 request, u64 arg)
   return oft[idx].ops->ioctl(oft[idx].handle, request, arg);
 }
 
-/** @brief Return the open flags stored in the OFT for @p fd. */
 i64 vfs_get_flags(i64 fd)
 {
   i32 idx = fd_to_oft(fd);
@@ -845,7 +760,6 @@ i64 vfs_get_flags(i64 fd)
   return oft[idx].flags;
 }
 
-/** @brief Overwrite the open flags for @p fd (used by @c fcntl @c F_SETFL). */
 i64 vfs_set_flags(i64 fd, u32 flags)
 {
   i32 idx = fd_to_oft(fd);
@@ -855,8 +769,6 @@ i64 vfs_set_flags(i64 fd, u32 flags)
   return 0;
 }
 
-/** @brief Duplicate @p oldfd into the lowest free fd >= 3 and retain the OFT
- * entry. */
 i64 vfs_dup(i64 oldfd)
 {
   i32 idx = fd_to_oft(oldfd);
@@ -868,12 +780,6 @@ i64 vfs_dup(i64 oldfd)
   return newfd;
 }
 
-/**
- * @brief Duplicate @p oldfd into the specific slot @p newfd.
- *
- * If @p newfd is already open it is silently closed first.  If @p oldfd
- * equals @p newfd the call is a no-op.
- */
 i64 vfs_dup2(i64 oldfd, i64 newfd)
 {
   if(oldfd == newfd)
@@ -891,17 +797,6 @@ i64 vfs_dup2(i64 oldfd, i64 newfd)
   return newfd;
 }
 
-/**
- * @brief Poll @p fd's read end for non-blocking readiness.
- *
- * Pipe write ends are invalid for reading and return @c -EBADF. Pipe read
- * ends consult the ring buffer directly. Other fds delegate to the driver's
- * @c poll op; regular files fall back to "always readable".
- *
- * @param fd  File descriptor.
- * @return 1 if a read would not block, 0 if it would, negative @c -errno
- *         on a bad fd.
- */
 i32 vfs_select_read_ready(i64 fd)
 {
   i32 idx = fd_to_oft(fd);
@@ -916,17 +811,6 @@ i32 vfs_select_read_ready(i64 fd)
   return 1;
 }
 
-/**
- * @brief Poll @p fd's write end for non-blocking readiness.
- *
- * Pipe read ends are invalid for writing and return @c -EBADF. Pipe write
- * ends consult the ring buffer's free space. Other fds delegate to the
- * driver's @c poll op; regular files fall back to "always writable".
- *
- * @param fd  File descriptor.
- * @return 1 if a write would not block, 0 if it would, negative @c -errno
- *         on a bad fd.
- */
 i32 vfs_select_write_ready(i64 fd)
 {
   i32 idx = fd_to_oft(fd);
@@ -941,13 +825,11 @@ i32 vfs_select_write_ready(i64 fd)
   return 1;
 }
 
-/** @brief Return @c true if @p fd is currently open in the calling process. */
 bool vfs_fd_is_valid(i64 fd)
 {
   return fd_to_oft(fd) >= 0;
 }
 
-/** @brief Allocate an OFT entry for one end of a pipe and set its kind. */
 i32 vfs_oft_alloc_pipe(i32 kind, void *pipe)
 {
   i32 idx = oft_alloc();
@@ -958,19 +840,12 @@ i32 vfs_oft_alloc_pipe(i32 kind, void *pipe)
   return idx;
 }
 
-/** @brief Initialise @p fds to the "all closed" state (-1 in every slot). */
 void vfs_proc_init_fds(i32 *fds)
 {
   for(int i = 0; i < VFS_MAX_FD; i++)
     fds[i] = -1;
 }
 
-/**
- * @brief Copy the parent's fd table into the child's after @c fork.
- *
- * Retains every open OFT entry so parent and child hold independent
- * references to the same descriptions.
- */
 void vfs_proc_inherit_fds(
     i32 *child_fds, u8 *child_clox, const i32 *parent_fds, const u8 *parent_clox
 )
@@ -983,12 +858,6 @@ void vfs_proc_inherit_fds(
   }
 }
 
-/**
- * @brief Release all file descriptors held by an exiting process.
- *
- * Calls ::vfs_oft_release for every open slot and sets each entry to -1.
- * OFT entries are destroyed only when their refcount reaches zero.
- */
 void vfs_proc_release_fds(i32 *fds)
 {
   for(int i = 0; i < VFS_MAX_FD; i++) {
@@ -999,12 +868,6 @@ void vfs_proc_release_fds(i32 *fds)
   }
 }
 
-/**
- * @brief Close every fd in the calling process that has @c FD_CLOEXEC set.
- *
- * Called by the @c execve path after the new image is loaded, before waking
- * any vfork-blocked parent.
- */
 void vfs_proc_close_cloexec_fds(void)
 {
   proc_t *p = proc_leader(proc_current());

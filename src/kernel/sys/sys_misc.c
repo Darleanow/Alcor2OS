@@ -183,7 +183,7 @@ kern_err_t
     cmd = FUTEX_CMP_REQUEUE;
 
   if(cmd == FUTEX_WAKE_OP) {
-    /* Full WAKE_OP decode is huge; lld/musl only need forward progress. */
+    /* The operation is not decoded: wake everyone, they check again. */
     u64 k = futex_key_pa(uaddr);
     if(!k)
       return -EFAULT;

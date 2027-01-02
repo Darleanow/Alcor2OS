@@ -3,17 +3,14 @@
  * @brief Virtual File System orchestration layer.
  *
  * The VFS presents a uniform file-descriptor interface to processes while
- * dispatching I/O to interchangeable filesystem drivers.  Three distinct
- * layers are stacked on top of each other:
+ * dispatching I/O to interchangeable filesystem drivers.
  *
- * @par Architecture - **Filesystem drivers** expose a::fs_ops_t table. Each
- * driver registers a::fs_type_t with::vfs_register_fs and is selected by name
- * at mount time. - **Open File Table (OFT)** holds the kernel-side state for
- * every open file description. An OFT entry lives as long as at least one file
- * descriptor references it; the reference count is managed by::vfs_oft_retain
- * and::vfs_oft_release. - **Per-process fd table** maps small integers (file
- * descriptors) to OFT indices. File descriptors 0-2 are reserved for stdio and
- * handled by fallback paths in the I/O syscall layer.
+ * - **Filesystem drivers** expose a ::fs_ops_t table. Each one registers a
+ *   ::fs_type_t with ::vfs_register_fs and is selected by name at mount time.
+ * - The **open file table** holds the state of every open file. An entry lives
+ *   as long as a descriptor refers to it, see ::vfs_oft_retain and
+ *   ::vfs_oft_release.
+ * - The **per-process fd table** maps file descriptors to open files.
  *
  * @par Pipe integration
  * Pipes bypass the filesystem driver: their ::vfs_oft_entry_t carries a

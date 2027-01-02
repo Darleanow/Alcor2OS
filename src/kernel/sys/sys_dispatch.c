@@ -23,7 +23,6 @@
 /**
  * @brief Table of all supported syscalls.
  *
- * Ordered logically but uses explicit indices for RAX mapping.
  * Terminated by ::SYS_END sentinel.
  */
 static const sys_def_t sys_table[] = {
@@ -103,9 +102,6 @@ static const sys_def_t sys_table[] = {
     SYS_END
 };
 
-/**
- * @brief Return the syscall_frame_t for the currently executing syscall.
- */
 syscall_frame_t *syscall_get_current_frame(void)
 {
   proc_t *p = proc_current();
@@ -121,11 +117,6 @@ static const sys_def_t *sys__find(u64 num)
   return NULL;
 }
 
-/**
- * @brief Dispatch a syscall from the architecture-specific entry point.
- *
- * Implements optional tracing and lookup through the declarative syscall table.
- */
 u64 syscall_dispatch(syscall_frame_t *frame)
 {
   u64              num = frame->rax;

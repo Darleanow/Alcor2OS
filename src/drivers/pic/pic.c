@@ -17,12 +17,6 @@
 
 #define PIC_EOI   0x20
 
-/**
- * @brief Initialize and remap the 8259 PIC.
- *
- * Remaps the PIC IRQs from 0-15 to 32-47 to avoid conflicts with CPU
- * exceptions. Initially masks all IRQs (they must be explicitly unmasked).
- */
 void pic_init(void)
 {
   /* ICW1: start initialisation, expect ICW4. */
@@ -54,14 +48,6 @@ void pic_init(void)
   outb(PIC2_DATA, 0xFF);
 }
 
-/**
- * @brief Send End-Of-Interrupt signal to the PIC.
- *
- * Must be called at the end of an IRQ handler to acknowledge the interrupt.
- * Automatically handles both master and slave PIC if needed.
- *
- * @param irq IRQ number (0-15).
- */
 void pic_eoi(u8 irq)
 {
   if(irq >= 8)
@@ -69,13 +55,6 @@ void pic_eoi(u8 irq)
   outb(PIC1_CMD, PIC_EOI);
 }
 
-/**
- * @brief Unmask (enable) an IRQ line.
- *
- * Allows the specified IRQ to trigger interrupts.
- *
- * @param irq IRQ number (0-15).
- */
 void pic_unmask(u8 irq)
 {
   u16 port = (irq < 8) ? PIC1_DATA : PIC2_DATA;

@@ -180,10 +180,6 @@ static void mouse_ps2_irq(u8 irq)
   mouse_post_event(dx, dy, 0, buttons);
 }
 
-/**
- * @brief Enable the AUX port, configure IRQs/clocks, start data reporting.
- * @return @c true if the mouse acknowledged, @c false otherwise.
- */
 bool mouse_ps2_init(void)
 {
   ps2_cmd(PS2_CMD_ENABLE_AUX);

@@ -284,12 +284,6 @@ kern_err_t sys_sigaltstack(u64 ss, u64 old_ss, u64 a3, u64 a4, u64 a5, u64 a6)
 
 /* Signal delivery helpers. */
 
-/**
- * @brief Mark a signal as pending for a process and wake it if blocked.
- *
- * @param pid    Target process ID.
- * @param signum Signal number (1 ... NSIG-1).
- */
 void proc_signal(u64 pid, int signum)
 {
   if(signum <= 0 || signum >= NSIG)
@@ -306,21 +300,8 @@ void proc_signal(u64 pid, int signum)
     p->state = PROC_STATE_READY;
 }
 
-/**
- * @brief Check for deliverable signals and set up a signal frame if needed.
- *
- * Called from syscall_entry (ASM) after syscall_dispatch returns,
- * before restoring user registers. May modify the syscall frame to
- * redirect execution to a signal handler.
- *
- * Delivery layout on user stack (grows down):
- * @code
- *   [new RSP]        -> sa_restorer address  (return address for the handler)
- *   [new RSP + 8]    -> sig_ucontext_t       (saved context for rt_sigreturn)
- * @endcode
- *
- * @param frame Pointer to the syscall_frame_t on the kernel stack.
- */
+/* User stack given to the handler, from the new RSP up: the sa_restorer address
+ * it returns to, then the sig_ucontext_t read by rt_sigreturn. */
 void proc_check_signals(void *frame)
 {
   proc_t *p = proc_current();

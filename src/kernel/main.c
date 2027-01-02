@@ -404,7 +404,7 @@ void kmain(void)
       console_printf("[INIT] %s initialized.\n", p->name);
   }
 
-  /* Launch the init process from boot module 0. */
+  /* The first process is the shell. */
   launch_init();
 
   /* Idle loop (fallback if no init) */

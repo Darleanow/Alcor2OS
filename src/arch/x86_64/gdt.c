@@ -85,13 +85,6 @@ void gdt_set_tss(gdt_tss_entry_t *entry, u64 base)
   entry->reserved    = 0;
 }
 
-/**
- * @brief Initialize the Global Descriptor Table and load the TSS.
- *
- * Sets up kernel code/data segments, user code/data segments (with proper
- * ordering for SYSRET compatibility), and the Task State Segment. Loads
- * the GDT and switches to the new segments.
- */
 void gdt_init(void)
 {
   /* Entry 0 must be a true null descriptor, and the padding slots are
@@ -139,15 +132,6 @@ void gdt_init(void)
   gdt_load(&gdtr);
 }
 
-/**
- * @brief Update the TSS ring-0 stack pointer.
- *
- * Sets the kernel stack pointer used when transitioning from ring 3 to ring 0
- * (e.g., during system calls or interrupts). Each process has its own kernel
- * stack.
- *
- * @param rsp0 New kernel stack pointer (top of kernel stack).
- */
 void tss_set_rsp0(u64 rsp0)
 {
   tss.rsp0 = rsp0;

@@ -44,15 +44,6 @@ static inline bool bitmap_test(u64 page)
   return bitmap[page / BITS_PER_ENTRY] & (1ULL << (page % BITS_PER_ENTRY));
 }
 
-/**
- * @brief Initialize the physical memory manager.
- *
- * Parses the memory map to build a bitmap of free/used pages
- * and reserves kernel memory regions.
- *
- * @param memmap Limine memory map response.
- * @param hhdm_offset Higher-half direct map offset.
- */
 void pmm_init(struct limine_memmap_response *memmap, u64 hhdm_offset)
 {
   hhdm   = hhdm_offset;
@@ -104,14 +95,6 @@ void pmm_init(struct limine_memmap_response *memmap, u64 hhdm_offset)
   }
 }
 
-/**
- * @brief Allocate a single 4KB physical page.
- *
- * Searches the bitmap for the first free page, marks it as allocated,
- * and returns its physical address.
- *
- * @return Physical address of the allocated page, or NULL if out of memory.
- */
 void *pmm_alloc(void)
 {
   if(free_pages == 0)
@@ -132,16 +115,6 @@ void *pmm_alloc(void)
   return 0;
 }
 
-/**
- * @brief Allocate multiple contiguous physical pages.
- *
- * Searches for a contiguous region of free pages, marks them as allocated,
- * and returns the physical address of the first page.
- *
- * @param count Number of pages to allocate.
- * @return Physical address of the first page, or NULL if not enough contiguous
- * memory.
- */
 void *pmm_alloc_pages(u64 count)
 {
   if(count == 0 || free_pages < count)
@@ -168,13 +141,6 @@ void *pmm_alloc_pages(u64 count)
   return 0;
 }
 
-/**
- * @brief Free a single physical page.
- *
- * Marks the page as free in the bitmap, making it available for reallocation.
- *
- * @param addr Physical address of the page to free.
- */
 void pmm_free(void *addr)
 {
   u64 page = (u64)addr / PAGE_SIZE;
@@ -184,14 +150,6 @@ void pmm_free(void *addr)
   }
 }
 
-/**
- * @brief Free multiple contiguous physical pages.
- *
- * Marks a range of pages as free in the bitmap.
- *
- * @param addr Physical address of the first page.
- * @param count Number of pages to free.
- */
 void pmm_free_pages(void *addr, usize count)
 {
   u64 page = (u64)addr / PAGE_SIZE;
@@ -203,19 +161,11 @@ void pmm_free_pages(void *addr, usize count)
   }
 }
 
-/**
- * @brief Get total physical memory size.
- * @return Total memory in bytes.
- */
 u64 pmm_get_total(void)
 {
   return total_pages * PAGE_SIZE;
 }
 
-/**
- * @brief Get free physical memory size.
- * @return Free memory in bytes.
- */
 u64 pmm_get_free(void)
 {
   return free_pages * PAGE_SIZE;

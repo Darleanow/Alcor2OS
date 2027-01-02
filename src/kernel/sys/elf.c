@@ -73,15 +73,6 @@ static void elf_copy_to_mapped(u64 dst_vaddr, const u8 *src, u64 size)
   }
 }
 
-/**
- * @brief Validate ELF64 header.
- *
- * Checks ELF magic number, class (64-bit), endianness (little-endian),
- * file type (executable or dynamic), and machine architecture (x86_64).
- *
- * @param ehdr Pointer to ELF header.
- * @return true if valid, false otherwise.
- */
 bool elf_validate(const Elf64_Ehdr *ehdr)
 {
   /* Check magic number */
@@ -118,20 +109,6 @@ bool elf_validate(const Elf64_Ehdr *ehdr)
   return true;
 }
 
-/**
- * @brief Load an ELF64 executable into memory.
- *
- * Validates the ELF header, iterates through program headers, allocates
- * and maps physical pages for PT_LOAD segments, copies segment data,
- * and fills the elf_info_t structure with entry point and memory range.
- *
- * Must be called while in the target address space.
- *
- * @param data Pointer to ELF file data.
- * @param size Size of ELF file in bytes.
- * @param info Output structure for entry point and memory range.
- * @return 0 on success, -1 on failure.
- */
 int elf_load(const void *data, u64 size, elf_info_t *info)
 {
   const Elf64_Ehdr *ehdr = (const Elf64_Ehdr *)data;
@@ -190,17 +167,6 @@ int elf_load(const void *data, u64 size, elf_info_t *info)
   return 0;
 }
 
-/**
- * @brief Prepare an ELF image for demand-paged loading from a file descriptor.
- *
- * Reads and validates the ELF and program headers, then retains the backing
- * file and records PT_LOAD metadata. Segment pages are populated on faults.
- *
- * @param fd        Open VFS file descriptor.
- * @param info      Output structure for entry point and memory range.
- * @param image_out Receives the retained lazy-image metadata.
- * @return 0 on success, -1 on failure.
- */
 int elf_load_fd(i64 fd, elf_info_t *info, elf_image_t **image_out)
 {
   if(!info || !image_out)

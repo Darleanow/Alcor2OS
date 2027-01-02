@@ -4,7 +4,7 @@
  *
  * Runtime terminal that takes over the framebuffer once kmalloc is up.
  * Maintains an in-RAM text cell grid, parses UTF-8 + ANSI/CSI sequences, blits
- * glyphs via either the compiled-in CP437 bitmap or a userspace-supplied Fira
+ * glyphs via either the compiled-in Latin-1 bitmap or a userspace-supplied Fira
  * atlas (registered via @c FB_CONSOLE_SET_ATLAS).
  *
  * The early boot logger in @c src/drivers/console/console.c stays for messages
@@ -60,10 +60,8 @@ void fb_console_write_raw(const void *buf, size_t len);
 void fb_console_write_end(void);
 
 /**
- * @brief Tick the cursor blink phase. Called from the PIT IRQ (100 Hz).
- *
- * Internally divides by ~50 -> ~2 Hz blink. Any write or input keystroke resets
- * the phase to "on" so the cursor stays visible while the user is interacting.
+ * @brief Tick the cursor blink phase. Called from the PIT IRQ.
+ * Any write makes the cursor visible again.
  */
 void fb_console_tick(void);
 

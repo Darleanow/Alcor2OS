@@ -648,7 +648,7 @@ static u64 kbd_deliver_ready(proc_t *p, char *buf, u64 count)
     u32 rest = p->kbd_ready_len - (u32)to_copy;
     kmemcpy(
         p->kbd_ready, p->kbd_ready + to_copy, rest
-    ); /* src > dst, no overlap */
+    ); /* overlaps, but copies forward */
     p->kbd_ready_len = rest;
   } else
     p->kbd_ready_len = 0;

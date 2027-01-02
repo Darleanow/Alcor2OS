@@ -18,9 +18,6 @@
 /** @brief Kernel heap base address */
 #define KERNEL_HEAP_BASE 0xFFFFFFFF90000000ULL
 
-/** @brief Kernel heap initial address for debug display */
-#define KERNEL_HEAP_BASE_DISPLAY 0x90000000
-
 /** @brief Kernel MMIO arena base (PCI BAR remap targets live here). */
 #define KERNEL_MMIO_BASE 0xFFFFFFFFB0000000ULL
 
@@ -43,7 +40,7 @@
 /** @brief User heap start for brk() allocations (1GB) */
 #define USER_HEAP_START 0x0000000040000000ULL
 
-/* 256 GiB; must stay below USER_SPACE_END */
+/* 16 GiB, must stay below USER_SPACE_END */
 #define USER_MMAP_BASE 0x0000000400000000ULL
 
 /** @} */
