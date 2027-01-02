@@ -284,13 +284,8 @@ kern_err_t sys_sigaltstack(u64 ss, u64 old_ss, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a4;
   (void)a5;
   (void)a6;
-  struct
-  {
-    u64 sp;
-    i32 flags;
-    u64 size;
-  } disabled = {.flags = 2 /* SS_DISABLE */};
-  return old_ss ? copy_to_user(old_ss, &disabled, sizeof(disabled)) : 0;
+  const u64 disabled[] = {0, 2, 0}; /* ss_sp, SS_DISABLE, ss_size */
+  return old_ss ? copy_to_user(old_ss, disabled, sizeof(disabled)) : 0;
 }
 
 /* Signal delivery helpers. */
