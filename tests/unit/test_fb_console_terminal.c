@@ -12,8 +12,6 @@
 #define COLS 10
 #define ROWS 5
 
-fb_console_ctx_t fb_ctx;
-
 void             *kmalloc(u64 size)
 {
   return malloc(size);
@@ -35,6 +33,22 @@ void             draw_cell(const fb_cell_t *c, int col, int row)
 }
 
 void clear_framebuffer(void) {}
+
+u8   bytes_pp_from_bpp(u16 bpp)
+{
+  return (u8)(bpp / 8);
+}
+
+static u64 now_ns;
+u64        pit_get_ns(void)
+{
+  return now_ns;
+}
+
+bool arrow_moved(void)
+{
+  return false;
+}
 
 static bool arrow_over; /* covers cell (1, 1) */
 static int  arrow_draws;
@@ -181,6 +195,40 @@ static void draws_only_what_changed(void **state)
   assert_int_equal(cells_drawn(), 3); /* ab and c, then c has left */
 }
 
+static int cells_at_tick(u64 ms)
+{
+  drawn  = 0;
+  now_ns = ms * 1000000;
+  fb_console_tick();
+  return drawn;
+}
+
+/* The shell rewrites its line with several writes: the caret must not be seen
+ * at the start of the line in between */
+static void waits_for_the_end_of_an_update(void **state)
+{
+  (void)state;
+  now_ns = 0;
+  fb_console_write("$ ab", 4);
+  assert_int_equal(cells_at_tick(4), ROWS * COLS);
+
+  now_ns = 10000000;
+  fb_console_write("\r\033[K", 4);
+  assert_int_equal(cells_at_tick(11), 0);
+  fb_console_write("$ abc", 5);
+  assert_int_equal(cells_at_tick(12), 0);
+  assert_int_equal(cells_at_tick(14), 2); /* c and the caret */
+
+  /* Without a pause */
+  int ticks = 0;
+  now_ns    = 100000000;
+  do {
+    fb_console_write("x", 1);
+    ticks++;
+  } while(cells_at_tick(100 + (u64)ticks) == 0);
+  assert_in_range(ticks, 16, 18);
+}
+
 static void reverse_blink_and_caret(void **state)
 {
   (void)state;
@@ -277,6 +325,7 @@ int main(void)
       cmocka_unit_test_setup(insert_and_delete_lines, setup),
       cmocka_unit_test_setup(private_modes, setup),
       cmocka_unit_test_setup(draws_only_what_changed, setup),
+      cmocka_unit_test_setup(waits_for_the_end_of_an_update, setup),
       cmocka_unit_test_setup(reverse_blink_and_caret, setup),
       cmocka_unit_test_setup(history_comes_back, setup),
       cmocka_unit_test_setup(arrow_stays_above_the_cells, setup),

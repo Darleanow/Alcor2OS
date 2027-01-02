@@ -178,7 +178,8 @@ typedef struct
 
   /* Dates in ns since boot. */
   u64  next_blink;
-  u64  next_render;
+  u64  first_write; /* since the last render */
+  u64  last_write;
   bool render_pending;
 
   /* DECCKM: when set, cursor keys send SS3 (\EOA) instead of CSI (\E[A).

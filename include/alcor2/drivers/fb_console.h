@@ -35,7 +35,7 @@
 bool fb_console_init(void *fb, u64 width, u64 height, u64 pitch, u16 bpp);
 
 /** @brief Print UTF-8 text with ANSI escape sequences. Not for interrupts. The
- * screen can follow up to 16 ms later. */
+ * timer draws it, at most 20 ms later. */
 void fb_console_write(const void *buf, size_t len);
 
 /** @brief Draw what is late, blink, scroll and follow the mouse. Called by the

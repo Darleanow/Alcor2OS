@@ -15,18 +15,13 @@
 
 fb_console_ctx_t fb_ctx;
 
-/** @brief Shortest time between two renders. What changes in between is drawn
- * by the timer, so a program that prints a lot does not wait for the screen. */
-#define RENDER_PERIOD_NS 16000000ull
+/* The timer draws, once the program stops writing: an update made of several
+ * writes must not show its steps, like a cursor at the start of the line. A
+ * program that never stops is drawn at 60 Hz. */
+#define QUIET_NS        2000000ull
+#define RENDER_LATE_NS  16000000ull
 
-#define BLINK_PERIOD_NS  500000000ull
-
-static void render_now(u64 now)
-{
-  render();
-  fb_ctx.render_pending = false;
-  fb_ctx.next_render    = now + RENDER_PERIOD_NS;
-}
+#define BLINK_PERIOD_NS 500000000ull
 
 bool fb_console_init(void *fb, u64 width, u64 height, u64 pitch, u16 bpp)
 {
@@ -59,14 +54,15 @@ void fb_console_write(const void *buf, size_t len)
   for(size_t i = 0; i < len; i++)
     feed_byte(bytes[i]);
 
-  u64 now               = pit_get_ns();
-  fb_ctx.view           = 0;
-  fb_ctx.blink_on       = true;
-  fb_ctx.next_blink     = now + BLINK_PERIOD_NS;
+  u64 now           = pit_get_ns();
+  fb_ctx.view       = 0;
+  fb_ctx.blink_on   = true;
+  fb_ctx.next_blink = now + BLINK_PERIOD_NS;
+  fb_ctx.last_write = now;
+  if(!fb_ctx.render_pending)
+    fb_ctx.first_write = now;
   fb_ctx.render_pending = true;
-  if(now >= fb_ctx.next_render)
-    render_now(now);
-  fb_ctx.writing = false;
+  fb_ctx.writing        = false;
 }
 
 void fb_console_tick(void)
@@ -81,8 +77,13 @@ void fb_console_tick(void)
   }
   if(apply_scroll_request() || arrow_moved())
     fb_ctx.render_pending = true;
-  if(fb_ctx.render_pending && now >= fb_ctx.next_render)
-    render_now(now);
+
+  bool quiet = now - fb_ctx.last_write >= QUIET_NS;
+  bool late  = now - fb_ctx.first_write >= RENDER_LATE_NS;
+  if(fb_ctx.render_pending && (quiet || late)) {
+    render();
+    fb_ctx.render_pending = false;
+  }
 }
 
 void fb_console_get_size(int *cols, int *rows)
@@ -124,7 +125,8 @@ void fb_console_reclaim(void)
   if(fb_ctx.cells) {
     fb_ctx.started = true;
     forget_screen();
-    render_now(pit_get_ns());
+    render();
+    fb_ctx.render_pending = false;
   }
   fb_ctx.yielded = false;
 }
