@@ -1,6 +1,6 @@
 /**
  * @file grendizer.c
- * @brief Command line parsing: options, subcommands and their help.
+ * @brief Command line parsing: options and their help.
  */
 
 #include <grendizer.h>
@@ -12,8 +12,7 @@
 #include <string.h>
 
 /** @brief Widest left column of the help, longer names stick out. */
-#define OPTION_COLUMN  32
-#define COMMAND_COLUMN 24
+#define OPTION_COLUMN 32
 
 /** @brief Where the error messages go, stderr without a buffer. */
 typedef struct
@@ -282,99 +281,4 @@ int gr_parse(
   rest->argc = count;
   rest->argv = count > 0 ? argv + 1 : NULL;
   return GR_OK;
-}
-
-static const gr_cmd *gr__find_cmd(const gr_cmd *parent, const char *name)
-{
-  for(size_t i = 0; i < parent->child_count; i++) {
-    const gr_cmd *cmd = &parent->children[i];
-    if(cmd->name && strcmp(cmd->name, name) == 0)
-      return cmd;
-  }
-  return NULL;
-}
-
-/** @brief Print the help of @p cmd, @p path is the program and its parents. */
-static void gr__print_cmd(const gr_cmd *cmd, const char *path)
-{
-  bool group = cmd->child_count > 0;
-  (void)printf(
-      "Usage: %s %s\n", path, group ? "<command> [...]" : "[arguments]"
-  );
-  if(cmd->summary)
-    (void)printf("\n%s\n", cmd->summary);
-  if(cmd->details)
-    (void)printf("\n%s\n", cmd->details);
-  if(!group)
-    return;
-
-  int column = 0;
-  for(size_t i = 0; i < cmd->child_count; i++) {
-    int len = cmd->children[i].name ? (int)strlen(cmd->children[i].name) : 0;
-    if(len > column)
-      column = len < COMMAND_COLUMN ? len : COMMAND_COLUMN;
-  }
-  (void)printf("\nCommands:\n");
-  for(size_t i = 0; i < cmd->child_count; i++) {
-    const gr_cmd *child = &cmd->children[i];
-    if(child->name)
-      (void)printf(
-          "  %-*s  %s\n", column, child->name,
-          child->summary ? child->summary : ""
-      );
-  }
-  (void)printf("\nRun '%s help <command>' for details.\n", path);
-}
-
-int gr_dispatch(const gr_app *app, int argc, char **argv)
-{
-  if(!app || !argv || !app->commands || app->command_count == 0) {
-    (void)fputs("gr_dispatch: bad argument\n", stderr);
-    return 2;
-  }
-
-  const char  *prog = gr__progname(app->program, argc > 0 ? argv[0] : NULL);
-  const gr_cmd root = {
-      .summary     = app->blurb,
-      .children    = app->commands,
-      .child_count = app->command_count,
-  };
-  const gr_cmd *cmd  = &root;
-  bool          help = false;
-  char          path[256];
-  (void)snprintf(path, sizeof path, "%s", prog);
-
-  int i = 1;
-  for(; i < argc && cmd->child_count > 0; i++) {
-    if(strcmp(argv[i], "help") == 0 || strcmp(argv[i], "--help") == 0) {
-      help = true;
-      continue;
-    }
-    cmd = gr__find_cmd(cmd, argv[i]);
-    if(!cmd) {
-      (void)fprintf(
-          stderr, "%s: unknown command '%s'\nRun '%s help' for usage.\n", prog,
-          argv[i], prog
-      );
-      return 2;
-    }
-    size_t len = strlen(path);
-    (void)snprintf(path + len, sizeof path - len, " %s", cmd->name);
-  }
-
-  if(help && i < argc) {
-    (void)fprintf(stderr, "%s: '%s' has no subcommands\n", prog, path);
-    return 2;
-  }
-  if(i < argc && (strcmp(argv[i], "--help") == 0 || strcmp(argv[i], "-h") == 0))
-    help = true;
-  if(help || cmd->child_count > 0) {
-    gr__print_cmd(cmd, path);
-    return 0;
-  }
-  if(!cmd->run) {
-    (void)fprintf(stderr, "%s: '%s' does nothing\n", prog, path);
-    return 2;
-  }
-  return cmd->run(app->userdata, i < argc ? argc - i : 0, argv + i);
 }

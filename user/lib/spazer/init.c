@@ -148,18 +148,3 @@ int spz_clamp(int val, int max)
     return max;
   return val;
 }
-
-spz_rect_t spz_clamp_to_screen(spz_rect_t r)
-{
-  int max_rows = LINES;
-  int max_cols = COLS;
-  if(r.y < 0)
-    r.y = 0;
-  if(r.x < 0)
-    r.x = 0;
-  if(r.y + r.rows > max_rows)
-    r.rows = max_rows - r.y;
-  if(r.x + r.cols > max_cols)
-    r.cols = max_cols - r.x;
-  return r;
-}

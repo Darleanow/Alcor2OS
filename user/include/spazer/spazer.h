@@ -60,60 +60,7 @@ extern "C"
   int spz_init(void);
 
   /** @brief Forget spz_init(). The caller still calls endwin(). */
-  void                     spz_shutdown(void);
-
-  typedef struct spz_panel spz_panel_t;
-
-  /**
-   * @brief Create a framed panel on the screen.
-   *
-   * @param r      On-screen rectangle, frame included. Clamped to stdscr.
-   * @param title  Centred title text drawn in the top border, NULL for none.
-   * @param b      Border style; @c SPZ_BORDER_NONE leaves the full rect
-   *               available as the body.
-   * @return       Heap-allocated handle, NULL on allocation failure. Caller
-   *               owns; pair with @ref spz_panel_del.
-   */
-  spz_panel_t *spz_panel_new(spz_rect_t r, const char *title, spz_border_t b);
-
-  /**
-   * @brief Destroy a panel and free its windows.
-   *
-   * @param p  Panel to destroy. NULL is a no-op.
-   */
-  void spz_panel_del(spz_panel_t *p);
-
-  /**
-   * @brief Return the window used to draw the panel contents.
-   *
-   * Owned by the panel; do not @c delwin it. Valid until @ref spz_panel_del.
-   *
-   * @return   Body @c WINDOW pointer, or NULL if @p p is NULL.
-   */
-  WINDOW *spz_panel_body(spz_panel_t *p);
-
-  /**
-   * @brief Replace the title and force a frame repaint on next refresh.
-   *
-   * @param title  New title text, NULL to clear.
-   */
-  void spz_panel_set_title(spz_panel_t *p, const char *title);
-
-  /**
-   * @brief Push the panel's frame + body to the screen.
-   *
-   * Internally uses @c wnoutrefresh on both windows and a single @c doupdate.
-   */
-  void spz_panel_refresh(spz_panel_t *p);
-
-  /**
-   * @brief Mark the whole panel dirty so the next refresh repaints from
-   *        scratch.
-   *
-   * Use after a resize, after toggling colour pairs at runtime, or after a
-   * low-level escape sequence bypassed ncurses' virtual screen.
-   */
-  void                   spz_panel_invalidate(spz_panel_t *p);
+  void                   spz_shutdown(void);
 
   typedef struct spz_pad spz_pad_t;
 
@@ -149,17 +96,6 @@ extern "C"
    * @return   Pad @c WINDOW pointer, or NULL if @p p is NULL.
    */
   WINDOW *spz_pad_buffer(spz_pad_t *p);
-
-  /**
-   * @brief Set the top-left viewport offset into the pad.
-   *
-   * Negative values clamp to 0; values past @c virt - viewport_size clamp
-   * to the last fully-visible row/column.
-   *
-   * @param row  Top-left row of the viewport, in pad coordinates.
-   * @param col  Top-left column of the viewport, in pad coordinates.
-   */
-  void spz_pad_scroll_to(spz_pad_t *p, int row, int col);
 
   /**
    * @brief Set the cursor in pad-virtual coordinates and slide the viewport
@@ -201,51 +137,12 @@ extern "C"
   void spz_statusbar(const spz_bar_t *bar);
 
   /**
-   * @brief Paint a one-row bar at the top of the screen.
-   *
-   * @param bar  Bar specification; NULL fields are skipped. Style defaults to
-   *             @c SPZ_STYLE_TITLE if zero.
-   */
-  void spz_headerbar(const spz_bar_t *bar);
-
-  typedef struct
-  {
-    spz_rect_t         rect;
-    const char        *title;
-    const char *const *items;
-    int                n_items;
-    int                initial;
-  } spz_menu_t;
-
-  /**
-   * @brief Run a modal menu.
-   *
-   * Blocks until the user picks an item with Enter or aborts with ESC.
-   * Restores the screen contents under the menu on return.
-   *
-   * @param m  Menu spec. @c initial is clamped to @c [0, n_items).
-   * @return   Selected index, or -1 on ESC / error.
-   */
-  int spz_menu_run(const spz_menu_t *m);
-
-  /**
    * @brief Draw a styled label at @p (y, x) in @p win.
    *
    * @param text   UTF-8 text. NULL is a no-op.
    */
   void
       spz_label(WINDOW *win, int y, int x, const char *text, spz_style_t style);
-
-  /**
-   * @brief Render a horizontal progress bar @p width cells wide.
-   *
-   * @param width  Total cell width of the bar.
-   * @param den    Total units; clamped to 1 to avoid division by zero.
-   */
-  void spz_progress(WINDOW *win, int y, int x, int width, int num, int den);
-
-  /** @brief Blank a region using the window's current background attribute. */
-  void spz_clear_region(WINDOW *win, int y, int x, int rows, int cols);
 
   typedef enum
   {
