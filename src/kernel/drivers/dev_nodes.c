@@ -23,6 +23,7 @@
 #include <alcor2/ktermios.h>
 #include <alcor2/mm/vmm.h>
 #include <alcor2/proc/proc.h>
+#include <alcor2/sys/user.h>
 #include <alcor2/types.h>
 
 /**
@@ -114,38 +115,6 @@ static i64 tty_write(void *ctx, const void *buf, u64 count, u64 offset)
 }
 
 /**
- * @brief Helper to safely copy @p n bytes from kernel to a user-space pointer.
- *
- * @param uptr  User-space destination address.
- * @param src   Kernel source pointer.
- * @param n     Byte count.
- * @return 0 on success, @c -EFAULT if the range is invalid.
- */
-static i64 copy_to_user(u64 uptr, const void *src, u64 n)
-{
-  if(!vmm_is_user_range((void *)uptr, n))
-    return -EFAULT;
-  kmemcpy((void *)uptr, src, n);
-  return 0;
-}
-
-/**
- * @brief Helper to safely copy @p n bytes from user-space to a kernel buffer.
- *
- * @param dst   Kernel destination.
- * @param uptr  User-space source address.
- * @param n     Byte count.
- * @return 0 on success, @c -EFAULT if the range is invalid.
- */
-static i64 copy_from_user(void *dst, u64 uptr, u64 n)
-{
-  if(!vmm_is_user_range((void *)uptr, n))
-    return -EFAULT;
-  kmemcpy(dst, (const void *)uptr, n);
-  return 0;
-}
-
-/**
  * @brief Forward an ioctl request to fb_console.
  *
  * Handles @c FB_CONSOLE_SET_ATLAS, @c FB_CONSOLE_YIELD, @c FB_CONSOLE_RECLAIM.
@@ -160,10 +129,9 @@ static i64 copy_from_user(void *dst, u64 uptr, u64 n)
 static i64 fb_console_ioctl_forward(u64 request, u64 arg)
 {
   if(request == FB_CONSOLE_SET_ATLAS) {
-    if(!vmm_is_user_range((void *)arg, sizeof(fb_console_atlas_t)))
-      return -EFAULT;
     fb_console_atlas_t meta;
-    kmemcpy(&meta, (void *)arg, sizeof(meta));
+    if(copy_from_user(&meta, arg, sizeof(meta)) < 0)
+      return -EFAULT;
     return fb_console_set_atlas(&meta) == 0 ? 0 : -EINVAL;
   }
   if(request == FB_CONSOLE_YIELD) {
@@ -200,7 +168,7 @@ static i64 tty_ioctl(void *ctx, u64 request, u64 arg)
     return copy_to_user(arg, &w, sizeof(w));
   }
   case KTERM_TIOCSWINSZ:
-    if(!vmm_is_user_range((void *)arg, sizeof(k_winsize_t)))
+    if(!user_range_ok(arg, sizeof(k_winsize_t)))
       return -EFAULT;
     return 0;
   case KTERM_TCGETS:

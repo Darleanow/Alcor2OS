@@ -12,6 +12,7 @@
 #include <alcor2/mm/heap.h>
 #include <alcor2/mm/vmm.h>
 #include <alcor2/proc/signal.h>
+#include <alcor2/sys/user.h>
 #include <alcor2/types.h>
 #include <kernel/drivers/fb_console/internal.h>
 
@@ -30,10 +31,10 @@ static bool validate_atlas_meta(const fb_console_atlas_t *meta, u64 *cp_bytes)
 {
   if(!meta || !atlas_meta_is_sane(meta))
     return false;
-  if(!vmm_is_user_range((void *)(u64)meta->pixels_user, meta->pixels_size))
+  if(!user_range_ok(meta->pixels_user, meta->pixels_size))
     return false;
   *cp_bytes = (u64)meta->n_cp * sizeof(u32);
-  if(!vmm_is_user_range((void *)(u64)meta->cp_map_user, *cp_bytes))
+  if(!user_range_ok(meta->cp_map_user, *cp_bytes))
     return false;
   return true;
 }

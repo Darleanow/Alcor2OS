@@ -1,4 +1,5 @@
 #include "test_common.h"
+#include "user_mocks.h"
 
 #include <alcor2/proc/proc.h>
 #include <alcor2/types.h>

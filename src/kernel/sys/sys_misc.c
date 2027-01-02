@@ -9,11 +9,7 @@
 #include <alcor2/mm/vmm.h>
 #include <alcor2/proc/proc.h>
 #include <alcor2/sys/internal.h>
-
-static inline bool user_buf_ok(u64 ptr, u64 size)
-{
-  return ptr && vmm_is_user_range((void *)ptr, size);
-}
+#include <alcor2/sys/user.h>
 
 kern_err_t sys_uname(u64 buf, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
 {
@@ -31,7 +27,7 @@ kern_err_t sys_uname(u64 buf, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
     char version[65];
     char machine[65];
   } *u = (void *)buf;
-  if(!user_buf_ok(buf, sizeof(*u)))
+  if(!user_range_ok(buf, sizeof(*u)))
     return -EFAULT;
 
   kzero(u, sizeof(*u));
@@ -51,7 +47,7 @@ kern_err_t sys_gettimeofday(u64 tv, u64 tz, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_buf_ok(tv, 16))
+  if(!user_range_ok(tv, 16))
     return -EFAULT;
 
   struct
@@ -105,7 +101,7 @@ static u64 futex_key_pa(u64 uaddr)
 
 static bool futex_read_u32(u64 uaddr, u32 *out)
 {
-  if(!user_buf_ok(uaddr, sizeof(u32)))
+  if(!user_range_ok(uaddr, sizeof(u32)))
     return false;
   u64 pa = vmm_get_phys(uaddr);
   if(!pa)
@@ -252,7 +248,7 @@ kern_err_t
         return -EAGAIN;
     }
 
-    if(!user_buf_ok(uaddr2, sizeof(u32)))
+    if(!user_range_ok(uaddr2, sizeof(u32)))
       return -EFAULT;
 
     u64 k1 = futex_key_pa(uaddr);
@@ -282,7 +278,7 @@ kern_err_t sys_clock_gettime(u64 clk, u64 tp, u64 a3, u64 a4, u64 a5, u64 a6)
     i64 s;
     i64 ns;
   } *ts = (void *)tp;
-  if(!user_buf_ok(tp, sizeof(*ts)))
+  if(!user_range_ok(tp, sizeof(*ts)))
     return -EFAULT;
 
   u64 ns = pit_get_ns();
@@ -324,7 +320,7 @@ kern_err_t sys_sched_getaffinity(
   if(cpusetsize == 0 || !mask)
     return -EINVAL;
 
-  if(!vmm_is_user_range((void *)mask, cpusetsize))
+  if(!user_range_ok(mask, cpusetsize))
     return -EFAULT;
 
   u8 *m = (u8 *)mask;
@@ -383,7 +379,7 @@ kern_err_t sys_getrlimit(u64 resource, u64 rlim, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_buf_ok(rlim, sizeof(struct k_rlimit)))
+  if(!user_range_ok(rlim, sizeof(struct k_rlimit)))
     return -EFAULT;
 
   fill_default_rlimit(resource, (struct k_rlimit *)rlim);
@@ -400,7 +396,7 @@ kern_err_t sys_prlimit64(
   (void)a6;
 
   if(old_limit) {
-    if(!user_buf_ok(old_limit, sizeof(struct k_rlimit)))
+    if(!user_range_ok(old_limit, sizeof(struct k_rlimit)))
       return -EFAULT;
     fill_default_rlimit(resource, (struct k_rlimit *)old_limit);
   }

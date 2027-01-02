@@ -167,6 +167,9 @@ kern_err_t sys_mprotect(u64 addr, u64 len, u64 prot, u64 a4, u64 a5, u64 a6)
   if(len == 0)
     return 0;
 
+  if(!vmm_is_user_range((void *)addr, len))
+    return -ENOMEM;
+
   u64 aligned_start = page_align_down(addr);
   u64 aligned_end   = page_align_up(addr + len);
   u64 map_flags     = build_vmm_flags(prot);
@@ -216,13 +219,12 @@ kern_err_t sys_brk(u64 addr, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
     u64 old_end = page_align_up(p->program_break);
     u64 new_end = page_align_up(addr);
 
-    for(u64 page_addr = old_end; page_addr < new_end; page_addr += PAGE_SIZE) {
-      u64 phys = (u64)pmm_alloc();
-      if(!phys)
-        return (kern_err_t)p->program_break;
-      vmm_map(page_addr, phys, VMM_PRESENT | VMM_WRITE | VMM_USER);
-      kzero((u8 *)(phys + vmm_get_hhdm()), PAGE_SIZE);
-    }
+    /* Keeps the pages of an earlier call that ran out of memory. */
+    if(addr > USER_MMAP_BASE ||
+       !vmm_map_range_alloc(
+           old_end, (new_end - old_end) / PAGE_SIZE, VMM_WRITE | VMM_USER
+       ))
+      return (kern_err_t)p->program_break;
     p->program_break = addr;
   }
   return (kern_err_t)p->program_break;

@@ -17,13 +17,7 @@
 #include <alcor2/mm/vmm.h>
 #include <alcor2/proc/proc.h>
 #include <alcor2/sys/internal.h>
-
-/** @brief Return @c true if @p ptr..@p ptr+size is a valid user read/write
- * range. */
-static inline bool user_rw_ok(u64 ptr, u64 size)
-{
-  return ptr && vmm_is_user_range((void *)ptr, size);
-}
+#include <alcor2/sys/user.h>
 
 /**
  * @brief Read up to @p count bytes from @p fd into @p buf.
@@ -41,7 +35,7 @@ kern_err_t sys_read(u64 fd, u64 buf, u64 count, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_rw_ok(buf, count))
+  if(!user_range_ok(buf, count))
     return -EFAULT;
   if(count == 0)
     return 0;
@@ -64,7 +58,7 @@ kern_err_t sys_write(u64 fd, u64 buf, u64 count, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_rw_ok(buf, count))
+  if(!user_range_ok(buf, count))
     return -EFAULT;
   if(count == 0)
     return 0;
@@ -115,7 +109,7 @@ kern_err_t sys_nanosleep(u64 req, u64 rem, u64 a3, u64 a4, u64 a5, u64 a6)
     i64 nsec;
   };
 
-  if(!user_rw_ok(req, sizeof(struct timespec)))
+  if(!user_range_ok(req, sizeof(struct timespec)))
     return -EFAULT;
 
   const struct timespec *ts = (const struct timespec *)req;
@@ -142,7 +136,7 @@ struct iovec
   u64   iov_len;
 };
 
-#define SYS_READV_IOV_MAX 1024
+#define IOV_MAX 1024
 
 kern_err_t sys_readv(u64 fd, u64 iov_ptr, u64 iovcnt, u64 a4, u64 a5, u64 a6)
 {
@@ -150,9 +144,9 @@ kern_err_t sys_readv(u64 fd, u64 iov_ptr, u64 iovcnt, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(iovcnt == 0 || iovcnt > SYS_READV_IOV_MAX)
+  if(iovcnt == 0 || iovcnt > IOV_MAX)
     return -EINVAL;
-  if(!iov_ptr || !user_rw_ok(iov_ptr, iovcnt * sizeof(struct iovec)))
+  if(!user_range_ok(iov_ptr, iovcnt * sizeof(struct iovec)))
     return -EFAULT;
 
   const struct iovec *vec   = (const struct iovec *)iov_ptr;
@@ -161,7 +155,7 @@ kern_err_t sys_readv(u64 fd, u64 iov_ptr, u64 iovcnt, u64 a4, u64 a5, u64 a6)
   for(u64 i = 0; i < iovcnt; i++) {
     if(!vec[i].iov_base || vec[i].iov_len == 0)
       continue;
-    if(!user_rw_ok((u64)vec[i].iov_base, vec[i].iov_len))
+    if(!user_range_ok((u64)vec[i].iov_base, vec[i].iov_len))
       return -EFAULT;
 
     u64 chunk = sys_read(fd, (u64)vec[i].iov_base, vec[i].iov_len, 0, 0, 0);
@@ -191,7 +185,9 @@ kern_err_t sys_writev(u64 fd, u64 iov, u64 iovcnt, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!iov)
+  if(iovcnt > IOV_MAX)
+    return -EINVAL;
+  if(iovcnt && !user_range_ok(iov, iovcnt * sizeof(struct iovec)))
     return -EFAULT;
 
   const struct iovec *vec   = (const struct iovec *)iov;
@@ -406,7 +402,7 @@ static i32 parse_timeval(u64 timeout_ptr, bool *poll_immediate, u64 *wait_ticks)
     i64 nsec_usec;
   } tv;
 
-  if(!user_rw_ok(timeout_ptr, sizeof(tv)))
+  if(!user_range_ok(timeout_ptr, sizeof(tv)))
     return -EFAULT;
   kmemcpy(&tv, (void *)timeout_ptr, sizeof(tv));
   if(tv.sec < 0 || tv.nsec_usec < 0 || tv.nsec_usec >= 1000000)
@@ -489,17 +485,17 @@ kern_err_t sys_select(
   kzero(ein, sizeof(ein));
 
   if(readfds) {
-    if(!user_rw_ok(readfds, (u64)nlongs * sizeof(unsigned long)))
+    if(!user_range_ok(readfds, (u64)nlongs * sizeof(unsigned long)))
       return -EFAULT;
     kmemcpy(rin, (void *)readfds, (u64)nlongs * sizeof(unsigned long));
   }
   if(writefds) {
-    if(!user_rw_ok(writefds, (u64)nlongs * sizeof(unsigned long)))
+    if(!user_range_ok(writefds, (u64)nlongs * sizeof(unsigned long)))
       return -EFAULT;
     kmemcpy(win, (void *)writefds, (u64)nlongs * sizeof(unsigned long));
   }
   if(exceptfds) {
-    if(!user_rw_ok(exceptfds, (u64)nlongs * sizeof(unsigned long)))
+    if(!user_range_ok(exceptfds, (u64)nlongs * sizeof(unsigned long)))
       return -EFAULT;
     kmemcpy(ein, (void *)exceptfds, (u64)nlongs * sizeof(unsigned long));
   }
@@ -570,7 +566,7 @@ kern_err_t sys_poll(u64 fds, u64 nfds_u, u64 timeout_u, u64 a4, u64 a5, u64 a6)
 
   u32 nfds = (u32)nfds_u;
   if(nfds != 0 &&
-     (!fds || !user_rw_ok(fds, (u64)nfds * sizeof(poll__fd_abi_t))))
+     (!fds || !user_range_ok(fds, (u64)nfds * sizeof(poll__fd_abi_t))))
     return -EFAULT;
 
   i32            timeout_ms = (i32)timeout_u;

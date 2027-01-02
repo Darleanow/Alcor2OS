@@ -15,6 +15,7 @@
 #include <alcor2/fs/vfs.h>
 #include <alcor2/kstdlib.h>
 #include <alcor2/mm/vmm.h>
+#include <alcor2/sys/user.h>
 
 #define RING_CAP 256
 
@@ -52,8 +53,6 @@ static i64 mouse_dev_read(void *ctx, void *buf, u64 count, u64 offset)
   (void)offset;
   if(count < sizeof(alcor2_mouse_event_t))
     return -EINVAL;
-  if(!vmm_is_user_range(buf, sizeof(alcor2_mouse_event_t)))
-    return -EFAULT;
 
   /* Non-blocking: return EAGAIN immediately if the ring is empty.
    * Callers that need blocking reads should use poll()/select() first. */
@@ -90,27 +89,20 @@ static i64 mouse_dev_ioctl(void *ctx, u64 request, u64 arg)
   (void)ctx;
   switch(request) {
   case ALCOR2_IOC_MOUSE_SET_RELATIVE: {
-    if(!vmm_is_user_range((const void *)arg, sizeof(u32)))
-      return -EFAULT;
     u32 v;
-    kmemcpy(&v, (const void *)arg, sizeof(v));
+    if(copy_from_user(&v, arg, sizeof(v)) < 0)
+      return -EFAULT;
     mouse_set_relative(v != 0);
     return 0;
   }
   case ALCOR2_IOC_MOUSE_GET_RELATIVE: {
-    if(!vmm_is_user_range((void *)arg, sizeof(u32)))
-      return -EFAULT;
     u32 v = mouse_is_relative() ? 1u : 0u;
-    kmemcpy((void *)arg, &v, sizeof(v));
-    return 0;
+    return copy_to_user(arg, &v, sizeof(v));
   }
   case ALCOR2_IOC_MOUSE_GET_POS: {
-    if(!vmm_is_user_range((void *)arg, sizeof(mouse_pos_t)))
-      return -EFAULT;
     mouse_pos_t p;
     mouse_get_cursor(&p.x, &p.y);
-    kmemcpy((void *)arg, &p, sizeof(p));
-    return 0;
+    return copy_to_user(arg, &p, sizeof(p));
   }
   default:
     return -ENOTTY;

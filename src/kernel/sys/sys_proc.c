@@ -11,9 +11,11 @@
 #include <alcor2/fs/vfs.h>
 #include <alcor2/kstdlib.h>
 #include <alcor2/mm/heap.h>
+#include <alcor2/mm/memory_layout.h>
 #include <alcor2/mm/vmm.h>
 #include <alcor2/proc/proc.h>
 #include <alcor2/sys/internal.h>
+#include <alcor2/sys/user.h>
 
 #define ALCOR_CLONE_THREAD_REQUIRED                                            \
   (ALCOR_CLONE_VM | ALCOR_CLONE_FS | ALCOR_CLONE_FILES | ALCOR_CLONE_SIGHAND | \
@@ -26,18 +28,6 @@
 #define MAX_EXEC_ARGS PROC_MAX_ARGV
 #define MAX_ARG_LEN   PROC_MAX_ARG_STRLEN
 
-/** @brief Return @c true if @p ptr is a valid, non-NULL user-space pointer. */
-static inline bool user_cstr_ok(u64 ptr)
-{
-  return ptr && vmm_is_user_ptr((void *)ptr);
-}
-
-/** @brief Return @c true if @p ptr..@p ptr+size is a valid user-space range. */
-static inline bool user_buf_ok(u64 ptr, u64 size)
-{
-  return ptr && vmm_is_user_range((void *)ptr, size);
-}
-
 /**
  * @brief Copy a null-terminated user-space string vector into kernel storage.
  *
@@ -45,7 +35,8 @@ static inline bool user_buf_ok(u64 ptr, u64 size)
  * VMM, and copies the string contents into @p store.  Pointer entries are
  * written to @p ptrs (null-terminated).  @p *out_count receives the count.
  *
- * @return 0 on success, @c -EFAULT if any pointer fails validation.
+ * @return 0 on success, @c -EFAULT if a pointer is invalid, @c -E2BIG if a
+ *         string or the vector is too long.
  */
 static i64 copy_user_strvec(
     char **user_vec, char store[][MAX_ARG_LEN], char *ptrs[], int *out_count
@@ -58,17 +49,20 @@ static i64 copy_user_strvec(
        * loop happily reads @c user_vec[n] from kernel memory once @c user_vec
        * crosses USER_SPACE_END mid-array, leaking those bytes into the new
        * process via @c store[n]. */
-      if(!user_buf_ok((u64)&user_vec[n], sizeof(char *)))
+      if(!user_range_ok((u64)&user_vec[n], sizeof(char *)))
         return -EFAULT;
       char *p = user_vec[n];
       if(!p)
         break;
-      if(!user_cstr_ok((u64)p))
+      if(!user_string_ok((u64)p))
         return -EFAULT;
+      if(kstrlen(p) >= MAX_ARG_LEN)
+        return -E2BIG;
       kstrncpy(store[n], p, MAX_ARG_LEN);
-      store[n][MAX_ARG_LEN - 1] = '\0';
-      ptrs[n]                   = store[n];
+      ptrs[n] = store[n];
     }
+    if(n == MAX_EXEC_ARGS)
+      return -E2BIG;
   }
   ptrs[n]    = NULL;
   *out_count = n;
@@ -136,11 +130,11 @@ kern_err_t
       return -EINVAL;
 
     if((clone_flags & ALCOR_CLONE_PARENT_SETTID) &&
-       !user_buf_ok(ptid, sizeof(u32)))
+       !user_range_ok(ptid, sizeof(u32)))
       return -EFAULT;
     if((clone_flags &
         (ALCOR_CLONE_CHILD_SETTID | ALCOR_CLONE_CHILD_CLEARTID)) &&
-       !user_buf_ok(ctid, sizeof(u32)))
+       !user_range_ok(ctid, sizeof(u32)))
       return -EFAULT;
   } else if(clone_flags &
             ~(ALCOR_CLONE_VM | ALCOR_CLONE_VFORK | ALCOR_CSIGNAL)) {
@@ -187,13 +181,13 @@ kern_err_t sys_execve(u64 pathname, u64 argv, u64 envp, u64 a4, u64 a5, u64 a6)
   (void)a5;
   (void)a6;
 
-  if(!user_cstr_ok(pathname))
+  if(!user_string_ok(pathname))
     return -EFAULT;
   const char *path = (const char *)pathname;
 
-  if(argv && !user_buf_ok(argv, sizeof(char *)))
+  if(argv && !user_range_ok(argv, sizeof(char *)))
     return -EFAULT;
-  if(envp && !user_buf_ok(envp, sizeof(char *)))
+  if(envp && !user_range_ok(envp, sizeof(char *)))
     return -EFAULT;
 
   vfs_stat_t st;
@@ -328,9 +322,8 @@ kern_err_t
 
   i64  ret = proc_waitpid((i64)pid, kstatus_ptr, (i32)options);
   if(ret > 0 && wstatus) {
-    if(!user_buf_ok(wstatus, sizeof(i32)))
+    if(copy_to_user(wstatus, &kstatus, sizeof(kstatus)) < 0)
       return -EFAULT;
-    *(i32 *)wstatus = kstatus;
   }
 
   return ret;
@@ -413,26 +406,27 @@ kern_err_t sys_arch_prctl(u64 code, u64 addr, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a6;
 
   proc_t *p = proc_current();
+  u64     base;
 
   switch(code) {
   case ARCH_SET_FS:
+    if(addr >= USER_SPACE_END)
+      return -EPERM;
     cpu_set_fs_base(addr);
     if(p)
       p->fs_base = addr;
     return 0;
   case ARCH_SET_GS:
+    if(addr >= USER_SPACE_END)
+      return -EPERM;
     cpu_set_gs_base(addr);
     return 0;
   case ARCH_GET_FS:
-    if(!addr)
-      return -EFAULT;
-    *(u64 *)addr = cpu_get_fs_base();
-    return 0;
+    base = cpu_get_fs_base();
+    return copy_to_user(addr, &base, sizeof(base));
   case ARCH_GET_GS:
-    if(!addr)
-      return -EFAULT;
-    *(u64 *)addr = cpu_get_gs_base();
-    return 0;
+    base = cpu_get_gs_base();
+    return copy_to_user(addr, &base, sizeof(base));
   default:
     return -EINVAL;
   }
