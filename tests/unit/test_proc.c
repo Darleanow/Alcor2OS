@@ -369,6 +369,22 @@ static void test_preemption_stress(void **state)
   assert_ptr_equal(current_proc, &proc_table[0]);
 }
 
+static void thread_body(void) {}
+
+static void test_kernel_thread_starts_in_its_body(void **state)
+{
+  (void)state;
+  assert_true(proc_kernel_thread("worker", thread_body));
+  const proc_t *p = NULL;
+  for(int i = 0; i < PROC_MAX; i++)
+    if(strcmp(proc_table[i].name, "worker") == 0)
+      p = &proc_table[i];
+  assert_non_null(p);
+  assert_int_equal(p->state, PROC_STATE_READY);
+  assert_int_equal(p->saved_rsp % 16, 0);
+  assert_ptr_equal(((u64 *)p->saved_rsp)[6], thread_body);
+}
+
 static void test_wakeup_only_its_channel(void **state)
 {
   (void)state;
@@ -1285,6 +1301,7 @@ int main(void)
   const struct CMUnitTest tests[] = {
       cmocka_unit_test_setup_teardown(test_pid_exhaustion, setup, teardown),
       cmocka_unit_test_setup_teardown(test_preemption_stress, setup, teardown),
+      cmocka_unit_test_setup_teardown(test_kernel_thread_starts_in_its_body, setup, teardown),
       cmocka_unit_test_setup_teardown(test_wakeup_only_its_channel, setup, teardown),
       cmocka_unit_test_setup_teardown(test_tick_ends_timed_waits, setup, teardown),
       cmocka_unit_test_setup_teardown(test_interrupt_keys, setup, teardown),

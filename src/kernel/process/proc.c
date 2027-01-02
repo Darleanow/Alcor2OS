@@ -550,6 +550,33 @@ static u64 proc_create_inner(
   return p->pid;
 }
 
+bool proc_kernel_thread(const char *name, void (*body)(void))
+{
+  proc_t *p = proc_alloc();
+  if(!p)
+    return false;
+  p->cr3          = vmm_create_address_space();
+  p->kernel_stack = kmalloc(PROC_KERNEL_STACK);
+  if(!p->cr3 || !p->kernel_stack) {
+    if(p->cr3)
+      vmm_destroy_user_mappings(p->cr3);
+    kfree(p->kernel_stack);
+    return false;
+  }
+  p->kernel_stack_top = (void *)((u64)p->kernel_stack + PROC_KERNEL_STACK);
+  p->pid              = next_pid++;
+  kstrncpy(p->name, name, PROC_NAME_MAX);
+  kzero(&p->termios, sizeof(p->termios)); /* not concerned by Ctrl-C */
+
+  /* context_switch pops six registers, then returns to the body. */
+  u64 *ksp = (u64 *)p->kernel_stack_top - 8;
+  kzero(ksp, 8 * sizeof(u64));
+  ksp[6]       = (u64)body;
+  p->saved_rsp = (u64)ksp;
+  p->state     = PROC_STATE_READY;
+  return true;
+}
+
 u64 proc_create_mem(
     const char *name, const void *elf_data, u64 elf_size, char *const argv[],
     char *const envp[]

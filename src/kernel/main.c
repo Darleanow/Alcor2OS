@@ -19,6 +19,7 @@
 #include <alcor2/drivers/fb_user.h>
 #include <alcor2/drivers/keyboard.h>
 #include <alcor2/drivers/mouse.h>
+#include <alcor2/fs/block_cache.h>
 #include <alcor2/fs/blockdev.h>
 #include <alcor2/fs/ext2.h>
 #include <alcor2/fs/file_cache.h>
@@ -307,12 +308,12 @@ static void init_storage(void)
 {
   ata_init();
 
-  static const blockdev_t ata0_dev = {ata0_bd_read, ata0_bd_write, (void *)0};
-  ext2_init(&ata0_dev);
-
   /* Mount root filesystem */
-  const ata_drive_t *hda = ata_get_drive(0);
+  static blockdev_t  ata0_dev = {.read = ata0_bd_read, .write = ata0_bd_write};
+  const ata_drive_t *hda      = ata_get_drive(0);
   if(hda && hda->present) {
+    ata0_dev.sectors = hda->sectors;
+    ext2_init(block_cache_init(&ata0_dev));
     if(vfs_mount("/dev/hda", "/", "ext2") == 0) {
       console_print("[INIT] Mounted /dev/hda (ext2) on /\n");
       vfs_mount(NULL, "/dev", "ramfs");
