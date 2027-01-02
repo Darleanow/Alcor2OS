@@ -13,6 +13,7 @@
 
 #include <boxdraw.h>
 #include <curses.h>
+#include <fcntl.h>
 #include <shell/atlas.h>
 #include <shell/shell.h>
 #include <signal.h>
@@ -56,6 +57,8 @@ int                   main(int argc, char *argv[])
 
   vega_init(&shell_host);
   (void)signal(SIGINT, on_interrupt);
+  (void)signal(SIGQUIT, on_interrupt);
+  vega_own_terminal(open("/dev/tty", O_RDWR | O_CLOEXEC));
   setenv("PATH", "/bin:/usr/bin", 0);
 
   const char *font = getenv("ALCOR2_FONT");
