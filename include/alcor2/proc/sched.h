@@ -67,4 +67,17 @@ u32 proc_io_events(void);
  */
 i64 proc_wait_io(u32 seen, u64 deadline);
 
+/** @name What a program changes for everyone while it runs
+ * @{ */
+#define MODE_KEY_RELEASES   (1u << 0) /**< The keyboard also reports them. */
+#define MODE_MOUSE_RELATIVE (1u << 1)
+#define MODE_FAST_TIMER     (1u << 2)
+#define MODE_OWN_SCREEN     (1u << 3) /**< The console does not draw. */
+#define MODE_ALL            0xFu
+/** @} */
+
+/** @brief Turn modes on for the current process, or off. A mode stays on as
+ * long as a process that asked for it lives. */
+void proc_set_modes(u32 modes, bool on);
+
 #endif /* ALCOR2_PROC_SCHED_H */

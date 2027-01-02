@@ -277,15 +277,35 @@ void cpu_set_fs_base(u64 base)
   (void)base;
 }
 
-void kbd_set_release_events(bool b)
+static bool g_releases, g_relative;
+static bool g_own_screen;
+static u32  g_tick_rate;
+static int  g_mode_changes;
+void        kbd_set_release_events(bool b)
 {
-  (void)b;
+  g_releases = b;
+  g_mode_changes++;
 }
 void mouse_set_relative(bool b)
 {
-  (void)b;
+  g_relative = b;
+  g_mode_changes++;
 }
-void pit_reset_fast(void) {}
+void fb_console_yield(void)
+{
+  g_own_screen = true;
+  g_mode_changes++;
+}
+void fb_console_reclaim(void)
+{
+  g_own_screen = false;
+  g_mode_changes++;
+}
+void pit_set_frequency(u32 frequency)
+{
+  g_tick_rate = frequency;
+  g_mode_changes++;
+}
 
 void console_print(const char *msg)
 {
@@ -1323,6 +1343,35 @@ static void test_waitpid_of_a_group(void **state)
   assert_int_equal(proc_waitpid(0, NULL, WNOHANG), same->pid);
 }
 
+static void test_modes_last_as_long_as_their_process(void **state)
+{
+  (void)state;
+  current_proc = proc_get(new_process("init"));
+  proc_t *game = proc_get(new_process("game"));
+  proc_t *tool = proc_get(new_process("tool"));
+  current_proc = game;
+  proc_set_modes(MODE_ALL, true);
+  assert_true(g_releases && g_relative && g_own_screen);
+  assert_int_equal(g_tick_rate, PIT_TICK_HZ_FAST);
+
+  /* Another process ends: nothing changes, the mouse keeps its events. */
+  g_mode_changes = 0;
+  current_proc   = tool;
+  if(setjmp(halt_jmp) == 0)
+    proc_exit(0);
+  assert_int_equal(g_mode_changes, 0);
+
+  current_proc        = game;
+  proc_table[0].state = PROC_STATE_READY; /* to run next */
+  proc_set_modes(MODE_MOUSE_RELATIVE, false);
+  assert_false(g_relative);
+  assert_true(g_releases);
+  if(setjmp(halt_jmp) == 0)
+    proc_exit(0);
+  assert_false(g_releases || g_own_screen);
+  assert_int_equal(g_tick_rate, PIT_TICK_HZ);
+}
+
 int main(void)
 {
   const struct CMUnitTest tests[] = {
@@ -1466,6 +1515,7 @@ int main(void)
       cmocka_unit_test_setup(test_new_session, setup),
       cmocka_unit_test_setup(test_signal_group, setup),
       cmocka_unit_test_setup(test_waitpid_of_a_group, setup),
+      cmocka_unit_test_setup(test_modes_last_as_long_as_their_process, setup),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

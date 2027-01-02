@@ -86,7 +86,7 @@ static i64 mouse_dev_ioctl(void *, u64 request, u64 arg)
     u32 v;
     if(copy_from_user(&v, arg, sizeof(v)) < 0)
       return -EFAULT;
-    mouse_set_relative(v != 0);
+    proc_set_modes(MODE_MOUSE_RELATIVE, v != 0);
     return 0;
   }
   case ALCOR2_IOC_MOUSE_GET_RELATIVE: {

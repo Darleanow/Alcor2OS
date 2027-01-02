@@ -11,6 +11,7 @@
 #include <alcor2/arch/gdt.h>
 #include <alcor2/arch/pit.h>
 #include <alcor2/drivers/console.h>
+#include <alcor2/drivers/fb_console.h>
 #include <alcor2/drivers/mouse.h>
 #include <alcor2/errno.h>
 #include <alcor2/fs/file_cache.h>
@@ -495,6 +496,32 @@ void proc_exit_group(i64 code)
   proc_exit(code);
 }
 
+void proc_set_modes(u32 modes, bool on)
+{
+  static u32 active;
+  proc_t    *self = proc_leader(current_proc);
+  self->modes     = on ? self->modes | modes : self->modes & ~modes;
+
+  u32 wanted = 0;
+  for(int i = 0; i < PROC_MAX; i++)
+    if(proc_table[i].state != PROC_STATE_FREE)
+      wanted |= proc_table[i].modes;
+  u32 changed = wanted ^ active;
+  active      = wanted;
+  if(changed & MODE_KEY_RELEASES)
+    kbd_set_release_events(wanted & MODE_KEY_RELEASES);
+  if(changed & MODE_MOUSE_RELATIVE)
+    mouse_set_relative(wanted & MODE_MOUSE_RELATIVE);
+  if(changed & MODE_FAST_TIMER)
+    pit_set_frequency(
+        (wanted & MODE_FAST_TIMER) ? PIT_TICK_HZ_FAST : PIT_TICK_HZ
+    );
+  if(changed & wanted & MODE_OWN_SCREEN)
+    fb_console_yield();
+  else if(changed & MODE_OWN_SCREEN)
+    fb_console_reclaim();
+}
+
 /** @brief Wake a process that can be in waitpid. */
 static void notify_parent(u64 pid)
 {
@@ -553,12 +580,7 @@ void proc_exit(i64 code)
   proc_vfork_wake_parent(p);
   p->exit_code = code;
 
-  /* Reset transient input modes so a crashed app can't leave them on for the
-   * shell. Layout is left as-is (the user may have set it on purpose). */
-  kbd_set_release_events(false);
-  mouse_set_relative(false);
-  pit_reset_fast();
-
+  proc_set_modes(MODE_ALL, false);
   vfs_proc_release_fds(p->fds);
   proc_release_image(p);
   p->state = PROC_STATE_ZOMBIE;

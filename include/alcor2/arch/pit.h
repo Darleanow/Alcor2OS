@@ -17,28 +17,17 @@
 #define PIT_TICK_HZ_FAST 1000u
 
 /**
- * ioctl(0, ALCOR2_IOC_TIMER_FAST, &uint32_t on): vote for the elevated rate
- * (on != 0) or release the vote (on == 0). Refcounted and auto-released on
- * process exit. Mirrors musl `_IOW('T', 1, uint32_t)`.
+ * ioctl(0, ALCOR2_IOC_TIMER_FAST, &uint32_t on): ask for the elevated rate, or
+ * stop to. The end of the process also stops it. Mirrors musl `_IOW('T', 1,
+ * uint32_t)`.
  */
 #define ALCOR2_IOC_TIMER_FAST ((1U << 30) | (0x54U << 8) | 1U | (4U << 16))
 
 /** @brief Program the PIT and install the timer IRQ handler. */
 void pit_init(u32 frequency);
 
-/**
- * @brief Add a vote for ::PIT_TICK_HZ_FAST (refcounted).
- *
- * The rate is raised while any vote is outstanding and restored to
- * ::PIT_TICK_HZ when the last is released.
- */
-void pit_request_fast(void);
-
-/** @brief Remove one fast-rate vote. */
-void pit_release_fast(void);
-
-/** @brief Clear all fast-rate votes; called on process exit. */
-void pit_reset_fast(void);
+/** @brief Change the tick rate, clamped to what the PIT can do. */
+void pit_set_frequency(u32 frequency);
 
 /** @brief Run the scheduler on each tick (enable preemption). */
 void pit_enable_sched(void);

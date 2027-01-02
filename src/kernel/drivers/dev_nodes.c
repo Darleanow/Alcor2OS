@@ -76,14 +76,23 @@ static i64 fb_console_ioctl_forward(u64 request, u64 arg)
     return fb_console_set_atlas(&meta) == 0 ? 0 : -EINVAL;
   }
   if(request == FB_CONSOLE_YIELD) {
-    fb_console_yield();
+    proc_set_modes(MODE_OWN_SCREEN, true);
     return 0;
   }
   if(request == FB_CONSOLE_RECLAIM) {
-    fb_console_reclaim();
+    proc_set_modes(MODE_OWN_SCREEN, false);
     return 0;
   }
   return -ENOTTY;
+}
+
+static i64 set_mode(u32 mode, u64 arg)
+{
+  u32 on;
+  if(copy_from_user(&on, arg, sizeof(on)) < 0)
+    return -EFAULT;
+  proc_set_modes(mode, on != 0);
+  return 0;
 }
 
 /**
@@ -119,23 +128,10 @@ static i64 tty_dev_ioctl(void *, u64 request, u64 arg)
     u32 lid = kbd_get_layout();
     return copy_to_user(arg, &lid, sizeof(lid));
   }
-  case ALCOR2_IOC_KBD_RELEASE_EVENTS: {
-    u32 on;
-    if(copy_from_user(&on, arg, sizeof(on)) < 0)
-      return -EFAULT;
-    kbd_set_release_events(on != 0);
-    return 0;
-  }
-  case ALCOR2_IOC_TIMER_FAST: {
-    u32 on;
-    if(copy_from_user(&on, arg, sizeof(on)) < 0)
-      return -EFAULT;
-    if(on)
-      pit_request_fast();
-    else
-      pit_release_fast();
-    return 0;
-  }
+  case ALCOR2_IOC_KBD_RELEASE_EVENTS:
+    return set_mode(MODE_KEY_RELEASES, arg);
+  case ALCOR2_IOC_TIMER_FAST:
+    return set_mode(MODE_FAST_TIMER, arg);
 
   default:
     break;

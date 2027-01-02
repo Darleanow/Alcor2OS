@@ -80,8 +80,9 @@ typedef struct proc
 {
   u64  pid;
   u64  parent_pid;
-  u64  pgid; /**< Process group, 0 for a kernel thread. */
-  u64  sid;  /**< Session. */
+  u64  pgid;  /**< Process group, 0 for a kernel thread. */
+  u64  sid;   /**< Session. */
+  u32  modes; /**< The MODE_ flags it asked for. */
   char name[PROC_NAME_MAX];
   /** @brief Last successfully executed file (for readlink("/proc/self/exe")).
    */
