@@ -132,10 +132,6 @@ int                   main(int argc, char *argv[])
   tcsetattr(STDIN_FILENO, TCSANOW, &s_raw_t);
 
   while(1) {
-    sh_source_vconf(
-        "/home/.vconf"
-    ); // TODO(Darleanow): Find a smarter way to reload vconf when exiting
-       // programs Doom for instances breaks the conf on exit.
     int len = sh_read_complete_statement(line, sizeof line);
     if(len == RL_EOF) {
       sh_puts("exit\n");
