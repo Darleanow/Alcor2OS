@@ -75,6 +75,20 @@ proc_t       *proc_current(void)
   return g_no_proc ? NULL : &g_proc;
 }
 
+static proc_t g_other = {.pid = 50, .pgid = 40, .sid = 30};
+proc_t       *proc_get(u64 pid)
+{
+  return pid == g_other.pid ? &g_other : NULL;
+}
+i64 proc_set_group(u64 pid, u64 pgid)
+{
+  return (i64)(pid * 100 + pgid);
+}
+i64 proc_new_session(void)
+{
+  return 9;
+}
+
 static jmp_buf g_exit_jmp;
 static i64     g_exit_code;
 NORETURN void  proc_exit(i64 code)
@@ -568,6 +582,23 @@ static void execve_starts_the_new_program(void **state)
   g_exec_ok = false;
 }
 
+static void groups_and_sessions(void **state)
+{
+  (void)state;
+  g_proc.pgid = 4;
+  g_proc.sid  = 3;
+  assert_int_equal(sys_getpgrp(0, 0, 0, 0, 0, 0), 4);
+  assert_int_equal(sys_getpgid(0, 0, 0, 0, 0, 0), 4);
+  assert_int_equal(sys_getsid(0, 0, 0, 0, 0, 0), 3);
+  assert_int_equal(sys_getpgid(50, 0, 0, 0, 0, 0), 40);
+  assert_int_equal(sys_getsid(50, 0, 0, 0, 0, 0), 30);
+  assert_int_equal(sys_getpgid(51, 0, 0, 0, 0, 0), -ESRCH);
+  assert_int_equal(sys_getsid(51, 0, 0, 0, 0, 0), -ESRCH);
+  assert_int_equal(sys_setpgid(1, 2, 0, 0, 0, 0), 102);
+  assert_int_equal(sys_setpgid(1, (u64)-2, 0, 0, 0, 0), -EINVAL);
+  assert_int_equal(sys_setsid(0, 0, 0, 0, 0, 0), 9);
+}
+
 int main(void)
 {
   const struct CMUnitTest tests[] = {
@@ -615,6 +646,7 @@ int main(void)
       cmocka_unit_test_setup(
           execve_starts_the_new_program, setup
       ),
+      cmocka_unit_test_setup(groups_and_sessions, setup),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

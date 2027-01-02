@@ -74,6 +74,33 @@ kern_err_t sys_getppid(u64, u64, u64, u64, u64, u64)
   return (kern_err_t)(p ? proc_leader(p)->parent_pid : 0);
 }
 
+kern_err_t sys_setpgid(u64 pid, u64 pgid, u64, u64, u64, u64)
+{
+  return (i64)pgid < 0 ? -EINVAL : proc_set_group(pid, pgid);
+}
+
+kern_err_t sys_setsid(u64, u64, u64, u64, u64, u64)
+{
+  return proc_new_session();
+}
+
+kern_err_t sys_getpgid(u64 pid, u64, u64, u64, u64, u64)
+{
+  proc_t *p = pid ? proc_get(pid) : proc_current();
+  return p ? (kern_err_t)proc_leader(p)->pgid : -ESRCH;
+}
+
+kern_err_t sys_getsid(u64 pid, u64, u64, u64, u64, u64)
+{
+  proc_t *p = pid ? proc_get(pid) : proc_current();
+  return p ? (kern_err_t)proc_leader(p)->sid : -ESRCH;
+}
+
+kern_err_t sys_getpgrp(u64, u64, u64, u64, u64, u64)
+{
+  return sys_getpgid(0, 0, 0, 0, 0, 0);
+}
+
 /**
  * @brief Duplicate the calling process (@c clone).
  *

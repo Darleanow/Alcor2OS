@@ -84,6 +84,8 @@ typedef struct proc
 {
   u64  pid;
   u64  parent_pid;
+  u64  pgid; /**< Process group, 0 for a kernel thread. */
+  u64  sid;  /**< Session. */
   char name[PROC_NAME_MAX];
   /** @brief Last successfully executed file (for readlink("/proc/self/exe")).
    */
@@ -194,7 +196,8 @@ bool proc_handle_page_fault(u64 address, u64 error_code);
 
 /**
  * @brief Wait for any child or specific child process.
- * @param pid -1 = any child, >0 = specific child.
+ * @param pid -1 = any child, >0 = specific child, 0 = any child of the group of
+ * the caller, < -1 = any child of the group -pid.
  * @param status Pointer to store exit status (can be NULL).
  * @param options WNOHANG etc (0 = block).
  * @return Child PID on success, 0 if WNOHANG and no child ready, negative on
@@ -255,6 +258,15 @@ void proc_irq_return(void);
  * @return Pointer to process or NULL.
  */
 proc_t *proc_get(u64 pid);
+
+/** @brief Session of a process group, 0 if the group does not exist. */
+u64 proc_group_session(u64 pgid);
+
+/** @brief setpgid(2): move a process or a child to the group @p pgid. */
+i64 proc_set_group(u64 pid, u64 pgid);
+
+/** @brief setsid(2). @return The new session, or a negative errno. */
+i64 proc_new_session(void);
 
 /** @brief Start the process 1. @return Only on error, a negative errno. */
 i64 proc_start_first(const char *path);

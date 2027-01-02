@@ -222,14 +222,63 @@ proc_t *proc_get(u64 pid)
   return NULL;
 }
 
+/** @brief Whether @p p is a process: not a thread, nor a part of the kernel. */
+static bool is_process(const proc_t *p)
+{
+  return p->state != PROC_STATE_FREE && !p->leader && p->pgid;
+}
+
 void proc_signal_broadcast(int signum)
 {
+  for(int i = 0; i < PROC_MAX; i++)
+    if(is_process(&proc_table[i]))
+      proc_signal(proc_table[i].pid, signum);
+}
+
+i64 proc_signal_group(u64 pgid, int signum)
+{
+  i64 ret = -ESRCH;
   for(int i = 0; i < PROC_MAX; i++) {
-    const proc_t *p = &proc_table[i];
-    if(p->state == PROC_STATE_FREE || p->state == PROC_STATE_ZOMBIE)
+    if(!is_process(&proc_table[i]) || proc_table[i].pgid != pgid)
       continue;
-    proc_signal(p->pid, signum);
+    proc_signal(proc_table[i].pid, signum);
+    ret = 0;
   }
+  return ret;
+}
+
+u64 proc_group_session(u64 pgid)
+{
+  for(int i = 0; i < PROC_MAX; i++)
+    if(is_process(&proc_table[i]) && proc_table[i].pgid == pgid)
+      return proc_table[i].sid;
+  return 0;
+}
+
+i64 proc_set_group(u64 pid, u64 pgid)
+{
+  proc_t *self = proc_leader(current_proc);
+  proc_t *p    = pid ? proc_get(pid) : self;
+  if(!p || !is_process(p) || (p != self && p->parent_pid != self->pid))
+    return -ESRCH;
+  if(pgid == 0)
+    pgid = p->pid;
+  if(p->sid == p->pid || p->sid != self->sid)
+    return -EPERM;
+  if(pgid != p->pid && proc_group_session(pgid) != self->sid)
+    return -EPERM;
+  p->pgid = pgid;
+  return 0;
+}
+
+i64 proc_new_session(void)
+{
+  proc_t *self = proc_leader(current_proc);
+  if(proc_group_session(self->pid))
+    return -EPERM;
+  self->pgid = self->pid;
+  self->sid  = self->pid;
+  return (i64)self->pid;
 }
 
 /**
@@ -803,6 +852,8 @@ i64 proc_start_first(const char *path)
     return -ENOMEM;
   p->kernel_stack_top = (u8 *)p->kernel_stack + PROC_KERNEL_STACK;
   p->pid              = next_pid++;
+  p->pgid             = p->pid;
+  p->sid              = p->pid;
   p->state            = PROC_STATE_RUNNING;
   current_proc        = p;
   vmm_switch(p->cr3);
@@ -900,6 +951,8 @@ i64 proc_clone(
 
   child->pid        = next_pid++;
   child->parent_pid = thread ? 0 : parent->pid;
+  child->pgid       = leader->pgid;
+  child->sid        = leader->sid;
   fpu_save(&child->fpu);
   kstrncpy(child->name, parent->name, PROC_NAME_MAX);
 
@@ -951,22 +1004,28 @@ i64 proc_fork(const void *syscall_frame)
   return proc_clone(syscall_frame, 0, 0, 0, 0, 0);
 }
 
+/** @brief Whether the argument @p pid of waitpid(2) means @p child. */
+static bool waits_for(i64 pid, const proc_t *child)
+{
+  if(pid > 0)
+    return child->pid == (u64)pid;
+  if(pid == 0)
+    return child->pgid == proc_leader(current_proc)->pgid;
+  return pid == -1 || child->pgid == (u64)-pid;
+}
+
 i64 proc_waitpid(i64 pid, i32 *status, i32 options)
 {
   const proc_t *parent = current_proc;
   if(!parent)
     return -1;
 
-  if(pid == 0 || pid < -1)
-    return -EINVAL;
-
   for(;;) {
     bool found = false;
     for(int i = 0; i < PROC_MAX; i++) {
       proc_t *child = &proc_table[i];
-      if(child->state == PROC_STATE_FREE || child->parent_pid != parent->pid)
-        continue;
-      if(pid != -1 && child->pid != (u64)pid)
+      if(child->state == PROC_STATE_FREE || child->parent_pid != parent->pid ||
+         !waits_for(pid, child))
         continue;
 
       found = true;
