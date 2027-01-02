@@ -2,12 +2,8 @@
  * @file spazer/spazer.h
  * @brief Spazer widgets and input handling for ncurses.
  *
- * Layered on top of ncurses (panels, pads, windows are reified as opaque
- * handles). Caller owns every handle: every @c spz_*_new has a matching
- * @c spz_*_del, and refresh is explicit. No hidden globals beyond the
- * one-time @c spz_init / @c spz_shutdown pair that owns the colour palette.
- *
- * Threading: not thread-safe. Single-threaded TUI loop only.
+ * Each handle from @c spz_*_new belongs to the caller, who frees it with
+ * @c spz_*_del. Panels and pads show up on a refresh. Not thread-safe.
  */
 #pragma once
 
@@ -58,22 +54,12 @@ extern "C"
   } spz_rect_t;
 
   /**
-   * @brief Initialise the ncurses context and register the spazer palette.
-   *
-   * Must be called once before any other spz_* function. Sets raw mode,
-   * disables echo, enables @c keypad on stdscr, hides the default cursor.
-   * Idempotent: a second call returns success without re-initialising.
-   *
-   * @return 0 on success, -1 if ncurses initialisation failed.
+   * @brief Set up the keyboard and the colours. Call initscr() before.
+   * @return 0, or -1 without a screen.
    */
   int spz_init(void);
 
-  /**
-   * @brief Tear down the ncurses context.
-   *
-   * Releases palette state. After this every handle still alive is invalid
-   * and any further @c spz_* call is undefined behaviour.
-   */
+  /** @brief Forget spz_init(). The caller still calls endwin(). */
   void                     spz_shutdown(void);
 
   typedef struct spz_panel spz_panel_t;

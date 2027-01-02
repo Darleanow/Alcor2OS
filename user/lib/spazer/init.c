@@ -9,10 +9,6 @@
 #include <stdlib.h>
 #include <string.h>
 
-/**
- * @brief One-shot guard so a second @ref spz_init returns success without
- *        re-running the ncurses bring-up (which would corrupt state).
- */
 static bool s_initialised = false;
 
 int         spz_init(void)
@@ -45,8 +41,6 @@ int         spz_init(void)
 
 void spz_shutdown(void)
 {
-  if(!s_initialised)
-    return;
   s_initialised = false;
 }
 

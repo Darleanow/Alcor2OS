@@ -7,10 +7,6 @@
 
 #include <string.h>
 
-/**
- * @brief Paint one slot of text in @p win at @p (0, x), respecting the
- *        background attribute already set on @p win.
- */
 static void put_slot(WINDOW *win, int x, const char *text)
 {
   if(!text || x < 0)
@@ -18,14 +14,7 @@ static void put_slot(WINDOW *win, int x, const char *text)
   mvwaddstr(win, 0, x, text);
 }
 
-/**
- * @brief Render one one-row bar at the given screen row.
- *
- * Allocates a transient @c newwin for the bar, paints left/center/right
- * slots in the resolved style, and refreshes immediately. The transient
- * window pattern matches the original spazer behaviour and avoids growing
- * stdscr's state for a bar that lives one frame.
- */
+/** @brief Draw a bar on a row of the screen, a negative @p row is the last. */
 static void render_bar(int row, const spz_bar_t *bar, spz_style_t fb_st)
 {
   if(!bar)
