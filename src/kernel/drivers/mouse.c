@@ -15,6 +15,7 @@
 #include <alcor2/fs/vfs.h>
 #include <alcor2/kstdlib.h>
 #include <alcor2/mm/vmm.h>
+#include <alcor2/proc/sched.h>
 #include <alcor2/sys/user.h>
 
 #define RING_CAP 256
@@ -192,6 +193,7 @@ void mouse_post_event(i32 dx, i32 dy, i16 dwheel, u8 buttons)
     e->buttons              = buttons;
     e->flags                = 0;
     g.head                  = (u16)(g.head + 1);
+    proc_io_event();
   }
 }
 

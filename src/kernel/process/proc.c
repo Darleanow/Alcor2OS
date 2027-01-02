@@ -58,8 +58,7 @@ static u64     next_pid     = 1;
 static volatile bool need_resched = false;
 
 /** @brief Current kernel stack for syscall entry. */
-u64 current_kernel_rsp = 0;
-/** @brief Current process CR3 for address space switching. */
+u64  current_kernel_rsp = 0;
 
 void proc_init(void)
 {
@@ -529,7 +528,6 @@ static u64 proc_create_inner(
   kstrncpy(p->name, name, PROC_NAME_MAX);
   p->state             = PROC_STATE_READY;
   p->exit_code         = 0;
-  p->waiting_for_pid   = 0;
   p->vfork_waiting_for = 0;
   p->fs_base           = 0;
 
@@ -644,8 +642,7 @@ static void proc_vfork_wake_parent(const proc_t *child)
   if(!parent || parent->vfork_waiting_for != child->pid)
     return;
   parent->vfork_waiting_for = 0;
-  if(parent->state == PROC_STATE_BLOCKED)
-    parent->state = PROC_STATE_READY;
+  proc_wakeup(&parent->vfork_waiting_for);
 }
 
 void proc_notify_exec(const proc_t *p)
@@ -659,7 +656,7 @@ void proc_notify_exec(const proc_t *p)
  * Marks the process as PROC_STATE_ZOMBIE, wakes up the parent if waiting,
  * and schedules another process. Never returns.
  *
- * @param code Exit code (typically 0 for success, non-zero for error).
+ * @param code Exit code, or the opposite of the signal that ends the process.
  */
 void proc_exit_group(i64 code)
 {
@@ -669,6 +666,8 @@ void proc_exit_group(i64 code)
     if(t == current_proc || t == leader || t->state == PROC_STATE_FREE ||
        proc_leader(t) != leader)
       continue;
+    while(t->wait_locked)
+      proc_schedule();
     sys_futex_cancel_waiter(t->pid);
     kfree(t->kernel_stack);
     t->state = PROC_STATE_FREE;
@@ -735,14 +734,11 @@ void proc_exit(i64 code)
     }
   }
 
-  /* Notify parent via SIGCHLD and wake it if blocked in waitpid */
-  proc_t *parent = proc_get(p->parent_pid);
+  /* Notify the parent, which can be in waitpid. */
+  const proc_t *parent = proc_get(p->parent_pid);
   if(parent) {
     proc_signal(p->parent_pid, SIGCHLD);
-    if(parent->state == PROC_STATE_BLOCKED &&
-       (parent->waiting_for_pid == p->pid || parent->waiting_for_pid == 0)) {
-      parent->state = PROC_STATE_READY;
-    }
+    proc_wakeup(parent);
   }
 
   /* Schedule another process */
@@ -763,6 +759,12 @@ static void reap_child(proc_t *child)
 void proc_tick(void)
 {
   need_resched = true;
+  u64 now      = pit_get_ns();
+  for(int i = 0; i < PROC_MAX; i++) {
+    proc_t *p = &proc_table[i];
+    if(p->state == PROC_STATE_BLOCKED && p->wake_at && now >= p->wake_at)
+      p->state = PROC_STATE_READY;
+  }
 }
 
 const char *proc_name(const proc_t *p)
@@ -770,16 +772,92 @@ const char *proc_name(const proc_t *p)
   return p ? p->name : "(none)";
 }
 
-void proc_block(proc_t *p)
+static i64 sleep_on(const void *channel, u64 deadline, bool locked)
 {
-  if(p && (p->state == PROC_STATE_READY || p->state == PROC_STATE_RUNNING))
-    p->state = PROC_STATE_BLOCKED;
+  proc_t *p = current_proc;
+  if(deadline && pit_get_ns() >= deadline)
+    return -ETIMEDOUT;
+  p->wait_channel = channel;
+  p->wake_at      = deadline;
+  p->wait_locked  = locked;
+  p->state        = PROC_STATE_BLOCKED;
+  proc_schedule();
+  cpu_disable_interrupts();
+  p->wait_channel = NULL;
+  p->wake_at      = 0;
+  p->wait_locked  = false;
+  return deadline && pit_get_ns() >= deadline ? -ETIMEDOUT : 0;
 }
 
-void proc_wake(proc_t *p)
+i64 proc_sleep(const void *channel, u64 deadline)
 {
-  if(p && p->state == PROC_STATE_BLOCKED)
-    p->state = PROC_STATE_READY;
+  return sleep_on(channel, deadline, true);
+}
+
+i64 proc_wait(const void *channel, u64 deadline)
+{
+  if(proc_has_signal(current_proc))
+    return -ERESTART;
+  i64 ret = sleep_on(channel, deadline, false);
+  return proc_has_signal(current_proc) ? -ERESTART : ret;
+}
+
+void proc_wakeup(const void *channel)
+{
+  for(int i = 0; i < PROC_MAX; i++) {
+    proc_t *p = &proc_table[i];
+    if(p->state == PROC_STATE_BLOCKED && p->wait_channel == channel)
+      p->state = PROC_STATE_READY;
+  }
+}
+
+static volatile u32 io_events;
+
+void                proc_io_event(void)
+{
+  io_events = io_events + 1;
+  proc_wakeup((const void *)&io_events);
+}
+
+u32 proc_io_events(void)
+{
+  return io_events;
+}
+
+i64 proc_wait_io(u32 seen, u64 deadline)
+{
+  i64 ret = 0;
+  cpu_disable_interrupts();
+  if(io_events == seen)
+    ret = proc_wait((const void *)&io_events, deadline);
+  cpu_enable_interrupts();
+  return ret;
+}
+
+bool proc_interrupt(u8 byte)
+{
+  bool sent = false;
+  for(int i = 0; i < PROC_MAX; i++) {
+    const proc_t *p = &proc_table[i];
+    if(p->state == PROC_STATE_FREE || p->state == PROC_STATE_ZOMBIE ||
+       p->leader || !(p->termios.c_lflag & KTERM_ISIG) || byte == 0)
+      continue;
+    int signum = byte == p->termios.c_cc[KTERM_VINTR]   ? SIGINT
+                 : byte == p->termios.c_cc[KTERM_VQUIT] ? SIGQUIT
+                                                        : 0;
+    if(signum) {
+      proc_signal(p->pid, signum);
+      sent = true;
+    }
+  }
+  return sent;
+}
+
+void proc_check_killed(void)
+{
+  int signum = current_proc ? proc_fatal_signal(current_proc) : 0;
+  if(signum)
+    proc_exit_group(-signum);
 }
 
 void proc_check_resched(void)
@@ -858,6 +936,7 @@ extern void context_switch(u64 *old_rsp, u64 new_rsp);
 void proc_switch(proc_t *next)
 {
   if(next == current_proc) {
+    next->state = PROC_STATE_RUNNING;
     cpu_enable_interrupts();
     return;
   }
@@ -1103,10 +1182,8 @@ i64 proc_clone(
 
   if(clone_flags & ALCOR_CLONE_VFORK) {
     parent->vfork_waiting_for = child->pid;
-    while(parent->vfork_waiting_for) {
-      parent->state = PROC_STATE_BLOCKED;
-      proc_schedule();
-    }
+    while(parent->vfork_waiting_for)
+      proc_sleep(&parent->vfork_waiting_for, 0);
   }
 
   return (i64)child->pid;
@@ -1119,7 +1196,7 @@ i64 proc_fork(const void *syscall_frame)
 
 i64 proc_waitpid(i64 pid, i32 *status, i32 options)
 {
-  proc_t *parent = current_proc;
+  const proc_t *parent = current_proc;
   if(!parent)
     return -1;
 
@@ -1141,7 +1218,8 @@ i64 proc_waitpid(i64 pid, i32 *status, i32 options)
 
       i64 child_pid = (i64)child->pid;
       if(status)
-        *status = (i32)((child->exit_code & 0xFF) << 8);
+        *status = child->exit_code < 0 ? (i32)-child->exit_code
+                                       : (i32)(child->exit_code & 0xFF) << 8;
       reap_child(child);
       return child_pid;
     }
@@ -1151,8 +1229,8 @@ i64 proc_waitpid(i64 pid, i32 *status, i32 options)
     if(options & WNOHANG)
       return 0;
 
-    parent->waiting_for_pid = pid == -1 ? 0 : (u64)pid;
-    parent->state           = PROC_STATE_BLOCKED;
-    proc_schedule();
+    i64 ret = proc_wait(parent, 0);
+    if(ret < 0)
+      return ret;
   }
 }

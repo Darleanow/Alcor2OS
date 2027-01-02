@@ -24,6 +24,7 @@
 #include <alcor2/mm/vmm.h>
 #include <alcor2/proc/proc.h>
 #include <alcor2/sys/user.h>
+#include <alcor2/tty.h>
 #include <alcor2/types.h>
 
 /**
@@ -87,14 +88,11 @@ static i64 zero_read(void *ctx, void *buf, u64 count, u64 offset)
  * @param offset  File offset (ignored for a TTY).
  * @return Bytes read, or 0 on EOF.
  */
-static i64 tty_read(void *ctx, void *buf, u64 count, u64 offset)
+static i64 tty_dev_read(void *ctx, void *buf, u64 count, u64 offset)
 {
   (void)ctx;
   (void)offset;
-  proc_t *p = proc_current();
-  if(p)
-    return (i64)kbd_read_for_process(p, (char *)buf, count);
-  return (i64)kbd_read_translated((char *)buf, count);
+  return tty_read(proc_current(), buf, count);
 }
 
 /**
@@ -281,9 +279,7 @@ static u32 tty_poll(void *ctx, u32 events)
   (void)ctx;
   u32 ready = 0;
   if(events & POLL_IN) {
-    const proc_t *p        = proc_current();
-    bool          in_ready = p ? kbd_select_read_ready(p) : kbd_raw_pending();
-    if(in_ready)
+    if(tty_readable(proc_current()))
       ready |= POLL_IN;
   }
   if(events & POLL_OUT)
@@ -292,7 +288,7 @@ static u32 tty_poll(void *ctx, u32 events)
 }
 
 static const ramfs_chardev_ops_t tty_ops = {
-    .read  = tty_read,
+    .read  = tty_dev_read,
     .write = tty_write,
     .ioctl = tty_ioctl,
     .poll  = tty_poll,

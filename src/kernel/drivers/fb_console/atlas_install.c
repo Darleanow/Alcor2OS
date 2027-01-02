@@ -139,20 +139,6 @@ static bool swap_grid_for_dims(int cols, int rows)
 }
 
 /**
- * @brief Bg-fill the whole framebuffer (margins included) at the current
- *        default bg colour.
- *
- * Used by @ref reflow_grid_for_atlas after a cell-size change so margin pixels
- * that fell outside the new grid get cleared.
- */
-static void clear_framebuffer_to_default_bg(void)
-{
-  for(u32 y = 0; y < fb_ctx.height; y++)
-    for(u32 x = 0; x < fb_ctx.width; x++)
-      fb_put_pixel(x, y, fb_ctx.default_bg);
-}
-
-/**
  * @brief Reflow the cell grid when the new atlas's cell size differs from
  *        the live one.
  *
@@ -189,7 +175,7 @@ static void reflow_grid_for_atlas(const fb_console_atlas_t *meta)
   fb_ctx.scroll_top                 = 0;
   fb_ctx.scroll_bot                 = new_rows - 1;
   scrollback_alloc_for(new_cols);
-  clear_framebuffer_to_default_bg();
+  clear_framebuffer();
 }
 
 /**
@@ -217,12 +203,17 @@ int fb_console_set_atlas(const fb_console_atlas_t *meta)
   u64 cp_bytes;
   if(!validate_atlas_meta(meta, &cp_bytes))
     return -1;
-  if(install_atlas_payload(meta, cp_bytes) < 0)
+
+  fb_ctx.writing = true;
+  if(install_atlas_payload(meta, cp_bytes) < 0) {
+    fb_ctx.writing = false;
     return -1;
+  }
 
   int old_cols = fb_ctx.cols;
   int old_rows = fb_ctx.rows;
   reflow_grid_for_atlas(meta);
   repaint_and_notify_winsize(old_cols, old_rows);
+  fb_ctx.writing = false;
   return 0;
 }

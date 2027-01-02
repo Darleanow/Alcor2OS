@@ -125,8 +125,9 @@ u64 syscall_dispatch(syscall_frame_t *frame)
   proc_t          *p         = proc_current();
   syscall_frame_t *old_frame = NULL;
   if(p) {
-    old_frame        = p->current_frame;
-    p->current_frame = frame;
+    old_frame         = p->current_frame;
+    p->current_frame  = frame;
+    p->syscall_number = num;
   }
 
   kern_err_t kret;

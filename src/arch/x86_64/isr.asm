@@ -3,6 +3,7 @@ bits 64
 extern exception_handler
 extern irq_handler
 extern proc_check_resched
+extern proc_check_killed
 
 section .text
 
@@ -110,6 +111,7 @@ irq_stub_%1:
     test byte [rsp + 18*8], 3
     jz %%resume
     call proc_check_resched
+    call proc_check_killed
     cli
 %%resume:
 %endif

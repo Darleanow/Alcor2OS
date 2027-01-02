@@ -22,16 +22,13 @@ void fb_console_tick(void);
 
 /* Plain u64 load/store is atomic on x86_64 (single MOV). An i386 port would
  * need lock-prefixed 64-bit access or a seqcount for tear-free reads. */
-static volatile u64 ticks           = 0;
 static volatile u64 mono_ns         = 0;
-static u32          current_hz      = PIT_TICK_HZ;
 static u32          ns_per_tick     = 1000000000u / PIT_TICK_HZ;
 static bool         preempt_enabled = false;
 
 static void         pit_irq_handler(u8 irq)
 {
   (void)irq;
-  ticks++;
   mono_ns += ns_per_tick;
   fb_console_tick();
   if(preempt_enabled)
@@ -53,7 +50,6 @@ static void pit_program(u32 frequency)
   outb(PIT_CHANNEL0, divisor & 0xFF);
   outb(PIT_CHANNEL0, (divisor >> 8) & 0xFF);
 
-  current_hz  = frequency;
   ns_per_tick = 1000000000u / frequency;
 }
 
@@ -62,11 +58,6 @@ void pit_init(u32 frequency)
   pit_program(frequency);
   pic_unmask(IRQ_TIMER);
   irq_register(IRQ_TIMER, pit_irq_handler);
-}
-
-u32 pit_get_frequency(void)
-{
-  return current_hz;
 }
 
 static u32 fast_votes = 0;
@@ -96,11 +87,6 @@ void pit_reset_fast(void)
 void pit_enable_sched(void)
 {
   preempt_enabled = true;
-}
-
-u64 pit_get_ticks(void)
-{
-  return ticks;
 }
 
 u64 pit_get_ns(void)

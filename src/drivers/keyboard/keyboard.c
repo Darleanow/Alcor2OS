@@ -1,83 +1,27 @@
 /**
  * @file src/drivers/keyboard/keyboard.c
- * @brief PS/2 keyboard driver with scancode translation.
+ * @brief PS/2 keyboard driver: one scancode per interrupt.
  */
 
-#include <alcor2/arch/cpu.h>
 #include <alcor2/arch/idt.h>
 #include <alcor2/arch/io.h>
 #include <alcor2/arch/pic.h>
 #include <alcor2/drivers/keyboard.h>
+#include <alcor2/kbd.h>
 
-#include "keyboard_internal.h"
+#define KB_DATA_PORT   0x60
+#define KB_STATUS_PORT 0x64
 
-#define KB_DATA_PORT 0x60
-#define KB_CMD_PORT  0x64
-
-u8           kb_buffer[KB_BUFFER_SIZE];
-volatile u32 kb_read_pos  = 0;
-volatile u32 kb_write_pos = 0;
-
-void         kb_push(u8 b)
-{
-  u32 next = (kb_write_pos + 1) % KB_BUFFER_SIZE;
-  if(next != kb_read_pos) {
-    kb_buffer[kb_write_pos] = b;
-    kb_write_pos            = next;
-  }
-}
-
-bool keyboard_raw_available(void)
-{
-  return kb_read_pos != kb_write_pos;
-}
-
-u8 keyboard_raw_pop(void)
-{
-  cpu_disable_interrupts();
-  if(kb_read_pos == kb_write_pos) {
-    cpu_enable_interrupts();
-    return 0;
-  }
-  u8 b        = kb_buffer[kb_read_pos];
-  kb_read_pos = (kb_read_pos + 1) % KB_BUFFER_SIZE;
-  cpu_enable_interrupts();
-  return b;
-}
-
-u32 keyboard_raw_peek(u8 *dst, u32 cap)
-{
-  if(!dst || cap == 0)
-    return 0;
-  cpu_disable_interrupts();
-  u32 rp = kb_read_pos;
-  u32 wp = kb_write_pos;
-  u32 n  = (wp + KB_BUFFER_SIZE - rp) % KB_BUFFER_SIZE;
-  if(n > cap)
-    n = cap;
-  for(u32 i = 0; i < n; i++)
-    dst[i] = kb_buffer[(rp + i) % KB_BUFFER_SIZE];
-  cpu_enable_interrupts();
-  return n;
-}
-
-void keyboard_irq(void)
-{
-  u8 scancode = inb(KB_DATA_PORT);
-  kb_push(scancode);
-}
-
-static void keyboard_irq_handler(u8 irq)
+static void keyboard_irq(u8 irq)
 {
   (void)irq;
-  keyboard_irq();
+  kbd_scancode(inb(KB_DATA_PORT));
 }
 
 void keyboard_init(void)
 {
-  while(inb(KB_CMD_PORT) & 0x01)
+  while(inb(KB_STATUS_PORT) & 0x01) /* leftovers of the firmware */
     inb(KB_DATA_PORT);
-
+  irq_register(IRQ_KEYBOARD, keyboard_irq);
   pic_unmask(IRQ_KEYBOARD);
-  irq_register(IRQ_KEYBOARD, keyboard_irq_handler);
 }

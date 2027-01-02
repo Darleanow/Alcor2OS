@@ -187,6 +187,9 @@ typedef struct
   /* fb yielded to a userspace mmap-er (e.g. doom). */
   bool yielded;
 
+  /* A write is in progress: the timer must leave the screen alone. */
+  volatile bool writing;
+
   /* First and last row with dirty cells. */
   int batch_r0, batch_r1;
 
@@ -289,6 +292,9 @@ u8 bytes_pp_from_bpp(u16 bpp);
  * @param color  0xRRGGBB; alpha is forced to 0xFF for 32 bpp.
  */
 void fb_put_pixel(u32 x, u32 y, u32 color);
+
+/** @brief Fill the screen, margins included, with the default background. */
+void clear_framebuffer(void);
 
 /**
  * @brief Resolve @p cp to an atlas glyph slot.
@@ -396,6 +402,9 @@ void line_feed(void);
  * scrollback mode or scrolling within it.
  */
 void scrollback_repaint(void);
+
+/** @brief Scroll as asked by the keyboard since the last tick. */
+void scrollback_apply_request(void);
 
 /**
  * @brief Drop back to the live view (scroll offset = 0) and mark every cell

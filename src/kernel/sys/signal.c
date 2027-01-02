@@ -306,6 +306,44 @@ void proc_signal(u64 pid, int signum)
     p->state = PROC_STATE_READY;
 }
 
+/**
+ * @brief Lowest pending signal that is not blocked, 0 if none.
+ *
+ * Forgets the ignored ones.
+ */
+static int next_signal(proc_t *p)
+{
+  for(int i = 1; i < NSIG; i++) {
+    if(!(p->sig_pending & ~p->sig_mask & sig_bit(i)))
+      continue;
+    u64 handler = proc_leader(p)->sig_actions[i].sa_handler;
+    if(handler != SIG_IGN && (handler != SIG_DFL || !sig_default_ignore(i)))
+      return i;
+    p->sig_pending &= ~sig_bit(i);
+  }
+  return 0;
+}
+
+bool proc_has_signal(proc_t *p)
+{
+  return p->sig_pending && next_signal(p) != 0;
+}
+
+int proc_fatal_signal(proc_t *p)
+{
+  int signum = p->sig_pending ? next_signal(p) : 0;
+  return signum && proc_leader(p)->sig_actions[signum].sa_handler == SIG_DFL
+             ? signum
+             : 0;
+}
+
+/** @brief Return to the SYSCALL instruction instead of after it. */
+static void run_syscall_again(const proc_t *p, syscall_frame_t *frame)
+{
+  frame->rip -= 2;
+  frame->rax = p->syscall_number;
+}
+
 /* User stack given to the handler, from the new RSP up: the sa_restorer address
  * it returns to, then the sig_ucontext_t read by rt_sigreturn. */
 void proc_check_signals(void *frame)
@@ -314,44 +352,31 @@ void proc_check_signals(void *frame)
   if(!p)
     return;
 
-  /* Deliverable = pending & ~masked */
-  u64 deliverable = p->sig_pending & ~p->sig_mask;
-  if(!deliverable)
-    return;
+  syscall_frame_t *syscall_frame = (syscall_frame_t *)frame;
+  bool             restart       = syscall_frame->rax == (u64)-ERESTART;
 
-  /* Find the lowest-numbered pending signal */
-  int signum = 0;
-  for(int i = 1; i < NSIG; i++) {
-    if(deliverable & sig_bit(i)) {
-      signum = i;
-      break;
-    }
+  int              signum = next_signal(p);
+  if(!signum) {
+    if(restart)
+      run_syscall_again(p, syscall_frame);
+    return;
   }
-  if(!signum)
-    return;
 
-  /* Clear it from pending */
   p->sig_pending &= ~sig_bit(signum);
-
   k_sigaction_t *act = &proc_leader(p)->sig_actions[signum];
-
-  /* SIG_IGN: silently discard */
-  if(act->sa_handler == SIG_IGN)
-    return;
-
-  /* SIG_DFL: default action */
-  if(act->sa_handler == SIG_DFL) {
-    if(!sig_default_ignore(signum))
-      proc_exit_group(-(i64)signum);
-    return;
-  }
+  if(act->sa_handler == SIG_DFL)
+    proc_exit_group(-(i64)signum);
 
   /* SIGKILL / SIGSTOP cannot be caught */
   if(signum == SIGKILL || signum == SIGSTOP)
     proc_exit_group(-(i64)signum);
 
+  if(restart && (act->sa_flags & SA_RESTART))
+    run_syscall_again(p, syscall_frame);
+  else if(restart)
+    syscall_frame->rax = (u64)-EINTR;
+
   /* Deliver to user handler: build signal frame on user stack. */
-  syscall_frame_t *syscall_frame = (syscall_frame_t *)frame;
 
   /*
    * Stack layout we construct (addresses decrease downward):

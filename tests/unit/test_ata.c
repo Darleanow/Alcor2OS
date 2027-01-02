@@ -197,24 +197,22 @@ proc_t       *proc_current(void)
 {
   return g_has_proc ? &g_cur_proc : NULL;
 }
-void proc_block(proc_t *p)
+static const void *g_woken;
+void               proc_wakeup(const void *channel)
 {
-  (void)p;
+  g_woken = channel;
 }
-void proc_wake(proc_t *p)
+/* defined after ata.c include to access 'channels' */
+static i64 end_of_command(u64 deadline);
+i64        proc_sleep(const void *channel, u64 deadline)
 {
-  (void)p;
+  (void)channel;
+  return end_of_command(deadline);
 }
-/* proc_schedule: defined after ata.c include to access 'channels' */
-static void do_schedule_irq_sim(void);
-void        proc_schedule(void)
+static u64 g_now = 0;
+u64        pit_get_ns(void)
 {
-  do_schedule_irq_sim();
-}
-static u64 g_ticks = 0;
-u64        pit_get_ticks(void)
-{
-  return g_ticks;
+  return g_now;
 }
 void pic_unmask(u8 irq)
 {
@@ -248,13 +246,12 @@ void pmm_free_pages(void *p, u64 n)
 
 #include "../../src/drivers/ata/ata.c"
 
-static bool g_advance_ticks =
-    false; /* when true, proc_schedule advances ticks */
-static void do_schedule_irq_sim(void)
+static bool g_lose_irq = false; /* the interrupt never comes */
+static i64  end_of_command(u64 deadline)
 {
-  if(g_advance_ticks) {
-    g_ticks += 600; /* jump past TIMEOUT_TICKS=500 */
-    return;
+  if(g_lose_irq) {
+    g_now = deadline;
+    return -ETIMEDOUT;
   }
   for(int i = 0; i < 2; i++) {
     if(channels[i].state == ATA_STATE_PENDING) {
@@ -262,13 +259,14 @@ static void do_schedule_irq_sim(void)
       channels[i].status = 0x40;
     }
   }
+  return 0;
 }
 
 static int setup(void **state)
 {
   (void)state;
   g_has_proc  = false;
-  g_ticks     = 0;
+  g_lose_irq  = false;
   g_pci_found = false;
   g_no_drq    = false;
   g_atapi     = false;
@@ -540,8 +538,7 @@ static void cache_invalidate_range_skips_non_overlapping(void **state)
 static void ata_irq_clears_state(void **state)
 {
   (void)state;
-  channels[0].state  = ATA_STATE_PENDING;
-  channels[0].waiter = NULL;
+  channels[0].state = ATA_STATE_PENDING;
   ata_irq(0);
   assert_int_equal(channels[0].state, ATA_STATE_IDLE);
 }
@@ -558,11 +555,10 @@ static void ata_irq_out_of_range_noop(void **state)
 static void ata_irq_wakes_waiter(void **state)
 {
   (void)state;
-  static proc_t p;
-  channels[0].state  = ATA_STATE_PENDING;
-  channels[0].waiter = &p;
+  channels[0].state = ATA_STATE_PENDING;
+  g_woken           = NULL;
   ata_irq(0);
-  assert_null(channels[0].waiter);
+  assert_ptr_equal(g_woken, &channels[0]);
   assert_int_equal(channels[0].state, ATA_STATE_IDLE);
 }
 
@@ -759,17 +755,15 @@ static void wait_irq_with_proc_deadline_timeout(void **state)
 {
   (void)state;
   g_has_proc         = true;
-  g_advance_ticks    = true; /* proc_schedule advances ticks past deadline */
-  channels[0].waiter = &g_cur_proc;
+  g_lose_irq    = true;
   channels[0].state  = ATA_STATE_PENDING;
   channels[0].dma_ok = false;
-  g_ticks            = 0;
+  g_now            = 0;
   i64 r              = wait_irq(&channels[0]);
   assert_int_equal(r, -ETIMEDOUT);
-  channels[0].waiter = NULL;
   g_has_proc         = false;
-  g_advance_ticks    = false;
-  g_ticks            = 0;
+  g_lose_irq    = false;
+  g_now            = 0;
 }
 
 /* A CD drive is recognized by its signature and refused by ata_read */
@@ -790,9 +784,8 @@ static void ata_identify_atapi_detected(void **state)
 static void wait_irq_no_proc_ready(void **state)
 {
   (void)state;
-  /* channel 0 waiter = NULL (no proc set up), status = 0x40 (READY, no BSY) */
+  /* no process, status = 0x40 (READY, no BSY) */
   g_has_proc         = false;
-  channels[0].waiter = NULL;
   channels[0].state  = ATA_STATE_PENDING;
   ata_status         = 0x40; /* READY, no ERR, no BSY */
   /* wait_irq polls alt_status; with no BSY it returns 0 */
@@ -805,7 +798,6 @@ static void wait_irq_no_proc_error(void **state)
 {
   (void)state;
   g_has_proc         = false;
-  channels[0].waiter = NULL;
   channels[0].state  = ATA_STATE_PENDING;
   ata_status         = 0x40 | 0x01; /* READY | ERR */
   i64 r              = wait_irq(&channels[0]);
@@ -818,7 +810,6 @@ static void wait_irq_no_proc_timeout(void **state)
 {
   (void)state;
   g_has_proc         = false;
-  channels[0].waiter = NULL;
   channels[0].state  = ATA_STATE_PENDING;
   ata_status         = 0x40 | 0x80; /* READY | BSY - never clears */
   i64 r              = wait_irq(&channels[0]);
@@ -832,8 +823,7 @@ static void ata_irq_with_dma_ok(void **state)
   (void)state;
   channels[0].dma_ok = true;
   channels[0].bmi    = 0x10; /* fake BMI base */
-  channels[0].state  = ATA_STATE_PENDING;
-  channels[0].waiter = NULL;
+  channels[0].state = ATA_STATE_PENDING;
   ata_irq(0);
   assert_int_equal(channels[0].state, ATA_STATE_IDLE);
   channels[0].dma_ok = false;
@@ -843,8 +833,7 @@ static void ata_irq_with_dma_ok(void **state)
 static void ata_irq_primary_calls_channel0(void **state)
 {
   (void)state;
-  channels[0].state  = ATA_STATE_PENDING;
-  channels[0].waiter = NULL;
+  channels[0].state = ATA_STATE_PENDING;
   ata_irq_primary(14);
   assert_int_equal(channels[0].state, ATA_STATE_IDLE);
 }
@@ -853,7 +842,6 @@ static void ata_irq_secondary_calls_channel1(void **state)
 {
   (void)state;
   channels[1].state  = ATA_STATE_PENDING;
-  channels[1].waiter = NULL;
   ata_irq_secondary(15);
   assert_int_equal(channels[1].state, ATA_STATE_IDLE);
 }

@@ -53,6 +53,21 @@ proc_t        *proc_current(void)
   return g_cur_proc;
 }
 void proc_schedule(void) {}
+void proc_wakeup(const void *channel)
+{
+  ((proc_t *)channel)->state = PROC_STATE_READY;
+}
+static i64 g_wait_result = 0;
+static u64 g_wait_deadline;
+static void wake_every_futex(void);
+i64         proc_wait(const void *channel, u64 deadline)
+{
+  (void)channel;
+  g_wait_deadline = deadline;
+  if(g_wait_result == 0)
+    wake_every_futex();
+  return g_wait_result;
+}
 void proc_block(proc_t *p)
 {
   if(p)
@@ -104,6 +119,11 @@ void pmm_free(void *p)
   #define ALCOR2_VERSION "test"
 #endif
 #include "../../src/kernel/sys/sys_misc.c"
+
+static void wake_every_futex(void)
+{
+  memset(g_futex_q, 0, sizeof(g_futex_q));
+}
 
 static int setup(void **state)
 {
@@ -462,8 +482,29 @@ static void sys_futex_wait_blocks_then_wakes(void **state)
   /* val matches, proc is valid - should block proc then return 0 */
   u64 ret = sys_futex((u64)&word, FUTEX_WAIT, 42, 0, 0, 0);
   assert_int_equal((i64)ret, 0);
-  /* proc_schedule is a no-op stub, waiter still set -> cleanup path clears it
-   */
+  assert_int_equal(g_wait_deadline, 0);
+}
+
+static void sys_futex_wait_gives_up(void **state)
+{
+  (void)state;
+  static proc_t p = {.state = PROC_STATE_RUNNING};
+  g_cur_proc      = &p;
+  u32 word        = 42;
+  i64 ts[]        = {1, 5};
+  g_wait_result   = -ETIMEDOUT;
+  assert_int_equal(
+      sys_futex((u64)&word, FUTEX_WAIT, 42, (u64)ts, 0, 0), -ETIMEDOUT
+  );
+  assert_int_equal(g_wait_deadline, pit_get_ns() + 1000000005);
+  assert_null(g_futex_q[0].waiter);
+  assert_int_equal(
+      sys_futex((u64)&word, FUTEX_WAIT_BITSET, 42, (u64)ts, 0, 0), -ETIMEDOUT
+  );
+  assert_int_equal(g_wait_deadline, 1000000005); /* already a date */
+  g_wait_result = -ERESTART;
+  assert_int_equal(sys_futex((u64)&word, FUTEX_WAIT, 42, 0, 0, 0), -ERESTART);
+  g_wait_result = 0;
 }
 
 static void sys_futex_wait_bitset_same_as_wait(void **state)
@@ -504,7 +545,7 @@ static void sys_futex_wake_bitset_same_as_wake(void **state)
   (void)state;
   u32 word = 0;
   u64 ret  = sys_futex((u64)&word, FUTEX_WAKE_BITSET, 0, 0, 0, 0);
-  assert_int_equal((i64)ret, 0); /* no waiters, val=0 -> wake all = 0 woken */
+  assert_int_equal((i64)ret, 0); /* no waiters */
 }
 
 /* sys_futex WAKE_OP path */
@@ -535,28 +576,28 @@ static void sys_futex_fd_returns_enosys(void **state)
 }
 
 /* sys_futex PI op stubs */
-static void sys_futex_lock_pi_returns_zero(void **state)
+static void sys_futex_lock_pi_is_refused(void **state)
 {
   (void)state;
   u32 word = 0;
   u64 ret  = sys_futex((u64)&word, FUTEX_LOCK_PI, 0, 0, 0, 0);
-  assert_int_equal((i64)ret, 0);
+  assert_int_equal((i64)ret, -ENOSYS);
 }
 
-static void sys_futex_unlock_pi_returns_zero(void **state)
+static void sys_futex_unlock_pi_is_refused(void **state)
 {
   (void)state;
   u32 word = 0;
   u64 ret  = sys_futex((u64)&word, FUTEX_UNLOCK_PI, 0, 0, 0, 0);
-  assert_int_equal((i64)ret, 0);
+  assert_int_equal((i64)ret, -ENOSYS);
 }
 
-static void sys_futex_trylock_pi_returns_zero(void **state)
+static void sys_futex_trylock_pi_is_refused(void **state)
 {
   (void)state;
   u32 word = 0;
   u64 ret  = sys_futex((u64)&word, FUTEX_TRYLOCK_PI, 0, 0, 0, 0);
-  assert_int_equal((i64)ret, 0);
+  assert_int_equal((i64)ret, -ENOSYS);
 }
 
 static void sys_futex_wait_requeue_pi_treated_as_wait(void **state)
@@ -793,6 +834,7 @@ int main(void)
       cmocka_unit_test_setup(sys_futex_wait_no_proc_esrch, setup),
       cmocka_unit_test_setup(sys_futex_wait_no_phys_efault, setup),
       cmocka_unit_test_setup(sys_futex_wait_blocks_then_wakes, setup),
+      cmocka_unit_test_setup(sys_futex_wait_gives_up, setup),
       cmocka_unit_test_setup(sys_futex_wait_bitset_same_as_wait, setup),
       cmocka_unit_test_setup(sys_futex_wait_queue_full_enomem, setup),
       /* sys_futex WAKE */
@@ -805,9 +847,9 @@ int main(void)
       /* sys_futex FD */
       cmocka_unit_test_setup(sys_futex_fd_returns_enosys, setup),
       /* sys_futex PI ops */
-      cmocka_unit_test_setup(sys_futex_lock_pi_returns_zero, setup),
-      cmocka_unit_test_setup(sys_futex_unlock_pi_returns_zero, setup),
-      cmocka_unit_test_setup(sys_futex_trylock_pi_returns_zero, setup),
+      cmocka_unit_test_setup(sys_futex_lock_pi_is_refused, setup),
+      cmocka_unit_test_setup(sys_futex_unlock_pi_is_refused, setup),
+      cmocka_unit_test_setup(sys_futex_trylock_pi_is_refused, setup),
       cmocka_unit_test_setup(sys_futex_wait_requeue_pi_treated_as_wait, setup),
       /* sys_futex REQUEUE */
       cmocka_unit_test_setup(sys_futex_requeue_no_phys_efault, setup),

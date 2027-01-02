@@ -83,8 +83,6 @@ kern_err_t sys_gettimeofday(u64 tv, u64 tz, u64 a3, u64 a4, u64 a5, u64 a6)
 
 #define FUTEX_QUEUE_LEN       256
 
-extern void proc_schedule(void);
-
 static struct
 {
   u64     key_pa; /**< Full physical addr of backing u32 word */
@@ -111,6 +109,15 @@ static bool futex_read_u32(u64 uaddr, u32 *out)
   return true;
 }
 
+static i64 copy_user_timespec(u64 ptr, u64 *ns)
+{
+  i64 ts[2];
+  if(copy_from_user(ts, ptr, sizeof(ts)) < 0 || ts[0] < 0 || ts[1] < 0)
+    return -EFAULT;
+  *ns = (u64)ts[0] * 1000000000ull + (u64)ts[1];
+  return 0;
+}
+
 static u64 futex_wake_pa(u64 key_pa, u64 max_wake)
 {
   u64 woke = 0;
@@ -121,11 +128,10 @@ static u64 futex_wake_pa(u64 key_pa, u64 max_wake)
     if(g_futex_q[i].key_pa != key_pa || !g_futex_q[i].waiter)
       continue;
 
-    proc_t *w           = g_futex_q[i].waiter;
+    const proc_t *w     = g_futex_q[i].waiter;
     g_futex_q[i].key_pa = 0;
     g_futex_q[i].waiter = NULL;
-    if(w->state == PROC_STATE_BLOCKED)
-      w->state = PROC_STATE_READY;
+    proc_wakeup(w);
     woke++;
   }
 
@@ -165,14 +171,11 @@ static u64 futex_requeue_pa(u64 from_pa, u64 to_pa, u64 max_mv)
 kern_err_t
     sys_futex(u64 uaddr, u64 op, u64 val, u64 timeout, u64 uaddr2, u64 val3)
 {
-  (void)timeout;
-
   u32 cmd = (u32)op & ~(FUTEX_PRIVATE_FLAG | FUTEX_CLOCK_REALTIME);
 
-  /* Priority-inheritance / lock-pi: not implemented in full; treat as the
-   * closest non-PI primitive so libstdc++/musl does not spin into abort. */
+  /* Success here would let two threads hold the same lock. */
   if(cmd == FUTEX_LOCK_PI || cmd == FUTEX_TRYLOCK_PI || cmd == FUTEX_UNLOCK_PI)
-    return 0;
+    return -ENOSYS;
   if(cmd == FUTEX_WAIT_REQUEUE_PI)
     cmd = FUTEX_WAIT;
   if(cmd == FUTEX_CMP_REQUEUE_PI)
@@ -214,23 +217,36 @@ kern_err_t
     if(slot < 0)
       return -ENOMEM;
 
+    /* FUTEX_WAIT_BITSET gives the end of the wait, FUTEX_WAIT its length. */
+    u64 deadline = 0;
+    if(timeout) {
+      if(copy_user_timespec(timeout, &deadline) < 0)
+        return -EFAULT;
+      if(cmd == FUTEX_WAIT)
+        deadline += pit_get_ns();
+      if(deadline == 0)
+        return -ETIMEDOUT;
+    }
+
     g_futex_q[slot].key_pa = key;
     g_futex_q[slot].waiter = cur;
-    cur->state             = PROC_STATE_BLOCKED;
-    proc_schedule();
+    i64 ret                = 0;
+    while(g_futex_q[slot].waiter == cur && ret == 0)
+      ret = proc_wait(cur, deadline);
 
-    if(g_futex_q[slot].waiter == cur) {
+    bool woken = g_futex_q[slot].waiter != cur;
+    if(!woken) {
       g_futex_q[slot].key_pa = 0;
       g_futex_q[slot].waiter = NULL;
     }
-    return 0;
+    return woken ? 0 : (kern_err_t)ret;
   }
 
   if(cmd == FUTEX_WAKE || cmd == FUTEX_WAKE_BITSET) {
     u64 k = futex_key_pa(uaddr);
     if(!k)
       return -EFAULT;
-    return (kern_err_t)futex_wake_pa(k, val ? val : ~(u64)0);
+    return (kern_err_t)futex_wake_pa(k, val);
   }
 
   /* REQUEUE variants (musl pthread_cond). Keep semantics loose: wake every
@@ -258,7 +274,6 @@ kern_err_t
 
     u64 wk = futex_wake_pa(k1, ~(u64)0);
     u64 rq = futex_requeue_pa(k1, k2, ~(u64)0);
-    (void)timeout;
     return (kern_err_t)(wk + rq);
   }
 

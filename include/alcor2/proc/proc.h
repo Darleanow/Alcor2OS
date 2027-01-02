@@ -11,6 +11,7 @@
 
 #include <alcor2/fs/limits.h>
 #include <alcor2/ktermios.h>
+#include <alcor2/proc/sched.h>
 #include <alcor2/proc/signal.h>
 #include <alcor2/types.h>
 
@@ -109,9 +110,13 @@ typedef struct proc
   u64 vfork_waiting_for;
   /** Empty private page table reserved while borrowing the parent's CR3. */
   u64 vfork_private_cr3;
-  u64 waiting_for_pid;
-  u64 program_break;
-  u64 mmap_base;
+  /** What a BLOCKED process waits for, see @ref proc_sleep. */
+  const void *wait_channel;
+  u64         wake_at; /**< Time limit of the wait, 0 if there is none. */
+  /** The wait cannot be given up: a driver is in the middle of a command. */
+  bool wait_locked;
+  u64  program_break;
+  u64  mmap_base;
   /** Backing metadata for demand-paged executable segments. */
   elf_image_t *elf_image;
 
@@ -127,10 +132,12 @@ typedef struct proc
   u32  kbd_ready_len;
   char kbd_edit[PROC_KBD_LINE_CAP];
   char kbd_ready[PROC_KBD_LINE_CAP];
+  bool kbd_eof; /**< Ctrl-D was typed, the next read returns 0. */
 
   /** @brief Pointer to the saved registers of the currently executing syscall.
    * Required for rt_sigreturn and clone/fork to access user registers. */
   syscall_frame_t *current_frame;
+  u64              syscall_number; /**< To run it again after a signal. */
 
   /** @brief Per-process fd table; each entry is an index into the global
    * open file table, or -1 for closed. Inherited on fork, preserved across
@@ -140,9 +147,6 @@ typedef struct proc
    * This is a per-descriptor attribute (not per open-file-description), so
    * dup/dup2 always clears it on the new fd. */
   u8 fd_cloexec[VFS_MAX_FD];
-
-  /** @brief Wait-queue link for ATA channel acquisition (NULL = not queued). */
-  struct proc *ata_next;
 
   /** FXSAVE legacy area, XSAVE header and AVX upper halves. */
   u8 fpu_state[512 + 64 + 256] __attribute__((aligned(64)));
@@ -264,14 +268,18 @@ void proc_switch(proc_t *next);
 void proc_schedule(void);
 
 /**
- * @brief Block @p p (set state to BLOCKED). Call before proc_schedule().
+ * @brief Send the signal of an interrupt key (Ctrl-C, Ctrl-\\).
+ *
+ * There are no process groups: every process whose terminal settings ask for
+ * signals receives it.
+ *
+ * @return @c false if @p byte is ordinary input. Safe from IRQ.
  */
-void proc_block(proc_t *p);
+bool proc_interrupt(u8 byte);
 
-/**
- * @brief Wake @p p if it is blocked (set state to READY). Safe from IRQ.
- */
-void proc_wake(proc_t *p);
+/** @brief End the current process if a pending signal kills it. Called before a
+ * return to user code from the timer interrupt. */
+void proc_check_killed(void);
 
 /**
  * @brief Get process by PID.

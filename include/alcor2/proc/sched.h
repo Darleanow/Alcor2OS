@@ -14,7 +14,7 @@
 /* Forward declaration only - drivers must not dereference proc_t fields. */
 typedef struct proc proc_t;
 
-/** @brief Timer tick - request reschedule at next syscall return. */
+/** @brief Timer tick: end the waits that are over, request a reschedule. */
 void proc_tick(void);
 
 /** @brief Run the scheduler; switch to the next ready process. */
@@ -29,10 +29,39 @@ const char *proc_name(const proc_t *p);
 /** @brief Exit the current process with @p code. Does not return. */
 void proc_exit(i64 code) __attribute__((noreturn));
 
-/** @brief Block @p p (set state to BLOCKED). Call before proc_schedule(). */
-void proc_block(proc_t *p);
+/**
+ * @brief Sleep until @ref proc_wakeup is called on @p channel.
+ *
+ * Any address can be a channel. Check the condition with interrupts disabled,
+ * sleep, then check it again: a wake-up does not promise that it holds.
+ * Returns with interrupts disabled.
+ *
+ * @param channel   What to wait for.
+ * @param deadline  Time limit, compared to ::pit_get_ns. 0 for none.
+ * @return 0, or @c -ETIMEDOUT once the time limit is reached.
+ */
+i64 proc_sleep(const void *channel, u64 deadline);
 
-/** @brief Wake @p p if it is blocked (set state to READY). Safe from IRQ. */
-void proc_wake(proc_t *p);
+/** @brief Like @ref proc_sleep, but also returns @c -ERESTART on a signal. */
+i64 proc_wait(const void *channel, u64 deadline);
+
+/** @brief Wake every process that sleeps on @p channel. Safe from IRQ. */
+void proc_wakeup(const void *channel);
+
+/** @brief Tell the waiting processes that a file became ready. Safe from IRQ.
+ */
+void proc_io_event(void);
+
+/** @brief Number of @ref proc_io_event calls so far. */
+u32 proc_io_events(void);
+
+/**
+ * @brief Wait for the next @ref proc_io_event.
+ *
+ * Read @p seen with @ref proc_io_events before checking the files: an event
+ * that comes in between is not missed. Returns like @ref proc_wait, with
+ * interrupts enabled.
+ */
+i64 proc_wait_io(u32 seen, u64 deadline);
 
 #endif /* ALCOR2_PROC_SCHED_H */

@@ -290,7 +290,7 @@ kern_err_t sys_exit(u64 status, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a4;
   (void)a5;
   (void)a6;
-  proc_exit((i64)status);
+  proc_exit((i64)(status & 0xFF));
 }
 
 /** @brief Terminate all threads in the current process group. */
@@ -301,7 +301,7 @@ kern_err_t sys_exit_group(u64 status, u64 a2, u64 a3, u64 a4, u64 a5, u64 a6)
   (void)a4;
   (void)a5;
   (void)a6;
-  proc_exit_group((i64)status);
+  proc_exit_group((i64)(status & 0xFF));
 }
 
 /**

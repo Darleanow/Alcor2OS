@@ -8,10 +8,7 @@
 #ifndef ALCOR2_KBD_H
 #define ALCOR2_KBD_H
 
-#include <alcor2/drivers/keyboard.h>
 #include <alcor2/types.h>
-
-struct proc;
 
 /*
  * Linux ioctl direction/size encoding (same as _IOW et al.):
@@ -56,47 +53,16 @@ typedef enum
 
 /**
  * @brief Select the active layout.
+ *
  * @param layout One of ::kbd_layout_t; out-of-range falls back to US.
  */
 void kbd_set_layout(kbd_layout_t layout);
 
-/**
- * @brief Toggle \x00<char> key-release sentinels.
- * @param enabled Non-zero to emit a sentinel on each printable key-up.
+/** @brief Turn on or off the @c \\x00<char> sent when a character key goes up.
  */
 void kbd_set_release_events(bool enabled);
 
-/**
- * @brief Block until at least one layout-translated byte is available.
- * @param buf   Destination buffer.
- * @param count Capacity of @p buf in bytes.
- * @return Number of bytes written.
- */
-u64 kbd_read_translated(char *buf, u64 count);
-
-/**
- * @brief read(2) on stdin honoring the process's termios (ICANON, VMIN/VTIME).
- * @param p     Calling process (supplies the termios state).
- * @param buf   Destination buffer.
- * @param count Capacity of @p buf in bytes.
- * @return Number of bytes read, or a negative errno.
- */
-u64 kbd_read_for_process(struct proc *p, char *buf, u64 count);
-
-/**
- * @brief Whether a read(2) on fd 0 could return a byte right now.
- *
- * True when a translated byte (or a pending CSI sequence) is queued. A lone
- * key-up scancode does not count.
- * @return @c true if readable.
- */
-bool kbd_raw_pending(void);
-
-/**
- * @brief select(2) readability for fd 0, honoring ICANON line-ready semantics.
- * @param p Calling process (supplies the termios state).
- * @return @c true if fd 0 should be reported readable.
- */
-bool kbd_select_read_ready(const struct proc *p);
+/** @brief Handle one scancode. Called from the keyboard interrupt. */
+void kbd_scancode(u8 code);
 
 #endif /* ALCOR2_KBD_H */

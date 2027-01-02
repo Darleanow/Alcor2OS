@@ -28,6 +28,7 @@ local sources = {
     test_ktermios    = {"kernel/ktermios.c", "lib/kstdlib.c"},
     test_pixel_bpp   = {"kernel/drivers/fb_console/pixel.c"},
     test_proc        = {"lib/kstdlib.c"},
+    test_tty         = {"kernel/ktermios.c", "lib/kstdlib.c"},
     test_vmm         = {"lib/kstdlib.c"}
 }
 

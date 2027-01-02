@@ -1,494 +1,212 @@
+/* Pipes: ring buffer, closed ends and blocking. */
+
 #include "test_common.h"
 
+#include <alcor2/errno.h>
+#include <alcor2/fs/pipe.h>
 #include <alcor2/proc/proc.h>
 #include <alcor2/types.h>
-
+#include <stdlib.h>
 #include <string.h>
 
-void *kmalloc(u64 n)
+static int  g_wakeups;
+static i64  g_wait_result;
+static void (*g_other_process)(void); /* runs during the next wait */
+
+void       *kmalloc(u64 size)
 {
-  (void)n;
-  return NULL;
-}
-void kfree(void *p)
-{
-  (void)p;
-}
-void kzero(void *d, u64 n)
-{
-  memset(d, 0, n);
-}
-void console_print(const char *s)
-{
-  (void)s;
+  return malloc(size);
 }
 
-/* proc stubs - controllable for blocking path tests */
-static proc_t g_proc;
-static bool   g_has_proc = false;
-proc_t       *proc_current(void)
+void kfree(void *ptr)
 {
-  return g_has_proc ? &g_proc : NULL;
+  free(ptr);
 }
-void proc_block(proc_t *p)
+
+void *kmemcpy(void *dst, const void *src, u64 n)
 {
-  (void)p;
+  return memcpy(dst, src, n);
 }
-void proc_wake(proc_t *p)
+
+void proc_wakeup(const void *channel)
 {
-  p->state = PROC_STATE_READY;
+  (void)channel;
+  g_wakeups++;
 }
-/* proc_schedule callback: used to simulate another process providing data */
-static void (*g_schedule_cb)(void) = NULL;
-void        proc_schedule(void)
+
+void proc_io_event(void) {}
+
+i64  proc_wait(const void *channel, u64 deadline)
 {
-  if(g_schedule_cb)
-    g_schedule_cb();
+  (void)channel;
+  (void)deadline;
+  if(g_other_process)
+    g_other_process();
+  else
+    assert_true(g_wait_result < 0); /* would wait forever */
+  return g_wait_result;
 }
 
 #include "../../src/kernel/sys/pipe.c"
 
-static int setup(void **state)
+static pipe_t *g_pipe;
+static u8      g_out[3 * PIPE_BUF_SIZE];
+static u8      g_in[3 * PIPE_BUF_SIZE];
+static u64     g_read;
+
+static int     setup(void **state)
 {
   (void)state;
-  memset(pipes, 0, sizeof(pipes));
-  memset(&g_proc, 0, sizeof(g_proc));
-  g_has_proc    = false;
-  g_schedule_cb = NULL;
+  g_wait_result   = 0;
+  g_other_process = NULL;
+  g_read          = 0;
+  for(size_t i = 0; i < sizeof(g_out); i++)
+    g_out[i] = (u8)(i * 7 + i / 256);
+  g_pipe = pipe_alloc_obj();
+  assert_non_null(g_pipe);
   return 0;
 }
 
-static pipe_t *new_pipe(void)
-{
-  return (pipe_t *)pipe_alloc_obj();
-}
-
-static void alloc_returns_non_null(void **state)
+static int teardown(void **state)
 {
   (void)state;
-  pipe_t *p = new_pipe();
-  assert_non_null(p);
-  assert_true(p->allocated);
-  assert_int_equal(p->read_open, 1);
-  assert_int_equal(p->write_open, 1);
+  pipe_rd_release(g_pipe);
+  pipe_wr_release(g_pipe);
+  assert_null(g_pipe->buffer);
+  return 0;
 }
 
-static void alloc_exhaustion(void **state)
+static void limited_number(void **state)
 {
   (void)state;
-  pipe_t *ptrs[MAX_PIPES];
-  for(int i = 0; i < MAX_PIPES; i++)
-    ptrs[i] = new_pipe();
+  void *others[MAX_PIPES - 1];
+  for(int i = 0; i < MAX_PIPES - 1; i++)
+    assert_non_null(others[i] = pipe_alloc_obj());
   assert_null(pipe_alloc_obj());
-  for(int i = 0; i < MAX_PIPES; i++)
-    ptrs[i]->allocated = 0;
+  for(int i = 0; i < MAX_PIPES - 1; i++) {
+    pipe_rd_release(others[i]);
+    pipe_wr_release(others[i]);
+  }
 }
 
-static void write_and_read_roundtrip(void **state)
+static void keeps_the_order(void **state)
 {
   (void)state;
-  pipe_t *p = new_pipe();
-  char    buf[8];
-  assert_int_equal(pipe_write_obj(p, "hello", 5), 5);
-  assert_int_equal(pipe_read_obj(p, buf, 8), 5);
-  assert_memory_equal(buf, "hello", 5);
-  p->allocated = 0;
+  assert_int_equal(pipe_write_obj(g_pipe, "abc", 3), 3);
+  assert_int_equal(pipe_write_obj(g_pipe, "de", 2), 2);
+  assert_int_equal(pipe_read_obj(g_pipe, g_in, 2), 2);
+  assert_int_equal(pipe_read_obj(g_pipe, g_in + 2, 100), 3);
+  assert_memory_equal(g_in, "abcde", 5);
 }
 
-static void partial_read(void **state)
+static void wraps_around(void **state)
 {
   (void)state;
-  pipe_t *p = new_pipe();
-  char    buf[2];
-  pipe_write_obj(p, "abcde", 5);
-  assert_int_equal(pipe_read_obj(p, buf, 2), 2);
-  assert_memory_equal(buf, "ab", 2);
-  assert_int_equal(p->count, 3);
-  p->allocated = 0;
+  for(u64 done = 0; done < sizeof(g_out); done += 5000) {
+    u64 n = sizeof(g_out) - done < 5000 ? sizeof(g_out) - done : 5000;
+    assert_int_equal(pipe_write_obj(g_pipe, g_out + done, n), n);
+    assert_int_equal(pipe_read_obj(g_pipe, g_in + done, n), n);
+  }
+  assert_memory_equal(g_in, g_out, sizeof(g_out));
 }
 
-static void read_empty_write_end_closed_returns_zero(void **state)
+static void poll_follows_the_content(void **state)
 {
   (void)state;
-  pipe_t *p     = new_pipe();
-  p->write_open = 0;
-  char buf[4]   = {0};
-  assert_int_equal(pipe_read_obj(p, buf, 4), 0);
-  p->allocated = 0;
-}
-
-static void write_read_end_closed_returns_epipe(void **state)
-{
-  (void)state;
-  pipe_t *p    = new_pipe();
-  p->read_open = 0;
-  char buf[4]  = "hi";
-  assert_int_equal((i64)pipe_write_obj(p, buf, 2), -EPIPE);
-  p->allocated = 0;
-}
-
-static void write_fills_buffer_exactly(void **state)
-{
-  (void)state;
-  pipe_t *p = new_pipe();
-  char    src[PIPE_BUF_SIZE];
-  memset(src, 0xAB, sizeof(src));
-  assert_int_equal(pipe_write_obj(p, src, PIPE_BUF_SIZE), PIPE_BUF_SIZE);
-  assert_int_equal(p->count, PIPE_BUF_SIZE);
-  p->allocated = 0;
-}
-
-static void write_wraps_around(void **state)
-{
-  (void)state;
-  pipe_t *p = new_pipe();
-  char    fill[PIPE_BUF_SIZE / 2];
-  char    drain[PIPE_BUF_SIZE / 2];
-  char    tail[4] = {1, 2, 3, 4};
-  char    got[4];
-
-  memset(fill, 'X', sizeof(fill));
-  pipe_write_obj(p, fill, sizeof(fill));
-  pipe_read_obj(p, drain, sizeof(drain));
-  pipe_write_obj(p, fill, sizeof(fill));
-  pipe_write_obj(p, tail, 4);
-
-  /* drain remaining fill */
-  pipe_read_obj(p, drain, sizeof(drain));
-  assert_int_equal(pipe_read_obj(p, got, 4), 4);
-  assert_memory_equal(got, tail, 4);
-  p->allocated = 0;
-}
-
-static void poll_read_ready_with_data(void **state)
-{
-  (void)state;
-  pipe_t *p = new_pipe();
-  pipe_write_obj(p, "x", 1);
-  assert_true(pipe_poll_read_ready(p));
-  p->allocated = 0;
-}
-
-static void poll_read_ready_empty_write_closed(void **state)
-{
-  (void)state;
-  pipe_t *p     = new_pipe();
-  p->write_open = 0;
-  assert_true(pipe_poll_read_ready(p));
-  p->allocated = 0;
-}
-
-static void poll_read_not_ready_empty(void **state)
-{
-  (void)state;
-  pipe_t *p = new_pipe();
-  assert_false(pipe_poll_read_ready(p));
-  p->allocated = 0;
-}
-
-static void poll_write_ready_has_space(void **state)
-{
-  (void)state;
-  pipe_t *p = new_pipe();
-  assert_true(pipe_poll_write_ready(p));
-  p->allocated = 0;
-}
-
-static void poll_write_not_ready_when_write_closed(void **state)
-{
-  (void)state;
-  pipe_t *p     = new_pipe();
-  p->write_open = 0;
-  assert_false(pipe_poll_write_ready(p));
-  p->allocated = 0;
-}
-
-static void rd_release_frees_when_both_closed(void **state)
-{
-  (void)state;
-  pipe_t *p     = new_pipe();
-  p->write_open = 0;
-  pipe_rd_release(p);
-  assert_false(p->allocated);
-}
-
-static void wr_release_frees_when_both_closed(void **state)
-{
-  (void)state;
-  pipe_t *p    = new_pipe();
-  p->read_open = 0;
-  pipe_wr_release(p);
-  assert_false(p->allocated);
-}
-
-static void rd_release_does_not_free_if_write_still_open(void **state)
-{
-  (void)state;
-  pipe_t *p = new_pipe();
-  pipe_rd_release(p);
-  assert_true(p->allocated);
-  p->allocated = 0;
-}
-
-static void read_on_closed_read_end_returns_ebadf(void **state)
-{
-  (void)state;
-  pipe_t *p    = new_pipe();
-  p->read_open = 0;
-  char buf[4];
-  assert_int_equal((i64)pipe_read_obj(p, buf, 4), -EBADF);
-  p->allocated = 0;
-}
-
-static void write_on_closed_write_end_returns_ebadf(void **state)
-{
-  (void)state;
-  pipe_t *p     = new_pipe();
-  p->write_open = 0;
-  char buf[4]   = "hi";
-  assert_int_equal((i64)pipe_write_obj(p, buf, 2), -EBADF);
-  p->allocated = 0;
-}
-
-/* NULL pointer guard paths */
-static void read_null_pipe_returns_ebadf(void **state)
-{
-  (void)state;
-  char buf[4];
-  assert_int_equal((i64)pipe_read_obj(NULL, buf, 4), -EBADF);
-}
-
-static void write_null_pipe_returns_ebadf(void **state)
-{
-  (void)state;
-  assert_int_equal((i64)pipe_write_obj(NULL, "x", 1), -EBADF);
-}
-
-static void poll_read_null_returns_false(void **state)
-{
-  (void)state;
+  assert_false(pipe_poll_read_ready(g_pipe));
+  assert_true(pipe_poll_write_ready(g_pipe));
+  pipe_write_obj(g_pipe, g_out, PIPE_BUF_SIZE);
+  assert_true(pipe_poll_read_ready(g_pipe));
+  assert_false(pipe_poll_write_ready(g_pipe));
   assert_false(pipe_poll_read_ready(NULL));
-}
-
-static void poll_write_null_returns_false(void **state)
-{
-  (void)state;
   assert_false(pipe_poll_write_ready(NULL));
 }
 
-static void rd_release_null_is_noop(void **state)
+static void closed_writer_is_the_end(void **state)
 {
   (void)state;
-  pipe_rd_release(NULL); /* must not crash */
+  pipe_write_obj(g_pipe, "x", 1);
+  g_wakeups = 0;
+  pipe_wr_release(g_pipe);
+  assert_true(g_wakeups > 0);
+  assert_int_equal(pipe_write_obj(g_pipe, "y", 1), -EBADF);
+  assert_int_equal(pipe_read_obj(g_pipe, g_in, 9), 1);
+  assert_true(pipe_poll_read_ready(g_pipe));
+  assert_int_equal(pipe_read_obj(g_pipe, g_in, 9), 0);
 }
 
-static void wr_release_null_is_noop(void **state)
+static void closed_reader_is_an_error(void **state)
 {
   (void)state;
-  pipe_wr_release(NULL); /* must not crash */
+  g_wakeups = 0;
+  pipe_rd_release(g_pipe);
+  assert_true(g_wakeups > 0);
+  assert_true(pipe_poll_write_ready(g_pipe));
+  assert_int_equal(pipe_write_obj(g_pipe, "y", 1), -EPIPE);
+  assert_int_equal(pipe_read_obj(g_pipe, g_in, 9), -EBADF);
 }
 
-/* poll_write_ready: read end closed but write end open -> true (EPIPE signal)
- */
-static void poll_write_ready_read_end_closed(void **state)
+static void write_hello(void)
+{
+  g_other_process = NULL;
+  pipe_write_obj(g_pipe, "hello", 5);
+}
+
+static void read_waits_for_data(void **state)
 {
   (void)state;
-  pipe_t *p    = new_pipe();
-  p->read_open = 0;
-  assert_true(pipe_poll_write_ready(p)); /* write allowed - gets EPIPE */
-  p->allocated = 0;
+  g_other_process = write_hello;
+  assert_int_equal(pipe_read_obj(g_pipe, g_in, 9), 5);
 }
 
-/* wr_release wakes a blocked reader */
-static void wr_release_wakes_waiting_reader(void **state)
+static void read_some(void)
+{
+  i64 n = pipe_read_obj(g_pipe, g_in + g_read, 30000);
+  assert_true(n > 0);
+  g_read += (u64)n;
+}
+
+static void write_waits_for_space(void **state)
 {
   (void)state;
-  pipe_t       *p = new_pipe();
-  static proc_t reader;
-  reader.state      = PROC_STATE_BLOCKED;
-  p->waiting_reader = &reader;
-  p->read_open      = 1;
-  pipe_wr_release(p);
-  assert_int_equal(reader.state, PROC_STATE_READY);
-  assert_null(p->waiting_reader);
-  p->allocated = 0;
+  g_other_process = read_some;
+  assert_int_equal(pipe_write_obj(g_pipe, g_out, sizeof(g_out)), sizeof(g_out));
+  while(g_read < sizeof(g_out))
+    read_some();
+  assert_memory_equal(g_in, g_out, sizeof(g_out));
 }
 
-/* rd_release wakes a blocked writer */
-static void rd_release_wakes_waiting_writer(void **state)
+static void small_writes_are_not_split(void **state)
 {
   (void)state;
-  pipe_t       *p = new_pipe();
-  static proc_t writer;
-  writer.state      = PROC_STATE_BLOCKED;
-  p->waiting_writer = &writer;
-  p->write_open     = 1;
-  pipe_rd_release(p);
-  assert_int_equal(writer.state, PROC_STATE_READY);
-  p->allocated = 0;
+  pipe_write_obj(g_pipe, g_out, PIPE_BUF_SIZE - 10);
+  g_wait_result = -ERESTART;
+  assert_int_equal(pipe_write_obj(g_pipe, g_out, 11), -ERESTART);
+  assert_int_equal(pipe_used(g_pipe), PIPE_BUF_SIZE - 10);
+  assert_int_equal(pipe_write_obj(g_pipe, g_out, PIPE_ATOMIC + 1), 10);
 }
 
-/* pipe_write_obj wakes a waiting reader after writing data */
-static void write_wakes_waiting_reader(void **state)
+static void signals_end_the_read(void **state)
 {
   (void)state;
-  pipe_t       *p = new_pipe();
-  static proc_t reader;
-  reader.state      = PROC_STATE_BLOCKED;
-  p->waiting_reader = &reader;
-
-  char data[4] = {1, 2, 3, 4};
-  i64  ret     = pipe_write_obj(p, data, 4);
-  assert_int_equal(ret, 4);
-  assert_null(p->waiting_reader);
-  p->allocated = 0;
-}
-
-/* pipe_read_obj wakes a waiting writer after freeing space */
-static void read_wakes_waiting_writer(void **state)
-{
-  (void)state;
-  pipe_t       *p = new_pipe();
-  static proc_t writer;
-  writer.state      = PROC_STATE_BLOCKED;
-  p->waiting_writer = &writer;
-
-  /* put some data in so read has something to consume */
-  char data[4] = {'a', 'b', 'c', 'd'};
-  pipe_write_obj(p, data, 4);
-
-  char buf[4];
-  i64  ret = pipe_read_obj(p, buf, 4);
-  assert_int_equal(ret, 4);
-  assert_null(p->waiting_writer);
-  p->allocated = 0;
-}
-
-/* Room left in the buffer does not matter once the reader is gone */
-static void write_with_room_but_no_reader_epipe(void **state)
-{
-  (void)state;
-  pipe_t *p = new_pipe();
-  char    fill[PIPE_BUF_SIZE - 4];
-  memset(fill, 'Z', sizeof(fill));
-  pipe_write_obj(p, fill, sizeof(fill));
-  p->read_open = 0;
-  assert_int_equal(pipe_write_obj(p, "12345678", 8), -EPIPE);
-  p->allocated = 0;
-}
-
-/* Blocking read: proc blocks, then write end closes -> returns 0 */
-static pipe_t *g_block_pipe;
-static void    schedule_close_write(void)
-{
-  g_block_pipe->write_open = 0;
-  g_schedule_cb            = NULL; /* one-shot */
-}
-static void read_blocks_until_write_closes(void **state)
-{
-  (void)state;
-  pipe_t *p     = new_pipe();
-  g_block_pipe  = p;
-  g_has_proc    = true;
-  g_schedule_cb = schedule_close_write;
-  char buf[4];
-  i64  ret = pipe_read_obj(p, buf, 4);
-  assert_int_equal(ret, 0); /* write closed -> EOF */
-  p->allocated = 0;
-}
-
-/* Blocking read: proc blocks, then data arrives */
-static void schedule_write_data(void)
-{
-  g_block_pipe->buffer[0] = 'h';
-  g_block_pipe->buffer[1] = 'i';
-  g_block_pipe->write_pos = 2;
-  g_block_pipe->count     = 2;
-  g_schedule_cb           = NULL;
-}
-static void read_blocks_then_data_arrives(void **state)
-{
-  (void)state;
-  pipe_t *p     = new_pipe();
-  g_block_pipe  = p;
-  g_has_proc    = true;
-  g_schedule_cb = schedule_write_data;
-  char buf[4]   = {0};
-  i64  ret      = pipe_read_obj(p, buf, 4);
-  assert_int_equal(ret, 2);
-  assert_int_equal(buf[0], 'h');
-  p->allocated = 0;
-}
-
-/* Blocking write: buffer full, read end closes -> EPIPE with partial written */
-static void schedule_close_read(void)
-{
-  g_block_pipe->read_open = 0;
-  g_schedule_cb           = NULL;
-}
-static void write_blocks_then_read_closes_partial(void **state)
-{
-  (void)state;
-  pipe_t *p    = new_pipe();
-  g_block_pipe = p;
-  g_has_proc   = true;
-
-  /* Fill buffer almost full: leave 4 bytes */
-  char fill[PIPE_BUF_SIZE - 4];
-  memset(fill, 'A', sizeof(fill));
-  pipe_write_obj(p, fill, sizeof(fill));
-  /* Now write 8 bytes: 4 will fit, then block. On schedule, read closes. */
-  g_schedule_cb = schedule_close_read;
-  char more[8]  = {1, 2, 3, 4, 5, 6, 7, 8};
-  i64  ret      = pipe_write_obj(p, more, 8);
-  /* 4 bytes written before blocking; after schedule read closed -> returns 4 */
-  assert_true(ret == 4 || ret == -EPIPE);
-  p->allocated = 0;
+  g_wait_result = -ERESTART;
+  assert_int_equal(pipe_read_obj(g_pipe, g_in, 1), -ERESTART);
 }
 
 int main(void)
 {
+#define TEST(f) cmocka_unit_test_setup_teardown(f, setup, teardown)
   const struct CMUnitTest tests[] = {
-      cmocka_unit_test_setup(alloc_returns_non_null, setup),
-      cmocka_unit_test_setup(alloc_exhaustion, setup),
-      cmocka_unit_test_setup(write_and_read_roundtrip, setup),
-      cmocka_unit_test_setup(partial_read, setup),
-      cmocka_unit_test_setup(read_empty_write_end_closed_returns_zero, setup),
-      cmocka_unit_test_setup(write_read_end_closed_returns_epipe, setup),
-      cmocka_unit_test_setup(write_fills_buffer_exactly, setup),
-      cmocka_unit_test_setup(write_wraps_around, setup),
-      cmocka_unit_test_setup(poll_read_ready_with_data, setup),
-      cmocka_unit_test_setup(poll_read_ready_empty_write_closed, setup),
-      cmocka_unit_test_setup(poll_read_not_ready_empty, setup),
-      cmocka_unit_test_setup(poll_write_ready_has_space, setup),
-      cmocka_unit_test_setup(poll_write_not_ready_when_write_closed, setup),
-      cmocka_unit_test_setup(rd_release_frees_when_both_closed, setup),
-      cmocka_unit_test_setup(wr_release_frees_when_both_closed, setup),
-      cmocka_unit_test_setup(
-          rd_release_does_not_free_if_write_still_open, setup
-      ),
-      cmocka_unit_test_setup(read_on_closed_read_end_returns_ebadf, setup),
-      cmocka_unit_test_setup(write_on_closed_write_end_returns_ebadf, setup),
-      /* NULL guard paths */
-      cmocka_unit_test_setup(read_null_pipe_returns_ebadf, setup),
-      cmocka_unit_test_setup(write_null_pipe_returns_ebadf, setup),
-      cmocka_unit_test_setup(poll_read_null_returns_false, setup),
-      cmocka_unit_test_setup(poll_write_null_returns_false, setup),
-      cmocka_unit_test_setup(rd_release_null_is_noop, setup),
-      cmocka_unit_test_setup(wr_release_null_is_noop, setup),
-      /* poll_write_ready extra */
-      cmocka_unit_test_setup(poll_write_ready_read_end_closed, setup),
-      /* wake paths */
-      cmocka_unit_test_setup(wr_release_wakes_waiting_reader, setup),
-      cmocka_unit_test_setup(rd_release_wakes_waiting_writer, setup),
-      cmocka_unit_test_setup(write_wakes_waiting_reader, setup),
-      cmocka_unit_test_setup(read_wakes_waiting_writer, setup),
-      /* partial write with read end close */
-      cmocka_unit_test_setup(write_with_room_but_no_reader_epipe, setup),
-      /* blocking paths */
-      cmocka_unit_test_setup(read_blocks_until_write_closes, setup),
-      cmocka_unit_test_setup(read_blocks_then_data_arrives, setup),
-      cmocka_unit_test_setup(write_blocks_then_read_closes_partial, setup),
+      TEST(limited_number),
+      TEST(keeps_the_order),
+      TEST(wraps_around),
+      TEST(poll_follows_the_content),
+      TEST(closed_writer_is_the_end),
+      TEST(closed_reader_is_an_error),
+      TEST(read_waits_for_data),
+      TEST(write_waits_for_space),
+      TEST(small_writes_are_not_split),
+      TEST(signals_end_the_read),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }
