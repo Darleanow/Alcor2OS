@@ -33,9 +33,7 @@ static void         pit_irq_handler(u8)
     proc_tick();
 }
 
-/** @brief Program PIT channel 0 for @p frequency Hz (clamped to a sane range).
- */
-static void pit_program(u32 frequency)
+void pit_set_frequency(u32 frequency)
 {
   if(frequency < 19u)
     frequency = 19u; /* divisor must fit in 16 bits: PIT_FREQ/65535 ~ 18.2 */
@@ -53,33 +51,9 @@ static void pit_program(u32 frequency)
 
 void pit_init(u32 frequency)
 {
-  pit_program(frequency);
+  pit_set_frequency(frequency);
   pic_unmask(IRQ_TIMER);
   irq_register(IRQ_TIMER, pit_irq_handler);
-}
-
-static u32 fast_votes = 0;
-
-void       pit_request_fast(void)
-{
-  if(fast_votes++ == 0)
-    pit_program(PIT_TICK_HZ_FAST);
-}
-
-void pit_release_fast(void)
-{
-  if(fast_votes == 0)
-    return;
-  if(--fast_votes == 0)
-    pit_program(PIT_TICK_HZ);
-}
-
-void pit_reset_fast(void)
-{
-  if(fast_votes != 0) {
-    fast_votes = 0;
-    pit_program(PIT_TICK_HZ);
-  }
 }
 
 void pit_enable_sched(void)

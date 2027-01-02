@@ -155,8 +155,18 @@ kern_err_t sys_rt_sigreturn(u64, u64, u64, u64, u64, u64)
   return (kern_err_t)frame->rax; /* the dispatcher writes it to rax */
 }
 
+/** @brief Send a signal to a process or a thread, 0 only checks it exists. */
+static i64 signal_one(u64 pid, int signum)
+{
+  proc_t *p = proc_get(pid);
+  if(!p || !proc_leader(p)->pgid) /* the threads of the kernel have no group */
+    return -ESRCH;
+  proc_signal(pid, signum);
+  return 0;
+}
+
 /**
- * @brief Send a signal to a process.
+ * @brief Send a signal to a process, a group or everyone.
  *
  * Syscall 62: kill(pid, sig)
  */
@@ -165,35 +175,31 @@ kern_err_t sys_kill(u64 pid, u64 sig, u64, u64, u64, u64)
   if(sig >= NSIG)
     return -EINVAL;
 
-  if((i64)pid == -1) {
-    /* Broadcast: not fully implemented; succeed silently */
+  i64 target = (i64)pid;
+  if(target == -1) {
+    proc_signal_broadcast((int)sig);
     return 0;
   }
-
-  const proc_t *target = proc_get((u64)pid);
-  if(!target)
-    return -ESRCH;
-
-  if(sig == 0)
-    return 0; /* Existence check */
-
-  proc_signal((u64)pid, (int)sig);
-  return 0;
+  if(target <= 0)
+    return proc_signal_group(
+        target ? (u64)-target : proc_leader(proc_current())->pgid, (int)sig
+    );
+  return signal_one(pid, (int)sig);
 }
 
 /* Thread IDs index the same task table as process IDs. */
-kern_err_t sys_tkill(u64 tid, u64 sig, u64 a3, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_tkill(u64 tid, u64 sig, u64, u64, u64, u64)
 {
-  return sys_kill(tid, sig, a3, a4, a5, a6);
+  return sig < NSIG ? signal_one(tid, (int)sig) : -EINVAL;
 }
 
 /* Require membership in the specified thread group. */
-kern_err_t sys_tgkill(u64 tgid, u64 tid, u64 sig, u64 a4, u64 a5, u64 a6)
+kern_err_t sys_tgkill(u64 tgid, u64 tid, u64 sig, u64, u64, u64)
 {
   proc_t *target = proc_get(tid);
   if(!target || proc_leader(target)->pid != tgid)
     return -ESRCH;
-  return sys_kill(tid, sig, 0, a4, a5, a6);
+  return sys_tkill(tid, sig, 0, 0, 0, 0);
 }
 
 /* There is no alternate stack: @p ss is ignored and reported as disabled. */

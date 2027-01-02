@@ -10,6 +10,7 @@
 #include <string.h>
 #include <sys/wait.h>
 #include <unistd.h>
+#include <vega/internal/exec.h>
 #include <vega/internal/expand.h>
 #include <vega/internal/host.h>
 #include <vega/internal/lexer.h>
@@ -102,7 +103,7 @@ static bool append_output(buffer_t *out, const char *command)
   int fds[2];
   if(pipe(fds) < 0)
     return false;
-  pid_t pid = fork();
+  pid_t pid = exec_fork();
   if(pid == 0) {
     close(fds[0]);
     dup2(fds[1], STDOUT_FILENO);

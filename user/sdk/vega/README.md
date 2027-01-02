@@ -219,7 +219,9 @@ while cmd { body }
 Loops while `cmd` returns 0. There is no `break` or `continue`.
 
 Ctrl-C ends the running command and the loops around it. The status is then
-130. A host that handles `SIGINT` itself calls `vega_interrupt()` for that.
+130. An interactive host calls `vega_own_terminal()`: each command then has the
+terminal and gets the signal. In its own `SIGINT` handler, which ends the loops
+of builtins, it calls `vega_interrupt()`.
 
 ### Control flow: `for`
 

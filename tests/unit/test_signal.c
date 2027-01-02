@@ -46,6 +46,18 @@ proc_t *proc_get(u64 pid)
     return &g_proc;
   return NULL;
 }
+static u64 g_signalled_group;
+static int g_broadcast;
+i64        proc_signal_group(u64 pgid, int signum)
+{
+  (void)signum;
+  g_signalled_group = pgid;
+  return 0;
+}
+void proc_signal_broadcast(int signum)
+{
+  g_broadcast = signum;
+}
 static jmp_buf g_exit;
 static i64     g_exit_code;
 void           proc_exit_group(i64 c)
@@ -72,6 +84,7 @@ static int setup(void **state)
   (void)state;
   memset(&g_proc, 0, sizeof(g_proc));
   g_proc.pid            = 2;
+  g_proc.pgid           = 2;
   g_proc.state          = PROC_STATE_RUNNING;
   g_proc.sig_mask       = 0;
   g_no_proc             = false;
@@ -238,14 +251,6 @@ static void sys_kill_sends_signal(void **state)
   (void)state;
   sys_kill(g_proc.pid, SIGUSR1, 0, 0, 0, 0);
   assert_true(g_proc.sig_pending & (1ULL << (SIGUSR1 - 1)));
-}
-
-static void sys_kill_pid_minus1_succeeds(void **state)
-{
-  (void)state;
-  /* pid=-1 broadcast is a silent success */
-  u64 ret = sys_kill((u64)-1LL, SIGUSR1, 0, 0, 0, 0);
-  assert_int_equal((i64)ret, 0);
 }
 
 static void sys_tkill_sends_signal(void **state)
@@ -612,6 +617,27 @@ static void no_stack_for_the_handler_kills(void **state)
   assert_int_equal(g_exit_code, -SIGSEGV);
 }
 
+static void kill_reaches_groups_and_everyone(void **state)
+{
+  (void)state;
+  assert_int_equal(sys_kill(0, SIGUSR1, 0, 0, 0, 0), 0);
+  assert_int_equal(g_signalled_group, g_proc.pgid);
+  assert_int_equal(sys_kill((u64)-77, SIGUSR1, 0, 0, 0, 0), 0);
+  assert_int_equal(g_signalled_group, 77);
+  assert_int_equal(sys_kill((u64)-1, SIGUSR1, 0, 0, 0, 0), 0);
+  assert_int_equal(g_broadcast, SIGUSR1);
+  assert_int_equal(g_proc.sig_pending, 0);
+  assert_int_equal(sys_tkill((u64)-77, SIGUSR1, 0, 0, 0, 0), -ESRCH);
+}
+
+static void kill_spares_the_kernel_threads(void **state)
+{
+  (void)state;
+  g_proc.pgid = 0;
+  assert_int_equal(sys_kill(g_proc.pid, SIGKILL, 0, 0, 0, 0), -ESRCH);
+  assert_int_equal(g_proc.sig_pending, 0);
+}
+
 int main(void)
 {
   const struct CMUnitTest tests[] = {
@@ -639,7 +665,6 @@ int main(void)
       cmocka_unit_test_setup(sys_kill_unknown_pid_returns_esrch, setup),
       cmocka_unit_test_setup(sys_kill_invalid_sig_returns_einval, setup),
       cmocka_unit_test_setup(sys_kill_sends_signal, setup),
-      cmocka_unit_test_setup(sys_kill_pid_minus1_succeeds, setup),
       /* sys_tkill */
       cmocka_unit_test_setup(sys_tkill_sends_signal, setup),
       cmocka_unit_test_setup(sys_tkill_unknown_tid_returns_esrch, setup),
@@ -678,6 +703,8 @@ int main(void)
       cmocka_unit_test_setup(proc_check_signals_sig_dfl_fatal_exits, setup),
       cmocka_unit_test_setup(proc_check_signals_sigkill_exits, setup),
       cmocka_unit_test_setup(proc_check_signals_sa_resethand, setup),
+      cmocka_unit_test_setup(kill_reaches_groups_and_everyone, setup),
+      cmocka_unit_test_setup(kill_spares_the_kernel_threads, setup),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

@@ -32,11 +32,15 @@ enum
 #define PIPE_CAPACITY 65536
 
 static volatile sig_atomic_t interrupted;
-static fn_t                 *functions;
 
-static int                   exec_node(const ast_t *node, bool in_child);
+/* Terminal to give to the commands, -1 in the children: what they start stays
+ * in their process group. */
+static int   terminal = -1;
+static fn_t *functions;
 
-void                         vega_interrupt(void)
+static int   exec_node(const ast_t *node, bool in_child);
+
+void         vega_interrupt(void)
 {
   interrupted = 1;
 }
@@ -44,6 +48,50 @@ void                         vega_interrupt(void)
 void exec_clear_interrupt(void)
 {
   interrupted = 0;
+}
+
+void vega_own_terminal(int fd)
+{
+  terminal = fd;
+  (void)signal(SIGTTOU, SIG_IGN); /* sent to who takes the terminal back */
+  (void)setpgid(0, 0);
+  (void)tcsetpgrp(fd, getpgrp());
+}
+
+pid_t exec_fork(void)
+{
+  pid_t pid = fork();
+  if(pid == 0)
+    terminal = -1;
+  return pid;
+}
+
+/* Start a child in the foreground, in the process group @p group or in its own
+ * one if it is 0. The parent and the child both do it: none waits for the
+ * other. */
+static pid_t fork_job(pid_t group)
+{
+  int   tty = terminal;
+  pid_t pid = exec_fork();
+  if(pid < 0 || tty < 0)
+    return pid;
+  if(group == 0)
+    group = pid ? pid : getpid();
+  (void)setpgid(pid, group);
+  (void)tcsetpgrp(tty, group);
+  if(pid == 0) {
+    (void)signal(SIGTTOU, SIG_DFL);
+    (void)signal(SIGINT, SIG_DFL);
+    if(interrupted) /* before that line */
+      (void)raise(SIGINT);
+  }
+  return pid;
+}
+
+static void take_terminal(void)
+{
+  if(terminal >= 0)
+    (void)tcsetpgrp(terminal, getpgrp());
 }
 
 static int wait_child(pid_t pid)
@@ -54,7 +102,7 @@ static int wait_child(pid_t pid)
   if(!WIFSIGNALED(status))
     return WEXITSTATUS(status);
   if(WTERMSIG(status) == SIGINT)
-    (void)fputc('\n', stderr); /* leave the line of the ^C */
+    vega_interrupt();
   return STATUS_SIGNAL + WTERMSIG(status);
 }
 
@@ -75,7 +123,7 @@ static bool give_text(const char *text, bool add_newline)
   if(pipe(fds) < 0)
     return false;
   size_t len   = strlen(text);
-  pid_t  child = len < PIPE_CAPACITY ? -1 : fork();
+  pid_t  child = len < PIPE_CAPACITY ? -1 : exec_fork();
   if(child <= 0) {
     if(child == 0)
       close(fds[0]);
@@ -148,13 +196,16 @@ static int run_program(char **argv, const redir_t *redirs, bool in_child)
     (void)fprintf(stderr, "%s: command not found\n", argv[0]);
     return STATUS_NOT_FOUND;
   }
-  pid_t pid = in_child ? 0 : fork();
+  pid_t pid = in_child ? 0 : fork_job(0);
   if(pid < 0) {
     vega_error("fork: %s", strerror(errno));
     return STATUS_FAILED;
   }
-  if(pid > 0)
-    return wait_child(pid);
+  if(pid > 0) {
+    int status = wait_child(pid);
+    take_terminal();
+    return status;
+  }
 
   if(!apply_redirs(redirs))
     _exit(STATUS_FAILED);
@@ -241,6 +292,10 @@ static int exec_command(const ast_t *node, bool in_child)
     }
     words_push(&values, value);
   }
+  if(interrupted) { /* in a $(command) */
+    words_free(&values);
+    return STATUS_SIGNAL + SIGINT;
+  }
 
   char  *name = argc > 0 ? values.items[0] : NULL;
   char **argv = values.items;
@@ -272,7 +327,7 @@ static int exec_pipeline(const ast_t *node)
     int fds[2] = {-1, -1};
     if(started < count - 1 && pipe(fds) < 0)
       break;
-    pid_t pid = fork();
+    pid_t pid = fork_job(started ? pids[0] : 0);
     if(pid == 0) {
       if(input >= 0)
         (void)move_fd(input, STDIN_FILENO);
@@ -302,6 +357,7 @@ static int exec_pipeline(const ast_t *node)
     if(i == count - 1)
       status = stage;
   }
+  take_terminal();
   free(pids);
   return status;
 }
@@ -376,14 +432,17 @@ static int exec_node(const ast_t *node, bool in_child)
 {
   if(!node)
     return 0;
+  int status = interrupted ? 0 : exec_by_kind(node, in_child);
   if(interrupted)
-    return STATUS_SIGNAL + SIGINT;
-  int status = exec_by_kind(node, in_child);
+    status = STATUS_SIGNAL + SIGINT;
   expand_set_status(status);
   return status;
 }
 
 int vega_exec(const ast_t *node)
 {
-  return exec_node(node, false);
+  int status = exec_node(node, false);
+  if(interrupted && terminal >= 0)
+    (void)fputc('\n', stderr); /* leave the line of the ^C */
+  return status;
 }

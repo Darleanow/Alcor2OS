@@ -11,13 +11,13 @@
 #include <alcor2/arch/gdt.h>
 #include <alcor2/arch/pit.h>
 #include <alcor2/drivers/console.h>
+#include <alcor2/drivers/fb_console.h>
 #include <alcor2/drivers/mouse.h>
 #include <alcor2/errno.h>
 #include <alcor2/fs/file_cache.h>
 #include <alcor2/fs/vfs.h>
 #include <alcor2/kbd.h>
 #include <alcor2/kstdlib.h>
-#include <alcor2/ktermios.h>
 #include <alcor2/mm/heap.h>
 #include <alcor2/mm/memory_layout.h>
 #include <alcor2/mm/pmm.h>
@@ -222,14 +222,63 @@ proc_t *proc_get(u64 pid)
   return NULL;
 }
 
+/** @brief Whether @p p is a process: not a thread, nor a part of the kernel. */
+static bool is_process(const proc_t *p)
+{
+  return p->state != PROC_STATE_FREE && !p->leader && p->pgid;
+}
+
 void proc_signal_broadcast(int signum)
 {
+  for(int i = 0; i < PROC_MAX; i++)
+    if(is_process(&proc_table[i]))
+      proc_signal(proc_table[i].pid, signum);
+}
+
+i64 proc_signal_group(u64 pgid, int signum)
+{
+  i64 ret = -ESRCH;
   for(int i = 0; i < PROC_MAX; i++) {
-    const proc_t *p = &proc_table[i];
-    if(p->state == PROC_STATE_FREE || p->state == PROC_STATE_ZOMBIE)
+    if(!is_process(&proc_table[i]) || proc_table[i].pgid != pgid)
       continue;
-    proc_signal(p->pid, signum);
+    proc_signal(proc_table[i].pid, signum);
+    ret = 0;
   }
+  return ret;
+}
+
+u64 proc_group_session(u64 pgid)
+{
+  for(int i = 0; i < PROC_MAX; i++)
+    if(is_process(&proc_table[i]) && proc_table[i].pgid == pgid)
+      return proc_table[i].sid;
+  return 0;
+}
+
+i64 proc_set_group(u64 pid, u64 pgid)
+{
+  proc_t *self = proc_leader(current_proc);
+  proc_t *p    = pid ? proc_get(pid) : self;
+  if(!p || !is_process(p) || (p != self && p->parent_pid != self->pid))
+    return -ESRCH;
+  if(pgid == 0)
+    pgid = p->pid;
+  if(p->sid == p->pid || p->sid != self->sid)
+    return -EPERM;
+  if(pgid != p->pid && proc_group_session(pgid) != self->sid)
+    return -EPERM;
+  p->pgid = pgid;
+  return 0;
+}
+
+i64 proc_new_session(void)
+{
+  proc_t *self = proc_leader(current_proc);
+  if(proc_group_session(self->pid))
+    return -EPERM;
+  self->pgid = self->pid;
+  self->sid  = self->pid;
+  return (i64)self->pid;
 }
 
 /**
@@ -250,10 +299,9 @@ static proc_t *proc_alloc(void)
 
     /* Re-establish the few fields that are not zero-valued in their fresh
      * state. Everything else (signal actions / mask / pending, exit_code,
-     * fs_base, fd_cloexec, kbd_*_len, ...) is correctly zero from kzero. */
+     * fs_base, fd_cloexec, ...) is correctly zero from kzero. */
     vfs_proc_init_fds(p->fds);
     kstrncpy(p->cwd, "/", 2);
-    ktermios_init_default(&p->termios);
 
     return p;
   }
@@ -382,7 +430,6 @@ bool proc_kernel_thread(const char *name, void (*body)(void))
   p->kernel_stack_top = (void *)((u64)p->kernel_stack + PROC_KERNEL_STACK);
   p->pid              = next_pid++;
   kstrncpy(p->name, name, PROC_NAME_MAX);
-  kzero(&p->termios, sizeof(p->termios)); /* not concerned by Ctrl-C */
 
   /* context_switch pops six registers, then returns to the body. */
   u64 *ksp = (u64 *)p->kernel_stack_top - 8;
@@ -413,8 +460,6 @@ i64 proc_exec(const char *path, i64 fd, char *const argv[], char *const envp[])
   for(int i = 1; i < NSIG; i++)
     if(p->sig_actions[i].sa_handler != SIG_IGN)
       p->sig_actions[i] = (k_sigaction_t) {.sa_handler = SIG_DFL};
-  p->kbd_edit_len  = 0;
-  p->kbd_ready_len = 0;
 
   vfs_proc_close_cloexec_fds();
   proc_vfork_wake_parent(p);
@@ -449,6 +494,32 @@ void proc_exit_group(i64 code)
     sys_futex_cancel_waiter(leader->pid);
   leader->thread_count = 1;
   proc_exit(code);
+}
+
+void proc_set_modes(u32 modes, bool on)
+{
+  static u32 active;
+  proc_t    *self = proc_leader(current_proc);
+  self->modes     = on ? self->modes | modes : self->modes & ~modes;
+
+  u32 wanted = 0;
+  for(int i = 0; i < PROC_MAX; i++)
+    if(proc_table[i].state != PROC_STATE_FREE)
+      wanted |= proc_table[i].modes;
+  u32 changed = wanted ^ active;
+  active      = wanted;
+  if(changed & MODE_KEY_RELEASES)
+    kbd_set_release_events(wanted & MODE_KEY_RELEASES);
+  if(changed & MODE_MOUSE_RELATIVE)
+    mouse_set_relative(wanted & MODE_MOUSE_RELATIVE);
+  if(changed & MODE_FAST_TIMER)
+    pit_set_frequency(
+        (wanted & MODE_FAST_TIMER) ? PIT_TICK_HZ_FAST : PIT_TICK_HZ
+    );
+  if(changed & wanted & MODE_OWN_SCREEN)
+    fb_console_yield();
+  else if(changed & MODE_OWN_SCREEN)
+    fb_console_reclaim();
 }
 
 /** @brief Wake a process that can be in waitpid. */
@@ -509,12 +580,7 @@ void proc_exit(i64 code)
   proc_vfork_wake_parent(p);
   p->exit_code = code;
 
-  /* Reset transient input modes so a crashed app can't leave them on for the
-   * shell. Layout is left as-is (the user may have set it on purpose). */
-  kbd_set_release_events(false);
-  mouse_set_relative(false);
-  pit_reset_fast();
-
+  proc_set_modes(MODE_ALL, false);
   vfs_proc_release_fds(p->fds);
   proc_release_image(p);
   p->state = PROC_STATE_ZOMBIE;
@@ -619,25 +685,6 @@ i64 proc_wait_io(u32 seen, u64 deadline)
     ret = proc_wait((const void *)&io_events, deadline);
   cpu_enable_interrupts();
   return ret;
-}
-
-bool proc_interrupt(u8 byte)
-{
-  bool sent = false;
-  for(int i = 0; i < PROC_MAX; i++) {
-    const proc_t *p = &proc_table[i];
-    if(p->state == PROC_STATE_FREE || p->state == PROC_STATE_ZOMBIE ||
-       p->leader || !(p->termios.c_lflag & KTERM_ISIG) || byte == 0)
-      continue;
-    int signum = byte == p->termios.c_cc[KTERM_VINTR]   ? SIGINT
-                 : byte == p->termios.c_cc[KTERM_VQUIT] ? SIGQUIT
-                                                        : 0;
-    if(signum) {
-      proc_signal(p->pid, signum);
-      sent = true;
-    }
-  }
-  return sent;
 }
 
 void proc_irq_return(void)
@@ -803,6 +850,8 @@ i64 proc_start_first(const char *path)
     return -ENOMEM;
   p->kernel_stack_top = (u8 *)p->kernel_stack + PROC_KERNEL_STACK;
   p->pid              = next_pid++;
+  p->pgid             = p->pid;
+  p->sid              = p->pid;
   p->state            = PROC_STATE_RUNNING;
   current_proc        = p;
   vmm_switch(p->cr3);
@@ -900,6 +949,8 @@ i64 proc_clone(
 
   child->pid        = next_pid++;
   child->parent_pid = thread ? 0 : parent->pid;
+  child->pgid       = leader->pgid;
+  child->sid        = leader->sid;
   fpu_save(&child->fpu);
   kstrncpy(child->name, parent->name, PROC_NAME_MAX);
 
@@ -930,8 +981,6 @@ i64 proc_clone(
   kstrncpy(child->exe_path, parent->exe_path, PROC_EXE_PATH_MAX);
   child->exe_path[PROC_EXE_PATH_MAX - 1] = '\0';
 
-  kmemcpy(&child->termios, &parent->termios, sizeof(child->termios));
-
   child->sig_mask = parent->sig_mask;
 
   setup_child_stack(child, frame, child_stack ? child_stack : frame->rsp);
@@ -951,22 +1000,28 @@ i64 proc_fork(const void *syscall_frame)
   return proc_clone(syscall_frame, 0, 0, 0, 0, 0);
 }
 
+/** @brief Whether the argument @p pid of waitpid(2) means @p child. */
+static bool waits_for(i64 pid, const proc_t *child)
+{
+  if(pid > 0)
+    return child->pid == (u64)pid;
+  if(pid == 0)
+    return child->pgid == proc_leader(current_proc)->pgid;
+  return pid == -1 || child->pgid == (u64)-pid;
+}
+
 i64 proc_waitpid(i64 pid, i32 *status, i32 options)
 {
   const proc_t *parent = current_proc;
   if(!parent)
     return -1;
 
-  if(pid == 0 || pid < -1)
-    return -EINVAL;
-
   for(;;) {
     bool found = false;
     for(int i = 0; i < PROC_MAX; i++) {
       proc_t *child = &proc_table[i];
-      if(child->state == PROC_STATE_FREE || child->parent_pid != parent->pid)
-        continue;
-      if(pid != -1 && child->pid != (u64)pid)
+      if(child->state == PROC_STATE_FREE || child->parent_pid != parent->pid ||
+         !waits_for(pid, child))
         continue;
 
       found = true;

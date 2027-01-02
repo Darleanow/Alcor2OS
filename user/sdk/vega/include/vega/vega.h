@@ -25,6 +25,10 @@ bool vega_is_complete(const char *script);
  * @return 0, or -1 without a name. */
 int vega_setvar(const char *name, const char *value);
 
+/** @brief Give the terminal @p fd to each command while it runs, so that Ctrl-C
+ * ends the command and not the caller. */
+void vega_own_terminal(int fd);
+
 /** @brief Stop the script that runs, as soon as its current command ends. Can
  * be called from a signal handler. */
 void vega_interrupt(void);

@@ -71,7 +71,12 @@
 #define SYS_GETGID            104
 #define SYS_GETEUID           107
 #define SYS_GETEGID           108
+#define SYS_SETPGID           109
 #define SYS_GETPPID           110
+#define SYS_GETPGRP           111
+#define SYS_SETSID            112
+#define SYS_GETPGID           121
+#define SYS_GETSID            124
 #define SYS_SIGALTSTACK       131
 #define SYS_ARCH_PRCTL        158
 #define SYS_SYNC              162

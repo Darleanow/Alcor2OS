@@ -1,8 +1,11 @@
 /* Runs scripts for real, and compares what they print. */
 
+#define _GNU_SOURCE /* pseudo terminals */
+
 #include "test_common.h"
 
 #include <fcntl.h>
+#include <signal.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -260,8 +263,52 @@ static void interruption(void **state)
   vega_init(&host);
 }
 
+static void on_interrupt(int signum)
+{
+  (void)signum;
+  vega_interrupt();
+}
+
+/* In a session with its own terminal: run a script, type Ctrl-C once its command
+ * is in the foreground, and return the status. */
+static int status_after_ctrl_c(const char *script)
+{
+  int master = posix_openpt(O_RDWR | O_NOCTTY);
+  grantpt(master);
+  unlockpt(master);
+  pid_t shell = fork();
+  if(shell == 0) {
+    setsid();
+    int tty = open(ptsname(master), O_RDWR);
+    dup2(open("/dev/null", O_WRONLY), STDERR_FILENO);
+    signal(SIGINT, on_interrupt);
+    vega_own_terminal(tty);
+    int status = vega_run(script);
+    _exit(tcgetpgrp(tty) == getpgrp() ? status : 99);
+  }
+  pid_t group;
+  do {
+    usleep(1000);
+    group = tcgetpgrp(master);
+  } while(group <= 0 || group == shell);
+  (void)write(master, "\x03", 1);
+  int status;
+  waitpid(shell, &status, 0);
+  close(master);
+  return WIFEXITED(status) ? WEXITSTATUS(status) : -WTERMSIG(status);
+}
+
+static void ctrl_c_ends_the_command_only(void **state)
+{
+  (void)state;
+  assert_int_equal(status_after_ctrl_c("sleep 20; fail"), 130);
+  assert_int_equal(status_after_ctrl_c("sleep 20 | cat"), 130);
+  assert_int_equal(status_after_ctrl_c("while sleep 20 { args a }"), 130);
+}
+
 int main(void)
 {
+  alarm(10); /* no endless test */
   vega_init(&host);
   const struct CMUnitTest tests[] = {
       cmocka_unit_test(words_and_quotes),
@@ -277,6 +324,7 @@ int main(void)
       cmocka_unit_test(complete_statements),
       cmocka_unit_test(fail_fast),
       cmocka_unit_test(interruption),
+      cmocka_unit_test(ctrl_c_ends_the_command_only),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

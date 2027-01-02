@@ -122,12 +122,13 @@ void proc_check_signals(syscall_frame_t *frame);
 void proc_signal(u64 pid, int signum);
 
 /**
- * @brief Deliver @p signum to every live process.
- *
- * Used by kernel-side events that touch all processes - currently SIGWINCH
- * when the framebuffer cell grid reflows. Skips FREE and ZOMBIE slots.
+ * @brief Deliver @p signum to every process, but not to the kernel threads.
  */
 void proc_signal_broadcast(int signum);
+
+/** @brief Deliver @p signum to a process group, 0 only checks that it exists.
+ * @return 0 or -ESRCH. Safe from IRQ. */
+i64 proc_signal_group(u64 pgid, int signum);
 
 struct proc;
 

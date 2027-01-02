@@ -214,10 +214,6 @@ i64 vfs_close(i64 fd)
   return 0;
 }
 
-void ktermios_init_default(k_termios_t *t)
-{
-  (void)t;
-}
 static u64 g_signalled[PROC_MAX];
 static int g_signal_count = 0;
 static int g_last_signal;
@@ -281,15 +277,35 @@ void cpu_set_fs_base(u64 base)
   (void)base;
 }
 
-void kbd_set_release_events(bool b)
+static bool g_releases, g_relative;
+static bool g_own_screen;
+static u32  g_tick_rate;
+static int  g_mode_changes;
+void        kbd_set_release_events(bool b)
 {
-  (void)b;
+  g_releases = b;
+  g_mode_changes++;
 }
 void mouse_set_relative(bool b)
 {
-  (void)b;
+  g_relative = b;
+  g_mode_changes++;
 }
-void pit_reset_fast(void) {}
+void fb_console_yield(void)
+{
+  g_own_screen = true;
+  g_mode_changes++;
+}
+void fb_console_reclaim(void)
+{
+  g_own_screen = false;
+  g_mode_changes++;
+}
+void pit_set_frequency(u32 frequency)
+{
+  g_tick_rate = frequency;
+  g_mode_changes++;
+}
 
 void console_print(const char *msg)
 {
@@ -339,6 +355,8 @@ static u64 new_process(const char *name)
   p->kernel_stack     = kmalloc(PROC_KERNEL_STACK);
   p->kernel_stack_top = (u8 *)p->kernel_stack + PROC_KERNEL_STACK;
   p->pid              = next_pid++;
+  p->pgid             = p->pid;
+  p->sid              = 1;
   p->state            = PROC_STATE_READY;
   kstrncpy(p->name, name, PROC_NAME_MAX);
   return p->pid;
@@ -448,30 +466,6 @@ static void test_tick_ends_timed_waits(void **state)
   proc_tick();
   assert_int_equal(p->state, PROC_STATE_READY);
   g_now = 0;
-}
-
-static void test_interrupt_keys(void **state)
-{
-  (void)state;
-  new_process("shell");
-  new_process("child");
-  for(int i = 0; i < 2; i++) {
-    proc_table[i].termios.c_lflag            = KTERM_ISIG;
-    proc_table[i].termios.c_cc[KTERM_VINTR]  = 3;
-    proc_table[i].termios.c_cc[KTERM_VQUIT]  = 0x1c;
-  }
-  proc_table[0].termios.c_lflag = 0;
-  g_last_signal                 = 0;
-  assert_false(proc_interrupt('a'));
-  assert_false(proc_interrupt(0));
-  assert_int_equal(g_last_signal, 0);
-  assert_true(proc_interrupt(3));
-  assert_int_equal(g_last_signal, SIGINT);
-  assert_int_equal(g_last_signal_pid, proc_table[1].pid);
-  assert_true(proc_interrupt(0x1c));
-  assert_int_equal(g_last_signal, SIGQUIT);
-  proc_table[1].termios.c_lflag = 0;
-  assert_false(proc_interrupt(3));
 }
 
 static void test_waitpid_edge_cases(void **state)
@@ -735,16 +729,6 @@ static void test_waitpid_no_children_returns_echild(void **state)
   assert_int_equal(proc_waitpid(-1, &status, WNOHANG), -ECHILD);
 }
 
-static void test_waitpid_pid_zero_returns_einval(void **state)
-{
-  (void)state;
-  new_process("p");
-  current_proc        = &proc_table[0];
-  current_proc->state = PROC_STATE_RUNNING;
-  i32 status          = 0;
-  assert_int_equal(proc_waitpid(0, &status, 0), -EINVAL);
-}
-
 static void test_waitpid_non_child_returns_echild(void **state)
 {
   (void)state;
@@ -891,13 +875,13 @@ static void test_proc_tick_sets_resched(void **state)
   assert_true(need_resched);
 }
 
-static void test_proc_signal_broadcast_skips_free_zombie(void **state)
+static void test_proc_signal_broadcast_skips_free(void **state)
 {
   (void)state;
   new_process("p0");
   new_process("p1");
   proc_table[0].state = PROC_STATE_FREE;
-  proc_table[1].state = PROC_STATE_ZOMBIE;
+  proc_table[1].state = PROC_STATE_FREE;
   proc_signal_broadcast(9);
   assert_int_equal(g_signal_count, 0);
 }
@@ -953,7 +937,8 @@ static void test_proc_signal_broadcast_signals_running(void **state)
   u64   p0              = new_process("p0");
   u64   p1              = new_process("p1");
   u64   dead            = new_process("dead");
-  proc_get(dead)->state = PROC_STATE_ZOMBIE;
+  proc_get(dead)->state = PROC_STATE_FREE;
+  proc_get(new_process("kernel"))->pgid = 0;
   proc_signal_broadcast(SIGUSR1);
   assert_int_equal(g_signal_count, 2);
   assert_int_equal(g_signalled[0], p0);
@@ -1280,6 +1265,113 @@ static void test_start_first(void **state)
   assert_int_equal(frame[-1].rsp, current_proc->user_rsp);
 }
 
+static void test_children_are_in_the_group(void **state)
+{
+  (void)state;
+  current_proc          = proc_get(new_process("shell"));
+  syscall_frame_t frame = {0};
+  proc_t         *child = proc_get(proc_fork(&frame));
+  assert_int_equal(child->pgid, current_proc->pgid);
+  assert_int_equal(child->sid, current_proc->sid);
+}
+
+static void test_set_group(void **state)
+{
+  (void)state;
+  proc_t *init          = proc_get(new_process("init"));
+  current_proc          = proc_get(new_process("shell"));
+  syscall_frame_t frame = {0};
+  proc_t         *a     = proc_get(proc_fork(&frame));
+  proc_t         *b     = proc_get(proc_fork(&frame));
+
+  assert_int_equal(proc_set_group(b->pid, a->pid), -EPERM); /* not a group */
+  assert_int_equal(proc_set_group(a->pid, 0), 0);
+  assert_int_equal(a->pgid, a->pid);
+  assert_int_equal(proc_set_group(b->pid, a->pid), 0);
+  assert_int_equal(b->pgid, a->pid);
+  assert_int_equal(proc_set_group(0, a->pid), 0);
+  assert_int_equal(proc_set_group(0, 0), 0);
+  assert_int_equal(current_proc->pgid, current_proc->pid);
+
+  assert_int_equal(proc_set_group(init->pid, 0), -ESRCH); /* not a child */
+  assert_int_equal(proc_set_group(99, 0), -ESRCH);
+  current_proc = init;
+  assert_int_equal(proc_set_group(0, 0), -EPERM); /* leads the session */
+}
+
+static void test_new_session(void **state)
+{
+  (void)state;
+  current_proc = proc_get(new_process("shell"));
+  assert_int_equal(proc_new_session(), -EPERM); /* leads a group */
+  syscall_frame_t frame = {0};
+  current_proc          = proc_get(proc_fork(&frame));
+  assert_int_equal(proc_new_session(), current_proc->pid);
+  assert_int_equal(current_proc->sid, current_proc->pid);
+  assert_int_equal(proc_group_session(current_proc->pid), current_proc->pid);
+  assert_int_equal(proc_group_session(99), 0);
+}
+
+static void test_signal_group(void **state)
+{
+  (void)state;
+  u64 a             = new_process("a");
+  u64 b             = new_process("b");
+  proc_get(b)->pgid = a;
+  new_process("c");
+  assert_int_equal(proc_signal_group(a, SIGINT), 0);
+  assert_int_equal(g_signal_count, 2);
+  assert_int_equal(g_signalled[0], a);
+  assert_int_equal(g_signalled[1], b);
+  assert_int_equal(proc_signal_group(99, SIGINT), -ESRCH);
+}
+
+static void test_waitpid_of_a_group(void **state)
+{
+  (void)state;
+  current_proc          = proc_get(new_process("shell"));
+  syscall_frame_t frame = {0};
+  proc_t         *same  = proc_get(proc_fork(&frame));
+  proc_t         *other = proc_get(proc_fork(&frame));
+  proc_set_group(other->pid, 0);
+  i64 pgid     = (i64)other->pgid;
+  other->state = PROC_STATE_ZOMBIE;
+  assert_int_equal(proc_waitpid(0, NULL, WNOHANG), 0);
+  assert_int_equal(proc_waitpid(-pgid, NULL, WNOHANG), pgid);
+  assert_int_equal(proc_waitpid(-pgid, NULL, WNOHANG), -ECHILD);
+  same->state = PROC_STATE_ZOMBIE;
+  assert_int_equal(proc_waitpid(0, NULL, WNOHANG), same->pid);
+}
+
+static void test_modes_last_as_long_as_their_process(void **state)
+{
+  (void)state;
+  current_proc = proc_get(new_process("init"));
+  proc_t *game = proc_get(new_process("game"));
+  proc_t *tool = proc_get(new_process("tool"));
+  current_proc = game;
+  proc_set_modes(MODE_ALL, true);
+  assert_true(g_releases && g_relative && g_own_screen);
+  assert_int_equal(g_tick_rate, PIT_TICK_HZ_FAST);
+
+  /* Another process ends: nothing changes, the mouse keeps its events. */
+  g_mode_changes = 0;
+  current_proc   = tool;
+  if(setjmp(halt_jmp) == 0)
+    proc_exit(0);
+  assert_int_equal(g_mode_changes, 0);
+
+  current_proc        = game;
+  proc_table[0].state = PROC_STATE_READY; /* to run next */
+  proc_set_modes(MODE_MOUSE_RELATIVE, false);
+  assert_false(g_relative);
+  assert_true(g_releases);
+  if(setjmp(halt_jmp) == 0)
+    proc_exit(0);
+  assert_false(g_releases || g_own_screen);
+  assert_int_equal(g_tick_rate, PIT_TICK_HZ);
+}
+
 int main(void)
 {
   const struct CMUnitTest tests[] = {
@@ -1288,7 +1380,6 @@ int main(void)
       cmocka_unit_test_setup_teardown(test_kernel_thread_starts_in_its_body, setup, teardown),
       cmocka_unit_test_setup_teardown(test_wakeup_only_its_channel, setup, teardown),
       cmocka_unit_test_setup_teardown(test_tick_ends_timed_waits, setup, teardown),
-      cmocka_unit_test_setup_teardown(test_interrupt_keys, setup, teardown),
       cmocka_unit_test_setup_teardown(test_waitpid_edge_cases, setup, teardown),
       cmocka_unit_test_setup_teardown(
           test_proc_init_clears_table, setup, teardown
@@ -1333,9 +1424,6 @@ int main(void)
           test_waitpid_no_children_returns_echild, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
-          test_waitpid_pid_zero_returns_einval, setup, teardown
-      ),
-      cmocka_unit_test_setup_teardown(
           test_waitpid_non_child_returns_echild, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
@@ -1373,7 +1461,7 @@ int main(void)
           test_proc_tick_sets_resched, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
-          test_proc_signal_broadcast_skips_free_zombie, setup, teardown
+          test_proc_signal_broadcast_skips_free, setup, teardown
       ),
       cmocka_unit_test_setup_teardown(
           test_waitpid_wnohang_no_zombie, setup, teardown
@@ -1422,6 +1510,12 @@ int main(void)
       cmocka_unit_test_setup_teardown(test_exec_error_keeps_the_program, setup, teardown),
       cmocka_unit_test_setup_teardown(test_exec_wakes_the_vfork_parent, setup, teardown),
       cmocka_unit_test_setup_teardown(test_start_first, setup, teardown),
+      cmocka_unit_test_setup(test_children_are_in_the_group, setup),
+      cmocka_unit_test_setup(test_set_group, setup),
+      cmocka_unit_test_setup(test_new_session, setup),
+      cmocka_unit_test_setup(test_signal_group, setup),
+      cmocka_unit_test_setup(test_waitpid_of_a_group, setup),
+      cmocka_unit_test_setup(test_modes_last_as_long_as_their_process, setup),
   };
   return cmocka_run_group_tests(tests, NULL, NULL);
 }

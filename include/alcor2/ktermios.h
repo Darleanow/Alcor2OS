@@ -1,7 +1,6 @@
 /**
  * @file include/alcor2/ktermios.h
- * @brief musl-compatible termios blob (60 bytes) for per-process TTY
- * discipline.
+ * @brief musl-compatible termios blob (60 bytes): settings of the terminal.
  *
  * Must match musl sizeof(struct termios) on x86_64 and sys_ioctl TCGETS/TCSETS.
  */
@@ -25,8 +24,7 @@
  * @brief Kernel mirror of musl's @c struct @c termios.
  *
  * Layout is frozen by the syscall ABI (TCGETS/TCSETS copy the first
- * @ref KTERM_WIRE_SZ bytes verbatim). Kernel-private TTY state goes in @c
- * proc_t.
+ * @ref KTERM_WIRE_SZ bytes verbatim).
  */
 typedef struct
 {
@@ -130,6 +128,12 @@ _Static_assert(__builtin_offsetof(k_termios_t, c_cc) == 17, "c_cc ABI offset");
  * TCSETSF). */
 #define KTERM_TCSETSF 0x5404
 
+/** @brief Read the foreground process group (Linux TIOCGPGRP). */
+#define KTERM_TIOCGPGRP 0x540F
+
+/** @brief Change the foreground process group (Linux TIOCSPGRP). */
+#define KTERM_TIOCSPGRP 0x5410
+
 /** @brief Read window size (Linux TIOCGWINSZ). */
 #define KTERM_TIOCGWINSZ 0x5413
 
@@ -157,9 +161,9 @@ typedef struct
 #define KTERM_WINSIZE_FALLBACK_ROWS 25
 
 /**
- * @brief Reset @p t to the cooked-TTY defaults a freshly forked PID would
- * expect (ICRNL|ONLCR|CS8|CREAD|CLOCAL|ISIG|ICANON|ECHO|IEXTEN, B38400, the
- * standard control-char table).
+ * @brief Reset @p t to the defaults of a terminal
+ * (ICRNL|ONLCR|CS8|CREAD|CLOCAL|ISIG|ICANON|ECHO|IEXTEN, B38400, the standard
+ * control-char table).
  *
  * @param t  Destination termios. Caller-owned, no NULL guard (a NULL here is a
  *         kernel logic bug).

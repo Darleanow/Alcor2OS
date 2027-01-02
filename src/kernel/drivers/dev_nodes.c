@@ -50,7 +50,7 @@ static i64 zero_read(void *, void *buf, u64 count, u64)
 /** @brief Read from /dev/tty - delegates to the keyboard line discipline. */
 static i64 tty_dev_read(void *, void *buf, u64 count, u64)
 {
-  return tty_read(proc_current(), buf, count);
+  return tty_read(buf, count);
 }
 
 /** @brief Write to /dev/tty - delegates to fb_console. */
@@ -64,7 +64,8 @@ static i64 tty_write(void *, const void *buf, u64 count, u64)
  * @brief Forward an ioctl request to fb_console.
  *
  * Handles @c FB_CONSOLE_SET_ATLAS, @c FB_CONSOLE_YIELD, @c FB_CONSOLE_RECLAIM.
- * Used by both @c tty_ioctl and @c fb_ioctl to keep the two surfaces in sync.
+ * Used by both @c tty_dev_ioctl and @c fb_ioctl to keep the two surfaces in
+ * sync.
  */
 static i64 fb_console_ioctl_forward(u64 request, u64 arg)
 {
@@ -75,25 +76,34 @@ static i64 fb_console_ioctl_forward(u64 request, u64 arg)
     return fb_console_set_atlas(&meta) == 0 ? 0 : -EINVAL;
   }
   if(request == FB_CONSOLE_YIELD) {
-    fb_console_yield();
+    proc_set_modes(MODE_OWN_SCREEN, true);
     return 0;
   }
   if(request == FB_CONSOLE_RECLAIM) {
-    fb_console_reclaim();
+    proc_set_modes(MODE_OWN_SCREEN, false);
     return 0;
   }
   return -ENOTTY;
+}
+
+static i64 set_mode(u32 mode, u64 arg)
+{
+  u32 on;
+  if(copy_from_user(&on, arg, sizeof(on)) < 0)
+    return -EFAULT;
+  proc_set_modes(mode, on != 0);
+  return 0;
 }
 
 /**
  * @brief ioctl on /dev/tty - handles termios, winsize, keyboard layout, and
  * fb_console controls.
  */
-static i64 tty_ioctl(void *, u64 request, u64 arg)
+static i64 tty_dev_ioctl(void *, u64 request, u64 arg)
 {
-  proc_t *p = proc_current();
-  if(!p)
-    return -EINVAL;
+  i64 ret = tty_ioctl(request, arg);
+  if(ret != -ENOTTY)
+    return ret;
 
   switch(request) {
   case KTERM_TIOCGWINSZ: {
@@ -105,13 +115,6 @@ static i64 tty_ioctl(void *, u64 request, u64 arg)
     if(!user_range_ok(arg, sizeof(k_winsize_t)))
       return -EFAULT;
     return 0;
-  case KTERM_TCGETS:
-    return copy_to_user(arg, &p->termios, KTERM_WIRE_SZ);
-  case KTERM_TCSETS:
-  case KTERM_TCSETSW:
-  case KTERM_TCSETSF:
-    return copy_from_user(&p->termios, arg, KTERM_WIRE_SZ);
-
   case ALCOR2_IOC_KBD_SET_LAYOUT: {
     u32 lid;
     if(copy_from_user(&lid, arg, sizeof(lid)) < 0)
@@ -125,23 +128,10 @@ static i64 tty_ioctl(void *, u64 request, u64 arg)
     u32 lid = kbd_get_layout();
     return copy_to_user(arg, &lid, sizeof(lid));
   }
-  case ALCOR2_IOC_KBD_RELEASE_EVENTS: {
-    u32 on;
-    if(copy_from_user(&on, arg, sizeof(on)) < 0)
-      return -EFAULT;
-    kbd_set_release_events(on != 0);
-    return 0;
-  }
-  case ALCOR2_IOC_TIMER_FAST: {
-    u32 on;
-    if(copy_from_user(&on, arg, sizeof(on)) < 0)
-      return -EFAULT;
-    if(on)
-      pit_request_fast();
-    else
-      pit_release_fast();
-    return 0;
-  }
+  case ALCOR2_IOC_KBD_RELEASE_EVENTS:
+    return set_mode(MODE_KEY_RELEASES, arg);
+  case ALCOR2_IOC_TIMER_FAST:
+    return set_mode(MODE_FAST_TIMER, arg);
 
   default:
     break;
@@ -193,15 +183,14 @@ static const ramfs_chardev_ops_t zero_ops = {
 /**
  * @brief Report read/write readiness for @c /dev/tty.
  *
- * POLL_IN consults the keyboard line discipline against the calling process's
- * termios (canonical mode reports ready only once a full line is buffered).
+ * In canonical mode, POLL_IN waits for a full line.
  * POLL_OUT is always available - fb_console writes never block.
  */
 static u32 tty_poll(void *, u32 events)
 {
   u32 ready = 0;
   if(events & POLL_IN) {
-    if(tty_readable(proc_current()))
+    if(tty_readable())
       ready |= POLL_IN;
   }
   if(events & POLL_OUT)
@@ -212,7 +201,7 @@ static u32 tty_poll(void *, u32 events)
 static const ramfs_chardev_ops_t tty_ops = {
     .read  = tty_dev_read,
     .write = tty_write,
-    .ioctl = tty_ioctl,
+    .ioctl = tty_dev_ioctl,
     .poll  = tty_poll,
 };
 
@@ -223,6 +212,7 @@ static const ramfs_chardev_ops_t fb_ops = {
 
 void dev_nodes_init(void)
 {
+  tty_init();
   static const struct
   {
     const char                *path;
