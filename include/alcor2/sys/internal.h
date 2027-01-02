@@ -16,10 +16,9 @@
 
 typedef kern_err_t (*syscall_fn_t)(u64, u64, u64, u64, u64, u64);
 
-/** @brief Maps a syscall number to its name and handler. */
+/** @brief A syscall. */
 typedef struct
 {
-  u64          num;     /**< Syscall number (RAX) */
   const char  *name;    /**< Symbolic name for tracing */
   syscall_fn_t handler; /**< Implementation function */
 } sys_def_t;
